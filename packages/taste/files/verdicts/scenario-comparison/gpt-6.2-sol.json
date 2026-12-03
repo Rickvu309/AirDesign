@@ -1,7 +1,7 @@
 {
   "block": "scenario-comparison",
   "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
-  "checklist": "sha256:37b6fa5b353581e5e3d872a3b4c59c9e29a7905549a932ff9221a25984e0a536",
+  "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,34 +41,6 @@
         "answer": "yes",
         "evidence": "Downside $31m, Base case $48m and Upside $62m progress left to right."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a financial forecast in text panels."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Forecast cards present the three outcomes without a statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The title belongs to a business forecast card comparison."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The content shows business plan scenarios in panels."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no general-audience chart subtitle. Operating profit, 2028 labels the individual figures."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The panels contain profit forecasts, not software structure."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Equal narrative cards and assumption bullets form a financial forecast comparison without IBCS reporting notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold dark headline sits on white."
@@ -85,17 +57,9 @@
         "answer": "yes",
         "evidence": "The word likely directly describes the probability assigned to each case."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The plain percentage annotations are forecast likelihoods rather than GOV.UK status badges."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "25% likely and 50% likely state their meanings in text."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The likelihoods are simple text under the case names, without Carbon-style chips."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -113,25 +77,9 @@
         "answer": "yes",
         "evidence": "The figure labels repeat the headline's operating profit wording and year."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The amounts and their captions are freestanding card text without plotted marks."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The three short scenario names are visible in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars next to the card labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The cards show an operating profit forecast with dollar amounts."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a business scenario summary, with the same $m convention in its headline and figures."
       },
       "label-contrast": {
         "answer": "yes",
@@ -152,10 +100,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Assumes appears directly over each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These are corporate forecast assumptions in comparison panels."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -203,34 +147,6 @@
         "answer": "yes",
         "evidence": "Base case occupies the middle of a rising $31m, $48m, $62m sequence."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide compares forecast outcomes in three text panels."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "This is a financial scenario exhibit with descriptive cards."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading titles a business forecast comparison."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The content is a company-style forecast with assumptions and amounts."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no chart subtitle. The repeated date is part of individual measure captions."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This exhibits business assumptions and profit, without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses narrative forecast cards with serif KPIs and assumption lists, without IBCS reporting notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large title is deep navy on white."
@@ -247,17 +163,9 @@
         "answer": "yes",
         "evidence": "The percentage and likely wording describe each scenario's likelihood."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "These are probability annotations on business panels, without GOV.UK badges."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The three plain-text labels directly give 25%, 50% and 25% likelihoods."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The probability labels are unboxed text below names."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -275,25 +183,9 @@
         "answer": "yes",
         "evidence": "Operating profit and 2028 appear both in the title and in the figure captions."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The captions belong to card metrics with no plotted chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Downside, Base case and Upside are short and fully visible."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The case comparison uses text and boxes, with no value bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows financial cases in dollar amounts."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The business forecast carries the same dollar-million notation in title and figures."
       },
       "label-contrast": {
         "answer": "yes",
@@ -314,10 +206,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each assumption list begins under the word Assumes."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullets are narrative corporate forecast inputs."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -365,34 +253,6 @@
         "answer": "yes",
         "evidence": "The card order moves from $31m Downside to $48m Base case to $62m Upside."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The figures are forecast callouts in cards without a statistical plot."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline introduces a business forecast panel exhibit."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide compares planning cases rather than presenting ONS statistics."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading is for financial forecast cards."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The operating profit captions label the three amounts. No general statistical subtitle is present."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide depicts profit scenarios without a software diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The three narrative panels present projections without IBCS reporting notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The big dark headline sits against the off-white canvas."
@@ -409,17 +269,9 @@
         "answer": "yes",
         "evidence": "The word likely follows a percentage to describe the forecast likelihood."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The three probability captions are plain business-panel text without GOV.UK badge styling."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Each label spells out its probability independently of the cream fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The percentages appear as a line of text in each box, without Carbon-style tag containers."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -437,25 +289,9 @@
         "answer": "yes",
         "evidence": "The headline and figure captions share the same operating profit terminology."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels are metric captions in cards without a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All scenario names fit easily at full length."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The large serif dollar figures have no bars beside them."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a business forecast in dollars."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The forecast summary consistently uses the same $m notation as its headline."
       },
       "label-contrast": {
         "answer": "yes",
@@ -476,10 +312,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Assumes directly precedes the bulleted entries in all panels."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists sit inside financial scenario cards without GOV.UK styling."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -527,34 +359,6 @@
         "answer": "yes",
         "evidence": "The $48m Base case is centered between the $31m Downside and $62m Upside."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a narrative card comparison of financial projections."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The three scenario values appear in text panels without a statistical plot."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading describes operating profit projections for a business."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This is a set of business forecast cards rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The date and measure are repeated under each amount, with no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains dollar forecasts with assumption lists."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This forecast is shown as narrative cards without IBCS reporting notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large near-white heading sits directly on very dark navy."
@@ -571,17 +375,9 @@
         "answer": "yes",
         "evidence": "Each likelihood is described using the word likely and an explicit percentage."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "These percentage captions are unboxed business forecast annotations."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Each percentage and its meaning are directly readable as text."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The likelihoods are plain lines beneath headings, without Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -599,25 +395,9 @@
         "answer": "yes",
         "evidence": "The caption uses operating profit, the measure named in the headline."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The captions are attached to card figures and there are no chart marks."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every scenario name is short and displayed in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No card contains a horizontal bar."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows dollar-denominated financial cases rather than UK government statistics."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This financial forecast uses the same $m unit convention in title and values."
       },
       "label-contrast": {
         "answer": "yes",
@@ -638,10 +418,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Assumes introduces each set of bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists are inside a corporate scenario comparison."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -689,34 +465,6 @@
         "answer": "yes",
         "evidence": "Downside, Base case and Upside run left to right with rising profit and volume."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This set of scenario cards displays financial callouts without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a business forecast shown as three text cards."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The title belongs to a business scenario comparison."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "These are financial forecast panels, without ONS chart conventions."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Only the individual figures have measure captions under them."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The panels compare forecast figures and assumptions."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The display is a narrative financial forecast without IBCS reporting notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large black headline appears on white."
@@ -733,17 +481,9 @@
         "answer": "yes",
         "evidence": "Likely describes the assigned percentage's meaning."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The percentages are annotations in business cards, without GOV.UK status badges."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text directly tells readers the probability of each case."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The likelihoods use plain text and have no Carbon-style tag shape."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -761,25 +501,9 @@
         "answer": "yes",
         "evidence": "Caption and headline use the same operating profit wording."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "Each label describes a text callout inside a card."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Each case name is short and there is no long plotted category."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars sit next to the labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares dollar forecasts for a business."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The callouts repeat the business forecast headline's $m convention."
       },
       "label-contrast": {
         "answer": "yes",
@@ -800,10 +524,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list opens immediately beneath Assumes."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullets are financial forecast assumptions in business cards."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -851,34 +571,6 @@
         "answer": "yes",
         "evidence": "The volume assumption rises left to right from a 3% fall to growth of 2% and 5%."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The three values are text callouts in forecast panels."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a corporate scenario comparison without plotted statistics."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a financial forecast comparison."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide consists of 2028 business scenario cards."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The operating profit lines caption individual amounts. There is no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The visual describes forecasts and assumptions rather than software structure."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "These narrative forecast cards use no IBCS reporting notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold navy title contrasts against very light blue-gray."
@@ -895,17 +587,9 @@
         "answer": "yes",
         "evidence": "The labels describe likelihood explicitly with a percentage and likely."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The percentage text is a business annotation without GOV.UK status badge styling."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "25% likely and 50% likely convey the cases' odds in text."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The probabilities have no Carbon-style chip treatment."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -923,25 +607,9 @@
         "answer": "yes",
         "evidence": "The same phrase operating profit is used throughout the exhibit."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The descriptions caption text callouts without chart marks."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The full scenario names fit in short lines."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The metric appears as text with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This exhibit shows business forecasts in dollars."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The financial summary uses the dollar-million shorthand already present in the heading."
       },
       "label-contrast": {
         "answer": "yes",
@@ -963,10 +631,6 @@
         "answer": "yes",
         "evidence": "Assumes sits above the volume, price and cost lists."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The financial forecast lists do not use GOV.UK styling."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "All entries end in plain words without commas, semicolons or conjunctions."
@@ -980,5 +644,414 @@
         "evidence": "Dark navy assumption text stands against a pale panel fill."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+    "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+    "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+    "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+    "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+    "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b05133a9b5ccda1b1f74490e8ab02a647cab574908ea8972e96cfc06394de94a",
+      "freshHash": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:2ad514014d5f9882e5d03879f5bc2f40576138e3f77ba0bcd4be954055bbdf6e",
+      "freshHash": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "editorial": {
+      "judgedHash": "sha256:2e45e7255d07f54bb1e2dfaaa5f6573086ea2f3ad161786a83270dcb137a1760",
+      "freshHash": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:956b40ecd18abff26934b8006d87b8ab5cbda37ab5d2fe92cb3cbd0a73b3bbf9",
+      "freshHash": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:da10f83a91e4869145c41c0cbfbf50d8b51bc3989d1ac7233ef7b9ba1ab7f7ed",
+      "freshHash": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
+      "freshHash": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:37b6fa5b353581e5e3d872a3b4c59c9e29a7905549a932ff9221a25984e0a536",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a financial forecast in text panels."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Forecast cards present the three outcomes without a statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The title belongs to a business forecast card comparison."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The content shows business plan scenarios in panels."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no general-audience chart subtitle. Operating profit, 2028 labels the individual figures."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The panels contain profit forecasts, not software structure."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Equal narrative cards and assumption bullets form a financial forecast comparison without IBCS reporting notation."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The plain percentage annotations are forecast likelihoods rather than GOV.UK status badges."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The likelihoods are simple text under the case names, without Carbon-style chips."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The amounts and their captions are freestanding card text without plotted marks."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The three short scenario names are visible in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The cards show an operating profit forecast with dollar amounts."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a business scenario summary, with the same $m convention in its headline and figures."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These are corporate forecast assumptions in comparison panels."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide compares forecast outcomes in three text panels."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "This is a financial scenario exhibit with descriptive cards."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading titles a business forecast comparison."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The content is a company-style forecast with assumptions and amounts."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no chart subtitle. The repeated date is part of individual measure captions."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This exhibits business assumptions and profit, without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses narrative forecast cards with serif KPIs and assumption lists, without IBCS reporting notation."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "These are probability annotations on business panels, without GOV.UK badges."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The probability labels are unboxed text below names."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The captions belong to card metrics with no plotted chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Downside, Base case and Upside are short and fully visible."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows financial cases in dollar amounts."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The business forecast carries the same dollar-million notation in title and figures."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullets are narrative corporate forecast inputs."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The figures are forecast callouts in cards without a statistical plot."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline introduces a business forecast panel exhibit."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide compares planning cases rather than presenting ONS statistics."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading is for financial forecast cards."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The operating profit captions label the three amounts. No general statistical subtitle is present."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide depicts profit scenarios without a software diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The three narrative panels present projections without IBCS reporting notation."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The three probability captions are plain business-panel text without GOV.UK badge styling."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The percentages appear as a line of text in each box, without Carbon-style tag containers."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels are metric captions in cards without a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All scenario names fit easily at full length."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a business forecast in dollars."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The forecast summary consistently uses the same $m notation as its headline."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists sit inside financial scenario cards without GOV.UK styling."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a narrative card comparison of financial projections."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The three scenario values appear in text panels without a statistical plot."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading describes operating profit projections for a business."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This is a set of business forecast cards rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The date and measure are repeated under each amount, with no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains dollar forecasts with assumption lists."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This forecast is shown as narrative cards without IBCS reporting notation."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "These percentage captions are unboxed business forecast annotations."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The likelihoods are plain lines beneath headings, without Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The captions are attached to card figures and there are no chart marks."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every scenario name is short and displayed in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows dollar-denominated financial cases rather than UK government statistics."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This financial forecast uses the same $m unit convention in title and values."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists are inside a corporate scenario comparison."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "This set of scenario cards displays financial callouts without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a business forecast shown as three text cards."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The title belongs to a business scenario comparison."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "These are financial forecast panels, without ONS chart conventions."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Only the individual figures have measure captions under them."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The panels compare forecast figures and assumptions."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The display is a narrative financial forecast without IBCS reporting notation."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The percentages are annotations in business cards, without GOV.UK status badges."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The likelihoods use plain text and have no Carbon-style tag shape."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "Each label describes a text callout inside a card."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Each case name is short and there is no long plotted category."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares dollar forecasts for a business."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The callouts repeat the business forecast headline's $m convention."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullets are financial forecast assumptions in business cards."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The three values are text callouts in forecast panels."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a corporate scenario comparison without plotted statistics."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a financial forecast comparison."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide consists of 2028 business scenario cards."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The operating profit lines caption individual amounts. There is no chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The visual describes forecasts and assumptions rather than software structure."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "These narrative forecast cards use no IBCS reporting notation."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The percentage text is a business annotation without GOV.UK status badge styling."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The probabilities have no Carbon-style chip treatment."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The descriptions caption text callouts without chart marks."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The full scenario names fit in short lines."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This exhibit shows business forecasts in dollars."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The financial summary uses the dollar-million shorthand already present in the heading."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The financial forecast lists do not use GOV.UK styling."
+          }
+        }
+      }
+    }
+  ]
 }

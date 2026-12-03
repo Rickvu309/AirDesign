@@ -1,0 +1,306 @@
+import assert from "node:assert/strict"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import os from "node:os"
+import path from "node:path"
+
+import { answerIssues, templatedEvidence } from "../packages/taste/src/testing/verdict-evidence.ts"
+import { pngHash, recordAnswers, renameModel, writeJson } from "./judge-record.mjs"
+import { imageOf, requested, sheetName } from "./judge-sheet.mjs"
+
+const root = mkdtempSync(path.join(os.tmpdir(), "judge-record-test-"))
+process.on("exit", () => rmSync(root, { recursive: true, force: true }))
+const judgeFolder = path.join(root, "judges")
+const answerFile = path.join(judgeFolder, "answers.json")
+const verdicts = path.join(root, "verdicts")
+const stored = (relative) => JSON.parse(readFileSync(path.join(verdicts, relative), "utf8"))
+const freezeFixture = (sheets) => {
+  const images = {}
+  const imageHashes = {}
+  mkdirSync(path.join(judgeFolder, "images"), { recursive: true })
+  for (const sheet of sheets)
+    for (const [style] of requested(sheet, sheet.asks)) {
+      const image = imageOf(sheet, style)
+      images[image] = sheetName(sheet)
+      const file = path.join(judgeFolder, "images", image)
+      writeFileSync(file, image)
+      imageHashes[image] = pngHash(file)
+    }
+  writeJson(path.join(judgeFolder, "images.json"), images)
+  writeJson(path.join(judgeFolder, "manifest.json"), { sheets, imageHashes })
+}
+
+const cycle = {
+  block: "cycle",
+  format: "wide",
+  styles: ["standard"],
+  definition: "sha256:cycle",
+  checklist: "sha256:cycle-rules",
+  rules: [
+    { id: "cycle.key", rule: "If steps differ in colour, does a key say why?" },
+    { id: "cycle.order", rule: "Do the steps run clockwise?" },
+  ],
+}
+const filedBy = (model, vendor, answer) =>
+  writeJson(path.join(verdicts, "cycle", `${model}.json`), {
+    block: "cycle",
+    definition: cycle.definition,
+    checklist: cycle.checklist,
+    judge: { vendor, model },
+    date: "2026-12-03",
+    answers: { standard: { "cycle.key": { answer, evidence: `${model} saw the blue hub named Growth flywheel.` } } },
+  })
+freezeFixture([cycle])
+mkdirSync(path.join(verdicts, "cycle"), { recursive: true })
+filedBy("gemini", "google", "yes")
+const settle = () => {
+  writeJson(answerFile, {
+    "cycle-standard.png": {
+      "cycle.key": { answer: "yes", evidence: "Steps share one grey fill; only the named hub is blue." },
+    },
+  })
+  return recordAnswers({
+    folder: judgeFolder,
+    answersFile: answerFile,
+    vendor: "anthropic",
+    model: "opus",
+    verdictsDir: verdicts,
+    answerIssues,
+    decides: { rule: "cycle.key", reason: "The hub names itself; steps and arcs are uniform." },
+    currentSheet: () => cycle,
+  })
+}
+assert.throws(
+  settle,
+  /cycle-standard\.png: cycle\.key: the recorded judges do not disagree, so there is no split to settle/,
+)
+filedBy("sonnet", "anthropic", "no")
+settle()
+const settled = stored("cycle/opus.json")
+assert.deepEqual(Object.keys(settled.answers.standard), ["cycle.key"])
+assert.deepEqual(settled.decisions, {
+  "cycle.key": {
+    decidedBy: "majority",
+    judges: ["gemini", "sonnet", "opus"],
+    reason: "The hub names itself; steps and arcs are uniform.",
+  },
+})
+
+filedBy("codex", "openai", "n/a")
+const retiring = (sheet, filed, date) => ({
+  filed: filed.map((entry) =>
+    entry.verdict.judge.model === "codex"
+      ? {
+          ...entry,
+          verdict: { ...entry.verdict, answers: { standard: {} }, history: [{ date, answers: entry.verdict.answers }] },
+        }
+      : entry,
+  ),
+  log: filed
+    .filter(({ verdict }) => verdict.judge.model === "codex")
+    .map(({ file }) => ({
+      file,
+      judge: "codex",
+      style: "standard",
+      rule: "cycle.key",
+      reasons: ["applicable-na"],
+      settledBy: ["gemini", "sonnet"],
+    })),
+})
+writeJson(answerFile, {
+  "cycle-standard.png": {
+    "cycle.key": { answer: "yes", evidence: "Steps share one grey fill; only the named hub is blue." },
+    "cycle.order": { answer: "yes", evidence: "Arrows run clockwise from Choice widens." },
+  },
+})
+const geminiRecorded = recordAnswers({
+  folder: judgeFolder,
+  answersFile: answerFile,
+  vendor: "google",
+  model: "gemini-4-hydrogen-high",
+  verdictsDir: verdicts,
+  answerIssues,
+  retireSettled: retiring,
+  currentSheet: () => cycle,
+})
+assert.deepEqual(geminiRecorded.retired, [
+  {
+    file: "cycle/codex.json",
+    judge: "codex",
+    style: "standard",
+    rule: "cycle.key",
+    reasons: ["applicable-na"],
+    settledBy: ["gemini", "sonnet"],
+  },
+])
+assert.deepEqual(stored("cycle/codex.json").answers, { standard: {} })
+assert.equal(stored("cycle/codex.json").history[0].answers.standard["cycle.key"].answer, "n/a")
+
+const executed = {
+  block: "column",
+  variant: "grouped",
+  definition: "sha256:column",
+  checklist: "sha256:column-rules",
+  judge: { vendor: "google", model: "gemini-4-hydrogen" },
+  date: "2026-12-03",
+  answers: { neutral: { "column.rule": { answer: "yes", evidence: "Four quarters, two columns each." } } },
+}
+mkdirSync(path.join(verdicts, "column"), { recursive: true })
+writeJson(path.join(verdicts, "column", "gemini-4-hydrogen--grouped.json"), executed)
+const rename = (extra = {}) =>
+  renameModel({
+    verdictsDir: verdicts,
+    block: "column",
+    from: "gemini-4-hydrogen",
+    to: "gemini-4-hydrogen-high",
+    reason: "executed model id",
+    date: "2026-12-04",
+    ...extra,
+  })
+assert.throws(() => rename({ reason: " " }), /reason/)
+assert.deepEqual(rename(), [
+  { from: "column/gemini-4-hydrogen--grouped.json", to: "column/gemini-4-hydrogen-high--grouped.json" },
+])
+assert.equal(existsSync(path.join(verdicts, "column", "gemini-4-hydrogen--grouped.json")), false)
+const renamed = stored("column/gemini-4-hydrogen-high--grouped.json")
+assert.deepEqual(renamed.judge, { vendor: "google", model: "gemini-4-hydrogen-high" })
+assert.deepEqual(renamed.answers, executed.answers)
+assert.equal(renamed.date, executed.date)
+assert.deepEqual(renamed.history.at(-1), {
+  definition: executed.definition,
+  checklist: executed.checklist,
+  date: "2026-12-04",
+  answers: {},
+  renamed: { from: "gemini-4-hydrogen", to: "gemini-4-hydrogen-high", reason: "executed model id" },
+})
+writeJson(path.join(verdicts, "column", "gemini-4-hydrogen--grouped.json"), executed)
+assert.throws(rename, /already holds/)
+assert.throws(() => rename({ block: "box-plot" }), /no verdict from gemini-4-hydrogen/)
+
+const pair = {
+  block: "pie",
+  format: "wide",
+  styles: ["clinical", "midnight"],
+  definition: "sha256:pie",
+  checklist: "sha256:pie-rules",
+  rules: [{ id: "pie.share", rule: "Does each share label keep its contrast against the slice fill?" }],
+}
+freezeFixture([pair])
+const shares = (clinical, midnight) => {
+  writeJson(answerFile, {
+    "pie-clinical.png": { "pie.share": { answer: "yes", evidence: clinical } },
+    "pie-midnight.png": { "pie.share": { answer: "yes", evidence: midnight } },
+  })
+  return {
+    folder: judgeFolder,
+    answersFile: answerFile,
+    vendor: "anthropic",
+    model: "templater",
+    verdictsDir: verdicts,
+    answerIssues,
+    templatedEvidence,
+    currentSheet: () => pair,
+  }
+}
+const templated = recordAnswers({
+  ...shares("Navy 46% and 31% sit inside their slices.", "White 46% and 31% sit inside their slices."),
+  dryRun: true,
+})
+assert.deepEqual(
+  templated.faults.map(({ image, issues }) => [image, issues]),
+  [
+    ["pie-clinical.png", ["templated-evidence"]],
+    ["pie-midnight.png", ["templated-evidence"]],
+  ],
+)
+assert.throws(
+  () =>
+    recordAnswers(shares("Navy 46% and 31% sit inside their slices.", "White 46% and 31% sit inside their slices.")),
+  /templated-evidence/,
+)
+assert.equal(existsSync(path.join(verdicts, "pie")), false)
+recordAnswers(
+  shares("Navy 46% and 31% sit inside their slices.", "The 23% slice carries its label outside on a leader."),
+)
+
+const { PNG } = await import("pngjs")
+const page = (mark) => {
+  const png = new PNG({ width: 100, height: 60 })
+  png.data.fill(255)
+  for (const [x, y, value] of mark) png.data.fill(value, (y * 100 + x) * 4, (y * 100 + x) * 4 + 3)
+  return PNG.sync.write(png)
+}
+const bound = page([[10, 10, 24]])
+const softened = page([
+  [10, 10, 24],
+  [11, 10, 250],
+])
+const reworded = page(Array.from({ length: 40 }, (_, at) => [20 + at, 30, 24]))
+const fresh = path.join(root, "fresh")
+mkdirSync(path.join(fresh, "state", "images"), { recursive: true })
+const moved = {
+  block: "gauge",
+  format: "wide",
+  styles: ["clinical"],
+  definition: "sha256:today",
+  checklist: "sha256:gauge-rules",
+  rules: [
+    { id: "gauge.rule", rule: "Is the band legible against its fill?" },
+    { id: "gauge.gone", rule: "Was this rule dropped?" },
+  ],
+}
+const today = { ...moved, rules: [moved.rules[0]] }
+writeFileSync(path.join(fresh, "state", "images", "gauge-clinical.png"), bound)
+mkdirSync(path.join(verdicts, "gauge"), { recursive: true })
+writeJson(path.join(verdicts, "gauge", "carried.json"), {
+  block: "gauge",
+  definition: today.definition,
+  checklist: today.checklist,
+  judge: { vendor: "openai", model: "carried" },
+  date: "2026-12-03",
+  images: { clinical: pngHash(path.join(fresh, "state", "images", "gauge-clinical.png")) },
+  answers: { clinical: { "gauge.rule": { answer: "yes", evidence: "Dark band text on a pale fill." } } },
+})
+const judgedOn = (png) => {
+  rmSync(judgeFolder, { recursive: true, force: true })
+  freezeFixture([{ ...moved, definition: "sha256:before" }])
+  writeFileSync(path.join(judgeFolder, "images", "gauge-clinical.png"), png)
+  const manifest = JSON.parse(readFileSync(path.join(judgeFolder, "manifest.json"), "utf8"))
+  manifest.imageHashes["gauge-clinical.png"] = pngHash(path.join(judgeFolder, "images", "gauge-clinical.png"))
+  writeJson(path.join(judgeFolder, "manifest.json"), manifest)
+  writeJson(answerFile, {
+    "gauge-clinical.png": {
+      "gauge.rule": { answer: "yes", evidence: "The band label reads clearly on its fill." },
+      "gauge.gone": { answer: "yes", evidence: "An answer to a rule that left the checklist." },
+    },
+  })
+  return () =>
+    recordAnswers({
+      folder: judgeFolder,
+      answersFile: answerFile,
+      vendor: "anthropic",
+      model: "remapped",
+      verdictsDir: verdicts,
+      answerIssues,
+      currentSheet: () => today,
+      freshRoot: fresh,
+      tolerance: { channelDelta: 8, maxPercent: 0.1 },
+    })
+}
+const boundHash = pngHash(path.join(fresh, "state", "images", "gauge-clinical.png"))
+const identical = judgedOn(bound)()
+assert.deepEqual(identical.skipped, [
+  { image: "gauge-clinical.png", rule: "gauge.gone", why: "the rule left the checklist" },
+])
+assert.deepEqual(stored("gauge/remapped.json").images, { clinical: boundHash })
+assert.equal(stored("gauge/remapped.json").imageDiffs, undefined)
+rmSync(path.join(verdicts, "gauge", "remapped.json"))
+judgedOn(softened)()
+const diff = stored("gauge/remapped.json").imageDiffs.clinical
+assert.equal(diff.freshHash, boundHash)
+assert.notEqual(diff.judgedHash, boundHash)
+assert.equal(diff.channelDelta, 8)
+assert.equal(diff.percentOverDelta, 0)
+assert.deepEqual(stored("gauge/remapped.json").images, { clinical: boundHash })
+rmSync(path.join(verdicts, "gauge", "remapped.json"))
+assert.throws(judgedOn(reworded), /gauge-clinical\.png changed beyond the pixel tolerance since it was judged/)
+assert.equal(existsSync(path.join(verdicts, "gauge", "remapped.json")), false)

@@ -1,7 +1,7 @@
 {
   "block": "causal-loop",
   "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
-  "checklist": "sha256:71d22990a1b846ea49de2c0782dc10c986f734a2f356c11aa323da4b58e3ce5c",
+  "checklist": "sha256:619fa0adf849b47c98fc89152197e97d93140b0c9dcd9387e900bd40db6d6e25",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Five variables and two labelled loops tell one backlog story, within nine and three."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Centred title 'Why a service backlog can feed itself'."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Conceptual loop diagram, not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and no statistical measure."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate title on white, far above 4.5:1."
@@ -81,17 +53,9 @@
         "answer": "n/a",
         "evidence": "No status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK status tags."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "No tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -109,21 +73,9 @@
         "answer": "yes",
         "evidence": "Plain terms such as 'Staffed hours' and 'Requests waiting' used once each."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names; longest is 'Hours on calls'."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (labels are sans serif anyway)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -163,34 +115,6 @@
         "answer": "yes",
         "evidence": "Five variables, two loops, one feedback story."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title 'Why a service backlog can feed itself' centred above the diagram."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle or statistical measure."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on white."
@@ -207,17 +131,9 @@
         "answer": "n/a",
         "evidence": "No status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK tags."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "No tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -235,21 +151,9 @@
         "answer": "yes",
         "evidence": "Plain terms used consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (labels are sans serif)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -289,34 +193,6 @@
         "answer": "yes",
         "evidence": "Five variables, two loops."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title 'Why a service backlog can feed itself' on cream."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on cream."
@@ -333,17 +209,9 @@
         "answer": "n/a",
         "evidence": "No status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK tags."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "No tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -361,21 +229,9 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (labels are sans serif)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -415,34 +271,6 @@
         "answer": "yes",
         "evidence": "Five variables, two loops."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White title 'Why a service backlog can feed itself' on dark navy."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy, above 15:1."
@@ -459,17 +287,9 @@
         "answer": "n/a",
         "evidence": "No status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK tags."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "No tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -487,21 +307,9 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (labels are sans serif)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -541,34 +349,6 @@
         "answer": "yes",
         "evidence": "Five variables, two loops."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title 'Why a service backlog can feed itself'."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white."
@@ -585,17 +365,9 @@
         "answer": "n/a",
         "evidence": "No status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK tags."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "No tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -613,21 +385,9 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (labels are sans serif)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -667,34 +427,6 @@
         "answer": "yes",
         "evidence": "Five variables, two loops."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title 'Why a service backlog can feed itself'."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on near-white."
@@ -711,17 +443,9 @@
         "answer": "n/a",
         "evidence": "No status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK tags."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "No tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -739,21 +463,9 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (labels are sans serif)."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -764,5 +476,366 @@
         "evidence": "Slate-blue key text on near-white is about 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:412317ff2dc815b890b3b174dc16fc74d32a08889f3009aa67cd6047ea1cad0d",
+    "consulting": "sha256:5b6a5a6393add928c9715fc34072782a95202f6375a09a7cd88e96a2a8baa992",
+    "editorial": "sha256:0343c3b49cb97e7d0c9eb200d9eba35418bed1352b53ad090bef7606cb0d60de",
+    "midnight": "sha256:fd74760454b0766449c7df041e70769d4fb620666f81597d145b7dd07e632af3",
+    "neutral": "sha256:10789c277275ccad8dbfcc82f6002befa2460f3fad467f0fc939020c19f7b19b",
+    "technical": "sha256:a9ed1a519bbbb385263a79067a9c2b0686a67fae35d2cf364692a6b517490a92"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:412317ff2dc815b890b3b174dc16fc74d32a08889f3009aa67cd6047ea1cad0d",
+      "freshHash": "sha256:412317ff2dc815b890b3b174dc16fc74d32a08889f3009aa67cd6047ea1cad0d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5b6a5a6393add928c9715fc34072782a95202f6375a09a7cd88e96a2a8baa992",
+      "freshHash": "sha256:5b6a5a6393add928c9715fc34072782a95202f6375a09a7cd88e96a2a8baa992",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0343c3b49cb97e7d0c9eb200d9eba35418bed1352b53ad090bef7606cb0d60de",
+      "freshHash": "sha256:0343c3b49cb97e7d0c9eb200d9eba35418bed1352b53ad090bef7606cb0d60de",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:fd74760454b0766449c7df041e70769d4fb620666f81597d145b7dd07e632af3",
+      "freshHash": "sha256:fd74760454b0766449c7df041e70769d4fb620666f81597d145b7dd07e632af3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:10789c277275ccad8dbfcc82f6002befa2460f3fad467f0fc939020c19f7b19b",
+      "freshHash": "sha256:10789c277275ccad8dbfcc82f6002befa2460f3fad467f0fc939020c19f7b19b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:a9ed1a519bbbb385263a79067a9c2b0686a67fae35d2cf364692a6b517490a92",
+      "freshHash": "sha256:a9ed1a519bbbb385263a79067a9c2b0686a67fae35d2cf364692a6b517490a92",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
+      "checklist": "sha256:71d22990a1b846ea49de2c0782dc10c986f734a2f356c11aa323da4b58e3ce5c",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Centred title 'Why a service backlog can feed itself'."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Conceptual loop diagram, not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and no statistical measure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK status tags."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names; longest is 'Hours on calls'."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (labels are sans serif anyway)."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title 'Why a service backlog can feed itself' centred above the diagram."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle or statistical measure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK tags."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (labels are sans serif)."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title 'Why a service backlog can feed itself' on cream."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK tags."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (labels are sans serif)."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White title 'Why a service backlog can feed itself' on dark navy."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK tags."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (labels are sans serif)."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black title 'Why a service backlog can feed itself'."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK tags."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (labels are sans serif)."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title 'Why a service backlog can feed itself'."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK tags."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (labels are sans serif)."
+          }
+        }
+      }
+    }
+  ]
 }

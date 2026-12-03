@@ -75,6 +75,7 @@
     {
       "id": "scorecard-shading-not-the-message",
       "rule": "Where a row band or cell is shaded, does the shading only separate rows or mark a group, never carry a message of its own?",
+      "when": "shaded rows or cells",
       "source": {
         "id": "AF-T",
         "section": "Layout / Shading: \"If you need to use shading you must not use it as the only way to communicate a message.\""
@@ -102,6 +103,7 @@
     {
       "id": "scorecard-grouped-items",
       "rule": "When the block carries more than about ten items, are they split into named groups with a band or heading at the left?",
+      "when": "more than ten items",
       "source": {
         "id": "REF-BCG-ICELAND-HCS-2011",
         "section": "Printed slide 45, 30 measures in 8 named group bands. Measured in the 2 references that carry more than ten items (30 and 11); the other three carry 3 to 9 and are ungrouped."

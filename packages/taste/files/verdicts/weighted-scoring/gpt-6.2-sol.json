@@ -1,7 +1,7 @@
 {
   "block": "weighted-scoring",
   "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
-  "checklist": "sha256:cb58943d84d0066a3f4d93091cd958aa73eaa99c3ca6151f41f7a920e39a78a6",
+  "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,53 +49,17 @@
         "answer": "n/a",
         "evidence": "The scale note has no parallel names for criteria or options."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every header and option label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All criterion and option labels fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context appears."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The criteria and option names use full words."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text sits on white or light grey."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration context appears."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table context appears."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The weighted table is not presented as a UK government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimals less than one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and padding separate filled data rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No criterion score is missing."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -113,17 +77,9 @@
         "answer": "yes",
         "evidence": "Chosen and Current name clear statuses."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK status tag context appears."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Both tags say their status in words."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tag group is indicated."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -132,30 +88,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on blue and dark on light grey distinguish the letters."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars appear."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No plotted columns appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All displayed scores are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There are no long numbers or IBCS marks."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -203,53 +135,17 @@
         "answer": "n/a",
         "evidence": "No prose repeats the table labels for comparison."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The weight, criterion and option labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Ease of delivery fits in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bar-category labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context is visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented shorthand is used in the headings."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text is clear on white and pale grey."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration table is identified."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS table context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The entries use whole numbers."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Guides and spacing divide four consecutive option rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Every option has all scores."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -267,17 +163,9 @@
         "answer": "yes",
         "evidence": "Chosen and Current state selection and baseline status."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The tags have no GOV.UK context."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Status can be read from both captions."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tag group appears."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -286,30 +174,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White letters on vivid blue and dark letters on grey are clear."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical bars appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variances are plotted."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no negative figures."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No long numbers occur."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -357,53 +221,17 @@
         "answer": "n/a",
         "evidence": "The note defines scale and does not repeat the labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every table label and tag is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The full criterion names fit their columns."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The names and headers are written in full."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black and brown-grey text sit on light cream."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The slide gives no UK government demonstration context."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table context appears."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The table is not presented as a UK government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No sub-one decimals are displayed."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Four populated rows are separated by fine rules."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All rating cells are populated."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -421,17 +249,9 @@
         "answer": "yes",
         "evidence": "Both badge words describe the option's status."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK status tag context appears."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Chosen and Current are explicit in text."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tag group appears."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -440,30 +260,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on rust and dark on beige are distinct."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no plotted vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart is shown."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All printed scores are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No long figures are shown."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -511,53 +307,17 @@
         "answer": "n/a",
         "evidence": "The scale note supplies no other label wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All row and heading text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All names fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The headings use complete words."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White and light slate text stand out on navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration context."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS table context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration context appears."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Padded rows and dividers separate the four options."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No criterion value is absent."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -575,17 +335,9 @@
         "answer": "yes",
         "evidence": "Chosen and Current describe statuses."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK status context is shown."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The texts name the statuses regardless of pill shade."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon tag group is visible."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -594,30 +346,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark on blue and white on deeper slate are clear."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no line-chart points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All scores are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only short scores and weights appear."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -665,53 +393,17 @@
         "answer": "n/a",
         "evidence": "No separate prose repeats the headings or names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All tags and table labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The full labels fit the layout."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit has no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "UK government chart context is absent."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The headers and tags have no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels contrast against white and light grey."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration is identified."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS table context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration context appears."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The scores have no decimal places."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and padding separate continuous populated rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All option-criterion combinations have values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -729,17 +421,9 @@
         "answer": "yes",
         "evidence": "The two labels state descriptive option statuses."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK style context is visible."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The labels distinguish statuses without fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The two row badges have no Carbon group context."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -748,30 +432,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on blue and dark on pale grey give strong separation."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical bars appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series is present."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The scores and totals are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No long numbers are printed."
       },
       "value-label-contrast": {
         "answer": "n/a",
@@ -819,53 +479,17 @@
         "answer": "n/a",
         "evidence": "The scale note does not repeat entity names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every caption and header is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All criterion text fits in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bar labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context appears."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Option and criterion names are written out."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy and dark slate type sit on pale grey."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration table is identified."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table context appears."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The slide gives no UK government demonstration context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The printed scores are integers."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine separators and padding divide four filled rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No score is missing."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -883,17 +507,9 @@
         "answer": "yes",
         "evidence": "Chosen and Current state selection and baseline."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK status-tag context."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Both tags explicitly name their status."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "There is no Carbon tag group context."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -903,34 +519,491 @@
         "answer": "yes",
         "evidence": "White on dark blue and dark on pale grey contrast."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical bar marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All amounts are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The ratings have only two digits."
-      },
       "value-label-contrast": {
         "answer": "n/a",
         "evidence": "There are no plotted marks with value labels."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+    "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+    "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+    "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+    "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+    "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:15031156950ecd159ed095606265cf66aa119ade47bf501b28e383a06284bff2",
+      "freshHash": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:edf0f66b4c280bd90de30222cbb14a02d7c6553b9bd2fe2bed5c851df13c097c",
+      "freshHash": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "editorial": {
+      "judgedHash": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+      "freshHash": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:a7f04d5b833afa1b54508c6fddd70c371495f099e04686dd1c3d8d99bb7890ad",
+      "freshHash": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+      "freshHash": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359",
+      "freshHash": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:cb58943d84d0066a3f4d93091cd958aa73eaa99c3ca6151f41f7a920e39a78a6",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every header and option label is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All criterion and option labels fit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context appears."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The criteria and option names use full words."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration context appears."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table context appears."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The weighted table is not presented as a UK government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimals less than one."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No criterion score is missing."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK status tag context appears."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tag group is indicated."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars appear."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No plotted columns appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All displayed scores are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There are no long numbers or IBCS marks."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The weight, criterion and option labels run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Ease of delivery fits in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context is visible."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented shorthand is used in the headings."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration table is identified."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS table context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The entries use whole numbers."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Every option has all scores."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The tags have no GOV.UK context."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tag group appears."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical bars appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variances are plotted."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative figures."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No long numbers occur."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every table label and tag is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The full criterion names fit their columns."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The names and headers are written in full."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The slide gives no UK government demonstration context."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table context appears."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The table is not presented as a UK government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No sub-one decimals are displayed."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All rating cells are populated."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK status tag context appears."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tag group appears."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no plotted vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is shown."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All printed scores are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No long figures are shown."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All row and heading text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All names fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The headings use complete words."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration context."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS table context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration context appears."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No criterion value is absent."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK status context is shown."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon tag group is visible."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no line-chart points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All scores are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only short scores and weights appear."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All tags and table labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The full labels fit the layout."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "UK government chart context is absent."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The headers and tags have no abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration is identified."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS table context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration context appears."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The scores have no decimal places."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All option-criterion combinations have values."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK style context is visible."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The two row badges have no Carbon group context."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical bars appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series is present."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The scores and totals are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No long numbers are printed."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every caption and header is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All criterion text fits in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context appears."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Option and criterion names are written out."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration table is identified."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table context appears."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The slide gives no UK government demonstration context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The printed scores are integers."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No score is missing."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no GOV.UK status-tag context."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "There is no Carbon tag group context."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical bar marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All amounts are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The ratings have only two digits."
+          }
+        }
+      }
+    }
+  ]
 }

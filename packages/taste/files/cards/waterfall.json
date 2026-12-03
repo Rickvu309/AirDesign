@@ -70,6 +70,7 @@
     {
       "id": "wf-subtotals",
       "rule": "Are subtotals, where shown, drawn from zero in the same style as the totals?",
+      "when": "subtotal bars",
       "source": {
         "id": "IBCS",
         "section": "EX 1.1 Use appropriate chart types / Vertical waterfall charts"
@@ -88,6 +89,7 @@
     {
       "id": "wf-variance-colour",
       "rule": "In an IBCS variance waterfall, are good changes green, bad changes red, and base and total bars neutral?",
+      "when": "a variance comparison against a plan or prior period",
       "source": {
         "id": "IBCS",
         "section": "UN 4.1 Unify scenario analyses / Absolute and relative variances"

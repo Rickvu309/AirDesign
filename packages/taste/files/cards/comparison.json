@@ -97,6 +97,7 @@
       "id": "comparison-versus-order",
       "variants": ["versus"],
       "rule": "In the versus variant, does the current or baseline state sit left of the proposed state, with both headings naming their state?",
+      "when": "a current and a proposed state",
       "source": {
         "id": "REF-BCG-NYCHA",
         "section": "Printed slide 33, current state left and recommended future state right. Also seen in the McKinsey WMATA slide. Left-to-right reading as time order."

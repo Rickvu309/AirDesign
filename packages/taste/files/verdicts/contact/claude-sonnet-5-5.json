@@ -1,7 +1,7 @@
 {
   "block": "contact",
   "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
-  "checklist": "sha256:403decf9c76ebd35355508e10dd61a43a4d0bdc803c3c2394f8a2e18f51c6ac3",
+  "checklist": "sha256:29ef8706dadec379656bc5ce49883188240db349898b0ad53dee8ae10c293772",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "Three evenly spaced columns, each with an equal circle and four text lines."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not applicable: this is three people's contacts, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not applicable: no finding-led chart or exhibit appears."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not applicable: there is no ONS-style chart or headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not applicable: no chart title exists to order."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Not applicable: no statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not applicable: nothing on the slide is a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not applicable: no IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate names and blue-grey roles read clearly on white."
@@ -73,25 +45,9 @@
         "answer": "yes",
         "evidence": "No exhibit terms to conflict; roles such as 'Operations lead' are plain words."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart labels, and all text on the slide is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Not applicable: there are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Not applicable: no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a government chart; the text is sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only name initials in avatars; no invented technical abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -123,34 +79,6 @@
         "answer": "yes",
         "evidence": "Identical circle sizes, column pitch and parts across the row."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Cannot apply: the slide holds contact entries, not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no chart whose finding a headline would state."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no chart headline to count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cannot apply: the slide has no chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no subtitle and no statistics."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no financial exhibit or measures."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy and mid-grey text on white are clearly readable."
@@ -163,25 +91,9 @@
         "answer": "yes",
         "evidence": "Role labels are everyday words and there is no exhibit text to differ from."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All names, roles and contact lines run horizontally; no chart."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Cannot apply: no category axis."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Cannot apply: no bar chart."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Cannot apply to a government chart; type shown is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "MC, SO, LB are plain initials of the named people."
       },
       "label-contrast": {
         "answer": "yes",
@@ -213,34 +125,6 @@
         "answer": "yes",
         "evidence": "The three entries are the same size with circle, name, role, phone and email."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart here, so a chart title is not called for."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No exhibit with a visible finding on this contact slide."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline is present."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No title on a chart to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle on the slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram to scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No reporting exhibit; only people and contacts."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black names and brown-grey roles stand out well on cream."
@@ -253,25 +137,9 @@
         "answer": "yes",
         "evidence": "'Engagement partner' and the lead roles are plain; nothing else names them differently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No chart, and every line of text is level."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart category names exist."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars with side labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and the lettering is sans."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Nothing is abbreviated beyond avatar initials."
       },
       "label-contrast": {
         "answer": "yes",
@@ -303,34 +171,6 @@
         "answer": "yes",
         "evidence": "Three equal columns with same disc diameter and same four lines."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not relevant: the navy slide contains no statistical graphic."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not relevant: no chart finding to headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not relevant: no headline on the slide."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not relevant: there is no title text."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Not relevant: no data, measure or period shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not relevant: no system diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not relevant: no financial chart."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White names and light blue-grey roles are clear on dark navy."
@@ -343,25 +183,9 @@
         "answer": "yes",
         "evidence": "Roles are plain English with no exhibit wording to mismatch."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Text is all horizontal and there are no chart labels."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No categories to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bar exhibit on the slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "No government chart; the face is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical abbreviations, only MC, SO and LB initials."
       },
       "label-contrast": {
         "answer": "yes",
@@ -393,34 +217,6 @@
         "answer": "yes",
         "evidence": "Columns match in width, avatar size and content."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Inapplicable: only contact details, no data chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Inapplicable: no finding-led exhibit."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Inapplicable: no chart headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Inapplicable: no title to assess."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Inapplicable: no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Inapplicable: no C4 view."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Inapplicable: no financial figures."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black and medium-grey text on pure white is easy to read."
@@ -433,25 +229,9 @@
         "answer": "yes",
         "evidence": "Job titles are plain and not duplicated in other terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Nothing is rotated; there is no chart."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category labels, as there is no chart."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars on the slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout and not a government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only personal initials; no new technical short forms."
       },
       "label-contrast": {
         "answer": "yes",
@@ -483,34 +263,6 @@
         "answer": "yes",
         "evidence": "Three same-sized entries evenly placed with identical parts."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart on this slide for a title to identify."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart, so no finding for a headline to report."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No statistical headline whose words could be counted."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No heading is shown, and none belongs to a chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No measure or coverage to subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 boxes or relationships drawn."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No unit, measure or scenario exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy names and slate roles are distinct on the blue-white ground."
@@ -523,30 +275,351 @@
         "answer": "yes",
         "evidence": "Roles use plain words; no exhibit to contradict."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All lettering is horizontal and none is a chart label."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category names present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars or category column."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Grotesk sans type; no government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation beyond the three sets of initials."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate initials on pale grey-blue discs and navy contact text read clearly."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+    "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+    "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+    "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+    "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+    "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+      "freshHash": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+      "freshHash": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+      "freshHash": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+      "freshHash": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+      "freshHash": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+      "freshHash": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:403decf9c76ebd35355508e10dd61a43a4d0bdc803c3c2394f8a2e18f51c6ac3",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not applicable: this is three people's contacts, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not applicable: no finding-led chart or exhibit appears."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not applicable: there is no ONS-style chart or headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not applicable: no chart title exists to order."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Not applicable: no statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not applicable: nothing on the slide is a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not applicable: no IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart labels, and all text on the slide is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Not applicable: there are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a government chart; the text is sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only name initials in avatars; no invented technical abbreviation."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Cannot apply: the slide holds contact entries, not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cannot apply: no chart whose finding a headline would state."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Cannot apply: no chart headline to count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Cannot apply: the slide has no chart title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Cannot apply: no subtitle and no statistics."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Cannot apply: no architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Cannot apply: no financial exhibit or measures."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All names, roles and contact lines run horizontally; no chart."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Cannot apply: no category axis."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Cannot apply to a government chart; type shown is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "MC, SO, LB are plain initials of the named people."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart here, so a chart title is not called for."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No exhibit with a visible finding on this contact slide."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style headline is present."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No title on a chart to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle on the slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram to scope."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No reporting exhibit; only people and contacts."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No chart, and every line of text is level."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart category names exist."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart, and the lettering is sans."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Nothing is abbreviated beyond avatar initials."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not relevant: the navy slide contains no statistical graphic."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not relevant: no chart finding to headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not relevant: no headline on the slide."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not relevant: there is no title text."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Not relevant: no data, measure or period shown."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not relevant: no system diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not relevant: no financial chart."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Text is all horizontal and there are no chart labels."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No categories to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "No government chart; the face is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical abbreviations, only MC, SO and LB initials."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Inapplicable: only contact details, no data chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Inapplicable: no finding-led exhibit."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Inapplicable: no chart headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Inapplicable: no title to assess."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Inapplicable: no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Inapplicable: no C4 view."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Inapplicable: no financial figures."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Nothing is rotated; there is no chart."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category labels, as there is no chart."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout and not a government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only personal initials; no new technical short forms."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart on this slide for a title to identify."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart, so no finding for a headline to report."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No statistical headline whose words could be counted."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No heading is shown, and none belongs to a chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No measure or coverage to subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 boxes or relationships drawn."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No unit, measure or scenario exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All lettering is horizontal and none is a chart label."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category names present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Grotesk sans type; no government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation beyond the three sets of initials."
+          }
+        }
+      }
+    }
+  ]
 }

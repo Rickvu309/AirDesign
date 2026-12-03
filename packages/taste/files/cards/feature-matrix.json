@@ -87,6 +87,7 @@
     {
       "id": "fm-feature-groups",
       "rule": "When the block holds more than ten features, are they grouped under named headings or a type column?",
+      "when": "more than ten features",
       "source": {
         "id": "REF-KPMG-FSTC-INTL-2023",
         "section": "Slide 18, 17 elements in three named groups. Observed in 3 of 4 references: Strategy& (11 rows under one group band), KPMG (17 in three), McKinsey (20 under a Type column, SOP then MTP); BCG's 12 rows are ungrouped."

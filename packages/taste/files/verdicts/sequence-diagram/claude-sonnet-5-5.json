@@ -1,7 +1,7 @@
 {
   "block": "sequence-diagram",
   "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
-  "checklist": "sha256:8fda68eba6f473e31fc86b04394cfbe4c957b45578ceb66f75228fd07e12d356",
+  "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,21 +41,9 @@
         "answer": "yes",
         "evidence": "Terms such as 'receipt' and 'payment cleared' match the title wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names; longest is 'Card service'."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif face."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -65,65 +53,9 @@
         "answer": "yes",
         "evidence": "Dark slate text on white."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'The portal emails the receipt once payment clears' top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the outcome that the diagram traces."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is 8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the actor and action, 'The portal emails the receipt'."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart; subtitle just names the interaction."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every participant head has a visible bold name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4; all heads share one shape."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4; heads share one fill."
       },
       "node-contrast": {
         "answer": "yes",
@@ -133,10 +65,6 @@
         "answer": "yes",
         "evidence": "Key explains arrow notation that direct labels cannot name; it is one short row."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacked chart."
@@ -144,10 +72,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key row sits free with no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each of the three entries stays on one line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -191,21 +115,9 @@
         "answer": "yes",
         "evidence": "Wording matches the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text only."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -215,65 +127,9 @@
         "answer": "yes",
         "evidence": "Black text on white."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Large dark title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States the outcome the diagram shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the portal emailing the receipt."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Resident, Portal and Card service are named in bold heads."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -283,10 +139,6 @@
         "answer": "yes",
         "evidence": "Key is needed to decode arrowheads and dashing; compact single row."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -294,10 +146,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around the key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Entries each on one line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -341,21 +189,9 @@
         "answer": "yes",
         "evidence": "Consistent plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -365,65 +201,9 @@
         "answer": "yes",
         "evidence": "Dark text on cream."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States what the interaction ends in."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the portal emailing the receipt."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and brown-grey subtitle on cream read clearly."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each head box is named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -433,10 +213,6 @@
         "answer": "yes",
         "evidence": "Key decodes arrow styles that labels do not."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -444,10 +220,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Each entry on a single line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -491,21 +263,9 @@
         "answer": "yes",
         "evidence": "Plain wording consistent with the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -515,65 +275,9 @@
         "answer": "yes",
         "evidence": "White text on dark navy."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States the outcome of the interaction."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the portal emailing the receipt."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light grey-blue subtitle on dark navy."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Heads show bold names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -583,10 +287,6 @@
         "answer": "yes",
         "evidence": "Key explains arrow notation that cannot be labelled directly."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -594,10 +294,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No frame around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Entries on single lines."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -641,21 +337,9 @@
         "answer": "yes",
         "evidence": "Plain terms match the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -665,65 +349,9 @@
         "answer": "yes",
         "evidence": "Black text on white."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States the outcome shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the portal emailing the receipt."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Heads carry bold names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -733,10 +361,6 @@
         "answer": "yes",
         "evidence": "Key is needed to read arrow styles."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -744,10 +368,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Entries stay on one line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -791,21 +411,9 @@
         "answer": "yes",
         "evidence": "Plain terms consistent with the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -815,65 +423,9 @@
         "answer": "yes",
         "evidence": "Dark navy text on near-white."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States the outcome shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "8 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the portal emailing the receipt."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title and slate subtitle on near-white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each head is named in bold."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -883,10 +435,6 @@
         "answer": "yes",
         "evidence": "Key decodes arrow notation."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -894,10 +442,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No box around key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "Entries each on one line."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -908,5 +452,534 @@
         "evidence": "Dark text and arrows on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+    "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+    "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+    "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+    "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+      "freshHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+      "freshHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:5739f18e02e02fb160bee279e394548e637edfe28ed8bfcaeeda80df566ab96e",
+      "freshHash": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:ff879d36c81168c8805ea1df454d0e0a453e2570a1bc20aed572e9f6cd609cbc",
+      "freshHash": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:234cb58c18d6a11cf33bcdcdd76e62d590b98e80f2ea5af9ad984ea7e3bfc00c",
+      "freshHash": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:c02abaf07e1a04b322282fa9f9285297324ad43eb2d3b3926916f3448cf6eade",
+      "freshHash": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:8fda68eba6f473e31fc86b04394cfbe4c957b45578ceb66f75228fd07e12d356",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names; longest is 'Card service'."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a sans serif face."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'The portal emails the receipt once payment clears' top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the outcome that the diagram traces."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Title is 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with the actor and action, 'The portal emails the receipt'."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart; subtitle just names the interaction."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every participant head has a visible bold name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4; all heads share one shape."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4; heads share one fill."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each of the three entries stays on one line."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text only."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Large dark title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States the outcome the diagram shows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the portal emailing the receipt."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Resident, Portal and Card service are named in bold heads."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Entries each on one line."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States what the interaction ends in."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the portal emailing the receipt."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each head box is named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Each entry on a single line."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States the outcome of the interaction."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with the portal emailing the receipt."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Heads show bold names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Entries on single lines."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States the outcome shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the portal emailing the receipt."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Heads carry bold names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Entries stay on one line."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States the outcome shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the portal emailing the receipt."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each head is named in bold."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "Entries each on one line."
+          }
+        }
+      }
+    }
+  ]
 }

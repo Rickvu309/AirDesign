@@ -1,7 +1,7 @@
 {
   "block": "mekko",
   "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
-  "checklist": "sha256:f52a60ba742480b839b8606976686f6bcb3a7ca8a7c45bb0b1678fba090e20fb",
+  "checklist": "sha256:30e04b1704611a3d70a31495b26f111c94c63e87b2db0e8e692e636449e8a22b",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -53,14 +53,6 @@
         "answer": "n/a",
         "evidence": "Class names are centered under vertical stacks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The historical Titanic slide uses the UK inquiry as its source."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing labels give short class and outcome names in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White Survived and dark Died are on deep and pale blue, with dark class names on white."
@@ -101,21 +93,9 @@
         "answer": "yes",
         "evidence": "The survival share is 62% for First class, ahead of 41% and 25%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This is a historical Titanic exhibit without ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears alongside the finding."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a mosaic of passengers and survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -125,25 +105,9 @@
         "answer": "yes",
         "evidence": "Dark blue-black title and slate subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The mosaic has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The attribution is for an unbranded Titanic exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -195,14 +159,6 @@
         "answer": "n/a",
         "evidence": "Class names are centered under vertical stacks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The historical Titanic slide uses the UK inquiry as its source."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing labels give short class and outcome names in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White Survived sits on deep blue, dark Died on pale periwinkle and near-black class names on white."
@@ -243,21 +199,9 @@
         "answer": "yes",
         "evidence": "The survival share is 62% for First class, ahead of 41% and 25%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This is a historical Titanic exhibit without ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears alongside the finding."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a mosaic of passengers and survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -267,25 +211,9 @@
         "answer": "yes",
         "evidence": "Blue-black headline and gray subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The mosaic has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The attribution is for an unbranded Titanic exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -337,14 +265,6 @@
         "answer": "n/a",
         "evidence": "Class names are centered under vertical stacks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The historical Titanic slide uses the UK inquiry as its source."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing labels give short class and outcome names in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White Survived contrasts with dark brown and near-black Died with pale rose, while class names sit on cream."
@@ -385,21 +305,9 @@
         "answer": "yes",
         "evidence": "The survival share is 62% for First class, ahead of 41% and 25%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This is a historical Titanic exhibit without ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears alongside the finding."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a mosaic of passengers and survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -409,25 +317,9 @@
         "answer": "yes",
         "evidence": "The black title and brown-gray subtitle stand out on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The mosaic has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The attribution is for an unbranded Titanic exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -479,14 +371,6 @@
         "answer": "n/a",
         "evidence": "Class names are centered under vertical stacks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The historical Titanic slide uses the UK inquiry as its source."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing labels give short class and outcome names in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark Survived sits on pale blue, white Died on dark blue, and white class names on navy."
@@ -527,21 +411,9 @@
         "answer": "yes",
         "evidence": "The survival share is 62% for First class, ahead of 41% and 25%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This is a historical Titanic exhibit without ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears alongside the finding."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a mosaic of passengers and survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -551,25 +423,9 @@
         "answer": "yes",
         "evidence": "White headline and light blue-gray subtitle contrast with navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The mosaic has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The attribution is for an unbranded Titanic exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -621,14 +477,6 @@
         "answer": "n/a",
         "evidence": "Class names are centered under vertical stacks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The historical Titanic slide uses the UK inquiry as its source."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing labels give short class and outcome names in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The outcome names use white on navy and dark on pale blue, with near-black classes on white."
@@ -669,21 +517,9 @@
         "answer": "yes",
         "evidence": "The survival share is 62% for First class, ahead of 41% and 25%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This is a historical Titanic exhibit without ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears alongside the finding."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a mosaic of passengers and survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -693,25 +529,9 @@
         "answer": "yes",
         "evidence": "Black and dark gray header lettering contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The mosaic has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The attribution is for an unbranded Titanic exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -763,14 +583,6 @@
         "answer": "n/a",
         "evidence": "Class names are centered under vertical stacks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The historical Titanic slide uses the UK inquiry as its source."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing labels give short class and outcome names in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White Survived and dark Died sit on navy and pale blue, and the class names are dark on gray-blue."
@@ -811,21 +623,9 @@
         "answer": "yes",
         "evidence": "The survival share is 62% for First class, ahead of 41% and 25%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This is a historical Titanic exhibit without ONS framing."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS framing appears alongside the finding."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies headcounts of Titanic passengers by class and outcome, and the title identifies the sinking."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a mosaic of passengers and survival outcomes."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -835,30 +635,303 @@
         "answer": "yes",
         "evidence": "Navy and slate header lines are on pale gray-blue."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The Titanic slide has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the 1912 British Board of Trade inquiry and the Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The mosaic has no ONS framing."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The attribution is for an unbranded Titanic exhibit."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The slate credit is printed against pale gray-blue."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+    "consulting": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+    "editorial": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+    "midnight": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+    "neutral": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+    "technical": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+      "freshHash": "sha256:590c7b499a9b2531c2a279b8a1aef128a15a70c6a2f151f1e59a159349eb6252",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+      "freshHash": "sha256:db926d4c332e581618cdba7d68f9132eb6d66619d657b7443e14e0453f8f51eb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:90bb74cc7b5bcde89d1639591c73298d32000e8471be3ce9b084a7945842f2d1",
+      "freshHash": "sha256:0e912e4ec7d5a746028f6097e84a6662d46a7ac865088dd2f02636e6a9805c38",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:0bec86feda3965829996aafd8c712c8938f189c35ce0a03f4c6e10ef9cf08f02",
+      "freshHash": "sha256:02ac901050e22a92cb70a24c25a0a78241dde4d4d24d46eb103095b70ef980a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:42ab44205857431deffcabd70c07f3767f081035152f19ca243cbf434d3868d4",
+      "freshHash": "sha256:7ffefe8397baf984b67ca3515390dba36b6f57dcfbb5c42439f4f0304324df96",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:1dece0cb18c56aec54ab6e9df1e6386034058f58d995ea1a6ce2fe7c3b8ac923",
+      "freshHash": "sha256:f38c0d50c775ae8748bfc1006f9b8a6e79eca90ce237e7439fefde0b9e5a1462",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 19
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d946dd6bb86e841ac23b5401f783df801070ba2a73ebc390568f00a908a73e55",
+      "checklist": "sha256:f52a60ba742480b839b8606976686f6bcb3a7ca8a7c45bb0b1678fba090e20fb",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The historical Titanic slide uses the UK inquiry as its source."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing labels give short class and outcome names in full."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This is a historical Titanic exhibit without ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears alongside the finding."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a mosaic of passengers and survival outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The mosaic has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The attribution is for an unbranded Titanic exhibit."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The historical Titanic slide uses the UK inquiry as its source."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing labels give short class and outcome names in full."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This is a historical Titanic exhibit without ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears alongside the finding."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a mosaic of passengers and survival outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The mosaic has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The attribution is for an unbranded Titanic exhibit."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The historical Titanic slide uses the UK inquiry as its source."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing labels give short class and outcome names in full."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This is a historical Titanic exhibit without ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears alongside the finding."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a mosaic of passengers and survival outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The mosaic has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The attribution is for an unbranded Titanic exhibit."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The historical Titanic slide uses the UK inquiry as its source."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing labels give short class and outcome names in full."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This is a historical Titanic exhibit without ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears alongside the finding."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a mosaic of passengers and survival outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The mosaic has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The attribution is for an unbranded Titanic exhibit."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The historical Titanic slide uses the UK inquiry as its source."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing labels give short class and outcome names in full."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This is a historical Titanic exhibit without ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears alongside the finding."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a mosaic of passengers and survival outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The mosaic has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The attribution is for an unbranded Titanic exhibit."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The historical Titanic slide uses the UK inquiry as its source."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing labels give short class and outcome names in full."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This is a historical Titanic exhibit without ONS framing."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS framing appears alongside the finding."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a mosaic of passengers and survival outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The Titanic slide has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The historical inquiry is cited as a data source for a Titanic slide."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The mosaic has no ONS framing."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The attribution is for an unbranded Titanic exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

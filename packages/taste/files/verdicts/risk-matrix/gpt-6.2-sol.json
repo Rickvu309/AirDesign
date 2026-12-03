@@ -1,7 +1,7 @@
 {
   "block": "risk-matrix",
   "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
-  "checklist": "sha256:9f0617537c3eef64d95f23ef65a26a2ba1e061422f950f58680afc5ba6945aa6",
+  "checklist": "sha256:de90ddb1d1e0607e2451299b882f92b0a3ad04a625c771044da9165ff8ec0b87",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,33 +37,13 @@
         "answer": "yes",
         "evidence": "Likelihood and impact recur unchanged in the priority key."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Axes and risk IDs are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Impact levels fit in full and the risk codes are mapped in the side list."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The grocery matrix gives no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "R1 through R6 are explicitly defined in the Risks list."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White IDs sit on dark navy cells and dark IDs on lighter blue."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "This is a grid rather than a bar, area or column chart."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -81,37 +61,13 @@
         "answer": "yes",
         "evidence": "All impact levels and likelihood numbers are horizontal."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The ordinal axes have no physical measurement unit."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Dark slate axis labels sit on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The rows and columns give ordinal coordinates rather than numeric table cells."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS text column."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No comparable numeric table cells appear."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimal numbers."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Uniform thin white gaps delineate the 5×5 matrix without spacer rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Empty zones contain no assigned risk rather than a missing value."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -121,10 +77,6 @@
         "answer": "yes",
         "evidence": "The side key decodes repeated risk IDs and explains priority cutoffs once."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There is no single-series IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The risk squares are not a stack."
@@ -133,10 +85,6 @@
         "answer": "yes",
         "evidence": "The risk and priority keys are open on white."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no ONS chart-key context."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Priority is recoverable from axis products and thresholds, and risks match by ID."
@@ -144,34 +92,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "The key uses dark lettering on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold headline titles the matrix."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "R1, R2 and R3 fall within Act, matching the headline's three risks."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart context is indicated."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS headline context is given."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle specifies supply risk ratings and the next 12 months."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The matrix is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit title context appears."
       },
       "header-contrast": {
         "answer": "yes",
@@ -207,33 +127,13 @@
         "answer": "yes",
         "evidence": "The priority heading repeats the axis terms likelihood and impact."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Cell IDs and axis labels read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The category words fit and code expansions are visible."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit has no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Every short identifier is expanded in Risks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text is on white or lighter blue and white text is on deep blue."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "No bar, column or area chart appears."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -251,37 +151,13 @@
         "answer": "yes",
         "evidence": "Ticks 1 through 5 and impact labels are horizontal."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The scores have no units."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Dark grey axis type sits on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The grid has codes rather than UK government numeric table cells."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS text column is shown."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numeric table measures are present."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "All axis and threshold numbers are whole."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Narrow white gutters divide the twenty-five cells."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "A blank square means no assigned risk."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -291,10 +167,6 @@
         "answer": "yes",
         "evidence": "The key gives risk names and threshold ranges absent in the grid."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "No IBCS single series is shown."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacked segments are shown."
@@ -303,10 +175,6 @@
         "answer": "yes",
         "evidence": "The legend is an open column with no surrounding shape."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS key context is shown."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "The numbers on the axes and cutoff formula identify zones without the blue shades."
@@ -314,34 +182,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Risk names and key labels are near-black on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The matrix has a bold grocery supply headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The three IDs in Act agree with the finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart context is given."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS title context is shown."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle names supply risk ratings and the 12-month window."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 view is present."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This is not identified as an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -377,33 +217,13 @@
         "answer": "yes",
         "evidence": "The axis terms also appear in the key's priority formula."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The category names, IDs and ticks are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The impact categories fit and risk names appear in the adjacent list."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government context is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The short IDs have full names to their right."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White IDs are on deep rust and dark IDs on lighter shades."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a matrix of squares, with no bars."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -421,37 +241,13 @@
         "answer": "yes",
         "evidence": "Impact words and likelihood ticks read horizontally."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "There are no physical units on the rating axes."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-grey axis labels contrast against cream."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Cells carry risk IDs rather than numeric data values."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS text column."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No numeric table precision applies."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The scale and cutoffs use integers."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin gaps divide the complete 5×5 grid."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Unoccupied squares do not represent unknown entries."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -461,10 +257,6 @@
         "answer": "yes",
         "evidence": "The side key expands compact IDs and gives a single definition of the zones."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS single-series chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacked marks appear."
@@ -473,10 +265,6 @@
         "answer": "yes",
         "evidence": "Both keys are directly on the cream background."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The summary does not show ONS context."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Risk codes match their text and zone thresholds can be read from score positions."
@@ -484,34 +272,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark captions contrast with cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The grocery risk headline sits above the matrix."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Three IDs in the darkest Act bins support the title."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart context is identified."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS title context is identified."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Supply risk ratings and at least one event in the next 12 months are stated."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a risk grid, with no C4 architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS report title is indicated."
       },
       "header-contrast": {
         "answer": "yes",
@@ -547,33 +307,13 @@
         "answer": "yes",
         "evidence": "Priority by likelihood × impact uses the same words as the axes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All plotted text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Impact labels fit and the short risk IDs are decoded."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The graphic has no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The six alphanumeric codes are defined in plain language."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light text sits in darker cells and dark text on pale blue."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "Only the risk grid is plotted."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -591,37 +331,13 @@
         "answer": "yes",
         "evidence": "Axis numbers and rating words are horizontal."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The rating scales do not use measurement units."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Light slate axis text sits on deep navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no numeric data cells."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The matrix has no IBCS text column."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no printed numeric cell measures."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal numbers appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Dark gutters separate all five rows and columns without spacer cells."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Unoccupied cells indicate no assigned risks."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -631,10 +347,6 @@
         "answer": "yes",
         "evidence": "The key explains the short IDs and thresholds without repeating them in cells."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "This is not a single IBCS data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The grid contains no stacked series."
@@ -643,10 +355,6 @@
         "answer": "yes",
         "evidence": "The keys are unboxed on navy."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS-style key context appears."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Score products and printed cutoff ranges identify zones independently of shade."
@@ -654,34 +362,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "White legend text stands out against navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A prominent white headline names the risk finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "R1 plus the paired R2 and R3 are in Act cells."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart context appears."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS headline context is visible."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle supplies the measure and the 12-month likelihood period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS title context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -717,33 +397,13 @@
         "answer": "yes",
         "evidence": "Likelihood and impact are identical in axis and key phrasing."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All grid labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Catastrophic fits in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All short risk IDs are defined in the adjacent list."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark IDs sit on light or mid-blue and white on dark navy."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "There are no bars, columns or plotted areas."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -761,37 +421,13 @@
         "answer": "yes",
         "evidence": "All tick numbers and impact categories read left to right."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "Neither rating has units."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Slate axis text contrasts on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The cells carry IDs rather than UK government numeric table values."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS text column."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no comparable numeric measures in cells."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No sub-one decimal appears."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The gutters separate actual grid rows and columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Empty cells are unused scores rather than missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -801,10 +437,6 @@
         "answer": "yes",
         "evidence": "The open side key supplies the full names and cutoffs once."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The graphic has no IBCS data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "There are no stacks."
@@ -813,10 +445,6 @@
         "answer": "yes",
         "evidence": "There is no decorative box around either key."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart-key context."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "The zone can be calculated from axis positions and the key thresholds."
@@ -824,34 +452,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Near-black legend text sits on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold line above the subtitle names the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Three individual risk IDs lie in Act cells."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS title context."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle names supply risk ratings and defines the 12-month event period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 view."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting context appears."
       },
       "header-contrast": {
         "answer": "yes",
@@ -887,33 +487,13 @@
         "answer": "yes",
         "evidence": "The key repeats the same likelihood and impact terms as the axes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All axis and cell text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Impact category names fit unchanged."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars are drawn."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The risk matrix has no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Every short risk identifier is defined next to the matrix."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White IDs are used on navy cells and dark IDs on lighter cells."
-      },
-      "axis-bar-zero": {
-        "answer": "n/a",
-        "evidence": "This is a risk grid without bar, column or area marks."
       },
       "axis-same-scale": {
         "answer": "n/a",
@@ -931,37 +511,13 @@
         "answer": "yes",
         "evidence": "Impact labels and likelihood ticks are horizontal."
       },
-      "axis-units": {
-        "answer": "n/a",
-        "evidence": "The rating axes use unitless levels."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Dark blue-grey axis labels contrast against pale grey."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government numeric cells are shown."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The grid does not contain an IBCS text column."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The cells use risk IDs instead of numeric measures."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal values appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The 25 real cells are separated by fine gaps only."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Cells with no assigned risk are valid blank positions."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -971,10 +527,6 @@
         "answer": "yes",
         "evidence": "The side keys expand compact identifiers and state the zone cutoffs once."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The grid is not an IBCS single-series chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacked segments are present."
@@ -982,10 +534,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Risk and priority keys sit freely on pale grey."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS-style key context is shown."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -995,38 +543,563 @@
         "answer": "yes",
         "evidence": "Dark navy key entries sit on pale grey."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large bold grocery risk headline titles the grid."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "R1, R2 and R3 occupy Act cells, supporting the stated count."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart context appears."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS headline context appears."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Supply risk ratings and the 12-month event horizon are written in the subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The matrix is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit title context appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy headline and slate subtitle sit on pale grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+    "consulting": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+    "editorial": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+    "midnight": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+    "neutral": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+    "technical": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:146554f2bedb17584f4b76ccced14c42d05cc2d0ca37f1b6ae008374ebe1d384",
+      "freshHash": "sha256:85fefae13d06be9945bc5f72f287eaca3646cfdfe74b1fe38e7d929673625e5b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:85a7055fdc6584b89001b378b99359ebd9db972d5df457c4f83b92e47d1f60e3",
+      "freshHash": "sha256:c8ce09cbf9227b1841343f268c187630c448df364f4bb8dac269819b48bddd81",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+      "freshHash": "sha256:ca6ad9fe1978fa1b9ea489988b6e66f2acf315c249a49be89653aa4d1f4e2cd1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:401d0d8713903fe01e5b067028a9d7c4c281d758e91751d4250d0b1051a14d74",
+      "freshHash": "sha256:4c5745ed641679a5e27421857cec7ab278c3ad25239b1c62ce481b44c2b1cee9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+      "freshHash": "sha256:d35d533c24c4088c96e2bc75b5cc533407d2dfae4b69e8cf6b25239cba59004d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fb26c21637d9e16be433cbd1c6e86fbb1ea6bd218ff43b9b76e7885441bae072",
+      "freshHash": "sha256:ba87cb2dbf30ab312edd568bf17fadd797938a18609adb2a08e29252bff038fc",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 26
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1b1b6df465f2a76fb1e078f2478aa83314b5e3a7d6f6c9ac02fc8e127331a7bc",
+      "checklist": "sha256:9f0617537c3eef64d95f23ef65a26a2ba1e061422f950f58680afc5ba6945aa6",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Axes and risk IDs are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Impact levels fit in full and the risk codes are mapped in the side list."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The grocery matrix gives no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "R1 through R6 are explicitly defined in the Risks list."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "This is a grid rather than a bar, area or column chart."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The ordinal axes have no physical measurement unit."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The rows and columns give ordinal coordinates rather than numeric table cells."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS text column."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No comparable numeric table cells appear."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimal numbers."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Empty zones contain no assigned risk rather than a missing value."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There is no single-series IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no ONS chart-key context."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold headline titles the matrix."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "R1, R2 and R3 fall within Act, matching the headline's three risks."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart context is indicated."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS headline context is given."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies supply risk ratings and the next 12 months."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The matrix is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit title context appears."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Cell IDs and axis labels read left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The category words fit and code expansions are visible."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every short identifier is expanded in Risks."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "No bar, column or area chart appears."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The scores have no units."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The grid has codes rather than UK government numeric table cells."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS text column is shown."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numeric table measures are present."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "All axis and threshold numbers are whole."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "A blank square means no assigned risk."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "No IBCS single series is shown."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS key context is shown."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The matrix has a bold grocery supply headline."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The three IDs in Act agree with the finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart context is given."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS title context is shown."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle names supply risk ratings and the 12-month window."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 view is present."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This is not identified as an IBCS exhibit."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The category names, IDs and ticks are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The impact categories fit and risk names appear in the adjacent list."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government context is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The short IDs have full names to their right."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a matrix of squares, with no bars."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "There are no physical units on the rating axes."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Cells carry risk IDs rather than numeric data values."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS text column."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No numeric table precision applies."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The scale and cutoffs use integers."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Unoccupied squares do not represent unknown entries."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS single-series chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The summary does not show ONS context."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The grocery risk headline sits above the matrix."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Three IDs in the darkest Act bins support the title."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart context is identified."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS title context is identified."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Supply risk ratings and at least one event in the next 12 months are stated."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a risk grid, with no C4 architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS report title is indicated."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All plotted text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Impact labels fit and the short risk IDs are decoded."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The six alphanumeric codes are defined in plain language."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "Only the risk grid is plotted."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The rating scales do not use measurement units."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no numeric data cells."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The matrix has no IBCS text column."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no printed numeric cell measures."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal numbers appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Unoccupied cells indicate no assigned risks."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "This is not a single IBCS data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS-style key context appears."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A prominent white headline names the risk finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "R1 plus the paired R2 and R3 are in Act cells."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart context appears."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS headline context is visible."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle supplies the measure and the 12-month likelihood period."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS title context."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All grid labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Catastrophic fits in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All short risk IDs are defined in the adjacent list."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "There are no bars, columns or plotted areas."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "Neither rating has units."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The cells carry IDs rather than UK government numeric table values."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS text column."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no comparable numeric measures in cells."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No sub-one decimal appears."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Empty cells are unused scores rather than missing values."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The graphic has no IBCS data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart-key context."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold line above the subtitle names the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Three individual risk IDs lie in Act cells."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS title context."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle names supply risk ratings and defines the 12-month event period."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 view."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting context appears."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All axis and cell text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Impact category names fit unchanged."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The risk matrix has no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every short risk identifier is defined next to the matrix."
+          },
+          "axis-bar-zero": {
+            "answer": "n/a",
+            "evidence": "This is a risk grid without bar, column or area marks."
+          },
+          "axis-units": {
+            "answer": "n/a",
+            "evidence": "The rating axes use unitless levels."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government numeric cells are shown."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The grid does not contain an IBCS text column."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The cells use risk IDs instead of numeric measures."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal values appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Cells with no assigned risk are valid blank positions."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The grid is not an IBCS single-series chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS-style key context is shown."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large bold grocery risk headline titles the grid."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "R1, R2 and R3 occupy Act cells, supporting the stated count."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart context appears."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS headline context appears."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Supply risk ratings and the 12-month event horizon are written in the subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The matrix is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit title context appears."
+          }
+        }
+      }
+    }
+  ]
 }

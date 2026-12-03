@@ -84,6 +84,7 @@
     {
       "id": "picture-grid-name-people",
       "rule": "If tiles show people, does each caption name the person shown?",
+      "when": "people in the tiles",
       "source": {
         "id": "GOVIMG2",
         "section": "Images: captions name people shown"

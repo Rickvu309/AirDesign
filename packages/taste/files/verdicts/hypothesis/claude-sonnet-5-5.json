@@ -1,7 +1,7 @@
 {
   "block": "hypothesis",
   "definition": "sha256:58343afe2dbe74836fa1cb287d6a011137550184a158c5e23558e038d60b4e20",
-  "checklist": "sha256:c6485eac1fee7cefab98d1df1b2edfc95e02869467dfcc678da496a856b9dd44",
+  "checklist": "sha256:ee5d68da998e8a8acd0f32d8db99447798765fc535b46b2b5b70257d7f510a23",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,53 +41,17 @@
         "answer": "n/a",
         "evidence": "No chart labels to compare with exhibit text."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart; all text is horizontal anyway."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure and no chart labels."
       },
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No chart labels; table text covered by cell-contrast."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table; no numeric columns."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table; no sub-one decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows are separated by thin rules and padding, no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute exhibit and no missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -105,17 +69,9 @@
         "answer": "yes",
         "evidence": "Descriptive status words: Supported, Not yet tested, Rejected."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag (grey pill with icon)."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the word and the icon; the pill fill is the same neutral grey for all."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -159,53 +115,17 @@
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure."
       },
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline rules between rows, no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute exhibit; nothing missing."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -223,17 +143,9 @@
         "answer": "yes",
         "evidence": "Supported, Not yet tested, Rejected are descriptive status words."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words plus a plus, equals or minus icon carry the meaning; pill fills are identical grey."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -277,53 +189,17 @@
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure."
       },
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Row rules only, no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -341,17 +217,9 @@
         "answer": "yes",
         "evidence": "Supported, Not yet tested, Rejected."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word and icon give the status; fill is the same beige for all."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -395,53 +263,17 @@
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure."
       },
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline rules only, no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -459,17 +291,9 @@
         "answer": "yes",
         "evidence": "Supported, Not yet tested, Rejected."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Text plus icon; pill fill is the same dark slate for all three."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -513,53 +337,17 @@
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure."
       },
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules between rows, no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -577,17 +365,9 @@
         "answer": "yes",
         "evidence": "Supported, Not yet tested, Rejected."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word plus icon; pill fills identical."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -631,53 +411,17 @@
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure labels."
       },
       "label-contrast": {
         "answer": "n/a",
         "evidence": "No chart labels."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline rules only, no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -695,17 +439,9 @@
         "answer": "yes",
         "evidence": "Supported, Not yet tested, Rejected."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word plus icon; pill fills identical."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -716,5 +452,342 @@
         "evidence": "Dark text on pale grey pill."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
+    "consulting": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
+    "editorial": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
+    "midnight": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
+    "neutral": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
+    "technical": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
+      "freshHash": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
+      "freshHash": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
+      "freshHash": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
+      "freshHash": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
+      "freshHash": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed",
+      "freshHash": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:58343afe2dbe74836fa1cb287d6a011137550184a158c5e23558e038d60b4e20",
+      "checklist": "sha256:c6485eac1fee7cefab98d1df1b2edfc95e02869467dfcc678da496a856b9dd44",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart; all text is horizontal anyway."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure and no chart labels."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table; no numeric columns."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table; no sub-one decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute exhibit and no missing values."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag (grey pill with icon)."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute exhibit; nothing missing."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure labels."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        }
+      }
+    }
+  ]
 }

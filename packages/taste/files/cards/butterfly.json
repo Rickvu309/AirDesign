@@ -64,6 +64,7 @@
     {
       "id": "bfly-even-bands",
       "rule": "When the categories are bands of a number, such as age, are all bands the same width?",
+      "when": "categories that are bands of a number",
       "source": {
         "id": "ONS-POP-PYRAMID",
         "section": "Age bands (all age bands the same size, usually 1 or 5 years)"

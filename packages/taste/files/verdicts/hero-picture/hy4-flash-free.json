@@ -1,7 +1,7 @@
 {
   "block": "hero-picture",
   "definition": "sha256:7165f77b4a85b4b2e6494c302b5e639e26b25a3fdb5913d9cdbbaf71a38b1e84",
-  "checklist": "sha256:0596ca25e7ac15eda4627dbf1acd301b3782ec0272a7a191b8be9f1985a98b06",
+  "checklist": "sha256:68599428c806bb1170248ac3f2ee6cd828c2746d90a403658598ee7593470b26",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "Only the headline and the short kicker 'Hamburg terminal visit' appear over the picture; there is no list or chart."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears on this slide, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart or exhibit is present, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the headline is also only five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the headline also begins with the subject, 'Altenwerder'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no statistical subtitle giving a measure, geography or period, only a short 'Hamburg terminal visit' kicker."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy headline and blue kicker on the white box both clear 4.5:1, and the text never overlaps the photo."
@@ -90,34 +62,6 @@
       "hero-picture-one-idea": {
         "answer": "yes",
         "evidence": "The slide shows only the headline and the brief kicker over the picture, with no list or chart."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "There is no statistical chart on this slide, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No general-audience finding chart is visible, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the five-word headline would be within the limit regardless."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the title also leads with 'Altenwerder', the key subject."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The only secondary text is the non-statistical kicker 'Hamburg terminal visit', so no measure/geography/period subtitle applies."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "There is no IBCS exhibit on this slide, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -149,34 +93,6 @@
         "answer": "yes",
         "evidence": "Only the headline and the short 'Hamburg terminal visit' kicker are present; no list or chart appears."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears on this slide, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no finding-led chart whose headline could state a finding, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present, and the headline is only five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the headline still puts 'Altenwerder' first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The orange kicker is a short location label, not a statistical subtitle with measure, coverage and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black headline and rust-orange kicker both clear 4.5:1 against the cream panel."
@@ -206,34 +122,6 @@
       "hero-picture-one-idea": {
         "answer": "yes",
         "evidence": "The slide carries only the headline and a short kicker, with no list or chart."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears on this slide, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no general-audience chart present, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the headline is five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the headline opens with the subject 'Altenwerder'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The kicker is a brief location label and contains no statistical measure, coverage or period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit appears on this slide, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -265,34 +153,6 @@
         "answer": "yes",
         "evidence": "There is only the headline and the short kicker over the picture, no list or chart."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears on this slide, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led exhibit is present, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the headline is also five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the title still leads with the key subject."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Only the short 'Hamburg terminal visit' kicker appears; there is no statistical subtitle to evaluate."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black headline and blue kicker on white are well above 4.5:1."
@@ -323,38 +183,251 @@
         "answer": "yes",
         "evidence": "Only the headline and a brief kicker sit over the picture; there is no list or chart."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears on this slide, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart appears, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the headline is five words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart is present; the headline begins with 'Altenwerder'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The blue kicker is a short location tag with no measure, coverage or time period; no statistical subtitle applies."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit appears on this slide, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy headline text and blue kicker on the near-white panel both clear WCAG AA."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
+    "consulting": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
+    "editorial": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
+    "midnight": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
+    "neutral": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
+    "technical": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
+      "freshHash": "sha256:d12f1e17fb185cab305c7e801bb1ca16c92ccb935c53694d6c94a3faa4bdc1b6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
+      "freshHash": "sha256:51a0eb816b40c67e402f214e29022c3a218ec2002239d67d875864ef7084c8f8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
+      "freshHash": "sha256:e5f95efffa4a54087057bd02d85805f9c82f2021ad8d04b91e813970a816b92e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
+      "freshHash": "sha256:f88807476a04e6ec4d6e90a804c9aae84447ad4be99b90f7b55f0d3b31b70a78",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
+      "freshHash": "sha256:c627701765aae7b826aa38486c6c45784d143527853fd386cbb0a8b2463e7efe",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736",
+      "freshHash": "sha256:6f99fc002dda7cbdaa8610ca4032bdfd831dabc234b048df54635dac89073736",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:7165f77b4a85b4b2e6494c302b5e639e26b25a3fdb5913d9cdbbaf71a38b1e84",
+      "checklist": "sha256:0596ca25e7ac15eda4627dbf1acd301b3782ec0272a7a191b8be9f1985a98b06",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears on this slide, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart or exhibit is present, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the headline is also only five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the headline also begins with the subject, 'Altenwerder'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no statistical subtitle giving a measure, geography or period, only a short 'Hamburg terminal visit' kicker."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "There is no statistical chart on this slide, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No general-audience finding chart is visible, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the five-word headline would be within the limit regardless."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the title also leads with 'Altenwerder', the key subject."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The only secondary text is the non-statistical kicker 'Hamburg terminal visit', so no measure/geography/period subtitle applies."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "There is no IBCS exhibit on this slide, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears on this slide, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no finding-led chart whose headline could state a finding, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present, and the headline is only five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the headline still puts 'Altenwerder' first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The orange kicker is a short location label, not a statistical subtitle with measure, coverage and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide, so the rule does not apply."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears on this slide, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no general-audience chart present, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the headline is five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the headline opens with the subject 'Altenwerder'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The kicker is a brief location label and contains no statistical measure, coverage or period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit appears on this slide, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears on this slide, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led exhibit is present, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the headline is also five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the title still leads with the key subject."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Only the short 'Hamburg terminal visit' kicker appears; there is no statistical subtitle to evaluate."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide, so the rule does not apply."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears on this slide, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart appears, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the headline is five words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart is present; the headline begins with 'Altenwerder'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The blue kicker is a short location tag with no measure, coverage or time period; no statistical subtitle applies."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram appears on this slide, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit appears on this slide, so the rule does not apply."
+          }
+        }
+      }
+    }
+  ]
 }

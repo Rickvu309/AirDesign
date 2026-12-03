@@ -1,7 +1,7 @@
 {
   "block": "spectrum",
   "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
-  "checklist": "sha256:2e4c70d38460a0061803d445bdcf1445acbf605113138cf7fd5cfe202a6f1f9e",
+  "checklist": "sha256:aaefb842913fe13bacbd1f41c762107bf7789acb4a9c9884d95904b9a939ab9f",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "Descriptors such as 'Staff key in every claim' use plain language."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and pole words are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All item names and descriptors fit on one line without being cut."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Labels are under track pins, not beside horizontal bars, so this does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is a claims-automation spectrum, not a UK government chart; the labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -81,17 +65,9 @@
         "answer": "yes",
         "evidence": "'Current' is a descriptive status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The single word is capitalised only at its first letter, matching sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word 'Current' conveys the status independently of the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is only one tag, so no peer group to align; it sits centred below its item."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -139,25 +115,9 @@
         "answer": "yes",
         "evidence": "Phrases like 'Customers file online' are everyday language."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long enough to be truncated or obscured."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The labels belong to pins on a line, not to horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart, so the condition does not apply; the labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There are no abbreviations to evaluate."
       },
       "label-contrast": {
         "answer": "yes",
@@ -175,17 +135,9 @@
         "answer": "yes",
         "evidence": "The adjective 'Current' describes a status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter of the one-word label is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status is stated by the word 'Current' itself."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "A single tag sits centred under the highlighted item with no peers to align."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -233,25 +185,9 @@
         "answer": "yes",
         "evidence": "The descriptions, for example 'Claims settle unaided', are plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All categories and descriptors fit on their lines without losing meaning."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars with side labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The block is a claims-maturity spectrum, not a UK government chart, so this serif-set block is outside that rule."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is used in the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -269,17 +205,9 @@
         "answer": "yes",
         "evidence": "'Current' is a status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The one-word tag has an initial capital only."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word 'Current' states the status without needing the fill colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Only one tag appears, placed under its item's description."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -327,25 +255,9 @@
         "answer": "yes",
         "evidence": "Plain descriptions such as 'Rules route simple claims' are used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All names and descriptions fit without shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "This is a point spectrum, so bar-label alignment does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are set in a sans serif face in any case."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is present."
       },
       "label-contrast": {
         "answer": "yes",
@@ -363,17 +275,9 @@
         "answer": "yes",
         "evidence": "'Current' describes a status."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The tag's single word starts with a capital and is otherwise lowercase."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status is readable from the word itself, not the blue pill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is one tag only, centred under its item."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -421,25 +325,9 @@
         "answer": "yes",
         "evidence": "The descriptors are short plain-language sentences."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category is long enough to obscure its meaning."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart, so the rule is not engaged; labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations occur."
       },
       "label-contrast": {
         "answer": "yes",
@@ -457,17 +345,9 @@
         "answer": "yes",
         "evidence": "It uses the descriptive status word 'Current'."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The one word has an initial capital only."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The label states the status regardless of the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Only one tag is drawn, centred beneath the highlighted item."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -515,25 +395,9 @@
         "answer": "yes",
         "evidence": "Descriptions such as 'Model suggests, staff decide' are plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every line of text is horizontal, including the wrapped descriptor."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The wrapped 'Model suggests, staff decide' is broken at a natural point and nothing is lost."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars requiring side-label alignment."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the sans-serif condition does not apply here."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is introduced."
       },
       "label-contrast": {
         "answer": "yes",
@@ -551,17 +415,9 @@
         "answer": "yes",
         "evidence": "The adjective 'Current' is a status description."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter of the single-word tag is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status is legible from the word alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "There is one tag, centred below its item with no peer tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -572,5 +428,222 @@
         "evidence": "White text on the deep blue tag is high contrast."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+    "consulting": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+    "editorial": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
+    "midnight": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
+    "neutral": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
+    "technical": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+      "freshHash": "sha256:afa23307db0501a53cf07dc31dbab58a1c81e6e5d5cd4bdf207b815275d645df",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+      "freshHash": "sha256:7453d4a9e2f01ff172314d7b074743b80356a6c20e8676223e6887d8212455c1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c7b7c4856ae7f265d983cbc46d14cf7d391cec09a2ea65caec80b8805ec88a49",
+      "freshHash": "sha256:34f2ea2200f973805e30c1823b574bd94eeb101fd141a0cb4fd05fa5bdefd512",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:4f93f37f87d99a785fbb39bd43fd838828a9aba65bd3d102e7526d2446d67d7f",
+      "freshHash": "sha256:932168c4ef4cb0b0a52323a0ff82eed1be64b9b133cc2f0c82bc6126add5cf74",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:356a957ad0dc176b626c480dd19496242ee14718491dec5c045d6f4c352b22b8",
+      "freshHash": "sha256:0d7ad3830170368628590f4e4747129940c5eb032c340a765244c0a624b23393",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:c5e5bb1948790f24a44ec91c48b7f57d7c517557e10a7ab1bd7d159bd33c4e88",
+      "freshHash": "sha256:53ef613b48220b9ea832c810dcdf0f4b19b695e75297de8b5f2e08fdb7d9edeb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:6394d05075df603872aed6d985b465fbfe4188e5b376161d639a7757d196ce79",
+      "checklist": "sha256:2e4c70d38460a0061803d445bdcf1445acbf605113138cf7fd5cfe202a6f1f9e",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and pole words are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All item names and descriptors fit on one line without being cut."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is a claims-automation spectrum, not a UK government chart; the labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear in any label."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The single word is capitalised only at its first letter, matching sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is only one tag, so no peer group to align; it sits centred below its item."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No label is long enough to be truncated or obscured."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart, so the condition does not apply; the labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "There are no abbreviations to evaluate."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter of the one-word label is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "A single tag sits centred under the highlighted item with no peers to align."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All categories and descriptors fit on their lines without losing meaning."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The block is a claims-maturity spectrum, not a UK government chart, so this serif-set block is outside that rule."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is used in the labels."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The one-word tag has an initial capital only."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Only one tag appears, placed under its item's description."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All names and descriptions fit without shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are set in a sans serif face in any case."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is present."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The tag's single word starts with a capital and is otherwise lowercase."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is one tag only, centred under its item."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category is long enough to obscure its meaning."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart, so the rule is not engaged; labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations occur."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The one word has an initial capital only."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Only one tag is drawn, centred beneath the highlighted item."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every line of text is horizontal, including the wrapped descriptor."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The wrapped 'Model suggests, staff decide' is broken at a natural point and nothing is lost."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the sans-serif condition does not apply here."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is introduced."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter of the single-word tag is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "There is one tag, centred below its item with no peer tags."
+          }
+        }
+      }
+    }
+  ]
 }

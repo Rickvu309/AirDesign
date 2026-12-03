@@ -1,7 +1,7 @@
 {
   "block": "cause-and-effect",
   "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
-  "checklist": "sha256:b20c7ca4f2a07e78e9e100637db21a0172a9d0831dc8877a438e6b9599474a78",
+  "checklist": "sha256:e2930b7a7046c120bf313650a838fb1a431a74001b61b936ed60085c8179dd8d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -48,22 +48,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "The dark lettering has clear contrast against the pale cause cards and the blue outcome fill."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold cause label is inside the card with its own evidence, joined to the outcome by a visible line."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The two-carrier label is paired with the note about both carrier contracts ending."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The horizontal strokes are connectors in a causal diagram."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Even the muted turnover and storm headings are dark blue-grey on pale grey."
       }
     },
     "consulting": {
@@ -106,22 +90,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black type on lavender and black or dark grey on light grey give the nodes readable contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The storm label and its highway agency evidence share the bottom card, as each cause and its evidence share a card."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The order-growth label is explained with order volume and depot capacity in familiar language."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit has node boxes and connecting lines rather than horizontal data bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The muted grey cause labels remain distinct from the light grey cards."
       }
     },
     "editorial": {
@@ -164,22 +132,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark brown and charcoal text are legible on cream, and the outcome lettering is dark on peach."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The bold Leeds scanner label is directly above its scanner-log detail within one cream node."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The road-closure label is supported with the literal statement that main routes shut on 12 days."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a branching cause diagram with no bar categories."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The less prominent turnover and road labels still use dark brown ink on light cream."
       }
     },
     "midnight": {
@@ -222,22 +174,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Bright and slate lettering contrast with the navy cause cards, and white outcome text sits on medium-dark blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The dark cards contain their own bold label and detail, with one connector attached to each card."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline about scanners failing pairs directly with the plain scanner-log description of downtime."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The lines belong to a causal spine, with no horizontal bar chart."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The light slate outer labels and white inner labels stand out against navy."
       }
     },
     "neutral": {
@@ -280,22 +216,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark lettering remains distinct against both the cool grey cause fill and the periwinkle outcome fill."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label for the two carriers is visibly grouped with its contract-register line in the second box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The driver-turnover wording is clarified by the comparison of the shares of drivers who left."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "This is a causal diagram with no bars or category axis."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The cool grey outer headings are sufficiently dark against the very pale grey node fill."
       }
     },
     "technical": {
@@ -338,23 +258,176 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and slate text sit on very light cause fills and a light blue-grey result fill."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The heavy depot heading sits within the same card as the August order figures and its branch."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The storm label and its route-closure evidence use consistent everyday road terminology."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars with category captions."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate labels at the top and bottom remain clearly darker than the cool tinted cards."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+    "consulting": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+    "editorial": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+    "midnight": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+    "neutral": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+    "technical": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+      "freshHash": "sha256:28ad631dc5cea347bab8973083dff778a685266bcd5087bb064ec8523832febf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+      "freshHash": "sha256:4451789cda2b7b3aaf6e8fd93798e73cf08fb99e89f9ac9929d0c5cd0c560a12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+      "freshHash": "sha256:df8265097610dcb59fbc50b6f4e52eb84957151fc25584e96c6f8251f60db27e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+      "freshHash": "sha256:0aff059b06439c484f9fe3382ca8cf77c91b496ffcfd67f2aeff59914bc2f01b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+      "freshHash": "sha256:72ba668d83d252dc36a51ac273442031e916f6601dbd14c838905f85d0568a86",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b",
+      "freshHash": "sha256:fdb09f9e71309a5bcf9cb8ad099d29c70acbc3f1293c6237da2a800571dc729b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
+      "checklist": "sha256:b20c7ca4f2a07e78e9e100637db21a0172a9d0831dc8877a438e6b9599474a78",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold cause label is inside the card with its own evidence, joined to the outcome by a visible line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The two-carrier label is paired with the note about both carrier contracts ending."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The horizontal strokes are connectors in a causal diagram."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Even the muted turnover and storm headings are dark blue-grey on pale grey."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The storm label and its highway agency evidence share the bottom card, as each cause and its evidence share a card."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The order-growth label is explained with order volume and depot capacity in familiar language."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has node boxes and connecting lines rather than horizontal data bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The muted grey cause labels remain distinct from the light grey cards."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold Leeds scanner label is directly above its scanner-log detail within one cream node."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The road-closure label is supported with the literal statement that main routes shut on 12 days."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a branching cause diagram with no bar categories."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The less prominent turnover and road labels still use dark brown ink on light cream."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The dark cards contain their own bold label and detail, with one connector attached to each card."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline about scanners failing pairs directly with the plain scanner-log description of downtime."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The lines belong to a causal spine, with no horizontal bar chart."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The light slate outer labels and white inner labels stand out against navy."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label for the two carriers is visibly grouped with its contract-register line in the second box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The driver-turnover wording is clarified by the comparison of the shares of drivers who left."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "This is a causal diagram with no bars or category axis."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The cool grey outer headings are sufficiently dark against the very pale grey node fill."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The heavy depot heading sits within the same card as the August order figures and its branch."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The storm label and its route-closure evidence use consistent everyday road terminology."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category captions."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate labels at the top and bottom remain clearly darker than the cool tinted cards."
+          }
+        }
+      }
+    }
+  ]
 }

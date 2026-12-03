@@ -1,7 +1,7 @@
 {
   "block": "flowchart",
   "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
-  "checklist": "sha256:867c6921d50ecc219627791b2cb7c0323a6d0a91c9c69762e84ddebc5292869b",
+  "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,69 +45,9 @@
         "answer": "yes",
         "evidence": "Claim filed through Claim paid share a centerline, with correction below."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes describe claim processing."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The shapes describe a workflow, outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The rectangles are claim-processing actions."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no software components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The diagram uses ordinary flowchart symbols."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The question diamond is in a conventional flowchart."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The pale fill is shared by workflow steps and terminals."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text sits on pale slate shapes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes is on the right exit and No is on the downward exit."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Yes and No directly answer the question about receipts."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No stays horizontal even beside its vertical connector."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The diagram has short action and decision labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are connectors and boxes, with no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a claim workflow."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The claim and receipt labels are spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Yes and No are dark on white, and all node labels are dark on pale fill."
       }
     },
     "consulting": {
@@ -147,69 +87,9 @@
         "answer": "yes",
         "evidence": "The top five nodes share a centerline, with correction below."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes depict a claims workflow."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The shapes are flowchart symbols."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The boxes contain actions and claim states."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software component is drawn."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Shapes distinguish process roles."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The diamond is a generic flowchart decision."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Light gray is shared by the workflow nodes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy text stands on pale-gray fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes sits on the pay arrow and No on the fix arrow."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The branch labels directly answer the receipt question."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both answer labels and all node text are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest action is a short phrase."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a claim procedure."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "All words are spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels sit on white and pale gray."
       }
     },
     "editorial": {
@@ -249,69 +129,9 @@
         "answer": "yes",
         "evidence": "Both ovals and the three intervening nodes align horizontally."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The diagram shows reimbursement."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The nodes are procedural."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The labels describe events, actions and a question."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software containers appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outlines distinguish workflow functions."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The receipt diamond is ordinary flowchart notation."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Beige is shared across the workflow."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text stands on beige nodes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each answer sits between its diamond point and destination."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The receipt decision is worded for the visible Yes and No responses."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All captions and branch words sit level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The labels use brief workflow phrases."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide depicts claim processing."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "All node and branch labels use full words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark captions are distinct against cream and beige."
       }
     },
     "midnight": {
@@ -351,69 +171,9 @@
         "answer": "yes",
         "evidence": "The five main nodes line up above the correction action."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "This is a claims procedure."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The symbols mark workflow roles."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Nodes describe claims work and states."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There is no software container."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The shapes are generic flowchart symbols."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The diamond is an ordinary flowchart decision."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The dark fill is shared across procedural nodes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White lettering stands out on navy shapes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes is on the east arrow and No on the lower one."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Yes and No directly answer the receipt check."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels all remain level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only short workflow phrases appear."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no quantitative bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a process illustration."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No terms are abbreviated."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bright answers stand on dark navy."
       }
     },
     "neutral": {
@@ -453,69 +213,9 @@
         "answer": "yes",
         "evidence": "Claim filed through Claim paid align with one fix step below."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The nodes are part of a claims workflow."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The shapes are generic process symbols."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The captions describe processing steps and states."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software components appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The shapes distinguish claim workflow functions."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The receipts question is a conventional flowchart decision."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Pale gray is used across the process."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels stand out on pale gray."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each answer sits on its own outgoing arrow."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The answer words correspond directly to the receipts question."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both answers and all node labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Labels are brief action or event phrases."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide shows a claims procedure."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "All action and answer words are complete."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark branch labels sit on white and dark node labels on light gray."
       }
     },
     "technical": {
@@ -555,70 +255,443 @@
         "answer": "yes",
         "evidence": "Five nodes share one centerline and the No branch leaves it downward."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The drawing shows a claims procedure."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "All shapes are process symbols."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The rectangles describe procedural actions."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No software container is drawn."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The shapes encode flowchart roles."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The diamond is a plain flowchart decision."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Pale fill is shared by workflow nodes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy type is distinct on blue-gray shapes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each answer interrupts just its own outgoing arrow."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Yes and No are the plain answers to the receipts question."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both question lines and all other labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The wrapped question is only three words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The arrows connect nodes and represent no quantities."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit maps a claims procedure."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Labels and captions are spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels are distinct against the pale canvas and cards."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+    "consulting": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+    "editorial": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+    "midnight": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+    "neutral": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+    "technical": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+      "freshHash": "sha256:89a004d85202f0c778349737816d2ed64e3ee9ad456133d042359605532159bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+      "freshHash": "sha256:9b5718f915dc85994f33046bcfb1e08485eba5e32387745ba5584c9fb29674a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+      "freshHash": "sha256:3ff2fad78a456cc4ec177e5cc254cedf5d76d08c6152997002aac048e33b56c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+      "freshHash": "sha256:eac356bcab31c02fa3133f305219cf721e1fa1edb682449049d6b484f4bf21c7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+      "freshHash": "sha256:521634404c066efc4b74a0aaaf7952ed2711c3314766dd0d1f55a1ca0e781bbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
+      "freshHash": "sha256:30bcc9bb18a96d37a59916bff8cf0116d6f0dab09869aa0a796f7656cb5687a4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:eb90789e89a40f9a7ce5df6faaf86799d085f426c64922184f17320ead2ba358",
+      "checklist": "sha256:867c6921d50ecc219627791b2cb7c0323a6d0a91c9c69762e84ddebc5292869b",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes describe claim processing."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The shapes describe a workflow, outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The rectangles are claim-processing actions."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no software components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The diagram uses ordinary flowchart symbols."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The question diamond is in a conventional flowchart."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The pale fill is shared by workflow steps and terminals."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes is on the right exit and No is on the downward exit."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Yes and No directly answer the question about receipts."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No stays horizontal even beside its vertical connector."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The diagram has short action and decision labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are connectors and boxes, with no bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a claim workflow."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The claim and receipt labels are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Yes and No are dark on white, and all node labels are dark on pale fill."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes depict a claims workflow."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The shapes are flowchart symbols."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The boxes contain actions and claim states."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software component is drawn."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Shapes distinguish process roles."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The diamond is a generic flowchart decision."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Light gray is shared by the workflow nodes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes sits on the pay arrow and No on the fix arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The branch labels directly answer the receipt question."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both answer labels and all node text are level."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest action is a short phrase."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a claim procedure."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "All words are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels sit on white and pale gray."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The diagram shows reimbursement."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The nodes are procedural."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The labels describe events, actions and a question."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software containers appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outlines distinguish workflow functions."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The receipt diamond is ordinary flowchart notation."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Beige is shared across the workflow."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each answer sits between its diamond point and destination."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The receipt decision is worded for the visible Yes and No responses."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All captions and branch words sit level."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The labels use brief workflow phrases."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide depicts claim processing."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "All node and branch labels use full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark captions are distinct against cream and beige."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "This is a claims procedure."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The symbols mark workflow roles."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Nodes describe claims work and states."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There is no software container."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The shapes are generic flowchart symbols."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The diamond is an ordinary flowchart decision."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The dark fill is shared across procedural nodes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes is on the east arrow and No on the lower one."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Yes and No directly answer the receipt check."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels all remain level."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only short workflow phrases appear."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no quantitative bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a process illustration."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No terms are abbreviated."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bright answers stand on dark navy."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The nodes are part of a claims workflow."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The shapes are generic process symbols."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The captions describe processing steps and states."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software components appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The shapes distinguish claim workflow functions."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The receipts question is a conventional flowchart decision."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Pale gray is used across the process."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each answer sits on its own outgoing arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The answer words correspond directly to the receipts question."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both answers and all node labels run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Labels are brief action or event phrases."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide shows a claims procedure."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "All action and answer words are complete."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark branch labels sit on white and dark node labels on light gray."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The drawing shows a claims procedure."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "All shapes are process symbols."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The rectangles describe procedural actions."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No software container is drawn."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The shapes encode flowchart roles."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The diamond is a plain flowchart decision."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Pale fill is shared by workflow nodes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each answer interrupts just its own outgoing arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Yes and No are the plain answers to the receipts question."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both question lines and all other labels run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The wrapped question is only three words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The arrows connect nodes and represent no quantities."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit maps a claims procedure."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Labels and captions are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels are distinct against the pale canvas and cards."
+          }
+        }
+      }
+    }
+  ]
 }

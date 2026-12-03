@@ -1,7 +1,7 @@
 {
   "block": "the-ask",
   "definition": "sha256:96aa97eb9f36497f35c53097db8b789a85bbf60e4e9c6aa9c13c9f100c1b5678",
-  "checklist": "sha256:5127da45f955f6d0a69a8ddeb061ffe9f0ed02997002373c712b9616546a6f9c",
+  "checklist": "sha256:0a2ed30ef23de6b036c9e3aa2fcac7237aa84cf02f27ea3becdbdd89cf493a16",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "Exactly three uses: $8.4M, $3.6M and $2.0M columns."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Rule is for a statistical chart; this slide has no chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart on this slide."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black slate $14M and subline on white, well above 4.5:1."
@@ -73,17 +45,9 @@
         "answer": "n/a",
         "evidence": "Tags carry amounts, not status wording."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag; labels are figures."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Each tag reads as its dollar amount from the text, no reliance on fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not a Carbon-style tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -108,10 +72,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The $14M ask sentence sits directly above and introduces the three uses."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list; items are short single fragments anyway."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -147,34 +107,6 @@
         "answer": "yes",
         "evidence": "Three uses only."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart on this slide."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Deep navy serif on white, very high contrast."
@@ -191,17 +123,9 @@
         "answer": "n/a",
         "evidence": "Tags are amounts, not status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Amount is readable from text alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -226,10 +150,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The ask sentence above the rules introduces the uses."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -265,34 +185,6 @@
         "answer": "yes",
         "evidence": "Three uses: $8.4M, $3.6M, $2.0M."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black serif on cream, very high contrast."
@@ -309,17 +201,9 @@
         "answer": "n/a",
         "evidence": "Amount tags, not status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Amounts read from the text, not the beige fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -344,10 +228,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The $14M sentence introduces the three uses beneath."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -383,34 +263,6 @@
         "answer": "yes",
         "evidence": "Three uses."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy, far above 4.5:1."
@@ -427,17 +279,9 @@
         "answer": "n/a",
         "evidence": "Amount tags, not status."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Amounts readable from text, fill is only a faint pill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -462,10 +306,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The ask sentence above introduces the uses."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -501,34 +341,6 @@
         "answer": "yes",
         "evidence": "Three uses."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white."
@@ -545,17 +357,9 @@
         "answer": "n/a",
         "evidence": "Amount tags, not status."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Amount is in the text, not in the pale grey fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -580,10 +384,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Ask sentence above introduces uses."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -619,34 +419,6 @@
         "answer": "yes",
         "evidence": "Three uses."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on near-white, high contrast."
@@ -663,17 +435,9 @@
         "answer": "n/a",
         "evidence": "Amount tags, not status."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Amounts read from text, not fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -699,10 +463,6 @@
         "answer": "yes",
         "evidence": "Ask sentence above introduces uses."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation; the wrap in item two is not a terminator."
@@ -716,5 +476,318 @@
         "evidence": "Dark slate text on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
+    "consulting": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
+    "editorial": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
+    "midnight": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
+    "neutral": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
+    "technical": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
+      "freshHash": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
+      "freshHash": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
+      "freshHash": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
+      "freshHash": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
+      "freshHash": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e",
+      "freshHash": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:96aa97eb9f36497f35c53097db8b789a85bbf60e4e9c6aa9c13c9f100c1b5678",
+      "checklist": "sha256:5127da45f955f6d0a69a8ddeb061ffe9f0ed02997002373c712b9616546a6f9c",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Rule is for a statistical chart; this slide has no chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart on this slide."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag; labels are figures."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not a Carbon-style tag group."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list; items are short single fragments anyway."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart on this slide."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          }
+        }
+      }
+    }
+  ]
 }

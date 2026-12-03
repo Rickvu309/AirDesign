@@ -22,6 +22,8 @@ const fileAt = (commit, file, cwd) => {
   }
 }
 
+const judgedContent = (verdict) => verdict && [verdict.checklist, verdict.images, verdict.answers]
+
 function judgedVerdicts(files, folder, cwd) {
   const wanted = new Set(files)
   const found = new Map()
@@ -32,7 +34,8 @@ function judgedVerdicts(files, folder, cwd) {
       if (!wanted.has(file)) continue
       const verdict = fileAt(commit, file, cwd)
       if (verdict === undefined) continue
-      if (JSON.stringify(verdict.answers) === JSON.stringify(fileAt(`${commit}^`, file, cwd)?.answers)) continue
+      if (JSON.stringify(judgedContent(verdict)) === JSON.stringify(judgedContent(fileAt(`${commit}^`, file, cwd))))
+        continue
       wanted.delete(file)
       found.set(file, { commit, verdict })
     }
@@ -178,12 +181,21 @@ export async function restamp(judgedAt) {
         .map((file) => `${verdictsDir}/${block}/${file}`),
     )
     .map((file) => ({ file, verdict: JSON.parse(readFileSync(path.join(repo, file), "utf8")) }))
+  const { imageHash } = await packageBuild(repo, "@airdesign/taste", "testing/verdict-evidence.js")
+  const unbound = filed.filter(({ verdict }) =>
+    todayOf(verdict).styles.some((style) => !imageHash(verdict.images?.[style])),
+  )
   const behind = filed.filter(({ verdict }) => {
     const now = todayOf(verdict)
-    return verdict.definition !== now.definition || verdict.checklist !== now.checklist
+    return (
+      !unbound.some((each) => each.verdict === verdict) &&
+      (verdict.definition !== now.definition || verdict.checklist !== now.checklist)
+    )
   })
+  const missing = unbound.map(({ file }) => `${file}: missing rendered PNG hashes`)
   if (behind.length === 0) {
-    process.stdout.write("0 verdicts were behind.\n")
+    process.stdout.write(`0 verdicts were behind, ${missing.length} unbound.\n`)
+    if (missing.length > 0) throw new Error(`Judge these again:\n${missing.join("\n")}`)
     return
   }
   const changed = new Set(
@@ -263,7 +275,7 @@ export async function restamp(judgedAt) {
     const code = judgedAt !== undefined && !onMain(judged) ? judgedAt : judged
     queue(byCode, { ...each, judged, code, original })
   }
-  const stale = []
+  const stale = [...missing]
   const provePaint = paintedProofs(repo, run)
   const compared = new Map()
   const anchored = new Set()
@@ -352,6 +364,6 @@ export async function restamp(judgedAt) {
     const outcome = result.verdict === undefined ? "stale" : result.noBreakSpaces ? "restamped by D92" : "restamped"
     process.stdout.write(`${file}: ${outcome} (code of ${code.slice(0, 9)})\n`)
   }
-  process.stdout.write(`${behind.length - stale.length} verdicts restamped, ${stale.length} stale.\n`)
+  process.stdout.write(`${behind.length + missing.length - stale.length} verdicts restamped, ${stale.length} stale.\n`)
   if (stale.length > 0) throw new Error(`Judge these again:\n${stale.join("\n")}`)
 }

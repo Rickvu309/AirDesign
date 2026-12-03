@@ -1,7 +1,7 @@
 {
   "block": "kpi",
   "definition": "sha256:c39e1b1afc6a65f0370fd417a33c1dc3d773d545d9883b026c202b6d237cb337",
-  "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
+  "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "Label and comparison line use plain words (gross margin, target, FY25) with no clashing term."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name; the label is short and complete."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars on the slide, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the label is in a sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only common 'pts' and 'FY25' appear, no invented abbreviation to fit the label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -107,25 +91,9 @@
         "answer": "yes",
         "evidence": "Plain terms used throughout; the comparison line repeats target and FY25 without synonyms for the label."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name appears."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars, rule not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; label itself is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'pts' and 'FY25' are standard, nothing invented."
       },
       "label-contrast": {
         "answer": "yes",
@@ -169,25 +137,9 @@
         "answer": "yes",
         "evidence": "Wording is plain and consistent between label and comparison line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No overly long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; label is in a sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'pts' and 'FY25', no invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
@@ -231,25 +183,9 @@
         "answer": "yes",
         "evidence": "Plain wording, no conflicting terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars, rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the text is sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'pts' and 'FY25' are conventional, no new abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -293,25 +229,9 @@
         "answer": "yes",
         "evidence": "Plain terms with no inconsistent synonyms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name appears."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars on this slide."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; label is sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard 'pts' and 'FY25'."
       },
       "label-contrast": {
         "answer": "yes",
@@ -355,30 +275,183 @@
         "answer": "yes",
         "evidence": "Plain wording used for the same thing throughout."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars, so n/a."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; the label is sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "'pts' and 'FY25' are standard; none invented."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and slate text on near-white; contrast clearly passes 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:08e8ebe238ef6e375bc77858efe24b0b4b40b968cabb70177f5dda26e5b60c1d",
+    "consulting": "sha256:363b310b30e135785706522a59a8dc001d68416eb4be0bdacb9cbad4ee1fdbea",
+    "editorial": "sha256:56f9669075ec12385055286310942a73a580d5f19f5f4b35d27ff18b2435b71b",
+    "midnight": "sha256:59eff9d748bd1e8a8e88964926f2110f92fff0ed9c73bd4acb8b5c64c38da489",
+    "neutral": "sha256:5003b040f13507ec546028ed18cc492bdedbd61fec1a2a40f983cfd3dae4f889",
+    "technical": "sha256:b333c20dc16f1827702961323b1979fa7a6b65e9b9b138cbb389f02f662eeadd"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e3c6aa01356d8e720fa756cfb9915bdaaa3964d940e0f1eed01e91420c130a97",
+      "freshHash": "sha256:08e8ebe238ef6e375bc77858efe24b0b4b40b968cabb70177f5dda26e5b60c1d",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "consulting": {
+      "judgedHash": "sha256:af5b19b18d243349e7e7f89d1f37a0813cf725793b78af584deabbba2ea1d8aa",
+      "freshHash": "sha256:363b310b30e135785706522a59a8dc001d68416eb4be0bdacb9cbad4ee1fdbea",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "editorial": {
+      "judgedHash": "sha256:7422317972cc1434633baf1955fb4434ce82a766c14edb01f2ccaefb0b4f230a",
+      "freshHash": "sha256:56f9669075ec12385055286310942a73a580d5f19f5f4b35d27ff18b2435b71b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 11
+    },
+    "midnight": {
+      "judgedHash": "sha256:8379c748df8f015e35315a102be370b47708056138ae0241ff8bf677f37dadba",
+      "freshHash": "sha256:59eff9d748bd1e8a8e88964926f2110f92fff0ed9c73bd4acb8b5c64c38da489",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:6f4f4ba7d6299d4bd38712850b73c6d7fa89a378e5f607b648eb8d2feb2f8300",
+      "freshHash": "sha256:5003b040f13507ec546028ed18cc492bdedbd61fec1a2a40f983cfd3dae4f889",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 10
+    },
+    "technical": {
+      "judgedHash": "sha256:ed898b2337060b8ce9d4c47b3ce82eb3addc4a3e46eefee97861bd561e2a1d29",
+      "freshHash": "sha256:b333c20dc16f1827702961323b1979fa7a6b65e9b9b138cbb389f02f662eeadd",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c39e1b1afc6a65f0370fd417a33c1dc3d773d545d9883b026c202b6d237cb337",
+      "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category name; the label is short and complete."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the label is in a sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only common 'pts' and 'FY25' appear, no invented abbreviation to fit the label."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category name appears."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; label itself is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'pts' and 'FY25' are standard, nothing invented."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No overly long category name."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; label is in a sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'pts' and 'FY25', no invented short forms."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category name to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the text is sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'pts' and 'FY25' are conventional, no new abbreviation."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category name appears."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; label is sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard 'pts' and 'FY25'."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category name."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; the label is sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "'pts' and 'FY25' are standard; none invented."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "decision-tree",
   "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
-  "checklist": "sha256:d7e1b0a335f54e96d7c48811363dc8c3ca5dfa53c77450e25289050a1d5879e9",
+  "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -40,22 +40,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark bold text on pale grey and on light blue boxes is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes/No sit on the line leaving each question, so the answer they name is clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Branch labels use plain Yes/No that match the questions asked."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; the diagram is a tree."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate Yes/No text on a white background is clearly legible."
       }
     },
     "consulting": {
@@ -90,22 +74,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold text on light grey and on periwinkle fills is strongly legible."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes/No labels sit directly on the branch leaving each question."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain Yes/No answers match the yes/no questions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars in this tree."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark Yes/No text on white reads clearly."
       }
     },
     "editorial": {
@@ -140,22 +108,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black text on pale beige and on terracotta is strongly legible."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes/No sit on the branch lines out of each question."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain Yes/No wording matches the yes/no questions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars present."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown Yes/No text on cream background is legible."
       }
     },
     "midnight": {
@@ -190,22 +142,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "White bold text on dark navy and on mid blue boxes is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes/No placed on the line from each question."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Yes/No labels match the yes/no questions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars on this slide."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey Yes/No text on dark navy is legible."
       }
     },
     "neutral": {
@@ -240,22 +176,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black bold text on pale grey and on periwinkle boxes reads strongly."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes/No sits on each branch leaving a question."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Yes/No wording matches the questions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars in this diagram."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark Yes/No text on white."
       }
     },
     "technical": {
@@ -290,23 +210,176 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy bold text on pale grey and on muted steel blue is legible."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes/No sits on the branch out of each question."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain Yes/No matches the yes/no questions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy Yes/No text on near-white background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+    "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+    "editorial": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+    "midnight": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+    "neutral": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
+    "technical": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+      "freshHash": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+      "freshHash": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+      "freshHash": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+      "freshHash": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
+      "freshHash": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46",
+      "freshHash": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+      "checklist": "sha256:d7e1b0a335f54e96d7c48811363dc8c3ca5dfa53c77450e25289050a1d5879e9",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes/No sit on the line leaving each question, so the answer they name is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Branch labels use plain Yes/No that match the questions asked."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the diagram is a tree."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate Yes/No text on a white background is clearly legible."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes/No labels sit directly on the branch leaving each question."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain Yes/No answers match the yes/no questions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars in this tree."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark Yes/No text on white reads clearly."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes/No sit on the branch lines out of each question."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain Yes/No wording matches the yes/no questions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars present."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown Yes/No text on cream background is legible."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes/No placed on the line from each question."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Yes/No labels match the yes/no questions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars on this slide."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey Yes/No text on dark navy is legible."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes/No sits on each branch leaving a question."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Yes/No wording matches the questions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars in this diagram."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark Yes/No text on white."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes/No sits on the branch out of each question."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain Yes/No matches the yes/no questions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy Yes/No text on near-white background."
+          }
+        }
+      }
+    }
+  ]
 }

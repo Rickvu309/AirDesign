@@ -1,7 +1,7 @@
 {
   "block": "calendar",
   "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
-  "checklist": "sha256:6ee32ddcbba8cd9ea7f0cf2852460db40dd38ebfb59a37ec35cd8b383b44f4fe",
+  "checklist": "sha256:e4394a292cd3a9d7f32f4c199e83c3609d835be76cd16b493e3fa9ded54528a7",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,53 +41,17 @@
         "answer": "yes",
         "evidence": "Book drive is the exact name used both in the cells and the range note."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a monthly calendar grid."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no long chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars carry category labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a library calendar rather than a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The calendar uses ordinary weekday and month abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings and blue or near-black event labels are distinct on white or pale gray."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Dates are part of a library calendar rather than a government numeric table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The event cells do not belong to an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The grid uses whole calendar dates rather than government demonstration values."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no fractional decimals in the calendar."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin gutters form a seven-column, five-row grid with no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Blank positions fall outside September, and the grid is a calendar rather than a data table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -127,53 +91,17 @@
         "answer": "yes",
         "evidence": "The three flagged cells and the footer all use Book drive."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels belong to a calendar rather than chart marks."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The calendar flags the book drive with text arrows rather than bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide shows a library schedule."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Only familiar date and time abbreviations appear in this calendar."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue event labels and dark weekday labels are distinct against their light backgrounds."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Date numbers are positioned inside calendar cells outside a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The event text belongs to a monthly grid rather than IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no comparable UK government numeric values."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The grid contains integer dates and no decimal numbers."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin cell gutters separate actual dates and no extra week or weekday is inserted for spacing."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The empty corners indicate out-of-month positions rather than missing data values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -213,53 +141,17 @@
         "answer": "yes",
         "evidence": "Book drive is used in both the warm accent labels and the date note below."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains a calendar grid rather than a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories with long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The book drive is marked in date cells rather than with horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide is a library event calendar rather than a government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The calendar uses standard weekday and month short forms."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown weekday headings and dark rust event labels are distinct against the cream and beige backgrounds."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The numbers are month dates, outside the government demonstration table scope."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The event labels are calendar entries outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows calendar dates rather than government numeric series."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The calendar contains no decimal values."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Five consecutive week rows use fine dividers without a blank spacer row or column."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Positions outside the month are intentionally blank in the calendar."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -299,53 +191,17 @@
         "answer": "yes",
         "evidence": "The footer and all three blue cells use exactly Book drive."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The layout is a calendar with weekday headers."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The figure has no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The arrow glyph precedes the event name and is not a horizontal bar."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a library calendar."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Standard abbreviations such as Mon and Sep are in a calendar rather than a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light slate headers and bright blue or white event labels stand out on navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The date numbers are calendar positions outside a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The grid is a calendar rather than an IBCS text table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The whole numbers are day labels rather than comparative numeric data."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal measurements appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Grid lines and padding divide the dates without inserting an empty week row or weekday column."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The empty corners reflect where September begins and ends."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -385,53 +241,17 @@
         "answer": "yes",
         "evidence": "Book drive matches in the cells and the dated note below the grid."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The text labels a calendar rather than a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category labels appear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The calendar has no bars with category labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide is a library events calendar."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a calendar with standard date abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray weekday labels and dark or blue event names stand out on light fills."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The numbers are dates in a calendar rather than a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Event names appear in a calendar grid outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The numeric labels designate days of the month."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No dates or times use decimal notation."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The calendar uses thin cell boundaries and has no added spacer row or weekday column."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The blank slots belong to adjacent months and are not missing reported values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -471,58 +291,311 @@
         "answer": "yes",
         "evidence": "The date note and all flagged cells spell Book drive the same way."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The layout is a calendar rather than a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no long names of chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The book drive uses arrow flags, not bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit depicts a library schedule."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The abbreviated days, month and time are conventional calendar notation."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Deep blue weekday and event labels stand out against the pale blue-white fields."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The numeric labels are day numbers in a calendar."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table is shown."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The grid entries are calendar days rather than comparison data."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There is no fractional decimal notation."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Grid lines and internal padding separate calendar cells, with no extra row or column."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The grid has no missing data values and excludes the days outside September."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark navy numerals and deep blue highlights contrast with the light cell fill."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+    "consulting": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+    "editorial": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+    "midnight": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+    "neutral": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+    "technical": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+      "freshHash": "sha256:448044137dab63ca9db11bee050d33ab9332a560195f37a062b96d2cbcb31c6a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+      "freshHash": "sha256:bd158939c79d8800d6d77359a9573bd0bf9f37213f8fff70f9f5d530fa0d5a9b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+      "freshHash": "sha256:74579052c08992592b0c1764b6fe420957c23fc5c1baa3c2e99818057daf2293",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e91699290111668153e3624e5bc9ac52081ecb73aa1498d503a18f4cffda568f",
+      "freshHash": "sha256:5916957788416f0c3112232ba1c750b48499c1baea66733281112aa22bc591c3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+      "freshHash": "sha256:f8a38acf89e1f2cc514f74ee7615b7cfadb15e8714ce081048843c218c9c5021",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526",
+      "freshHash": "sha256:7f21028486309352e06a51155aa8bf53e1bbff4a9ed451d7a25abe147a201526",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c7627339dd246dbd8c543fccd30ea9343618df8a293bb19d475b7a580d466343",
+      "checklist": "sha256:6ee32ddcbba8cd9ea7f0cf2852460db40dd38ebfb59a37ec35cd8b383b44f4fe",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a monthly calendar grid."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no long chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a library calendar rather than a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The calendar uses ordinary weekday and month abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Dates are part of a library calendar rather than a government numeric table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The event cells do not belong to an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The grid uses whole calendar dates rather than government demonstration values."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no fractional decimals in the calendar."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Blank positions fall outside September, and the grid is a calendar rather than a data table."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels belong to a calendar rather than chart marks."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories are shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide shows a library schedule."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Only familiar date and time abbreviations appear in this calendar."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Date numbers are positioned inside calendar cells outside a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The event text belongs to a monthly grid rather than IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no comparable UK government numeric values."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The grid contains integer dates and no decimal numbers."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The empty corners indicate out-of-month positions rather than missing data values."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains a calendar grid rather than a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories with long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide is a library event calendar rather than a government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The calendar uses standard weekday and month short forms."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The numbers are month dates, outside the government demonstration table scope."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The event labels are calendar entries outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows calendar dates rather than government numeric series."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The calendar contains no decimal values."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Positions outside the month are intentionally blank in the calendar."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The layout is a calendar with weekday headers."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The figure has no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a library calendar."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Standard abbreviations such as Mon and Sep are in a calendar rather than a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The date numbers are calendar positions outside a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The grid is a calendar rather than an IBCS text table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The whole numbers are day labels rather than comparative numeric data."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal measurements appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The empty corners reflect where September begins and ends."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The text labels a calendar rather than a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category labels appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide is a library events calendar."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a calendar with standard date abbreviations."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The numbers are dates in a calendar rather than a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Event names appear in a calendar grid outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The numeric labels designate days of the month."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No dates or times use decimal notation."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The blank slots belong to adjacent months and are not missing reported values."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The layout is a calendar rather than a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no long names of chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit depicts a library schedule."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The abbreviated days, month and time are conventional calendar notation."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The numeric labels are day numbers in a calendar."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table is shown."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The grid entries are calendar days rather than comparison data."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There is no fractional decimal notation."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The grid has no missing data values and excludes the days outside September."
+          }
+        }
+      }
+    }
+  ]
 }

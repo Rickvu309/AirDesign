@@ -42,6 +42,7 @@
     {
       "id": "glossary-02",
       "rule": "If synonyms or related terms are included, is their relationship to the preferred term apparent?",
+      "when": "synonyms or related terms",
       "source": {
         "id": "W3-CS-GLOSS",
         "section": "Using this glossary (synonyms, non-preferred terms and related terms sit inside the entry of the preferred term)"

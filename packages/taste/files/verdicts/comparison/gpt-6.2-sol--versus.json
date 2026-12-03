@@ -2,7 +2,7 @@
   "block": "comparison",
   "variant": "versus",
   "definition": "sha256:bd5266a8f50c7f91806a72c85e4fb723ff8bf7a2bb8340c0a140c89d66099726",
-  "checklist": "sha256:9ec1c32fad5d331b9a75899872f2268093789571379dfcb20d94494dcd71897d",
+  "checklist": "sha256:1356957e25523e53cfbc2589f48d377b4f279ac2ef047e23e7be69c3bb617d4c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -42,34 +42,6 @@
         "answer": "yes",
         "evidence": "Current · Branch dispatch is on the left and Proposed · Shared dispatch is on the right."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares two narrative dispatch states without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The dispatch finding is presented as text in the two columns."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading describes an operational proposal without an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares operational states in prose."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Below the headline are the two state headings and no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is current and proposed dispatch operations."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The dispatch comparison presents narrative operational descriptions."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large bold headline is dark on white."
@@ -86,17 +58,9 @@
         "answer": "n/a",
         "evidence": "The VS badge links the two columns. Current and Proposed are in the headings."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The uppercase VS badge signals a comparison, with no GOV.UK status badge."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "VS signals the relationship of the two sides without relying on its pale fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "There is one standalone comparison badge in the gutter."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -121,10 +85,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each dispatch state is named immediately before its own list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullets belong to an internal operations comparison."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -172,34 +132,6 @@
         "answer": "yes",
         "evidence": "The Current prefix appears on the left and the Proposed prefix on the right."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This compares process descriptions in lists without a statistical plot."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline describes an operational change rather than a chart finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares dispatch arrangements in a business slide."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The two sets of dispatch bullets do not form an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle in the two-state display."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares dispatch operations without software architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline and bullets describe workflow without IBCS reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline uses large dark navy lettering on white."
@@ -216,17 +148,9 @@
         "answer": "n/a",
         "evidence": "The badge is a separator and the state labels are in the headings."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "VS is a comparison badge in an operations slide."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The VS letters express the comparison without relying on the light gray background."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Only one central badge appears."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -251,10 +175,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The two serif state headings introduce their own lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "This is a private dispatch proposal with narrative bullets."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -302,34 +222,6 @@
         "answer": "yes",
         "evidence": "Current · Branch dispatch precedes Proposed · Shared dispatch from left to right."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a narrative comparison of two workflows."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The exhibit presents operational bullet lists without a statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The title introduces a dispatch proposal."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The subject is process comparison without an ONS plot."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle appears below the headline and there is no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide describes operating practices in two lists."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The lists compare service dispatch procedures without financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black headline sits on pale cream."
@@ -346,17 +238,9 @@
         "answer": "n/a",
         "evidence": "The badge expresses comparison. The headings carry the state wording."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The VS comparison badge has no GOV.UK status role."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "VS gives the comparison meaning regardless of its cream fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "There is a single central badge without a tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -381,10 +265,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Current · Branch dispatch and Proposed · Shared dispatch introduce the lists under them."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullet lists are part of an operational proposal."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -432,34 +312,6 @@
         "answer": "yes",
         "evidence": "The left heading identifies Current · Branch dispatch and the right identifies Proposed · Shared dispatch."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a pair of workflow lists without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading summarizes a proposed operating change in a text comparison."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to an operational proposal."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The display compares two process states without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The comparison has a single headline and no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide displays narrative dispatch choices."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide is about dispatch practice and has no financial report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White heading letters sit against a deep navy background."
@@ -476,17 +328,9 @@
         "answer": "n/a",
         "evidence": "The pill denotes versus. Status appears in the column headings."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The VS pill is a comparison marker without a GOV.UK status role."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "VS shows the relationship of the columns even without its navy pill fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Only a single VS pill appears between the headings."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -511,10 +355,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The name of each dispatch state serves as its list heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists compare dispatch options in a corporate operations slide."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -562,34 +402,6 @@
         "answer": "yes",
         "evidence": "Current · Branch dispatch sits to the left of Proposed · Shared dispatch."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The picture is a comparison of operational descriptions in text."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart behind the dispatch proposal heading."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading is for a business process exhibit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The display is a narrative operations comparison."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No general statistical chart or subtitle is shown."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The content compares branch and shared dispatch operations."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The display concerns assignment, queues and urgent calls without a financial figure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold black headline appears on white."
@@ -606,17 +418,9 @@
         "answer": "n/a",
         "evidence": "The VS marker separates the columns. State words are in the headings."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The comparison pill is not a GOV.UK status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The VS text identifies the comparison independently of the fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "One pill appears in the gutter without a tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -641,10 +445,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The Current and Proposed subject headings introduce the two lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These lists describe an internal dispatch proposal."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -692,34 +492,6 @@
         "answer": "yes",
         "evidence": "Current · Branch dispatch is explicitly named on the left and Proposed · Shared dispatch on the right."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This exhibit consists of a pair of narrative dispatch lists."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "This headline gives a proposed practice over written comparisons."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The title heads an operations proposal without an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit compares two dispatch processes in text."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no chart subtitle beneath the dispatch headline."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The comparison concerns staff assignment and queue practices."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The proposals involve dispatch operations without financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold navy headline appears on pale blue-gray."
@@ -736,17 +508,9 @@
         "answer": "n/a",
         "evidence": "The badge signals comparison. The headings identify the actual states."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The VS marker is used as a separator in a business comparison."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The letters VS signal the contrast without a color key."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "A single comparison badge occupies the gutter."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -772,10 +536,6 @@
         "answer": "yes",
         "evidence": "The state headings introduce their dispatch lists."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullets describe business operations in comparison columns."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "All six lines end with a word and have no final comma, semicolon or conjunction."
@@ -789,5 +549,318 @@
         "evidence": "Dark navy bullet text and markers sit on a light blue-gray ground."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
+    "consulting": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
+    "editorial": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
+    "midnight": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
+    "neutral": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
+    "technical": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
+      "freshHash": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
+      "freshHash": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
+      "freshHash": "sha256:93ced01ca900a1d72a97b4d0fc6ed05623617d7665a19ead72fcc68117a75e8e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
+      "freshHash": "sha256:059dd1cb837270e8ac5171fa34161b0bfed9dc4b5727255108ffd078ef2f8f1d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
+      "freshHash": "sha256:fa36fd6dd215f45af95f39b01befc8d092edc81fe6be282689e7955a208a5be1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b",
+      "freshHash": "sha256:13c6c736b9f677d5bf90b6af49d6ac1e58f08b25001c88019edff5b8e666123b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:bd5266a8f50c7f91806a72c85e4fb723ff8bf7a2bb8340c0a140c89d66099726",
+      "checklist": "sha256:9ec1c32fad5d331b9a75899872f2268093789571379dfcb20d94494dcd71897d",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares two narrative dispatch states without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The dispatch finding is presented as text in the two columns."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading describes an operational proposal without an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares operational states in prose."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Below the headline are the two state headings and no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is current and proposed dispatch operations."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The dispatch comparison presents narrative operational descriptions."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The uppercase VS badge signals a comparison, with no GOV.UK status badge."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "There is one standalone comparison badge in the gutter."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullets belong to an internal operations comparison."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "This compares process descriptions in lists without a statistical plot."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline describes an operational change rather than a chart finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares dispatch arrangements in a business slide."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The two sets of dispatch bullets do not form an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle in the two-state display."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares dispatch operations without software architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline and bullets describe workflow without IBCS reporting."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "VS is a comparison badge in an operations slide."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Only one central badge appears."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "This is a private dispatch proposal with narrative bullets."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a narrative comparison of two workflows."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The exhibit presents operational bullet lists without a statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The title introduces a dispatch proposal."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The subject is process comparison without an ONS plot."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle appears below the headline and there is no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide describes operating practices in two lists."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The lists compare service dispatch procedures without financial reporting."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The VS comparison badge has no GOV.UK status role."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "There is a single central badge without a tag group."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullet lists are part of an operational proposal."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a pair of workflow lists without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading summarizes a proposed operating change in a text comparison."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to an operational proposal."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The display compares two process states without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The comparison has a single headline and no chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide displays narrative dispatch choices."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide is about dispatch practice and has no financial report."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The VS pill is a comparison marker without a GOV.UK status role."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Only a single VS pill appears between the headings."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists compare dispatch options in a corporate operations slide."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The picture is a comparison of operational descriptions in text."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart behind the dispatch proposal heading."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading is for a business process exhibit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The display is a narrative operations comparison."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No general statistical chart or subtitle is shown."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The content compares branch and shared dispatch operations."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The display concerns assignment, queues and urgent calls without a financial figure."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The comparison pill is not a GOV.UK status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "One pill appears in the gutter without a tag group."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These lists describe an internal dispatch proposal."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "This exhibit consists of a pair of narrative dispatch lists."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "This headline gives a proposed practice over written comparisons."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The title heads an operations proposal without an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit compares two dispatch processes in text."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no chart subtitle beneath the dispatch headline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The comparison concerns staff assignment and queue practices."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The proposals involve dispatch operations without financial reporting."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The VS marker is used as a separator in a business comparison."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "A single comparison badge occupies the gutter."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullets describe business operations in comparison columns."
+          }
+        }
+      }
+    }
+  ]
 }

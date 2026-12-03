@@ -1,7 +1,7 @@
 {
   "block": "dependency-map",
   "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
-  "checklist": "sha256:0958fbf89cc0e9ace75c72a59f1fa31b367a73f28aa7e09601564b4445bc5840",
+  "checklist": "sha256:be35484df107b305cef7b31c37232aedf18914d56239690ca52e3c9b8a95ad19",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,65 +33,9 @@
         "answer": "yes",
         "evidence": "The map has five item nodes and six directed links, counting the two-way link in both directions."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each of the five boxes is named, including Key store at the bottom."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The exhibit presents dependencies among five named booking items under an arrow-direction key."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "This is a dependency map with names and arrow relationships."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes identify dependency items such as Booking service and Availability index."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "All items use the same rectangular shape and the key explains the dependency arrows."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The splits are separate lines from item boxes and there are no process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue highlights Booking portal and the four prerequisites have matching pale fills."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark node names stand out against the medium blue root and light grey child fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Booking portal dependencies appears in large type above the diagram."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading identifies the dependency subject for the directional map."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is three words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with Booking portal, the highlighted root."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The title has no statistical subtitle, and the note below defines the arrows."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title identifies a dependency map scoped to the booking portal."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit names software dependencies without financial data."
       },
       "header-contrast": {
         "answer": "yes",
@@ -105,25 +49,9 @@
         "answer": "yes",
         "evidence": "Booking portal is spelled the same way in the heading and top node."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The names and arrow note are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All names are short enough to fit unbroken, including Availability index."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The only boxes represent named items, and no bars are drawn."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The box labels such as Identity service use sans-serif letters."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Booking portal, Key store and the rest of the item names are written out in full."
       },
       "label-contrast": {
         "answer": "yes",
@@ -155,65 +83,9 @@
         "answer": "yes",
         "evidence": "There are five boxes and five connectors, one of which marks two directions."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All five item boxes show their names in bold, including Availability index."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The slide identifies itself as booking portal dependencies and uses item names in its nodes."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The figure shows dependencies through arrows connected to named software items."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The exhibit labels prerequisite items such as Key store within a dependency map."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Every item is in an equal rectangular box, with no extra architectural shape coding."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The branches leave Booking service directly and do not pass through process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The lavender root stands apart from four equally shaded prerequisite boxes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "The navy labels are clear against the lavender and grey fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A centred serif title names Booking portal dependencies."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading labels the dependency subject of an item-and-arrow diagram."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title uses three words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Booking portal appears first in the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The only supporting line explains arrow direction, and no statistical subtitle appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title states the dependency topic and names the booking portal as its scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The figure maps dependencies among software services and stores."
       },
       "header-contrast": {
         "answer": "yes",
@@ -227,25 +99,9 @@
         "answer": "yes",
         "evidence": "The heading and the highlighted root use the identical words Booking portal."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels and the explanatory note all use level baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Item names use two words each and fit on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The visual has no categories beside horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All the node names use sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The node names use full words such as Booking service and Identity service."
       },
       "label-contrast": {
         "answer": "yes",
@@ -277,65 +133,9 @@
         "answer": "yes",
         "evidence": "Five nodes and six directed relationships are visible, counting both directions of the bottom connector."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each peach or beige rectangle has a bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The diagram depicts named dependencies and supplies a key for arrow direction."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The figure shows the names of prerequisites and how the portal reaches them."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The items are displayed as dependency nodes such as Key store."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Matching rectangular boxes contain every named item."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The arrows connect rectangular software items and the map contains no process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The root box uses peach while all its dependencies use the same light beige."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark bold names show clearly on both peach and pale beige."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Booking portal dependencies is the large serif title above the root box."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading names what the software dependency map depicts."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is three words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Booking portal begins the title and names the starting item."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The only secondary line is an arrow key beneath the diagram."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading names both the dependency subject and the booking portal scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The content is a set of software dependencies."
       },
       "header-contrast": {
         "answer": "yes",
@@ -349,25 +149,9 @@
         "answer": "yes",
         "evidence": "Booking portal in the title matches the wording in the top box exactly."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels and arrow key retain horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The item names are concise two-word labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The slide shows dependency nodes and no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The node names are sans serif even though the title is serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The diagram spells out every item name, including Availability index."
       },
       "label-contrast": {
         "answer": "yes",
@@ -399,65 +183,9 @@
         "answer": "yes",
         "evidence": "The slide shows five nodes and six directed dependencies when the mutual connector is counted twice."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All five boxes carry bright names, from Booking portal to Key store."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The diagram presents named dependency items and a dependency arrow key."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Node names and arrowheads make up the dependency exhibit."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes show the items the portal relies on, including services and an index."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The diagram uses the same rectangular shape for each item."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Arrows connect named items directly without any process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "A blue fill marks the root, with matching navy fills for the other four boxes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "The white labels are distinct against the blue and navy node fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Booking portal dependencies is the large white line above the map."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading names the root and the relationship shown by the map."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title consists of three words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with Booking portal, the central subject of the exhibit."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The diagram has an arrow-direction note below and no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title identifies dependencies and names the booking portal."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and boxes concern software dependencies."
       },
       "header-contrast": {
         "answer": "yes",
@@ -471,25 +199,9 @@
         "answer": "yes",
         "evidence": "The highlighted node repeats Booking portal from the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All box names and the footer use horizontal type."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names such as Availability index fit on one line at full length."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bar chart appears in the dependency map."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The white box labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All visible node names are fully spelled out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -521,65 +233,9 @@
         "answer": "yes",
         "evidence": "Five named nodes and six directed dependencies are visible, including two on the mutual connection."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box is visibly named, including Identity service and Availability index on the same row."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "This exhibit labels items in a software dependency map."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The boxes carry item names and the arrows show their dependencies."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The exhibit depicts prerequisites under a booking portal."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "All five nodes have matching rectangle shapes."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The only nodes are named software items and there are no gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The portal uses lavender while the four subordinate items share the same light grey fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "The near-black labels stand out on lavender and light grey."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A clearly positioned headline reads Booking portal dependencies."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title names the subject of the dependency exhibit."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading has three words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The scope, Booking portal, appears at the beginning of the heading."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The exhibit has a title and an arrow key without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title specifies a booking portal dependency map."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide covers software prerequisites."
       },
       "header-contrast": {
         "answer": "yes",
@@ -593,25 +249,9 @@
         "answer": "yes",
         "evidence": "Booking portal in the root matches Booking portal in the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The five names and the direction note are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even Availability index fits easily on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no labels beside horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The dependency names are set in sans-serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Names such as Booking service and Key store use full words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -643,65 +283,9 @@
         "answer": "yes",
         "evidence": "Five linked items and six arrowheads are visible, with no omitted group called out."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All five blue or grey boxes display their item names."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The title and arrow key identify the boxes as items in a dependency map."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The nodes show named participants in the dependency paths."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The nodes represent dependency items such as Identity service and Availability index."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Identical rectangle shapes hold the names, with the root highlighted by fill."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The map has item boxes and connectors with no process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue is used for the booking portal and all other nodes share a pale blue-grey fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy names stand out against both the blue root fill and pale child fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large centred title reads Booking portal dependencies."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title describes the root and the dependencies the diagram traces."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The complete title has three words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Booking portal opens the headline and is also the first node."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The supporting note below the exhibit defines an arrow and there is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading gives both the booking portal and the dependency subject."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title introduces a map of software relationships."
       },
       "header-contrast": {
         "answer": "yes",
@@ -715,30 +299,519 @@
         "answer": "yes",
         "evidence": "The term Booking portal is used consistently in the heading and root box."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All node names and the footer read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Two-word names such as Identity service fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The visual depicts dependency links and has no data bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The item labels all use sans-serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The map uses complete names throughout, including the Key store node."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy box labels and the slate footer stand out against their light backgrounds."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+    "consulting": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+    "editorial": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+    "midnight": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+    "neutral": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+    "technical": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+      "freshHash": "sha256:28b9b71c4d3748e03fc6401288e7e5722cf77e64552b14c34f54279abf6f1243",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+      "freshHash": "sha256:6cb727695f8cd2c561d4d42ff59f1eaa0a4bbc7aabe3b07185ce8bf5488a9409",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+      "freshHash": "sha256:d1d5b37691431f3ab1e98ce417bcf28750fc2dee2921f58d9331ddba8a4e3a06",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+      "freshHash": "sha256:d4245cb8f1e6a173fdf0aab38448d177c37da01675d3af19511afda6e774b6b6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+      "freshHash": "sha256:aff9fbc6f04fb2aea1624cd59a5a9d588bf9a60c273ce5050565587e680cf801",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969",
+      "freshHash": "sha256:d500e0a037a2653d87f0e167f45d9cdad94b6129abc934363f6014b55a325969",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:cecdf617eb647b544b45f55334e1df7a06231394f041589400274f4e9850d4aa",
+      "checklist": "sha256:0958fbf89cc0e9ace75c72a59f1fa31b367a73f28aa7e09601564b4445bc5840",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each of the five boxes is named, including Key store at the bottom."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The exhibit presents dependencies among five named booking items under an arrow-direction key."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "This is a dependency map with names and arrow relationships."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The boxes identify dependency items such as Booking service and Availability index."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "All items use the same rectangular shape and the key explains the dependency arrows."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The splits are separate lines from item boxes and there are no process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue highlights Booking portal and the four prerequisites have matching pale fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Booking portal dependencies appears in large type above the diagram."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading identifies the dependency subject for the directional map."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is three words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with Booking portal, the highlighted root."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The title has no statistical subtitle, and the note below defines the arrows."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title identifies a dependency map scoped to the booking portal."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit names software dependencies without financial data."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The names and arrow note are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All names are short enough to fit unbroken, including Availability index."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The box labels such as Identity service use sans-serif letters."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Booking portal, Key store and the rest of the item names are written out in full."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five item boxes show their names in bold, including Availability index."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The slide identifies itself as booking portal dependencies and uses item names in its nodes."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The figure shows dependencies through arrows connected to named software items."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The exhibit labels prerequisite items such as Key store within a dependency map."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Every item is in an equal rectangular box, with no extra architectural shape coding."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The branches leave Booking service directly and do not pass through process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The lavender root stands apart from four equally shaded prerequisite boxes."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A centred serif title names Booking portal dependencies."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading labels the dependency subject of an item-and-arrow diagram."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title uses three words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Booking portal appears first in the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The only supporting line explains arrow direction, and no statistical subtitle appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title states the dependency topic and names the booking portal as its scope."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The figure maps dependencies among software services and stores."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels and the explanatory note all use level baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Item names use two words each and fit on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All the node names use sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The node names use full words such as Booking service and Identity service."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each peach or beige rectangle has a bold name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The diagram depicts named dependencies and supplies a key for arrow direction."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The figure shows the names of prerequisites and how the portal reaches them."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The items are displayed as dependency nodes such as Key store."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Matching rectangular boxes contain every named item."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The arrows connect rectangular software items and the map contains no process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The root box uses peach while all its dependencies use the same light beige."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Booking portal dependencies is the large serif title above the root box."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading names what the software dependency map depicts."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is three words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Booking portal begins the title and names the starting item."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The only secondary line is an arrow key beneath the diagram."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The heading names both the dependency subject and the booking portal scope."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The content is a set of software dependencies."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels and arrow key retain horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The item names are concise two-word labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The node names are sans serif even though the title is serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The diagram spells out every item name, including Availability index."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five boxes carry bright names, from Booking portal to Key store."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The diagram presents named dependency items and a dependency arrow key."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Node names and arrowheads make up the dependency exhibit."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The boxes show the items the portal relies on, including services and an index."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The diagram uses the same rectangular shape for each item."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Arrows connect named items directly without any process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "A blue fill marks the root, with matching navy fills for the other four boxes."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Booking portal dependencies is the large white line above the map."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading names the root and the relationship shown by the map."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title consists of three words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with Booking portal, the central subject of the exhibit."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The diagram has an arrow-direction note below and no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title identifies dependencies and names the booking portal."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The heading and boxes concern software dependencies."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All box names and the footer use horizontal type."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names such as Availability index fit on one line at full length."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The white box labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All visible node names are fully spelled out."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box is visibly named, including Identity service and Availability index on the same row."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "This exhibit labels items in a software dependency map."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The boxes carry item names and the arrows show their dependencies."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The exhibit depicts prerequisites under a booking portal."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "All five nodes have matching rectangle shapes."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The only nodes are named software items and there are no gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The portal uses lavender while the four subordinate items share the same light grey fill."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A clearly positioned headline reads Booking portal dependencies."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title names the subject of the dependency exhibit."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading has three words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The scope, Booking portal, appears at the beginning of the heading."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The exhibit has a title and an arrow key without a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title specifies a booking portal dependency map."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide covers software prerequisites."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The five names and the direction note are all horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Even Availability index fits easily on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The dependency names are set in sans-serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Names such as Booking service and Key store use full words."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five blue or grey boxes display their item names."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The title and arrow key identify the boxes as items in a dependency map."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The nodes show named participants in the dependency paths."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The nodes represent dependency items such as Identity service and Availability index."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Identical rectangle shapes hold the names, with the root highlighted by fill."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The map has item boxes and connectors with no process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue is used for the booking portal and all other nodes share a pale blue-grey fill."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large centred title reads Booking portal dependencies."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title describes the root and the dependencies the diagram traces."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The complete title has three words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Booking portal opens the headline and is also the first node."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The supporting note below the exhibit defines an arrow and there is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The heading gives both the booking portal and the dependency subject."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title introduces a map of software relationships."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All node names and the footer read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Two-word names such as Identity service fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The item labels all use sans-serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The map uses complete names throughout, including the Key store node."
+          }
+        }
+      }
+    }
+  ]
 }

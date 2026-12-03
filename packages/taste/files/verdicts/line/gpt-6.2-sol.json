@@ -1,7 +1,7 @@
 {
   "block": "line",
   "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
-  "checklist": "sha256:909dfc91fe643a621fb825ba695a75a0fd2627be07d6cad3f4ff5d2bd58d770c",
+  "checklist": "sha256:1760833484860d04357133c6bd95a583011c3556fd9dd903a509692c9ab7e032",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -57,14 +57,6 @@
         "answer": "n/a",
         "evidence": "The group names sit beside line ends."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is an illustrative company dataset."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart communicates a general-audience store pilot result."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark endpoint names and slate ticks stand against white."
@@ -105,21 +97,9 @@
         "answer": "yes",
         "evidence": "W8 values of 4.5 and 3.3 differ by the claimed 1.2 percentage points."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart identifies an illustrative store pilot without an ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The AirDesign pilot exhibit has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies conversion percent, the store cohorts and weeks 1–8."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit plots store conversion over time."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -129,25 +109,9 @@
         "answer": "yes",
         "evidence": "Dark bold headline and slate subtitle are clear on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This is an AirDesign pilot exhibit without Urban Institute context."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names the illustrative store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are illustrative company data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The company pilot has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone store chart has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -203,14 +167,6 @@
         "answer": "n/a",
         "evidence": "The exhibit uses time-series strokes without horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign is the source for this illustrative study."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plain-language exhibit reports a store pilot result."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark endpoint names and gray ticks stand out on white."
@@ -251,21 +207,9 @@
         "answer": "yes",
         "evidence": "The plotted terminal values of 4.5 and 3.3 support the 1.2-point lead."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide credits illustrative AirDesign data and has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The pilot chart has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The second line names the rate with its unit, both cohorts and the eight-week window."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a time-series chart of conversion."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -275,25 +219,9 @@
         "answer": "yes",
         "evidence": "The near-black title and dark gray subtitle stand against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source belongs to a company pilot exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution identifies the illustrative store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The footer credits AirDesign's illustrative dataset."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The plot has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone pilot chart has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -349,14 +277,6 @@
         "answer": "n/a",
         "evidence": "The store names label line endpoints."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The chart cites an illustrative AirDesign dataset."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a narrative store pilot exhibit for general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black group names and brown-gray week labels stand out on cream."
@@ -397,21 +317,9 @@
         "answer": "yes",
         "evidence": "The 4.5 and 3.3 endpoints make the claimed lead exactly 1.2 percentage points."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit identifies a company pilot without an ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide has an illustrative AirDesign source without an ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the rate and unit, the two store cohorts and weeks 1–8."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart shows a statistical time series."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -421,25 +329,9 @@
         "answer": "yes",
         "evidence": "The near-black title and brown-gray subtitle sit on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is sourced to AirDesign without Urban Institute context."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the illustrative store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The footer credits illustrative company data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The company pilot exhibit has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -495,14 +387,6 @@
         "answer": "n/a",
         "evidence": "The plot has lines without bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is an illustrative company pilot."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide states a general-audience store comparison."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and pale blue-gray ticks stand apart from navy."
@@ -543,21 +427,9 @@
         "answer": "yes",
         "evidence": "The 4.5 and 3.3 rates confirm the 1.2-point W8 lead."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The company pilot chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This illustrative pilot carries no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies weekly conversion percent, the cohorts and weeks 1–8."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide charts weekly conversion."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -567,25 +439,9 @@
         "answer": "yes",
         "evidence": "White and pale blue-gray header text contrast against navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source is for an illustrative AirDesign pilot."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names the store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "AirDesign supplies illustrative data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "This standalone pilot chart has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -641,14 +497,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars are plotted."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source identifies an illustrative AirDesign dataset."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide communicates a general store pilot finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark group names and gray ticks contrast with white."
@@ -689,21 +537,9 @@
         "answer": "yes",
         "evidence": "4.5 minus 3.3 confirms the claimed 1.2-point lead at W8."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This AirDesign chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The company pilot has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the percent conversion rate, cohorts and weeks 1–8."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The figure is a line plot of conversion."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -713,25 +549,9 @@
         "answer": "yes",
         "evidence": "The near-black title and slate subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit identifies an illustrative company dataset."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source identifies the store conversion pilot dataset as illustrative."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The footer cites AirDesign's illustrative data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The standalone study has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "There is no ONS designation on the company chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -787,14 +607,6 @@
         "answer": "n/a",
         "evidence": "No bars appear beside category labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit credits illustrative company data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plot is a finding-led store comparison for general readers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark endpoint labels and slate ticks contrast with the pale blue field."
@@ -835,21 +647,9 @@
         "answer": "yes",
         "evidence": "The two W8 labels differ by the stated 1.2 percentage points."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The illustrative pilot is shown without ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The AirDesign exhibit has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives weekly conversion in percent, the cohorts and weeks 1–8."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows weekly store data."
       },
       "header-financial-subject": {
         "answer": "n/a",
@@ -859,30 +659,303 @@
         "answer": "yes",
         "evidence": "A dark navy title and slate subtitle stand out on pale blue."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The chart is an illustrative AirDesign study."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer specifies the store conversion pilot dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The figure sources an illustrative company dataset."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone pilot chart has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "The slate attribution is distinct on pale blue."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+    "consulting": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+    "editorial": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+    "midnight": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+    "neutral": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+    "technical": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:f3092c3af8f2abdec8dab0482519dec12d75e68277a83306b334fb6a2498444e",
+      "freshHash": "sha256:9f39bbb2ed062c0773cf5d277ef407dfe40114cf7f2ec52ecc50464959e956f0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "consulting": {
+      "judgedHash": "sha256:0abdb395f050cc960f346df5dd41da11f6eb247b043f55c3284d198836efbe93",
+      "freshHash": "sha256:30a4565a72717ae681efdd15c3af95896008092b76a7a1499e6e910f41a2e4de",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "editorial": {
+      "judgedHash": "sha256:cbe30d16af7966d1374ea36627bf355970da72efafcdf09dd5ef7fd06ae860ae",
+      "freshHash": "sha256:ccaea888c9bba451439f0ffc3db3a79d333452efff77b5306de9b6eb475045ab",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 11
+    },
+    "midnight": {
+      "judgedHash": "sha256:eb4724339cf7029b587f35b2fe1b483854ed9c184d87e43b2e4fa95600c55898",
+      "freshHash": "sha256:40a6b3a5d72eac1b150d55489c2147b87877a5f47eb5eb4c5925708416317123",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "neutral": {
+      "judgedHash": "sha256:6499974902997d39de6f600facc3b75488043c53580993bcaf891f4da23b2b03",
+      "freshHash": "sha256:2a72294e1305f07e7fa37b9f1a63e61e855da8dff6870f20ea6af08d1be1c631",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "technical": {
+      "judgedHash": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
+      "freshHash": "sha256:c01e4a6e2ad44f2e87d5b5e03c980c6315abeece7bc33e3615f75ffc4357eae5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:ba07df0a51e0a1787afdfc69cf6774725988f01d81d1d69d9e1bf6f5ce167fb3",
+      "checklist": "sha256:909dfc91fe643a621fb825ba695a75a0fd2627be07d6cad3f4ff5d2bd58d770c",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is an illustrative company dataset."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart communicates a general-audience store pilot result."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart identifies an illustrative store pilot without an ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The AirDesign pilot exhibit has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit plots store conversion over time."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This is an AirDesign pilot exhibit without Urban Institute context."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are illustrative company data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The company pilot has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone store chart has no ONS designation."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign is the source for this illustrative study."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plain-language exhibit reports a store pilot result."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide credits illustrative AirDesign data and has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The pilot chart has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a time-series chart of conversion."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source belongs to a company pilot exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The footer credits AirDesign's illustrative dataset."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The plot has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone pilot chart has no ONS designation."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The chart cites an illustrative AirDesign dataset."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a narrative store pilot exhibit for general readers."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit identifies a company pilot without an ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide has an illustrative AirDesign source without an ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart shows a statistical time series."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is sourced to AirDesign without Urban Institute context."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The footer credits illustrative company data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The company pilot exhibit has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS designation."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is an illustrative company pilot."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide states a general-audience store comparison."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The company pilot chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This illustrative pilot carries no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide charts weekly conversion."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source is for an illustrative AirDesign pilot."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "AirDesign supplies illustrative data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "This standalone pilot chart has no ONS designation."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source identifies an illustrative AirDesign dataset."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide communicates a general store pilot finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This AirDesign chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The company pilot has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The figure is a line plot of conversion."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit identifies an illustrative company dataset."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The footer cites AirDesign's illustrative data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The standalone study has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "There is no ONS designation on the company chart."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit credits illustrative company data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plot is a finding-led store comparison for general readers."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The illustrative pilot is shown without ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The AirDesign exhibit has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows weekly store data."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The chart is an illustrative AirDesign study."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The figure sources an illustrative company dataset."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone pilot chart has no ONS designation."
+          }
+        }
+      }
+    }
+  ]
 }

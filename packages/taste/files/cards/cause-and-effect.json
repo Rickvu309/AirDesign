@@ -81,6 +81,7 @@
     {
       "id": "cause-presumed-marked",
       "rule": "Is a cause that is assumed rather than evidenced drawn with a dashed outline and a question mark, and are there as few of these as the argument allows?",
+      "when": "an assumed cause",
       "source": {
         "id": "REF-NERC-ECFC-LL",
         "section": "Attachment 1, p. 8 and Figure A4: a hole that requires an assumption must be clearly indicated as theorized by dotted or dashed outlines and question marks, and presumptive items need to be as few as possible"
@@ -90,6 +91,7 @@
     {
       "id": "cause-grouped-above-five",
       "rule": "Where there are more than five causes, are they grouped under named categories attached to the line, rather than listed flat?",
+      "when": "more than five causes",
       "source": {
         "id": "REF-NHS-FISHBONE-HOWTO",
         "section": "p. 2: agree the major cause categories and attach them to the centreline of the diagram. The guide groups at every size; the five-cause threshold is not in it. Grouped in 2 of 3 references (NHS England six categories, BCG five class groups); NERC attaches seven causes to its line without categories."

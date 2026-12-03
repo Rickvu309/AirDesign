@@ -54,6 +54,7 @@
     {
       "id": "worked-example-validity",
       "rule": "If the example presents a wrong step for discussion, does a visible prompt ask the learner to examine the error or explain why it changes the answer?",
+      "when": "a wrong step",
       "source": {
         "id": "W4-EFS-WWC-ALGEBRA",
         "section": "Recommendation 1, How to carry out the recommendation, point 2: “students should explain why identified errors led to an incorrect answer”"

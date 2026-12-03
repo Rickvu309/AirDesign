@@ -2,7 +2,7 @@
   "block": "stacked-column",
   "variant": "100%",
   "definition": "sha256:3094e070a3192e108bc85a67263e999af85dff16a93e974f08fa772e48759398",
-  "checklist": "sha256:0e9d35ccd6297eddb5744311f9ea37656fc2d788e2ce1be685178a955fc9ba5e",
+  "checklist": "sha256:de441382106caab10dbb644ff372fd7427069171bd6f8ffcd97a3ecb025043d7",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -62,14 +62,6 @@
         "answer": "n/a",
         "evidence": "Department letters sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide concerns US university admissions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit uses A–F as department identifiers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate department letters and dark outcome labels are on white."
@@ -122,10 +114,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is UC Berkeley admissions outcomes."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The measure is share of graduate applicants by admissions outcome."
@@ -134,17 +122,9 @@
         "answer": "yes",
         "evidence": "Dark blue-black and slate header text sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The admissions exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses published University of California admissions data."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -212,14 +192,6 @@
         "answer": "n/a",
         "evidence": "Department letters sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide concerns US university admissions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit uses A–F as department identifiers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The right-side outcome names and bottom letters contrast with white."
@@ -272,10 +244,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is UC Berkeley admissions outcomes."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The measure is share of graduate applicants by admissions outcome."
@@ -284,17 +252,9 @@
         "answer": "yes",
         "evidence": "The dark title and dark gray subtitle sit on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The admissions exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses published University of California admissions data."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -362,14 +322,6 @@
         "answer": "n/a",
         "evidence": "Department letters sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide concerns US university admissions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit uses A–F as department identifiers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark department and outcome labels are placed on cream."
@@ -422,10 +374,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is UC Berkeley admissions outcomes."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The measure is share of graduate applicants by admissions outcome."
@@ -434,17 +382,9 @@
         "answer": "yes",
         "evidence": "Black title and dark brown-gray subtitle sit on the cream field."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The admissions exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses published University of California admissions data."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -512,14 +452,6 @@
         "answer": "n/a",
         "evidence": "Department letters sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide concerns US university admissions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit uses A–F as department identifiers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light department letters and white outcome labels are set on near-black navy."
@@ -572,10 +504,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is UC Berkeley admissions outcomes."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The measure is share of graduate applicants by admissions outcome."
@@ -584,17 +512,9 @@
         "answer": "yes",
         "evidence": "White and light blue-gray header text contrast against navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The admissions exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses published University of California admissions data."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -662,14 +582,6 @@
         "answer": "n/a",
         "evidence": "Department letters sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide concerns US university admissions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit uses A–F as department identifiers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray department letters and near-black outcome names are on white."
@@ -722,10 +634,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is UC Berkeley admissions outcomes."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The measure is share of graduate applicants by admissions outcome."
@@ -734,17 +642,9 @@
         "answer": "yes",
         "evidence": "Near-black title and dark gray subtitle are on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The admissions exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses published University of California admissions data."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -812,14 +712,6 @@
         "answer": "n/a",
         "evidence": "Department letters sit below vertical columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide concerns US university admissions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit uses A–F as department identifiers."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate department labels and dark outcome names sit on pale gray-blue."
@@ -872,10 +764,6 @@
         "answer": "yes",
         "evidence": "The subtitle identifies graduate admissions by department and outcome at UC Berkeley in autumn 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The subject is UC Berkeley admissions outcomes."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The measure is share of graduate applicants by admissions outcome."
@@ -884,17 +772,9 @@
         "answer": "yes",
         "evidence": "The navy title and slate subtitle sit on pale gray-blue."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The admissions exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names Bickel, Hammel and O’Connell (1975) and the UCBAdmissions table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses published University of California admissions data."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -909,5 +789,198 @@
         "evidence": "The attribution uses slate lettering on pale gray-blue."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:4a07622924d631c44eed9eb280be531f7eebdd00992c6a476bccd9e914fbc74a",
+    "consulting": "sha256:45f105323343b99fa7b4902981bbb11ac500fbc60940bf57600b63a473aa7cfb",
+    "editorial": "sha256:10307826fe78f197883d71a5c6cbb6000622c79e05a3656d36ac36d03bebec51",
+    "midnight": "sha256:a73783b7c6e3d1a7fd0a5b807abdaad57f09862bcf99c3e70a990a4591800be6",
+    "neutral": "sha256:699e6c7be84d88ebf6e64e3dd3524b95abcb2313715dde59671908d609e752b9",
+    "technical": "sha256:f8bdfc91631ed99c8f93c70e6506f8722b70aa5d3e48462abaea357c1b507c14"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:6f630185ea734420faf7789d694245fea497d1b1c6b8df64f3030088661baf98",
+      "freshHash": "sha256:4a07622924d631c44eed9eb280be531f7eebdd00992c6a476bccd9e914fbc74a",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 33
+    },
+    "consulting": {
+      "judgedHash": "sha256:45b458f07c2f453a463e69cea027afd3440967d2e2a605ab323137f5fa29f353",
+      "freshHash": "sha256:45f105323343b99fa7b4902981bbb11ac500fbc60940bf57600b63a473aa7cfb",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 33
+    },
+    "editorial": {
+      "judgedHash": "sha256:d1a643f8d58fb78ef139a0494444ce0a23a88efff67d521fb72f11ee73f02399",
+      "freshHash": "sha256:10307826fe78f197883d71a5c6cbb6000622c79e05a3656d36ac36d03bebec51",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "midnight": {
+      "judgedHash": "sha256:e51db500fa931e6357d4f721767452d8d09c02c9d9d44f190b99f1f1ffa1dc4b",
+      "freshHash": "sha256:a73783b7c6e3d1a7fd0a5b807abdaad57f09862bcf99c3e70a990a4591800be6",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "neutral": {
+      "judgedHash": "sha256:c38b43a114951c260cfd1c3256a944406e1c3afd8e794eda43f54cae641bd2c3",
+      "freshHash": "sha256:699e6c7be84d88ebf6e64e3dd3524b95abcb2313715dde59671908d609e752b9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 15
+    },
+    "technical": {
+      "judgedHash": "sha256:43e8f615bdaa7f19cd487e193d8278b9292a5a59515b6ef968aabfcf8cb9fce8",
+      "freshHash": "sha256:f8bdfc91631ed99c8f93c70e6506f8722b70aa5d3e48462abaea357c1b507c14",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 19
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:3094e070a3192e108bc85a67263e999af85dff16a93e974f08fa772e48759398",
+      "checklist": "sha256:0e9d35ccd6297eddb5744311f9ea37656fc2d788e2ce1be685178a955fc9ba5e",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide concerns US university admissions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit uses A–F as department identifiers."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is UC Berkeley admissions outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The admissions exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses published University of California admissions data."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide concerns US university admissions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit uses A–F as department identifiers."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is UC Berkeley admissions outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The admissions exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses published University of California admissions data."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide concerns US university admissions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit uses A–F as department identifiers."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is UC Berkeley admissions outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The admissions exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses published University of California admissions data."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide concerns US university admissions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit uses A–F as department identifiers."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is UC Berkeley admissions outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The admissions exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses published University of California admissions data."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide concerns US university admissions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit uses A–F as department identifiers."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is UC Berkeley admissions outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The admissions exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses published University of California admissions data."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide concerns US university admissions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit uses A–F as department identifiers."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The subject is UC Berkeley admissions outcomes."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The admissions exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses published University of California admissions data."
+          }
+        }
+      }
+    }
+  ]
 }

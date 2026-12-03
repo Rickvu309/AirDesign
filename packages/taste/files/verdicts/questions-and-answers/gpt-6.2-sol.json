@@ -1,7 +1,7 @@
 {
   "block": "questions-and-answers",
   "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
-  "checklist": "sha256:ce33d72cbb2c63487bc96b38a419baf456717e482e0ebfd3a3d9afe509a24acb",
+  "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,57 +45,13 @@
         "answer": "n/a",
         "evidence": "The questions and answers form the whole exhibit and there are no separate labels to reconcile with accompanying exhibit text."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart appears beside the Q&A."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories are present."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars or bar labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The employee Q&A contains no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is no technical figure on the slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark bold question text stands out from white."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This slide has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The Porto headline is followed by plain Q&A rather than a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart title is present."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The relocation figure appears in an answer, with no IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -139,57 +95,13 @@
         "answer": "n/a",
         "evidence": "There is no additional exhibit prose accompanying the Q&A's question–answer pairs."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The block contains no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart-category labels are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars appear beside the questions."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart on the white slide."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide includes no labeled technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The questions use deep navy text on the white canvas."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The Porto slide has questions and answers but no chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title belongs to a Q&A with no general-audience finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The slide shows no ONS-style chart title."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart below the heading."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide does not depict a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting exhibit is present."
       },
       "header-contrast": {
         "answer": "yes",
@@ -233,57 +145,13 @@
         "answer": "n/a",
         "evidence": "The paired exchange is the only exhibit, with no additional exhibit labels and prose to compare."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart text appears on the cream slide."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The rows are questions, with no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The company Q&A includes no technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The questions are near-black on a light cream background."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The Q&A has no statistical chart to title."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no finding-led chart below the Porto headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS headline is present."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The top line introduces a Q&A rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram accompanies the text."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This is employee communication, with no IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -327,57 +195,13 @@
         "answer": "n/a",
         "evidence": "No accompanying exhibit text repeats or renames the subjects of the questions."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are no chart labels on the navy slide."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The text contains no categories from a chart."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars to align with labels."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide has no technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Bright white question text strongly contrasts with the dark navy canvas."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The Q&A has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline summarizes the move, with no finding-led chart shown."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS exhibit to supply a chart title."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The dark slide contains no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or chart subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram is visible."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Relocation allowances are discussed in a Q&A and there is no IBCS reporting exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -421,57 +245,13 @@
         "answer": "n/a",
         "evidence": "The image has just the paired Q&A and no separate exhibit terminology to match."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There is no chart text to orient."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories occur in the question column."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars on this slide."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is no technical figure with abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black question text is clear against the white field."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart is present."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The employee headline sits above a Q&A, without a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart appears."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The top line is the title of a Q&A rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide contains no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit appears alongside the relocation Q&A."
       },
       "header-contrast": {
         "answer": "yes",
@@ -515,62 +295,355 @@
         "answer": "n/a",
         "evidence": "There is no second exhibit or supporting prose with independent labels to match."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels are visible."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The two columns hold questions and answers with no bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The Q&A does not include a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "There is no labeled technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy questions are strongly differentiated from the pale background."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title addresses the support move and does not accompany a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart title occurs in the block."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The pale slide contains a Q&A rather than an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram on the slide."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The block contains no IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy title separates clearly from the pale blue-gray field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
+    "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
+    "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
+    "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
+    "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
+    "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:85d21689d375f4690f7423b5a45a1dfb5d7ae1e06ca057315c9aaec6f8822bdf",
+      "freshHash": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:d89b59750ea27b90d21d6fc0c0eb0366525a49cd7eb5e2093d592a6e3bbaac0b",
+      "freshHash": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "editorial": {
+      "judgedHash": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
+      "freshHash": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
+      "freshHash": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
+      "freshHash": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76",
+      "freshHash": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+      "checklist": "sha256:ce33d72cbb2c63487bc96b38a419baf456717e482e0ebfd3a3d9afe509a24acb",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart appears beside the Q&A."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories are present."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The employee Q&A contains no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is no technical figure on the slide."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "This slide has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The Porto headline is followed by plain Q&A rather than a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart title is present."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The relocation figure appears in an answer, with no IBCS exhibit."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The block contains no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart-category labels are shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart on the white slide."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide includes no labeled technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The Porto slide has questions and answers but no chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title belongs to a Q&A with no general-audience finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The slide shows no ONS-style chart title."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart below the heading."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide does not depict a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting exhibit is present."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart text appears on the cream slide."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The rows are questions, with no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The company Q&A includes no technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The Q&A has no statistical chart to title."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no finding-led chart below the Porto headline."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS headline is present."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The top line introduces a Q&A rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram accompanies the text."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This is employee communication, with no IBCS exhibit."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are no chart labels on the navy slide."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The text contains no categories from a chart."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide has no technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The Q&A has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline summarizes the move, with no finding-led chart shown."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS exhibit to supply a chart title."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The dark slide contains no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or chart subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram is visible."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Relocation allowances are discussed in a Q&A and there is no IBCS reporting exhibit."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There is no chart text to orient."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories occur in the question column."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is no technical figure with abbreviations."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart is present."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The employee headline sits above a Q&A, without a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart appears."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The top line is the title of a Q&A rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide contains no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit appears alongside the relocation Q&A."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels are visible."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The Q&A does not include a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "There is no labeled technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title addresses the support move and does not accompany a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart title occurs in the block."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The pale slide contains a Q&A rather than an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram on the slide."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The block contains no IBCS exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

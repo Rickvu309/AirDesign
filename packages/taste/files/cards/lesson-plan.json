@@ -63,6 +63,7 @@
     {
       "id": "lesson-plan-time-scales",
       "rule": "If clock or elapsed time appears alongside activity lengths, are the two time readings clearly labelled?",
+      "when": "clock or elapsed times beside activity lengths",
       "source": {
         "id": "W4-QUAN-HAR",
         "section": "Workshop Snapshot, Table 1, separate “Clock time (e.g., 4 pm)” and “Activity length” columns"
@@ -72,6 +73,7 @@
     {
       "id": "lesson-plan-session",
       "rule": "If a session length or end time is shown, do the activity times fit inside it?",
+      "when": "a session length or end time",
       "source": {
         "id": "W4R-B-CRLT-LESSON",
         "section": "(6) Create a realistic timeline: “Estimate how much time each of the activities will take, then plan some extra time for each”; convention for the arithmetic check"

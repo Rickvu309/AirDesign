@@ -1,7 +1,7 @@
 {
   "block": "sequence-diagram",
   "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
-  "checklist": "sha256:8fda68eba6f473e31fc86b04394cfbe4c957b45578ceb66f75228fd07e12d356",
+  "checklist": "sha256:313c562c91a5022e30d77ffeebee5e1f39373a41692ef85b5cdebf31dc27f3e0",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,21 +41,9 @@
         "answer": "yes",
         "evidence": "Clearance and receipt echo the headline."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The participant labels are short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside UK government chart format."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -65,65 +53,9 @@
         "answer": "yes",
         "evidence": "Dark labels contrast with white and pale gray."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's clearance-then-email order is visible in the last two arrows."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside ONS chart style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle names a payment scenario without a statistic."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 view."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark heading and slate subtitle contrast with white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All three participant heads have visible names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The lifeline heads are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The messages describe interaction outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The head rectangles belong to sequence notation."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateway appears."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The head fills are outside C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -133,10 +65,6 @@
         "answer": "yes",
         "evidence": "Action names are direct and the standalone key explains arrow notation."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "There are no stacked segments."
@@ -144,10 +72,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The three key entries have no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "This key is outside ONS chart style."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -191,21 +115,9 @@
         "answer": "yes",
         "evidence": "Portal, clearance and receipt terms match the heading."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The participant, arrow and key labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Resident, Portal and Card service fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The marks are message lines rather than bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside UK government chart conventions."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -215,65 +127,9 @@
         "answer": "yes",
         "evidence": "Dark labels stand out on white and gray."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exchange uses no statistical plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The bottom email arrow follows clearance as the headline states."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit is outside ONS chart style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Online permit payment identifies the scenario without a statistic."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The plot has lifelines outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black headline and dark gray subtitle are clear on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All participant boxes are visibly named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The sequence participants are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows exchanges outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 containers or components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The head shapes are outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateway appears."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The gray fills have no C4 meaning."
       },
       "node-contrast": {
         "answer": "yes",
@@ -283,10 +139,6 @@
         "answer": "yes",
         "evidence": "Arrows name actions directly and the key explains their graphical styles."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The sequence has nothing stacked."
@@ -294,10 +146,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The arrow samples and labels are unboxed."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The sequence key is outside ONS chart format."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -341,21 +189,9 @@
         "answer": "yes",
         "evidence": "Clearance and receipt repeat the terms in the headline."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Names, messages and key entries are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The participant labels are short and fully shown."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This interaction is outside UK government chart format."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -365,65 +201,9 @@
         "answer": "yes",
         "evidence": "Dark labels contrast with cream and warm white."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide has events rather than a statistical plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The receipt follows Payment cleared just as in the headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside ONS chart style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle names the interaction without a statistical measure."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The permit interaction has no IBCS reporting data."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark heading and brown scope text stand out on off-white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The three cream heads have visible names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The participants are sequence heads outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The actions are shown as messages outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 component or container is shown."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Cream boxes mark lifeline heads outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN decisions appear."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The cream participant fills are outside C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -433,10 +213,6 @@
         "answer": "yes",
         "evidence": "Events are labelled directly and the key explains three line conventions."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The key contains no IBCS data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacked categories appear."
@@ -444,10 +220,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The three samples sit free on the canvas."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The key belongs to sequence notation outside ONS."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -491,21 +263,9 @@
         "answer": "yes",
         "evidence": "The headings and messages use the same receipt and payment clearance terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All white labels are level."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The three participant names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The light lines depict messages without bar marks."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside UK government chart conventions."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -515,65 +275,9 @@
         "answer": "yes",
         "evidence": "White labels are visible on navy and dark participant fills."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The bottom two arrows show payment clearing before the receipt is sent."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside ONS chart style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Online permit payment states scenario scope outside statistical charting."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram is shown."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS measure is shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White and slate header text contrast with dark navy."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Resident, Portal and Card service are visible on the heads."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Lifeline heads are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The interaction messages are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 components or containers appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The navy heads belong to sequence notation."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There is no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The participant fills are outside C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -583,10 +287,6 @@
         "answer": "yes",
         "evidence": "Message labels are direct and the separate key explains arrow syntax."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The message key is not for stacks."
@@ -594,10 +294,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The legend has no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The legend is for a sequence outside ONS formatting."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -641,21 +337,9 @@
         "answer": "yes",
         "evidence": "The Email receipt and Payment cleared labels repeat headline concepts."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All name, message and key labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All participant names fit without shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The horizontal marks are arrows with no bar plot."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This exchange is outside UK government chart style."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -665,65 +349,9 @@
         "answer": "yes",
         "evidence": "Near-black text stands out on white and pale gray."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical plot appears."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The clearance arrow and later receipt depict the headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside ONS chart formatting."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide contains no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle identifies a transaction without statistics."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The interaction is outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide has no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark headline and gray subtitle contrast with white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each of the three rounded heads displays a name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The heads are lifeline participants outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The diagram shows interaction rather than C4 roles."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The rounded heads belong to sequence notation."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateway is drawn."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The participant fills are outside C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -733,10 +361,6 @@
         "answer": "yes",
         "evidence": "Each arrow has a direct event name and the key explains the arrow types."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "There is no stack."
@@ -744,10 +368,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The gray key is not enclosed."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The arrow legend is outside ONS chart conventions."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -791,21 +411,9 @@
         "answer": "yes",
         "evidence": "The named Portal and receipt and clearance labels match the headline."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels use horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The participant names are compact."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There is no horizontal bar series."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside UK government chart styles."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -815,65 +423,9 @@
         "answer": "yes",
         "evidence": "Navy type contrasts with pale blue and gray."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide depicts events without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Email follows clearance in the diagram as stated in the title."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The sequence is outside ONS chart style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle names a process rather than a statistical measure."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The diagram uses lifelines outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark heading and slate scope text stand out against the pale canvas."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All three participant boxes have visible names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The lifeline heads are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The message exchange is outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The boxes represent lifeline heads outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The message sequence has no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The pale blue-gray participant fill is outside C4."
       },
       "node-contrast": {
         "answer": "yes",
@@ -883,10 +435,6 @@
         "answer": "yes",
         "evidence": "Message labels name events and the key explains the reused arrow styles."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no IBCS series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The sequence has no stacked categories."
@@ -894,10 +442,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The notation key is unboxed."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The sequence key is outside ONS chart format."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -908,5 +452,534 @@
         "evidence": "Dark legend labels contrast with the pale blue canvas."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+    "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+    "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+    "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+    "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+      "freshHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+      "freshHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:5739f18e02e02fb160bee279e394548e637edfe28ed8bfcaeeda80df566ab96e",
+      "freshHash": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:ff879d36c81168c8805ea1df454d0e0a453e2570a1bc20aed572e9f6cd609cbc",
+      "freshHash": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:234cb58c18d6a11cf33bcdcdd76e62d590b98e80f2ea5af9ad984ea7e3bfc00c",
+      "freshHash": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:c02abaf07e1a04b322282fa9f9285297324ad43eb2d3b3926916f3448cf6eade",
+      "freshHash": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:8fda68eba6f473e31fc86b04394cfbe4c957b45578ceb66f75228fd07e12d356",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The participant labels are short."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside UK government chart format."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's clearance-then-email order is visible in the last two arrows."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside ONS chart style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle names a payment scenario without a statistic."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 view."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS measure."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All three participant heads have visible names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The lifeline heads are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The messages describe interaction outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The head rectangles belong to sequence notation."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateway appears."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The head fills are outside C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "This key is outside ONS chart style."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The participant, arrow and key labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Resident, Portal and Card service fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside UK government chart conventions."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exchange uses no statistical plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The bottom email arrow follows clearance as the headline states."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit is outside ONS chart style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Online permit payment identifies the scenario without a statistic."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The plot has lifelines outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS reporting measure."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All participant boxes are visibly named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The sequence participants are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows exchanges outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 containers or components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The head shapes are outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateway appears."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The gray fills have no C4 meaning."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The sequence key is outside ONS chart format."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Names, messages and key entries are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The participant labels are short and fully shown."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This interaction is outside UK government chart format."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide has events rather than a statistical plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The receipt follows Payment cleared just as in the headline."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside ONS chart style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle names the interaction without a statistical measure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The permit interaction has no IBCS reporting data."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The three cream heads have visible names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The participants are sequence heads outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The actions are shown as messages outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 component or container is shown."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Cream boxes mark lifeline heads outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN decisions appear."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The cream participant fills are outside C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The key contains no IBCS data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The key belongs to sequence notation outside ONS."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All white labels are level."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The three participant names are short."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside UK government chart conventions."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The bottom two arrows show payment clearing before the receipt is sent."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside ONS chart style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Online permit payment states scenario scope outside statistical charting."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram is shown."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS measure is shown."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Resident, Portal and Card service are visible on the heads."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Lifeline heads are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The interaction messages are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 components or containers appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The navy heads belong to sequence notation."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There is no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The participant fills are outside C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The legend is for a sequence outside ONS formatting."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All name, message and key labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All participant names fit without shortening."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This exchange is outside UK government chart style."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical plot appears."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The clearance arrow and later receipt depict the headline."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside ONS chart formatting."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide contains no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle identifies a transaction without statistics."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The interaction is outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide has no IBCS exhibit."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each of the three rounded heads displays a name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The heads are lifeline participants outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The diagram shows interaction rather than C4 roles."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The rounded heads belong to sequence notation."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateway is drawn."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The participant fills are outside C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The arrow legend is outside ONS chart conventions."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels use horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The participant names are compact."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside UK government chart styles."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide depicts events without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Email follows clearance in the diagram as stated in the title."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The sequence is outside ONS chart style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle names a process rather than a statistical measure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The diagram uses lifelines outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS measure."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All three participant boxes have visible names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The lifeline heads are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The message exchange is outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The boxes represent lifeline heads outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The message sequence has no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The pale blue-gray participant fill is outside C4."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no IBCS series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The sequence key is outside ONS chart format."
+          }
+        }
+      }
+    }
+  ]
 }

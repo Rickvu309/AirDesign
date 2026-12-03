@@ -1,7 +1,7 @@
 {
   "block": "situation-complication-resolution",
   "definition": "sha256:aceb45e92a6c034b5f5629f6460c80f03e5e3c037f3be1cb99332d70d309d901",
-  "checklist": "sha256:72e588cecf064e63218e4ec40203cb42361eeeb467448a727d57fd4fd131359d",
+  "checklist": "sha256:0872006a36722089b9226a74c255e8b34bcf4e9c38bceeaaf85aac3449516941",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Each of the first two boxes contains exactly two sentences."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale gray-blue box fills over the white background reads with strong contrast."
@@ -98,34 +70,6 @@
       "scr-short-setup": {
         "answer": "yes",
         "evidence": "Each of the first two boxes contains exactly two sentences."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide."
       },
       "header-contrast": {
         "answer": "yes",
@@ -161,34 +105,6 @@
         "answer": "yes",
         "evidence": "Each of the first two boxes contains exactly two sentences."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark brown text on beige box fills over the cream background reads with strong contrast."
@@ -222,34 +138,6 @@
       "scr-short-setup": {
         "answer": "yes",
         "evidence": "Each of the first two boxes contains exactly two sentences."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide."
       },
       "header-contrast": {
         "answer": "yes",
@@ -285,34 +173,6 @@
         "answer": "yes",
         "evidence": "Each of the first two boxes contains exactly two sentences."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale gray-blue box fills over the white background reads with strong contrast."
@@ -347,38 +207,251 @@
         "answer": "yes",
         "evidence": "Each of the first two boxes contains exactly two sentences."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle or statistical exhibit is present on this slide."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present; the slide is a three-part narrative."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears on this slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on pale blue-gray box fills over the very light background reads with strong contrast."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2be86825619ab3e234aecae10672d03a5689d93b049b2a6a020984f9c6781543",
+    "consulting": "sha256:22b18e7dec59ecb46f5a0b66baff1e60d84257d7ddca6078dccd4eb15a354cf0",
+    "editorial": "sha256:9cd0f6e1af51ba70a5548d47a9e2b46d2597e080aad7969b9fe6eb39ca5d30bd",
+    "midnight": "sha256:550dabc18bfcdb910f6f88292942f9c61587b314f8bf88b0c786e4cf24e592a5",
+    "neutral": "sha256:0cd03841a93050d3941a9a6d7b3246ea254158571d27bb32d376fce66393195a",
+    "technical": "sha256:b1129ebba4466a45c548933e05d693b02f154b8d517d81316a2e817cb70519c0"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2be86825619ab3e234aecae10672d03a5689d93b049b2a6a020984f9c6781543",
+      "freshHash": "sha256:2be86825619ab3e234aecae10672d03a5689d93b049b2a6a020984f9c6781543",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:22b18e7dec59ecb46f5a0b66baff1e60d84257d7ddca6078dccd4eb15a354cf0",
+      "freshHash": "sha256:22b18e7dec59ecb46f5a0b66baff1e60d84257d7ddca6078dccd4eb15a354cf0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:b344dbafc53909188431df79d8c45f31354859c8f71804885152c3c09fc32bdf",
+      "freshHash": "sha256:9cd0f6e1af51ba70a5548d47a9e2b46d2597e080aad7969b9fe6eb39ca5d30bd",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:c1ce801cc29b3673b330a140fa2b6c499ccd8f95e9da1eb75d33da67362f423c",
+      "freshHash": "sha256:550dabc18bfcdb910f6f88292942f9c61587b314f8bf88b0c786e4cf24e592a5",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:311cb0c0e6cc04eff209ef0d96cb52bfbc39de1df95274347f8ccc8f547c6184",
+      "freshHash": "sha256:0cd03841a93050d3941a9a6d7b3246ea254158571d27bb32d376fce66393195a",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:519506d1d9b86328b936726e61a040f252fa3f1a83abedbc4c60590f4d487534",
+      "freshHash": "sha256:b1129ebba4466a45c548933e05d693b02f154b8d517d81316a2e817cb70519c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:aceb45e92a6c034b5f5629f6460c80f03e5e3c037f3be1cb99332d70d309d901",
+      "checklist": "sha256:72e588cecf064e63218e4ec40203cb42361eeeb467448a727d57fd4fd131359d",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart appears in this three-box narrative block, so the chart-title rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no chart or exhibit here, so a finding headline cannot apply to this block."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart headline exists; the slide has only the box labels."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "This is not an ONS-style statistical chart, so there is no chart headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle or statistical exhibit is present on this slide."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present; the slide is a three-part narrative."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears on this slide."
+          }
+        }
+      }
+    }
+  ]
 }

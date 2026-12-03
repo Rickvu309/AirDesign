@@ -1,7 +1,7 @@
 {
   "block": "pyramid",
   "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
-  "checklist": "sha256:a7a01e2c00004520a3c2792f0b710390c490098357b040869c95dd3f23944af2",
+  "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -37,10 +37,6 @@
         "answer": "yes",
         "evidence": "Every name is an adjective plus 'clients': Everyday, Affluent, Premier and Private clients."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "There is no bar, column or area chart in this image, only a pyramid."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "Only one pyramid is shown, so there are no comparable panels with axes to match."
@@ -57,10 +53,6 @@
         "answer": "yes",
         "evidence": "There are no tick labels, and all visible text including the arrow caption is horizontal."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is a client-segment pyramid, not a Nature-style research figure with unit-labelled axes."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White tier names on the solid blue and the dark grey labels on white are both clearly readable."
@@ -73,25 +65,9 @@
         "answer": "yes",
         "evidence": "The labels use plain words like 'clients' and 'invested' with no separate exhibit text renaming the tiers."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All tier names are short, such as 'Private clients', so none needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars exist; the tier labels are placed consistently to the right of each tier."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart; the labels are in a clean sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard currency notation such as $25k and $1M appears, with no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -127,10 +103,6 @@
         "answer": "yes",
         "evidence": "The names share the pattern adjective plus 'clients'."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "The block contains no bar, column or area chart that would need a zero baseline."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "There is a single pyramid and no side-by-side panels to compare."
@@ -147,10 +119,6 @@
         "answer": "yes",
         "evidence": "All text is horizontal and there are no tick labels to tilt."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is a client pyramid rather than a Nature-style research figure."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White names on the saturated blue tiers and dark grey labels on white are easily read."
@@ -163,25 +131,9 @@
         "answer": "yes",
         "evidence": "Plain terms 'clients' and 'invested' are used consistently with the tier names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label line is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The category names are brief and complete."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are present in this block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The block is not a UK government chart and its labels use a sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only shorthand is conventional k and M currency notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -217,10 +169,6 @@
         "answer": "yes",
         "evidence": "Each tier name is an adjective followed by 'clients'."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "No bar, column or area chart is drawn."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "Only one pyramid is present, with no comparable panels."
@@ -237,10 +185,6 @@
         "answer": "yes",
         "evidence": "All text, including the arrow caption, sits horizontally and there are no tick labels."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is not a Nature-style research figure with measurement-unit axes."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White tier text on the brown fill and dark text on the cream background are comfortably legible."
@@ -253,25 +197,9 @@
         "answer": "yes",
         "evidence": "The labels use the same plain client and investment language as the tiers."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Label text runs horizontally throughout."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short and fully written out."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars to which a right-edge rule could apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is invented; only familiar k and M amounts appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -307,10 +235,6 @@
         "answer": "yes",
         "evidence": "All names follow the same adjective-plus-clients form."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "There is no bar, column or area chart in the image."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "A single pyramid means no comparable panels with different bounds."
@@ -327,10 +251,6 @@
         "answer": "yes",
         "evidence": "There are no tick labels and all text is set horizontally."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is a client-segment pyramid, not a research figure with unit-labelled axes."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Dark names on the light-blue tiers and light labels on the navy background are readable."
@@ -343,25 +263,9 @@
         "answer": "yes",
         "evidence": "Plain client and invested wording is used with no separate exhibit terminology."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The tier names are short and unshortened."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The block has no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels use a sans-serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard k and M money notation is used."
       },
       "label-contrast": {
         "answer": "yes",
@@ -397,10 +301,6 @@
         "answer": "yes",
         "evidence": "The names are all adjective-plus-clients phrases."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "No bar or column chart is present."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "Only one block is drawn, so no panel axes need to be compared."
@@ -417,10 +317,6 @@
         "answer": "yes",
         "evidence": "All text is horizontal and there are no tick labels."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "It is not a Nature-style research figure."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White names on blue and grey labels on white read clearly."
@@ -433,25 +329,9 @@
         "answer": "yes",
         "evidence": "The labels use the same plain terms as the tier names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All tier names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars in this pyramid."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviation is introduced, only k and M."
       },
       "label-contrast": {
         "answer": "yes",
@@ -487,10 +367,6 @@
         "answer": "yes",
         "evidence": "Every tier name is an adjective followed by 'clients'."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "There is no bar, column or area chart."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "There is only one pyramid, so no comparable panels exist."
@@ -507,10 +383,6 @@
         "answer": "yes",
         "evidence": "All text is horizontal and no tick labels exist."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "This is not a Nature-style research figure with unit-labelled axes."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White names on the muted blue and dark grey labels on white are legible."
@@ -523,30 +395,231 @@
         "answer": "yes",
         "evidence": "Plain client and investment terms are used throughout."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No tier name is long enough to need shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The block has no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only abbreviations are conventional k and M."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey side text on white and white tier text on blue are both readable."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+    "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+    "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+    "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+    "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+      "freshHash": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+      "freshHash": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:02ac2f787a07060ebf79f7e32181682e1840c58e2ebe58ee9e5d18e21536bf4a",
+      "freshHash": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:43d0e5725583caf6e83ca00623e9fcd070c24f9de5df5b0c2b36f7339c47d18f",
+      "freshHash": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:33eb413c580327ca034647a932dc473d45b752bdc9b749aa3c85c5f7365f3912",
+      "freshHash": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:af39ee5324bb0739807461dff63f14b58b800f7a2739dd6417b4ae8b16ab0799",
+      "freshHash": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+      "checklist": "sha256:a7a01e2c00004520a3c2792f0b710390c490098357b040869c95dd3f23944af2",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "There is no bar, column or area chart in this image, only a pyramid."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "This is a client-segment pyramid, not a Nature-style research figure with unit-labelled axes."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All tier names are short, such as 'Private clients', so none needs shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart; the labels are in a clean sans-serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard currency notation such as $25k and $1M appears, with no invented abbreviation."
+          }
+        },
+        "consulting": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "The block contains no bar, column or area chart that would need a zero baseline."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "This is a client pyramid rather than a Nature-style research figure."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label line is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The category names are brief and complete."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The block is not a UK government chart and its labels use a sans-serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only shorthand is conventional k and M currency notation."
+          }
+        },
+        "editorial": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "No bar, column or area chart is drawn."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "This is not a Nature-style research figure with measurement-unit axes."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Label text runs horizontally throughout."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category names are short and fully written out."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is invented; only familiar k and M amounts appear."
+          }
+        },
+        "midnight": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "There is no bar, column or area chart in the image."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "This is a client-segment pyramid, not a research figure with unit-labelled axes."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The tier names are short and unshortened."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels use a sans-serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard k and M money notation is used."
+          }
+        },
+        "neutral": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "No bar or column chart is present."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "It is not a Nature-style research figure."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Labels are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All tier names are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; labels are sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviation is introduced, only k and M."
+          }
+        },
+        "technical": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "There is no bar, column or area chart."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "This is not a Nature-style research figure with unit-labelled axes."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No tier name is long enough to need shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviations are conventional k and M."
+          }
+        }
+      }
+    }
+  ]
 }

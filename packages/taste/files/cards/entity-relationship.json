@@ -71,6 +71,7 @@
     {
       "id": "entity-relationship-subset",
       "rule": "When the field lists leave out foreign keys or other fields, does every association still appear as a relationship line?",
+      "when": "field lists that leave out foreign keys or fields",
       "source": {
         "id": "W4-EFS-MERMAID-ER",
         "section": "Introduction under the page title (\"often a small subset of attributes is enough\"; in a logical model leave foreign keys out \"because the associative relationships already convey the way that entities are associated\")"

@@ -1,7 +1,7 @@
 {
   "block": "resource-plan",
   "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
-  "checklist": "sha256:7301f84bbae446d2079a02484ed6eb43881e0d4a5dc6cc94cba99b07afd7a885",
+  "checklist": "sha256:fb9721fc3b7262156c9801a6c601c9dad19819a9f0c197f933d8d5f1258e600b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,81 +41,21 @@
         "answer": "yes",
         "evidence": "Staff hours used in title and header; plain row names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; month abbreviations are standard."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate header on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table; right-aligned anyway."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table; all whole hours."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairlines only; no empty spacer rows or columns."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; em dash used anyway."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white; blue 216 about 6:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -155,81 +95,21 @@
         "answer": "yes",
         "evidence": "Staff hours consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels, grey header about 5.7:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table; right-aligned anyway."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows or columns."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; em dash used anyway."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white; bright blue 216 about 6:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -269,81 +149,21 @@
         "answer": "yes",
         "evidence": "Staff hours consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on cream, brown-grey header above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table; right-aligned anyway."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows or columns."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; em dash used anyway."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark on cream; rust 216 about 5.3:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -383,81 +203,21 @@
         "answer": "yes",
         "evidence": "Staff hours consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on navy; grey-blue header above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table; right-aligned anyway."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows or columns."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; em dash used anyway."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "White on navy; light blue 216 about 7:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -497,81 +257,21 @@
         "answer": "yes",
         "evidence": "Staff hours consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white; grey header above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table; right-aligned anyway."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows or columns."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; em dash used anyway."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark on white; blue 216 above 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -611,86 +311,459 @@
         "answer": "yes",
         "evidence": "Staff hours consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on near-white; slate header above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table; right-aligned anyway."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table; left-aligned anyway."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No spacer rows or columns."
       },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Not Urban Institute-style; em dash used anyway."
-      },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark on near-white; blue 216 above 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Figures dark on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+    "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+    "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+    "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+    "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+    "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+      "freshHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+      "freshHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:e47db5b410a3f375b4de66cb1bf2307b55fbf3b1e8fc56e054d7e73afa18470e",
+      "freshHash": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 75
+    },
+    "midnight": {
+      "judgedHash": "sha256:542b0958d6483780e8299925a1a7e9ef427c2a9e0e8031b9033d7ca540f383ce",
+      "freshHash": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 93
+    },
+    "neutral": {
+      "judgedHash": "sha256:da89454ddb4d1904ec922311ffd2c435fc87de47ec9b90eac97af8e9c103e819",
+      "freshHash": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00033757716049382714,
+      "maxChannelDelta": 81
+    },
+    "technical": {
+      "judgedHash": "sha256:4d5d348a99fb267faeefa9e08851d4aa124b77487604bfdd3a04059f232ad306",
+      "freshHash": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+      "checklist": "sha256:7301f84bbae446d2079a02484ed6eb43881e0d4a5dc6cc94cba99b07afd7a885",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; month abbreviations are standard."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table; right-aligned anyway."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table; all whole hours."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; em dash used anyway."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table; right-aligned anyway."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; em dash used anyway."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table; right-aligned anyway."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; em dash used anyway."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table; right-aligned anyway."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; em dash used anyway."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table; right-aligned anyway."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; em dash used anyway."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table; right-aligned anyway."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table; left-aligned anyway."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Not Urban Institute-style; em dash used anyway."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          }
+        }
+      }
+    }
+  ]
 }

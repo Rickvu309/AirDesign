@@ -1,7 +1,7 @@
 {
   "block": "options-table",
   "definition": "sha256:a3782e4d350ece70f1014a80ee6de5dc22f74288c80d070bc0f5fb55f6bf65db",
-  "checklist": "sha256:6997c299bfd761ff3f048d36c224c71233ff087cb692f16b26d85a505126dee6",
+  "checklist": "sha256:946ad6b627885b9a56cee38e1c66280606051b7d0b39544327e5fb51e14bfda3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,29 +33,9 @@
         "answer": "yes",
         "evidence": "A blue Recommended badge and a shaded band mark the Buy a platform column."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Not a UK government table; each column's figures also start at the same left edge after the icon."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text cells such as Held by us and Full are left-aligned in their columns."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "$6.2M, $3.9M and $4.4M all use one decimal place."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one appears."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows are divided by hairlines and padding; no empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No value is missing, so no marker is needed."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -69,25 +49,9 @@
         "answer": "yes",
         "evidence": "Labels use plain words and the cell text reuses them (partner, vendor, launch)."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All row and column labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long; Control of the roadmap fits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; the row labels share one left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are invented; only $M appears in values."
       },
       "label-contrast": {
         "answer": "yes",
@@ -105,17 +69,9 @@
         "answer": "yes",
         "evidence": "Recommended is a descriptive status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Recommended is capitalised only on its first letter."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word Recommended carries the meaning without relying on the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag's left edge lines up with the Buy a platform header text beneath it."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -151,29 +107,9 @@
         "answer": "yes",
         "evidence": "Bright blue Recommended badge above Buy a platform plus a grey band on the column."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Not a UK government table; figures align at each column's left edge."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text entries are left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All three dollar figures show one decimal."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals under one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows or columns; spacing comes from cell padding."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -187,25 +123,9 @@
         "answer": "yes",
         "evidence": "Plain terms are reused between labels and cells."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest label Control of the roadmap fits on one line unshortened."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; row labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -223,17 +143,9 @@
         "answer": "yes",
         "evidence": "Recommended is a descriptive adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text itself says Recommended."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tag left edge matches the Buy a platform header below."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -269,29 +181,9 @@
         "answer": "yes",
         "evidence": "Rust Recommended badge and beige column band on Buy a platform."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Not a UK government table; figures start at the same edge in each column."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text cells are left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "$6.2M, $3.9M, $4.4M share one decimal."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No sub-one decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -305,25 +197,9 @@
         "answer": "yes",
         "evidence": "Same plain wording is used across labels and cells."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label needs shortening; the longest sits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; row labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -341,17 +217,9 @@
         "answer": "yes",
         "evidence": "Descriptive adjective Recommended."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word carries the meaning, not the rust colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Badge left edge lines up with the Buy a platform header."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -387,29 +255,9 @@
         "answer": "yes",
         "evidence": "Blue pill Recommended and a raised rounded panel highlight Buy a platform."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Not a UK government table; figures share a left start in each column."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text cells are left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All dollar values show one decimal."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals under one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -423,25 +271,9 @@
         "answer": "yes",
         "evidence": "Labels and cell text use the same plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is overlong."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; row labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -459,17 +291,9 @@
         "answer": "yes",
         "evidence": "Recommended is descriptive."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Text states Recommended regardless of fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Pill left edge matches the Buy a platform header."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -505,29 +329,9 @@
         "answer": "yes",
         "evidence": "Blue pill Recommended over a light shaded Buy a platform column."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Not a UK government table; figures start at the same edge per column."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text cells left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "One decimal on all dollar figures."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No sub-one decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -541,25 +345,9 @@
         "answer": "yes",
         "evidence": "Consistent plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels; all one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; row labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -577,17 +365,9 @@
         "answer": "yes",
         "evidence": "Descriptive adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word Recommended states the meaning."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Left edge aligns with the Buy a platform header."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -623,29 +403,9 @@
         "answer": "yes",
         "evidence": "Dark blue Recommended badge and tinted column band over Buy a platform."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Not a UK government table; figures start at a common left edge per column."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Text cells left-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All dollar figures have one decimal."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -659,25 +419,9 @@
         "answer": "yes",
         "evidence": "Plain terms are reused between labels and cells."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No overlong labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; row labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations invented."
       },
       "label-contrast": {
         "answer": "yes",
@@ -695,17 +439,9 @@
         "answer": "yes",
         "evidence": "Recommended is descriptive."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Text states the status."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Badge left edge matches the Buy a platform header."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -716,5 +452,342 @@
         "evidence": "White on dark blue is well above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
+    "consulting": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
+    "editorial": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
+    "midnight": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
+    "neutral": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
+    "technical": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:865bd4ecff0596dac56925579839c790307544855084d7f5c63ce20c75d5b0e5",
+      "freshHash": "sha256:6b12efcad03c280a676e865c047fba3cfab4c43746798323dc63eff27e059b14",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:1460918c3bee6a2b1769f6d526e951afc1d55583729040abc9e2792ffbc3e5d3",
+      "freshHash": "sha256:95db73ef3dc3fd24973bc0da1efb2e54179148fa2086d47c9264e5b0fb09d087",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:efe4d59558a2d76eb51edf3b3c8c55d12bfb0b3db45f830c7d8443fe580aa048",
+      "freshHash": "sha256:47e09a1fc2577e0458a2a3155197b7fa1fa4b7a845ecd04ad8ef4397f044aad4",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:112a342cb48c2d99c5460632d117c5d1c463e2ac5bd177f8ff5b2f12c68046a3",
+      "freshHash": "sha256:3e23228e691931fe40a94bc0251f954e8d5c5843c92f0fd2218d84b4aed42437",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:8c66e00cc645fd34272094efbe1a9dd4cc8d461e0f1918a05fea405c1e3f818b",
+      "freshHash": "sha256:300e303d9e00c31f2143d8ca374e3fda0fe9f3ae08be26382bad81fc8cae0f1f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:d1f813bff272ba706d6e638fd7e28920c88a26e48971721dce0f5965324e76b0",
+      "freshHash": "sha256:abab68db043ca9a7e71344f48334ea2f9742a13b9dc0bc7541d57968869db4df",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 26
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a3782e4d350ece70f1014a80ee6de5dc22f74288c80d070bc0f5fb55f6bf65db",
+      "checklist": "sha256:6997c299bfd761ff3f048d36c224c71233ff087cb692f16b26d85a505126dee6",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Not a UK government table; each column's figures also start at the same left edge after the icon."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Text cells such as Held by us and Full are left-aligned in their columns."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "$6.2M, $3.9M and $4.4M all use one decimal place."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal below one appears."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No value is missing, so no marker is needed."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All row and column labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No label is long; Control of the roadmap fits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are invented; only $M appears in values."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Recommended is capitalised only on its first letter."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag's left edge lines up with the Buy a platform header text beneath it."
+          }
+        },
+        "consulting": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Not a UK government table; figures align at each column's left edge."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Text entries are left-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All three dollar figures show one decimal."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals under one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest label Control of the roadmap fits on one line unshortened."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Tag left edge matches the Buy a platform header below."
+          }
+        },
+        "editorial": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Not a UK government table; figures start at the same edge in each column."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Text cells are left-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "$6.2M, $3.9M, $4.4M share one decimal."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No sub-one decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No label needs shortening; the longest sits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Badge left edge lines up with the Buy a platform header."
+          }
+        },
+        "midnight": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Not a UK government table; figures share a left start in each column."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Text cells are left-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All dollar values show one decimal."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals under one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No label is overlong."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Pill left edge matches the Buy a platform header."
+          }
+        },
+        "neutral": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Not a UK government table; figures start at the same edge per column."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Text cells left-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "One decimal on all dollar figures."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No sub-one decimals."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long labels; all one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Left edge aligns with the Buy a platform header."
+          }
+        },
+        "technical": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Not a UK government table; figures start at a common left edge per column."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Text cells left-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All dollar figures have one decimal."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals below one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No overlong labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations invented."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Badge left edge matches the Buy a platform header."
+          }
+        }
+      }
+    }
+  ]
 }

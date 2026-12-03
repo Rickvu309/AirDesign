@@ -1,7 +1,7 @@
 {
   "block": "system-context",
   "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
-  "checklist": "sha256:692dfd96c04655ca23126477768b957a715362482361aae64d7e517dbed34e09",
+  "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -57,10 +57,6 @@
         "answer": "yes",
         "evidence": "The key identifies the person silhouette and distinguishes the highlighted system box from a plain system box."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The library relationships form a C4 context diagram with no process gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Blue tint is confined to Library Loans, while the four surrounding boxes share the pale neutral fill."
@@ -69,33 +65,9 @@
         "answer": "yes",
         "evidence": "Near-black node names, types and descriptions sit on pale gray or pale blue fills."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The visible heading names a library system context diagram, with no statistical chart beneath it."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading introduces the scope of a system map with no data finding to headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The six-word heading introduces C4 system context."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The heading opens with System Context and names the library subject on the same line."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The title stands alone above the diagram with no statistical subtitle."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "System Context diagram specifies the type and Library Loans names the system in scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title describes library software relationships, with no financial exhibit present."
       },
       "header-contrast": {
         "answer": "yes",
@@ -109,21 +81,9 @@
         "answer": "yes",
         "evidence": "The key and node labels share plain terms such as person and system, and action labels use ordinary library vocabulary."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Even Queries stock in on the vertical arrow is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short node labels such as Library catalogue and Email service fit within their boxes."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The horizontal strokes on the sides connect nodes with arrowheads and do not form bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Library member and the other box names are shown in a sans serif face on a system map."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -183,10 +143,6 @@
         "answer": "yes",
         "evidence": "The key connects the silhouette to people and the tinted and plain box styles to system scope."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The diagram shows system relationships with no BPMN branching gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "The saturated outline and violet tint pick out only the focal Library Loans box, while the neighbours use gray."
@@ -195,33 +151,9 @@
         "answer": "yes",
         "evidence": "Dark navy text is used on the light gray and light violet node backgrounds."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold scope heading sits above a system diagram without statistical marks."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading names Library Loans and its diagram type, and the drawing contains relationships rather than a measured finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The context diagram heading fits on one line in six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening words System Context identify the exhibit immediately, with Library Loans in the same heading."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical measures appear between the heading and Library catalogue."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "The first part of the heading identifies System Context and the last part specifies Library Loans."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The diagram depicts a loan-tracking library service and its neighbours, with no IBCS measure."
       },
       "header-contrast": {
         "answer": "yes",
@@ -235,21 +167,9 @@
         "answer": "yes",
         "evidence": "Renews books in and Records returns in use the same library vocabulary as the adjacent node descriptions."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label lines, including the two-line labels at either side of Library Loans, are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The diagram uses compact, readable names such as Library member and Email service with no overlong chart category."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The lateral lines are arrow connectors between people and Library Loans, with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The system diagram's node labels use sans serif letterforms."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -309,10 +229,6 @@
         "answer": "yes",
         "evidence": "The key identifies the person icon and explains the highlighted and plain rectangular treatments."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The four library interactions contain no BPMN gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Rust and peach are reserved for Library Loans, and the surrounding people and services use beige."
@@ -321,33 +237,9 @@
         "answer": "yes",
         "evidence": "Near-black text contrasts strongly with the beige and peach box fills."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "An identifiable context heading tops this relationship diagram, which contains no statistical plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The diagram has a descriptive scope heading and no statistical finding to state."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading takes six words to name the context diagram and its subject."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "System Context appears at the start of the heading and Library Loans appears on the same line."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The exhibit shows system relationships and has no statistical subtitle."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "The heading specifies System Context as the diagram type and Library Loans as the scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title frames a library system map with no IBCS reporting subject."
       },
       "header-contrast": {
         "answer": "yes",
@@ -361,21 +253,9 @@
         "answer": "yes",
         "evidence": "Books, returns and due dates are expressed in ordinary library terms across the boxes and links."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Queries stock in and Sends due dates to stay horizontal across the vertical connectors."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Box names are brief and fit in full, including Library catalogue."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The only horizontal strokes are node outlines and relationship arrows, with no horizontal chart bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The library labels appear in sans serif on a C4 diagram."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -435,10 +315,6 @@
         "answer": "yes",
         "evidence": "The reader can decode the white silhouettes and the focal versus plain box treatments from the key."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The directional relationships between systems and people show no BPMN gateway."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "The blue-tinted centre is the sole subject and the surrounding four nodes all use a quieter navy."
@@ -447,33 +323,9 @@
         "answer": "yes",
         "evidence": "Near-white text appears on deep blue and navy fills throughout the five boxes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A prominent white heading identifies a system map, with no statistical chart present."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The visual presents library relationships and no statistical finding for the heading to express."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The single heading states the diagram type and its subject in six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words are System Context, followed on the same line by the system name."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle and the content consists of system relationships."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "The title combines the explicit System Context diagram type with the Library Loans scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The visible exhibit is a public library system map with no financial reporting data."
       },
       "header-contrast": {
         "answer": "yes",
@@ -487,21 +339,9 @@
         "answer": "yes",
         "evidence": "The node duties and arrow labels use consistent words for books, loans and returns, and the key uses person and system."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All relationship phrases and box text read left to right, including the labels between vertically stacked boxes."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short names such as Email service fit on a single line and there are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The horizontal lines terminate in arrowheads at Library Loans, with no bars or bar labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The visible labels use sans serif lettering in this library system diagram."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -561,10 +401,6 @@
         "answer": "yes",
         "evidence": "The key explains the focal and neutral box treatments and gives the silhouette its Person meaning."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The exhibit is a system map with no BPMN gateway shown."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "The in-scope system alone uses blue, and the four external nodes share the same cool gray fill."
@@ -573,33 +409,9 @@
         "answer": "yes",
         "evidence": "Near-black text stays dark against both the pale blue central box and the surrounding light gray boxes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold title identifies a context diagram, and the drawing does not show a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The display maps software relationships and has no finding-led data headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading comprises six words and describes a system diagram."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The heading starts with System Context diagram before naming Library Loans."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle beneath the system context heading and no measure on the diagram."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "The title explicitly identifies the System Context type and Library Loans scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subject is a system that tracks book loans, with no financial reporting unit or measure."
       },
       "header-contrast": {
         "answer": "yes",
@@ -613,21 +425,9 @@
         "answer": "yes",
         "evidence": "Types use the person and system terms defined in the key, and the links use familiar words such as books and returns."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All node and arrow text is horizontal, including the wrapped phrases on both sides of the central box."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All five entity names fit in full without a long chart category to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Side-to-side marks terminate in arrowheads, and the diagram contains no horizontal chart bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels in this software context diagram are sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -687,10 +487,6 @@
         "answer": "yes",
         "evidence": "The key identifies the silhouette as a person and the highlighted rectangle as the system in scope."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "This system diagram uses direct relationship arrows with no BPMN gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Only Library Loans carries the stronger blue tint and outline, and all four neighbours use the same low-emphasis fill."
@@ -699,33 +495,9 @@
         "answer": "yes",
         "evidence": "Dark navy names, types and descriptions sit on light blue-gray fills in all five nodes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large heading identifies the system map atop the slide, which shows no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading specifies a software system and the drawing has no statistical finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The system diagram heading fits its type and subject in six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts by identifying System Context and gives the system name immediately after the diagram type."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle appears below the context heading, and there is no statistical plot."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "The heading explicitly gives both System Context diagram and Library Loans."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit concerns a library service and its interactions, with no financial measures or reporting units."
       },
       "header-contrast": {
         "answer": "yes",
@@ -739,21 +511,9 @@
         "answer": "yes",
         "evidence": "The person and system labels match the words in the key, and the actions use familiar terms such as returns and due dates."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Each arrow phrase is horizontal, including the two placed on vertical connectors."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names such as Librarian and Library catalogue are short enough to appear in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The diagram has arrowed connectors and no horizontal bars with category labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels appear in sans serif in this software context figure."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -764,5 +524,318 @@
         "evidence": "The navy relationship phrases and key sit on the very light cool-gray slide."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+    "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+    "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+    "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+    "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+    "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+      "freshHash": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+      "freshHash": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+      "freshHash": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+      "freshHash": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+      "freshHash": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
+      "freshHash": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:692dfd96c04655ca23126477768b957a715362482361aae64d7e517dbed34e09",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The library relationships form a C4 context diagram with no process gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The visible heading names a library system context diagram, with no statistical chart beneath it."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading introduces the scope of a system map with no data finding to headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The six-word heading introduces C4 system context."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The heading opens with System Context and names the library subject on the same line."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The title stands alone above the diagram with no statistical subtitle."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title describes library software relationships, with no financial exhibit present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Even Queries stock in on the vertical arrow is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short node labels such as Library catalogue and Email service fit within their boxes."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Library member and the other box names are shown in a sans serif face on a system map."
+          }
+        },
+        "consulting": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The diagram shows system relationships with no BPMN branching gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold scope heading sits above a system diagram without statistical marks."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading names Library Loans and its diagram type, and the drawing contains relationships rather than a measured finding."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The context diagram heading fits on one line in six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening words System Context identify the exhibit immediately, with Library Loans in the same heading."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical measures appear between the heading and Library catalogue."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The diagram depicts a loan-tracking library service and its neighbours, with no IBCS measure."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label lines, including the two-line labels at either side of Library Loans, are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The diagram uses compact, readable names such as Library member and Email service with no overlong chart category."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The system diagram's node labels use sans serif letterforms."
+          }
+        },
+        "editorial": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The four library interactions contain no BPMN gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "An identifiable context heading tops this relationship diagram, which contains no statistical plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The diagram has a descriptive scope heading and no statistical finding to state."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading takes six words to name the context diagram and its subject."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "System Context appears at the start of the heading and Library Loans appears on the same line."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The exhibit shows system relationships and has no statistical subtitle."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title frames a library system map with no IBCS reporting subject."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Queries stock in and Sends due dates to stay horizontal across the vertical connectors."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Box names are brief and fit in full, including Library catalogue."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The library labels appear in sans serif on a C4 diagram."
+          }
+        },
+        "midnight": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The directional relationships between systems and people show no BPMN gateway."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A prominent white heading identifies a system map, with no statistical chart present."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The visual presents library relationships and no statistical finding for the heading to express."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The single heading states the diagram type and its subject in six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first words are System Context, followed on the same line by the system name."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle and the content consists of system relationships."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The visible exhibit is a public library system map with no financial reporting data."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All relationship phrases and box text read left to right, including the labels between vertically stacked boxes."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short names such as Email service fit on a single line and there are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The visible labels use sans serif lettering in this library system diagram."
+          }
+        },
+        "neutral": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The exhibit is a system map with no BPMN gateway shown."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold title identifies a context diagram, and the drawing does not show a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The display maps software relationships and has no finding-led data headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading comprises six words and describes a system diagram."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The heading starts with System Context diagram before naming Library Loans."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle beneath the system context heading and no measure on the diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subject is a system that tracks book loans, with no financial reporting unit or measure."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All node and arrow text is horizontal, including the wrapped phrases on both sides of the central box."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All five entity names fit in full without a long chart category to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels in this software context diagram are sans serif."
+          }
+        },
+        "technical": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "This system diagram uses direct relationship arrows with no BPMN gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large heading identifies the system map atop the slide, which shows no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading specifies a software system and the drawing has no statistical finding."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The system diagram heading fits its type and subject in six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts by identifying System Context and gives the system name immediately after the diagram type."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle appears below the context heading, and there is no statistical plot."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit concerns a library service and its interactions, with no financial measures or reporting units."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Each arrow phrase is horizontal, including the two placed on vertical connectors."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names such as Librarian and Library catalogue are short enough to appear in full."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels appear in sans serif in this software context figure."
+          }
+        }
+      }
+    }
+  ]
 }

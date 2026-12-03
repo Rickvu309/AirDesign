@@ -51,6 +51,7 @@
     {
       "id": "dependency-map-boundaries",
       "rule": "Where boundaries are used, are the contained items visibly grouped inside the named layer to which they belong?",
+      "when": "boundaries or layers",
       "source": {
         "id": "W3-EP-MS-DEPENDENCY",
         "section": "Read a Dependency Diagram / Layer"

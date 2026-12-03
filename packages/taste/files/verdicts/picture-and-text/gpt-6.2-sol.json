@@ -1,7 +1,7 @@
 {
   "block": "picture-and-text",
   "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
-  "checklist": "sha256:681da9662327967aa80c812b41e7495884e877fd7b50422011f796011713370d",
+  "checklist": "sha256:c6537fefca2bd2e38c667e9203086bb4d7f9eeb38075552ba7222bb4f714876e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "The bridge, tug and individual stacks of containers remain discernible at the displayed size."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Koper had no queue is set apart as the heading above the photographic exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading states the absence of a queue, matching the lone cargo ship in the scene."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The displayed heading contains four words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title immediately names Koper and states that it had no queue."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is a photo and a bullet list with no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a harbor photo with explanatory text and has no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading describes a harbor observation, with no financial exhibit on the slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark slate heading on white measures 14.42:1."
@@ -76,10 +48,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Koper had no queue introduces the photograph observations below."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each observation has one sentence and one final full stop."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -115,34 +83,6 @@
         "answer": "yes",
         "evidence": "The container rows, bridge and hull edges retain visible detail at the drawn size."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A distinct serif heading at the top of the column reads Koper had no queue."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline gives the main observation and the photo shows a single cargo ship with open water around it."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Koper had no queue is four words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The four-word heading gives the location and queue finding immediately."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no statistical chart or subtitle in the photo-and-bullets layout."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No architecture diagram appears in the exhibit."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide discusses ships and queuing, with no reporting unit or financial series."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Deep navy serif type on white measures 17.37:1."
@@ -162,10 +102,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The serif Koper heading sits directly above the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each of the three points is one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -201,34 +137,6 @@
         "answer": "yes",
         "evidence": "The colored container rows and shape of the bridge are individually distinguishable."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large serif line above the three observations gives the exhibit an identifiable title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The words had no queue summarize the open water and absence of a line of ships in the photo."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading consists of the four words Koper had no queue."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads directly with Koper and the queue finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The slide shows a photograph without a statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit contains no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The visible subject is an unqueued cargo ship, with no financial measures on the slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black heading text on the warm cream background measures 15.44:1."
@@ -248,10 +156,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The serif heading introduces the three related statements underneath."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet contains one statement with a single full stop."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -287,34 +191,6 @@
         "answer": "yes",
         "evidence": "The tug outline and the stacked rectangles across the ship are defined at the displayed size."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Koper had no queue is visibly set in larger bold type over the bullet list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading states that there was no queue and the image shows no line of waiting ships."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Four words make up the headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The location and main observation are both in the opening heading."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no statistical subtitle or chart in the dark photo layout."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The ship photograph has no C4 components or architecture scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The photo and text concern vessel traffic and show no financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Pale heading text on navy measures 16.71:1."
@@ -334,10 +210,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The larger white Koper headline leads into the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet finishes after one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -373,34 +245,6 @@
         "answer": "yes",
         "evidence": "The deck stacks, bridge windows and red tug have separable contours at the rendered size."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The exhibit has a bold standalone heading reading Koper had no queue."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title gives the no-queue finding and the photo shows a single large ship."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The visible headline is four words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The heading goes straight to the location and the absence of a queue."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The list sits below a photo headline with no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The visual paired with the text is a harbor photo and contains no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No financial units, measures or series appear in the ship exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black heading text on white measures 17.63:1."
@@ -420,10 +264,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading about Koper's queue introduces the observations immediately beneath it."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet has one sentence with one final period."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -459,34 +299,6 @@
         "answer": "yes",
         "evidence": "The ship superstructure and colored containers are distinguishable without visible pixelation."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Koper had no queue is the distinct heading at the top of the text column."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the queue observation illustrated by the vessel and clear surrounding water."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading uses only four words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The phrase Koper had no queue places the finding at the top in plain words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The photograph has explanatory bullets but no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "There is no system or architecture diagram on the slide."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit is about a cargo ship's arrival and contains no financial reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy heading text on pale blue-white measures 15.91:1."
@@ -507,10 +319,6 @@
         "answer": "yes",
         "evidence": "The title about Koper's queue frames the list directly below."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each list entry ends after its first sentence."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The visible terminator on all three bullets is a full stop."
@@ -524,5 +332,270 @@
         "evidence": "Dark navy bullet text on the light blue-white field measures 15.91:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+    "consulting": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+    "editorial": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+    "midnight": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+    "neutral": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+    "technical": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+      "freshHash": "sha256:2eff568f66802b38d813e891c1ef3e977f2b95921ceb1b6c8c34e7c8f5eff619",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+      "freshHash": "sha256:a030cf9e72ae92e892b8b656cf00c45146b02de1a717a1164fe54722def0ac5d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+      "freshHash": "sha256:2ef220bb812881e4f37a6b976d8dc8e7af25719282e26303b65980295b876612",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+      "freshHash": "sha256:98c5f3022e78ed3da15d72415f5dc894bef1406941686a3d084bc5927f2140e5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+      "freshHash": "sha256:9be600e65fd2b6900dd2b1f62403e2fd5e138438681a9353386a36da8c996271",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274",
+      "freshHash": "sha256:5bd279c423f606f6251a505244467f0f448bd76e8bf3365038445ae33f1cb274",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:3e081302617ee4779c9ec52aed5a8723f4bd5783fd012c81d093d709b6a74849",
+      "checklist": "sha256:681da9662327967aa80c812b41e7495884e877fd7b50422011f796011713370d",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Koper had no queue is set apart as the heading above the photographic exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading states the absence of a queue, matching the lone cargo ship in the scene."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The displayed heading contains four words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title immediately names Koper and states that it had no queue."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is a photo and a bullet list with no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit is a harbor photo with explanatory text and has no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The heading describes a harbor observation, with no financial exhibit on the slide."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each observation has one sentence and one final full stop."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A distinct serif heading at the top of the column reads Koper had no queue."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline gives the main observation and the photo shows a single cargo ship with open water around it."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Koper had no queue is four words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The four-word heading gives the location and queue finding immediately."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no statistical chart or subtitle in the photo-and-bullets layout."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No architecture diagram appears in the exhibit."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide discusses ships and queuing, with no reporting unit or financial series."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each of the three points is one sentence."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large serif line above the three observations gives the exhibit an identifiable title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The words had no queue summarize the open water and absence of a line of ships in the photo."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading consists of the four words Koper had no queue."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads directly with Koper and the queue finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The slide shows a photograph without a statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit contains no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The visible subject is an unqueued cargo ship, with no financial measures on the slide."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet contains one statement with a single full stop."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Koper had no queue is visibly set in larger bold type over the bullet list."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading states that there was no queue and the image shows no line of waiting ships."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Four words make up the headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The location and main observation are both in the opening heading."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no statistical subtitle or chart in the dark photo layout."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The ship photograph has no C4 components or architecture scope."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The photo and text concern vessel traffic and show no financial exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet finishes after one sentence."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The exhibit has a bold standalone heading reading Koper had no queue."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title gives the no-queue finding and the photo shows a single large ship."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The visible headline is four words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The heading goes straight to the location and the absence of a queue."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The list sits below a photo headline with no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The visual paired with the text is a harbor photo and contains no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No financial units, measures or series appear in the ship exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet has one sentence with one final period."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Koper had no queue is the distinct heading at the top of the text column."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the queue observation illustrated by the vessel and clear surrounding water."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading uses only four words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The phrase Koper had no queue places the finding at the top in plain words."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The photograph has explanatory bullets but no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "There is no system or architecture diagram on the slide."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit is about a cargo ship's arrival and contains no financial reporting."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each list entry ends after its first sentence."
+          }
+        }
+      }
+    }
+  ]
 }

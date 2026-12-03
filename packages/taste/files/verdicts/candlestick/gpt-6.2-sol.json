@@ -1,7 +1,7 @@
 {
   "block": "candlestick",
   "definition": "sha256:26ccf516cadbda331f55f919fe9e7ca042f6473f153d95da4bff3bd4935b6dde",
-  "checklist": "sha256:43a1a957064ef98baf665b4ca1971febb94f91864f8747fe54cbd405d6c76895",
+  "checklist": "sha256:69cc2a500b2d3d0461e975e2af626a88b0ee02455abdf5a1e24400dc4615a163",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -307,6 +307,58 @@
         "answer": "yes",
         "evidence": "The dark-slate source line is distinct on pale blue-grey."
       }
+    }
+  },
+  "images": {
+    "clinical": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
+    "consulting": "sha256:d9676ca21981072ea08ee7e07bf67d6e0599b69cc34d5afb1298994c9bb80c90",
+    "editorial": "sha256:85b54b85405d8eaf301d8a46f2d9178a6a990b55a8ed0f966891aae9e7e5f5b9",
+    "midnight": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896",
+    "neutral": "sha256:a175b479c2eee085c35b75bb0628a84c8e11015408dc29fb6b55aefc345f3b8e",
+    "technical": "sha256:4ebbf92d9e48f1923345a0150081684457bea315dcf09b83229db75b8bb24c56"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
+      "freshHash": "sha256:1fc38803dcba7f8c8126e74bede3f7419554625942a2bf03c6c9f1f8b04b7944",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:d9676ca21981072ea08ee7e07bf67d6e0599b69cc34d5afb1298994c9bb80c90",
+      "freshHash": "sha256:d9676ca21981072ea08ee7e07bf67d6e0599b69cc34d5afb1298994c9bb80c90",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:85b54b85405d8eaf301d8a46f2d9178a6a990b55a8ed0f966891aae9e7e5f5b9",
+      "freshHash": "sha256:85b54b85405d8eaf301d8a46f2d9178a6a990b55a8ed0f966891aae9e7e5f5b9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896",
+      "freshHash": "sha256:218c5c6c517d39dd796321252b16917ff1b5d14918063f571be23303f0add896",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:a175b479c2eee085c35b75bb0628a84c8e11015408dc29fb6b55aefc345f3b8e",
+      "freshHash": "sha256:a175b479c2eee085c35b75bb0628a84c8e11015408dc29fb6b55aefc345f3b8e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4ebbf92d9e48f1923345a0150081684457bea315dcf09b83229db75b8bb24c56",
+      "freshHash": "sha256:4ebbf92d9e48f1923345a0150081684457bea315dcf09b83229db75b8bb24c56",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
     }
   }
 }

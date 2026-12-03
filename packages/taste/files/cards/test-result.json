@@ -45,6 +45,7 @@
     {
       "id": "test-result-03",
       "rule": "If the slide flags the test as invalid (for example a sample ratio mismatch), does it name no winner?",
+      "when": "an invalid-test flag",
       "source": {
         "id": "W3-CS-MICROSOFT",
         "section": "Set Up Alerts to Detect Unintended Degradations (\"SRMs typically invalidate the A/B test and make any results and metric movements untrustworthy\")"

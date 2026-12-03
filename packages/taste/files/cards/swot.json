@@ -75,6 +75,7 @@
     {
       "id": "swot-helpful-and-harmful-sides",
       "rule": "Where a mark or an axis separates helpful from harmful, do strengths and opportunities take one side and weaknesses and threats the other?",
+      "when": "a mark or axis separating helpful from harmful",
       "source": {
         "id": "CTB-SWOT",
         "section": "What are the elements of a SWOT analysis?: \"you can group positives and negatives\", the second sample layout putting Strengths and Opportunities under Positives and Weaknesses and Threats under Negatives"

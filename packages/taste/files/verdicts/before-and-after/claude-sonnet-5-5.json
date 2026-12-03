@@ -1,7 +1,7 @@
 {
   "block": "before-and-after",
   "definition": "sha256:730d2b08765bbd3eb9ee419dc1f72a26a70bf7c1362ab1bf76f192b8c59a2f9b",
-  "checklist": "sha256:f5dfff34a485b43e7aa8004b19bb39b362430892ae9ffb6ea4fcfbdaa72b6fe9",
+  "checklist": "sha256:64e2e9e7e6d69c51ca481627cec4eb79ed964450a574c6178eb7e96be033ad3b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,53 +45,17 @@
         "answer": "yes",
         "evidence": "Row labels use the same everyday words as the panels, for example First visits and 'close on the first visit', Van stock and 'van holds of parts'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and headings are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category label is long; the longest, 'First visits', is two short words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no bars in this block, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and all labels are in a sans serif face anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Not a technical figure; the only short forms are the common '$11k' and 'pts', both readable without a glossary."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate text on white and on the pale panels is clearly well above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The Change column values all end on the same right edge at the far right."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Row labels and the panel sentences are left-aligned; only the delta column on the far right is right-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Like numbers match: 61% and 85%, $11k and $9k, 4.1 and 5.6 jobs a day."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one appears."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows are separated by spacing only; no empty spacer rows or columns, the middle gap holds the arrows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No cell is empty or missing."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -135,53 +99,17 @@
         "answer": "yes",
         "evidence": "Labels such as Van stock and First visits echo the words in the row sentences."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names appear."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars in this block, so not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the type is a sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Not a technical figure; 'pts' and '$11k' are ordinary shorthand."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy text on white and light grey panels, far above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The change values share a right edge at the right margin."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Row labels and panel sentences are left-aligned; the right-aligned column is the delta column."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Comparable figures match in precision: 61% and 85%, 4.1 and 5.6, $11k and $9k."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal under one is shown."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No empty spacer rows or columns, spacing only; the middle column carries arrows."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "All cells hold values."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -225,53 +153,17 @@
         "answer": "yes",
         "evidence": "Row labels reuse the terms of the panel text, for example Jobs a day and 'jobs a day'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category name is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars are shown, rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Not a technical figure; 'pts' and 'k' are common short forms."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black text on cream and beige panels is well above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Change values end on one right edge."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Labels and sentences are left-aligned; only the delta column is right-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Same precision for matched numbers: 61%/85%, $11k/$9k, 4.1/5.6."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Only spacing between rows, no blank spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -315,53 +207,17 @@
         "answer": "yes",
         "evidence": "Labels use the same plain words as the row sentences."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars, not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; type is sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Not a technical figure; 'pts' and '$11k' are ordinary shorthand."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on very dark navy is far above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Change values share the right edge at the margin."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Labels and panel sentences are left-aligned; only the delta column is right-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Matched figures use the same precision: 4.1 and 5.6, $11k and $9k."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal under one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Spacing only, no blank spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "Nothing is missing."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -405,53 +261,17 @@
         "answer": "yes",
         "evidence": "Row labels match the wording inside each row."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars, so not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Not a technical figure; 'pts' is a common short form."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white and light grey is far above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Change values share one right edge."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Labels and sentences are left-aligned; only the delta column is right-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Matched numbers share precision: 61%/85%, $11k/$9k, 4.1/5.6."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No blank spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing cells."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -495,58 +315,311 @@
         "answer": "yes",
         "evidence": "Labels use the same plain words as the panels, such as Van stock and 'van holds'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars in this block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; all type is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Not a technical figure and the short forms 'pts' and '$11k' are ordinary shorthand."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on near-white and pale panels is far above 4.5:1."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Change values share a right edge."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Labels and sentences are left-aligned; only the delta column is right-aligned."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "Matched numbers keep one precision: 61%/85%, $11k/$9k, 4.1/5.6."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "No blank spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "yes",
-        "evidence": "No missing values."
       },
       "cell-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale blue-grey panels, well above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:0012ba17c836ac39ca8f5f1dbf7d86bcd4b908153ac113b17fb94b1e66a93f56",
+    "consulting": "sha256:5d7db89e495a15c301ee0b086edc2af9dca78068f1346365a7819e6dc6cf1295",
+    "editorial": "sha256:2b07a186c0ddba831afad2156f7f5e10dd9bc0b52e2748c2876716ad835a1a71",
+    "midnight": "sha256:bdd178ced3b0e20446b858ddce0d2e42e56fa6e5f1f2f077f6190f12bf01b070",
+    "neutral": "sha256:57d178a213cd8516d8145d8973fd852ad1b89768b7aa3d5099150794e321e8e2",
+    "technical": "sha256:9d7e4cd9b59b384401559995098ada6a79f35586f96f58a22ba889220b31d1b6"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:0012ba17c836ac39ca8f5f1dbf7d86bcd4b908153ac113b17fb94b1e66a93f56",
+      "freshHash": "sha256:0012ba17c836ac39ca8f5f1dbf7d86bcd4b908153ac113b17fb94b1e66a93f56",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5d7db89e495a15c301ee0b086edc2af9dca78068f1346365a7819e6dc6cf1295",
+      "freshHash": "sha256:5d7db89e495a15c301ee0b086edc2af9dca78068f1346365a7819e6dc6cf1295",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2b07a186c0ddba831afad2156f7f5e10dd9bc0b52e2748c2876716ad835a1a71",
+      "freshHash": "sha256:2b07a186c0ddba831afad2156f7f5e10dd9bc0b52e2748c2876716ad835a1a71",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:bdd178ced3b0e20446b858ddce0d2e42e56fa6e5f1f2f077f6190f12bf01b070",
+      "freshHash": "sha256:bdd178ced3b0e20446b858ddce0d2e42e56fa6e5f1f2f077f6190f12bf01b070",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:57d178a213cd8516d8145d8973fd852ad1b89768b7aa3d5099150794e321e8e2",
+      "freshHash": "sha256:57d178a213cd8516d8145d8973fd852ad1b89768b7aa3d5099150794e321e8e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9d7e4cd9b59b384401559995098ada6a79f35586f96f58a22ba889220b31d1b6",
+      "freshHash": "sha256:9d7e4cd9b59b384401559995098ada6a79f35586f96f58a22ba889220b31d1b6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:730d2b08765bbd3eb9ee419dc1f72a26a70bf7c1362ab1bf76f192b8c59a2f9b",
+      "checklist": "sha256:f5dfff34a485b43e7aa8004b19bb39b362430892ae9ffb6ea4fcfbdaa72b6fe9",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and headings are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category label is long; the longest, 'First visits', is two short words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart, and all labels are in a sans serif face anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Not a technical figure; the only short forms are the common '$11k' and 'pts', both readable without a glossary."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The Change column values all end on the same right edge at the far right."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Row labels and the panel sentences are left-aligned; only the delta column on the far right is right-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Like numbers match: 61% and 85%, $11k and $9k, 4.1 and 5.6 jobs a day."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal below one appears."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No cell is empty or missing."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names appear."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the type is a sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Not a technical figure; 'pts' and '$11k' are ordinary shorthand."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The change values share a right edge at the right margin."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Row labels and panel sentences are left-aligned; the right-aligned column is the delta column."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Comparable figures match in precision: 61% and 85%, 4.1 and 5.6, $11k and $9k."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal under one is shown."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "All cells hold values."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category name is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Not a technical figure; 'pts' and 'k' are common short forms."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Change values end on one right edge."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Labels and sentences are left-aligned; only the delta column is right-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Same precision for matched numbers: 61%/85%, $11k/$9k, 4.1/5.6."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal below one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing cells."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels run horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; type is sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Not a technical figure; 'pts' and '$11k' are ordinary shorthand."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Change values share the right edge at the margin."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Labels and panel sentences are left-aligned; only the delta column is right-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Matched figures use the same precision: 4.1 and 5.6, $11k and $9k."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal under one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "Nothing is missing."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Not a technical figure; 'pts' is a common short form."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Change values share one right edge."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Labels and sentences are left-aligned; only the delta column is right-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Matched numbers share precision: 61%/85%, $11k/$9k, 4.1/5.6."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals below one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing cells."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; all type is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Not a technical figure and the short forms 'pts' and '$11k' are ordinary shorthand."
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Change values share a right edge."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Labels and sentences are left-aligned; only the delta column is right-aligned."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "Matched numbers keep one precision: 61%/85%, $11k/$9k, 4.1/5.6."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal below one."
+          },
+          "cell-missing": {
+            "answer": "yes",
+            "evidence": "No missing values."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "assumptions",
   "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
-  "checklist": "sha256:447095cd4c47a538a2fe932235a0192ca3832f8a3dbbe201a03680e90f3c164b",
+  "checklist": "sha256:bef4d9a5d514f2d0b2d2962ef556f92915bafce1908fffdc483f7c251e8deb97",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,45 +45,13 @@
         "answer": "yes",
         "evidence": "Headers and key use the same plain words (Confidence, High/Medium/Low) as the chips."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart on the slide, only a table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate header text and dark labels on white, well above 4.5:1."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -105,17 +73,9 @@
         "answer": "yes",
         "evidence": "High, Medium and Low are descriptive adjectives."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the word; all chips share one pale grey fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -163,45 +123,13 @@
         "answer": "yes",
         "evidence": "Same words used in header, chips and key."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart on the slide."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey header and near-black labels on white, above 4.5:1."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -223,17 +151,9 @@
         "answer": "yes",
         "evidence": "Adjectives High, Medium, Low."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Status is in the word, not the fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -281,45 +201,13 @@
         "answer": "yes",
         "evidence": "Consistent plain terms between header, chips and key."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-grey header and dark text on cream, above 4.5:1."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -341,17 +229,9 @@
         "answer": "yes",
         "evidence": "High, Medium, Low are adjectives."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word carries meaning; same beige fill throughout."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -399,45 +279,13 @@
         "answer": "yes",
         "evidence": "Plain consistent terms."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue header and white labels on navy, well above 4.5:1."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -459,17 +307,9 @@
         "answer": "yes",
         "evidence": "Adjectives High, Medium, Low."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the word."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -517,45 +357,13 @@
         "answer": "yes",
         "evidence": "Same plain terms across header, chip and key."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey header and black labels on white."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -577,17 +385,9 @@
         "answer": "yes",
         "evidence": "Adjective wording."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word carries meaning."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -635,45 +435,13 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-blue header and near-black labels on near-white."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Not a UK government demonstration table."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -695,17 +463,9 @@
         "answer": "yes",
         "evidence": "Adjective wording."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Word carries meaning."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -716,5 +476,318 @@
         "evidence": "Dark text on light grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9781b52cf57744b82ab199ad55c3c1f9225449c1b77690edea5a4bcd481764b9",
+    "consulting": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
+    "editorial": "sha256:56452b9ecceb47097fe1e2b0717d6d3d89fca8563c080db0d0c7f1f82a3a3c03",
+    "midnight": "sha256:e483e57a122e6e2dc8cfee2b51e9f07dad8de705c020175b82f3c49ab0fffad6",
+    "neutral": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1",
+    "technical": "sha256:64cc14f1b84e3bae4dbfdee842199d0ae2920bceaded6cac3e64c5e9c562f4f8"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9781b52cf57744b82ab199ad55c3c1f9225449c1b77690edea5a4bcd481764b9",
+      "freshHash": "sha256:9781b52cf57744b82ab199ad55c3c1f9225449c1b77690edea5a4bcd481764b9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
+      "freshHash": "sha256:10e71d4d3fbc2a6ef0881f48526b1b430af876c9a8f2ad874db14b600b9abd89",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:56452b9ecceb47097fe1e2b0717d6d3d89fca8563c080db0d0c7f1f82a3a3c03",
+      "freshHash": "sha256:56452b9ecceb47097fe1e2b0717d6d3d89fca8563c080db0d0c7f1f82a3a3c03",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e483e57a122e6e2dc8cfee2b51e9f07dad8de705c020175b82f3c49ab0fffad6",
+      "freshHash": "sha256:e483e57a122e6e2dc8cfee2b51e9f07dad8de705c020175b82f3c49ab0fffad6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1",
+      "freshHash": "sha256:2a5b575c53e4021b0e2e576bcb01419ed1646bc0051cf258fc4cc96929800af1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:64cc14f1b84e3bae4dbfdee842199d0ae2920bceaded6cac3e64c5e9c562f4f8",
+      "freshHash": "sha256:64cc14f1b84e3bae4dbfdee842199d0ae2920bceaded6cac3e64c5e9c562f4f8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:7bbb6afe912af2f035e87b2a3b4e1b2a211f4593c774757474c45180c312ebdf",
+      "checklist": "sha256:447095cd4c47a538a2fe932235a0192ca3832f8a3dbbe201a03680e90f3c164b",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart on the slide, only a table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart on the slide."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Not a UK government demonstration table."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "pipeline",
   "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
-  "checklist": "sha256:51ca02ce3e93e9779011b68fc8290612e6057832a8a0b680287c59e9d183e9e0",
+  "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,101 +33,13 @@
         "answer": "yes",
         "evidence": "The blue focus says Match receipts to policy."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The pipeline has no statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The two branches feed one ledger, matching the headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The flow is outside ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The pipeline is outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS measure appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The heading is dark on white."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every stage and both endpoints are visibly named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The data-flow nodes are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The boxes show pipeline steps outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outline marks pipeline focus outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Sort claims divides workloads outside BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Pipeline fills are outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text contrasts with pale gray and blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Source is inside Claims portal and Destination inside Claims ledger."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Branch labels repeat routine and flagged from the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All six boxes use horizontal type."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All labels fit in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This pipeline uses no UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Technical stage names use full words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark labels stand out on all pale fills."
       }
     },
     "consulting": {
@@ -155,101 +67,13 @@
         "answer": "yes",
         "evidence": "The lilac stage says Match receipts to policy."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A data flow appears without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Both workloads reach one ledger, as stated."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The pipeline is outside ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is shown."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The pipeline is outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "This workflow has no IBCS measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black serif heading contrasts with white."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All six boxes name their action or system."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The nodes are pipeline stages outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The processing actions are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 components or containers appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outlined node belongs to a pipeline outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The claims split is outside BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The lilac fill highlights a stage outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels are clear on gray and lilac."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Routine claims is inside Check receipts."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline and route names both say routine and flagged claims."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All box text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every label displays in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The flow has no bar marks."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The diagram is outside UK government chart styles."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The technical stage labels are spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark route labels stand out against gray and lilac."
       }
     },
     "editorial": {
@@ -277,101 +101,13 @@
         "answer": "yes",
         "evidence": "The rust focus explains checking as matching receipts to policy."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The diagram has no statistical plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The two claim classes arrive at one ledger, matching the headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The pipeline is outside ONS formatting."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The data flow is outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The workflow has no IBCS measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline contrasts with warm white."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All six boxes have visible system or stage names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The stages and systems are outside C4 notation."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The pipeline actions are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 components or containers."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The rust border highlights a step outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The sort is depicted outside BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The earth-tone focus is outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark stage text is clear on cream and muted rust."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Flagged claims is in the Review exceptions block."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Both branches use routine or flagged as stated in the title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All card text is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The card names are short and fully displayed."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The claims workflow is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The technical labels use full words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black route and endpoint labels stand out on light warm fills."
       }
     },
     "midnight": {
@@ -399,101 +135,13 @@
         "answer": "yes",
         "evidence": "The outlined blue node says Match receipts to policy."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The pipeline shows handoffs without statistics."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Both branch outputs reach the single ledger described in the headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This pipeline is outside ONS chart formatting."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The data flow is outside C4 notation."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting measure appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white heading reads clearly on navy."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The six dark boxes all carry clear names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The nodes are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The boxes depict pipeline actions outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 component or container is shown."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The focus outline is outside C4 notation."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The fork routes workloads outside BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The dark and blue fills are outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text reads clearly on both navy and dark blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Destination and Claims ledger are grouped in one box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline and route labels share the terms routine and flagged."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels are horizontal throughout."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long or truncated label appears."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no horizontal bar series."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The diagram is outside UK government chart style."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The technical labels use complete terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White route labels contrast with both dark fills."
       }
     },
     "neutral": {
@@ -521,101 +169,13 @@
         "answer": "yes",
         "evidence": "Match receipts to policy explains the emphasized Check receipts stage."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart in the claims flow."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Both claim types reach one ledger as stated in the headline."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The pipeline is outside ONS chart style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The pipeline is drawn outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black headline text stands out on white."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All six boxes carry system or operation names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The pipeline nodes are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The stage actions are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 components or containers are drawn."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The blue border highlights a pipeline stage outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The fork is outside BPMN notation."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The periwinkle focus belongs to a pipeline outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black text stands out on gray and periwinkle."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Flagged claims is immediately above Review exceptions in its box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title's routine and flagged claim types name the branch boxes."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All box text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All labels display in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The rectangular nodes are outside bar-chart form."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The pipeline is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The stage and endpoint labels use complete names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark route labels are clear across all pale fills."
       }
     },
     "technical": {
@@ -643,102 +203,615 @@
         "answer": "yes",
         "evidence": "The receipt check explains that receipts are matched to policy."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The pipeline contains no statistical plot."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The paths lead to a single ledger as stated in the title."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The pipeline is outside ONS style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart on the slide."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The technical diagram is outside C4 notation."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS data series is shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy headline contrasts with the pale blue canvas."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node visibly names its operation or system."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The blue-gray stages are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The stage actions describe data flow outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The pipeline contains no C4 containers or components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The border marks a focus outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The sort fork is outside BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The highlight fill is outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy text stands out on blue-gray and the darker focus fill."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Routine claims sits in the Check receipts box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The branch classes and ledger names match the headline's wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every category and stage name fits."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The diagram uses arrows rather than bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The data flow is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Full words identify the stages and system endpoints."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels are clear on the pale and highlighted box fills."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+    "consulting": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+    "editorial": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+    "midnight": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+    "neutral": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+    "technical": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+      "freshHash": "sha256:cb95ea5eb600e7ba3b93dd8a4cc1f85e48e39aaa4771bc0983fa67a7109f8c73",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+      "freshHash": "sha256:f4b61003577d7e14205a3d582de7d03d0995578b988a52de0cc0615dbcdd49c0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+      "freshHash": "sha256:b173c7af894885fc519d49828572a65c3b483ca05f1fcc311c1a7b578c70e24f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+      "freshHash": "sha256:6e9bb1d5743426a0f134221c037a08103436e690fc147ddc59e373fd1ecd1b93",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+      "freshHash": "sha256:9270f25f90fc7a4fddedf0a95b88e82c2feeabdcd6158c7b49261781cb3ba7fb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+      "freshHash": "sha256:535b075bcbf1b2330d760c2e807d9154b015db5067658ba0dbe8623cf3b1bf68",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:fdb5bc5ad454393f9830e9a75532467be6659f771da4e786bd4859830965ef54",
+      "checklist": "sha256:51ca02ce3e93e9779011b68fc8290612e6057832a8a0b680287c59e9d183e9e0",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The pipeline has no statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The two branches feed one ledger, matching the headline."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The flow is outside ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The pipeline is outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS measure appears."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every stage and both endpoints are visibly named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The data-flow nodes are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The boxes show pipeline steps outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outline marks pipeline focus outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Sort claims divides workloads outside BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Pipeline fills are outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Source is inside Claims portal and Destination inside Claims ledger."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Branch labels repeat routine and flagged from the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All six boxes use horizontal type."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All labels fit in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This pipeline uses no UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Technical stage names use full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark labels stand out on all pale fills."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A data flow appears without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Both workloads reach one ledger, as stated."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The pipeline is outside ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is shown."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The pipeline is outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "This workflow has no IBCS measure."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All six boxes name their action or system."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The nodes are pipeline stages outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The processing actions are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 components or containers appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outlined node belongs to a pipeline outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The claims split is outside BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The lilac fill highlights a stage outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Routine claims is inside Check receipts."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline and route names both say routine and flagged claims."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All box text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every label displays in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The flow has no bar marks."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The diagram is outside UK government chart styles."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The technical stage labels are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark route labels stand out against gray and lilac."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The diagram has no statistical plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The two claim classes arrive at one ledger, matching the headline."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The pipeline is outside ONS formatting."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The data flow is outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The workflow has no IBCS measure."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All six boxes have visible system or stage names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The stages and systems are outside C4 notation."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The pipeline actions are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 components or containers."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The rust border highlights a step outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The sort is depicted outside BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The earth-tone focus is outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Flagged claims is in the Review exceptions block."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Both branches use routine or flagged as stated in the title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All card text is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The card names are short and fully displayed."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The claims workflow is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The technical labels use full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black route and endpoint labels stand out on light warm fills."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The pipeline shows handoffs without statistics."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Both branch outputs reach the single ledger described in the headline."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This pipeline is outside ONS chart formatting."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The data flow is outside C4 notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting measure appears."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The six dark boxes all carry clear names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The nodes are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The boxes depict pipeline actions outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 component or container is shown."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The focus outline is outside C4 notation."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The fork routes workloads outside BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The dark and blue fills are outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Destination and Claims ledger are grouped in one box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline and route labels share the terms routine and flagged."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels are horizontal throughout."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long or truncated label appears."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no horizontal bar series."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The diagram is outside UK government chart style."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The technical labels use complete terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White route labels contrast with both dark fills."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart in the claims flow."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Both claim types reach one ledger as stated in the headline."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The pipeline is outside ONS chart style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The pipeline is drawn outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS measure."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All six boxes carry system or operation names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The pipeline nodes are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The stage actions are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 components or containers are drawn."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The blue border highlights a pipeline stage outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The fork is outside BPMN notation."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The periwinkle focus belongs to a pipeline outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Flagged claims is immediately above Review exceptions in its box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's routine and flagged claim types name the branch boxes."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All box text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All labels display in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The rectangular nodes are outside bar-chart form."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The pipeline is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The stage and endpoint labels use complete names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark route labels are clear across all pale fills."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The pipeline contains no statistical plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The paths lead to a single ledger as stated in the title."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The pipeline is outside ONS style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart on the slide."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The technical diagram is outside C4 notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS data series is shown."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node visibly names its operation or system."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The blue-gray stages are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The stage actions describe data flow outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The pipeline contains no C4 containers or components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The border marks a focus outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The sort fork is outside BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The highlight fill is outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Routine claims sits in the Check receipts box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The branch classes and ledger names match the headline's wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every category and stage name fits."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The diagram uses arrows rather than bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The data flow is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Full words identify the stages and system endpoints."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels are clear on the pale and highlighted box fills."
+          }
+        }
+      }
+    }
+  ]
 }

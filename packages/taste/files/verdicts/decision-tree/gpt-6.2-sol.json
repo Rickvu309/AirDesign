@@ -1,7 +1,7 @@
 {
   "block": "decision-tree",
   "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
-  "checklist": "sha256:d7e1b0a335f54e96d7c48811363dc8c3ca5dfa53c77450e25289050a1d5879e9",
+  "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -40,22 +40,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark type stands out on the pale question boxes and sky-blue outcomes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes and No are placed directly on the branches they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The branch answers consistently read Yes and No against binary questions such as the EU data test."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The right-hand rectangles are tree leaves rather than quantitative bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The branch words appear in dark ink on the nearly white canvas."
       }
     },
     "consulting": {
@@ -90,22 +74,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy question and outcome words contrast with their light grey and lavender fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each Yes or No word interrupts the line it labels, including the lines into the uppermost two leaves."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The ordinary Yes and No language is consistent across the eight binary decisions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The branches connect boxes and encode no bar-length measure."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark branch text is clear on white gaps in the connectors."
       }
     },
     "editorial": {
@@ -140,22 +108,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black text has strong separation from both light cream and peach node fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Yes and No sit in gaps in their own branch strokes instead of floating between paths."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The approved-list and certified-vendor splits use the same plain Yes and No labels as the rest of the tree."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The equally wide peach shapes are named outcomes, with no category labels beside data bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Charcoal branch words remain distinct on the off-white field."
       }
     },
     "midnight": {
@@ -190,22 +142,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-white question and result labels stand out on navy and medium-dark blue respectively."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The pale labels are embedded in the relevant connector, such as Yes directly on the Board approval route."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The spending questions and other yes-or-no tests all use the same two literal answer words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The tree has uniform result boxes rather than bars measuring a variable."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white Yes and No lettering is legible on the dark canvas."
       }
     },
     "neutral": {
@@ -240,22 +176,6 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black words are clear on both pale grey and light periwinkle node backgrounds."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Branch words sit on the same horizontal segment as their corresponding destination."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Each answer tag is the simple Yes or No called for by its parent question."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The horizontal blue shapes are outcome cards, without category captions or magnitude encoding."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Yes and No are printed nearly black on a white canvas."
       }
     },
     "technical": {
@@ -290,23 +210,176 @@
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy lettering is legible on the pale test nodes and the blue-grey leaves."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each branch label is physically within the line it names, including the Yes leading directly to Self-install."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The branch tags use Yes and No for binary tests throughout, with no additional codes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit has branching lines and outcomes rather than a horizontal bar chart."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy branch tags contrast with the almost-white background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+    "consulting": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+    "editorial": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+    "midnight": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+    "neutral": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
+    "technical": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+      "freshHash": "sha256:817a73ecbffc3e8500a0848bc1c9062e9b242e35e9bc1dfbfe0f74033846b868",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+      "freshHash": "sha256:836bd04920315c1cb30e7b449b8670f40aebc57d36db17b901b4311004cd631e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+      "freshHash": "sha256:926031495af3c231d9166b8577fa8354e7bcbe2cbe51ab2ac960f0687d6474d1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+      "freshHash": "sha256:e5313a2f058d94b50beb703eed8f4373005b5bfc271ffea10728a5da62ff9032",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
+      "freshHash": "sha256:df6a0d3710228036ca29906f4d748777dfc0cf1a4357877ebeeaf34376caef3e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46",
+      "freshHash": "sha256:ba9e636e5aab1906b77681529ba70825e4887bc18a085365174e48ca7d2d9b46",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a24a154a4d671d6ceaaf95afbbadeda1f95f854cf4757b3cc0162511b0638b14",
+      "checklist": "sha256:d7e1b0a335f54e96d7c48811363dc8c3ca5dfa53c77450e25289050a1d5879e9",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes and No are placed directly on the branches they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The branch answers consistently read Yes and No against binary questions such as the EU data test."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The right-hand rectangles are tree leaves rather than quantitative bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The branch words appear in dark ink on the nearly white canvas."
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each Yes or No word interrupts the line it labels, including the lines into the uppermost two leaves."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The ordinary Yes and No language is consistent across the eight binary decisions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The branches connect boxes and encode no bar-length measure."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark branch text is clear on white gaps in the connectors."
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Yes and No sit in gaps in their own branch strokes instead of floating between paths."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The approved-list and certified-vendor splits use the same plain Yes and No labels as the rest of the tree."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The equally wide peach shapes are named outcomes, with no category labels beside data bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Charcoal branch words remain distinct on the off-white field."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The pale labels are embedded in the relevant connector, such as Yes directly on the Board approval route."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The spending questions and other yes-or-no tests all use the same two literal answer words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The tree has uniform result boxes rather than bars measuring a variable."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white Yes and No lettering is legible on the dark canvas."
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Branch words sit on the same horizontal segment as their corresponding destination."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Each answer tag is the simple Yes or No called for by its parent question."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The horizontal blue shapes are outcome cards, without category captions or magnitude encoding."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Yes and No are printed nearly black on a white canvas."
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each branch label is physically within the line it names, including the Yes leading directly to Self-install."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The branch tags use Yes and No for binary tests throughout, with no additional codes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has branching lines and outcomes rather than a horizontal bar chart."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy branch tags contrast with the almost-white background."
+          }
+        }
+      }
+    }
+  ]
 }

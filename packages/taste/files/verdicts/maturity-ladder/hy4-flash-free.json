@@ -1,7 +1,7 @@
 {
   "block": "maturity-ladder",
   "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
-  "checklist": "sha256:fe9a8f98f9e903802f70fa9df50275db42951b847b21296a5c7e61b26a46f273",
+  "checklist": "sha256:3a5178756f55e57e5ae71972678ac1d043ee2d05cac3321c6805787d0ddafb20",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -45,57 +45,13 @@
         "answer": "yes",
         "evidence": "The labels say 'Current' and 'Target' in plain words with no competing exhibit wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All card and tag text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The level names are short and complete."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars appear in this ladder."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the card text is sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used in the labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light cards and white tag text on blue are both legible."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The image is a maturity ladder diagram rather than a statistical chart, so a chart title is not required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "It is not a general-audience finding-led chart and carries no headline to state a finding."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so no headline length limit applies."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style headline to front-load."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle exists; the block is a ladder diagram."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -113,17 +69,9 @@
         "answer": "yes",
         "evidence": "'Current' and 'Target' are descriptive status words."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Not a GOV.UK-style tag; each single word is capitalised appropriately."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words themselves state the status without relying on the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Not Carbon-style tags; each tag sits inside its card beneath the description."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -171,57 +119,13 @@
         "answer": "yes",
         "evidence": "Plain 'Current' and 'Target' wording is used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All level names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are introduced."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark card text and white tag text on blue are readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "It is a ladder diagram, not a statistical chart, so a chart title is not called for."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, and no headline is shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline is present."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle appears in the block."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -239,17 +143,9 @@
         "answer": "yes",
         "evidence": "The tags use the descriptive status words 'Current' and 'Target'."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Not a GOV.UK-style tag; the single words are in sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status is readable from the words alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Not Carbon-style tags; each sits neatly inside its card."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -297,57 +193,13 @@
         "answer": "yes",
         "evidence": "The plain terms 'Current' and 'Target' are used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No level name is too long."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are drawn."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "There are no abbreviations in the labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream cards and white text on brown tags are readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The block is a maturity ladder, not a statistical chart, so no chart title is expected."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart and no headline is shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no headline to assess for front-loading."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -365,17 +217,9 @@
         "answer": "yes",
         "evidence": "The tags use descriptive status wording."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Not a GOV.UK-style tag; the words are in sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words 'Current' and 'Target' give the status without colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Not Carbon-style tags; each is aligned inside its card."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -423,57 +267,13 @@
         "answer": "yes",
         "evidence": "Plain 'Current' and 'Target' wording is used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The names are short and complete."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are present."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the text is sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in the labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White text on dark cards and dark text on light periwinkle tags are both readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The figure is a ladder diagram rather than a statistical chart, so a chart title is not required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; there is no headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No headline is shown."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -491,17 +291,9 @@
         "answer": "yes",
         "evidence": "'Current' and 'Target' are descriptive status words."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Not a GOV.UK-style tag; single words are in sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The tag words convey the status without depending on the fill colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Not Carbon-style tags; the tags sit inside their cards."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -549,57 +341,13 @@
         "answer": "yes",
         "evidence": "The plain words 'Current' and 'Target' are used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the text is sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are used."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light cards and white tag text on blue are clearly readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "It is a maturity ladder, not a statistical chart, so no chart title is needed."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart and no headline appears."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -617,17 +365,9 @@
         "answer": "yes",
         "evidence": "The tags use descriptive status words."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Not a GOV.UK-style tag; the single words are in sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words state the status without relying on colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Not Carbon-style tags; each is aligned within its card."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -675,57 +415,13 @@
         "answer": "yes",
         "evidence": "Plain 'Current' and 'Target' terms are used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The level names are short and unaltered."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars appear in this ladder."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the text is sans-serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations are introduced."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark card text and white tag text on the muted blue are legible."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The image is a ladder diagram, not a statistical chart, so a chart title is not required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, and no headline is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "There is no headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -743,17 +439,9 @@
         "answer": "yes",
         "evidence": "The tags use descriptive status wording."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Not a GOV.UK-style tag; each single word is capitalised as sentence case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The status is readable from the words 'Current' and 'Target' alone."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Not Carbon-style tags; each is placed inside its card."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -764,5 +452,390 @@
         "evidence": "White tag text on the blue fill is clearly readable."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+    "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+    "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+    "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+    "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+    "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+      "freshHash": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+      "freshHash": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+      "freshHash": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+      "freshHash": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+      "freshHash": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620",
+      "freshHash": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:fe9a8f98f9e903802f70fa9df50275db42951b847b21296a5c7e61b26a46f273",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All card and tag text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The level names are short and complete."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the card text is sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are used in the labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The image is a maturity ladder diagram rather than a statistical chart, so a chart title is not required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "It is not a general-audience finding-led chart and carries no headline to state a finding."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so no headline length limit applies."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "There is no ONS-style headline to front-load."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle exists; the block is a ladder diagram."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Not a GOV.UK-style tag; each single word is capitalised appropriately."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Not Carbon-style tags; each tag sits inside its card beneath the description."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All level names are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are introduced."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "It is a ladder diagram, not a statistical chart, so a chart title is not called for."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart, and no headline is shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No ONS-style headline is present."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle appears in the block."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Not a GOV.UK-style tag; the single words are in sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Not Carbon-style tags; each sits neatly inside its card."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No level name is too long."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "There are no abbreviations in the labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The block is a maturity ladder, not a statistical chart, so no chart title is expected."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart and no headline is shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "There is no headline to assess for front-loading."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Not a GOV.UK-style tag; the words are in sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Not Carbon-style tags; each is aligned inside its card."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The names are short and complete."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the text is sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear in the labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The figure is a ladder diagram rather than a statistical chart, so a chart title is not required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart; there is no headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No headline is shown."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is shown."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Not a GOV.UK-style tag; single words are in sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Not Carbon-style tags; the tags sit inside their cards."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category names are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the text is sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are used."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "It is a maturity ladder, not a statistical chart, so no chart title is needed."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart and no headline appears."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "There is no headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Not a GOV.UK-style tag; the single words are in sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Not Carbon-style tags; each is aligned within its card."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The level names are short and unaltered."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the text is sans-serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations are introduced."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The image is a ladder diagram, not a statistical chart, so a chart title is not required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart, and no headline is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "There is no headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is shown."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Not a GOV.UK-style tag; each single word is capitalised as sentence case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Not Carbon-style tags; each is placed inside its card."
+          }
+        }
+      }
+    }
+  ]
 }

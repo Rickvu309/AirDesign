@@ -61,6 +61,7 @@
     {
       "id": "bubble-overlap-visible",
       "rule": "Where bubbles overlap, can the edge of each one still be seen (a white outline or a translucent fill), with smaller bubbles in front of larger ones?",
+      "when": "overlapping bubbles",
       "source": {
         "id": "REF-MCK-UNCTAD-2018",
         "section": "PDF p. 12, white outlines on overlapping bubbles. Observed in 4 of 4 references (outline or translucent fill)"
@@ -79,6 +80,7 @@
     {
       "id": "bubble-colour-groups",
       "rule": "If colour encodes a fourth measure, is it a few named groups (four or fewer) in a key?",
+      "when": "colour encoding a fourth measure",
       "source": {
         "id": "NHSBSA-CHART-TYPES",
         "section": "Distribution visualisations / Scatter charts (“use 4 or fewer categories”, make size and symbol encoding clear, a legend available)"

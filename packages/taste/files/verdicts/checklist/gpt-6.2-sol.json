@@ -1,7 +1,7 @@
 {
   "block": "checklist",
   "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
-  "checklist": "sha256:7e1ce448fb0039e6889705b22021b8f7dac67af252b4ae931d58b4ffb20ec455",
+  "checklist": "sha256:0554eb339ef08d8f0185423e96bb3074377305e357116aa9b416994f0db5fb86",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "Both groups have bold timing headings."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The checklist uses status boxes."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The checkbox list items end without trailing punctuation or conjunctions."
@@ -77,57 +73,13 @@
         "answer": "n/a",
         "evidence": "No separate description repeats the status in other words."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart appears."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories appear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is an opening checklist."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The checklist gives ordinary store tasks."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The slate status wording contrasts with white."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The two headings organize tasks by timing."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart appears."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide is a checklist outside ONS."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS title."
       },
       "header-contrast": {
         "answer": "yes",
@@ -179,10 +131,6 @@
         "answer": "yes",
         "evidence": "Before opening and During opening week introduce their items."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The rows have task-state boxes."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Each item stops after its last substantive word."
@@ -203,57 +151,13 @@
         "answer": "n/a",
         "evidence": "The status is given once beside its task."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The slide has no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category is plotted."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives a store checklist."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The list is operational rather than a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Not applicable is dark gray on white."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart is present."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headings name groups of tasks."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "An ONS-style chart is absent."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headings introduce a checklist."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No architecture appears."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The content is outside IBCS."
       },
       "header-contrast": {
         "answer": "yes",
@@ -305,10 +209,6 @@
         "answer": "yes",
         "evidence": "Bold timing labels lead both lists."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "This is a checkbox list."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The checkbox lines end in words such as stores and morning."
@@ -329,57 +229,13 @@
         "answer": "n/a",
         "evidence": "The TV status wording has no separate text counterpart."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The block has no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars appear."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide presents operational tasks."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The task list is outside technical figures."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The brown-gray Not applicable label contrasts with cream."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a checklist."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit is outside ONS charts."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headings label work periods."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 system."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS report is shown."
       },
       "header-contrast": {
         "answer": "yes",
@@ -431,10 +287,6 @@
         "answer": "yes",
         "evidence": "Before opening and During opening week are directly above their rows."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The design is a checklist with square status marks."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No entry ends in a comma, semicolon or conjunction."
@@ -455,57 +307,13 @@
         "answer": "n/a",
         "evidence": "The status appears in words only once."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are no plotted labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There is no chart."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars are present."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The graphic is a retail checklist."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The list is not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The status text is light slate on navy."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart appears."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The titles mark checklist groups."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart is present."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a checklist."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The slide has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram appears."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No financial report appears."
       },
       "header-contrast": {
         "answer": "yes",
@@ -557,10 +365,6 @@
         "answer": "yes",
         "evidence": "A bold heading directly leads each group."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The task list uses status checkboxes."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "The task phrases have no trailing separator or conjunction."
@@ -581,57 +385,13 @@
         "answer": "n/a",
         "evidence": "No alternate written status describes that row."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The slide is a checklist without plotted labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no plotted categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No government chart is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Retail opening tasks are written in ordinary language."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray status text sits on white."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical exhibit."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no chart finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heading introduces checklist items outside ONS."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS finding title appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no system diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -683,10 +443,6 @@
         "answer": "yes",
         "evidence": "Both action sets have bold scheduling headings."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The checklist does not use GOV.UK-style bullets."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No action line ends with a conjunction or separator."
@@ -707,62 +463,379 @@
         "answer": "n/a",
         "evidence": "The inapplicable wording has no second written counterpart."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There is no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The image shows shop opening tasks."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The group is an operational checklist."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The inapplicable label uses dark slate on light gray."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "No statistical chart is shown."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "These headings introduce task groups."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The titles are schedule labels for task groups."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The checklist has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No architecture figure appears."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The checklist is outside IBCS reporting."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy headings contrast strongly on pale gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+    "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+    "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+    "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+    "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+    "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+      "freshHash": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+      "freshHash": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+      "freshHash": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+      "freshHash": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+      "freshHash": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980",
+      "freshHash": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+      "checklist": "sha256:7e1ce448fb0039e6889705b22021b8f7dac67af252b4ae931d58b4ffb20ec455",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The checklist uses status boxes."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart appears."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is an opening checklist."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The checklist gives ordinary store tasks."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The two headings organize tasks by timing."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart appears."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide is a checklist outside ONS."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS title."
+          }
+        },
+        "consulting": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The rows have task-state boxes."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The slide has no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category is plotted."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives a store checklist."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The list is operational rather than a technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart is present."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headings name groups of tasks."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "An ONS-style chart is absent."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headings introduce a checklist."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No architecture appears."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The content is outside IBCS."
+          }
+        },
+        "editorial": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "This is a checkbox list."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The block has no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide presents operational tasks."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The task list is outside technical figures."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a checklist."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit is outside ONS charts."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headings label work periods."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 system."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS report is shown."
+          }
+        },
+        "midnight": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The design is a checklist with square status marks."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are no plotted labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no chart."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The graphic is a retail checklist."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The list is not a technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart appears."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The titles mark checklist groups."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart is present."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a checklist."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The slide has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram appears."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No financial report appears."
+          }
+        },
+        "neutral": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The task list uses status checkboxes."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The slide is a checklist without plotted labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no plotted categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No government chart is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Retail opening tasks are written in ordinary language."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical exhibit."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no chart finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heading introduces checklist items outside ONS."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS finding title appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no system diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no financial exhibit."
+          }
+        },
+        "technical": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The checklist does not use GOV.UK-style bullets."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There is no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The image shows shop opening tasks."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The group is an operational checklist."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "No statistical chart is shown."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "These headings introduce task groups."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The titles are schedule labels for task groups."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The checklist has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No architecture figure appears."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The checklist is outside IBCS reporting."
+          }
+        }
+      }
+    }
+  ]
 }

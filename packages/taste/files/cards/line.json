@@ -55,6 +55,7 @@
     {
       "id": "line-gaps",
       "rule": "Where a value is missing, does the line break, with no segment joining across the gap?",
+      "when": "a missing value",
       "source": {
         "id": "ONS-LINE",
         "section": "Irregular and missing data / Missing data"
@@ -73,6 +74,7 @@
     {
       "id": "line-dashes",
       "rule": "Is a dashed or dotted line used only for forecast, provisional or target values, and named as such?",
+      "when": "dashed or dotted lines",
       "source": {
         "id": "AF-C",
         "section": "Formatting line charts / Textured lines"
@@ -82,6 +84,7 @@
     {
       "id": "line-stepped",
       "rule": "For a value that changes at set moments, such as a rate or a price cap, is the line stepped?",
+      "when": "a value that changes at set moments",
       "source": {
         "id": "ONS-LINE",
         "section": "Line charts with a stepped line"

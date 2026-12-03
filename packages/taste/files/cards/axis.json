@@ -27,6 +27,7 @@
       "id": "axis-bar-zero",
       "scope": ["statistical-chart"],
       "rule": "Does a bar, column or area chart use zero as its value baseline?",
+      "when": "bars, columns or areas",
       "source": {
         "id": "ONS-AXES",
         "section": "Axis start point"
@@ -36,6 +37,7 @@
     {
       "id": "axis-same-scale",
       "rule": "Do comparable panels with the same unit use the same axis bounds and intervals?",
+      "when": "comparable panels",
       "source": {
         "id": "ONS-AXES",
         "section": "Consistent axis scales"
@@ -45,6 +47,7 @@
     {
       "id": "axis-round-ticks",
       "rule": "For a linear numeric scale, are the labelled tick increments round and regular?",
+      "when": "a linear numeric scale",
       "source": {
         "id": "ONS-AXES",
         "section": "Gridlines / Gridline intervals"
@@ -54,6 +57,7 @@
     {
       "id": "axis-time-direction",
       "rule": "Does the chart’s time axis run left to right?",
+      "when": "a time axis",
       "source": {
         "id": "ONS-AXES",
         "section": "Time axes"
@@ -63,6 +67,7 @@
     {
       "id": "axis-horizontal",
       "rule": "Are tick labels horizontal?",
+      "when": "tick labels",
       "source": {
         "id": "ONS-TYPE",
         "section": "Overview"
@@ -73,6 +78,7 @@
       "id": "axis-units",
       "scope": ["nature-research-figure"],
       "rule": "On a Nature-style research figure, are axes labelled with the measurement unit in parentheses where a unit applies?",
+      "when": "a measurement unit",
       "source": {
         "id": "FIELD-nature-research-figure-guide",
         "section": "Preparing figures / Graphs"

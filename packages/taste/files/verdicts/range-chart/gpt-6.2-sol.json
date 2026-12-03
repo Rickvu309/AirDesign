@@ -1,7 +1,7 @@
 {
   "block": "range-chart",
   "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
-  "checklist": "sha256:5fd57c52d25fed16db983cf627f527e936c703e2605412e9dd835f9818ae5f08",
+  "checklist": "sha256:6f3185ed95af4e3164411eac5fe4069ec85fcdcdf8409fb395b1ba0deff00e88",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,30 +29,6 @@
         "answer": "yes",
         "evidence": "The rows distinguish a 2026 listed-peer multiple, 2027 cash flow, software deals and a buyout at 20% return."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The labels bracket interval endpoints on a valuation chart without IBCS reporting notation."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The marks are horizontal intervals."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The printed endpoints are estimated share prices."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart plots ranges rather than a line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All price labels are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The valuation exhibit has no IBCS reporting notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark interval endpoints and the deep blue benchmark number are on white."
@@ -77,14 +53,6 @@
         "answer": "yes",
         "evidence": "The four individual method names share a right edge before the plot."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is an illustrative valuation attributed to AirDesign."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle expands the peer multiple into price/earnings of listed peers without an acronym."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark row names, slate group labels and blue benchmark text stand out on white."
@@ -97,49 +65,17 @@
         "answer": "yes",
         "evidence": "The takeover lows of 52 and 54 both exceed the 46 benchmark."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The company valuation chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names Brightline Software, dollars per share and 28 November 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart compares estimated share prices."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit is an illustrative valuation comparison without IBCS scenario notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle stand on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit credits an illustrative AirDesign valuation."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the Brightline Software valuation analysis and 28 November 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The footer identifies illustrative company analysis."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The slide carries no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone valuation has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -167,30 +103,6 @@
         "answer": "yes",
         "evidence": "Year, peer or deal basis and buyout return distinguish the methods."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The figures label both ends of floating intervals without IBCS reporting notation."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No labelled variance mark is drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The benchmark is a reference rather than a line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No price label is negative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The valuation uses no IBCS scenario notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark endpoint values and saturated blue 46 are legible on white."
@@ -215,14 +127,6 @@
         "answer": "yes",
         "evidence": "The right edge of each individual method name aligns with the others."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is an illustrative company valuation."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The notation is ordinary dollars and percentages, with peer multiple explained in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark category names, gray ticks and the blue benchmark label stand on white."
@@ -235,49 +139,17 @@
         "answer": "yes",
         "evidence": "Both takeover bars are entirely right of the current price line at 46."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The illustrative valuation has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS designation appears on the exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies the company, price per share in dollars and the valuation date."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The figure plots valuation intervals."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart uses a narrative valuation header without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and dark gray subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The footer identifies an AirDesign valuation."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names Brightline Software valuation analysis, dated 28 November 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are illustrative company analysis."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The valuation exhibit has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "No ONS designation appears on this standalone analysis."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -305,30 +177,6 @@
         "answer": "yes",
         "evidence": "The labels distinguish peer multiple, next-year cash flow, software deals and the return-constrained buyout."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "These are low and high interval labels on a valuation chart without IBCS notation."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns carry labels."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The range endpoints name prices rather than changes."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no data line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The labelled prices are all positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting notation on this valuation exhibit."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black price labels and dark rust 46 are distinct on cream."
@@ -353,14 +201,6 @@
         "answer": "yes",
         "evidence": "The four method names share a right edge."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit presents illustrative company analysis."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle writes price/earnings and listed peers in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark method names, brown-gray ticks and rust benchmark text contrast with cream."
@@ -373,49 +213,17 @@
         "answer": "yes",
         "evidence": "The ranges 52–65 and 54–66 both stand fully above the comparison value 46."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The valuation chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The company valuation has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The valuation subtitle names Brightline, dollars per share and 28 November 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows financial estimate ranges."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The display gives a valuation finding and date without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and brown-gray subtitle stand out on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source is an illustrative AirDesign valuation."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names Brightline Software valuation analysis for 28 November 2026."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart cites illustrative company analysis."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone chart has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -443,30 +251,6 @@
         "answer": "yes",
         "evidence": "The four labels identify the year and peer multiple, the cash flow year, software deals and a 20% buyout return."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Both labels mark interval bounds in a valuation exhibit without IBCS conventions."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The bars are price ranges rather than labelled variances."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart contains no data line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All printed prices are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart presents illustrative estimates without IBCS reporting notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White endpoints and bright blue benchmark numerals contrast with navy."
@@ -491,14 +275,6 @@
         "answer": "yes",
         "evidence": "The white method labels all end along the same vertical edge."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The chart cites an illustrative company valuation."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The chart spells out price/earnings and uses standard dollar and percent symbols."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White methods, pale blue-gray ticks and blue reference text stand out on navy."
@@ -511,49 +287,17 @@
         "answer": "yes",
         "evidence": "The takeover ranges start at 52 and 54, both above the labelled price of 46."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The valuation chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The chart carries no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies Brightline Software, dollars per share and the 28 November 2026 valuation date."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The plot compares share valuation estimates."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart shows a valuation without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and pale blue-gray subtitle stand out on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The figure credits an AirDesign illustrative valuation."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit gives the Brightline Software valuation analysis and date."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is illustrative AirDesign analysis."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The company valuation has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone valuation has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -581,30 +325,6 @@
         "answer": "yes",
         "evidence": "Peer multiple and cash flow carry years, deals are specified as software, and buyout gives 20% return."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The numbers are bounds of floating ranges in a valuation without IBCS notation."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "All range bars are horizontal."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The chart shows labelled share prices without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No data line series appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Every price printed is positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The illustrative range exhibit has no IBCS reporting conventions."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The endpoints are dark and the benchmark value is strong blue on white."
@@ -629,14 +349,6 @@
         "answer": "yes",
         "evidence": "The individual method names all share an aligned right edge."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The data are an illustrative company valuation."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The text names the peer basis and spells out price/earnings without an invented acronym."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark methods, slate ticks and blue benchmark text contrast with white."
@@ -649,49 +361,17 @@
         "answer": "yes",
         "evidence": "The two takeover bars sit fully to the right of the 46 price line."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS designation on this valuation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives Brightline Software, dollars per share and the date."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a chart of valuation ranges."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The dated valuation is shown without IBCS notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title and slate subtitle are clear on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites AirDesign's illustrative analysis."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Brightline Software valuation analysis and 28 November 2026 are printed in the source line."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The footer cites illustrative company data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The slide carries no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone chart carries no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -719,30 +399,6 @@
         "answer": "yes",
         "evidence": "The labels specify year and basis, the software deal set, and a 20% return for buyout."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The range endpoints are on a valuation exhibit without IBCS reporting notation."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart has horizontal bars only."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show price bounds without a variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The only vertical line marks the current share price."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No endpoint or benchmark is negative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The financial estimates are presented without IBCS conventions."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Navy endpoint values and the blue benchmark stand out on pale blue."
@@ -767,14 +423,6 @@
         "answer": "yes",
         "evidence": "The four method labels end at a shared vertical line."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign supplies the illustrative valuation."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle defines peer multiple in full over two lines."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy row text and slate group labels and ticks contrast with pale blue."
@@ -787,54 +435,479 @@
         "answer": "yes",
         "evidence": "The two takeover lows are 52 and 54 versus a 46 current price."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The valuation has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The wrapped subtitle includes the reporting company, measure unit and exact date."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The figure plots valuation intervals."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The dated valuation display has no IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and slate subtitle stand on pale blue."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The source is AirDesign's illustrative valuation."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the Brightline Software valuation analysis and its date."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is illustrative company analysis."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "No ONS designation appears."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone valuation carries no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source type is clear on pale blue."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+    "consulting": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+    "editorial": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+    "midnight": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+    "neutral": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+    "technical": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+      "freshHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+      "freshHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+      "freshHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+      "freshHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+      "freshHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
+      "freshHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
+      "checklist": "sha256:5fd57c52d25fed16db983cf627f527e936c703e2605412e9dd835f9818ae5f08",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The labels bracket interval endpoints on a valuation chart without IBCS reporting notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The marks are horizontal intervals."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The printed endpoints are estimated share prices."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart plots ranges rather than a line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All price labels are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The valuation exhibit has no IBCS reporting notation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is an illustrative valuation attributed to AirDesign."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle expands the peer multiple into price/earnings of listed peers without an acronym."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The company valuation chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart compares estimated share prices."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit is an illustrative valuation comparison without IBCS scenario notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit credits an illustrative AirDesign valuation."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The footer identifies illustrative company analysis."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The slide carries no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone valuation has no ONS designation."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The figures label both ends of floating intervals without IBCS reporting notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No labelled variance mark is drawn."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The benchmark is a reference rather than a line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No price label is negative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The valuation uses no IBCS scenario notation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is an illustrative company valuation."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The notation is ordinary dollars and percentages, with peer multiple explained in the subtitle."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The illustrative valuation has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS designation appears on the exhibit."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The figure plots valuation intervals."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart uses a narrative valuation header without IBCS reporting notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The footer identifies an AirDesign valuation."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are illustrative company analysis."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The valuation exhibit has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "No ONS designation appears on this standalone analysis."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "These are low and high interval labels on a valuation chart without IBCS notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns carry labels."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The range endpoints name prices rather than changes."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no data line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The labelled prices are all positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS reporting notation on this valuation exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit presents illustrative company analysis."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle writes price/earnings and listed peers in full."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The valuation chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The company valuation has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows financial estimate ranges."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The display gives a valuation finding and date without IBCS reporting notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source is an illustrative AirDesign valuation."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart cites illustrative company analysis."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone chart has no ONS designation."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Both labels mark interval bounds in a valuation exhibit without IBCS conventions."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The bars are price ranges rather than labelled variances."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart contains no data line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All printed prices are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart presents illustrative estimates without IBCS reporting notation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The chart cites an illustrative company valuation."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The chart spells out price/earnings and uses standard dollar and percent symbols."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The valuation chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The chart carries no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The plot compares share valuation estimates."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart shows a valuation without IBCS reporting notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The figure credits an AirDesign illustrative valuation."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is illustrative AirDesign analysis."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The company valuation has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone valuation has no ONS designation."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The numbers are bounds of floating ranges in a valuation without IBCS notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "All range bars are horizontal."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The chart shows labelled share prices without variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No data line series appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Every price printed is positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The illustrative range exhibit has no IBCS reporting conventions."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The data are an illustrative company valuation."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The text names the peer basis and spells out price/earnings without an invented acronym."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS designation on this valuation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a chart of valuation ranges."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The dated valuation is shown without IBCS notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites AirDesign's illustrative analysis."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The footer cites illustrative company data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The slide carries no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone chart carries no ONS designation."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The range endpoints are on a valuation exhibit without IBCS reporting notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart has horizontal bars only."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show price bounds without a variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The only vertical line marks the current share price."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No endpoint or benchmark is negative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The financial estimates are presented without IBCS conventions."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign supplies the illustrative valuation."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle defines peer multiple in full over two lines."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The valuation has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The figure plots valuation intervals."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The dated valuation display has no IBCS reporting notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The source is AirDesign's illustrative valuation."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is illustrative company analysis."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "No ONS designation appears."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone valuation carries no ONS designation."
+          }
+        }
+      }
+    }
+  ]
 }

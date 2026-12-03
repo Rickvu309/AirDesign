@@ -60,6 +60,7 @@
     {
       "id": "npic-contrast",
       "rule": "Where the figure or label sits over the picture, does the text keep at least 4.5:1 contrast (3:1 for large text) against what is behind it?",
+      "when": "text over the picture",
       "source": {
         "id": "GOVIMG",
         "section": "Essential text in images / Show HTML text over an image"

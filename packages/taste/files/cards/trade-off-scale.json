@@ -60,6 +60,7 @@
     {
       "id": "trade-off-scale-04",
       "rule": "If positions are qualitative, does the exhibit read as an ordering without claiming a numerical difference?",
+      "when": "qualitative positions",
       "source": {
         "id": "W3-CS-TRADE-RISK",
         "section": "AirDesign convention. NN/g notes intermediate points are hard to name; an ordering of named levels claims no numeric distance."

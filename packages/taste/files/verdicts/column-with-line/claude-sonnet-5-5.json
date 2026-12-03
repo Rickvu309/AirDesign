@@ -1,7 +1,7 @@
 {
   "block": "column-with-line",
   "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
-  "checklist": "sha256:bd6325de9bdb8172bee7bed8b46f5c203ab9dccaf8ccebb51891e4aaec02dde3",
+  "checklist": "sha256:3e04b557d643ea56ab10794cf561541765393f018f3e75af73f77a5796b314b2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -89,14 +89,6 @@
         "answer": "n/a",
         "evidence": "Vertical columns, no horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations in labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate year labels and near-black series labels on white."
@@ -109,21 +101,9 @@
         "answer": "yes",
         "evidence": "Columns rise each year and growth drops to 3.4% in 1958."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline has 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the subject and trend, 'Airline traffic rose every year'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle names measures (airline passengers, annual growth), international scope and period 1956-1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -133,25 +113,9 @@
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names authors and the AirPassengers series."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Sits immediately under the year labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at the title's left edge."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -239,14 +203,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey years and dark series labels on white above 4.5:1."
@@ -259,21 +215,9 @@
         "answer": "yes",
         "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with subject and trend."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measures, international scope and 1956-1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -283,25 +227,9 @@
         "answer": "yes",
         "evidence": "Dark navy title and grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names authors and the AirPassengers series."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Immediately under the year labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge matches title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -389,14 +317,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey-brown years and dark series labels on cream above 4.5:1."
@@ -409,21 +329,9 @@
         "answer": "yes",
         "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with subject and trend."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measures, international scope and 1956-1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -433,25 +341,9 @@
         "answer": "yes",
         "evidence": "Near-black title and taupe subtitle on cream; subtitle is large text."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names authors and the AirPassengers series."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Immediately under the year labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge matches title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -539,14 +431,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue years and white series labels on dark navy."
@@ -559,21 +443,9 @@
         "answer": "yes",
         "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with subject and trend."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measures, international scope and 1956-1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -583,25 +455,9 @@
         "answer": "yes",
         "evidence": "White title and light slate subtitle on dark navy."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names authors and the AirPassengers series."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Immediately under the year labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge matches title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -689,14 +545,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey years and black series labels on white above 4.5:1."
@@ -709,21 +557,9 @@
         "answer": "yes",
         "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with subject and trend."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measures, international scope and 1956-1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -733,25 +569,9 @@
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names authors and the AirPassengers series."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Immediately under the year labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge matches title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -839,14 +659,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate years and near-black series labels on near-white above 4.5:1."
@@ -859,21 +671,9 @@
         "answer": "yes",
         "evidence": "Columns rise yearly; growth falls to 3.4% in 1958."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with subject and trend."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measures, international scope and 1956-1960."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -883,30 +683,303 @@
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on near-white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names authors and the AirPassengers series."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Immediately under the year labels."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge matches title."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:67f24d9ec27717197031e464abb4eada1195a019901891c961993a31fc65f530",
+    "consulting": "sha256:9e7a19210705a5b1ec78eb92b37e199879312265c2364df9f669f5e70793ad4d",
+    "editorial": "sha256:7f4c141b55a3d52febc6eaeac9f2987b7242b438781559521a202db585397e73",
+    "midnight": "sha256:975e6816f96fe962976df5bbfd958e83ad664dfe4990de5a6e73c03dab82281b",
+    "neutral": "sha256:f4870b5df26020e85fe87f52b6df4c65028ddd9a9fcb7fcfe5ae050bd97a6617",
+    "technical": "sha256:0d504f823c5766c75622366fb4c7615098abcfa323a0b02e08cd4531723c1014"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:67f24d9ec27717197031e464abb4eada1195a019901891c961993a31fc65f530",
+      "freshHash": "sha256:67f24d9ec27717197031e464abb4eada1195a019901891c961993a31fc65f530",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9e7a19210705a5b1ec78eb92b37e199879312265c2364df9f669f5e70793ad4d",
+      "freshHash": "sha256:9e7a19210705a5b1ec78eb92b37e199879312265c2364df9f669f5e70793ad4d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2782a6ced486ff6d1dc25827f450f453cd596c8527c1af463182b234becfdd16",
+      "freshHash": "sha256:7f4c141b55a3d52febc6eaeac9f2987b7242b438781559521a202db585397e73",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:b297deaeea76b896e9dbbb5e55c60cf196032c58b28d58187805cf9de3f85697",
+      "freshHash": "sha256:975e6816f96fe962976df5bbfd958e83ad664dfe4990de5a6e73c03dab82281b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:47f1c5c07689818c67e2af02272a1e9be48f2332d6e0034703a212b0a587ad20",
+      "freshHash": "sha256:f4870b5df26020e85fe87f52b6df4c65028ddd9a9fcb7fcfe5ae050bd97a6617",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:0d504f823c5766c75622366fb4c7615098abcfa323a0b02e08cd4531723c1014",
+      "freshHash": "sha256:0d504f823c5766c75622366fb4c7615098abcfa323a0b02e08cd4531723c1014",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
+      "checklist": "sha256:bd6325de9bdb8172bee7bed8b46f5c203ab9dccaf8ccebb51891e4aaec02dde3",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; labels are sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations in labels."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline has 11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the subject and trend, 'Airline traffic rose every year'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Sits immediately under the year labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at the title's left edge."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with subject and trend."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Immediately under the year labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge matches title."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with subject and trend."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Immediately under the year labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge matches title."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with subject and trend."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Immediately under the year labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge matches title."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with subject and trend."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Immediately under the year labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge matches title."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with subject and trend."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Immediately under the year labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge matches title."
+          }
+        }
+      }
+    }
+  ]
 }

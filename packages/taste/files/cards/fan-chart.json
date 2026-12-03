@@ -67,6 +67,7 @@
     {
       "id": "fan-chart-asymmetry",
       "rule": "When risks are asymmetric, does the figure allow the fan to extend unequally on the two sides of the central forecast?",
+      "when": "asymmetric risks",
       "source": {
         "id": "W3-PROVE-FAN3",
         "section": "Uncertainty, skewness and the central projection / Charts 4, 6 and 7"

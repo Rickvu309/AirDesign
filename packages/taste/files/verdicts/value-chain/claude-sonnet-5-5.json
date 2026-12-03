@@ -1,7 +1,7 @@
 {
   "block": "value-chain",
   "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
-  "checklist": "sha256:797ff992fd20776811d560aaa6f7a7eb5328a049b1c2495c2d0002dc92ebe757",
+  "checklist": "sha256:46d5e91be46ab1c557e1be59d479e0b3c2a8eb1ef2ee7c36d3f3b5df6d8276da",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "Stage names in the chevrons match the verbs in their bullets (grow, sell, roast, brew)."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -84,10 +68,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each pair of bullets is introduced by its stage chevron and share heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -139,25 +119,9 @@
         "answer": "yes",
         "evidence": "Stage names match the verbs in the bullets."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -178,10 +142,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list follows its stage chevron and share heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -233,25 +193,9 @@
         "answer": "yes",
         "evidence": "Stage names match the verbs in the bullets."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -272,10 +216,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list follows its stage chevron and share heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -327,25 +267,9 @@
         "answer": "yes",
         "evidence": "Stage names match the verbs in the bullets."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -366,10 +290,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list follows its stage chevron and share heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -421,25 +341,9 @@
         "answer": "yes",
         "evidence": "Stage names match the verbs in the bullets."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -460,10 +364,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list follows its stage chevron and share heading."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -515,25 +415,9 @@
         "answer": "yes",
         "evidence": "Stage names match the verbs in the bullets."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -555,10 +439,6 @@
         "answer": "yes",
         "evidence": "Each list follows its stage chevron and share heading."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style bullet list."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -572,5 +452,198 @@
         "evidence": "Dark navy text on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+    "consulting": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+    "editorial": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+    "midnight": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+    "neutral": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+    "technical": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+      "freshHash": "sha256:378082e0d167cb893950591f5f30bfe0a768fbd78a24bf696e53d7191a33ff10",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+      "freshHash": "sha256:55a7235296ed99b6201797f288f2c6f71ffb5596eb24ccda51b56e4c79ca9def",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+      "freshHash": "sha256:5d5765f83292184720f4a4f86eecbbae12f76d2502cf6b9b53fdfbad6d9a024f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+      "freshHash": "sha256:f60940ba595fada244b1d585f02de917effb5b872a0c0d352c4ddc8ab356ccd3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+      "freshHash": "sha256:cd3bb745c09e525fd7102d950849ec80b60af96be16e2b008532708173f84866",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
+      "freshHash": "sha256:c3e91a3930b56e7c6f1fe32898f8566d43792599c4dd4fd01127d8aea487627d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
+      "checklist": "sha256:797ff992fd20776811d560aaa6f7a7eb5328a049b1c2495c2d0002dc92ebe757",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no invented abbreviations."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style bullet list."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style bullet list."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style bullet list."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style bullet list."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style bullet list."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style bullet list."
+          }
+        }
+      }
+    }
+  ]
 }

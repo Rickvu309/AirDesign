@@ -85,6 +85,7 @@
     {
       "id": "process-link-key",
       "rule": "If links between steps use more than one line or arrow style, is each style explained in a key?",
+      "when": "more than one link style",
       "source": {
         "id": "C4C",
         "section": "Relationships / line styles and arrow heads"

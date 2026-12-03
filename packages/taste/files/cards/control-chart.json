@@ -45,6 +45,7 @@
     {
       "id": "control-chart-limits",
       "rule": "Where warning limits are drawn as well as control (action) limits, are the two kinds visibly different and named?",
+      "when": "warning limits",
       "source": {
         "id": "W3-PROVE-CONTROL",
         "section": "Warning and action limits (“On a Shewhart chart these are called the warning and action limits”, at ±2 SD and ±3 SD of the mean)"

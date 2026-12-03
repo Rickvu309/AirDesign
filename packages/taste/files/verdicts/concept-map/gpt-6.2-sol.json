@@ -1,7 +1,7 @@
 {
   "block": "concept-map",
   "definition": "sha256:a883dd5d64157f9019808e94941af3cbc379df91618dfebc253076db87818c74",
-  "checklist": "sha256:34979bf4909416f75d72af169dd7f0dd68a981121db03226eb15069e60ec7f52",
+  "checklist": "sha256:17a305acd13e474ebce65231174a8636d43316958b8b5256268c3e0185037098",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Nine concept boxes and one unboxed example fit together in one view."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every rectangle has a visible text name, including the highlighted Flood risk root."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The nodes name flood-risk concepts in a question-led map."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The visible roles are flood-risk relationships such as barriers protecting critical sites."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes represent flood-risk concepts such as Storm runoff and Evacuation."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The concept nodes use the same rectangular shape and have no architectural boundary markings."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The three branches are concept relationships, with no process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue highlights the Flood risk topic above uniformly pale child boxes."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text contrasts clearly with the blue root fill and pale grey child fills."
@@ -77,57 +49,13 @@
         "answer": "yes",
         "evidence": "The title and root box both use flood risk, and the example repeats runoff."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Labels stay horizontal on vertical arrows, including prompt below Flood warnings."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All boxed names are short, and the car-park example wraps onto two lines."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Labels accompany boxes or arrows in a map with no bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels such as Flood storage and Wetlands use sans-serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The concept names are written out and e.g. introduces the example."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Charcoal linking words and the blue-grey example are legible against white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The flood-risk question forms a large heading above the blue root."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The question introduces the three approaches that the map shows beneath it."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title has seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title is a focus question for a concept map, with the Flood risk topic repeated immediately below."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The question is followed directly by the concept map without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The heading specifies flood risk in a town and the map branches into mitigation concepts."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading concerns flood risk and the exhibit shows mitigation concepts."
       },
       "header-contrast": {
         "answer": "yes",
@@ -163,34 +91,6 @@
         "answer": "yes",
         "evidence": "The root and its three branches show all nine boxed concepts on one slide."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node has a bold name, from Flood risk to Critical sites."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The nodes identify concepts such as Flood storage and Site defences."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The map links mitigation concepts with verbs such as protect and prompt."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The nodes show physical measures, effects and responses to flooding."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "All concept boxes are plain rectangles of the same size."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The split from Flood risk leads to three concepts rather than process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Colour highlights the root and all eight other concept boxes use a common grey fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "The dark navy names stand out on lavender and light grey fills."
@@ -203,57 +103,13 @@
         "answer": "yes",
         "evidence": "Flood risk matches the title, and runoff appears both in the concept and in its example."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The vertical branch labels and the cross-link wording all read left to right."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The chart uses compact names like Site defences and Flood barriers."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The diagram uses concept boxes and connectors without bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The boxed names and linking words use sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Labels such as Site defences and Critical sites are fully written out."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark link labels and the grey car-park example stand out against white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large navy serif question above Flood risk is the identifiable heading."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading is a focus question answered by the visible concept branches."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading runs to seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening question immediately introduces what a town can do about flood risk."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Below the question is a diagram of concepts with no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a flood-risk concept map built around a town-level question."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading names a flood-risk question and the nodes describe mitigation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -289,34 +145,6 @@
         "answer": "yes",
         "evidence": "A reader can follow all nine concept boxes and the single example on this slide."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All beige and peach boxes show a name in bold type."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The boxes are concepts in a flood-risk map."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The nodes have visible conceptual roles such as Flood warnings prompting Evacuation."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes represent flood controls and related concepts."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The slide uses simple matching rectangles for the concepts."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Branches lead to mitigation categories without process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Peach distinguishes the topic box, while every subsidiary concept shares a beige fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black node names show clearly on both peach and beige."
@@ -329,57 +157,13 @@
         "answer": "yes",
         "evidence": "The root repeats flood risk from the question and the example repeats runoff from Storm runoff."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All relation labels and both lines of the example are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No concept label exceeds two words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars on the concept map."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels on the boxes and arrows use sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The concept labels use full words and the only abbreviation, e.g., marks an example."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark link text and the brown example are visible against cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large centred serif question identifies the map."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The question concerns how to lower flood risk, which the three branch propositions address."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "How does a town lower flood risk contains seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The heading directly poses the town flood-risk question shown in the map."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The focus question is the only text above the root box."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The topic is town flood risk and the content is a map of related concepts."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline and exhibit concern flood prevention and response."
       },
       "header-contrast": {
         "answer": "yes",
@@ -415,34 +199,6 @@
         "answer": "yes",
         "evidence": "All nine boxed concepts are visible at once, including the two bottom concepts."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The bright bold text names every blue and navy box."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The named nodes form a map of flood-risk concepts."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The map shows conceptual relationships like wetlands absorbing runoff."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Wetlands and warnings are shown as ways to address flooding."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Matching rectangles enclose the concept names."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The diagram branches from a topic to mitigation concepts, with no process gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The root has a stronger blue fill and all other concept boxes share the same navy fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White names stand out on the blue root and the dark child boxes."
@@ -455,57 +211,13 @@
         "answer": "yes",
         "evidence": "Flood risk is written the same way in the title and in the root box."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Even the connecting phrases on down arrows retain horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The boxed labels are short enough to stay on single lines."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The slide contains concept boxes and lines with no bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "White concept and relationship labels use sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Concept names use full words, and e.g. has its ordinary meaning in the example."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White relationship phrases and the lighter slate example contrast clearly against navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large white question is centred above the blue Flood risk box."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title poses the question that the three concept branches answer."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The focus question is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The short question introduces lowering a town's flood risk directly."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle appears between the heading and the first concept."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title gives the town flood-risk topic of the concept map."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit is about flood risk and its reduction."
       },
       "header-contrast": {
         "answer": "yes",
@@ -541,34 +253,6 @@
         "answer": "yes",
         "evidence": "The three pathways fit within nine concepts on this one slide."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each box has a centred and visible name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The boxes identify concepts connected to flood risk."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The map describes what mitigation concepts do through links like absorb and protect."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes represent concepts such as storm runoff, flood barriers and evacuation."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "All concepts use equal-sized rectangles."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The three-way fork is a relationship to concepts with no process gateway."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The root has a lavender fill and the other boxes share a light grey fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark names stand out clearly on both the lavender and pale grey box fills."
@@ -581,57 +265,13 @@
         "answer": "yes",
         "evidence": "The title matches the Flood risk root and the example uses the same word runoff as the box above."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Concept text, connector text and the example all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All concept names fit easily in their boxes in one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The slide has no bars alongside categories."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The boxed concepts and connecting phrases are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The names are fully spelled out, with e.g. used only for the example note."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark relation labels and slate example text stand out on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large bold question titles the concept map."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The question about lowering flood risk is answered by the three top-level branches."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title contains seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The focus question puts the action of lowering a town's flood risk on one short line."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The concept map starts immediately under the question, without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The title gives the concept map's topic as reducing town flood risk."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and all branches address flood mitigation."
       },
       "header-contrast": {
         "answer": "yes",
@@ -667,34 +307,6 @@
         "answer": "yes",
         "evidence": "The nine concepts fit on the slide, with a single cross-link between two of the branches."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The root and each pale box have a visible bold name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "The displayed nodes are flood-mitigation concepts."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "The diagram describes relations such as warnings prompting evacuation."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "The boxes contain flood-risk concepts such as Wetlands and Storm runoff."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The nodes all use a common rectangular shape and size."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The lines link mitigation concepts with no gateways."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The blue root is highlighted while the eight subordinate concepts share a pale fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy node names contrast with the blue root and pale blue-grey lower boxes."
@@ -707,62 +319,523 @@
         "answer": "yes",
         "evidence": "The focus question and top box share flood risk, and the example shares runoff with its concept."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels use horizontal text, including those interrupting vertical arrows."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The one- and two-word concepts stay within their boxes at full length."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are concept rectangles and connectors without bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The headings in the boxes and the relationship labels all use sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All technical concepts use full names and e.g. simply marks the instance."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy connector text and the slate runoff note are distinct against pale blue-grey."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The focus question sits above Flood risk in large dark type."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The focus question leads directly into the three propositions about what reduces flood risk."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The heading puts the question about lowering town flood risk in the first line."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no statistical subtitle above the concept tree."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The topic is town flood risk and the exhibit maps concepts related to reducing it."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The heading and boxes contain flood mitigation content."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title text stands out against the very light blue-grey canvas."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
+    "consulting": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
+    "editorial": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
+    "midnight": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
+    "neutral": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
+    "technical": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
+      "freshHash": "sha256:b641d72a1dbf1835a1eb5b604841d1bee83bbfa878316d43f04efd4e73a5e579",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
+      "freshHash": "sha256:180bf330a7aef129abcdb016adeae38de9052323a7f9c81174afa2441ff5f515",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
+      "freshHash": "sha256:a3e0bd5fd2e4a2f7f33c355c0a3002706f44786d306e76bd35a58afe776dabdc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
+      "freshHash": "sha256:d21e9a340564eece2b1807a13493284744b73e712e3dd4ab62cf587afb1e003a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
+      "freshHash": "sha256:7723d117e8dc070599b549fb3daec8e0815e4466a90d84c0cc982dd3065a90e1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b",
+      "freshHash": "sha256:63ed2ee1282b35138437201e1d9b4ca824ffd4b92eb10dcafccf0874c629ac8b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a883dd5d64157f9019808e94941af3cbc379df91618dfebc253076db87818c74",
+      "checklist": "sha256:34979bf4909416f75d72af169dd7f0dd68a981121db03226eb15069e60ec7f52",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every rectangle has a visible text name, including the highlighted Flood risk root."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The nodes name flood-risk concepts in a question-led map."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The visible roles are flood-risk relationships such as barriers protecting critical sites."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The boxes represent flood-risk concepts such as Storm runoff and Evacuation."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The concept nodes use the same rectangular shape and have no architectural boundary markings."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The three branches are concept relationships, with no process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue highlights the Flood risk topic above uniformly pale child boxes."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Labels stay horizontal on vertical arrows, including prompt below Flood warnings."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All boxed names are short, and the car-park example wraps onto two lines."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels such as Flood storage and Wetlands use sans-serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The concept names are written out and e.g. introduces the example."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The flood-risk question forms a large heading above the blue root."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The question introduces the three approaches that the map shows beneath it."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title has seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title is a focus question for a concept map, with the Flood risk topic repeated immediately below."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The question is followed directly by the concept map without a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The heading specifies flood risk in a town and the map branches into mitigation concepts."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The heading concerns flood risk and the exhibit shows mitigation concepts."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node has a bold name, from Flood risk to Critical sites."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The nodes identify concepts such as Flood storage and Site defences."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The map links mitigation concepts with verbs such as protect and prompt."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The nodes show physical measures, effects and responses to flooding."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "All concept boxes are plain rectangles of the same size."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The split from Flood risk leads to three concepts rather than process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Colour highlights the root and all eight other concept boxes use a common grey fill."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The vertical branch labels and the cross-link wording all read left to right."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The chart uses compact names like Site defences and Flood barriers."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The boxed names and linking words use sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels such as Site defences and Critical sites are fully written out."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large navy serif question above Flood risk is the identifiable heading."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading is a focus question answered by the visible concept branches."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading runs to seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening question immediately introduces what a town can do about flood risk."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Below the question is a diagram of concepts with no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit is a flood-risk concept map built around a town-level question."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The heading names a flood-risk question and the nodes describe mitigation."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All beige and peach boxes show a name in bold type."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The boxes are concepts in a flood-risk map."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The nodes have visible conceptual roles such as Flood warnings prompting Evacuation."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The boxes represent flood controls and related concepts."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The slide uses simple matching rectangles for the concepts."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Branches lead to mitigation categories without process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Peach distinguishes the topic box, while every subsidiary concept shares a beige fill."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All relation labels and both lines of the example are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No concept label exceeds two words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels on the boxes and arrows use sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The concept labels use full words and the only abbreviation, e.g., marks an example."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large centred serif question identifies the map."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The question concerns how to lower flood risk, which the three branch propositions address."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "How does a town lower flood risk contains seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The heading directly poses the town flood-risk question shown in the map."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The focus question is the only text above the root box."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The topic is town flood risk and the content is a map of related concepts."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The headline and exhibit concern flood prevention and response."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The bright bold text names every blue and navy box."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The named nodes form a map of flood-risk concepts."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The map shows conceptual relationships like wetlands absorbing runoff."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Wetlands and warnings are shown as ways to address flooding."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Matching rectangles enclose the concept names."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The diagram branches from a topic to mitigation concepts, with no process gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The root has a stronger blue fill and all other concept boxes share the same navy fill."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Even the connecting phrases on down arrows retain horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The boxed labels are short enough to stay on single lines."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "White concept and relationship labels use sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Concept names use full words, and e.g. has its ordinary meaning in the example."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large white question is centred above the blue Flood risk box."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title poses the question that the three concept branches answer."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The focus question is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The short question introduces lowering a town's flood risk directly."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle appears between the heading and the first concept."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title gives the town flood-risk topic of the concept map."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit is about flood risk and its reduction."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each box has a centred and visible name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The boxes identify concepts connected to flood risk."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The map describes what mitigation concepts do through links like absorb and protect."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The boxes represent concepts such as storm runoff, flood barriers and evacuation."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "All concepts use equal-sized rectangles."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The three-way fork is a relationship to concepts with no process gateway."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The root has a lavender fill and the other boxes share a light grey fill."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Concept text, connector text and the example all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All concept names fit easily in their boxes in one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The boxed concepts and connecting phrases are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The names are fully spelled out, with e.g. used only for the example note."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large bold question titles the concept map."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The question about lowering flood risk is answered by the three top-level branches."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title contains seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The focus question puts the action of lowering a town's flood risk on one short line."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The concept map starts immediately under the question, without a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title gives the concept map's topic as reducing town flood risk."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title and all branches address flood mitigation."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The root and each pale box have a visible bold name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "The displayed nodes are flood-mitigation concepts."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The diagram describes relations such as warnings prompting evacuation."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "The boxes contain flood-risk concepts such as Wetlands and Storm runoff."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The nodes all use a common rectangular shape and size."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The lines link mitigation concepts with no gateways."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The blue root is highlighted while the eight subordinate concepts share a pale fill."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels use horizontal text, including those interrupting vertical arrows."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The one- and two-word concepts stay within their boxes at full length."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The headings in the boxes and the relationship labels all use sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All technical concepts use full names and e.g. simply marks the instance."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The focus question sits above Flood risk in large dark type."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The focus question leads directly into the three propositions about what reduces flood risk."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline contains seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The heading puts the question about lowering town flood risk in the first line."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no statistical subtitle above the concept tree."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The topic is town flood risk and the exhibit maps concepts related to reducing it."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The heading and boxes contain flood mitigation content."
+          }
+        }
+      }
+    }
+  ]
 }

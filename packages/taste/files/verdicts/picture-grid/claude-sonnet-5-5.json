@@ -1,7 +1,7 @@
 {
   "block": "picture-grid",
   "definition": "sha256:a039b50901397b132cbc851850c6e4e989676d938e6685f4e9bef6767bad7a0d",
-  "checklist": "sha256:6e8d441a0c500b407245249debb387d19fd2e7638f3640a8a18d351d3b13d385",
+  "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,34 +33,6 @@
         "answer": "n/a",
         "evidence": "The tiles show machines, not people."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; this is a picture grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate headline and captions on white."
@@ -90,34 +62,6 @@
       "picture-grid-name-people": {
         "answer": "n/a",
         "evidence": "No people are the subject of any tile."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; picture grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -149,34 +93,6 @@
         "answer": "n/a",
         "evidence": "Tiles show machines, not people."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; picture grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline and captions on cream."
@@ -206,34 +122,6 @@
       "picture-grid-name-people": {
         "answer": "n/a",
         "evidence": "No person is the subject of a tile."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; picture grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -265,34 +153,6 @@
         "answer": "n/a",
         "evidence": "Tiles show machines, not people."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; picture grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline and captions on white."
@@ -323,38 +183,251 @@
         "answer": "n/a",
         "evidence": "No tile is about a person."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; picture grid."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and captions on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:6789292f443847d588cc46f386bd30665572d6d2a4b051df18d21bf829664e28",
+    "consulting": "sha256:e82e48f1f575164c5387bb297363a42271ea197db9758a1f8f91639f43acf15e",
+    "editorial": "sha256:42dda85aae798c43078433b12a76a59a738e2170d8ab5cf383af4673a7c9f3b2",
+    "midnight": "sha256:21f5cf23777b0aba1517df668859c1f4490b6bb61c7b3419baffcc0de8c34ad6",
+    "neutral": "sha256:d0db54bc656af7a0db47d9c4f96ba7de4bf08b85ea6240f45785b3602266ebad",
+    "technical": "sha256:4a31fe224ab999e915eec2b1b3324a10f1d2950f77e69f374b8e11987277c5cc"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:6789292f443847d588cc46f386bd30665572d6d2a4b051df18d21bf829664e28",
+      "freshHash": "sha256:6789292f443847d588cc46f386bd30665572d6d2a4b051df18d21bf829664e28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:848c009f1e0194493c82a416510dc866037a4fb4ac8f5634b8f4a33924f8008d",
+      "freshHash": "sha256:e82e48f1f575164c5387bb297363a42271ea197db9758a1f8f91639f43acf15e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "editorial": {
+      "judgedHash": "sha256:42dda85aae798c43078433b12a76a59a738e2170d8ab5cf383af4673a7c9f3b2",
+      "freshHash": "sha256:42dda85aae798c43078433b12a76a59a738e2170d8ab5cf383af4673a7c9f3b2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:21f5cf23777b0aba1517df668859c1f4490b6bb61c7b3419baffcc0de8c34ad6",
+      "freshHash": "sha256:21f5cf23777b0aba1517df668859c1f4490b6bb61c7b3419baffcc0de8c34ad6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:d0db54bc656af7a0db47d9c4f96ba7de4bf08b85ea6240f45785b3602266ebad",
+      "freshHash": "sha256:d0db54bc656af7a0db47d9c4f96ba7de4bf08b85ea6240f45785b3602266ebad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4a31fe224ab999e915eec2b1b3324a10f1d2950f77e69f374b8e11987277c5cc",
+      "freshHash": "sha256:4a31fe224ab999e915eec2b1b3324a10f1d2950f77e69f374b8e11987277c5cc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a039b50901397b132cbc851850c6e4e989676d938e6685f4e9bef6767bad7a0d",
+      "checklist": "sha256:6e8d441a0c500b407245249debb387d19fd2e7638f3640a8a18d351d3b13d385",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; this is a picture grid."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; picture grid."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; picture grid."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; picture grid."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; picture grid."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; picture grid."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

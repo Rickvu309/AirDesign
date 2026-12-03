@@ -67,6 +67,7 @@
     {
       "id": "scatter-groups",
       "rule": "If colour or shape marks groups of points, are there at most four groups, each named in a key or on the plot?",
+      "when": "groups marked by colour or shape",
       "source": {
         "id": "NHSBSA-CHART-TYPES",
         "section": "Distribution visualisations / Scatter charts (“use 4 or fewer categories”, make the encoding clear, a legend available)"

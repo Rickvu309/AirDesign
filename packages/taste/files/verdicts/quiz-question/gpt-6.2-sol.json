@@ -1,7 +1,7 @@
 {
   "block": "quiz-question",
   "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
-  "checklist": "sha256:fb0faccfe69f382c00e14c2c561daa2126692587b167bebdc1646321a590bc94",
+  "checklist": "sha256:902480773073681edf8b66f89233d21e9ba1403a03ea4bcc925f74722628cd0d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,34 +41,6 @@
         "answer": "yes",
         "evidence": "A, B, C and D are on separate lines."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "This slide shows a quiz stem and choices without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart appears below the problem."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The problem does not title an ONS exhibit."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart on this slide."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart or subtitle is visible."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram in the exercise."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The dollar figures are quiz choices, with no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark bold question has clear contrast on white."
@@ -88,10 +60,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The original-price question introduces the four choices above A."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The answer choices are lettered, with no GOV.UK-style bullet list."
       },
       "list-item-terminators": {
         "answer": "n/a",
@@ -139,34 +107,6 @@
         "answer": "yes",
         "evidence": "The A–D markers all align in a column beside one price per row."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The serif text is a problem stem with no chart beneath it."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The slide contains no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This does not show an ONS chart title."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headline is a quiz prompt unrelated to an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart with a subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram alongside the prices."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS reporting exhibit appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The deep navy serif prompt stands out against white."
@@ -186,10 +126,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The two-line question supplies the lead-in to the lettered list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The list uses A through D rather than GOV.UK-style bullets."
       },
       "list-item-terminators": {
         "answer": "n/a",
@@ -237,34 +173,6 @@
         "answer": "yes",
         "evidence": "The four prices appear one beneath another below the serif question."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart on the cream slide."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The bold prompt is an exercise rather than a chart finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart title is shown."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide contains no ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The monetary example is a quiz, with no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram to identify."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit accompanies the price options."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black serif question is clearly legible against cream."
@@ -284,10 +192,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The question ending in “original price?” introduces the answers."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lettered exercise does not use GOV.UK bullets."
       },
       "list-item-terminators": {
         "answer": "n/a",
@@ -335,34 +239,6 @@
         "answer": "yes",
         "evidence": "The four light answer amounts stack one per line."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart on the dark slide."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The jacket exercise has no finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The bold question is unrelated to an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart title is present."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No general-audience chart subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram appears in the quiz."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The four prices belong to an exercise with no IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white stem separates strongly from the dark navy canvas."
@@ -382,10 +258,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The larger question immediately above the list supplies its context."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The dark slide uses lettered responses with no GOV.UK bullet list."
       },
       "list-item-terminators": {
         "answer": "n/a",
@@ -433,34 +305,6 @@
         "answer": "yes",
         "evidence": "A–D descend in a single vertical column."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Only a problem and four answers are present, without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "No finding-led chart is visible."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS headline to count."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The prompt stands alone and does not title an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart with a subtitle accompanies the question."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exercise includes no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black question contrasts strongly with white."
@@ -480,10 +324,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold question leads directly into the four-option list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The four choices are lettered and lack GOV.UK bullet styling."
       },
       "list-item-terminators": {
         "answer": "n/a",
@@ -531,34 +371,6 @@
         "answer": "yes",
         "evidence": "Choices use four separate, equally spaced rows."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The pale slide contains no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There is no finding-led exhibit accompanying the stem."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart appears behind or below the question."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The image has no chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram in the question block."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS chart or table is shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy prompt contrasts strongly with the pale blue-gray background."
@@ -579,10 +391,6 @@
         "answer": "yes",
         "evidence": "The prompt about the jacket appears above A and introduces all four choices."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The list is a lettered quiz rather than a GOV.UK-style bullet list."
-      },
       "list-item-terminators": {
         "answer": "n/a",
         "evidence": "The choices have A–D markers, with no bullet items."
@@ -596,5 +404,270 @@
         "evidence": "Dark navy values and dark slate letters stand out from the light blue-gray field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+    "consulting": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+    "editorial": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+    "midnight": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+    "neutral": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+    "technical": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+      "freshHash": "sha256:cf8c6e7943da75e998887b72d8e8bdca8441bba4cb6765cd08f8a59ef22235f9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+      "freshHash": "sha256:ad91752479e05989d228653ecfa8892edebdecaa15bfe8df76f01d9719c75c58",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+      "freshHash": "sha256:1258083f5e54cabb66c85d31581006adb681e35a44a2ea71115300b07441d207",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+      "freshHash": "sha256:f6440575cba4fc64322fd87cf4aea854bc2988dcf43f3071319fa31ae1d8ba14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+      "freshHash": "sha256:6612d72cc3cf593212b0f240dcb1053a747981b95ce7666103e936c6dcae934c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f",
+      "freshHash": "sha256:8f96ddb8dd3f3dacfcd270d20246c06abb329a8a3a5b590e7f15736fa020930f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:17f9ea4eb92f9598aa64dd9ef06112898ffcfb62bcde8e7e3e71165819208488",
+      "checklist": "sha256:fb0faccfe69f382c00e14c2c561daa2126692587b167bebdc1646321a590bc94",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "This slide shows a quiz stem and choices without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart appears below the problem."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The problem does not title an ONS exhibit."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart on this slide."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart or subtitle is visible."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram in the exercise."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The dollar figures are quiz choices, with no IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The answer choices are lettered, with no GOV.UK-style bullet list."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The serif text is a problem stem with no chart beneath it."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The slide contains no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This does not show an ONS chart title."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headline is a quiz prompt unrelated to an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart with a subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram alongside the prices."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS reporting exhibit appears."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The list uses A through D rather than GOV.UK-style bullets."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart on the cream slide."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The bold prompt is an exercise rather than a chart finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart title is shown."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide contains no ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The monetary example is a quiz, with no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram to identify."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit accompanies the price options."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lettered exercise does not use GOV.UK bullets."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart on the dark slide."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The jacket exercise has no finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The bold question is unrelated to an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart title is present."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No general-audience chart subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram appears in the quiz."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The four prices belong to an exercise with no IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The dark slide uses lettered responses with no GOV.UK bullet list."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Only a problem and four answers are present, without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "No finding-led chart is visible."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS headline to count."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The prompt stands alone and does not title an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart with a subtitle accompanies the question."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exercise includes no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS reporting exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The four choices are lettered and lack GOV.UK bullet styling."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The pale slide contains no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There is no finding-led exhibit accompanying the stem."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style headline."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart appears behind or below the question."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The image has no chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram in the question block."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart or table is shown."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The list is a lettered quiz rather than a GOV.UK-style bullet list."
+          }
+        }
+      }
+    }
+  ]
 }

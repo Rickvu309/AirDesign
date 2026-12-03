@@ -1,7 +1,7 @@
 {
   "block": "concentric-circles",
   "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
-  "checklist": "sha256:20c057215a68219fa69c21fb2be541bd88209485c478750b5bdc8b3d95c5a381",
+  "checklist": "sha256:4b6294afec9b97f6003f90f69b6c0d8e327eaa319a640a92865da9f133fe376c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "The labels use plain market terms, and the accompanying focus and scale notes give no competing names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The names, amounts and notes all read on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name, ‘UK van market’, fits on a single line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The exhibit contains circles and no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category names use sans-serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only abbreviations visible are ‘UK’ and the conventional currency suffix ‘bn’."
       },
       "label-contrast": {
         "answer": "yes",
@@ -107,25 +91,9 @@
         "answer": "yes",
         "evidence": "‘UK van market’, ‘Fleet leasing’ and ‘Small fleets’ are plain descriptions, and the notes introduce no alternate category wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All category names and their values read left to right on straight horizontal lines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The labels are two or three words each and fit without truncation."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars beside the category labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All three bold category names use sans-serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The label text uses ‘UK’ and the ordinary ‘bn’ amount notation without introducing any exhibit-specific initialism."
       },
       "label-contrast": {
         "answer": "yes",
@@ -169,25 +137,9 @@
         "answer": "yes",
         "evidence": "The market names are plain descriptions, and the only extra text marks the focus and explains scale."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The three bold names, the amounts and both notes all run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even ‘UK van market’, the widest category label, has room to fit on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The labelled shapes are circles, and no bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The bold category lettering is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The category text uses the familiar ‘UK’ and the amounts use the familiar ‘bn’ suffix."
       },
       "label-contrast": {
         "answer": "yes",
@@ -231,25 +183,9 @@
         "answer": "yes",
         "evidence": "The labels name the market and its segments in ordinary language, with the notes limited to focus and scale."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The white ring text and muted scale note are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All three category names are short and visible in full on single lines."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are present in the dark chart."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category names are rendered in bold sans-serif text."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The chart uses ‘UK’ in a market name and ‘bn’ in the currency amounts, both conventional abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -293,25 +229,9 @@
         "answer": "yes",
         "evidence": "The names use straightforward market language, and the focus and scale notes contain no alternate category names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The category names and figures are horizontal, as are ‘Our focus’ and the scale note."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each name occupies one line with space before the circle edges."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The image shows no horizontal bars to align labels against."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The market names use bold, unserifed letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the familiar ‘UK’ and the standard currency suffix ‘bn’ are abbreviated."
       },
       "label-contrast": {
         "answer": "yes",
@@ -355,30 +275,183 @@
         "answer": "yes",
         "evidence": "The categories are named plainly as UK van market, Fleet leasing and Small fleets, and the notes use no conflicting terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The names, amounts and explanatory notes are all set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each label is short enough to remain fully visible on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars appear beside the ring labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The three category labels use sans-serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "‘UK’ and the monetary suffix ‘bn’ are the only shorthand visible, and neither is specific to this figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark labels and amounts on the inner slate-blue fill measure 5.92:1, and the scale note measures 7.22:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+    "consulting": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+    "editorial": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+    "midnight": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+    "neutral": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+    "technical": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+      "freshHash": "sha256:4e586afe1898f47d525c6a64530fdd2ff28dc7ae9e2b8a6326a1f137a78d0663",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+      "freshHash": "sha256:e50172b5a73f4d2cfe15a4c11c9574473e73fb4f00a061a4d9dc5c7d2ac63d28",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+      "freshHash": "sha256:f908db899f7793c31ec0e7b722ee6644f827935dd9f36d4895a19a6a698bf4a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+      "freshHash": "sha256:4db112e8784f6809fea3ab5e2bb27c388f131ed2cda0cd4f2e1ef0fcedc434b4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+      "freshHash": "sha256:acebc975542462790dce2b57926c8700b4d6ac3ffbe251ae5399db1c78356172",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa",
+      "freshHash": "sha256:056cc0ec18f7596ff7dcbf930203ca715f63997d44b07b960cd4e6bd75e43cfa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d6f0ee7405785e1c3072df32b5a8facbacb207fbffb37a7982411c6b84489ae4",
+      "checklist": "sha256:20c057215a68219fa69c21fb2be541bd88209485c478750b5bdc8b3d95c5a381",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The names, amounts and notes all read on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name, ‘UK van market’, fits on a single line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The category names use sans-serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviations visible are ‘UK’ and the conventional currency suffix ‘bn’."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All category names and their values read left to right on straight horizontal lines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The labels are two or three words each and fit without truncation."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All three bold category names use sans-serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The label text uses ‘UK’ and the ordinary ‘bn’ amount notation without introducing any exhibit-specific initialism."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The three bold names, the amounts and both notes all run horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Even ‘UK van market’, the widest category label, has room to fit on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The bold category lettering is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The category text uses the familiar ‘UK’ and the amounts use the familiar ‘bn’ suffix."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white ring text and muted scale note are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All three category names are short and visible in full on single lines."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The category names are rendered in bold sans-serif text."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The chart uses ‘UK’ in a market name and ‘bn’ in the currency amounts, both conventional abbreviations."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The category names and figures are horizontal, as are ‘Our focus’ and the scale note."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Each name occupies one line with space before the circle edges."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The market names use bold, unserifed letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the familiar ‘UK’ and the standard currency suffix ‘bn’ are abbreviated."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The names, amounts and explanatory notes are all set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Each label is short enough to remain fully visible on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The three category labels use sans-serif lettering."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "‘UK’ and the monetary suffix ‘bn’ are the only shorthand visible, and neither is specific to this figure."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "goals-and-measures",
   "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
-  "checklist": "sha256:6892e12eb3d1af0239959ad5a3fcab2096e6d5f439040f206eb62b38ccb90e00",
+  "checklist": "sha256:832069c40ff19354302168d964718e017d837a40f0ddf2d4e9d77329c8875e0c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,29 +37,9 @@
         "answer": "yes",
         "evidence": "The table ties each named goal to measures, baselines and targets."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit tracks business goals rather than UK government demonstration data."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Goal and Measure are text fields in a planning table outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The values are business metrics of several different units."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The business table shows no printed decimal below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and padding distinguish goal groups, and each row contains a measure."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All measurement rows have baselines and targets in this business table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -73,53 +53,13 @@
         "answer": "yes",
         "evidence": "Progress to target uses the same term as Target 2027 for the endpoint."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels of the progress bars read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The inline bars have no very long chart category name."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The measure names are separated from the tracks by baseline and target columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The progress bars belong to a business objectives table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The business exhibit spells out the measures and uses standard units."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The headings and labels are dark ink on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The blue strips are goal progress tracks rather than IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical IBCS columns appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The table has progress tracks rather than IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There are no IBCS line points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports goal progress outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The numbers appear in a goals table with inline progress bars."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -155,29 +95,9 @@
         "answer": "yes",
         "evidence": "The layout connects business outcomes to their own baseline and dated target values."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a business performance table rather than a UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The text columns describe goals and measures outside IBCS reporting."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The table displays business measures such as delivery time and cost to serve."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There is no number shown as a decimal below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin dividers mark group breaks while all rows contain measures."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Every row has measurement values in this business-goals table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -191,53 +111,13 @@
         "answer": "yes",
         "evidence": "Target 2027 and Progress to target use the same word for the goal value."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The five progress percentages read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long categories label the inline bars."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The category names are in Measure, with two intervening columns before the bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a corporate exhibit about delivery, costs and crews."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The table presents business outcomes with standard units rather than a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray column labels and deep navy row labels are distinct on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The horizontal marks are inline progress tracks outside IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical bar chart is shown."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The status glyphs describe progress and do not mark IBCS variances."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No values are displayed on a line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The table contains company target metrics outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The progress tracks are embedded in a business plan table."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -273,29 +153,9 @@
         "answer": "yes",
         "evidence": "The block shows how each goal is measured and what value it aims for."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table is a business goal report rather than a UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Goal and Measure belong to a non-IBCS planning table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The numbers track business objectives outside a government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No fractional decimal less than one is printed."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine rules separate the three groups without blank spacer rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The measures have entries in each data column."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -309,53 +169,13 @@
         "answer": "yes",
         "evidence": "The progress heading refers to target in the same words as the target column."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels next to the rust tracks are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The progress tracks do not carry long chart category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The measure column is separated from horizontal tracks by two numeric columns."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The bars display company goal progress within a table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a goals table with unit symbols, rather than a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The brown-gray headings and dark labels stand out on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The rust bars represent goal progress tracks without IBCS notation."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no IBCS columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The status icons accompany progress text rather than IBCS variance values."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No IBCS line series appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The table is a business planning exhibit outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The numbers are figures in a table with progress indicators."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -391,29 +211,9 @@
         "answer": "yes",
         "evidence": "Faster delivery, Lower costs and Happier crews each lead to specific measures with target values."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "This is a business goals and measures table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS text column in the exhibit."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The numeric cells describe company goals rather than UK government demonstration data."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal smaller than one appears."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Dark lines and row space separate the goal groups without blank rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Every measured quantity has values for the reported fields."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -427,53 +227,13 @@
         "answer": "yes",
         "evidence": "The shared word target connects Progress to target to Target 2027."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All five progress labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The progress bars do not have long category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The category names are in the table's Measure column, away from the inline tracks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows company targets rather than a government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The measures use written units or % in a business goals table."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The light column labels and white progress labels stand out on the dark canvas."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The blue marks are progress tracks outside IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no IBCS column chart."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No marked IBCS variance is shown."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series on the slide."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The bright figures are goal metrics outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The percentages label progress in a table."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -509,29 +269,9 @@
         "answer": "yes",
         "evidence": "The rows connect desired outcomes to specific measures, starting levels and goals for 2027."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a corporate goal table, outside the UK government scope."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The goal and measure names are in a table outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The numeric cells are business goal figures."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No fractional decimal below one appears."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Padding and two horizontal group dividers organize five occupied measure rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The visible measurement fields are populated in a business table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -545,53 +285,13 @@
         "answer": "yes",
         "evidence": "The Progress to target label matches the target named in Target 2027."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The percentage labels beside the blue bars all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no overly long chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Two value columns separate measure names from the progress bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a business goals table with inline bars."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This table uses familiar units without technical shorthand."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray headings and dark progress labels contrast with white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bars are displayed, only progress tracks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical IBCS marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks appear."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No IBCS line data appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The table contains goal values outside an IBCS exhibit."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values describe a business target table rather than an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -627,29 +327,9 @@
         "answer": "yes",
         "evidence": "Named outcomes are tied to measured quantities and explicit endpoints."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The report concerns company goals and is not a UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The text columns organize goal metrics outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The display is a corporate target table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The decimals shown are 2.0 or greater."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Spacing and light rules separate populated groups, with no empty spacer rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "There is no missing target or baseline in the goals table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -663,58 +343,451 @@
         "answer": "yes",
         "evidence": "Target is used both for the 2027 goal column and the progress indicators."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The percent labels on the progress bars read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The inline bars do not have long category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Beside each bar is its number, while measure names appear in a separate column to the left."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit tracks corporate progress rather than UK government data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a goals table with ordinary quantity labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate headings and dark row labels are distinct on cool near-white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The blue marks are table progress tracks outside IBCS."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical IBCS columns are shown."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The table's progress and status marks are not IBCS variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart is present."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The figures are corporate goal metrics outside IBCS notation."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The progress labels belong to a goals table."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The dark percentage readouts stand out against the pale field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+    "consulting": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+    "editorial": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+    "midnight": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+    "neutral": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+    "technical": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+      "freshHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+      "freshHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+      "freshHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+      "freshHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+      "freshHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e3eea6cd613c7fc83b83043cae93cb98f681631f017bcab3ebead3bb07808a55",
+      "freshHash": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
+      "checklist": "sha256:6892e12eb3d1af0239959ad5a3fcab2096e6d5f439040f206eb62b38ccb90e00",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit tracks business goals rather than UK government demonstration data."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Goal and Measure are text fields in a planning table outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The values are business metrics of several different units."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The business table shows no printed decimal below one."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All measurement rows have baselines and targets in this business table."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels of the progress bars read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The inline bars have no very long chart category name."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The progress bars belong to a business objectives table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The business exhibit spells out the measures and uses standard units."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The blue strips are goal progress tracks rather than IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical IBCS columns appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The table has progress tracks rather than IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There are no IBCS line points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports goal progress outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The numbers appear in a goals table with inline progress bars."
+          }
+        },
+        "consulting": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a business performance table rather than a UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The text columns describe goals and measures outside IBCS reporting."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The table displays business measures such as delivery time and cost to serve."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There is no number shown as a decimal below one."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Every row has measurement values in this business-goals table."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The five progress percentages read left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long categories label the inline bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a corporate exhibit about delivery, costs and crews."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The table presents business outcomes with standard units rather than a technical figure."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The horizontal marks are inline progress tracks outside IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical bar chart is shown."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The status glyphs describe progress and do not mark IBCS variances."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No values are displayed on a line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The table contains company target metrics outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The progress tracks are embedded in a business plan table."
+          }
+        },
+        "editorial": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table is a business goal report rather than a UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Goal and Measure belong to a non-IBCS planning table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The numbers track business objectives outside a government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No fractional decimal less than one is printed."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The measures have entries in each data column."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels next to the rust tracks are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The progress tracks do not carry long chart category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The bars display company goal progress within a table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a goals table with unit symbols, rather than a technical figure."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The rust bars represent goal progress tracks without IBCS notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The status icons accompany progress text rather than IBCS variance values."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No IBCS line series appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The table is a business planning exhibit outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The numbers are figures in a table with progress indicators."
+          }
+        },
+        "midnight": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "This is a business goals and measures table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS text column in the exhibit."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The numeric cells describe company goals rather than UK government demonstration data."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal smaller than one appears."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Every measured quantity has values for the reported fields."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All five progress labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The progress bars do not have long category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows company targets rather than a government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The measures use written units or % in a business goals table."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The blue marks are progress tracks outside IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no IBCS column chart."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No marked IBCS variance is shown."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series on the slide."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The bright figures are goal metrics outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The percentages label progress in a table."
+          }
+        },
+        "neutral": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a corporate goal table, outside the UK government scope."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The goal and measure names are in a table outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The numeric cells are business goal figures."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No fractional decimal below one appears."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The visible measurement fields are populated in a business table."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The percentage labels beside the blue bars all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no overly long chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a business goals table with inline bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This table uses familiar units without technical shorthand."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bars are displayed, only progress tracks."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical IBCS marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No IBCS line data appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The table contains goal values outside an IBCS exhibit."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values describe a business target table rather than an IBCS chart."
+          }
+        },
+        "technical": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The report concerns company goals and is not a UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The text columns organize goal metrics outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The display is a corporate target table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The decimals shown are 2.0 or greater."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "There is no missing target or baseline in the goals table."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The percent labels on the progress bars read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The inline bars do not have long category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit tracks corporate progress rather than UK government data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a goals table with ordinary quantity labels."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The blue marks are table progress tracks outside IBCS."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical IBCS columns are shown."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The table's progress and status marks are not IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is present."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The figures are corporate goal metrics outside IBCS notation."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The progress labels belong to a goals table."
+          }
+        }
+      }
+    }
+  ]
 }

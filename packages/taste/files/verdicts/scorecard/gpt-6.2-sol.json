@@ -1,7 +1,7 @@
 {
   "block": "scorecard",
   "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
-  "checklist": "sha256:80e212c363b770a3da1fd1cd23ce10651f67a30a07e0083979199b9b8f28f1b1",
+  "checklist": "sha256:baea1ef035363bc39fa9644b78cbfbdb75391c9a5aee459ae2eb8a7e3c44d0e5",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,25 +49,9 @@
         "answer": "n/a",
         "evidence": "No prose accompanies the labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The initiative names fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The marks are circles."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government context is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Criteria and ratings use full words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -77,10 +61,6 @@
         "answer": "yes",
         "evidence": "One key decodes the recurring fills."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There are three rating columns."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks appear."
@@ -89,10 +69,6 @@
         "answer": "yes",
         "evidence": "The key sits unboxed above the table."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS context appears."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Circles match by filled fraction."
@@ -100,22 +76,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark slate legend text sits on white."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numeric cells appear."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table context is shown."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The ratings use marks without numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal values are printed."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -167,25 +127,9 @@
         "answer": "n/a",
         "evidence": "No independent prose appears."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All key and row labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All initiative names fit unshortened."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No government chart context is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All rating and heading terms are written out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -195,10 +139,6 @@
         "answer": "yes",
         "evidence": "The key explains graphic ratings that are not individually named."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a multi-criterion scorecard."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "There are no stacked segments."
@@ -207,10 +147,6 @@
         "answer": "yes",
         "evidence": "The key has no frame or band."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart key context."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "The circles in the key and body match by fraction filled."
@@ -218,22 +154,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark grey key labels sit on white."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The body shows marks rather than printed numbers."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table context appears."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no printed numeric ratings."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal appears."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -285,25 +205,9 @@
         "answer": "n/a",
         "evidence": "No narrative text appears."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Key, headings and row names are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Supplier consolidation fits in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide gives no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All labels use full words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -313,10 +217,6 @@
         "answer": "yes",
         "evidence": "The one key explains fill levels reused throughout the table."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The scorecard has three criteria without an IBCS series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacked marks appear."
@@ -325,10 +225,6 @@
         "answer": "yes",
         "evidence": "Key examples sit in an open line."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no ONS key context."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "The circle fill patterns match between key and body."
@@ -336,22 +232,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-grey key captions sit on cream."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numeric ratings are printed."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table context is visible."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Circle marks have no numeric precision to compare."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal values appear."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -403,25 +283,9 @@
         "answer": "n/a",
         "evidence": "No supporting prose appears."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Shared service centre and other names fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The marks are circles without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The score terms use complete words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -431,10 +295,6 @@
         "answer": "yes",
         "evidence": "The key interprets the repeated filled sectors."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There is no single IBCS series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The circle marks are not a stack."
@@ -443,10 +303,6 @@
         "answer": "yes",
         "evidence": "The key is unboxed on navy."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS chart context appears."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Blue markers match by the shape of their filled sectors."
@@ -454,22 +310,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Pale slate captions sit on navy."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No numbers are printed in the cells."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table context appears."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Ratings are circles without printed precision."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals appear."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -521,25 +361,9 @@
         "answer": "n/a",
         "evidence": "No accompanying prose appears."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All names fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The scorecard uses no abbreviated terms."
       },
       "label-contrast": {
         "answer": "yes",
@@ -549,10 +373,6 @@
         "answer": "yes",
         "evidence": "One key translates recurring circle fills."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Three rating columns are shown without an IBCS single series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacks are shown."
@@ -561,10 +381,6 @@
         "answer": "yes",
         "evidence": "Five examples sit in an open row."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart key context."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Distinct sectors match key and table marks."
@@ -572,22 +388,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Grey captions sit on white."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "There are graphic marks without numeric cells."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "No IBCS table context is visible."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "Ratings are not printed numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimal figures."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -639,25 +439,9 @@
         "answer": "n/a",
         "evidence": "No supporting prose appears."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The row names and headers run left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All labels fit intact."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The rating marks are circles."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government context is shown."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The heading and level terms are written out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -667,10 +451,6 @@
         "answer": "yes",
         "evidence": "One key explains fill levels that recur in the cells."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The table has multiple rating criteria."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacked series occurs."
@@ -679,10 +459,6 @@
         "answer": "yes",
         "evidence": "The legend sits directly above the grid without a box."
       },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS key context appears."
-      },
       "legend-second-cue": {
         "answer": "yes",
         "evidence": "Matching filled proportions link key and rating."
@@ -690,22 +466,6 @@
       "legend-contrast": {
         "answer": "yes",
         "evidence": "Dark slate legend labels sit on pale grey."
-      },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no numeric cells."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The slide gives no IBCS table context."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There are no printed numbers to compare."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal is present."
       },
       "cell-spacers": {
         "answer": "yes",
@@ -716,5 +476,318 @@
         "evidence": "Dark names and Not assessed sit on pale grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+    "consulting": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+    "editorial": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+    "midnight": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+    "neutral": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+    "technical": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4948c0cb9a87067a32951cb47a718e6814f43726b86d0e7aaeae3e21764162df",
+      "freshHash": "sha256:f426efe69ab1893d754835af5406364dd15cdddefa446b54e486c30bb7b5438e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 9
+    },
+    "consulting": {
+      "judgedHash": "sha256:d8e76273529bd140a3d073bf0cac19c58c30ef6bd01da08501c3332efd603d59",
+      "freshHash": "sha256:bb1031165f86a5c889d839ede18f886f601e28ddffe18fcbefb08726442cdeec",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 10
+    },
+    "editorial": {
+      "judgedHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+      "freshHash": "sha256:ad4cc63a1d184356b3a8475e6c4ae3eff818dcc3aa0b160156fe2fc3951a000f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+      "freshHash": "sha256:a1e8bbcc200819c1542a959aac28a702e8e76ab23cc8c0412d7351b753fce94d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+      "freshHash": "sha256:7512d65a4936b6eb58de3f2b87eb09c868a0a99929bfd8d6ecb4ec9e71e877aa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
+      "freshHash": "sha256:9a22ca5cb252aaf962d44033155e556287362272c3c7ef55c3d8477fe107b7a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:41df5601d6b53c51e26b985e29fe31632e568a32b364e9ffd3eb81e79b500699",
+      "checklist": "sha256:80e212c363b770a3da1fd1cd23ce10651f67a30a07e0083979199b9b8f28f1b1",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels read left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The initiative names fit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government context is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Criteria and ratings use full words."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There are three rating columns."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS context appears."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numeric cells appear."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table context is shown."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The ratings use marks without numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal values are printed."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All key and row labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All initiative names fit unshortened."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No government chart context is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All rating and heading terms are written out."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a multi-criterion scorecard."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart key context."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The body shows marks rather than printed numbers."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table context appears."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no printed numeric ratings."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal appears."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Key, headings and row names are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Supplier consolidation fits in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide gives no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All labels use full words."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The scorecard has three criteria without an IBCS series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no ONS key context."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numeric ratings are printed."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table context is visible."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Circle marks have no numeric precision to compare."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal values appear."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Shared service centre and other names fit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The score terms use complete words."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There is no single IBCS series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS chart context appears."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No numbers are printed in the cells."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table context appears."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Ratings are circles without printed precision."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals appear."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All names fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The scorecard uses no abbreviated terms."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Three rating columns are shown without an IBCS single series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart key context."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "There are graphic marks without numeric cells."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "No IBCS table context is visible."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "Ratings are not printed numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimal figures."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The row names and headers run left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All labels fit intact."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government context is shown."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The heading and level terms are written out."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The table has multiple rating criteria."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS key context appears."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no numeric cells."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The slide gives no IBCS table context."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There are no printed numbers to compare."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal is present."
+          }
+        }
+      }
+    }
+  ]
 }

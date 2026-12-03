@@ -1,7 +1,7 @@
 {
   "block": "tiers",
   "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
-  "checklist": "sha256:6f3ca885f51fad1d27e8fae94c447f9b4ddc95eba5d3e929f970996301343176",
+  "checklist": "sha256:c9c108ad6c7ee099f7bf8f84f304d6147943d2a6154a9d02619d7ed59267e59a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -53,17 +53,9 @@
         "answer": "yes",
         "evidence": "'Recommended' is a descriptive status adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "The label is 'Recommended' with only the first letter capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word 'Recommended' carries the meaning without relying on the blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag is left-aligned with the tier name and text below it at the same left edge."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -72,34 +64,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White text on a deep blue fill is well above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a tier block with no statistical chart, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart headline is shown, so the rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title is shown, so the rule does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart subtitle is shown, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit title is shown, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -113,25 +77,9 @@
         "answer": "yes",
         "evidence": "No chart labels are shown; the wording is plain throughout."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names appear; every label fits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars appear, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and the text is set in a sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -152,10 +100,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list is introduced by 'Includes' or 'Everything in <tier>, plus'."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short phrase, well under one sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -215,17 +159,9 @@
         "answer": "yes",
         "evidence": "'Recommended' is a descriptive adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word itself says the status, independent of the bright blue fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag shares its left edge with 'Team' and the text below."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -234,34 +170,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on saturated royal blue is roughly 5.5:1 or better."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart is shown, so the rule does not apply."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart is shown."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline is shown."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title is shown."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle is shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is shown."
       },
       "header-contrast": {
         "answer": "yes",
@@ -275,25 +183,9 @@
         "answer": "yes",
         "evidence": "Wording is plain and consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names appear."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars, so it does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels and names are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -314,10 +206,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list opens with 'Includes' or 'Everything in <tier>, plus'."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short fragment."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -377,17 +265,9 @@
         "answer": "yes",
         "evidence": "'Recommended' is descriptive status wording."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the initial R is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The text conveys the status without the rust fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag lines up with the left edge of the tier name and text."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -396,34 +276,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on dark rust brown is around 6:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart present, so not applicable."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline present."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title present."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram present."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit present."
       },
       "header-contrast": {
         "answer": "yes",
@@ -437,25 +289,9 @@
         "answer": "yes",
         "evidence": "Plain wording throughout."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars shown."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -476,10 +312,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "'Includes' and 'Everything in ..., plus' introduce the lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Bullets are short fragments."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -539,17 +371,9 @@
         "answer": "yes",
         "evidence": "'Recommended' is a descriptive adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is upper case."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word carries the meaning on its own."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The pill's left edge matches the tier name and text below."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -558,34 +382,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on a light blue pill is around 6:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart, so not applicable."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -599,25 +395,9 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -638,10 +418,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list has 'Includes' or 'Everything in ..., plus' above it."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Short fragments only."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -701,17 +477,9 @@
         "answer": "yes",
         "evidence": "'Recommended' is descriptive status wording."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word conveys the meaning without the colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The pill aligns left with the name and text below."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -720,34 +488,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White text on medium-dark blue is above 5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart, so not applicable."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -761,25 +501,9 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -800,10 +524,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "'Includes' or 'Everything in ..., plus' leads each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Short fragments."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -863,17 +583,9 @@
         "answer": "yes",
         "evidence": "'Recommended' is a descriptive adjective."
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Only the first letter is capitalised."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The word carries the status independent of fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "The tag's left edge matches the tier name and text."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -882,34 +594,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "White on dark navy-blue is well above 7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart, so not applicable."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "No ONS-style headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "No chart title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -923,25 +607,9 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -963,10 +631,6 @@
         "answer": "yes",
         "evidence": "'Includes' or 'Everything in ..., plus' above each list."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Short fragments."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -980,5 +644,414 @@
         "evidence": "Near-black on pale card."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+    "consulting": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+    "editorial": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+    "midnight": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+    "neutral": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+    "technical": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+      "freshHash": "sha256:11538a0c9be374ca6642f30c8468b6861006aedfd6b35ced2a4294f22addda5f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+      "freshHash": "sha256:5162de1239ae665c70da7391f2dcee64eacb95418e58cb51806742be9197baa4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+      "freshHash": "sha256:0d0a2537acb7fd0e56014d9ebca322981df24e0c93dcf241a78e65c5db45bb1b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+      "freshHash": "sha256:e34b2559720ca9595b8c53b8e2c05a2f3784a12f7bf927bc2ca99b7106b0092b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+      "freshHash": "sha256:022612c92f0c228bbdfb79e6e9041864462aa590ad845794e20be3ad0673d0fe",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d",
+      "freshHash": "sha256:5d7d06262986ef41fcd60af58a47c3f79d0b232c98a95409567e3bbc0c1c1c9d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:99bcd71d92bdf15e4eb47ed98d62eba664a7670936fd4ee19792f842a14f3390",
+      "checklist": "sha256:6f3ca885f51fad1d27e8fae94c447f9b4ddc95eba5d3e929f970996301343176",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "The label is 'Recommended' with only the first letter capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag is left-aligned with the tier name and text below it at the same left edge."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a tier block with no statistical chart, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart is shown, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart headline is shown, so the rule does not apply."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title is shown, so the rule does not apply."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart subtitle is shown, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is shown, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit title is shown, so the rule does not apply."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names appear; every label fits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart, and the text is set in a sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear in the labels."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short phrase, well under one sentence."
+          }
+        },
+        "consulting": {
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag shares its left edge with 'Team' and the text below."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart is shown, so the rule does not apply."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart is shown."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style headline is shown."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title is shown."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle is shown."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is shown."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is shown."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names appear."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels and names are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short fragment."
+          }
+        },
+        "editorial": {
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the initial R is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag lines up with the left edge of the tier name and text."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart present, so not applicable."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style headline present."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title present."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram present."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Bullets are short fragments."
+          }
+        },
+        "midnight": {
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is upper case."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The pill's left edge matches the tier name and text below."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart, so not applicable."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Short fragments only."
+          }
+        },
+        "neutral": {
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The pill aligns left with the name and text below."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart, so not applicable."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Short fragments."
+          }
+        },
+        "technical": {
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Only the first letter is capitalised."
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "The tag's left edge matches the tier name and text."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart, so not applicable."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "No ONS-style headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "No chart title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Short fragments."
+          }
+        }
+      }
+    }
+  ]
 }

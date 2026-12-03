@@ -1,7 +1,7 @@
 {
   "block": "callout-box",
   "definition": "sha256:395ff09406856478e021b6cc2fb805c6f68011d35eb777d91a8615a088d88ea5",
-  "checklist": "sha256:e38b0373159ff0351de9a4815311ccee1561079fa00ec89e2815c910afa5185f",
+  "checklist": "sha256:2f7f52cdf5a028d14ef46a9d0fa01249b207fc9e5a1371be1a43523811281c7a",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,25 +49,9 @@
         "answer": "n/a",
         "evidence": "The callout has a note-kind heading without a separate label and prose term for the same data element."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are no chart labels in the callout itself."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The callout does not contain chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars in the note."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The note contains no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The callout itself is a text note without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -115,25 +99,9 @@
         "answer": "n/a",
         "evidence": "Caveat marks the kind of note, without a separate plain-language label for the same element in the box."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The callout does not contain a chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The box has no category labels."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars with labels in the note."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart within the callout."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The box has no technical figure to label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -181,25 +149,9 @@
         "answer": "n/a",
         "evidence": "The box has a note-kind label without a second term naming the same item."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are no chart labels in the beige box."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The callout contains no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars occur within the box."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The callout is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure is part of the note."
       },
       "label-contrast": {
         "answer": "yes",
@@ -247,25 +199,9 @@
         "answer": "n/a",
         "evidence": "The note-kind heading has no corresponding exhibit label within the block to compare."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The note itself has no chart text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No categories are charted inside the note."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars in the callout."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart appears in the callout."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The dark note is text without a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -313,25 +249,9 @@
         "answer": "n/a",
         "evidence": "The note-kind heading has no alternative label for the same object within the block."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The note has prose rather than chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The callout has no chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No labeled horizontal bars appear inside the note."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The note itself contains no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure occurs within the callout."
       },
       "label-contrast": {
         "answer": "yes",
@@ -379,30 +299,183 @@
         "answer": "n/a",
         "evidence": "The note-kind label has no other label naming that same thing within the block."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels occur inside the note."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The note itself does not contain chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The callout has no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is present within the note."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The callout contains no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark navy Caveat heading has a much lighter blue-gray background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:1481cc8ce380f429a0e628e358f0f6774ed1f22452c980f849821f10eae6a4b0",
+    "consulting": "sha256:fee7aef31f39ad09af5e6c1c68948e048e91f3f93bea242c155d1b914bf52f0d",
+    "editorial": "sha256:89debcd62a46e937999578611980c737a3a1b64e573d00e919b422574260148d",
+    "midnight": "sha256:0d7091cdbb47ec04225f989160c11545b9f7460b680faab83f3b971ae011cb7f",
+    "neutral": "sha256:40442372d3e1617ab15ccc9d9449ee7e1ac7000f3cbe32fa5b14c999a0a9825d",
+    "technical": "sha256:f83a066f50aa3329d3b15374ac1ad4cfd6d9db6d7efd6e55a4ecb464a053f2a0"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1481cc8ce380f429a0e628e358f0f6774ed1f22452c980f849821f10eae6a4b0",
+      "freshHash": "sha256:1481cc8ce380f429a0e628e358f0f6774ed1f22452c980f849821f10eae6a4b0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:fee7aef31f39ad09af5e6c1c68948e048e91f3f93bea242c155d1b914bf52f0d",
+      "freshHash": "sha256:fee7aef31f39ad09af5e6c1c68948e048e91f3f93bea242c155d1b914bf52f0d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:89debcd62a46e937999578611980c737a3a1b64e573d00e919b422574260148d",
+      "freshHash": "sha256:89debcd62a46e937999578611980c737a3a1b64e573d00e919b422574260148d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0d7091cdbb47ec04225f989160c11545b9f7460b680faab83f3b971ae011cb7f",
+      "freshHash": "sha256:0d7091cdbb47ec04225f989160c11545b9f7460b680faab83f3b971ae011cb7f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:40442372d3e1617ab15ccc9d9449ee7e1ac7000f3cbe32fa5b14c999a0a9825d",
+      "freshHash": "sha256:40442372d3e1617ab15ccc9d9449ee7e1ac7000f3cbe32fa5b14c999a0a9825d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:f83a066f50aa3329d3b15374ac1ad4cfd6d9db6d7efd6e55a4ecb464a053f2a0",
+      "freshHash": "sha256:f83a066f50aa3329d3b15374ac1ad4cfd6d9db6d7efd6e55a4ecb464a053f2a0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:395ff09406856478e021b6cc2fb805c6f68011d35eb777d91a8615a088d88ea5",
+      "checklist": "sha256:e38b0373159ff0351de9a4815311ccee1561079fa00ec89e2815c910afa5185f",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are no chart labels in the callout itself."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The callout does not contain chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The note contains no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The callout itself is a text note without a technical figure."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The callout does not contain a chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The box has no category labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart within the callout."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The box has no technical figure to label."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are no chart labels in the beige box."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The callout contains no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The callout is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure is part of the note."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The note itself has no chart text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No categories are charted inside the note."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart appears in the callout."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The dark note is text without a technical figure."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The note has prose rather than chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The callout has no chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The note itself contains no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure occurs within the callout."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels occur inside the note."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The note itself does not contain chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is present within the note."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The callout contains no technical figure."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "location-map",
   "definition": "sha256:b897fad5d65794077df80fb711655d6957f0178ba32b383e18da56b3dfc78ba0",
-  "checklist": "sha256:98e6b563143527238046b2598475cf7ed758315f282cad8f68a528db2994fe56",
+  "checklist": "sha256:563ce514bd52933d046f2ce38e801abf2ab7fb43a1785fc0ebb740e43ff9a94c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,10 +37,6 @@
         "answer": "n/a",
         "evidence": "The key names four sites, not data series; with more than two sites the numbered key is the intended labelling."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack of segments."
@@ -48,10 +44,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The numbered key sits free on the slide with no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart key; entries are short one-line site names anyway."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -61,57 +53,13 @@
         "answer": "yes",
         "evidence": "Dark text on white for the key, well above 4.5:1."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A depot location map is not a statistical chart (title 'Four depots span southern Britain' is present but rule is scoped to statistical charts)."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a general-audience finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart; subtitle gives area and date only."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title and slate-grey subtitle on white, both above 4.5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit; a source line is nevertheless shown below the map."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Source names Office for National Statistics UK ITL1 boundaries, Jan 2025, with licence."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart (it does name the Office for National Statistics as provider)."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -147,10 +95,6 @@
         "answer": "n/a",
         "evidence": "Key names four sites, not series; numbered key is the intended labelling for more than two sites."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -158,10 +102,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key is free text with no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart key; entries are one line each."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -171,57 +111,13 @@
         "answer": "yes",
         "evidence": "Near-black key text on white."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bold title and mid-grey subtitle on white, both above 4.5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names ONS UK ITL1 boundaries, Jan 2025, and the Open Government Licence."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -257,10 +153,6 @@
         "answer": "n/a",
         "evidence": "Key names four sites, not series; numbered key suits more than two sites."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -268,10 +160,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key has no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart key; entries are one line anyway."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -281,57 +169,13 @@
         "answer": "yes",
         "evidence": "Near-black key text on cream."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and warm-grey subtitle on cream, above 4.5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names ONS UK ITL1 boundaries, Jan 2025, and licence."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -367,10 +211,6 @@
         "answer": "n/a",
         "evidence": "Key names four sites, not series; numbered key suits more than two sites."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -378,10 +218,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key has no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart key; entries are one line anyway."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -391,57 +227,13 @@
         "answer": "yes",
         "evidence": "White key text on dark navy."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title and light blue-grey subtitle on dark navy, well above 4.5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names ONS UK ITL1 boundaries, Jan 2025, and licence."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -477,10 +269,6 @@
         "answer": "n/a",
         "evidence": "Key names four sites, not series; numbered key suits more than two sites."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -488,10 +276,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key has no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart key; entries are one line anyway."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -501,57 +285,13 @@
         "answer": "yes",
         "evidence": "Near-black key text on white."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on white, above 4.5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names ONS UK ITL1 boundaries, Jan 2025, and licence."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -587,10 +327,6 @@
         "answer": "n/a",
         "evidence": "Key names four sites, not series; numbered key suits more than two sites."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stack."
@@ -598,10 +334,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "Key has no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart key; entries are one line anyway."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -611,62 +343,403 @@
         "answer": "yes",
         "evidence": "Near-black key text on off-white."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led statistical chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate subtitle on off-white, above 4.5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names ONS UK ITL1 boundaries, Jan 2025, and licence."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text on off-white, above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
+    "consulting": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
+    "editorial": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
+    "midnight": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
+    "neutral": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
+    "technical": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
+      "freshHash": "sha256:6fb9e3452584b3a9809baac4072cbee7423ccd18e42fde6d8f8a8d6adcd4a07a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
+      "freshHash": "sha256:e97291086717e4cf8210e408242dbefd2cf2e8005ac6d0b883f2cc39c2c47427",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
+      "freshHash": "sha256:7f7918d8951f10e325b18a2dfce8e3e34de35ec7325bf8c234adefb4bae87534",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
+      "freshHash": "sha256:660352be5c14e0650697c24b36d1045001d751ae3a619de560aff32a08462cb6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
+      "freshHash": "sha256:0afda0558acbc43ccb64d223056d3db103a13c4f0817edb53f3040b1ccac6a3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466",
+      "freshHash": "sha256:078a357a8f3f469c2756855d116e22925b63367736b9dc9102d3ac93f3916466",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b897fad5d65794077df80fb711655d6957f0178ba32b383e18da56b3dfc78ba0",
+      "checklist": "sha256:98e6b563143527238046b2598475cf7ed758315f282cad8f68a528db2994fe56",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart key; entries are short one-line site names anyway."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A depot location map is not a statistical chart (title 'Four depots span southern Britain' is present but rule is scoped to statistical charts)."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a general-audience finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart; subtitle gives area and date only."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit; a source line is nevertheless shown below the map."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart (it does name the Office for National Statistics as provider)."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style standalone chart."
+          }
+        },
+        "consulting": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart key; entries are one line each."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style standalone chart."
+          }
+        },
+        "editorial": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart key; entries are one line anyway."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style standalone chart."
+          }
+        },
+        "midnight": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart key; entries are one line anyway."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style standalone chart."
+          }
+        },
+        "neutral": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart key; entries are one line anyway."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style standalone chart."
+          }
+        },
+        "technical": {
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart key; entries are one line anyway."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A depot map is not a statistical chart (title is present but rule is scoped)."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led statistical chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style standalone chart."
+          }
+        }
+      }
+    }
+  ]
 }

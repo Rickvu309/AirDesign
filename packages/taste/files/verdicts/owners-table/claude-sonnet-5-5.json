@@ -1,7 +1,7 @@
 {
   "block": "owners-table",
   "definition": "sha256:2a64e96cb3636b4e34285164f0a589837b5907a903f680937fdc8aa82ae9545c",
-  "checklist": "sha256:3fec03c59e489a1de7048a9d6268d3fd543c34c5aacae01c959d40623df58fd0",
+  "checklist": "sha256:1b018d906e582c2a21649660d06b30496cd363133335ec80322995698c15690f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,22 +41,6 @@
         "answer": "yes",
         "evidence": "A role-by-task grid of R/A/C/I letters shows how roles share each task; there is no single owner and date column."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells exist, only role letters, so there is nothing to misalign."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task names sit flush left at x=120 down the column; the centred letters are codes, not ordinary text."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "The table holds no numbers, so precision cannot differ."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals appear anywhere in the table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows are separated by thin hairlines and padding; no empty spacer row or column is inserted."
@@ -73,25 +57,9 @@
         "answer": "yes",
         "evidence": "Key words Responsible, Accountable, Consulted, Informed and role names are plain and consistent with the table."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All column headers and row labels are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is very long; the longest task, Hire and train store crews, is shown in full on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars in this block, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headers and task labels are set in a humanist sans serif (Source Sans style)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only R, A, C, I are used and each is defined in the key right above the table; no invented abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -131,22 +99,6 @@
         "answer": "yes",
         "evidence": "The grid shows several roles per task through letters; there is no owner-plus-date column."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The cells carry letters only, no numbers to align."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task text is left-aligned at x=120 on every row."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numeric values are shown."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Spacing comes from row padding and light rules; no blank spacer rows or columns."
@@ -163,25 +115,9 @@
         "answer": "yes",
         "evidence": "Plain words Responsible, Accountable, Consulted, Informed in the key match the letters in the grid."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every header and task label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No label is long enough to need shortening; Hire and train store crews fits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars appear in this table, so nothing to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "R, A, C, I are spelled out in the key above the table; nothing new is abbreviated."
       },
       "label-contrast": {
         "answer": "yes",
@@ -221,22 +157,6 @@
         "answer": "yes",
         "evidence": "The point is the R/A/C/I split across roles per task, not one owner and one date per action."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells appear in this grid."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task names are flush left at x=120 on the cream background."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "There are no numbers, so no precision mismatch."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals are present."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Row spacing and hairlines separate rows; no empty spacer row or column is added."
@@ -253,25 +173,9 @@
         "answer": "yes",
         "evidence": "The key uses plain Responsible, Accountable, Consulted, Informed, matching the letters used."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All header and row labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; every task is shown whole on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The table has no horizontal bars, so the rule is not in play."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Headers and task labels are in a clean sans serif, not a serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "R, A, C, I are defined in the key; no abbreviation is invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
@@ -311,22 +215,6 @@
         "answer": "yes",
         "evidence": "The grid compares roles on each task with letters, not one owner and date per action."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numeric cells are shown."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task text is left-aligned at x=120 down the column."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "The table has no numeric values."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals appear on the slide."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows are divided by faint rules and padding; there are no blank spacer rows or columns."
@@ -343,25 +231,9 @@
         "answer": "yes",
         "evidence": "Key terms Responsible, Accountable, Consulted, Informed are plain and match the cell letters."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; Hire and train store crews is shown in full."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars are drawn here, so no label boxes to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are set in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only R, A, C, I appear and the key above defines each one."
       },
       "label-contrast": {
         "answer": "yes",
@@ -401,22 +273,6 @@
         "answer": "yes",
         "evidence": "The block shows shared role involvement via R/A/C/I, not a single owner and date per action."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "No numbers appear in the cells."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task names are flush left at x=120."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numeric values exist to compare."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimal numbers are shown."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Hairline rules and row padding do the spacing; no empty spacer rows or columns."
@@ -433,25 +289,9 @@
         "answer": "yes",
         "evidence": "Responsible, Accountable, Consulted, Informed in the key use the same plain terms as the grid."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category appears; every task name is shown in full on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars in this block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels use a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "R, A, C, I are all defined in the key; no new abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -491,22 +331,6 @@
         "answer": "yes",
         "evidence": "The grid shows who shares each task through letters; no owner-and-date columns."
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "The cells contain letters, not numbers."
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Task names, including the two-line Hire and train / store crews, are left-aligned at x=120."
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "No numbers are present."
-      },
-      "cell-leading-zero": {
-        "answer": "yes",
-        "evidence": "No decimals are shown."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows are split by hairlines and padding only; no empty spacer rows or columns."
@@ -523,30 +347,279 @@
         "answer": "yes",
         "evidence": "The key words are plain and match the letters in the grid."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest task wraps onto two lines rather than being cut, and its meaning stays intact."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars exist in this block."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "R, A, C, I are defined in the key; nothing else is abbreviated."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate header text is about 7.2:1 on the pale ground and task text is darker."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+    "consulting": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+    "editorial": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+    "midnight": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+    "neutral": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+    "technical": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+      "freshHash": "sha256:326b8abddd47a412f3a41149306565a57589d91e038e99a61816900863d34a49",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+      "freshHash": "sha256:ed13425502a4a846128986f139892396f63c6bdda91f746b2545d680993ed97c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+      "freshHash": "sha256:1f8c8ca0f52ceea17bcac6c6a73357037e895b666b4004343a4cc2d55671626a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+      "freshHash": "sha256:d0cce5f69559efbef6bf8872fb81af2c74c99f913fcdcde8319c18303eaa542d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+      "freshHash": "sha256:96c4d8a9fdf774b746576a119856a7870efa0ed1b1980e38f2a8d5ec49324d14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd",
+      "freshHash": "sha256:32775645184ed9c1af8aa178e56495e49dc79459a9a7f39ab6ead3ae2a8f02bd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2a64e96cb3636b4e34285164f0a589837b5907a903f680937fdc8aa82ae9545c",
+      "checklist": "sha256:3fec03c59e489a1de7048a9d6268d3fd543c34c5aacae01c959d40623df58fd0",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric cells exist, only role letters, so there is nothing to misalign."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task names sit flush left at x=120 down the column; the centred letters are codes, not ordinary text."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "The table holds no numbers, so precision cannot differ."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals appear anywhere in the table."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All column headers and row labels are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category name is very long; the longest task, Hire and train store crews, is shown in full on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headers and task labels are set in a humanist sans serif (Source Sans style)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only R, A, C, I are used and each is defined in the key right above the table; no invented abbreviation."
+          }
+        },
+        "consulting": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The cells carry letters only, no numbers to align."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task text is left-aligned at x=120 on every row."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numeric values are shown."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals appear."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every header and task label is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No label is long enough to need shortening; Hire and train store crews fits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are set in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "R, A, C, I are spelled out in the key above the table; nothing new is abbreviated."
+          }
+        },
+        "editorial": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric cells appear in this grid."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task names are flush left at x=120 on the cream background."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "There are no numbers, so no precision mismatch."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals are present."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All header and row labels run horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; every task is shown whole on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Headers and task labels are in a clean sans serif, not a serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "R, A, C, I are defined in the key; no abbreviation is invented to fit."
+          }
+        },
+        "midnight": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numeric cells are shown."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task text is left-aligned at x=120 down the column."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "The table has no numeric values."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals appear on the slide."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; Hire and train store crews is shown in full."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are set in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only R, A, C, I appear and the key above defines each one."
+          }
+        },
+        "neutral": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "No numbers appear in the cells."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task names are flush left at x=120."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numeric values exist to compare."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimal numbers are shown."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category appears; every task name is shown in full on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels use a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "R, A, C, I are all defined in the key; no new abbreviation."
+          }
+        },
+        "technical": {
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "The cells contain letters, not numbers."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Task names, including the two-line Hire and train / store crews, are left-aligned at x=120."
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "No numbers are present."
+          },
+          "cell-leading-zero": {
+            "answer": "yes",
+            "evidence": "No decimals are shown."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest task wraps onto two lines rather than being cut, and its meaning stays intact."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "R, A, C, I are defined in the key; nothing else is abbreviated."
+          }
+        }
+      }
+    }
+  ]
 }

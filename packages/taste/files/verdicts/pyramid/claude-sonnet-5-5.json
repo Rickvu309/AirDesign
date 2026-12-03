@@ -1,7 +1,7 @@
 {
   "block": "pyramid",
   "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
-  "checklist": "sha256:a7a01e2c00004520a3c2792f0b710390c490098357b040869c95dd3f23944af2",
+  "checklist": "sha256:cb23b201a22246ab9fe61f1653559326157d352bcb1a970b9d7dbf25778b593e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,10 +37,6 @@
         "answer": "yes",
         "evidence": "Private clients, Premier clients, Affluent clients, Everyday clients: same adjective plus 'clients' form."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "No bar, column or area chart in the image; rule does not apply."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "Single pyramid, no comparable panels."
@@ -57,10 +53,6 @@
         "answer": "yes",
         "evidence": "No tick labels; the only axis text 'Assets per client rise to the top' is horizontal."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "Not a Nature-style research figure; ranges carry $ units in the side labels anyway."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White text on strong blue tiers and dark slate-grey text on white both read clearly well above 4.5:1."
@@ -73,25 +65,9 @@
         "answer": "yes",
         "evidence": "Tier names say 'clients' and the side labels also say 'clients' and 'invested'; same terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and tier names are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; every tier name is two short words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars; the side labels do share a left edge at x=1170."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is a sans serif (Source Sans style)."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only standard $, k and M amounts; no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -127,10 +103,6 @@
         "answer": "yes",
         "evidence": "All names follow '<adjective> clients'."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "No bar or area chart; not applicable."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "One pyramid, no panels to compare."
@@ -147,10 +119,6 @@
         "answer": "yes",
         "evidence": "No tick labels; axis caption is horizontal."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "Not a research figure; side labels give $ amounts."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White on saturated blue (about 5.7:1) and mid-grey on white are both legible."
@@ -163,25 +131,9 @@
         "answer": "yes",
         "evidence": "Same 'clients' and 'invested' wording in tiers and side labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names; tier names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; side labels all start at the same left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $, k and M number shorthands."
       },
       "label-contrast": {
         "answer": "yes",
@@ -217,10 +169,6 @@
         "answer": "yes",
         "evidence": "Private, Premier, Affluent, Everyday each followed by 'clients'."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "No bar chart."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "Single pyramid."
@@ -237,10 +185,6 @@
         "answer": "yes",
         "evidence": "No tick labels; caption horizontal."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "Not a research figure; $ shown in side labels."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White on dark rust (about 6:1) and brown-grey on cream read clearly."
@@ -253,25 +197,9 @@
         "answer": "yes",
         "evidence": "Tiers and side labels share 'clients' and 'invested'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short; nothing truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; side labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $k and $M shorthand."
       },
       "label-contrast": {
         "answer": "yes",
@@ -307,10 +235,6 @@
         "answer": "yes",
         "evidence": "Same '<adjective> clients' pattern for all four."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "No bar chart."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "One pyramid only."
@@ -327,10 +251,6 @@
         "answer": "yes",
         "evidence": "No tick labels; caption horizontal."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "Not a research figure; $ in side labels."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "Dark navy on light blue tiers and light grey on near-black navy background both pass comfortably."
@@ -343,25 +263,9 @@
         "answer": "yes",
         "evidence": "Same 'clients' and 'invested' terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; side labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $k and $M."
       },
       "label-contrast": {
         "answer": "yes",
@@ -397,10 +301,6 @@
         "answer": "yes",
         "evidence": "All names are '<adjective> clients'."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "No bar chart."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "Single pyramid."
@@ -417,10 +317,6 @@
         "answer": "yes",
         "evidence": "No tick labels; caption horizontal."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "Not a research figure; $ in labels."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White on medium royal blue (about 6:1) and grey on white are fine."
@@ -433,25 +329,9 @@
         "answer": "yes",
         "evidence": "Consistent 'clients' and 'invested' wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; side labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif (Roboto-like) throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $k and $M shorthand."
       },
       "label-contrast": {
         "answer": "yes",
@@ -487,10 +367,6 @@
         "answer": "yes",
         "evidence": "All four read '<adjective> clients'."
       },
-      "axis-bar-zero": {
-        "answer": "yes",
-        "evidence": "No bar chart."
-      },
       "axis-same-scale": {
         "answer": "yes",
         "evidence": "Single pyramid."
@@ -507,10 +383,6 @@
         "answer": "yes",
         "evidence": "No tick labels; caption horizontal."
       },
-      "axis-units": {
-        "answer": "yes",
-        "evidence": "Not a research figure; $ shown in labels."
-      },
       "axis-contrast": {
         "answer": "yes",
         "evidence": "White on deep navy-blue tiers and slate text on pale background pass easily."
@@ -523,30 +395,231 @@
         "answer": "yes",
         "evidence": "Same 'clients' and 'invested' terms in tiers and labels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars; side labels share a left edge."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only $k and $M."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White on dark blue tiers and slate on near-white well above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+    "consulting": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+    "editorial": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+    "midnight": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+    "neutral": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+    "technical": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+      "freshHash": "sha256:7e4566088bfd5019a17cbe413ed392880f4cc5776bdbc5ba2b0a84f304e23aad",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+      "freshHash": "sha256:134f3e5b8a582b195e9de5a0e429a08efce4b0443a66b594fe37e753cf5e57a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:02ac2f787a07060ebf79f7e32181682e1840c58e2ebe58ee9e5d18e21536bf4a",
+      "freshHash": "sha256:25958eaf740312d1ef179b98cd4fa77d72d2672a0658a51baceb886345beff0f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:43d0e5725583caf6e83ca00623e9fcd070c24f9de5df5b0c2b36f7339c47d18f",
+      "freshHash": "sha256:4129581be8ee6038b40da08ea16a88d490c244144ea05d69483dc8080f7bb858",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:33eb413c580327ca034647a932dc473d45b752bdc9b749aa3c85c5f7365f3912",
+      "freshHash": "sha256:3ec81ec09c65ba94526917e1f42f7fecea043b953a0374f4879310f1c6053747",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:af39ee5324bb0739807461dff63f14b58b800f7a2739dd6417b4ae8b16ab0799",
+      "freshHash": "sha256:acd099f2bfcf5d86d56aebc8b19cb158dd50954a88b2eab5e9c7577498e73275",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:6abbba1867fc8fc7014606ea8f3a8d4c057fa447e31272c3dcc7300488311127",
+      "checklist": "sha256:a7a01e2c00004520a3c2792f0b710390c490098357b040869c95dd3f23944af2",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "No bar, column or area chart in the image; rule does not apply."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "Not a Nature-style research figure; ranges carry $ units in the side labels anyway."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and tier names are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; every tier name is two short words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is a sans serif (Source Sans style)."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard $, k and M amounts; no invented abbreviations."
+          }
+        },
+        "consulting": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "No bar or area chart; not applicable."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "Not a research figure; side labels give $ amounts."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names; tier names are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only $, k and M number shorthands."
+          }
+        },
+        "editorial": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "No bar chart."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "Not a research figure; $ shown in side labels."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names are short; nothing truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only $k and $M shorthand."
+          }
+        },
+        "midnight": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "No bar chart."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "Not a research figure; $ in side labels."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only $k and $M."
+          }
+        },
+        "neutral": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "No bar chart."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "Not a research figure; $ in labels."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif (Roboto-like) throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only $k and $M shorthand."
+          }
+        },
+        "technical": {
+          "axis-bar-zero": {
+            "answer": "yes",
+            "evidence": "No bar chart."
+          },
+          "axis-units": {
+            "answer": "yes",
+            "evidence": "Not a research figure; $ shown in labels."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only $k and $M."
+          }
+        }
+      }
+    }
+  ]
 }

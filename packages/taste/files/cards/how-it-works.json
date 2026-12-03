@@ -93,6 +93,7 @@
     {
       "id": "how-it-works-icon-inside-its-step",
       "rule": "Where the steps carry icons, does each icon sit inside its own step beside that step's label, from one icon family, rather than in a shared strip away from the words it belongs to?",
+      "when": "icons on the steps",
       "source": {
         "id": "FIELD-research-based-principles-for-designing-multimedia-instruction-mayer-2023",
         "section": "The Spatial Contiguity Principle: \"People learn more deeply from a multimedia message when corresponding printed words and graphics are presented near rather than far from each other on the page or screen.\""

@@ -1,7 +1,7 @@
 {
   "block": "document-excerpt",
   "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
-  "checklist": "sha256:9ab1030f6de05f256225cc2cff9c2b4646f23fcd774b92b086566f54c9d64f2f",
+  "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "The document words sit in tinted panels with quotation marks; the bold headline and grey source line are plainly the author's own and separate."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart, but the slide has a clear bold title: Article I establishes Congress and sets eligibility."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states what the marked passages show, that Article I creates Congress and sets eligibility."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the headline is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with Article I, the key information, then what it does."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The grey subtitle is a source citation, not a statistical subtitle, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and quote text on white or pale grey panels, and a slate source line, all read clearly."
@@ -82,34 +54,6 @@
       "document-excerpt-05": {
         "answer": "yes",
         "evidence": "Quotes sit in grey panels with quotation marks, while the navy headline and the grey source line are visibly the author's frame."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a chart; the slide has a clear bold navy title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says Article I establishes Congress and sets eligibility, which the two quoted passages show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the title is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Article I, the key subject, comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle is a document citation, not a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -137,34 +81,6 @@
         "answer": "yes",
         "evidence": "Document words are in beige panels with quotation marks; the bold headline and source line are separate author text."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a chart; the slide has a clear bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the point the marked passages support: Article I establishes Congress and sets eligibility."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with Article I."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle is a source citation, not a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and quotes on beige panels read clearly; the brown-grey source line on cream is above the 4.5:1 level by eye."
@@ -190,34 +106,6 @@
       "document-excerpt-05": {
         "answer": "yes",
         "evidence": "Quotes are in dark blue panels with quotation marks; the white headline and the grey-blue source line are set apart as the author's words."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a chart, but the slide has a clear bold white title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says Article I establishes Congress and sets eligibility, which the two highlighted passages show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Article I, the key subject, opens the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle is a citation, not a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -245,34 +133,6 @@
         "answer": "yes",
         "evidence": "Quoted words are in pale grey panels with quotation marks; the bold headline and source line are visibly separate author text."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a chart; the slide has a clear bold black title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states what the passages show: Article I establishes Congress and sets eligibility."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Article I leads the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle is a source citation, not a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and quote text on white or pale grey and a mid-grey source line read clearly."
@@ -299,38 +159,251 @@
         "answer": "yes",
         "evidence": "Quotes sit in pale blue-grey panels with quotation marks; the bold navy headline and source line are separate author text."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a chart; the slide has a clear bold navy title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title says Article I establishes Congress and sets eligibility, which the two highlighted passages show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with Article I."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle is a citation, not a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and quote text on pale panels and a slate source line on off-white are clearly legible."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+    "consulting": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+    "editorial": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+    "midnight": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+    "neutral": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+    "technical": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+      "freshHash": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+      "freshHash": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+      "freshHash": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+      "freshHash": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+      "freshHash": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883",
+      "freshHash": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
+      "checklist": "sha256:9ab1030f6de05f256225cc2cff9c2b4646f23fcd774b92b086566f54c9d64f2f",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart, but the slide has a clear bold title: Article I establishes Congress and sets eligibility."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states what the marked passages show, that Article I creates Congress and sets eligibility."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the headline is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with Article I, the key information, then what it does."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The grey subtitle is a source citation, not a statistical subtitle, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not a chart; the slide has a clear bold navy title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says Article I establishes Congress and sets eligibility, which the two quoted passages show."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the title is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Article I, the key subject, comes first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle is a document citation, not a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not a chart; the slide has a clear bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states the point the marked passages support: Article I establishes Congress and sets eligibility."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with Article I."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle is a source citation, not a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not a chart, but the slide has a clear bold white title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says Article I establishes Congress and sets eligibility, which the two highlighted passages show."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Article I, the key subject, opens the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle is a citation, not a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not a chart; the slide has a clear bold black title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states what the passages show: Article I establishes Congress and sets eligibility."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Article I leads the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle is a source citation, not a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not a chart; the slide has a clear bold navy title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title says Article I establishes Congress and sets eligibility, which the two highlighted passages show."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with Article I."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle is a citation, not a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

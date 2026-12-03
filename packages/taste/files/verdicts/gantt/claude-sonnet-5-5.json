@@ -1,7 +1,7 @@
 {
   "block": "gantt",
   "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
-  "checklist": "sha256:41d05b7f76bc89063ac4ee752694f8679365ced07cab3d3d7604a4fc220b9258",
+  "checklist": "sha256:52593acabbcdfdec703babe4f3d6e9d5ab616c4552d87fc3b0a195a40d5d5e14",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,25 +49,9 @@
         "answer": "yes",
         "evidence": "The slide shows only the chart, and group headings and row names share the same everyday words (pilot, store crews, delivery) with no second term for the same thing."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Row names, group headings, months and the Today label are all set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name, Launch two-day delivery, fits on one line untruncated, so nothing needed shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "All nine row labels are right-aligned and end on one common edge at about x=776, just before the bar area."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is a humanist sans serif face (Source Sans style); it is also not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only abbreviations are the standard month names Jan to Jun, Mar and Apr; no label has an invented shortening."
       },
       "label-contrast": {
         "answer": "yes",
@@ -115,25 +99,9 @@
         "answer": "yes",
         "evidence": "No separate exhibit text is on the slide; group headings and row names reuse the same plain words (pilot, crews, delivery) with no conflicting terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, from row names to month labels and the Today label, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No name is long enough to wrap or clip; Launch two-day delivery is the longest and sits on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The right edges of all row names line up in one column near x=776 next to the start of the bar area."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is set in a clean humanist sans serif; this is not a UK government chart in any case."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only ordinary month abbreviations appear on the axis and beside the milestones; no invented abbreviation is used to fit a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -181,25 +149,9 @@
         "answer": "yes",
         "evidence": "The slide holds only the chart, and its headings and row names stay in the same everyday vocabulary (pilot, store, delivery)."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No label is rotated; names, months, year and Today label all run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names stay short, the longest being Launch two-day delivery on one line, and none is truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Row labels all end flush on the same right edge at about x=776, though their left edges vary."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels use a neutral grotesque sans serif, and the slide is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard Jan to Jun month abbreviations appear; no invented abbreviation shortens any task name."
       },
       "label-contrast": {
         "answer": "yes",
@@ -247,25 +199,9 @@
         "answer": "yes",
         "evidence": "No other exhibit text appears; the headings and row names use the same plain words for the pilot, crews and delivery."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text on the slide is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name fits on a single line with no truncation, so no shortening was needed."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Right edges of all row names share a single edge at about x=776, beside the bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a geometric sans serif; the slide is also not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the ordinary month abbreviations (Jan, Feb, Mar, Apr, May, Jun) are used; none is invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
@@ -313,25 +249,9 @@
         "answer": "yes",
         "evidence": "Only the chart is on the slide, and headings and row names use matching plain words (pilot, store crews, delivery)."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label, including the months, year and Today tag, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category appears; Launch two-day delivery, the longest, sits whole on one line."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The row labels end on one shared right edge near x=776 next to the bar area."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is in a plain sans serif face (Inter-like), and the slide is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Just standard three-letter month abbreviations are shown; no new abbreviation is coined in any task name."
       },
       "label-contrast": {
         "answer": "yes",
@@ -379,30 +299,183 @@
         "answer": "yes",
         "evidence": "Slide text is only the chart itself, and headings and rows keep to the same plain words (pilot, store crews, delivery)."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No text is rotated or angled; all labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names are short enough to sit on one line; the longest, Launch two-day delivery, is whole and unclipped."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Every row label ends at the same right edge close to x=776, ragged only on the left."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is set in a clean modern sans serif, and the slide is not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the usual month abbreviations Jan to Jun appear, with no invented abbreviations in the task names."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy names, slate-gray months and the deep-blue Today, 14 Apr read clearly on the near-white background, estimated well above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+    "consulting": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+    "editorial": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+    "midnight": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+    "neutral": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+    "technical": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+      "freshHash": "sha256:05122cee40159a0d798ce1c0252a74a3dac401e0b861bff079cdb5402fb48030",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+      "freshHash": "sha256:259e36d0089d36f0110b759f9dd2195ad8ee52ef92dfa8fa25a83ee830ddc696",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+      "freshHash": "sha256:f9923bf7517cad255ba7744c3345187ae1a506e227f56407f29876ff316b3ffd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+      "freshHash": "sha256:ff53bc68cd3e9662339fc9f3c7ae0896610a601efcc3720602eaa381c08c415b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+      "freshHash": "sha256:68504c3b25297703029f8696fe17b6de04e6c8827177bb3e908a3dd0e9ba4049",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815",
+      "freshHash": "sha256:f7d235d849ea0528d33d5f7bec2a9d03463e4766e9af1cb468146113a36db815",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0d2458c575f4e611e9112d8a170e52696f294ee155e6ef98a8d67426e26cc8e8",
+      "checklist": "sha256:41d05b7f76bc89063ac4ee752694f8679365ced07cab3d3d7604a4fc220b9258",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Row names, group headings, months and the Today label are all set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name, Launch two-day delivery, fits on one line untruncated, so nothing needed shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is a humanist sans serif face (Source Sans style); it is also not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviations are the standard month names Jan to Jun, Mar and Apr; no label has an invented shortening."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, from row names to month labels and the Today label, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No name is long enough to wrap or clip; Launch two-day delivery is the longest and sits on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Text is set in a clean humanist sans serif; this is not a UK government chart in any case."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only ordinary month abbreviations appear on the axis and beside the milestones; no invented abbreviation is used to fit a label."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No label is rotated; names, months, year and Today label all run horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names stay short, the longest being Launch two-day delivery on one line, and none is truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels use a neutral grotesque sans serif, and the slide is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard Jan to Jun month abbreviations appear; no invented abbreviation shortens any task name."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text on the slide is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name fits on a single line with no truncation, so no shortening was needed."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a geometric sans serif; the slide is also not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the ordinary month abbreviations (Jan, Feb, Mar, Apr, May, Jun) are used; none is invented to fit."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label, including the months, year and Today tag, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category appears; Launch two-day delivery, the longest, sits whole on one line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Text is in a plain sans serif face (Inter-like), and the slide is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Just standard three-letter month abbreviations are shown; no new abbreviation is coined in any task name."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No text is rotated or angled; all labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names are short enough to sit on one line; the longest, Launch two-day delivery, is whole and unclipped."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Text is set in a clean modern sans serif, and the slide is not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the usual month abbreviations Jan to Jun appear, with no invented abbreviations in the task names."
+          }
+        }
+      }
+    }
+  ]
 }

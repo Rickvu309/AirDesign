@@ -36,6 +36,7 @@
       "id": "list-item-numbering",
       "variants": ["number"],
       "rule": "If items are sequential or ranked, does numbering show that order?",
+      "when": "ordered",
       "source": {
         "id": "MSL",
         "section": "Numbered lists"
@@ -46,6 +47,7 @@
       "id": "list-item-unordered",
       "variants": ["list/bullet"],
       "rule": "If sequence and priority are immaterial, do the entries use bullets?",
+      "when": "unordered",
       "source": {
         "id": "MSL",
         "section": "Bulleted lists"
@@ -74,6 +76,7 @@
     {
       "id": "list-item-terminators",
       "rule": "Do bullet items avoid trailing semicolons, commas and conjunctions?",
+      "when": "bullet items",
       "source": {
         "id": "MSL",
         "section": "Format lists"
@@ -83,6 +86,7 @@
     {
       "id": "list-item-icon-consistency",
       "rule": "In an icon-led list, does any change of icon convey meaning?",
+      "when": "icons on list items",
       "source": {
         "id": "USIL",
         "section": "Usability guidance / Use the same icon for each item"

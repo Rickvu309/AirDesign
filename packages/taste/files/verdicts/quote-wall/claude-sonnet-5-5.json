@@ -1,7 +1,7 @@
 {
   "block": "quote-wall",
   "definition": "sha256:2d1316cd00936051d8e396a7f71ae8f959d12e9566e6f1cb0488a8d01cffa9ca",
-  "checklist": "sha256:3ab15023eb97095fcd4629f12d7aae1bd769d8ac4c79c574d0165c30f2f82dea",
+  "checklist": "sha256:0b3870aaca8df6910216b929979cc5683417b960663378321150e1edcbd2fb53",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "All four cards have a round photo portrait of the speaker at top left; no card lacks one."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Rule is for a statistical chart; this is a quote wall, not a chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Rule is for a general-audience finding-led chart; this exhibit is a quote wall."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Rule is for an ONS-style chart; this is not one."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Rule is for an ONS-style chart; this is not one."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart and no subtitle on the slide."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate headline on white, far above 4.5:1."
@@ -77,49 +49,17 @@
         "answer": "yes",
         "evidence": "Roles are plain words (Commander, Pilot, Mission specialist) and the header's 'crew' matches the quotes' 'crewmates'."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels; all text is horizontal but rule concerns chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations present."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Role text measures about 5.75:1 (#4c6272 on #f0f4f5); names are darker."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Rule is for an Urban Institute-style data chart or table; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "'Source: NASA, Houston We Have a Podcast, episodes 283 and 417' names the programme and episodes."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -155,34 +95,6 @@
         "answer": "yes",
         "evidence": "Every card carries a small circular photo portrait."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; this is a quote wall."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Rule is for a finding-led chart; not a chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "ONS-style chart rule; not applicable."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "ONS-style chart rule; not applicable."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy bold headline on white."
@@ -195,49 +107,17 @@
         "answer": "yes",
         "evidence": "Plain role words; 'crew' in header matches 'crewmates' in quote."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey role text about 5.11:1 on #f0f0f0 card."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data chart or table."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names NASA, the podcast and episodes 283 and 417."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -273,34 +153,6 @@
         "answer": "yes",
         "evidence": "Round portrait on every card, none missing."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; quote wall."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline on cream background."
@@ -313,49 +165,17 @@
         "answer": "yes",
         "evidence": "Roles in plain words; terms agree with the header and quotes."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Role text about 5.21:1 (#6b5d52 on #efe8dd), above 4.5:1."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Source names NASA, Houston We Have a Podcast and episodes 283 and 417."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -391,34 +211,6 @@
         "answer": "yes",
         "evidence": "All four cards show a circular photo portrait."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; this is a quote wall."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline on near-black navy, very high contrast."
@@ -431,49 +223,17 @@
         "answer": "yes",
         "evidence": "Plain role words, consistent with the header's 'crew'."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey role text about 6.31:1 on the #1a2438 card."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names NASA, the podcast and episodes 283 and 417."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -509,34 +269,6 @@
         "answer": "yes",
         "evidence": "Every card has a round photo portrait."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; quote wall."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline on white."
@@ -549,49 +281,17 @@
         "answer": "yes",
         "evidence": "Plain role terms consistent with the header wording."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Role text about 5.41:1 on the #f2f4f7 card."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names NASA, Houston We Have a Podcast, episodes 283 and 417."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -627,34 +327,6 @@
         "answer": "yes",
         "evidence": "Round photo portrait on every card."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Statistical-chart rule; this is a quote wall."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline on near-white."
@@ -667,54 +339,455 @@
         "answer": "yes",
         "evidence": "Plain roles; wording matches the header."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Role text about 6.71:1 on the #eef2f8 card."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style data exhibit."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names NASA, the podcast and episodes 283 and 417."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS standalone chart."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Source text about 7.22:1 on the pale background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
+    "consulting": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+    "editorial": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
+    "midnight": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
+    "neutral": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
+    "technical": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5e3f3e0bcca914780a9eabc0c054b1bc7134563b5b345d1a3eaf14a3f29c001f",
+      "freshHash": "sha256:044e8597f8a98d0457eea8ae23f9325fb4fee1323ab9c6c78ab3570d9a87e215",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "consulting": {
+      "judgedHash": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+      "freshHash": "sha256:1fd52e80fe2ed50c37dabaa71ed71bbb9c07c0104f6014d4366f356bd3de070c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:36214d14e87f0fe215915dd1490ab04e9566524d973aea09a3fb549f9fae377d",
+      "freshHash": "sha256:ca515a7ce12dc14dede1408d3c1676b7c021acc52c05fe58ec2e7c075859f902",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 3
+    },
+    "midnight": {
+      "judgedHash": "sha256:da2320d05db9c2247337a3a648940bae6fecd1b353ccc2017bf74e836c9e3ebc",
+      "freshHash": "sha256:0cd9e5cc7523eb773af93db8d0771bb12e426f63c4880fc84c9d68bed9016a73",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 3
+    },
+    "neutral": {
+      "judgedHash": "sha256:a968b00ff48b4db78e6bfbcf59645baf557d5a50cd9f0bcffbff1c47cb7304f0",
+      "freshHash": "sha256:398c85cefb4524656b6adbb64f7d0a74f23943610271ca14422a7b019014319a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "technical": {
+      "judgedHash": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9",
+      "freshHash": "sha256:9972c01e2dbd81902644cc4a46b79907bef6967e0934d1a0b114fdad2cc10de9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2d1316cd00936051d8e396a7f71ae8f959d12e9566e6f1cb0488a8d01cffa9ca",
+      "checklist": "sha256:3ab15023eb97095fcd4629f12d7aae1bd769d8ac4c79c574d0165c30f2f82dea",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Rule is for a statistical chart; this is a quote wall, not a chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Rule is for a general-audience finding-led chart; this exhibit is a quote wall."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Rule is for an ONS-style chart; this is not one."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Rule is for an ONS-style chart; this is not one."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart and no subtitle on the slide."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels; all text is horizontal but rule concerns chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations present."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Rule is for an Urban Institute-style data chart or table; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style standalone chart."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; this is a quote wall."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Rule is for a finding-led chart; not a chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "ONS-style chart rule; not applicable."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "ONS-style chart rule; not applicable."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data chart or table."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; quote wall."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; this is a quote wall."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; quote wall."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Statistical-chart rule; this is a quote wall."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style data exhibit."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS standalone chart."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "block": "pie",
   "variant": "pie",
   "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
-  "checklist": "sha256:7436bbf5ebcbaa8d6b856514b8261ac2d434b002e53fd45a6242d08146b89e81",
+  "checklist": "sha256:8a985cd41d698336cefdf95671fca73a82178ab4d797dd3ffec6bf27d79e44c2",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -42,30 +42,6 @@
         "answer": "yes",
         "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Outside labels refer to pie wedges."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This chart uses wedges."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show shares of people aboard."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines are callout leaders from the pie wedges."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives historical survival shares and the full headcount."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Both bold dark percentages are on white beyond the wedges."
@@ -90,29 +66,13 @@
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The graphic depicts historical survival outcomes."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title gives the share of people aboard who died."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Blue-black title and slate subtitle are on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This historical exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -160,30 +120,6 @@
         "answer": "yes",
         "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Outside labels refer to pie wedges."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This chart uses wedges."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show shares of people aboard."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines are callout leaders from the pie wedges."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives historical survival shares and the full headcount."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The dark blue-black percentages sit on white."
@@ -208,29 +144,13 @@
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The graphic depicts historical survival outcomes."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title gives the share of people aboard who died."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and dark gray subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This historical exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -278,30 +198,6 @@
         "answer": "yes",
         "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Outside labels refer to pie wedges."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This chart uses wedges."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show shares of people aboard."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines are callout leaders from the pie wedges."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives historical survival shares and the full headcount."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark 32.3% and 67.7% both sit on cream."
@@ -326,29 +222,13 @@
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The graphic depicts historical survival outcomes."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title gives the share of people aboard who died."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title is near-black and the subtitle dark brown-gray on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This historical exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -396,30 +276,6 @@
         "answer": "yes",
         "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Outside labels refer to pie wedges."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This chart uses wedges."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show shares of people aboard."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines are callout leaders from the pie wedges."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives historical survival shares and the full headcount."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White value callouts sit outside the pie on navy."
@@ -444,29 +300,13 @@
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The graphic depicts historical survival outcomes."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title gives the share of people aboard who died."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white title and light blue-gray subtitle are readable on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This historical exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -514,30 +354,6 @@
         "answer": "yes",
         "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Outside labels refer to pie wedges."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This chart uses wedges."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show shares of people aboard."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines are callout leaders from the pie wedges."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives historical survival shares and the full headcount."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The two dark percentages appear on the white field."
@@ -562,29 +378,13 @@
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The graphic depicts historical survival outcomes."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title gives the share of people aboard who died."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black and dark gray header lines stand on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This historical exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -632,30 +432,6 @@
         "answer": "yes",
         "evidence": "One solid pie divides the people aboard into two outcomes."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Outside labels refer to pie wedges."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "This chart uses wedges."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels show shares of people aboard."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The lines are callout leaders from the pie wedges."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives historical survival shares and the full headcount."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark percent callouts sit on pale gray-blue."
@@ -680,29 +456,13 @@
         "answer": "yes",
         "evidence": "The subtitle states survival outcomes for all 2,201 people aboard Titanic in April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The graphic depicts historical survival outcomes."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title gives the share of people aboard who died."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title and slate subtitle have a pale gray-blue background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "This historical exhibit has no Urban Institute framing."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the British Board of Trade inquiry (1912) and Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -717,5 +477,318 @@
         "evidence": "Slate attribution stands on pale gray-blue."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+    "consulting": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+    "editorial": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+    "midnight": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+    "neutral": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+    "technical": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+      "freshHash": "sha256:a2acb166baef247d4f39fb6f7ef091e821263c63b8c9dc3a4003d9c07d4f04af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+      "freshHash": "sha256:a9d82da2f9008db2f9d8468d9fb60526c6728abc9e73c5be279a15b53a22ac34",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+      "freshHash": "sha256:cdf74214b4e4ac3e0796b7e443c34c5803a2942fbd9d316df255f0409a1f3c8e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+      "freshHash": "sha256:47a5bb12201b8165c587777eada039ce69abb81534ec1bd44881e4e83b237626",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+      "freshHash": "sha256:6db8187bbe1b43315517fd506cc99a7f19dc7ffe22d2951bd3bbb3b934ab7835",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
+      "freshHash": "sha256:dd8f64bc740481583bd160a4f649f7a2413f752c6fc821f5f55c7e369628b349",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:e8accce50399faf58b17e806a27182bdc3d4c20a8aedfd611f71f44e31bbfd55",
+      "checklist": "sha256:7436bbf5ebcbaa8d6b856514b8261ac2d434b002e53fd45a6242d08146b89e81",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Outside labels refer to pie wedges."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This chart uses wedges."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show shares of people aboard."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines are callout leaders from the pie wedges."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives historical survival shares and the full headcount."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The graphic depicts historical survival outcomes."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title gives the share of people aboard who died."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This historical exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Outside labels refer to pie wedges."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This chart uses wedges."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show shares of people aboard."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines are callout leaders from the pie wedges."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives historical survival shares and the full headcount."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The graphic depicts historical survival outcomes."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title gives the share of people aboard who died."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This historical exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Outside labels refer to pie wedges."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This chart uses wedges."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show shares of people aboard."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines are callout leaders from the pie wedges."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives historical survival shares and the full headcount."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The graphic depicts historical survival outcomes."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title gives the share of people aboard who died."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This historical exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Outside labels refer to pie wedges."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This chart uses wedges."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show shares of people aboard."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines are callout leaders from the pie wedges."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives historical survival shares and the full headcount."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The graphic depicts historical survival outcomes."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title gives the share of people aboard who died."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This historical exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Outside labels refer to pie wedges."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This chart uses wedges."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show shares of people aboard."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines are callout leaders from the pie wedges."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives historical survival shares and the full headcount."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The graphic depicts historical survival outcomes."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title gives the share of people aboard who died."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This historical exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Outside labels refer to pie wedges."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "This chart uses wedges."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels show shares of people aboard."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The lines are callout leaders from the pie wedges."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives historical survival shares and the full headcount."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The graphic depicts historical survival outcomes."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title gives the share of people aboard who died."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "This historical exhibit has no Urban Institute framing."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The British Board of Trade is credited as a historical source for the Titanic slide."
+          }
+        }
+      }
+    }
+  ]
 }

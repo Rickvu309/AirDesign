@@ -1,7 +1,7 @@
 {
   "block": "scatter",
   "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
-  "checklist": "sha256:8dbf11cf4660f18c2110f3695fbc763dfe881893a7b579150c8a3241c5914a90",
+  "checklist": "sha256:9e17f68ca8104845080d957349b2c51ce2ee2ee4f8a18de62d83e0ba894d8953",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,30 +37,6 @@
         "answer": "yes",
         "evidence": "All 18 dots fit inside the axes, including Bath."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The marks are circles."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The scatter has no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance marks appear."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The data marks form a cloud of dots."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative labels occur."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The slide is a store scatter with standard numeric axes."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate numeric ticks sit on white."
@@ -85,14 +61,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars are used."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The UK stores are illustrative AirDesign data."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The headline explains the measures in general-audience terms."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark store callouts and slate axis text sit on white."
@@ -105,49 +73,17 @@
         "answer": "yes",
         "evidence": "The point cloud declines from left to right and Bath lies well below other small stores."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline has nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Smaller stores sell more per square metre comes before the Bath exception."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives both measures, 18 UK stores and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a statistical scatter."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The sales chart uses a descriptive subtitle and two ordinary scatter axes."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The charcoal headline and slate subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A visible AirDesign attribution appears below the single chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "It names the UK store footprint and sales productivity dataset, FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The UK store dataset is illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source appears beneath the x-axis title."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source begins flush with the headline."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -183,30 +119,6 @@
         "answer": "yes",
         "evidence": "All 18 dots are inside the axes, including the low Bath outlier."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The plot contains individual dots."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns are drawn."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Average guides supplement a dot cloud without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no data line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The numeric ticks are nonnegative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses ordinary scatter axes."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray numeric ticks contrast with white."
@@ -231,14 +143,6 @@
         "answer": "n/a",
         "evidence": "City names identify scatter points."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is an AirDesign illustrative chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart gives plain-language prose for its retail comparison."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy callouts and dark gray captions sit on white."
@@ -251,49 +155,17 @@
         "answer": "yes",
         "evidence": "Dots broadly descend with increasing floor area and Bath lies below the small-store cluster."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline uses nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The small-store pattern opens the title."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names both measures, 18 UK stores and the FY25 period."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This title introduces a scatter of store measures."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses a finding-led statistical scatter layout."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and gray subtitle contrast with the white canvas."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "The plot has a printed Source line beneath it."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "It identifies the illustrative FY25 UK store footprint and sales productivity dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "It credits an illustrative AirDesign dataset."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution follows the store-size axis caption."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Its opening aligns with the headline's left edge."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -329,30 +201,6 @@
         "answer": "yes",
         "evidence": "Eighteen points fit inside the plot, with Bath well inside at lower left."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars run horizontally."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The reference marks are average guides."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The marks are scatter dots."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both scales begin at zero."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart is a statistical scatter with numeric axes."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Brown-gray numeric ticks contrast with cream."
@@ -377,14 +225,6 @@
         "answer": "n/a",
         "evidence": "The names label points."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign credits its illustrative store dataset."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The prose uses ordinary retail terms and square metre in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Charcoal point labels and brown-gray axis text contrast with cream."
@@ -397,49 +237,17 @@
         "answer": "yes",
         "evidence": "Most points form a declining pattern, with low-selling Bath well below other smaller stores."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "There are nine words in the title."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The small-store productivity relationship opens the headline."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives sales per square metre, store size, 18 UK stores and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The headline belongs to a scatter chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The general-audience scatter relates two measured store attributes."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The charcoal title and brown-gray subtitle sit on pale cream."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A Source line sits below the scatter."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "It identifies the illustrative FY25 UK store footprint and sales productivity dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source explicitly says illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The line is immediately below the x-axis caption."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "It starts at the left of the title block."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -475,30 +283,6 @@
         "answer": "yes",
         "evidence": "All 18 points, including isolated Bath, are drawn inside the axes."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "All observations are dots."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Crosshairs show averages without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No data line is plotted."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The values shown are nonnegative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is a scatter with standard numeric axes."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Numeric ticks are light gray-blue on navy."
@@ -523,14 +307,6 @@
         "answer": "n/a",
         "evidence": "The chart has no bar rows."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign names the store data illustrative."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The subtitle spells out square metre in this finding-led chart."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and light slate captions sit on navy."
@@ -543,49 +319,17 @@
         "answer": "yes",
         "evidence": "The cloud slopes down and the blue Bath dot lies below other small stores."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title has nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words announce the smaller-store pattern."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Measure pair, count, UK coverage and FY25 are in the subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a store scatter."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title belongs to a general-audience scatter."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White and light slate heading text sits on navy."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A readable attribution sits beneath the single plot."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The line supplies the UK store footprint and sales productivity dataset and FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "AirDesign's store data are marked illustrative."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source follows the x-axis label."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source starts at the shared left margin."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -621,30 +365,6 @@
         "answer": "yes",
         "evidence": "All 18 marks are inside the chart, including Bath near x=2."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The data marks are dots."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The only guides show averages."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no data line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Both axes display nonnegative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart uses ordinary scatter axes."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark gray scale numbers are visible on white."
@@ -669,14 +389,6 @@
         "answer": "n/a",
         "evidence": "City names label points."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign labels the UK store data illustrative."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience plot spells out square metre in its heading."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark store names and axis labels contrast with white."
@@ -689,49 +401,17 @@
         "answer": "yes",
         "evidence": "The cloud descends and the Bath dot lies under the rest of the small-store observations."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Nine words form the headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline states the smaller-store finding first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the two measures, UK, 18 stores and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The figure is a statistical relationship."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "A general-audience scatter compares store metrics."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Charcoal and gray header text contrasts with white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A Source credit is visible under the one chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The credit names the FY25 UK store footprint and sales productivity dataset."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is AirDesign's illustrative dataset."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The line follows the horizontal scale title."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The footer starts aligned with the headline."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -767,30 +447,6 @@
         "answer": "yes",
         "evidence": "All 18 marks are within the axes and the low Bath point is labelled in place."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The observations are dot marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart has no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The guides show average values."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No data line connects the points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The axes show no negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit uses a scatter with conventional x and y axes."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate ticks are distinct on pale blue-gray."
@@ -815,14 +471,6 @@
         "answer": "n/a",
         "evidence": "City names identify individual dots."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is AirDesign's illustrative store chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle spells out square metre before the axes use m²."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate and navy labels contrast with light blue-gray."
@@ -835,54 +483,479 @@
         "answer": "yes",
         "evidence": "The trend is downward from left to right while Bath falls well below the other small stores."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is nine words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key small-store finding precedes the Bath exception."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle supplies both variables, UK, 18 stores and FY25."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title identifies a statistical scatter."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The finding-led chart compares two observed store attributes."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy and slate header text is dark on pale blue-gray."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A visible source sits under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The line names the illustrative UK store footprint and sales productivity dataset for FY25."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The text identifies an illustrative AirDesign dataset."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The line is directly below the store size axis caption."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source and title share a left margin."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate text contrasts with the light blue-gray background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+    "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+    "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+    "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+    "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+    "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+      "freshHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+      "freshHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+      "freshHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+      "freshHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+      "freshHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
+      "freshHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+      "checklist": "sha256:8dbf11cf4660f18c2110f3695fbc763dfe881893a7b579150c8a3241c5914a90",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The marks are circles."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The scatter has no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance marks appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The data marks form a cloud of dots."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative labels occur."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The slide is a store scatter with standard numeric axes."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The UK stores are illustrative AirDesign data."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The headline explains the measures in general-audience terms."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline has nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Smaller stores sell more per square metre comes before the Bath exception."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a statistical scatter."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The sales chart uses a descriptive subtitle and two ordinary scatter axes."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A visible AirDesign attribution appears below the single chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The UK store dataset is illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source appears beneath the x-axis title."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source begins flush with the headline."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The plot contains individual dots."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns are drawn."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Average guides supplement a dot cloud without variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no data line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The numeric ticks are nonnegative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses ordinary scatter axes."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is an AirDesign illustrative chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart gives plain-language prose for its retail comparison."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline uses nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The small-store pattern opens the title."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This title introduces a scatter of store measures."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses a finding-led statistical scatter layout."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "The plot has a printed Source line beneath it."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "It credits an illustrative AirDesign dataset."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution follows the store-size axis caption."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Its opening aligns with the headline's left edge."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars run horizontally."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The reference marks are average guides."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The marks are scatter dots."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both scales begin at zero."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart is a statistical scatter with numeric axes."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign credits its illustrative store dataset."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The prose uses ordinary retail terms and square metre in full."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "There are nine words in the title."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The small-store productivity relationship opens the headline."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The headline belongs to a scatter chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The general-audience scatter relates two measured store attributes."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A Source line sits below the scatter."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source explicitly says illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The line is immediately below the x-axis caption."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "It starts at the left of the title block."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "All observations are dots."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Crosshairs show averages without variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No data line is plotted."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The values shown are nonnegative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is a scatter with standard numeric axes."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign names the store data illustrative."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The subtitle spells out square metre in this finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title has nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first words announce the smaller-store pattern."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a store scatter."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title belongs to a general-audience scatter."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A readable attribution sits beneath the single plot."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "AirDesign's store data are marked illustrative."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source follows the x-axis label."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source starts at the shared left margin."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The data marks are dots."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The only guides show averages."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no data line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Both axes display nonnegative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart uses ordinary scatter axes."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign labels the UK store data illustrative."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience plot spells out square metre in its heading."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Nine words form the headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline states the smaller-store finding first."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The figure is a statistical relationship."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "A general-audience scatter compares store metrics."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A Source credit is visible under the one chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is AirDesign's illustrative dataset."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The line follows the horizontal scale title."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The footer starts aligned with the headline."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The observations are dot marks."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart has no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The guides show average values."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No data line connects the points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The axes show no negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses a scatter with conventional x and y axes."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is AirDesign's illustrative store chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle spells out square metre before the axes use m²."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is nine words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The key small-store finding precedes the Bath exception."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title identifies a statistical scatter."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The finding-led chart compares two observed store attributes."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A visible source sits under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The text identifies an illustrative AirDesign dataset."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The line is directly below the store size axis caption."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source and title share a left margin."
+          }
+        }
+      }
+    }
+  ]
 }

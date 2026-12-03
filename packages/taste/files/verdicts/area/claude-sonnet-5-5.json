@@ -1,7 +1,7 @@
 {
   "block": "area",
   "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
-  "checklist": "sha256:ee1c85773770214534301a417e611212f822e4491a22c7b0e88c757f5a464b5d",
+  "checklist": "sha256:81feb858b1e85f9e029df7ca998812f1b226cd62d727ac34ee8005bce557c08a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -57,14 +57,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black band names and slate ticks on white above 4.5:1."
@@ -77,49 +69,17 @@
         "answer": "yes",
         "evidence": "Online ends at about 6.6 of 14.6 million in 2025, which is 45 percent, as the title states."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; headline is 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; title opens with Online reached 45%."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle Orders by channel, 2016-2025, millions gives measure, period and unit; no geography shown or needed."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Source: AirDesign, retail order volumes by channel, 2016-2025 names dataset and years."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; source is below the chart anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -175,14 +135,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names and grey ticks on white."
@@ -195,49 +147,17 @@
         "answer": "yes",
         "evidence": "Online about 6.6 of 14.6 million in 2025 is 45 percent."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, years and unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names retail order volumes by channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -293,14 +213,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names, grey ticks on cream about 5:1."
@@ -313,49 +225,17 @@
         "answer": "yes",
         "evidence": "Online is about 45 percent of the 2025 total."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, years and unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names retail order volumes by channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -411,14 +291,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names and light grey ticks on dark navy."
@@ -431,49 +303,17 @@
         "answer": "yes",
         "evidence": "Online about 45 percent of the 2025 total."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, years and unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title, light grey subtitle on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names retail order volumes by channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -529,14 +369,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names, grey ticks on white about 5.5:1."
@@ -549,49 +381,17 @@
         "answer": "yes",
         "evidence": "Online about 45 percent of 2025 total."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, years and unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names retail order volumes by channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -647,14 +447,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure in the rule's sense."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names, slate ticks on near-white."
@@ -667,54 +459,335 @@
         "answer": "yes",
         "evidence": "Online about 45 percent of 2025 total."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; 7 words."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, years and unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, slate subtitle on near-white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "Not an Urban Institute-style exhibit; source shown."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names retail order volumes by channel, 2016-2025."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; below anyway."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart; left-aligned anyway."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white above 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+    "consulting": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+    "editorial": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+    "midnight": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+    "neutral": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+    "technical": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+      "freshHash": "sha256:814d50812166cb390d71366dc4a4f9d1561bfed58441e978540e842b5aa62911",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+      "freshHash": "sha256:a8c7384593f082e48f9fde8dcc47fd6c3deb87a48dd13b24db92841489d46dbf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+      "freshHash": "sha256:fa2d327c8a9b873d7320647c985170e35c53e2d1695422324f7a464fe27a07d4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+      "freshHash": "sha256:b872acece2501babe4a0fd547c649f0debe21145f98fbb213e3124112bdfeb94",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+      "freshHash": "sha256:b40e7ee824d4d73a66673da86098f97d6a331b551a43ff0bb3f2d02613004265",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c",
+      "freshHash": "sha256:7b514d93866e866b7ad06f397e69f30037dcdd70d9f798265dd854f92f113c9c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4ea471f3c4769f53b83381093d8c42a7bd29943bbf4ed73883479b1900d01194",
+      "checklist": "sha256:ee1c85773770214534301a417e611212f822e4491a22c7b0e88c757f5a464b5d",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; headline is 7 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; title opens with Online reached 45%."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; a source line is shown anyway."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; source is below the chart anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure in the rule's sense."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; 7 words."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "Not an Urban Institute-style exhibit; source shown."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; below anyway."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart; left-aligned anyway."
+          }
+        }
+      }
+    }
+  ]
 }

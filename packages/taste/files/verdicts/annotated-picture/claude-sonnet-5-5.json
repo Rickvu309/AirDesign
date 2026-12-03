@@ -1,7 +1,7 @@
 {
   "block": "annotated-picture",
   "definition": "sha256:571a63b308d42a7f6ddf5fe4c6c4b5ec17a4fa061e6ca29d00e8de2ad11430af",
-  "checklist": "sha256:2b851645dd6e1fcb893e79c497aee84cdcc0535cce97c8863e73b5487b16592c",
+  "checklist": "sha256:9ed320bb19c9252b4e4294780f1f5d19d0d41c1476531dcc3f495c3f5ce39b74",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "The photo is a tight square on the rover; the small round markers sit on empty ground or body, not over the named camera, wheel or tube."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Not a statistical chart; the slide does carry a bold headline 'Perseverance is beside the Atsah sample tube'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; the headline is a plain statement of what the picture shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the headline is only seven words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the headline opens with the subject, Perseverance."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical chart and no subtitle, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram on this slide, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit on this slide, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black headline and labels on white, and the slate-grey credit line on white is still clearly above 4.5:1; white digits sit on dark discs."
@@ -82,34 +54,6 @@
       "annotated-picture-05": {
         "answer": "yes",
         "evidence": "The picture is cropped to the rover and its ground; markers are small and placed beside the features rather than over them."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart here; a clear bold headline is present anyway."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; the headline states what the photo shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the headline is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the headline leads with 'Perseverance'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle on this slide, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram shown, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit shown, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -137,34 +81,6 @@
         "answer": "yes",
         "evidence": "The photo is cropped around the rover; the markers do not sit on top of the camera, wheel or tube they name."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; a bold headline is present regardless."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart; the headline describes the photo accurately."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the headline is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; headline starts with the subject."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on cream; the brown-grey credit line on cream remains readable and above 4.5:1; white digits on black discs."
@@ -190,34 +106,6 @@
       "annotated-picture-05": {
         "answer": "yes",
         "evidence": "The photo is cropped to the rover; the white discs sit on ground or body and leave the named parts visible."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; a white bold headline is present anyway."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart; the headline says what the picture shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; headline is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; headline opens with 'Perseverance'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit, so the rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -245,34 +133,6 @@
         "answer": "yes",
         "evidence": "The photo is cropped to the rover and the markers do not hide the camera, wheel or tube."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; a bold headline is present anyway."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart; the headline matches the picture."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; headline is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; headline starts with the subject."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black text on white; the mid-grey credit line on white is about 5:1 or better; white digits on black discs."
@@ -299,38 +159,251 @@
         "answer": "yes",
         "evidence": "The picture is cropped to the rover; the markers sit beside the named parts and do not cover them."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No statistical chart; a bold headline is present anyway."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart; the headline describes what the picture shows."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the headline is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; headline leads with 'Perseverance'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on near-white; the slate credit line on near-white is above 4.5:1; white digits on navy discs."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e037ea5dc6849be2308890f991bb7ce0d714ec6e0eeab43d0786f76d64a56b86",
+    "consulting": "sha256:56803066d5838f71671524dad2ecc090705d02a94e4cdfd0f9cc4da12f528bd5",
+    "editorial": "sha256:16c5b3e183810acd483577e2bd1f75d4fa82daa1d04081cb0eed580b041dfe65",
+    "midnight": "sha256:2974da9688256893477c3aaaadaa23dc27ea1baabbb0973745cd80e5a5c3b2cf",
+    "neutral": "sha256:e183500640f50e497d7dff14f08a5b4db52bada28583d0da2fd8d22747af7e71",
+    "technical": "sha256:4083b364b8c790242cee4e2e35add44210a2e262c0f7813df9a4d492533d9414"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e037ea5dc6849be2308890f991bb7ce0d714ec6e0eeab43d0786f76d64a56b86",
+      "freshHash": "sha256:e037ea5dc6849be2308890f991bb7ce0d714ec6e0eeab43d0786f76d64a56b86",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:56803066d5838f71671524dad2ecc090705d02a94e4cdfd0f9cc4da12f528bd5",
+      "freshHash": "sha256:56803066d5838f71671524dad2ecc090705d02a94e4cdfd0f9cc4da12f528bd5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:16c5b3e183810acd483577e2bd1f75d4fa82daa1d04081cb0eed580b041dfe65",
+      "freshHash": "sha256:16c5b3e183810acd483577e2bd1f75d4fa82daa1d04081cb0eed580b041dfe65",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:2974da9688256893477c3aaaadaa23dc27ea1baabbb0973745cd80e5a5c3b2cf",
+      "freshHash": "sha256:2974da9688256893477c3aaaadaa23dc27ea1baabbb0973745cd80e5a5c3b2cf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:e183500640f50e497d7dff14f08a5b4db52bada28583d0da2fd8d22747af7e71",
+      "freshHash": "sha256:e183500640f50e497d7dff14f08a5b4db52bada28583d0da2fd8d22747af7e71",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4083b364b8c790242cee4e2e35add44210a2e262c0f7813df9a4d492533d9414",
+      "freshHash": "sha256:4083b364b8c790242cee4e2e35add44210a2e262c0f7813df9a4d492533d9414",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:571a63b308d42a7f6ddf5fe4c6c4b5ec17a4fa061e6ca29d00e8de2ad11430af",
+      "checklist": "sha256:2b851645dd6e1fcb893e79c497aee84cdcc0535cce97c8863e73b5487b16592c",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Not a statistical chart; the slide does carry a bold headline 'Perseverance is beside the Atsah sample tube'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart; the headline is a plain statement of what the picture shows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the headline is only seven words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the headline opens with the subject, Perseverance."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical chart and no subtitle, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram on this slide, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit on this slide, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart here; a clear bold headline is present anyway."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart; the headline states what the photo shows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the headline is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the headline leads with 'Perseverance'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle on this slide, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram shown, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit shown, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart; a bold headline is present regardless."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart; the headline describes the photo accurately."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the headline is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; headline starts with the subject."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit, so the rule does not apply."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart; a white bold headline is present anyway."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart; the headline says what the picture shows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; headline is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; headline opens with 'Perseverance'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit, so the rule does not apply."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart; a bold headline is present anyway."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart; the headline matches the picture."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; headline is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; headline starts with the subject."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit, so the rule does not apply."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No statistical chart; a bold headline is present anyway."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart; the headline describes what the picture shows."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the headline is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; headline leads with 'Perseverance'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit, so the rule does not apply."
+          }
+        }
+      }
+    }
+  ]
 }

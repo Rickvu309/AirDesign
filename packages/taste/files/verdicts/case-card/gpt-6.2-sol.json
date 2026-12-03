@@ -1,7 +1,7 @@
 {
   "block": "case-card",
   "definition": "sha256:7f0237acf32b2d5f7b7a3f49b9899a929628e0c3f40659853e81c62f94053dd3",
-  "checklist": "sha256:80e63510528ca39bc3d84097793493f127f0ca2677f00d8d1d730b4ffdddb486",
+  "checklist": "sha256:5bccc1a0ecc81e32cd8dbc25c2b26a3daa97492f30ef37ad83a64f57a7b1c12c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "The two pale cards share dimensions and align their client, work, figure, label and note."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold title above both cards states that two ports move trucks and boxes faster."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline matches the displayed decrease in time per truck visit and increase in boxes per crane hour."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The visible title contains ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The heading leads with the two ports and the faster movement of trucks and boxes."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The region, measures and periods are inside the individual cards, and the slide has no subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Two client cases are shown with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The two measures are truck visit time and crane throughput, with no financial reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy title has clear contrast on the white canvas."
@@ -73,25 +45,9 @@
         "answer": "yes",
         "evidence": "Truck time per visit and boxes per crane hour use the truck and box terms introduced in the headline."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The two metric labels sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The measures are written in full on single lines and no chart categories are shown."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The measures are displayed as standalone percentages with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The measure labels beneath the large percentages are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The metric labels spell out both operational measures without shortening them into initials."
       },
       "label-contrast": {
         "answer": "yes",
@@ -123,34 +79,6 @@
         "answer": "yes",
         "evidence": "Equal gray rectangles put the client, intervention, percentage, measure and note on matching rows."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The prominent headline spans the top of the two-card exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title says movement improved, and the cards display less truck time and more boxes per crane hour."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title takes ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with two ports moving trucks and boxes faster."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The top has one headline, with comparative periods shown in the cards below."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Client and outcome text fills both cards and there are no C4 elements."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The card figures describe operational performance without a financial report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The blue-black heading is easy to distinguish from the white background."
@@ -163,25 +91,9 @@
         "answer": "yes",
         "evidence": "The labels use the headline's plain truck and box terminology."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The metric text and notes read horizontally beneath the figures."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both measure labels fit on one line and there are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The adjacent gray shapes are case cards with no bar series."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels below the serif percentages use sans-serif letters."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Truck time per visit and boxes per crane hour are written out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -213,34 +125,6 @@
         "answer": "yes",
         "evidence": "Both beige rectangles share the same width and height and align their five content parts."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The headline sits above the pair of beige case cards."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Moving trucks and boxes faster summarizes the displayed drop in visit time and rise in crane productivity."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The improved movement at the two ports appears before the reference to the work."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The exhibit has a single heading, with port and period details inside the cards."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide presents two written cases and no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The measured changes are in truck time and box handling, with no financial scenario on display."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The nearly black title stands out against cream."
@@ -253,25 +137,9 @@
         "answer": "yes",
         "evidence": "The labels keep the same truck and box wording used in the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both measure labels and their notes run horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each complete result label fits the card width without showing a chart category."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are only text figures in cards, with no horizontal bars to align against."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The measure text under each large percentage is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Both result labels spell out the measures and comparison terms."
       },
       "label-contrast": {
         "answer": "yes",
@@ -303,34 +171,6 @@
         "answer": "yes",
         "evidence": "The two navy rounded cards match in size and put headings, action paragraphs, metrics and notes at common heights."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A white title appears above the two cards."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The finding about faster port movements is illustrated by −38% truck time and +24% boxes per crane hour."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline uses ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words identify the two ports and their improvement in truck and box movement."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no shared statistical subtitle, and each card carries its own scope and comparison details."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit uses two case cards with no system architecture shown."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The cards show operating metrics and no financial measures."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white headline is clearly distinct from the near-black navy background."
@@ -343,25 +183,9 @@
         "answer": "yes",
         "evidence": "Truck and boxes recur in the measure lines as they appear in the title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The white measure text and muted notes both read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The measure phrases fit on one line each and the exhibit has no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The two metric figures are numerals inside cards and no horizontal bars are present."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Both result labels use sans-serif letters."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The two labels use full terms such as boxes per crane hour."
       },
       "label-contrast": {
         "answer": "yes",
@@ -393,34 +217,6 @@
         "answer": "yes",
         "evidence": "Both rounded gray cards align the client line, paragraph, figure, label and note within the same dimensions."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold title about two ports appears at the top of the exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The displayed changes in visit time and crane throughput support the title's claim of faster movements."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is ten words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline places faster truck and box movement before the detail about the work."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle above the cards, and the time and measure descriptions are in the cards."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The two cases show operating outcomes without C4 structure."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide reports visit time and crane rates without a financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black heading has strong contrast on the near-white page."
@@ -433,25 +229,9 @@
         "answer": "yes",
         "evidence": "The results use the same familiar truck and box words that identify the outcomes in the headline."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The two bold result labels are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The comparison labels stay within their cards, and there are no long chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Standalone percentages are shown without any horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Both measure labels are in sans-serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The measure labels give both terms in full without introducing initials."
       },
       "label-contrast": {
         "answer": "yes",
@@ -483,34 +263,6 @@
         "answer": "yes",
         "evidence": "The pale blue rectangles share dimensions and line up the client, intervention, number, label and note."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold navy headline appears above both cards."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline summarizes lower truck visit time and higher box throughput shown by the two figures."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The entire headline fits in ten words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The lead clause describes two ports moving trucks and boxes faster."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The slide has no statistical subtitle, and each card names its region, measure and comparison period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows two case summaries with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The cases concern operating changes in truck time and crane throughput without a financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy title stands clearly against the light blue-gray slide background."
@@ -523,30 +275,351 @@
         "answer": "yes",
         "evidence": "The result labels name truck time and boxes in plain words consistent with the headline."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The measure labels are horizontal across both cards."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The measures are legible on single lines and no category axis is present."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are two result numerals and no labeled bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels below −38% and +24% both use sans-serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The operational measures in the result labels are written out without new abbreviated terms."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue labels, dark slate notes and deep blue percentages stand out against the pale card surfaces."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
+    "consulting": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
+    "editorial": "sha256:22de0bd6b22e8e216bd729f964e538ca9e95d93695fa0b1642c23de120b7c1a2",
+    "midnight": "sha256:0b8adcd1d37a2fa4051afa81e106854a298f657c46c5827bf1f7f444d0d47d11",
+    "neutral": "sha256:eba97a4ad89df0e61ba7bbeed39ef673ab535fcaf674d65353769db636b82c9e",
+    "technical": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
+      "freshHash": "sha256:1c3faff16679a2503a64a68cd55ee36e823bdaa73f65d231bc02e37d9cd487e1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
+      "freshHash": "sha256:e91ab9105c7201b13ef2e66d5bb706b8d31926fc3472e8af28c00f577e341f6f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8d191279c785a0d73f1336a576344089ac8df7b93b94a353aeca561c73526942",
+      "freshHash": "sha256:22de0bd6b22e8e216bd729f964e538ca9e95d93695fa0b1642c23de120b7c1a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:efd42d13d7b3653535eda8c53975221996d087055e74e45706e09486fb8c59e9",
+      "freshHash": "sha256:0b8adcd1d37a2fa4051afa81e106854a298f657c46c5827bf1f7f444d0d47d11",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:157499bfa05e938244f5833b2c7df384c1551613ca9d1433c6a16ab3db27715f",
+      "freshHash": "sha256:eba97a4ad89df0e61ba7bbeed39ef673ab535fcaf674d65353769db636b82c9e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961",
+      "freshHash": "sha256:d1ee8307f11b06543761919632eb6b37127118a51e906d15ae2479f81d4ec961",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:7f0237acf32b2d5f7b7a3f49b9899a929628e0c3f40659853e81c62f94053dd3",
+      "checklist": "sha256:80e63510528ca39bc3d84097793493f127f0ca2677f00d8d1d730b4ffdddb486",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold title above both cards states that two ports move trucks and boxes faster."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline matches the displayed decrease in time per truck visit and increase in boxes per crane hour."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The visible title contains ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The heading leads with the two ports and the faster movement of trucks and boxes."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The region, measures and periods are inside the individual cards, and the slide has no subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Two client cases are shown with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The two measures are truck visit time and crane throughput, with no financial reporting exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The two metric labels sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The measures are written in full on single lines and no chart categories are shown."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The measure labels beneath the large percentages are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The metric labels spell out both operational measures without shortening them into initials."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The prominent headline spans the top of the two-card exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title says movement improved, and the cards display less truck time and more boxes per crane hour."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title takes ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline starts with two ports moving trucks and boxes faster."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The top has one headline, with comparative periods shown in the cards below."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Client and outcome text fills both cards and there are no C4 elements."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The card figures describe operational performance without a financial report."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The metric text and notes read horizontally beneath the figures."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Both measure labels fit on one line and there are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels below the serif percentages use sans-serif letters."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Truck time per visit and boxes per crane hour are written out."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The headline sits above the pair of beige case cards."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Moving trucks and boxes faster summarizes the displayed drop in visit time and rise in crane productivity."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline contains ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The improved movement at the two ports appears before the reference to the work."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The exhibit has a single heading, with port and period details inside the cards."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide presents two written cases and no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The measured changes are in truck time and box handling, with no financial scenario on display."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both measure labels and their notes run horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Each complete result label fits the card width without showing a chart category."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The measure text under each large percentage is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Both result labels spell out the measures and comparison terms."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A white title appears above the two cards."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The finding about faster port movements is illustrated by −38% truck time and +24% boxes per crane hour."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline uses ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first words identify the two ports and their improvement in truck and box movement."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no shared statistical subtitle, and each card carries its own scope and comparison details."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit uses two case cards with no system architecture shown."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The cards show operating metrics and no financial measures."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white measure text and muted notes both read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The measure phrases fit on one line each and the exhibit has no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Both result labels use sans-serif letters."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The two labels use full terms such as boxes per crane hour."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold title about two ports appears at the top of the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The displayed changes in visit time and crane throughput support the title's claim of faster movements."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is ten words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline places faster truck and box movement before the detail about the work."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle above the cards, and the time and measure descriptions are in the cards."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The two cases show operating outcomes without C4 structure."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide reports visit time and crane rates without a financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The two bold result labels are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The comparison labels stay within their cards, and there are no long chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Both measure labels are in sans-serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The measure labels give both terms in full without introducing initials."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold navy headline appears above both cards."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline summarizes lower truck visit time and higher box throughput shown by the two figures."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The entire headline fits in ten words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The lead clause describes two ports moving trucks and boxes faster."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The slide has no statistical subtitle, and each card names its region, measure and comparison period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide shows two case summaries with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The cases concern operating changes in truck time and crane throughput without a financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The measure labels are horizontal across both cards."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The measures are legible on single lines and no category axis is present."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels below −38% and +24% both use sans-serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The operational measures in the result labels are written out without new abbreviated terms."
+          }
+        }
+      }
+    }
+  ]
 }

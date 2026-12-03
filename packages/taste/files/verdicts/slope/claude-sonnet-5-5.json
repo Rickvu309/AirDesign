@@ -1,7 +1,7 @@
 {
   "block": "slope",
   "definition": "sha256:ea6af7bd4ce7e73fdec472759da706677db2259f178ecb12684ff837e481fa69",
-  "checklist": "sha256:7f5eb31bba11944ba3a2b22decb5e887dbd1b887a611e6be5c06a006e9206b31",
+  "checklist": "sha256:48293352e3eb159dcbdbc3ce01eef91d6558916257aae5bafe1049603a532326",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,30 +33,6 @@
         "answer": "yes",
         "evidence": "Both ends are % of customers satisfied on one scale (62 to 81 spans about 260 px, consistent with 78 to 74 and 48 to 69)."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Slope chart with end labels only, not a multi-point line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are two-digit percentages."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark and slate-grey labels on white pass 4.5:1."
@@ -81,14 +57,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey category names on white are about 5:1 or better."
@@ -101,49 +69,17 @@
         "answer": "yes",
         "evidence": "App goes 62% to 81% and passes Branch 78% to 74%, as headlined."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "5 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key point 'App satisfaction overtook' comes first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure (share of customers satisfied), by channel, 2023 and 2025, %; no geography applies."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Customers by channel, share satisfied in %, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "'channel satisfaction survey' names the survey."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below the plot."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120 like title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -175,30 +111,6 @@
         "answer": "yes",
         "evidence": "Both ends are % satisfied on one scale."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Slope chart, not a multi-point line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit percentages."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black and mid-grey labels on white pass."
@@ -223,14 +135,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey names on white about 5:1."
@@ -243,49 +147,17 @@
         "answer": "yes",
         "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "5 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the claim."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle has measure, channels, years, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below plot."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -317,30 +189,6 @@
         "answer": "yes",
         "evidence": "Same % satisfied on one scale."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Slope chart, not a multi-point line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit percentages."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels pass; grey-brown labels such as '66% Phone' on cream are about 4.5:1 or just above."
@@ -365,14 +213,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey-brown channel names on cream about 4.5:1 or better, bold numbers stronger."
@@ -385,49 +225,17 @@
         "answer": "yes",
         "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "5 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the claim."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle has measure, channels, years, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below plot."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -459,30 +267,6 @@
         "answer": "yes",
         "evidence": "Same % satisfied on one scale."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Slope chart, not a multi-point line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit percentages."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White and light grey-blue labels on navy pass."
@@ -507,14 +291,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey names on navy well above 4.5:1."
@@ -527,49 +303,17 @@
         "answer": "yes",
         "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "5 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the claim."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle has measure, channels, years, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title, light grey-blue subtitle on navy pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below plot."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -601,30 +345,6 @@
         "answer": "yes",
         "evidence": "Same % satisfied on one scale."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Slope chart, not a multi-point line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit percentages."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark and mid-grey labels on white pass."
@@ -649,14 +369,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey names on white about 5:1 or better."
@@ -669,49 +381,17 @@
         "answer": "yes",
         "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "5 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the claim."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle has measure, channels, years, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below plot."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -743,30 +423,6 @@
         "answer": "yes",
         "evidence": "Same % satisfied on one scale."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Slope chart, not a multi-point line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit percentages."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark and slate labels on near-white pass."
@@ -791,14 +447,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate names on near-white well above 4.5:1."
@@ -811,54 +459,479 @@
         "answer": "yes",
         "evidence": "App 62 to 81 overtakes Branch 78 to 74."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "5 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with the claim."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle has measure, channels, years, %."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Customers by channel, % satisfied, 2023 and 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, slate subtitle on near-white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below plot."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white passes."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e88897ac2cd22e548bf16460ea85c0e679a207f896f40bcb470d1373e4956efd",
+    "consulting": "sha256:6a2b2cd07c648e8c04844b92ec7b45fceafbb029d1ce338a632503044b050511",
+    "editorial": "sha256:6b42b27c3f16c0f2dfc0fd4834ae54f6cc734805072645b94a741fc7c7d85977",
+    "midnight": "sha256:b7ca33835dc916c9689e5d5afe5160ae39dec6aa0e4577f8a4f8eff7837d04a6",
+    "neutral": "sha256:7df35d3906960468e3fc4358fc1e675f577cfc9ad89cd3bec3bbbc2e726bf837",
+    "technical": "sha256:f741da6a9288ae660a0ea6bd5c34a95c1532e78d0b225d6613232b99e8c92ebb"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e88897ac2cd22e548bf16460ea85c0e679a207f896f40bcb470d1373e4956efd",
+      "freshHash": "sha256:e88897ac2cd22e548bf16460ea85c0e679a207f896f40bcb470d1373e4956efd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6a2b2cd07c648e8c04844b92ec7b45fceafbb029d1ce338a632503044b050511",
+      "freshHash": "sha256:6a2b2cd07c648e8c04844b92ec7b45fceafbb029d1ce338a632503044b050511",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:6b42b27c3f16c0f2dfc0fd4834ae54f6cc734805072645b94a741fc7c7d85977",
+      "freshHash": "sha256:6b42b27c3f16c0f2dfc0fd4834ae54f6cc734805072645b94a741fc7c7d85977",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b7ca33835dc916c9689e5d5afe5160ae39dec6aa0e4577f8a4f8eff7837d04a6",
+      "freshHash": "sha256:b7ca33835dc916c9689e5d5afe5160ae39dec6aa0e4577f8a4f8eff7837d04a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7df35d3906960468e3fc4358fc1e675f577cfc9ad89cd3bec3bbbc2e726bf837",
+      "freshHash": "sha256:7df35d3906960468e3fc4358fc1e675f577cfc9ad89cd3bec3bbbc2e726bf837",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:f741da6a9288ae660a0ea6bd5c34a95c1532e78d0b225d6613232b99e8c92ebb",
+      "freshHash": "sha256:f741da6a9288ae660a0ea6bd5c34a95c1532e78d0b225d6613232b99e8c92ebb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:ea6af7bd4ce7e73fdec472759da706677db2259f178ecb12684ff837e481fa69",
+      "checklist": "sha256:7f5eb31bba11944ba3a2b22decb5e887dbd1b887a611e6be5c06a006e9206b31",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Slope chart with end labels only, not a multi-point line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are two-digit percentages."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "5 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key point 'App satisfaction overtook' comes first."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Customers by channel, share satisfied in %, 2023 and 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below the plot."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120 like title."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Slope chart, not a multi-point line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit percentages."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "5 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the claim."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Customers by channel, % satisfied, 2023 and 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below plot."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Slope chart, not a multi-point line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit percentages."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "5 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the claim."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Customers by channel, % satisfied, 2023 and 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below plot."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Slope chart, not a multi-point line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit percentages."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "5 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the claim."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Customers by channel, % satisfied, 2023 and 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below plot."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Slope chart, not a multi-point line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit percentages."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "5 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the claim."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Customers by channel, % satisfied, 2023 and 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below plot."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Slope chart, not a multi-point line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit percentages."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "5 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with the claim."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Customers by channel, % satisfied, 2023 and 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below plot."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        }
+      }
+    }
+  ]
 }

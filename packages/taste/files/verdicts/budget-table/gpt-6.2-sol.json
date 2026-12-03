@@ -1,7 +1,7 @@
 {
   "block": "budget-table",
   "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
-  "checklist": "sha256:c798bb384830ff06502510f7775e7e14aae31ee98478ad09ac738b9e0605fd79",
+  "checklist": "sha256:20bafd73f56309d5bd5c209875227611b2fe723c3d3a23c7c874b5170397f40f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,29 +37,13 @@
         "answer": "yes",
         "evidence": "Each annual column lists planned costs and their sum."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "This is a dollar budget without UK government demo identification."
-      },
       "cell-text-alignment": {
         "answer": "n/a",
         "evidence": "The table has no IBCS notation or reporting context."
       },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The dollar budget is outside a UK government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No amount has a fractional decimal."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Spacing and rules separate populated rows and columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute style is indicated. The missing cell displays a dash."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -101,25 +85,9 @@
         "answer": "n/a",
         "evidence": "No accompanying description repeats the cost categories."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The slide contains a table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a dollar spending table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The simple budget is outside technical figures and defines e in a note."
       },
       "label-contrast": {
         "answer": "yes",
@@ -155,29 +123,13 @@
         "answer": "yes",
         "evidence": "The table lists annual fit-out, crew, van and software costs."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration is indicated."
-      },
       "cell-text-alignment": {
         "answer": "n/a",
         "evidence": "The budget has no IBCS scenario notation."
       },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a generic dollar budget."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The values are whole amounts."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin separators distinguish rows without any empty spacer structure."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute-style context is visible. Store fit-out shows a dash in 2029."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -219,25 +171,9 @@
         "answer": "n/a",
         "evidence": "The only prose explains e and does not repeat a cost name."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart category is visible."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No labels sit beside bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a budget table without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a spending plan, and the note defines its estimate marker."
       },
       "label-contrast": {
         "answer": "yes",
@@ -273,29 +209,13 @@
         "answer": "yes",
         "evidence": "Only four planned costs and their totals are shown."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The cream budget has no UK government demo indication."
-      },
       "cell-text-alignment": {
         "answer": "n/a",
         "evidence": "The table has no indicated IBCS treatment."
       },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The dollar table is outside a UK government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no subunit decimals."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and padding space all populated rows without blank rows or columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The budget has no indicated Urban Institute style, though one cell shows a dash."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -337,25 +257,9 @@
         "answer": "n/a",
         "evidence": "The only accompanying sentence concerns estimates."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There is no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories appear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The table has no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is an ordinary budget and explains e below."
       },
       "label-contrast": {
         "answer": "yes",
@@ -391,29 +295,13 @@
         "answer": "yes",
         "evidence": "The rows cover store setup costs by year."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The illustration is a dollar budget outside UK government demos."
-      },
       "cell-text-alignment": {
         "answer": "n/a",
         "evidence": "The dark budget table shows no IBCS conventions."
       },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration is apparent."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "Only whole numbers and a dash appear."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The dark row separators and padding provide spacing without empty rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "This is a dark budget table outside any indicated Urban Institute style."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -455,25 +343,9 @@
         "answer": "n/a",
         "evidence": "The footnote defines estimates, without another set of cost labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The text labels a table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no plotted categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars with category labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide is a spending plan with one explained estimate mark."
       },
       "label-contrast": {
         "answer": "yes",
@@ -509,29 +381,13 @@
         "answer": "yes",
         "evidence": "The table contains cost categories and yearly totals."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "There is no identified UK government demonstration."
-      },
       "cell-text-alignment": {
         "answer": "n/a",
         "evidence": "No IBCS scenarios or notation mark this table."
       },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The illustration is a generic dollar budget."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are no decimals below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Uniform row padding and rules separate the populated table."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute treatment is indicated. The fit-out cell has a dash."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -573,25 +429,9 @@
         "answer": "n/a",
         "evidence": "The footnote has no alternate wording for any category."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There is no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There is no chart category."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bar labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a budget and the e mark is explained."
       },
       "label-contrast": {
         "answer": "yes",
@@ -627,29 +467,13 @@
         "answer": "yes",
         "evidence": "The pale table lists spending by year with totals."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "No UK government demo designation is shown."
-      },
       "cell-text-alignment": {
         "answer": "n/a",
         "evidence": "There is no indicated IBCS treatment."
       },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The planned dollar costs have no UK government demo context."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal smaller than one is shown."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The populated rows use spacing and horizontal rules without blank spacers."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No Urban Institute styling is indicated, although 2029 fit-out shows a long dash."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -691,30 +515,279 @@
         "answer": "n/a",
         "evidence": "The estimate note does not restate a table category."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit is tabular."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a cost table outside UK government charts."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The budget names use ordinary language and the note spells out e."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "All row labels and period headers contrast on the pale field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+    "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+    "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+    "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+    "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+    "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+      "freshHash": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+      "freshHash": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+      "freshHash": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+      "freshHash": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+      "freshHash": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758",
+      "freshHash": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:c798bb384830ff06502510f7775e7e14aae31ee98478ad09ac738b9e0605fd79",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "This is a dollar budget without UK government demo identification."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The dollar budget is outside a UK government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No amount has a fractional decimal."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute style is indicated. The missing cell displays a dash."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The slide contains a table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a dollar spending table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The simple budget is outside technical figures and defines e in a note."
+          }
+        },
+        "consulting": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration is indicated."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a generic dollar budget."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The values are whole amounts."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute-style context is visible. Store fit-out shows a dash in 2029."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart category is visible."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a budget table without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a spending plan, and the note defines its estimate marker."
+          }
+        },
+        "editorial": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The cream budget has no UK government demo indication."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The dollar table is outside a UK government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no subunit decimals."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The budget has no indicated Urban Institute style, though one cell shows a dash."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There is no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is an ordinary budget and explains e below."
+          }
+        },
+        "midnight": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The illustration is a dollar budget outside UK government demos."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration is apparent."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "Only whole numbers and a dash appear."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "This is a dark budget table outside any indicated Urban Institute style."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The text labels a table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no plotted categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide is a spending plan with one explained estimate mark."
+          }
+        },
+        "neutral": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "There is no identified UK government demonstration."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The illustration is a generic dollar budget."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are no decimals below one."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute treatment is indicated. The fit-out cell has a dash."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There is no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no chart category."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a budget and the e mark is explained."
+          }
+        },
+        "technical": {
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "No UK government demo designation is shown."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The planned dollar costs have no UK government demo context."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal smaller than one is shown."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No Urban Institute styling is indicated, although 2029 fit-out shows a long dash."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit is tabular."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a cost table outside UK government charts."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The budget names use ordinary language and the note spells out e."
+          }
+        }
+      }
+    }
+  ]
 }

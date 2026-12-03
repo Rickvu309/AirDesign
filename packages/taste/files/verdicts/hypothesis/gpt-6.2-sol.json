@@ -1,7 +1,7 @@
 {
   "block": "hypothesis",
   "definition": "sha256:58343afe2dbe74836fa1cb287d6a011137550184a158c5e23558e038d60b4e20",
-  "checklist": "sha256:c6485eac1fee7cefab98d1df1b2edfc95e02869467dfcc678da496a856b9dd44",
+  "checklist": "sha256:ee5d68da998e8a8acd0f32d8db99447798765fc535b46b2b5b70257d7f510a23",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,53 +41,17 @@
         "answer": "n/a",
         "evidence": "The table stands alone and has no accompanying prose that separately names its column labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The slide has table headings but no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories in the hypothesis table."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The rows contain text and tags, with no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is present."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The hypothesis table is not a technical figure with abbreviated labels."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate column headings stand out clearly on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Percentages appear inside prose cells and there is no UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a hypothesis test table without IBCS scope."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "No UK government demonstration column of comparable numbers is visible."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The table is not a UK government demonstration and no printed decimal is below one."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules and padding separate three filled rows and three filled columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All cells are filled and the table is not an Urban Institute-style exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -105,17 +69,9 @@
         "answer": "yes",
         "evidence": "The tags say whether each hypothesis was supported, untested or rejected."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The three generic status badges are part of a clinical-styled hypothesis table, with no GOV.UK-style designation."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Supported, Not yet tested and Rejected convey the statuses in text even without the colored symbols."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The cell badges pair with status symbols, with no identifiable Carbon-style tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -159,53 +115,17 @@
         "answer": "n/a",
         "evidence": "No prose accompanies the standalone table to compare with its column terms."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The columns are table fields rather than chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars alongside the table labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide has no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The table has no accompanying technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The muted dark gray headers read clearly over white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "Numbers sit inside sentences, and no UK government demonstration table is shown."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "This is a hypothesis table rather than an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The trial metrics appear in prose with no UK government demonstration data column."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No UK government numeric table or decimal below one is shown."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The display uses row rules and gutters, with content in all three rows and columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The three hypotheses each have a test or result and status, with no missing values or Urban Institute styling."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -223,17 +143,9 @@
         "answer": "yes",
         "evidence": "Each badge names a test state rather than an action for the reader."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The generic consulting-style badges are not identifiable as GOV.UK status tags."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The written statuses supply their meaning independently of the green, gray and red symbols."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style group is identifiable in the status column."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -277,53 +189,17 @@
         "answer": "n/a",
         "evidence": "The cream slide contains only the table, without separate prose describing the same labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart text appears in the image."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There is no chart category name to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The slide contains no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart on the cream field."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a hypothesis test table with no labeled technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark brown-gray labels are clear on cream."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The values appear inside hypothesis and test sentences, with no UK government demonstration table."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The text cells belong to a hypothesis exhibit without IBCS scope."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The table has no UK government demonstration column of comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There is no sub-one decimal or UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Three populated rows are separated by rules, and all three columns carry data."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All claim, test and status cells are filled, and the exhibit is not Urban Institute style."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -341,17 +217,9 @@
         "answer": "yes",
         "evidence": "Supported, Not yet tested and Rejected describe the state of the test."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The beige editorial badges have no visible GOV.UK style context."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Every beige badge says the status in words beside its symbol."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The cream table uses generic rectangular badges, with no identifiable Carbon-style group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -395,53 +263,17 @@
         "answer": "n/a",
         "evidence": "The navy slide has only the table, with no separate exhibit text using the label terms."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "No chart appears in the block."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The hypothesis lines are text rows, with no bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No labeled technical figure is visible."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light slate header text is clearly distinguished from navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The displayed numbers are inline in clauses rather than in a UK government demonstration column."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The content is a hypothesis tracker without IBCS scope."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration table with comparable numeric cells."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal below one or UK government demonstration table appears."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Muted rules separate each populated dark row, with space between the three occupied columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All cells have content and there is no Urban Institute-style exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -459,17 +291,9 @@
         "answer": "yes",
         "evidence": "The three labels identify outcomes or pending test status in words."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The dark capsules are generic status badges, with no GOV.UK-style context."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "White text names each state even if the adjacent mint, gray and pink disks look the same."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The navy pills and symbols do not identify a Carbon-style group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -513,53 +337,17 @@
         "answer": "n/a",
         "evidence": "No separate prose appears with the standalone hypothesis table."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "There are no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No categories appear in a chart."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The table has no horizontal bars to label."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is present."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure is visible on the slide."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark gray column captions are distinct against white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The only numeric values appear in sentences and there is no UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The white table is a hypothesis tracker and not an IBCS text exhibit."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration column of comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimal below one appears and the block is not a UK government demonstration table."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Horizontal dividers and a gutter separate occupied rows and columns."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Every visible cell is populated and there is no Urban Institute-style exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -577,17 +365,9 @@
         "answer": "yes",
         "evidence": "Supported, Not yet tested and Rejected describe where a test stands."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The gray pills are generic status tags without visible GOV.UK styling."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Each pill states the status in text, independently of the icon color."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The pills form a status column but have no identifiable Carbon-style grouping."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -631,53 +411,17 @@
         "answer": "n/a",
         "evidence": "The hypothesis block does not include separate exhibit prose to compare with labels."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "Only table labels are visible, with no chart."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The pale slide has no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars appear in the table."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a business hypothesis table, with no UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide includes no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark slate headings show clearly on pale blue-gray."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The percentage and currency values are inline in prose and no UK government table is shown."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The text is in a hypothesis table with no IBCS-style exhibit."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "There is no UK government demonstration series of comparable numbers."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The numbers do not include any decimals below one, and the table is not a UK government demonstration."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows use padding and thin horizontal rules, and every column and row contains entries."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The rows have populated claim, test and status cells, with no Urban Institute-style exhibit."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -695,17 +439,9 @@
         "answer": "yes",
         "evidence": "The labels describe whether the evidence supported or rejected the hypothesis or testing is pending."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The technical slide has generic soft-corner badges, with no identifiable GOV.UK status tags."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The printed status words explain the result independently of teal, slate and red."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tag group is identifiable in the table."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -716,5 +452,342 @@
         "evidence": "Dark navy fills the letterforms against pale blue-gray chips."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
+    "consulting": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
+    "editorial": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
+    "midnight": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
+    "neutral": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
+    "technical": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
+      "freshHash": "sha256:2e90b1598a40457039d29b6c270bb0aa4bbfaf1cfc2b7ad73404d1c320f5aa2f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
+      "freshHash": "sha256:b8831e7ab4a885c9e771c9baf27c7a48863c6bf273d91b691ef8d310b0829632",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
+      "freshHash": "sha256:8349709252c0df168eaae013d1371c208d75fcf7f034a8ba1db0f55b9692384e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
+      "freshHash": "sha256:2778a6f484c1fc2ebbbe147b0f41e98d65089c544dff7856d36754a4d5a36d27",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
+      "freshHash": "sha256:bdf0a02b9966bd4380c09a74f4153d88d89c27696d16826d9e3856615372043e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed",
+      "freshHash": "sha256:a9e632291906b1c3f27b288aa4b39c498a8728f3bd1fb3336f76c2e913acf7ed",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:58343afe2dbe74836fa1cb287d6a011137550184a158c5e23558e038d60b4e20",
+      "checklist": "sha256:c6485eac1fee7cefab98d1df1b2edfc95e02869467dfcc678da496a856b9dd44",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The slide has table headings but no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories in the hypothesis table."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is present."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The hypothesis table is not a technical figure with abbreviated labels."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Percentages appear inside prose cells and there is no UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a hypothesis test table without IBCS scope."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "No UK government demonstration column of comparable numbers is visible."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The table is not a UK government demonstration and no printed decimal is below one."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All cells are filled and the table is not an Urban Institute-style exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The three generic status badges are part of a clinical-styled hypothesis table, with no GOV.UK-style designation."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The cell badges pair with status symbols, with no identifiable Carbon-style tag group."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The columns are table fields rather than chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide has no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The table has no accompanying technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "Numbers sit inside sentences, and no UK government demonstration table is shown."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "This is a hypothesis table rather than an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The trial metrics appear in prose with no UK government demonstration data column."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No UK government numeric table or decimal below one is shown."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The three hypotheses each have a test or result and status, with no missing values or Urban Institute styling."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The generic consulting-style badges are not identifiable as GOV.UK status tags."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style group is identifiable in the status column."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart text appears in the image."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no chart category name to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart on the cream field."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a hypothesis test table with no labeled technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The values appear inside hypothesis and test sentences, with no UK government demonstration table."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The text cells belong to a hypothesis exhibit without IBCS scope."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The table has no UK government demonstration column of comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There is no sub-one decimal or UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All claim, test and status cells are filled, and the exhibit is not Urban Institute style."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The beige editorial badges have no visible GOV.UK style context."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The cream table uses generic rectangular badges, with no identifiable Carbon-style group."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "No chart appears in the block."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No labeled technical figure is visible."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The displayed numbers are inline in clauses rather than in a UK government demonstration column."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The content is a hypothesis tracker without IBCS scope."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration table with comparable numeric cells."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal below one or UK government demonstration table appears."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All cells have content and there is no Urban Institute-style exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The dark capsules are generic status badges, with no GOV.UK-style context."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The navy pills and symbols do not identify a Carbon-style group."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "There are no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No categories appear in a chart."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is present."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure is visible on the slide."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The only numeric values appear in sentences and there is no UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The white table is a hypothesis tracker and not an IBCS text exhibit."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration column of comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimal below one appears and the block is not a UK government demonstration table."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Every visible cell is populated and there is no Urban Institute-style exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The gray pills are generic status tags without visible GOV.UK styling."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The pills form a status column but have no identifiable Carbon-style grouping."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "Only table labels are visible, with no chart."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The pale slide has no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a business hypothesis table, with no UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide includes no technical figure."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The percentage and currency values are inline in prose and no UK government table is shown."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The text is in a hypothesis table with no IBCS-style exhibit."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "There is no UK government demonstration series of comparable numbers."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The numbers do not include any decimals below one, and the table is not a UK government demonstration."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The rows have populated claim, test and status cells, with no Urban Institute-style exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The technical slide has generic soft-corner badges, with no identifiable GOV.UK status tags."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tag group is identifiable in the table."
+          }
+        }
+      }
+    }
+  ]
 }

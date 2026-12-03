@@ -1,7 +1,7 @@
 {
   "block": "figure-panels",
   "definition": "sha256:c9d93bcf0428909d9b9f3f63dc4749fcd8dd99625daede40cf03cd61db72ff89",
-  "checklist": "sha256:6ac45e72394a8803675fb23b7e50ed3d2c243a4ae8dc4ff81b031718ffe3e156",
+  "checklist": "sha256:94455a2e4a042f58c651933982780c1049419ad5283ac8590ad9c6268667baea",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "Two columns in one row read left to right, separated by clear white space between A's legend and B."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'South Florida's east coast was hotter' sits above the panels."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the finding the maps show, that the east coast was hotter."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is 6 words, under 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title leads with the place and the finding, 'South Florida's east coast was hotter'."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used; the caption names the year 2023 and measures, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate-grey caption text on white look well above 4.5:1."
@@ -90,34 +62,6 @@
       "figure-panels-structure": {
         "answer": "yes",
         "evidence": "Two panels in a row with a clear white gap between them, reading left to right."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title above the panels."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title says the east coast was hotter, which the maps show."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Place and finding come first in the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle present, so not applicable."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -149,34 +93,6 @@
         "answer": "yes",
         "evidence": "Two white panel cards sit in a row with a cream gap between, read left to right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title at top of the figure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the east coast was hotter, visible in the maps."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Key place and finding lead the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle, so not applicable."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and warm-grey caption on cream look above 4.5:1."
@@ -206,34 +122,6 @@
       "figure-panels-structure": {
         "answer": "yes",
         "evidence": "Two cards in a row with dark gap between them, reading left to right."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title on the dark navy background."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title says the east coast was hotter, matching the maps."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Place and finding come first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -265,34 +153,6 @@
         "answer": "yes",
         "evidence": "Two panels in a row separated by white space, reading left to right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title above the panels."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the east coast was hotter."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with the place and finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title and dark grey caption on white pass 4.5:1."
@@ -323,38 +183,251 @@
         "answer": "yes",
         "evidence": "Two cards in a row with a white gap, read left to right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title above the figure."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the east coast was hotter, shown by map A."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Six words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Place and finding lead the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle, so not applicable."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title and slate caption on near-white are above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:703bb5c4a1ef0bcc6743eb5734b38bd05962bd58d102bfcec06a9a9149396bdc",
+    "consulting": "sha256:69aa56fcaba5e3958b49b34dad9ddc69b14f7c458342170073209a0be8d3415d",
+    "editorial": "sha256:a8e39510d1bd3fa346dde0ab122a506d8a7c32e2ee47b885b25279c5364d25a8",
+    "midnight": "sha256:d3da1e4bbd7e37cd7f61df1b5fac675653179aa9f5e53d2abbe43bd934aa33d1",
+    "neutral": "sha256:f89f76701610e23a6fff56a63120575511f02f4ebe54807ca7c77edd42e6304d",
+    "technical": "sha256:1116efc5e4dd7aaa5e2a465e948237ecaf2cdded85dc29e2cc4e482ba3515db9"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:703bb5c4a1ef0bcc6743eb5734b38bd05962bd58d102bfcec06a9a9149396bdc",
+      "freshHash": "sha256:703bb5c4a1ef0bcc6743eb5734b38bd05962bd58d102bfcec06a9a9149396bdc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:69aa56fcaba5e3958b49b34dad9ddc69b14f7c458342170073209a0be8d3415d",
+      "freshHash": "sha256:69aa56fcaba5e3958b49b34dad9ddc69b14f7c458342170073209a0be8d3415d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a8e39510d1bd3fa346dde0ab122a506d8a7c32e2ee47b885b25279c5364d25a8",
+      "freshHash": "sha256:a8e39510d1bd3fa346dde0ab122a506d8a7c32e2ee47b885b25279c5364d25a8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d3da1e4bbd7e37cd7f61df1b5fac675653179aa9f5e53d2abbe43bd934aa33d1",
+      "freshHash": "sha256:d3da1e4bbd7e37cd7f61df1b5fac675653179aa9f5e53d2abbe43bd934aa33d1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:f89f76701610e23a6fff56a63120575511f02f4ebe54807ca7c77edd42e6304d",
+      "freshHash": "sha256:f89f76701610e23a6fff56a63120575511f02f4ebe54807ca7c77edd42e6304d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:1116efc5e4dd7aaa5e2a465e948237ecaf2cdded85dc29e2cc4e482ba3515db9",
+      "freshHash": "sha256:1116efc5e4dd7aaa5e2a465e948237ecaf2cdded85dc29e2cc4e482ba3515db9",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c9d93bcf0428909d9b9f3f63dc4749fcd8dd99625daede40cf03cd61db72ff89",
+      "checklist": "sha256:6ac45e72394a8803675fb23b7e50ed3d2c243a4ae8dc4ff81b031718ffe3e156",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'South Florida's east coast was hotter' sits above the panels."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the finding the maps show, that the east coast was hotter."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is 6 words, under 15."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title leads with the place and the finding, 'South Florida's east coast was hotter'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used; the caption names the year 2023 and measures, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title above the panels."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title says the east coast was hotter, which the maps show."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Place and finding come first in the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle present, so not applicable."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title at top of the figure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the east coast was hotter, visible in the maps."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Key place and finding lead the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle, so not applicable."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title on the dark navy background."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title says the east coast was hotter, matching the maps."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Place and finding come first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black title above the panels."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the east coast was hotter."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title opens with the place and finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title above the figure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the east coast was hotter, shown by map A."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Six words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Place and finding lead the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle, so not applicable."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

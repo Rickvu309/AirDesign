@@ -81,6 +81,7 @@
     {
       "id": "swim-decision-exits",
       "rule": "Is every decision's exit labelled with the answer it stands for?",
+      "when": "decision steps",
       "source": {
         "id": "FIPS24",
         "section": "Decision symbol: exits labelled with the conditions; KPMG labels Yes and No"
@@ -90,6 +91,7 @@
     {
       "id": "swim-marks-explained",
       "rule": "If some steps are marked (a pain point, a system, the focus), does a key or a note beside them say what the mark means?",
+      "when": "marked steps",
       "source": {
         "id": "C4C",
         "section": "Elements and General / meaning of shapes and colours; KPMG ties each orange mark to a boxed challenge note"

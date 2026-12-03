@@ -1,7 +1,7 @@
 {
   "block": "architecture",
   "definition": "sha256:bbfd5f562305dcc2d4e4a0c24cd96372380b91bd107fd4d4e59e091aaced4444",
-  "checklist": "sha256:d4e9b5cc26730ed4a9b6bb70c6ddd0fa5a2097c7655cc5dd1032dc69d01fd36d",
+  "checklist": "sha256:daff839be70baa6f72b1891d0ab59d03c018ee43fb8bfeee3f5c8763937b7f09",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -45,30 +45,6 @@
         "answer": "yes",
         "evidence": "Web shop, Mobile app, Orders API, Orders DB and Ledger are all visibly named on their boxes."
       },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Each node states its type in brackets: Web app, Mobile app, API and two Databases."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Each box gives a one-line role: shows catalogue/basket, lets shoppers reorder, prices and books orders, holds orders, records each payment once."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Technologies are explicit on the containers: React, Kotlin, Node.js and PostgreSQL on both data stores."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The blue border variant is the only meaningful border difference and the key names it as 'Part on the path the title follows'."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "There are no BPMN gateways in this C4-style diagram, so the gateway rule does not apply."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The blue border consistently marks Mobile app, Orders API and Ledger, while Web shop and Orders DB stay plain."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark grey text on the near-white and light grey boxes reads well above 4.5:1."
@@ -77,10 +53,6 @@
         "answer": "yes",
         "evidence": "This is an annotated architecture diagram with no chart series, so there is no series key to omit."
       },
-      "legend-single-series": {
-        "answer": "yes",
-        "evidence": "No IBCS chart or data series is present; the rule does not apply here."
-      },
       "legend-stack-order": {
         "answer": "yes",
         "evidence": "No stacked chart or stack key is present; the rule does not apply here."
@@ -88,10 +60,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The three key entries sit free on the white slide with no decorative enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style chart key in this diagram, so the rule does not apply."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -139,30 +107,6 @@
         "answer": "yes",
         "evidence": "Web shop, Mobile app, Orders API, Orders DB and Ledger are each named inside their boxes."
       },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Bracketed types Web app, Mobile app, API and Database identify every node's C4 type."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Each node carries a responsibility line, from 'Shows the catalogue and basket' to 'Records each payment once'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "React, Kotlin, Node.js and PostgreSQL are named on the relevant containers."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The coloured border's meaning is recoverable from the key entry 'Part on the path the title follows'."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The diagram is C4-style with no BPMN gateways, so this rule is inapplicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The blue outline consistently marks the same three path nodes and the other two are consistently plain."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the pale boxes and white background has clear, high contrast."
@@ -171,10 +115,6 @@
         "answer": "yes",
         "evidence": "No chart series exist here, so nothing needs direct labelling instead of a key."
       },
-      "legend-single-series": {
-        "answer": "yes",
-        "evidence": "There is no IBCS chart or single data series in this architecture slide."
-      },
       "legend-stack-order": {
         "answer": "yes",
         "evidence": "No stack key is present to compare against segments."
@@ -182,10 +122,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key sits unboxed on the slide background."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "This is not an ONS-style chart key, so the rule does not apply."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -233,30 +169,6 @@
         "answer": "yes",
         "evidence": "All five boxes are named: Web shop, Mobile app, Orders API, Orders DB and Ledger."
       },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Types are stated in brackets for each node: Web app, Mobile app, API and Database."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Each box explains its job, e.g. 'Lets shoppers reorder' and 'Records each payment once'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "React, Kotlin, Node.js and PostgreSQL are explicitly named as the technologies."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The rust border variant is explained by the key as 'Part on the path the title follows'."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateway symbols appear in this C4-style diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The rust border marks Mobile app, Orders API and Ledger consistently across the slide."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark grey text remains strongly legible on the light beige node fills."
@@ -265,10 +177,6 @@
         "answer": "yes",
         "evidence": "No data series are charted here, so a separate series key is not a concern."
       },
-      "legend-single-series": {
-        "answer": "yes",
-        "evidence": "This is not an IBCS chart, so there is no single series to name in a title."
-      },
       "legend-stack-order": {
         "answer": "yes",
         "evidence": "No stacked segments or stack key are present."
@@ -276,10 +184,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The warm-toned key entries sit directly on the cream background without a box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "There is no ONS-style chart key on this diagram."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -327,30 +231,6 @@
         "answer": "yes",
         "evidence": "Web shop, Mobile app, Orders API, Orders DB and Ledger are all labelled."
       },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Bracketed types Web app, Mobile app, API and Database are shown on every node."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Each node includes a short responsibility, for example 'Holds orders' and 'Prices and books orders'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "React, Kotlin, Node.js and PostgreSQL appear in the bracketed descriptions."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The blue border is the meaningful style difference and the key explains it as the title's path."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "There are no BPMN gateways in this C4-style diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The blue border consistently marks Mobile app, Orders API and Ledger throughout."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White and light grey text on the dark navy boxes has strong contrast."
@@ -359,10 +239,6 @@
         "answer": "yes",
         "evidence": "No chart series are present, so there is no series key that should be omitted."
       },
-      "legend-single-series": {
-        "answer": "yes",
-        "evidence": "No IBCS chart with a single series appears here."
-      },
       "legend-stack-order": {
         "answer": "yes",
         "evidence": "No stacked chart key exists on this slide."
@@ -370,10 +246,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key entries are set free on the dark background with no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "This diagram has no ONS-style chart key to break across lines."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -421,30 +293,6 @@
         "answer": "yes",
         "evidence": "Every box is named: Web shop, Mobile app, Orders API, Orders DB and Ledger."
       },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Each box shows its type in brackets: Web app, Mobile app, API and Database."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Each node states a clear role such as 'Lets shoppers reorder' and 'Records each payment once'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "React, Kotlin, Node.js and PostgreSQL identify the technologies in the brackets."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The blue outlined-box style is decoded by the key as 'Part on the path the title follows'."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways occur in this C4-style diagram."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Blue outlines consistently mark the three path nodes while the other two are consistently unbordered."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark grey text on pale grey boxes and white background has ample contrast."
@@ -453,10 +301,6 @@
         "answer": "yes",
         "evidence": "This is not a chart with series, so there is no series key that direct labelling should replace."
       },
-      "legend-single-series": {
-        "answer": "yes",
-        "evidence": "No IBCS chart or data series is present."
-      },
       "legend-stack-order": {
         "answer": "yes",
         "evidence": "There are no stacked segments or associated key."
@@ -464,10 +308,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key entries float on the slide with no decorative container."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "No ONS-style chart key is in this diagram."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -515,30 +355,6 @@
         "answer": "yes",
         "evidence": "Web shop, Mobile app, Orders API, Orders DB and Ledger are each visibly named."
       },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Bracketed C4 types Web app, Mobile app, API and Database appear on all nodes."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Each node has a one-line responsibility, e.g. 'Holds orders' and 'Records each payment once'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "React, Kotlin, Node.js and PostgreSQL are named as the node technologies."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "The blue border style carries meaning that the key supplies: 'Part on the path the title follows'."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "This is a C4-style diagram with no BPMN gateway diamonds."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The blue border consistently identifies the same path nodes and is absent on the other two."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark grey text on the pale blue-grey boxes and near-white slide has strong contrast."
@@ -547,10 +363,6 @@
         "answer": "yes",
         "evidence": "No data series are plotted, so a series key is not needed or omitted here."
       },
-      "legend-single-series": {
-        "answer": "yes",
-        "evidence": "No IBCS chart with a single series exists in this architecture diagram."
-      },
       "legend-stack-order": {
         "answer": "yes",
         "evidence": "There is no stacked chart and no stack key to put in segment order."
@@ -558,10 +370,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The three key entries sit free on the slide without a decorative box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "yes",
-        "evidence": "This is not an ONS-style chart key, so the rule does not apply."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -572,5 +380,270 @@
         "evidence": "Key text is dark grey on a light background and reads clearly."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+    "consulting": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+    "editorial": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+    "midnight": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+    "neutral": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+    "technical": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:db5122cfd65cdee0967e7724bf5fac165dfd58f2854027020ab8ecc48f4d985d",
+      "freshHash": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+      "channelDelta": 8,
+      "percentOverDelta": 0.021122685185185185,
+      "maxChannelDelta": 180
+    },
+    "consulting": {
+      "judgedHash": "sha256:feffd024f155ecf62deb6ea7d7b7aaed48200c396dd1b1505131c5832d064b31",
+      "freshHash": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+      "channelDelta": 8,
+      "percentOverDelta": 0.020640432098765434,
+      "maxChannelDelta": 155
+    },
+    "editorial": {
+      "judgedHash": "sha256:9416a421a5bdbc35ebc293c5c06ed2647752a032fca6f349dbd048c8172f5503",
+      "freshHash": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+      "channelDelta": 8,
+      "percentOverDelta": 0.021026234567901234,
+      "maxChannelDelta": 162
+    },
+    "midnight": {
+      "judgedHash": "sha256:bd7228b542bfb6a112ba59a5da2295f687229a7d9112fca654e1bfad3f7b59d2",
+      "freshHash": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+      "channelDelta": 8,
+      "percentOverDelta": 0.020881558641975308,
+      "maxChannelDelta": 148
+    },
+    "neutral": {
+      "judgedHash": "sha256:bd53df4d88464ce1055f37e93a197740a7f6b73587371b3d7eafe5197d577777",
+      "freshHash": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+      "channelDelta": 8,
+      "percentOverDelta": 0.020881558641975308,
+      "maxChannelDelta": 161
+    },
+    "technical": {
+      "judgedHash": "sha256:e032cd8eb4f49ec359d6ab435dbbe04f2978cd1675623b78d071b68b556a2901",
+      "freshHash": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed",
+      "channelDelta": 8,
+      "percentOverDelta": 0.021701388888888888,
+      "maxChannelDelta": 179
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:bbfd5f562305dcc2d4e4a0c24cd96372380b91bd107fd4d4e59e091aaced4444",
+      "checklist": "sha256:d4e9b5cc26730ed4a9b6bb70c6ddd0fa5a2097c7655cc5dd1032dc69d01fd36d",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Each node states its type in brackets: Web app, Mobile app, API and two Databases."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each box gives a one-line role: shows catalogue/basket, lets shoppers reorder, prices and books orders, holds orders, records each payment once."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Technologies are explicit on the containers: React, Kotlin, Node.js and PostgreSQL on both data stores."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The blue border variant is the only meaningful border difference and the key names it as 'Part on the path the title follows'."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "There are no BPMN gateways in this C4-style diagram, so the gateway rule does not apply."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The blue border consistently marks Mobile app, Orders API and Ledger, while Web shop and Orders DB stay plain."
+          },
+          "legend-single-series": {
+            "answer": "yes",
+            "evidence": "No IBCS chart or data series is present; the rule does not apply here."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "There is no ONS-style chart key in this diagram, so the rule does not apply."
+          }
+        },
+        "consulting": {
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Bracketed types Web app, Mobile app, API and Database identify every node's C4 type."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each node carries a responsibility line, from 'Shows the catalogue and basket' to 'Records each payment once'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "React, Kotlin, Node.js and PostgreSQL are named on the relevant containers."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The coloured border's meaning is recoverable from the key entry 'Part on the path the title follows'."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The diagram is C4-style with no BPMN gateways, so this rule is inapplicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The blue outline consistently marks the same three path nodes and the other two are consistently plain."
+          },
+          "legend-single-series": {
+            "answer": "yes",
+            "evidence": "There is no IBCS chart or single data series in this architecture slide."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "This is not an ONS-style chart key, so the rule does not apply."
+          }
+        },
+        "editorial": {
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Types are stated in brackets for each node: Web app, Mobile app, API and Database."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each box explains its job, e.g. 'Lets shoppers reorder' and 'Records each payment once'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "React, Kotlin, Node.js and PostgreSQL are explicitly named as the technologies."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The rust border variant is explained by the key as 'Part on the path the title follows'."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateway symbols appear in this C4-style diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The rust border marks Mobile app, Orders API and Ledger consistently across the slide."
+          },
+          "legend-single-series": {
+            "answer": "yes",
+            "evidence": "This is not an IBCS chart, so there is no single series to name in a title."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "There is no ONS-style chart key on this diagram."
+          }
+        },
+        "midnight": {
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Bracketed types Web app, Mobile app, API and Database are shown on every node."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each node includes a short responsibility, for example 'Holds orders' and 'Prices and books orders'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "React, Kotlin, Node.js and PostgreSQL appear in the bracketed descriptions."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The blue border is the meaningful style difference and the key explains it as the title's path."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "There are no BPMN gateways in this C4-style diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The blue border consistently marks Mobile app, Orders API and Ledger throughout."
+          },
+          "legend-single-series": {
+            "answer": "yes",
+            "evidence": "No IBCS chart with a single series appears here."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "This diagram has no ONS-style chart key to break across lines."
+          }
+        },
+        "neutral": {
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Each box shows its type in brackets: Web app, Mobile app, API and Database."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each node states a clear role such as 'Lets shoppers reorder' and 'Records each payment once'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "React, Kotlin, Node.js and PostgreSQL identify the technologies in the brackets."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The blue outlined-box style is decoded by the key as 'Part on the path the title follows'."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways occur in this C4-style diagram."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Blue outlines consistently mark the three path nodes while the other two are consistently unbordered."
+          },
+          "legend-single-series": {
+            "answer": "yes",
+            "evidence": "No IBCS chart or data series is present."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "No ONS-style chart key is in this diagram."
+          }
+        },
+        "technical": {
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Bracketed C4 types Web app, Mobile app, API and Database appear on all nodes."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each node has a one-line responsibility, e.g. 'Holds orders' and 'Records each payment once'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "React, Kotlin, Node.js and PostgreSQL are named as the node technologies."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The blue border style carries meaning that the key supplies: 'Part on the path the title follows'."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "This is a C4-style diagram with no BPMN gateway diamonds."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The blue border consistently identifies the same path nodes and is absent on the other two."
+          },
+          "legend-single-series": {
+            "answer": "yes",
+            "evidence": "No IBCS chart with a single series exists in this architecture diagram."
+          },
+          "legend-unbroken-entry": {
+            "answer": "yes",
+            "evidence": "This is not an ONS-style chart key, so the rule does not apply."
+          }
+        }
+      }
+    }
+  ]
 }

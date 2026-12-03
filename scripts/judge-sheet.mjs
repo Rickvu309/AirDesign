@@ -2,47 +2,76 @@ export const variantSuffix = ({ variant, defaultSample }) =>
   variant === undefined || defaultSample ? "" : `--${variant}`
 export const sheetName = (sheet) => `${sheet.block}${variantSuffix(sheet)}`
 export const imageOf = (sheet, style) => `${sheetName(sheet)}-${style}.png`
-export const requiredFor = (sheet, rule) =>
-  sheet.variant !== undefined &&
-  (rule.variants?.includes(sheet.variant) || rule.variants?.includes(`${sheet.block}/${sheet.variant}`))
-export const inapplicable = (answer) =>
-  /\b(?:not applicable|(?:does|do|did) not apply|doesn['’]t apply|inapplicable|n\/a)\b/i.test(answer.evidence)
 
-export const judgeText = (sheets) => `If any file named below is missing, stop and report it; do not answer.
+export function requested(sheet, asks = undefined) {
+  const byId = new Map(sheet.rules.map((rule) => [rule.id, rule]))
+  const styles = asks === undefined ? sheet.styles : Object.keys(asks)
+  if (styles.length === 0) throw new Error(`${sheetName(sheet)} has no requested images.`)
+  return styles.map((style) => {
+    if (!sheet.styles.includes(style)) throw new Error(`Unknown image style ${style} for ${sheetName(sheet)}.`)
+    if (asks === undefined) return [style, sheet.rules]
+    const ids = asks[style]
+    if (!Array.isArray(ids) || ids.length === 0 || new Set(ids).size !== ids.length)
+      throw new Error(`${imageOf(sheet, style)} needs a nonempty list of distinct rule ids.`)
+    return [
+      style,
+      ids.map((id) => {
+        const rule = byId.get(id)
+        if (!rule) throw new Error(`${imageOf(sheet, style)} has no checklist rule ${id}.`)
+        return rule
+      }),
+    ]
+  })
+}
+
+export function judgeText(sheets, conditionOf) {
+  const requests = sheets.map((sheet) => ({ sheet, images: requested(sheet, sheet.asks) }))
+  const total = requests.reduce(
+    (sum, { images }) => sum + images.reduce((count, [, rules]) => count + rules.length, 0),
+    0,
+  )
+  const [style, rules] = requests[0].images[0]
+  return `If any file named below is missing, stop and report it; do not answer.
 
 # Block judge
 
-${sheets
-  .map((sheet) => {
-    const { rules, styles } = sheet
-    return `- **${sheetName(sheet)}**: Answer all ${rules.length} ${rules.length === 1 ? "rule" : "rules"} for each of its ${styles.length} ${styles.length === 1 ? "image" : "images"}: ${rules.length} x ${styles.length} answers.`
-  })
+${requests
+  .map(
+    ({ sheet, images }) =>
+      `- **${sheetName(sheet)}** has ${images.length} images and ${images.reduce((sum, [, rules]) => sum + rules.length, 0)} requested answers.`,
+  )
   .join("\n")}
 
-**Folder total: ${sheets.reduce((total, { rules, styles }) => total + rules.length * styles.length, 0)} answers.**
+**Folder total: ${total} answers.**
 
-You check slide images against yes-or-no rules. This folder holds:
-
-- \`images/\`, each a ${sheets[0].format === "standard" ? "1440" : "1920"} by 1080 slide that shows one block in one style, named \`<block>-<style>.png\` or \`<block>--<variant>-<style>.png\`;
-- \`images.json\`, which names the sheet each image shows.
+The \`images/\` folder contains a slide for each requested block and style. \`images.json\` names the sheet each image shows.
 ${sheets.some(({ companion }) => companion !== undefined) ? `\nSome slides also show content above the block, such as a chart above a callout box, because the block qualifies it. Judge only the block \`images.json\` names, and use the content above only for rules about where the block sits.\n` : ""}
 Read only this file, \`images.json\` and the images.
 
-View every image yourself and write every answer and its evidence yourself: no script may produce answers or templated evidence.
+View each image yourself. Write each answer and its evidence yourself. Answer only the rule ids requested for that image.
 
-## What to do
+1. Answer "yes" when the image follows the rule and "no" when it breaks it. If a rule expects a feature the image omits, answer "no" and describe the missing feature.
+2. Answer "n/a" only on a rule marked **Only with**, and only when the image lacks that condition. Name the absent condition and give at least one detail of what this image shows instead, for example "No stacked bars: two grouped navy and sky bars per state." A bare denial such as "No stacked bars." is refused. Every unmarked rule takes "yes" or "no".
+3. Never answer "yes" because the rule's subject is missing. A "yes" describes what the image shows that follows the rule.
+4. Give a concrete observation for every answer. For visual rules, describe the actual treatment in that image. Write evidence specific to this image: repeating the same evidence across images, with only the style or colour words changed, is refused.
 
-1. Look at one image at a time and judge it on its own. Any image may break no rule, one rule or several.
-2. Find the sheet in \`images.json\` and answer every rule listed for it below.
-3. Answer "yes" when the image follows the rule and "no" when it breaks it. If a rule cannot apply, answer "n/a" and say what makes it inapplicable. For a rule marked Required for this variant, answer "yes" or "no". If the expected feature is missing, answer "no" and describe what is missing.
-4. For each answer, write one line of evidence: what in the image made you answer that way.
-5. Answer every rule for every image. Do not skip one and do not answer "unsure".
-
-${sheets
-  .map(
-    (sheet) =>
-      `## Rules for ${sheetName(sheet)}\n\n| Rule id | Question |\n|---|---|\n${sheet.rules.map((check) => `| \`${check.id}\` | ${check.rule}${requiredFor(sheet, check) ? " **Required for this variant.**" : ""} |`).join("\n")}`,
-  )
+${requests
+  .map(({ sheet, images }) => {
+    const byRule = new Map()
+    for (const [style, rules] of images)
+      for (const rule of rules) {
+        if (!byRule.has(rule.id)) byRule.set(rule.id, { rule, images: [] })
+        byRule.get(rule.id).images.push(imageOf(sheet, style))
+      }
+    return `## Rules for ${sheetName(sheet)}\n\n${sheet.itemOrder === undefined ? "" : `List markers on ${sheet.block} are ${sheet.itemOrder.kind}: ${sheet.itemOrder.reason}\n\n`}| Rule id | Question | Answer for these images |\n|---|---|---|\n${[
+      ...byRule.values(),
+    ]
+      .map(
+        ({ rule, images }) =>
+          `| \`${rule.id}\` | ${rule.rule}${conditionOf(sheet, rule) === undefined ? "" : ` **Only with ${conditionOf(sheet, rule)}.**`} | ${images.map((image) => `\`${image}\``).join(", ")} |`,
+      )
+      .join("\n")}`
+  })
   .join("\n\n")}
 
 ## Output
@@ -50,8 +79,9 @@ ${sheets
 Write one JSON object, keyed by image and then by rule id, to the file you were asked for:
 
 \`\`\`json
-{ "${imageOf(sheets[0], sheets[0].styles[0])}": { "${sheets[0].rules[0].id}": { "answer": "yes", "evidence": "one line of what you saw" } } }
+{ "${imageOf(sheets[0], style)}": { "${rules[0].id}": { "answer": "yes", "evidence": "one line of what you saw" } } }
 \`\`\`
 
 Every answer is exactly \`"yes"\`, \`"no"\` or \`"n/a"\`, lower case.
 `
+}

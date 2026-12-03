@@ -1,7 +1,7 @@
 {
   "block": "slope",
   "definition": "sha256:ea6af7bd4ce7e73fdec472759da706677db2259f178ecb12684ff837e481fa69",
-  "checklist": "sha256:7f5eb31bba11944ba3a2b22decb5e887dbd1b887a611e6be5c06a006e9206b31",
+  "checklist": "sha256:48293352e3eb159dcbdbc3ce01eef91d6558916257aae5bafe1049603a532326",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,30 +33,6 @@
         "answer": "yes",
         "evidence": "Both years plot satisfied customer percentages at consistent vertical spacing."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars are drawn."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns are drawn."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The printed percents are endpoint levels."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The slope plot is an illustrative survey exhibit."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All printed percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The survey plot has no IBCS reporting notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark and slate percentages contrast with white."
@@ -81,14 +57,6 @@
         "answer": "n/a",
         "evidence": "The names label slope endpoints."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The data are attributed to an illustrative company survey."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The heading presents a general customer survey result."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark channel names and slate dates contrast with white."
@@ -101,49 +69,17 @@
         "answer": "yes",
         "evidence": "App moves from below Branch in 2023 to above it in 2025."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The survey chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The company survey has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the satisfied share by channel in percent in 2023 and 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The display is a chart of survey results."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports customer satisfaction without an IBCS scenario."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title and slate subtitle contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit identifies an AirDesign survey."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The attribution names the illustrative channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The survey is illustrative AirDesign data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone survey chart carries no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -175,30 +111,6 @@
         "answer": "yes",
         "evidence": "Endpoint heights in both years use the same percent scale."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give actual percentages at dots."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The survey slope plot has no IBCS notation."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No endpoint is negative."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart reports a survey without IBCS conventions."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark and gray numeric labels stand out on white."
@@ -223,14 +135,6 @@
         "answer": "n/a",
         "evidence": "Labels sit next to point marks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The source is an AirDesign survey."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart states a plain-language satisfaction finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Nearly black and dark gray channel and year text contrast with white."
@@ -243,49 +147,17 @@
         "answer": "yes",
         "evidence": "The blue lines cross, with App 81% and Branch 74% at right."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit carries no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The company survey chart carries no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the satisfaction share by channel, its unit and the two years."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit plots surveys by year."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header names a customer survey finding without IBCS notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title and dark gray subtitle both contrast with white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The cited exhibit is a company survey."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer identifies the channel satisfaction survey as illustrative."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The footer identifies illustrative company data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The survey slide has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The chart is presented without an ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -317,30 +189,6 @@
         "answer": "yes",
         "evidence": "Both years use percent satisfied on one vertical scale."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The graph has no bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Values are attached to dots."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Endpoint percents label levels rather than variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The slope chart reports a survey without IBCS notation."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All displayed numbers are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is a customer survey without IBCS reporting notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black and brown-gray percentages appear on cream."
@@ -365,14 +213,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars are shown."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The statistics are from an illustrative company survey."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit reports a general customer survey finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Brown-gray year and channel labels and the darker names contrast with cream."
@@ -385,49 +225,17 @@
         "answer": "yes",
         "evidence": "The rust app line rises past the rust branch line between the survey years."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart carries no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS designation appears on the company chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states satisfied customers by channel, percent and both years."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit depicts satisfaction survey results."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline describes survey responses without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and brown-gray subtitle contrast with cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The credited survey belongs to AirDesign."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer says channel satisfaction survey and identifies it as illustrative."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The data are illustrative company survey results."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The display has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone survey carries no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -459,30 +267,6 @@
         "answer": "yes",
         "evidence": "Percentages are positioned at the same vertical increments across both years."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The endpoint labels show levels rather than change values."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart is a customer survey comparison without IBCS conventions."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All endpoint percentages are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The survey is shown without IBCS reporting notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White and pale gray percentages stand out on navy."
@@ -507,14 +291,6 @@
         "answer": "n/a",
         "evidence": "Names identify lines without bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The data come from an illustrative company survey."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The plot expresses a general satisfaction finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White and pale gray endpoint names and dates contrast with dark navy."
@@ -527,49 +303,17 @@
         "answer": "yes",
         "evidence": "App starts at 62% below Branch at 78% and ends at 81% above Branch at 74%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart carries no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "This company survey has no ONS designation."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies satisfaction share by channel, percent and the two survey years."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The figure charts a statistical comparison."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header reports customer satisfaction without IBCS conventions."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White headline and pale gray subtitle are visible on navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The attribution identifies an AirDesign survey."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names the illustrative channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source is an illustrative company survey."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone chart has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -601,30 +345,6 @@
         "answer": "yes",
         "evidence": "Both sides show percentages satisfied at consistent vertical heights."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The plot has only dots and connecting lines."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Percent labels are on levels at the two dates."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The customer survey plot has no IBCS scenario notation."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative percentages are printed."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The survey exhibit uses no IBCS reporting notation."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark and slate percents are clear against white."
@@ -649,14 +369,6 @@
         "answer": "n/a",
         "evidence": "The chart uses slope lines without bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "AirDesign supplies the illustrative survey."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit states a general customer survey finding."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The black and slate names are distinct on white."
@@ -669,49 +381,17 @@
         "answer": "yes",
         "evidence": "App crosses Branch and finishes seven points higher, 81% versus 74%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS designation appears on the survey chart."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names customer satisfaction percent by channel for 2023 and 2025."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a slope chart."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header reports a survey result without IBCS notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and slate subtitle stand on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The survey source is AirDesign."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source names the illustrative channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The source dataset is illustrative company survey data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "There is no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "This standalone survey has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -743,30 +423,6 @@
         "answer": "yes",
         "evidence": "The years share the vertical scale for satisfaction percentages."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The printed values are observed percentages at endpoints."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "A customer survey is shown without IBCS notation."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Endpoint percentages are all positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit presents survey results without IBCS reporting conventions."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Navy and slate percentages stand out on pale blue."
@@ -791,14 +447,6 @@
         "answer": "n/a",
         "evidence": "Categories attach to dots without bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit cites an illustrative company survey."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart is a general-audience channel comparison."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Navy and slate labels contrast with the pale blue field."
@@ -811,54 +459,479 @@
         "answer": "yes",
         "evidence": "The App line starts below Branch and finishes above it as claimed."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The survey has no ONS designation."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS designation on the AirDesign exhibit."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states the satisfied share by channel, in percent, for the two survey years."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The illustration compares survey values."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header gives a survey finding without IBCS reporting notation."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy headline and slate subtitle are clear against pale blue."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The slide attributes the exhibit to AirDesign."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The footer names the illustrative channel satisfaction survey."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "AirDesign supplies illustrative survey data."
-      },
-      "source-line-below": {
-        "answer": "n/a",
-        "evidence": "The chart carries no ONS designation."
-      },
-      "source-line-left-aligned": {
-        "answer": "n/a",
-        "evidence": "The standalone survey has no ONS designation."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate source text is readable on pale blue."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:e88897ac2cd22e548bf16460ea85c0e679a207f896f40bcb470d1373e4956efd",
+    "consulting": "sha256:6a2b2cd07c648e8c04844b92ec7b45fceafbb029d1ce338a632503044b050511",
+    "editorial": "sha256:6b42b27c3f16c0f2dfc0fd4834ae54f6cc734805072645b94a741fc7c7d85977",
+    "midnight": "sha256:b7ca33835dc916c9689e5d5afe5160ae39dec6aa0e4577f8a4f8eff7837d04a6",
+    "neutral": "sha256:7df35d3906960468e3fc4358fc1e675f577cfc9ad89cd3bec3bbbc2e726bf837",
+    "technical": "sha256:f741da6a9288ae660a0ea6bd5c34a95c1532e78d0b225d6613232b99e8c92ebb"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:e88897ac2cd22e548bf16460ea85c0e679a207f896f40bcb470d1373e4956efd",
+      "freshHash": "sha256:e88897ac2cd22e548bf16460ea85c0e679a207f896f40bcb470d1373e4956efd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6a2b2cd07c648e8c04844b92ec7b45fceafbb029d1ce338a632503044b050511",
+      "freshHash": "sha256:6a2b2cd07c648e8c04844b92ec7b45fceafbb029d1ce338a632503044b050511",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:6b42b27c3f16c0f2dfc0fd4834ae54f6cc734805072645b94a741fc7c7d85977",
+      "freshHash": "sha256:6b42b27c3f16c0f2dfc0fd4834ae54f6cc734805072645b94a741fc7c7d85977",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:b7ca33835dc916c9689e5d5afe5160ae39dec6aa0e4577f8a4f8eff7837d04a6",
+      "freshHash": "sha256:b7ca33835dc916c9689e5d5afe5160ae39dec6aa0e4577f8a4f8eff7837d04a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:7df35d3906960468e3fc4358fc1e675f577cfc9ad89cd3bec3bbbc2e726bf837",
+      "freshHash": "sha256:7df35d3906960468e3fc4358fc1e675f577cfc9ad89cd3bec3bbbc2e726bf837",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:f741da6a9288ae660a0ea6bd5c34a95c1532e78d0b225d6613232b99e8c92ebb",
+      "freshHash": "sha256:f741da6a9288ae660a0ea6bd5c34a95c1532e78d0b225d6613232b99e8c92ebb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:ea6af7bd4ce7e73fdec472759da706677db2259f178ecb12684ff837e481fa69",
+      "checklist": "sha256:7f5eb31bba11944ba3a2b22decb5e887dbd1b887a611e6be5c06a006e9206b31",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars are drawn."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns are drawn."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The printed percents are endpoint levels."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The slope plot is an illustrative survey exhibit."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All printed percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The survey plot has no IBCS reporting notation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The data are attributed to an illustrative company survey."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The heading presents a general customer survey result."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The survey chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The company survey has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The display is a chart of survey results."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports customer satisfaction without an IBCS scenario."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit identifies an AirDesign survey."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The survey is illustrative AirDesign data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone survey chart carries no ONS designation."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give actual percentages at dots."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The survey slope plot has no IBCS notation."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No endpoint is negative."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart reports a survey without IBCS conventions."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The source is an AirDesign survey."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart states a plain-language satisfaction finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit carries no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The company survey chart carries no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit plots surveys by year."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header names a customer survey finding without IBCS notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The cited exhibit is a company survey."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The footer identifies illustrative company data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The survey slide has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The chart is presented without an ONS designation."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The graph has no bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Values are attached to dots."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Endpoint percents label levels rather than variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The slope chart reports a survey without IBCS notation."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All displayed numbers are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is a customer survey without IBCS reporting notation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The statistics are from an illustrative company survey."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit reports a general customer survey finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart carries no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS designation appears on the company chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit depicts satisfaction survey results."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline describes survey responses without IBCS reporting notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The credited survey belongs to AirDesign."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The data are illustrative company survey results."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The display has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone survey carries no ONS designation."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The endpoint labels show levels rather than change values."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart is a customer survey comparison without IBCS conventions."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All endpoint percentages are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The survey is shown without IBCS reporting notation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The data come from an illustrative company survey."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The plot expresses a general satisfaction finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart carries no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "This company survey has no ONS designation."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The figure charts a statistical comparison."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header reports customer satisfaction without IBCS conventions."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The attribution identifies an AirDesign survey."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source is an illustrative company survey."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone chart has no ONS designation."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The plot has only dots and connecting lines."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Percent labels are on levels at the two dates."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The customer survey plot has no IBCS scenario notation."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative percentages are printed."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The survey exhibit uses no IBCS reporting notation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "AirDesign supplies the illustrative survey."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit states a general customer survey finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS designation appears on the survey chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a slope chart."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header reports a survey result without IBCS notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The survey source is AirDesign."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The source dataset is illustrative company survey data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "There is no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "This standalone survey has no ONS designation."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The printed values are observed percentages at endpoints."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "A customer survey is shown without IBCS notation."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Endpoint percentages are all positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit presents survey results without IBCS reporting conventions."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit cites an illustrative company survey."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart is a general-audience channel comparison."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The survey has no ONS designation."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS designation on the AirDesign exhibit."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The illustration compares survey values."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header gives a survey finding without IBCS reporting notation."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The slide attributes the exhibit to AirDesign."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "AirDesign supplies illustrative survey data."
+          },
+          "source-line-below": {
+            "answer": "n/a",
+            "evidence": "The chart carries no ONS designation."
+          },
+          "source-line-left-aligned": {
+            "answer": "n/a",
+            "evidence": "The standalone survey has no ONS designation."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "box-plot",
   "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
-  "checklist": "sha256:49d0f1bbbd207eab5069048b4a8183c5378f5e154d2ee72df1d59fe94b93fc7c",
+  "checklist": "sha256:635a13d54fc48a7e5248a246b108737f6d53ed2957f161032008f7128d214a0a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,14 +49,6 @@
         "answer": "n/a",
         "evidence": "Boxes are vertical; no labels beside horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark category names and slate axis numbers on white pass."
@@ -69,49 +61,17 @@
         "answer": "yes",
         "evidence": "Laser box and whiskers are visibly the narrowest."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with subject 'Laser weld cycle times'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, process, Dayton plant, April to June 2025, seconds."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Dayton plant, weld cycle time in seconds, April to June 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, slate subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names 'Dayton weld cycle-time summaries, April-June 2025'."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Sits below the chart and its reading note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -159,14 +119,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, grey axis numbers on white pass."
@@ -179,49 +131,17 @@
         "answer": "yes",
         "evidence": "Laser spread is narrowest."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Laser weld cycle times'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Dayton plant, seconds, April to June 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -269,14 +189,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, warm grey axis numbers on cream pass."
@@ -289,49 +201,17 @@
         "answer": "yes",
         "evidence": "Laser spread is narrowest."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Laser weld cycle times'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Dayton plant, seconds, April to June 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -379,14 +259,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names, light grey axis numbers on navy pass."
@@ -399,49 +271,17 @@
         "answer": "yes",
         "evidence": "Laser spread is narrowest."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Laser weld cycle times'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Dayton plant, seconds, April to June 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title, light grey-blue subtitle on navy pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -489,14 +329,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, grey axis numbers on white pass."
@@ -509,49 +341,17 @@
         "answer": "yes",
         "evidence": "Laser spread is narrowest."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Laser weld cycle times'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Dayton plant, seconds, April to June 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -599,14 +399,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, slate axis numbers on near-white pass."
@@ -619,54 +411,335 @@
         "answer": "yes",
         "evidence": "Laser spread is narrowest."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "7 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Laser weld cycle times'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives measure, process, plant, dates, seconds."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Dayton plant, seconds, April to June 2025."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, slate subtitle on near-white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line at bottom."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Dayton weld cycle-time summaries."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Below chart and note."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white passes."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+    "consulting": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+    "editorial": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+    "midnight": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+    "neutral": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+    "technical": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+      "freshHash": "sha256:1a16095c07e2e4490f5da353662077d0f7198795ed21c01cb108c374aab71562",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+      "freshHash": "sha256:9996013a23691197ab014b2fb8685256e4733ee315778090a4a670e9091c8699",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f0ab1a1bca159c45739880883f04534595282e1421a34a33a386edcfbb295229",
+      "freshHash": "sha256:9c7c9dbb90475e76996dcc99476ded1e5f3b29089255008fd4c5f24b5cc79a09",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "midnight": {
+      "judgedHash": "sha256:b875662f71d395a7627478cb7d27b87b9af7a508fc4b0df9a603504b98c0ad1d",
+      "freshHash": "sha256:c76f7da99c2d8964a18061be00a70ad4d62927dcc8126edf7efbf41501ad46e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:77054049f4ae5d7466beb062480682cca2e0e4130154cecf9cbe455c9f8fb968",
+      "freshHash": "sha256:0ebc2a217246e183da528ee278879ed9a023c583827703f617d3adf114b04722",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8",
+      "freshHash": "sha256:f0f6da46c9ab747613a090ffa90bdf04aa4f58c26dafb7990a9e5ae076fe15a8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:299c2435fa6ba5d573bc499c4e3442b18ddc8e0c46f20c7b47b876d17e740d95",
+      "checklist": "sha256:49d0f1bbbd207eab5069048b4a8183c5378f5e154d2ee72df1d59fe94b93fc7c",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with subject 'Laser weld cycle times'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Dayton plant, weld cycle time in seconds, April to June 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Sits below the chart and its reading note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Laser weld cycle times'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Dayton plant, seconds, April to June 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Laser weld cycle times'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Dayton plant, seconds, April to June 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Laser weld cycle times'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Dayton plant, seconds, April to June 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Laser weld cycle times'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Dayton plant, seconds, April to June 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "7 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Laser weld cycle times'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Dayton plant, seconds, April to June 2025."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line at bottom."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Below chart and note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120."
+          }
+        }
+      }
+    }
+  ]
 }

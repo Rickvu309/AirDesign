@@ -1,7 +1,7 @@
 {
   "block": "kpi-with-trend",
   "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
-  "checklist": "sha256:3b8efa2c4a3a7e43acb91ad6d61c9669fbb03e9b61e909df36a83de5ca23d55d",
+  "checklist": "sha256:adc8287b1826df89ded012f556ade3982a734ad1ac2eb51f1b333982b22ec305",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,21 +49,9 @@
         "answer": "yes",
         "evidence": "The title matches the sole above-target ending dot, the closing Asia-Pacific gap, and Europe’s flat history."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 14 words as displayed, counting Asia-Pacific as one."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first clause immediately says that only North America delivers on target."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names the percentage of orders delivered on the promised day, the regional breakdown, and Q1 2023 to Q2 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a regional delivery time-series exhibit with no architecture diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -92,14 +80,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "Only lines and dots encode the series, with no horizontal bar labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The three regional category names use sans serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The region names are written out, and the endpoint labels use the same quarter notation as the subtitle."
       },
       "label-contrast": {
         "answer": "yes",
@@ -147,21 +127,9 @@
         "answer": "yes",
         "evidence": "The headline identifies the region that meets target and distinguishes the improving right plot from the level middle plot."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains 14 words with the hyphenated geographic name counted once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause gives the main North America target result."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies promised-day deliveries in percent, by region, from Q1 2023 to Q2 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Three regional time histories appear instead of a system or component diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -190,14 +158,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The data marks are blue paths and endpoints, with no labeled horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The panel labels are sans serif even though the headline numbers are serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No region label is abbreviated, and the quarter notation repeats from the subtitle."
       },
       "label-contrast": {
         "answer": "yes",
@@ -245,21 +205,9 @@
         "answer": "yes",
         "evidence": "The headline’s target claim and distinction between the two lagging regions agree with the three paths."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The finding fits in 14 words with Asia-Pacific treated as one word."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Only North America delivers on target is the first clause, ahead of the secondary regional findings."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies what is counted, gives the percent unit, and says by region and Q1 2023 to Q2 2025."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows three operational time series with no software architecture elements."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -288,14 +236,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The rust series are lines, with no horizontal bar categories."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The three region headings use sans serif type distinct from the serif figures."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The labels keep the full regional names and reuse the subtitle’s quarter notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -343,21 +283,9 @@
         "answer": "yes",
         "evidence": "North America’s dot alone clears the rule, Asia-Pacific moves toward it, and Europe stays nearly flat, as the headline states."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The white headline reads in 14 words when Asia-Pacific counts as one."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads directly with the sole region delivering on target."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives the promised-day delivery measure, geographic split, quarterly span, and percent unit."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure is a regional delivery chart with no architecture diagram scope to specify."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -386,14 +314,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are three line charts and no category labels beside bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The white geographic labels above the numbers are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The location names stay unabbreviated and the dates repeat the subtitle’s Q notation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -441,21 +361,9 @@
         "answer": "yes",
         "evidence": "The title states that North America reaches the target, Asia-Pacific closes the gap, and Europe does not, matching the plots."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The single-line headline contains 14 words with the compound region name counted once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with the North America finding before explaining the other two regions."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states the measure, percent unit, regional coverage, and quarter endpoints."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The displayed content consists of promised-day delivery metrics and trends, with no C4 diagram."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -484,14 +392,6 @@
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The plots use line paths with no bar category labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The regional headings are in a sans serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The location labels spell out the names and the quarter abbreviation is already visible in the subtitle."
       },
       "label-contrast": {
         "answer": "yes",
@@ -539,21 +439,9 @@
         "answer": "yes",
         "evidence": "The lead clause matches the sole series above target, and the remaining clauses match the rising Asia-Pacific path and nearly level European path."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The displayed headline totals 14 words, counting Asia-Pacific once."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Only North America delivers on target opens the exhibit title."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle describes orders delivered on the promised day in percent by region, with the full start and end quarters."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The plotted subject is delivery performance, so the C4 diagram title rule does not apply."
       },
       "header-financial-subject": {
         "answer": "yes",
@@ -583,18 +471,203 @@
         "answer": "yes",
         "evidence": "The chart has time-series lines and no labeled horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Each bold geographic label uses sans serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The geography is spelled out and the period labels reuse the subtitle’s notation."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The labels use navy and dark slate against the light field, with the green and red deltas set in bold."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+    "consulting": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+    "editorial": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+    "midnight": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+    "neutral": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+    "technical": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+      "freshHash": "sha256:2ab3b1c36e2c2505eceb0f8a962715677919561bc08344d77086b934bf59957b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+      "freshHash": "sha256:461fc6267e7b6fa5c3448304ee2b730d529b78baf6891844cdfad8f86a001542",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1d6caf0793e1a05d29b3925d0dc5837292c3c7f222de75f2a3e40635d2ccc14f",
+      "freshHash": "sha256:c42a425f72fcaae5ea2cd8a90f0f23d5f0128d4a014530533945b9d64021dac6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:ab73089d34cfb38e03e355eaffeb849521c236b9225f967d4339bf8253573fed",
+      "freshHash": "sha256:36c5f35f92c55b57eb0aea931d461188774bc4662dea61b1a4da17a9746b3657",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:240875d633e415f13f81e090311d35dc587142ec33516742a08c4d3a7632cde5",
+      "freshHash": "sha256:0ab045a046bdb46290dcf6201589eb64a2f1aa1c128a316ac36a1e82486147a7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:90b564d5a8d9135cc9b810112035883af98fad94dce120b220b0972aa9b426ce",
+      "freshHash": "sha256:66d7bd90332b5e57d5709a6a7ee3f7519a722475a7c2e4e1cff3aad800fc9649",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5232d243d01646c3b1c57a46c530dce53982a5f60285a60aae0986a302805f5b",
+      "checklist": "sha256:3b8efa2c4a3a7e43acb91ad6d61c9669fbb03e9b61e909df36a83de5ca23d55d",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is 14 words as displayed, counting Asia-Pacific as one."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first clause immediately says that only North America delivers on target."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is a regional delivery time-series exhibit with no architecture diagram."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The three regional category names use sans serif lettering."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The region names are written out, and the endpoint labels use the same quarter notation as the subtitle."
+          }
+        },
+        "consulting": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline contains 14 words with the hyphenated geographic name counted once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening clause gives the main North America target result."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Three regional time histories appear instead of a system or component diagram."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The panel labels are sans serif even though the headline numbers are serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No region label is abbreviated, and the quarter notation repeats from the subtitle."
+          }
+        },
+        "editorial": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The finding fits in 14 words with Asia-Pacific treated as one word."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Only North America delivers on target is the first clause, ahead of the secondary regional findings."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit shows three operational time series with no software architecture elements."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The three region headings use sans serif type distinct from the serif figures."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels keep the full regional names and reuse the subtitle’s quarter notation."
+          }
+        },
+        "midnight": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The white headline reads in 14 words when Asia-Pacific counts as one."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline leads directly with the sole region delivering on target."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The figure is a regional delivery chart with no architecture diagram scope to specify."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The white geographic labels above the numbers are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The location names stay unabbreviated and the dates repeat the subtitle’s Q notation."
+          }
+        },
+        "neutral": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The single-line headline contains 14 words with the compound region name counted once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with the North America finding before explaining the other two regions."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The displayed content consists of promised-day delivery metrics and trends, with no C4 diagram."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The regional headings are in a sans serif typeface."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The location labels spell out the names and the quarter abbreviation is already visible in the subtitle."
+          }
+        },
+        "technical": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The displayed headline totals 14 words, counting Asia-Pacific once."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Only North America delivers on target opens the exhibit title."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The plotted subject is delivery performance, so the C4 diagram title rule does not apply."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Each bold geographic label uses sans serif lettering."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The geography is spelled out and the period labels reuse the subtitle’s notation."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "history-timeline",
   "definition": "sha256:8e932bef6abd6df01fbfa1faae848fe944576c075e495b827468d2473d2c6517",
-  "checklist": "sha256:3dd1749e72cf608c692ad72db4f298901658f41cfbad351de43f26b99decc0ed",
+  "checklist": "sha256:3e6d8d920aec679ad94994e7566522936394ce88d2135838c16dfaa4b048feaf",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -45,57 +45,13 @@
         "answer": "yes",
         "evidence": "Plain wording such as 'Store count reaches 40' matches the 'Swedish stores open' heading."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All timeline labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name on this timeline is long enough to need shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars with side labels in a timeline."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "This is not a UK government chart; the sans-serif type would comply anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure and no invented abbreviation appear in the labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings and the muted blue-grey subtitles are both legible on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a history timeline rather than a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No general-audience finding chart with a headline is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so the 15-word headline rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so front-loading does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle giving measure, geography and period appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so a type-and-scope title is not required."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so unit, measure and period in a title do not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -139,57 +95,13 @@
         "answer": "yes",
         "evidence": "Headings and sublines use the same plain terms, e.g. 'Home delivery starts in 20 cities' with its online-share line."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All timeline text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There is no long category name requiring shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars and side labels are present in this timeline."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans serif in any case."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviation is invented and the slide is not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text and grey sublines on the white background are legible."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A timeline is not a statistical chart, so it does not require a chart title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no finding-led chart headline whose claim must match an exhibit."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so the word limit does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so front-loading is not relevant."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle with measure, geography and period is shown."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so no type-and-scope title is required."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the financial-subject title rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -233,57 +145,13 @@
         "answer": "yes",
         "evidence": "Plain wording in the sublines, like 'Store count reaches 40', matches the Swedish stores heading."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings, sublines and years are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is sufficiently long to need shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no bar labels to align on this timeline."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the sans-serif face applies regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No technical figure or invented abbreviation is present."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings and brown-grey sublines read clearly on the cream background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a timeline diagram, not a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No general-audience finding chart or headline appears here."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so the 15-word headline limit does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so front-loading is not in question."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle identifying measure, geography and period."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so a diagram-type-and-scope title is not needed."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so unit, measure and period in the title do not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -327,57 +195,13 @@
         "answer": "yes",
         "evidence": "Sublines such as 'Members reach 1.2 million' use plain terms matching the Loyalty app heading."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text on the dark timeline is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is long enough to need shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "This timeline has no horizontal bars or side labels."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is invented and this is not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White headings and light blue-grey sublines stand out against the dark navy background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A history timeline is not a statistical chart, so an identifiable chart title is not needed."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no finding-led headline chart to judge here."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so the 15-word headline rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so front-loading is not relevant."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle with measure, geography and period is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so a type-and-scope title is not required."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the unit-measure-period title rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -421,57 +245,13 @@
         "answer": "yes",
         "evidence": "Headings and sublines use consistent plain language, e.g. 'Swedish stores open' with 'Store count reaches 40'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are written horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name needs shortening on this slide."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars with side labels in the timeline."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the sans-serif type would satisfy the rule."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviation appears and the slide is not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings and grey-blue sublines are legible on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a timeline rather than a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No general-audience finding chart headline is present."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so the 15-word headline limit does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so front-loading is not relevant."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle with measure, place and period is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so a diagram-type-and-scope title is not required."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the unit, measure and period title rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -515,62 +295,355 @@
         "answer": "yes",
         "evidence": "Plain wording such as 'Online orders launch' matches 'Online share reaches 6%' beneath it."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and dates are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category name is long enough to need shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The timeline contains no side-labelled horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the sans-serif labels comply anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviation is introduced in any label."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark headings and blue-grey sublines are legible on the near-white background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "This is a history timeline, not a statistical chart, so no chart title is required."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "There is no finding-led chart headline that should state a visible result."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so the 15-word headline rule does not apply."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS-style, so front-loading does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle identifying measure, geography and period is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so a type-and-scope title is not needed."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit, so the reporting-unit, measure and period title rule does not apply."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Headings, years and sublines are dark enough on white to meet AA."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:698e35c524b70d43c450eff79abf6eca3f83eaa4e66e932d3c3680fb5abc8a54",
+    "consulting": "sha256:9a7227ae0cb23a404851be34bfbf939ecad92079921ebd10f8acbe553414b015",
+    "editorial": "sha256:3e583703cc86b81b3234c0d6c9a8c3eae3534feb61b65cd99585ef442ea579a6",
+    "midnight": "sha256:d5fdf1c41c60a69c1b0a4c9da9b09651565c0675a6d266e565af0bc019579d43",
+    "neutral": "sha256:3f66fa98fe88e7c9fbdea389c0f030c651061813515555a3674515a31f11738f",
+    "technical": "sha256:d0ff19c1a07c163b656199982aab55c361fd163f549fcea7e9cf705484627f18"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:698e35c524b70d43c450eff79abf6eca3f83eaa4e66e932d3c3680fb5abc8a54",
+      "freshHash": "sha256:698e35c524b70d43c450eff79abf6eca3f83eaa4e66e932d3c3680fb5abc8a54",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:30e3d514330860d0015146f6c46d1e9c629b0e3ea0ca9d06f1e65fa10fc5c6af",
+      "freshHash": "sha256:9a7227ae0cb23a404851be34bfbf939ecad92079921ebd10f8acbe553414b015",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "editorial": {
+      "judgedHash": "sha256:0f819849187cb0b7bc1da54b630018456069982f70eb45b10805a6018ea2fc88",
+      "freshHash": "sha256:3e583703cc86b81b3234c0d6c9a8c3eae3534feb61b65cd99585ef442ea579a6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:35f7c17008cd8eaf24f082f650f3e4f645987dd190c303db4b0c0bf9aa55d563",
+      "freshHash": "sha256:d5fdf1c41c60a69c1b0a4c9da9b09651565c0675a6d266e565af0bc019579d43",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:1b8bd76f671a2639beab0865d86335e828526bbbfd1a5f87195f691654cb248d",
+      "freshHash": "sha256:3f66fa98fe88e7c9fbdea389c0f030c651061813515555a3674515a31f11738f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:d7de6d1b26cdcd8ef2b7aa1787e62cc376f5f4c266141ddc388ccf6a52e69de1",
+      "freshHash": "sha256:d0ff19c1a07c163b656199982aab55c361fd163f549fcea7e9cf705484627f18",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8e932bef6abd6df01fbfa1faae848fe944576c075e495b827468d2473d2c6517",
+      "checklist": "sha256:3dd1749e72cf608c692ad72db4f298901658f41cfbad351de43f26b99decc0ed",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All timeline labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category name on this timeline is long enough to need shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "This is not a UK government chart; the sans-serif type would comply anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure and no invented abbreviation appear in the labels."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a history timeline rather than a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No general-audience finding chart with a headline is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so the 15-word headline rule does not apply."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so front-loading does not apply."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle giving measure, geography and period appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so a type-and-scope title is not required."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so unit, measure and period in a title do not apply."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All timeline text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There is no long category name requiring shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are sans serif in any case."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviation is invented and the slide is not a technical figure."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A timeline is not a statistical chart, so it does not require a chart title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no finding-led chart headline whose claim must match an exhibit."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so the word limit does not apply."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so front-loading is not relevant."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle with measure, geography and period is shown."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so no type-and-scope title is required."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the financial-subject title rule does not apply."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings, sublines and years are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category name is sufficiently long to need shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the sans-serif face applies regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No technical figure or invented abbreviation is present."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a timeline diagram, not a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No general-audience finding chart or headline appears here."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so the 15-word headline limit does not apply."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so front-loading is not in question."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle identifying measure, geography and period."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so a diagram-type-and-scope title is not needed."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so unit, measure and period in the title do not apply."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text on the dark timeline is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category name is long enough to need shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is invented and this is not a technical figure."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A history timeline is not a statistical chart, so an identifiable chart title is not needed."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no finding-led headline chart to judge here."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so the 15-word headline rule does not apply."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so front-loading is not relevant."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle with measure, geography and period is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so a type-and-scope title is not required."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the unit-measure-period title rule does not apply."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are written horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category name needs shortening on this slide."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the sans-serif type would satisfy the rule."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviation appears and the slide is not a technical figure."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a timeline rather than a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No general-audience finding chart headline is present."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so the 15-word headline limit does not apply."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so front-loading is not relevant."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle with measure, place and period is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so a diagram-type-and-scope title is not required."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the unit, measure and period title rule does not apply."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and dates are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category name is long enough to need shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the sans-serif labels comply anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviation is introduced in any label."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "This is a history timeline, not a statistical chart, so no chart title is required."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "There is no finding-led chart headline that should state a visible result."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so the 15-word headline rule does not apply."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS-style, so front-loading does not apply."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle identifying measure, geography and period is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so a type-and-scope title is not needed."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit, so the reporting-unit, measure and period title rule does not apply."
+          }
+        }
+      }
+    }
+  ]
 }

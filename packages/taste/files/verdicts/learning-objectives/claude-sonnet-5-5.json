@@ -1,7 +1,7 @@
 {
   "block": "learning-objectives",
   "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
-  "checklist": "sha256:3a87cb0b075c1d109066018bc854a2c303cca2cca164fec61155dd1237f1ac69",
+  "checklist": "sha256:6d428aed7333c94ac9fd60e50653cd68f612fe97b3ada8c8e2ba890c9818bf9f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "Find duplicates, calculate net sales, explain variance are three different outcomes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart on the slide; the bold heading serves as the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart, so the rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the heading is 12 words anyway."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; the heading leads with the time frame and learner."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle and no statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram on the slide."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit on the slide."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark slate heading on white, clearly above 4.5:1."
@@ -80,10 +52,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading 'will be able to' leads into the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is a single short phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -123,34 +91,6 @@
         "answer": "yes",
         "evidence": "Three different tasks, none restating another."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; the serif heading is an identifiable title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; heading is 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS chart; heading front-loads the deadline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram present."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit present."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy heading on white, very high contrast."
@@ -170,10 +110,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading introduces the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is one short line."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -213,34 +149,6 @@
         "answer": "yes",
         "evidence": "Detect duplicates, compute net sales, explain variance are separate."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; serif heading on cream gives a clear title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart; not applicable."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS; heading is 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS; the heading opens with the key frame."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle, no statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark brown-black heading on cream, high contrast."
@@ -260,10 +168,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading leads into the bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One short phrase per item."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -303,34 +207,6 @@
         "answer": "yes",
         "evidence": "Three non-overlapping objectives."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; bold white heading is the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS; heading is 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS; heading front-loads the deadline and learner."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White heading on dark navy, far above 4.5:1."
@@ -350,10 +226,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading introduces the items."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is a single short phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -393,34 +265,6 @@
         "answer": "yes",
         "evidence": "Each bullet is a different skill."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; bold heading clearly titles the slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS; heading is 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS; key frame is first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black heading on white."
@@ -440,10 +284,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Heading leads into the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "One short line each."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -483,34 +323,6 @@
         "answer": "yes",
         "evidence": "Three different outcomes, none repeated."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "No chart; the bold heading is the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not ONS; heading is 12 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not ONS; heading front-loads the deadline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical chart."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy heading on near-white background."
@@ -531,10 +343,6 @@
         "answer": "yes",
         "evidence": "Heading introduces the list."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each item is one short phrase."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation or conjunction."
@@ -548,5 +356,270 @@
         "evidence": "Dark slate text on near-white, clearly above 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3b8269d929714cd48afaf64e7a7b40813e947822073803b5c251a26497fde9dd",
+    "consulting": "sha256:1a5affbf064231bcc87e2ef796fa2f06b076863099bfadf0cd3c8334cd8d9f14",
+    "editorial": "sha256:5ca3ba72d6ce045a53cdfde5087ff2723bb48e80d57d69314f600980de6beab0",
+    "midnight": "sha256:c22d155cbc8d27e05dd23eaba08ab2e9ebf81b40fe7bd22f805cf25b4c472644",
+    "neutral": "sha256:c829a80eeca64f53dae303519502af79b4cf166948c806c41f150f32d36d55fa",
+    "technical": "sha256:d5b550c63bb579c4d1f4dbff1be62538463a0660c2e18c4eef262ade4303691c"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3b8269d929714cd48afaf64e7a7b40813e947822073803b5c251a26497fde9dd",
+      "freshHash": "sha256:3b8269d929714cd48afaf64e7a7b40813e947822073803b5c251a26497fde9dd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:1a5affbf064231bcc87e2ef796fa2f06b076863099bfadf0cd3c8334cd8d9f14",
+      "freshHash": "sha256:1a5affbf064231bcc87e2ef796fa2f06b076863099bfadf0cd3c8334cd8d9f14",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:5ca3ba72d6ce045a53cdfde5087ff2723bb48e80d57d69314f600980de6beab0",
+      "freshHash": "sha256:5ca3ba72d6ce045a53cdfde5087ff2723bb48e80d57d69314f600980de6beab0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:c22d155cbc8d27e05dd23eaba08ab2e9ebf81b40fe7bd22f805cf25b4c472644",
+      "freshHash": "sha256:c22d155cbc8d27e05dd23eaba08ab2e9ebf81b40fe7bd22f805cf25b4c472644",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:c829a80eeca64f53dae303519502af79b4cf166948c806c41f150f32d36d55fa",
+      "freshHash": "sha256:c829a80eeca64f53dae303519502af79b4cf166948c806c41f150f32d36d55fa",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:d5b550c63bb579c4d1f4dbff1be62538463a0660c2e18c4eef262ade4303691c",
+      "freshHash": "sha256:d5b550c63bb579c4d1f4dbff1be62538463a0660c2e18c4eef262ade4303691c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4ce3b413c71cf8d5147bdfaf37001cb6d84de899019ff4d56a6cb46a25790162",
+      "checklist": "sha256:3a87cb0b075c1d109066018bc854a2c303cca2cca164fec61155dd1237f1ac69",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart on the slide; the bold heading serves as the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart, so the rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the heading is 12 words anyway."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; the heading leads with the time frame and learner."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle and no statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram on the slide."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit on the slide."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is a single short phrase."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; the serif heading is an identifiable title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart; rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; heading is 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS chart; heading front-loads the deadline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram present."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit present."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is one short line."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; serif heading on cream gives a clear title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart; not applicable."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS; heading is 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS; the heading opens with the key frame."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle, no statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "One short phrase per item."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; bold white heading is the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS; heading is 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS; heading front-loads the deadline and learner."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is a single short phrase."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; bold heading clearly titles the slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS; heading is 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS; key frame is first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "One short line each."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "No chart; the bold heading is the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not ONS; heading is 12 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not ONS; heading front-loads the deadline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical chart."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each item is one short phrase."
+          }
+        }
+      }
+    }
+  ]
 }

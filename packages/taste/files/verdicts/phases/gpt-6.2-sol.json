@@ -1,7 +1,7 @@
 {
   "block": "phases",
   "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
-  "checklist": "sha256:7f83ddf5ec3dd84410445028b2dc87835484f07ca0027666b0dc9ba825d7fe3b",
+  "checklist": "sha256:6a18d9c4f065d1f5e65747e759d2210564582e26c8f16914a583adc61f20fa58",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,38 +33,6 @@
         "answer": "yes",
         "evidence": "Each phase name has its quarter range immediately below it in the same column."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each name sits within its own chevron and the status and date sit above the corresponding activity list."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The Germany heading and board activity both use “Germany,” and the two opening phases describe the work in terms of stores."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All three phase titles and the status and quarter labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest phase name, “Pilot in the Nordics,” fits comfortably on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The slide uses chevrons as headings and contains no horizontal bars with category labels beside them."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The phase names use sans-serif lettering in a retail rollout timeline."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The retail timeline uses full market names and conventional quarter notation in its labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The phase titles measure at least 6.38:1 against their fills and the status and date text measures 6.37:1 against white."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Every activity starts with an imperative verb, including “Open,” “Read,” “Write,” “Sign,” “Price,” “Take” and “Hire.”"
@@ -80,10 +48,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "A named chevron and its status and date line introduce each three-item list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each entry is a single instruction, such as “Read margin and visits monthly.”"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -123,38 +87,6 @@
         "answer": "yes",
         "evidence": "The three quarter or quarter-range labels sit directly below their matching phase chevrons."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "“Now · Q3 2027” is grouped with the central Benelux arrow and its list, and the other two status labels use the same placement."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "“Enter Germany” and the activity about the Germany decision name the same market in the same terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The chevron titles and the lines beginning “Done,” “Now” and “Later” are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All market phase labels fit on a single line using full place names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The names are inside process chevrons, and there are no labels beside horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category-like headings are sans serif, as seen in “Open in Benelux.”"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The chevrons spell out the market names, and the dates use ordinary quarter markers such as Q3."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The lowest measured title contrast is 5.69:1 on the vivid blue chevron, and the status and date text measures 5.83:1 on white."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The centre list uses “Sign,” “Price” and “Open,” and the outer lists follow the same imperative structure."
@@ -170,10 +102,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The Benelux activities appear after the Benelux title and its “Now · Q3 2027” line, as do the other lists after their own phase labels."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each numbered line contains a single instruction, including “Price the first ten leases.”"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -213,38 +141,6 @@
         "answer": "yes",
         "evidence": "The date range Q4 2027–Q2 2028 appears directly below “Enter Germany,” with the other dates paired with their own headings in the same way."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each market name is enclosed by its own chevron and each date line is aligned with its own list."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The right-hand phase name and its first activity both call the market “Germany.”"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The white title on rust and the dark titles on the lighter arrows all sit on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "“Pilot in the Nordics” fits the left chevron with room to spare."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The coloured shapes are process arrows with internal titles, and no category labels sit beside horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The cream and rust timeline uses sans-serif phase titles."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The figure shows a retail expansion plan with spelled-out phase labels and familiar quarter notation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The white title on rust measures 5.31:1, the other titles measure higher, and the status and date text measures 5.98:1 on cream."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The instructions use parallel verb-led phrasing, including “Take the Germany decision,” “Hire 120 roles” and “Open the first 30 stores.”"
@@ -260,10 +156,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The title and status line at the head of each column establish the phase before the activity lines."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each numbered entry contains one instruction, including the line about writing the playbook with store teams."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -303,38 +195,6 @@
         "answer": "yes",
         "evidence": "The timing line immediately below each chevron gives the corresponding phase's quarter or quarter range."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The titles sit inside their chevrons and the three date and status lines are aligned with the activity columns they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The chart and activity text use the same name for Germany, and the headings describe the Nordics and Benelux work in ordinary action words."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The bright titles on the outer chevrons and the dark centre title all read horizontally, as do the dates."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Each category uses a short, unbroken title with its market name intact."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The three labels sit within process chevrons and no bar categories appear."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The phase names are rendered in sans-serif type on the three arrows."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The market headings use full names and the date lines use familiar Q notation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The lowest measured title contrast is 6.68:1 on the bright blue arrow, and the muted date and status text measures 7.35:1 on navy."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The entries are all imperative phrases, including “Open 40 stores,” “Read margin and visits” and “Write the playbook.”"
@@ -350,10 +210,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each list follows its named chevron and a status and date line, such as “Later · Q4 2027–Q2 2028.”"
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "The lines each give one instruction, such as “Hire 120 roles in two hubs.”"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -393,38 +249,6 @@
         "answer": "yes",
         "evidence": "The three timing lines sit immediately beneath the chevrons they date, including Q3 2027 beneath Benelux."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each arrow contains one phase title, and the aligned status line directly underneath refers to the same phase."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The Germany column uses “Germany” in both its heading and board-decision item."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All phase names and status lines are upright and run left to right on horizontal baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The labels are short enough to fit on one line, including the full “Pilot in the Nordics” title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Each phase title is inside an arrow, and the slide has no horizontal data bars with external labels."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The rendered phase labels use sans-serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The labels spell out the markets and use standard quarter notation for dates."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "All phase titles measure at least 5.90:1 on their fills, and the gray timing and status labels measure 5.96:1 on white."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "The three columns consistently use command phrases, such as “Sign the two staffing agencies” and “Price the first ten leases.”"
@@ -440,10 +264,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The activities follow their market phase headings and the Done, Now or Later date line."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each numbered entry fits in one instruction, for example “Open the first 30 stores.”"
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -483,38 +303,6 @@
         "answer": "yes",
         "evidence": "The phase name and its quarter or quarter range are stacked together before the activities in each column."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "“Enter Germany” appears inside the third chevron and the “Later” date directly below it heads the corresponding activities."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "“Germany” is spelled the same way in the phase title and the board-decision line."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The titles inside the arrows and the date lines underneath are all horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Every category label fits on one line and retains the full market name."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The phase labels are centred within arrows, with no side labels for horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The headings use sans-serif type across all three chevrons."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The phase labels use full place names, and the dates use conventional quarter notation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The titles measure at least 7.46:1 on their blue or pale fills, and the timing and status text measures 7.22:1 on the slide background."
-      },
       "list-item-parallel": {
         "answer": "yes",
         "evidence": "Every row begins with an action verb, such as “Write,” “Price” or “Hire,” followed by what to act on."
@@ -531,10 +319,6 @@
         "answer": "yes",
         "evidence": "The chevron name and its status and quarter line introduce each set of steps."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each entry states one action, including the line about taking the Germany decision to the board."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "All activity lines end on their final word or amount, such as “board,” “hubs” or “$14M.”"
@@ -548,5 +332,294 @@
         "evidence": "The dark activity text and numerals measure 15.91:1 against the pale slide background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+    "consulting": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+    "editorial": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+    "midnight": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+    "neutral": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+    "technical": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+      "freshHash": "sha256:16ed4f1967a2041cd8fb46880fb67e803baa21aac3e573ea1e87104595d5a94c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+      "freshHash": "sha256:711c40e90264c73c4df9585c319b804e530cb26fdce18a4f81bfb56262d499b5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c0cfbabfff8951d1f15c2a216111a8224cc98aa741f7e6ddb9042c46c32e0013",
+      "freshHash": "sha256:0b025dfabc2bfdc70c920e8e9c63bacbe3e6206a0bcff734fe45d50d74b2c4f0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:e4b2b08f02839df7aaf705ca75a67eebc5cef5a9ac2a8082e55bdba9b7fa888b",
+      "freshHash": "sha256:31bc4c173b6cc7618abc86d407ad278f9fd98d881bb1603c191d0f6fdfe364a7",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:b1853eef1b9878a1871ec0c100a9bd8e5cb16171b6df9c0127fbd4b4b9c16f63",
+      "freshHash": "sha256:d4e3eae3d22e8bb3c17d297a85b28133423333e25fea3651ab1234fc85855ca6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651",
+      "freshHash": "sha256:58f600f85ddbffb26a6ffaa4ce3d06ea120e7e90d4e9e2443e06fe4e8aa7d651",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a9063ac462bb4e21e63bb7bb5bb054ae8a8c3461ebb733c850752126830bdc1c",
+      "checklist": "sha256:7f83ddf5ec3dd84410445028b2dc87835484f07ca0027666b0dc9ba825d7fe3b",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name sits within its own chevron and the status and date sit above the corresponding activity list."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Germany heading and board activity both use “Germany,” and the two opening phases describe the work in terms of stores."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All three phase titles and the status and quarter labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest phase name, “Pilot in the Nordics,” fits comfortably on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The slide uses chevrons as headings and contains no horizontal bars with category labels beside them."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The phase names use sans-serif lettering in a retail rollout timeline."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The retail timeline uses full market names and conventional quarter notation in its labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The phase titles measure at least 6.38:1 against their fills and the status and date text measures 6.37:1 against white."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each entry is a single instruction, such as “Read margin and visits monthly.”"
+          }
+        },
+        "consulting": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "“Now · Q3 2027” is grouped with the central Benelux arrow and its list, and the other two status labels use the same placement."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "“Enter Germany” and the activity about the Germany decision name the same market in the same terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The chevron titles and the lines beginning “Done,” “Now” and “Later” are all horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All market phase labels fit on a single line using full place names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The names are inside process chevrons, and there are no labels beside horizontal data bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The category-like headings are sans serif, as seen in “Open in Benelux.”"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The chevrons spell out the market names, and the dates use ordinary quarter markers such as Q3."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The lowest measured title contrast is 5.69:1 on the vivid blue chevron, and the status and date text measures 5.83:1 on white."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each numbered line contains a single instruction, including “Price the first ten leases.”"
+          }
+        },
+        "editorial": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each market name is enclosed by its own chevron and each date line is aligned with its own list."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The right-hand phase name and its first activity both call the market “Germany.”"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white title on rust and the dark titles on the lighter arrows all sit on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "“Pilot in the Nordics” fits the left chevron with room to spare."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The coloured shapes are process arrows with internal titles, and no category labels sit beside horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The cream and rust timeline uses sans-serif phase titles."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The figure shows a retail expansion plan with spelled-out phase labels and familiar quarter notation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The white title on rust measures 5.31:1, the other titles measure higher, and the status and date text measures 5.98:1 on cream."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each numbered entry contains one instruction, including the line about writing the playbook with store teams."
+          }
+        },
+        "midnight": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The titles sit inside their chevrons and the three date and status lines are aligned with the activity columns they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The chart and activity text use the same name for Germany, and the headings describe the Nordics and Benelux work in ordinary action words."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The bright titles on the outer chevrons and the dark centre title all read horizontally, as do the dates."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Each category uses a short, unbroken title with its market name intact."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The three labels sit within process chevrons and no bar categories appear."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The phase names are rendered in sans-serif type on the three arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The market headings use full names and the date lines use familiar Q notation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The lowest measured title contrast is 6.68:1 on the bright blue arrow, and the muted date and status text measures 7.35:1 on navy."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "The lines each give one instruction, such as “Hire 120 roles in two hubs.”"
+          }
+        },
+        "neutral": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each arrow contains one phase title, and the aligned status line directly underneath refers to the same phase."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Germany column uses “Germany” in both its heading and board-decision item."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All phase names and status lines are upright and run left to right on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The labels are short enough to fit on one line, including the full “Pilot in the Nordics” title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Each phase title is inside an arrow, and the slide has no horizontal data bars with external labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The rendered phase labels use sans-serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels spell out the markets and use standard quarter notation for dates."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "All phase titles measure at least 5.90:1 on their fills, and the gray timing and status labels measure 5.96:1 on white."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each numbered entry fits in one instruction, for example “Open the first 30 stores.”"
+          }
+        },
+        "technical": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "“Enter Germany” appears inside the third chevron and the “Later” date directly below it heads the corresponding activities."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "“Germany” is spelled the same way in the phase title and the board-decision line."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The titles inside the arrows and the date lines underneath are all horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Every category label fits on one line and retains the full market name."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The phase labels are centred within arrows, with no side labels for horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The headings use sans-serif type across all three chevrons."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The phase labels use full place names, and the dates use conventional quarter notation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The titles measure at least 7.46:1 on their blue or pale fills, and the timing and status text measures 7.22:1 on the slide background."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each entry states one action, including the line about taking the Germany decision to the board."
+          }
+        }
+      }
+    }
+  ]
 }

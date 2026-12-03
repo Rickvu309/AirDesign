@@ -1,7 +1,7 @@
 {
   "block": "swot",
   "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
-  "checklist": "sha256:a41187e4680160f6209c2458927703ddf86757b80df0fc37f288283f5f7d22a4",
+  "checklist": "sha256:e4ead369e6a36ae147a0b738b3400edd9c220df827cd5418ba34120bc629ed17",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -57,10 +57,6 @@
         "answer": "yes",
         "evidence": "Each list sits under a panel heading"
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every bullet is a fragment, at most one sentence"
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing semicolons, commas or conjunctions"
@@ -72,34 +68,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Dark slate text on white panel bodies"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Small blue heading line 'Westport Haulage, FY26' stands above the grid as its title"
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Analysis grid, not a finding-led statistical chart"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Heading is 3 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject name comes first, then the year"
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
       },
       "header-contrast": {
         "answer": "yes",
@@ -155,10 +123,6 @@
         "answer": "yes",
         "evidence": "Panel headings introduce each list"
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a fragment"
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation"
@@ -170,34 +134,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Small blue heading line above the grid acts as the title"
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Analysis grid, not finding-led"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "3 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first"
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
       },
       "header-contrast": {
         "answer": "yes",
@@ -253,10 +189,6 @@
         "answer": "yes",
         "evidence": "Panel headings introduce lists"
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a fragment"
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation"
@@ -268,34 +200,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on cream"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Small rust heading line above the grid acts as title"
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Analysis grid, not finding-led"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "3 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first"
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
       },
       "header-contrast": {
         "answer": "yes",
@@ -351,10 +255,6 @@
         "answer": "yes",
         "evidence": "Panel headings introduce lists"
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a fragment"
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation"
@@ -366,34 +266,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White text on near-black navy"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Small blue heading line above the grid acts as title"
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Analysis grid, not finding-led"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "3 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first"
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
       },
       "header-contrast": {
         "answer": "yes",
@@ -449,10 +321,6 @@
         "answer": "yes",
         "evidence": "Panel headings introduce lists"
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a fragment"
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation"
@@ -464,34 +332,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Near-black text on white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Small blue heading line above the grid acts as title"
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Analysis grid, not finding-led"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "3 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first"
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
       },
       "header-contrast": {
         "answer": "yes",
@@ -547,10 +387,6 @@
         "answer": "yes",
         "evidence": "Panel headings introduce lists"
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a fragment"
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation"
@@ -563,38 +399,275 @@
         "answer": "yes",
         "evidence": "Near-black text on off-white"
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Small blue heading line above the grid acts as title"
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Analysis grid, not finding-led"
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "3 words"
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Subject first"
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle"
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4"
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS"
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy-blue on off-white, above 4.5:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+    "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+      "freshHash": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+      "freshHash": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+      "freshHash": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+      "freshHash": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+      "freshHash": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
+      "freshHash": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:a41187e4680160f6209c2458927703ddf86757b80df0fc37f288283f5f7d22a4",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every bullet is a fragment, at most one sentence"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Small blue heading line 'Westport Haulage, FY26' stands above the grid as its title"
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Analysis grid, not a finding-led statistical chart"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Heading is 3 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject name comes first, then the year"
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          }
+        },
+        "consulting": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a fragment"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Small blue heading line above the grid acts as the title"
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Analysis grid, not finding-led"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "3 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject first"
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          }
+        },
+        "editorial": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a fragment"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Small rust heading line above the grid acts as title"
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Analysis grid, not finding-led"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "3 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject first"
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          }
+        },
+        "midnight": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a fragment"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Small blue heading line above the grid acts as title"
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Analysis grid, not finding-led"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "3 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject first"
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          }
+        },
+        "neutral": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a fragment"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Small blue heading line above the grid acts as title"
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Analysis grid, not finding-led"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "3 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject first"
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          }
+        },
+        "technical": {
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a fragment"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Small blue heading line above the grid acts as title"
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Analysis grid, not finding-led"
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "3 words"
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Subject first"
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle"
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4"
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS"
+          }
+        }
+      }
+    }
+  ]
 }

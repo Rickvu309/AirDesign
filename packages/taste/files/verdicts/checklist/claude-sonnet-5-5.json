@@ -1,7 +1,7 @@
 {
   "block": "checklist",
   "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
-  "checklist": "sha256:7e1ce448fb0039e6889705b22021b8f7dac67af252b4ae931d58b4ffb20ec455",
+  "checklist": "sha256:0554eb339ef08d8f0185423e96bb3074377305e357116aa9b416994f0db5fb86",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -53,10 +53,6 @@
         "answer": "yes",
         "evidence": "Each group has a heading."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style bullet list; items are short phrases anyway."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -77,57 +73,13 @@
         "answer": "yes",
         "evidence": "Plain terms; Not applicable repeats the status wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; TV is common."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text on white; muted status text still above 4.5:1."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart; the group headings act as titles."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle and not a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -179,10 +131,6 @@
         "answer": "yes",
         "evidence": "Group headings introduce each list."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -203,57 +151,13 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark and mid-grey text on white above 4.5:1."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
@@ -305,10 +209,6 @@
         "answer": "yes",
         "evidence": "Headings lead in."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -329,57 +229,13 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark and brown-grey on cream above 4.5:1."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
@@ -431,10 +287,6 @@
         "answer": "yes",
         "evidence": "Headings lead in."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -455,57 +307,13 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White and blue-grey text on navy above 4.5:1."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
@@ -557,10 +365,6 @@
         "answer": "yes",
         "evidence": "Headings lead in."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -581,57 +385,13 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark and grey text on white above 4.5:1."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
@@ -683,10 +443,6 @@
         "answer": "yes",
         "evidence": "Headings lead in."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not GOV.UK-style."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -707,62 +463,379 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; sans anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark and slate text on near-white above 4.5:1."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "Not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not ONS-style."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headings on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+    "consulting": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+    "editorial": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+    "midnight": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+    "neutral": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+    "technical": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+      "freshHash": "sha256:821c97a7e1ba324628e5af287a10380c5482f653b47ce38d7f9e57de7ad718c3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+      "freshHash": "sha256:0cbf8ea87ffd37984a8362613bcdc1df9a92cdd64736079d1aa7b59d7c0aa9d5",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+      "freshHash": "sha256:c67a8d8b52cb264e30209d1efac08de2eddb597953caf6053db5e0b8edbf29e3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+      "freshHash": "sha256:ea71522989114acfadf046b403a7ca0581baf4fb3c5be459aa0a08c30f868ddf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+      "freshHash": "sha256:2dccfd515c6f8ab60c9b7bc1dd422f67b721e591afbf39e309ce91b27476c1ac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980",
+      "freshHash": "sha256:a7936ad437bb0222ab54ddd405bab6b229fdff3eb3a315a4c74ebb02e4d8f980",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1e485d256e0d094121c54ec218b3e3610a03ba1804b068ac9d068f958e13a582",
+      "checklist": "sha256:7e1ce448fb0039e6889705b22021b8f7dac67af252b4ae931d58b4ffb20ec455",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style bullet list; items are short phrases anyway."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; TV is common."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart; the group headings act as titles."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle and not a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "consulting": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          }
+        },
+        "editorial": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          }
+        },
+        "midnight": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          }
+        },
+        "neutral": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          }
+        },
+        "technical": {
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not GOV.UK-style."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; sans anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "Not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not ONS-style."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not IBCS."
+          }
+        }
+      }
+    }
+  ]
 }

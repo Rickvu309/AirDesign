@@ -2,7 +2,7 @@
   "block": "bar",
   "variant": "single",
   "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
-  "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+  "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -62,14 +62,6 @@
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The U.S. state chart is credited to R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit spells out each state name."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "State names appear in deep navy on white."
@@ -122,10 +114,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a chart of state arrest rates."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
@@ -134,17 +122,9 @@
         "answer": "yes",
         "evidence": "The dark heading and blue-grey subtitle use white as the background."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source line identifies R's USArrests dataset for 1973."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart shows U.S. state data from R without a UK government source."
       },
       "source-line-below": {
         "answer": "yes",
@@ -212,14 +192,6 @@
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The U.S. state chart is credited to R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit spells out each state name."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy state names face the white plot margin."
@@ -272,10 +244,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a chart of state arrest rates."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
@@ -284,17 +252,9 @@
         "answer": "yes",
         "evidence": "Dark navy headline and charcoal subtitle appear on white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source line identifies R's USArrests dataset for 1973."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart shows U.S. state data from R without a UK government source."
       },
       "source-line-below": {
         "answer": "yes",
@@ -362,14 +322,6 @@
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The U.S. state chart is credited to R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit spells out each state name."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black state labels sit on pale cream."
@@ -422,10 +374,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a chart of state arrest rates."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
@@ -434,17 +382,9 @@
         "answer": "yes",
         "evidence": "The bold black header and brown-grey context sit on cream."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source line identifies R's USArrests dataset for 1973."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart shows U.S. state data from R without a UK government source."
       },
       "source-line-below": {
         "answer": "yes",
@@ -512,14 +452,6 @@
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The U.S. state chart is credited to R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit spells out each state name."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White state names show clearly against dark navy."
@@ -572,10 +504,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a chart of state arrest rates."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
@@ -584,17 +512,9 @@
         "answer": "yes",
         "evidence": "White title and pale blue-grey subtitle sit on dark navy."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source line identifies R's USArrests dataset for 1973."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart shows U.S. state data from R without a UK government source."
       },
       "source-line-below": {
         "answer": "yes",
@@ -662,14 +582,6 @@
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The U.S. state chart is credited to R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit spells out each state name."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The state names appear nearly black on white."
@@ -722,10 +634,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a chart of state arrest rates."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
@@ -734,17 +642,9 @@
         "answer": "yes",
         "evidence": "Black headline and slate subtitle stand against white."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source line identifies R's USArrests dataset for 1973."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart shows U.S. state data from R without a UK government source."
       },
       "source-line-below": {
         "answer": "yes",
@@ -812,14 +712,6 @@
         "answer": "yes",
         "evidence": "All six state names terminate at the same edge beside the baseline."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The U.S. state chart is credited to R datasets."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This general-audience exhibit spells out each state name."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy state names sit on very light blue-grey."
@@ -872,10 +764,6 @@
         "answer": "yes",
         "evidence": "The two-line subtitle names assault arrests per 100,000 residents, the United States and 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a chart of state arrest rates."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "The title describes a crime statistic rather than a financial reporting unit or scenario."
@@ -884,17 +772,9 @@
         "answer": "yes",
         "evidence": "The strong navy headline and slate subtitle sit on pale blue-grey."
       },
-      "source-line-present": {
-        "answer": "n/a",
-        "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "The source line identifies R's USArrests dataset for 1973."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "The chart shows U.S. state data from R without a UK government source."
       },
       "source-line-below": {
         "answer": "yes",
@@ -909,5 +789,198 @@
         "evidence": "The source credit is dark slate on the pale slide."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+      "freshHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+      "freshHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+      "freshHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+      "freshHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+      "freshHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
+      "freshHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The U.S. state chart is credited to R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit spells out each state name."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a chart of state arrest rates."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart shows U.S. state data from R without a UK government source."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The U.S. state chart is credited to R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit spells out each state name."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a chart of state arrest rates."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart shows U.S. state data from R without a UK government source."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The U.S. state chart is credited to R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit spells out each state name."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a chart of state arrest rates."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart shows U.S. state data from R without a UK government source."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The U.S. state chart is credited to R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit spells out each state name."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a chart of state arrest rates."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart shows U.S. state data from R without a UK government source."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The U.S. state chart is credited to R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit spells out each state name."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a chart of state arrest rates."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart shows U.S. state data from R without a UK government source."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The U.S. state chart is credited to R datasets."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This general-audience exhibit spells out each state name."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a chart of state arrest rates."
+          },
+          "source-line-present": {
+            "answer": "n/a",
+            "evidence": "The standalone exhibit follows an ONS-style title, subtitle and credit layout."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "The chart shows U.S. state data from R without a UK government source."
+          }
+        }
+      }
+    }
+  ]
 }

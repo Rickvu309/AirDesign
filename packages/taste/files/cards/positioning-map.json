@@ -69,6 +69,7 @@
     {
       "id": "positioning-map-05",
       "rule": "If players coincide, can all their names be recovered at the shared position?",
+      "when": "players at the same position",
       "source": {
         "id": "W3-CS-POSITION",
         "section": "AirDesign convention informed by the perceptual map examples"

@@ -2,7 +2,7 @@
   "block": "column",
   "variant": "single",
   "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
-  "checklist": "sha256:a77faecc7e47cce82d7ec961e0ef11d1f3229fe559d908aaf8a82ba935622d3b",
+  "checklist": "sha256:51a6bbfde2b9209090a3d68d771cffbb20fe77fc6a54b07eebd2733d3ff80145",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -90,14 +90,6 @@
         "answer": "n/a",
         "evidence": "Vertical columns; no labels beside horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; month abbreviations are standard."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate month labels on white, about 7:1."
@@ -122,10 +114,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure (international airline passengers), period (January to August 1960) and unit (thousands)."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not an IBCS financial exhibit."
@@ -134,17 +122,9 @@
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' below the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the AirPassengers series by Box, Jenkins and Reinsel in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -240,14 +220,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey (#666-like) month labels on white, about 5.7:1."
@@ -272,10 +244,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, January to August 1960 and thousands."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -284,17 +252,9 @@
         "answer": "yes",
         "evidence": "Near-black title and grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names AirPassengers series by Box, Jenkins and Reinsel in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -390,14 +350,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm dark-grey months on cream, about 6:1."
@@ -422,10 +374,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, period and thousands."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -434,17 +382,9 @@
         "answer": "yes",
         "evidence": "Near-black title and warm grey subtitle on cream."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel, R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -540,14 +480,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue months on near-black, about 9:1."
@@ -572,10 +504,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, period and thousands."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -584,17 +512,9 @@
         "answer": "yes",
         "evidence": "White title and light grey-blue subtitle on near-black."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel, R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -690,14 +610,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark grey months on white, about 7:1."
@@ -722,10 +634,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, period and thousands."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -734,17 +642,9 @@
         "answer": "yes",
         "evidence": "Black title and grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel, R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -840,14 +740,6 @@
         "answer": "n/a",
         "evidence": "No horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate months on pale background, about 7:1."
@@ -872,10 +764,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, period and thousands."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -884,17 +772,9 @@
         "answer": "yes",
         "evidence": "Navy title and slate subtitle on pale background."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names AirPassengers series, Box, Jenkins and Reinsel, R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -909,5 +789,198 @@
         "evidence": "Slate text on pale background, about 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+    "consulting": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+    "editorial": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+    "midnight": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+    "neutral": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+    "technical": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+      "freshHash": "sha256:8cb59846fe7c23e7fddc52f5041ea19d22c7bd63f1c046fb0ecbccd680d8a3dd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+      "freshHash": "sha256:a6f4f3e1780f47f2ec78b9249133caa35be47e8bb3af5db786f3308d6eb5938f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:60c9f57466a58e891caa961e4d65f56edd0ae8a7a65989cd61349cd7942dd95f",
+      "freshHash": "sha256:18f20f7b67ee50480f76f3f0e017f36c78954b79cb948eeb031a34ec846f6f31",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:91af5716c631bc6858962cb46271d58653abbe38577a244edc1f494591ff8aba",
+      "freshHash": "sha256:77649b9f16b2caf8034034ec731edb5b837b51c5c87797d740d28ecfecc36e48",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:21511e6451e30ed3b2c55a1b3c94f03308bdf1364efb4b9b85b764c4140f9674",
+      "freshHash": "sha256:d33f3b239a0b38d26d9f12013ce44c6d30abc425e1da57bf53b0598b196286d0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357",
+      "freshHash": "sha256:703329e6388ce6138a3c4e558d002ef9343217047f323446ed962b620d1e2357",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8d6557d87deb9ce54b9f6c8710809d7f42e19332f0565e111916e0d109e654d8",
+      "checklist": "sha256:a77faecc7e47cce82d7ec961e0ef11d1f3229fe559d908aaf8a82ba935622d3b",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; month abbreviations are standard."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' below the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        }
+      }
+    }
+  ]
 }

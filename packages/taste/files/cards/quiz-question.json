@@ -2,6 +2,14 @@
   "name": "quiz-question",
   "kind": "block",
   "layout": "sequence",
+  "itemOrder": {
+    "kind": "keyed",
+    "reason": "The letters A to D name each answer choice so a reader can answer by letter; the correct answer is spread across the letters at random, so a letter identifies a choice and never ranks it.",
+    "source": {
+      "id": "W4-QUAN-QUIZ",
+      "section": "Designing alternatives / Randomly distribute the correct response (“roughly the same number of correct answers that are a's, b's, c's, and d's”)"
+    }
+  },
   "job": "Check understanding with one prompt and a compact set of answer choices.",
   "references": [
     {
@@ -84,6 +92,7 @@
     {
       "id": "quiz-question-negative",
       "rule": "If the stem uses a negative such as NOT or EXCEPT, is that word capitalized and bold?",
+      "when": "a negative word such as NOT or EXCEPT",
       "source": {
         "id": "W4R-B-HALADYNA-2002",
         "section": "Table 1, Writing the stem, guideline 17: “ensure that the word appears capitalized and boldface”"

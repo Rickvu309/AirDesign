@@ -2,7 +2,7 @@
   "block": "kpi",
   "variant": "muted",
   "definition": "sha256:c9165d3bc7f4d96c0ce05d756f24626ed43c59fb2b828f63dbb4e9c049e6275d",
-  "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
+  "checklist": "sha256:9e6938a23d51612289c3f55dcc992aa9c6735b8effdfc4e628c222eec29d97d5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -46,25 +46,9 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short label."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
       },
       "label-contrast": {
         "answer": "yes",
@@ -108,25 +92,9 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
       },
       "label-contrast": {
         "answer": "yes",
@@ -170,25 +138,9 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short label."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
       },
       "label-contrast": {
         "answer": "yes",
@@ -232,25 +184,9 @@
         "answer": "yes",
         "evidence": "Plain wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
       },
       "label-contrast": {
         "answer": "yes",
@@ -294,25 +230,9 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Short label."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
       },
       "label-contrast": {
         "answer": "yes",
@@ -356,30 +276,183 @@
         "answer": "yes",
         "evidence": "Plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark label and slate comparison text on near-white pass 4.5:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:673722f499ad83b6fc544cc45cf9b541a3c2cfcd7e5e1a8c5c498311ee9f2dd2",
+    "consulting": "sha256:9a15763b2235f663a3bab1ce70fe998910b0707d07879ae239b8ec4fa1ba24b1",
+    "editorial": "sha256:3079ab03fb3aa15760c76cef5d3cba19a83370509b1cc417ba16103d5fd0390c",
+    "midnight": "sha256:16170e47dbe497d7d65dddcdbb239669df26425b6ae79e7fddc246dd21ee89e6",
+    "neutral": "sha256:20da42aeee6b2719a859bf66946f9d69157066a20d99aad1995b2ca3eb89768c",
+    "technical": "sha256:453fb3f607470793e6d09c5fe665d87c36db97143a98f3ff06218496d3311a2e"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:ad0f08789325800bc8f5472d481d342d931407983eb8890925597cb4dbfb5544",
+      "freshHash": "sha256:673722f499ad83b6fc544cc45cf9b541a3c2cfcd7e5e1a8c5c498311ee9f2dd2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 27
+    },
+    "consulting": {
+      "judgedHash": "sha256:19280e1c23e683fe646d2c869ded30e53ca5352064bf5494fa5ba3336f51f2f7",
+      "freshHash": "sha256:9a15763b2235f663a3bab1ce70fe998910b0707d07879ae239b8ec4fa1ba24b1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "editorial": {
+      "judgedHash": "sha256:09548fe96a09ea489c1c8e480dbb1328909478cdfdf485a57c751018f76a9cbe",
+      "freshHash": "sha256:3079ab03fb3aa15760c76cef5d3cba19a83370509b1cc417ba16103d5fd0390c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 11
+    },
+    "midnight": {
+      "judgedHash": "sha256:be7ac9310c0b5b6ea8feb3d341e2868c6062961f10ba17f39c41248b2292b2e4",
+      "freshHash": "sha256:16170e47dbe497d7d65dddcdbb239669df26425b6ae79e7fddc246dd21ee89e6",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:86acf0b66bc3b5806577ec25bd9d5e460b0ba5a0841ef15c388e31f56817d104",
+      "freshHash": "sha256:20da42aeee6b2719a859bf66946f9d69157066a20d99aad1995b2ca3eb89768c",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 10
+    },
+    "technical": {
+      "judgedHash": "sha256:841ba46770d3ca66b4c550e575fb3b0d263e9821559f055649df76d3cc7fce5e",
+      "freshHash": "sha256:453fb3f607470793e6d09c5fe665d87c36db97143a98f3ff06218496d3311a2e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c9165d3bc7f4d96c0ce05d756f24626ed43c59fb2b828f63dbb4e9c049e6275d",
+      "checklist": "sha256:2b9267909aba0f66cb724e3969a9c1e8a92c4aa6d568909897664efb194069db",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short label."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short label."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Short label."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "themes",
   "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
-  "checklist": "sha256:512dd951d9b6f65750e7c885827dc6f9528df45c6e2ff7c5ab0a71bee7f64064",
+  "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,17 +49,9 @@
         "answer": "n/a",
         "evidence": "None of the findings includes a status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style status tag appears."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "There is no tag fill or encoded category."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "There is no Carbon-style group of tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -68,34 +60,6 @@
       "tag-contrast": {
         "answer": "n/a",
         "evidence": "The counts are unboxed lines and there is no tag text."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is an interview synthesis without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "There are findings in text rows, with no general-audience finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart appears."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The respondent counts are attached to themes without a statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram in the exhibit."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The themes are interview findings outside IBCS reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -143,17 +107,9 @@
         "answer": "n/a",
         "evidence": "The block has no status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK tag is shown."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "No status or category is encoded in a tag."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tags accompany the quotes."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -162,34 +118,6 @@
       "tag-contrast": {
         "answer": "n/a",
         "evidence": "There is no tag foreground or fill to assess."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The qualitative rows are not a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The exhibit has individual finding statements without a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart headline."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no title for an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart and subtitle are present."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The quote rows are outside a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS exhibit title in the manager interview block."
       },
       "header-contrast": {
         "answer": "yes",
@@ -237,17 +165,9 @@
         "answer": "n/a",
         "evidence": "The theme rows carry no status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK-style tag."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "The text rows have no category or status tags."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tag group appears alongside the findings."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -256,34 +176,6 @@
       "tag-contrast": {
         "answer": "n/a",
         "evidence": "There is no tag text in the exhibit."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart in the interview synthesis."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The statements are paired with quotes rather than a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The theme headings are outside an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart title is visible."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart subtitle appears over the theme rows."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The rows describe interviews without a titled IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -331,17 +223,9 @@
         "answer": "n/a",
         "evidence": "No status is shown as a tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "There are no tagged categories or statuses."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No Carbon-style tags are used."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -350,34 +234,6 @@
       "tag-contrast": {
         "answer": "n/a",
         "evidence": "The findings use unboxed text throughout."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit has quotes and counts without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The three written findings do not accompany a chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart is shown."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical chart with a subtitle appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The findings appear outside any C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no title for an IBCS reporting exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -425,17 +281,9 @@
         "answer": "n/a",
         "evidence": "The interview themes have no status badges."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "There is no GOV.UK-style status tag in the block."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "No tag encodes a category or status."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The columns have no Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -444,34 +292,6 @@
       "tag-contrast": {
         "answer": "n/a",
         "evidence": "The exhibit contains no badge text."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit displays themes and quotes without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The written findings have no chart attached."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The heads belong to interview themes outside an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart title appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The exhibit has respondent counts without a statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 diagram appears."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headings describe managers' experiences without IBCS reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -519,17 +339,9 @@
         "answer": "n/a",
         "evidence": "The themes use no status tags."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style status tag appears."
-      },
       "tag-visible-meaning": {
         "answer": "n/a",
         "evidence": "There are no tags encoding statuses or categories."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "There is no visible Carbon-style tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -539,38 +351,299 @@
         "answer": "n/a",
         "evidence": "There are no tag fills or text."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The findings and quotes are text without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The rows state interview findings outside a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart headline is shown."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart title appears."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical chart subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The interview rows do not form a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS reporting exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy findings contrast strongly with the pale blue canvas."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+    "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+    "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+    "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+    "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+    "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4f239d326c10418f56605b1a2f39819ae2f153e6a21648bc8a70c5c15de6ca9a",
+      "freshHash": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "consulting": {
+      "judgedHash": "sha256:66b427f080733cc6b7af6eba84b8b1753e1690dcdcf6d44f65ac0ebf1cd7b0e0",
+      "freshHash": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    },
+    "editorial": {
+      "judgedHash": "sha256:8dd058e0e8d01585fbebaad8f4a705e3c7697fde2524aa0fa59bfc1ff351187e",
+      "freshHash": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:a58c47c22ce7f0ee3e20d4a1fbf311e4e32ea1613e331a6654603d1507e781e2",
+      "freshHash": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 46
+    },
+    "neutral": {
+      "judgedHash": "sha256:390f166ab5a0628782f9127c3951a46d0a8518447047a209af70bc07d6584c69",
+      "freshHash": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:ebef10f05455013bba85c134fbe08c481bc48386dd4897438f702fb6afd5033c",
+      "freshHash": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:512dd951d9b6f65750e7c885827dc6f9528df45c6e2ff7c5ab0a71bee7f64064",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style status tag appears."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "There is no Carbon-style group of tags."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is an interview synthesis without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "There are findings in text rows, with no general-audience finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart appears."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The respondent counts are attached to themes without a statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram in the exhibit."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The themes are interview findings outside IBCS reporting."
+          }
+        },
+        "consulting": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK tag is shown."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tags accompany the quotes."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The qualitative rows are not a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The exhibit has individual finding statements without a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart headline."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no title for an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart and subtitle are present."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The quote rows are outside a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS exhibit title in the manager interview block."
+          }
+        },
+        "editorial": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no GOV.UK-style tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tag group appears alongside the findings."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart in the interview synthesis."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The statements are paired with quotes rather than a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The theme headings are outside an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart title is visible."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart subtitle appears over the theme rows."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The rows describe interviews without a titled IBCS exhibit."
+          }
+        },
+        "midnight": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No Carbon-style tags are used."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit has quotes and counts without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The three written findings do not accompany a chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart is shown."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical chart with a subtitle appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The findings appear outside any C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no title for an IBCS reporting exhibit."
+          }
+        },
+        "neutral": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "There is no GOV.UK-style status tag in the block."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The columns have no Carbon-style tags."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit displays themes and quotes without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The written findings have no chart attached."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The heads belong to interview themes outside an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart title appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The exhibit has respondent counts without a statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 diagram appears."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headings describe managers' experiences without IBCS reporting."
+          }
+        },
+        "technical": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style status tag appears."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "There is no visible Carbon-style tag group."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The findings and quotes are text without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The rows state interview findings outside a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart headline is shown."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart title appears."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical chart subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The interview rows do not form a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS reporting exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

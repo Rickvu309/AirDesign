@@ -46,6 +46,7 @@
     {
       "id": "budget-table-group-subtotals",
       "rule": "When cost lines fall into groups, does each group end with a subtotal row above the grand total?",
+      "when": "grouped rows",
       "source": {
         "id": "REF-BCG-DEFENCE-2017",
         "section": "Page 8, area subtotals above the total. Observed in 3 of 3 references."

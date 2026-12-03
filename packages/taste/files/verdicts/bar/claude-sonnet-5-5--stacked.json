@@ -2,7 +2,7 @@
   "block": "bar",
   "variant": "stacked",
   "definition": "sha256:cb3286d0e9cf7056c6c3c0a4fd6def616d58e4834c447bc7a171f77f1a04689a",
-  "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+  "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -62,14 +62,6 @@
         "answer": "yes",
         "evidence": "Category labels right-aligned, all ending at x about 248 next to the axis."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate-grey category labels on white, above 4.5:1."
@@ -122,10 +114,6 @@
         "answer": "yes",
         "evidence": "Subtitle: people aboard the Titanic by ticket class or crew status and survival outcome, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not a financial IBCS exhibit."
@@ -134,17 +122,9 @@
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "British Board of Trade inquiry (1912), Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Provider British Board of Trade named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -212,14 +192,6 @@
         "answer": "yes",
         "evidence": "Labels end at a shared right edge x about 248."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Grey category labels on white, about 5.7:1."
@@ -272,10 +244,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives people, Titanic, class/crew, outcome, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not a financial IBCS exhibit."
@@ -284,17 +252,9 @@
         "answer": "yes",
         "evidence": "Navy title, grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Inquiry (1912), Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "British Board of Trade named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -362,14 +322,6 @@
         "answer": "yes",
         "evidence": "Category labels share right edge at x about 258."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Warm grey labels on cream, above 4.5:1."
@@ -422,10 +374,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives people, Titanic, classes, outcome, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not a financial IBCS exhibit."
@@ -434,17 +382,9 @@
         "answer": "yes",
         "evidence": "Black title and warm grey subtitle on cream."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Inquiry (1912), Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "British Board of Trade named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -512,14 +452,6 @@
         "answer": "yes",
         "evidence": "Category labels end at a shared right edge x about 260."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Light grey-blue labels on dark navy, above 7:1."
@@ -572,10 +504,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives people, Titanic, classes, outcome, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not a financial IBCS exhibit."
@@ -584,17 +512,9 @@
         "answer": "yes",
         "evidence": "White title, grey-blue subtitle on navy."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Inquiry (1912), Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "British Board of Trade named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -662,14 +582,6 @@
         "answer": "yes",
         "evidence": "Category labels end at a shared right edge x about 258."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Mid-grey labels on white, about 5.7:1."
@@ -722,10 +634,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives people, Titanic, classes, outcome, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not a financial IBCS exhibit."
@@ -734,17 +642,9 @@
         "answer": "yes",
         "evidence": "Black title, mid-grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Inquiry (1912), Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "British Board of Trade named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -812,14 +712,6 @@
         "answer": "yes",
         "evidence": "Category labels end at a shared right edge x about 266."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate labels on near-white, above 7:1."
@@ -872,10 +764,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives people, Titanic, classes, outcome, April 1912."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not a financial IBCS exhibit."
@@ -884,17 +772,9 @@
         "answer": "yes",
         "evidence": "Navy title, slate subtitle on near-white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line below chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Inquiry (1912), Titanic table in R datasets."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "British Board of Trade named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -909,5 +789,198 @@
         "evidence": "Slate on near-white, about 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:57042d8bd11fed054001aa56c56ba6c001048a3471ade7b82e246cce38816125",
+    "consulting": "sha256:6789e67a3c62e69ee791c69c06d76e57dddf5abfed018507087e3b96727a5f9e",
+    "editorial": "sha256:98ca9affdda82d922c7e2a222addbad14591610e4eb37ab2f8a23132c68c2b86",
+    "midnight": "sha256:0b4cdd2d7f357180f65849fc7f8e82c22a8552e2751ed697cb9d51cdf71e5d0a",
+    "neutral": "sha256:925a32a070f01b3170a69290529ab1a16392edf60120b8e6b295fad8e416f52e",
+    "technical": "sha256:ff0b1a30d1c7371530fe7e15eabe068aeba6343a61eef52925fb60f75d428df4"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:57042d8bd11fed054001aa56c56ba6c001048a3471ade7b82e246cce38816125",
+      "freshHash": "sha256:57042d8bd11fed054001aa56c56ba6c001048a3471ade7b82e246cce38816125",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:6789e67a3c62e69ee791c69c06d76e57dddf5abfed018507087e3b96727a5f9e",
+      "freshHash": "sha256:6789e67a3c62e69ee791c69c06d76e57dddf5abfed018507087e3b96727a5f9e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:98ca9affdda82d922c7e2a222addbad14591610e4eb37ab2f8a23132c68c2b86",
+      "freshHash": "sha256:98ca9affdda82d922c7e2a222addbad14591610e4eb37ab2f8a23132c68c2b86",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0b4cdd2d7f357180f65849fc7f8e82c22a8552e2751ed697cb9d51cdf71e5d0a",
+      "freshHash": "sha256:0b4cdd2d7f357180f65849fc7f8e82c22a8552e2751ed697cb9d51cdf71e5d0a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:925a32a070f01b3170a69290529ab1a16392edf60120b8e6b295fad8e416f52e",
+      "freshHash": "sha256:925a32a070f01b3170a69290529ab1a16392edf60120b8e6b295fad8e416f52e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:ff0b1a30d1c7371530fe7e15eabe068aeba6343a61eef52925fb60f75d428df4",
+      "freshHash": "sha256:ff0b1a30d1c7371530fe7e15eabe068aeba6343a61eef52925fb60f75d428df4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:cb3286d0e9cf7056c6c3c0a4fd6def616d58e4834c447bc7a171f77f1a04689a",
+      "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below the chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Provider British Board of Trade named."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "British Board of Trade named."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "British Board of Trade named."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "British Board of Trade named."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "British Board of Trade named."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line below chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "British Board of Trade named."
+          }
+        }
+      }
+    }
+  ]
 }

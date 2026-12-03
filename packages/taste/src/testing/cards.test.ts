@@ -5,7 +5,18 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
-import { CardError, cards, checklistOf, digest, drawingsOf, ownCode, parseCard, sheetOf, sheetsOf } from "./cards.js"
+import {
+  acceptsFrozenChecklist,
+  CardError,
+  cards,
+  checklistOf,
+  digest,
+  drawingsOf,
+  ownCode,
+  parseCard,
+  sheetOf,
+  sheetsOf,
+} from "./cards.js"
 
 const register = new Map([
   ["READ", { id: "READ", read: "full" }],
@@ -228,6 +239,28 @@ describe("a digest", () => {
     expect(sheetOf("kpi", asked).checklist).not.toBe(sheetOf("kpi", all).checklist)
     expect(sheetOf("kpi", asked).definition).toBe(sheetOf("kpi", all).definition)
   })
+
+  it.each(["source", "variants", "scope"] as const)("changes the checklist digest when only the %s changes", (key) => {
+    const all = cards()
+    const label = all.get("label")!
+    const changed = new Map(all).set("label", {
+      ...label,
+      rules: label.rules.map((rule) =>
+        rule.id !== "label-contrast"
+          ? rule
+          : key === "source"
+            ? { ...rule, source: { ...rule.source, section: "Changed source section" } }
+            : key === "variants"
+              ? { ...rule, variants: ["row"] }
+              : { ...rule, scope: ["statistical-chart", "ibcs"] },
+      ),
+    })
+    const old = sheetOf("column", all)
+    const updated = sheetOf("column", changed)
+    expect(updated.definition).toBe(old.definition)
+    expect(updated.rules.map(({ id }) => id)).toEqual(old.rules.map(({ id }) => id))
+    expect(updated.checklist).not.toBe(old.checklist)
+  })
 })
 
 describe("a block's definition", () => {
@@ -276,14 +309,14 @@ it("draws each declared pie variant on its own sheet and keeps the donut as the 
   expect(sheets[1]?.definition).not.toBe(sheets[0]?.definition)
 })
 
-it("keeps the checklist hash when a rule gains an applicability tag", () => {
+it("changes the checklist digest when a rule gains an applicability tag", () => {
   const all = new Map(cards())
   const bar = all.get("bar")!
   const before = sheetOf("bar", all).checklist
   all.set("bar", { ...bar, rules: bar.rules.map((rule) => ({ ...rule, variants: ["grouped"] })) })
   const after = sheetOf("bar", all)
   expect(after.rules.find(({ card }) => card === "bar")?.variants).toEqual(["grouped"])
-  expect(after.checklist).toBe(before)
+  expect(after.checklist).not.toBe(before)
 })
 
 it("shows a ranked set of complaints on the numbered list sheet", () => {
@@ -308,4 +341,56 @@ it("requires the unordered list rule on the bullet sheet and numbering on the nu
   expect(number?.variant).toBe("number")
   expect(bullet?.rules.find(({ id }) => id === "list-item-unordered")?.variants).toEqual(["list/bullet"])
   expect(number?.rules.find(({ id }) => id === "list-item-numbering")?.variants).toContain("number")
+})
+
+describe("a checklist and the conditions on its rules", () => {
+  const current = sheetOf("budget-table")
+  const strip = (rules: typeof current.rules) => rules.map(({ when: _when, ...rule }) => rule)
+
+  it("binds verdicts to the questions, not to the conditions that decide when n/a is valid", () => {
+    expect(current.rules.some(({ when }) => when !== undefined)).toBe(true)
+    expect(current.checklist).toBe(digest(strip(current.rules)))
+  })
+
+  it("still records a folder frozen under other condition wording", () => {
+    const frozenRules = current.rules.map((rule) =>
+      rule.when === undefined ? rule : { ...rule, when: `${rule.when} shown` },
+    )
+    expect(acceptsFrozenChecklist({ ...current, rules: frozenRules, checklist: digest(frozenRules) }, current)).toBe(
+      true,
+    )
+    expect(
+      acceptsFrozenChecklist({ ...current, rules: strip(current.rules), checklist: current.checklist }, current),
+    ).toBe(true)
+  })
+
+  it("refuses one whose rule wording changed", () => {
+    const reworded = strip(current.rules).map((rule, at) =>
+      at === 0 ? { ...rule, rule: `${rule.rule} Exactly?` } : rule,
+    )
+    expect(acceptsFrozenChecklist({ ...current, rules: reworded, checklist: digest(reworded) }, current)).toBe(false)
+  })
+})
+
+describe("a block's list marker kind", () => {
+  it("declares keyed markers on the quiz question and the references, each with a reason and a source", () => {
+    for (const name of ["quiz-question", "references"]) {
+      const { itemOrder } = sheetOf(name)
+      expect(itemOrder?.kind).toBe("keyed")
+      expect(itemOrder?.reason).toMatch(/\w/)
+      expect(cards().get(name)?.itemOrder?.source.section).toMatch(/\w/)
+    }
+  })
+
+  it("refuses an unknown kind, a missing reason or an unread source", () => {
+    const itemOrder = {
+      kind: "keyed",
+      reason: "Letters name each answer choice.",
+      source: { id: "READ", section: "1" },
+    }
+    expect(refused({ ...good, itemOrder })).not.toThrow()
+    expect(refused({ ...good, itemOrder: { ...itemOrder, kind: "lettered" } })).toThrow(CardError)
+    expect(refused({ ...good, itemOrder: { ...itemOrder, reason: " " } })).toThrow(CardError)
+    expect(refused({ ...good, itemOrder: { ...itemOrder, source: { id: "LOST", section: "1" } } })).toThrow(CardError)
+  })
 })

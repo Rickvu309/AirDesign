@@ -1,7 +1,7 @@
 {
   "block": "pros-and-cons",
   "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
-  "checklist": "sha256:a05685fc110a6d7e086027b2787c7cf48d37af76cd989d438094f4bf75ee35b2",
+  "checklist": "sha256:a2028b7c615f3905c24fc158c339ccd64603b502f56d5ff52c7b997e2487c575",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,34 +45,6 @@
         "answer": "yes",
         "evidence": "The bullets spell out effects such as a $1.4M cut and two release freezes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The titled block is a two-column comparison of trade-offs."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title names a decision and the two lists describe its implications."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The cloud-provider title has eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Moving every service opens the title and identifies the action."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The title goes straight into the Advantages and Disadvantages panels."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide presents two lists about a move to one provider, with no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The $1.4M figure is one benefit in a decision comparison."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark lettering stands out against white and the pale gray heading bands."
@@ -92,10 +64,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each column has a heading immediately above its items."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a single phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -147,34 +115,6 @@
         "answer": "yes",
         "evidence": "The text gives concrete consequences, including an 18% volume discount and the loss of a rival bid."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Moving every service to one cloud provider visibly heads the comparison."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline introduces a choice evaluated in two text lists."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title fits on one line in eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words identify the move and its coverage of every service."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The content below the title starts with side headings and has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Two lists of trade-offs occupy the slide, with no system diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Hosting savings and the discount appear alongside staffing and migration points in a decision exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The heavy dark title and labels sit on white or light gray."
@@ -194,10 +134,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The large section names introduce the lists below them."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each point is one short line of text without multiple sentences."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -249,34 +185,6 @@
         "answer": "yes",
         "evidence": "Fewer platform skills to hire and Two legacy systems to rework first state the effects directly."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold subject title appears above the two panels."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The slide is a comparison of consequences of a named cloud decision."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The visible headline is eight words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase, Moving every service, names the action immediately."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The heading introduces trade-offs with no statistical-chart subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The two panels hold prose lists about one decision."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title identifies a cloud hosting decision whose bullets mix money, effort and staffing."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headings are nearly black against the cream canvas and pale beige bands."
@@ -296,10 +204,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headings in the tinted bands sit right above their respective bullets."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Every item is a single short phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -351,34 +255,6 @@
         "answer": "yes",
         "evidence": "The text specifies the savings, audit simplification and migration burdens in plain words."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bright heading names the subject of the two lists."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The content consists of pros and cons for a named move."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title occupies one line and has eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The heading starts with Moving every service and then gives the destination."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Below the heading are two lists, introduced directly by their side labels."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide depicts textual trade-offs for a cloud move."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The top line frames the operational move, with cost figures appearing as two of the bullets."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The white title and section labels stand out on deep navy."
@@ -398,10 +274,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The side labels in the dark header bands precede each group."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each dot introduces a single phrase."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -453,34 +325,6 @@
         "answer": "yes",
         "evidence": "The bullet wording identifies specific benefits and costs, such as fewer skills to hire and two legacy systems to rework."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The decision is stated in bold above the panels."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading introduces an option whose upsides and downsides are presented as text."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title puts the action, Moving every service, first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The title is followed by card headings and there is no subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit uses two bullet lists for the decision."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Hiring, auditing and migration share the slide with financial impacts of the cloud option."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black headings are on white and pale gray surfaces."
@@ -500,10 +344,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Advantages and Disadvantages introduce the respective lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "The items each occupy a single phrase with no sentence break."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -555,34 +395,6 @@
         "answer": "yes",
         "evidence": "Each bullet names an outcome in text, including the audit change and the release freezes."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold title identifies the subject before the two lists."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The visual compares trade-offs of a proposed action through prose."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Moving every service to one cloud provider contains eight words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with the action and says every service is involved."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The next lines after the decision title are the two side headings."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The cloud movement is explained with lists of consequences."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title frames a cloud decision and the lists include operational as well as financial points."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and headings stand out against pale blue-gray."
@@ -603,10 +415,6 @@
         "answer": "yes",
         "evidence": "The blue-gray bands hold the headings for the items immediately below."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each listed consideration is one phrase."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "Bullets end on content words such as cost, hire and first."
@@ -620,5 +428,270 @@
         "evidence": "Dark body lettering is clearly visible on the very pale blue-gray list backgrounds."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+    "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+    "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+    "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+    "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+    "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+      "freshHash": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+      "freshHash": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+      "freshHash": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+      "freshHash": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+      "freshHash": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729",
+      "freshHash": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+      "checklist": "sha256:a05685fc110a6d7e086027b2787c7cf48d37af76cd989d438094f4bf75ee35b2",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The titled block is a two-column comparison of trade-offs."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title names a decision and the two lists describe its implications."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The cloud-provider title has eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Moving every service opens the title and identifies the action."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The title goes straight into the Advantages and Disadvantages panels."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide presents two lists about a move to one provider, with no architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The $1.4M figure is one benefit in a decision comparison."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a single phrase."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Moving every service to one cloud provider visibly heads the comparison."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline introduces a choice evaluated in two text lists."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title fits on one line in eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first words identify the move and its coverage of every service."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The content below the title starts with side headings and has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Two lists of trade-offs occupy the slide, with no system diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Hosting savings and the discount appear alongside staffing and migration points in a decision exhibit."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each point is one short line of text without multiple sentences."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold subject title appears above the two panels."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The slide is a comparison of consequences of a named cloud decision."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The visible headline is eight words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first phrase, Moving every service, names the action immediately."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The heading introduces trade-offs with no statistical-chart subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The two panels hold prose lists about one decision."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title identifies a cloud hosting decision whose bullets mix money, effort and staffing."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Every item is a single short phrase."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bright heading names the subject of the two lists."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The content consists of pros and cons for a named move."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title occupies one line and has eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The heading starts with Moving every service and then gives the destination."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Below the heading are two lists, introduced directly by their side labels."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide depicts textual trade-offs for a cloud move."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The top line frames the operational move, with cost figures appearing as two of the bullets."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each dot introduces a single phrase."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The decision is stated in bold above the panels."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading introduces an option whose upsides and downsides are presented as text."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title puts the action, Moving every service, first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The title is followed by card headings and there is no subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit uses two bullet lists for the decision."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Hiring, auditing and migration share the slide with financial impacts of the cloud option."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "The items each occupy a single phrase with no sentence break."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold title identifies the subject before the two lists."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The visual compares trade-offs of a proposed action through prose."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Moving every service to one cloud provider contains eight words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline starts with the action and says every service is involved."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The next lines after the decision title are the two side headings."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The cloud movement is explained with lists of consequences."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title frames a cloud decision and the lists include operational as well as financial points."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each listed consideration is one phrase."
+          }
+        }
+      }
+    }
+  ]
 }

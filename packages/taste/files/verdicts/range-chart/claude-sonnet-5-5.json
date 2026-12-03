@@ -1,7 +1,7 @@
 {
   "block": "range-chart",
   "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
-  "checklist": "sha256:5fd57c52d25fed16db983cf627f527e936c703e2605412e9dd835f9818ae5f08",
+  "checklist": "sha256:6f3185ed95af4e3164411eac5fe4069ec85fcdcdf8409fb395b1ba0deff00e88",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -29,30 +29,6 @@
         "answer": "yes",
         "evidence": "'2026 peer multiple', '2027 cash flow', 'Software deals', 'Buyout, 20% return' each state what distinguishes them."
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Low and high values sit outside the bar ends (37 left of bar, 50 right of bar)."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit whole numbers."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels on white."
@@ -77,14 +53,6 @@
         "answer": "yes",
         "evidence": "Method labels share one right edge at x about 591."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations; 'price/earnings' spelled out in subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels, slate group labels and axis numbers on white pass."
@@ -97,49 +65,17 @@
         "answer": "yes",
         "evidence": "Takeover bars (52-65, 54-66) lie wholly right of the 46 line."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Takeover methods value the shares above'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives company, $ per share, 28 November 2026 and peer multiple basis."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Brightline Software, $ per share, 28 November 2026 all stated."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under axis."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names Brightline Software valuation analysis, 28 November 2026."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis numbers."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Starts at x=120 like title."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -167,30 +103,6 @@
         "answer": "yes",
         "evidence": "Names state multiple, year, deal type or return target."
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Low and high values outside bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Black on white."
@@ -215,14 +127,6 @@
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black method names, grey group labels pass on white."
@@ -235,49 +139,17 @@
         "answer": "yes",
         "evidence": "Takeover bars lie right of 46."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Takeover methods value'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives company, $ per share, date, peer multiple basis."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Brightline Software, $ per share, 28 November 2026."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under axis."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names valuation analysis and date."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -305,30 +177,6 @@
         "answer": "yes",
         "evidence": "Names state multiple, year, deal type or return target."
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Low and high values outside bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Near-black on cream."
@@ -353,14 +201,6 @@
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, warm grey group labels pass on cream."
@@ -373,49 +213,17 @@
         "answer": "yes",
         "evidence": "Takeover bars lie right of 46."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Takeover methods value'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives company, $ per share, date, peer multiple basis."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Brightline Software, $ per share, 28 November 2026."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title, warm grey subtitle on cream pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under axis."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names valuation analysis and date."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -443,30 +251,6 @@
         "answer": "yes",
         "evidence": "Names state multiple, year, deal type or return target."
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Low and high values outside bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White on navy."
@@ -491,14 +275,6 @@
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names, light grey-blue group labels on navy pass."
@@ -511,49 +287,17 @@
         "answer": "yes",
         "evidence": "Takeover bars lie right of 46."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Takeover methods value'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives company, $ per share, date, peer multiple basis."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Brightline Software, $ per share, 28 November 2026."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title, light grey-blue subtitle on navy pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under axis."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names valuation analysis and date."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -581,30 +325,6 @@
         "answer": "yes",
         "evidence": "Names state multiple, year, deal type or return target."
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Low and high values outside bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark on white."
@@ -629,14 +349,6 @@
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, grey group labels pass on white."
@@ -649,49 +361,17 @@
         "answer": "yes",
         "evidence": "Takeover bars lie right of 46."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Takeover methods value'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives company, $ per share, date, peer multiple basis."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Brightline Software, $ per share, 28 November 2026."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, grey subtitle on white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under axis."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names valuation analysis and date."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
@@ -719,30 +399,6 @@
         "answer": "yes",
         "evidence": "Names state multiple, year, deal type or return target."
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Low and high values outside bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark on near-white."
@@ -767,14 +423,6 @@
         "answer": "yes",
         "evidence": "Method labels right-aligned at x about 591."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names, slate group labels pass on near-white."
@@ -787,54 +435,479 @@
         "answer": "yes",
         "evidence": "Takeover bars lie right of 46."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words; subtitle wraps to two lines but the headline is one line."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with 'Takeover methods value'."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle gives company, $ per share, date, peer multiple basis (wrapping 'listed peers.' to a second line)."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Brightline Software, $ per share, 28 November 2026."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title, slate subtitle on near-white pass."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under axis."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names valuation analysis and date."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "AirDesign named."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Directly below axis."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Left edge x=120."
       },
       "source-line-contrast": {
         "answer": "yes",
         "evidence": "Slate on near-white passes."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+    "consulting": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+    "editorial": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+    "midnight": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+    "neutral": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+    "technical": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+      "freshHash": "sha256:354ded959ea30699eddb2fa8ebd7c97444b2a5819b0472c9a6e4e59327670126",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+      "freshHash": "sha256:088bc211ebdfcb245e26ffa62e5c11c921f24bcefe08ebb2916ae589f3983612",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+      "freshHash": "sha256:52b7c61e6a3f3d9d447f8a7cf992d042a7b657d262ad4d39b4d7f3d8991afec6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+      "freshHash": "sha256:f56ce9206bfdd89d577a1c35b6eff1b1a2c9b496bc758bb955fae5e562f4bc12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+      "freshHash": "sha256:57502dc497ebd3ea1bb531168d217a6d6a452bcb137bea9660f744bce361cab6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
+      "freshHash": "sha256:4f5f328c272acc21987271f2535d50cdf74df636a104fb48b481a492cce8dc76",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8a84aa28c17c879e6c9f0d08ed1835ae454b1a3173917c0ee87f63f4f19a6e26",
+      "checklist": "sha256:5fd57c52d25fed16db983cf627f527e936c703e2605412e9dd835f9818ae5f08",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Low and high values sit outside the bar ends (37 left of bar, 50 right of bar)."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit whole numbers."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations; 'price/earnings' spelled out in subtitle."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Takeover methods value the shares above'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Brightline Software, $ per share, 28 November 2026 all stated."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under axis."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis numbers."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Starts at x=120 like title."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Low and high values outside bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Takeover methods value'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Brightline Software, $ per share, 28 November 2026."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under axis."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Low and high values outside bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Takeover methods value'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Brightline Software, $ per share, 28 November 2026."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under axis."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Low and high values outside bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Takeover methods value'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Brightline Software, $ per share, 28 November 2026."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under axis."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Low and high values outside bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Takeover methods value'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Brightline Software, $ per share, 28 November 2026."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under axis."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Low and high values outside bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words; subtitle wraps to two lines but the headline is one line."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Takeover methods value'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Brightline Software, $ per share, 28 November 2026."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under axis."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "AirDesign named."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below axis."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left edge x=120."
+          }
+        }
+      }
+    }
+  ]
 }

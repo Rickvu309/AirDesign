@@ -87,6 +87,7 @@
     {
       "id": "de-rounding-stated",
       "rule": "If rounded inputs do not reproduce the shown result exactly, does a note or a range say so?",
+      "when": "rounded inputs that miss the shown result",
       "source": {
         "id": "EUR",
         "section": "Rounding of numbers / totals that may not add up after rounding"

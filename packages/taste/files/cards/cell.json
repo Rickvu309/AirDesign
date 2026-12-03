@@ -57,6 +57,7 @@
       "id": "cell-leading-zero",
       "scope": ["uk-government-table"],
       "rule": "In a UK government demonstration table, does a decimal smaller than one include a leading zero?",
+      "when": "decimals below one",
       "source": {
         "id": "AF-T",
         "section": "Layout / Comparing numbers"
@@ -76,6 +77,7 @@
       "id": "cell-missing",
       "scope": ["urban-institute"],
       "rule": "In an Urban Institute-style exhibit, is a missing table value marked with an em dash?",
+      "when": "a missing value",
       "source": {
         "id": "URB",
         "section": "Tables / Source and notes"

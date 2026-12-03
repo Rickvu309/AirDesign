@@ -1,7 +1,7 @@
 {
   "block": "layers",
   "definition": "sha256:a1c5ca33b7117a66836fb9a87270d3a0a8bd923240407fab0159744d12c2b4c8",
-  "checklist": "sha256:59e2364619af00b9599ec821759f9c65d997e2288a9d6d0f254ac7210eb0118a",
+  "checklist": "sha256:59230d9aea915952996a08d1d98f26173fd4a4342bacc61f95cb544cfdf61b64",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,34 +45,6 @@
         "answer": "yes",
         "evidence": "The band names align left and are larger than the tile text and captions."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every band and tile is visibly named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The banking stack is outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "These are layer tiles outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 container or component is identified."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The band shapes express grouping outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The architecture stack has no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Pale grouping fills are outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark names contrast with gray bands and white tiles."
@@ -85,25 +57,9 @@
         "answer": "yes",
         "evidence": "The Products caption uses channel for the row called Channels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The band and tile labels fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The strips depict architecture layers without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The stack is outside UK government chart style."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Customer record and Cloud hosting are written as full terms."
       },
       "label-contrast": {
         "answer": "yes",
@@ -147,34 +103,6 @@
         "answer": "yes",
         "evidence": "All four headings use one larger size on the left."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each gray band and white tile has a visible name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Layer bands are outside C4 notation."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The layer explanations are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 containers or components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Band and tile shapes are layer notation outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN decision appears in the stack."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The gray and white fills group layers outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black layer and tile names stand out on pale backgrounds."
@@ -187,25 +115,9 @@
         "answer": "yes",
         "evidence": "The Data caption refers to products using the name of the row above."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and captions are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Even Accounts and cards fits without shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The gray stripes are layers, with no bar plot."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Terms such as Cloud hosting are spelled out."
       },
       "label-contrast": {
         "answer": "yes",
@@ -249,34 +161,6 @@
         "answer": "yes",
         "evidence": "The four band names align left in a common large size."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every band and tile has a name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The banking architecture is outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The captions describe layers outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 container or component is shown."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The rectangles depict parent bands and children outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The stack has no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The cream tones group elements outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black names contrast with cream and off-white."
@@ -289,25 +173,9 @@
         "answer": "yes",
         "evidence": "The captions use channel and product for the corresponding band names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels and captions are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All the category names fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The horizontal bands show architecture rather than bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The stack is outside UK government chart formatting."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Technical labels such as Risk models use full words."
       },
       "label-contrast": {
         "answer": "yes",
@@ -351,34 +219,6 @@
         "answer": "yes",
         "evidence": "The larger white band names share the left edge and type size."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All twelve tiles and four bands are labelled."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The navy stack is outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Layer roles are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 containers or components are marked."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The inset boxes group members outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There are no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The dark color fills are outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White node names contrast with the dark fills."
@@ -391,25 +231,9 @@
         "answer": "yes",
         "evidence": "The cross-layer captions use the same channel, product and data terms as the headings."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The white and slate lettering is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The names fit the bands and tiles."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No data bars appear in the stack."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This banking architecture is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All technical labels use full names."
       },
       "label-contrast": {
         "answer": "yes",
@@ -453,34 +277,6 @@
         "answer": "yes",
         "evidence": "The larger band names align on one left edge in the same size."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every pale band and its three inset tiles display names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The architecture sets out layers without C4 notation."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The layer functions are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 container or component appears."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Tiles encode layer membership outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There are no BPMN gateways in the stack."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The neutral fills group layers outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black headings and tile labels contrast with white and gray."
@@ -493,25 +289,9 @@
         "answer": "yes",
         "evidence": "The caption about serving every channel matches the Channels heading."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text baselines are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "None of the tile or band names is unusually long."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No quantitative bar marks appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The stack is outside UK government chart styles."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Terms such as Web banking and Customer record are written in full."
       },
       "label-contrast": {
         "answer": "yes",
@@ -555,34 +335,6 @@
         "answer": "yes",
         "evidence": "The navy band names share a left column and are larger than the inset copy."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All bands and tiles have visible names."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "This architecture view is outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Layer roles are described outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 containers or components appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The rectangles are layer groups outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The layered diagram contains no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The pale fills are outside C4 notation."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy names contrast with light blue-gray and white-blue."
@@ -595,30 +347,351 @@
         "answer": "yes",
         "evidence": "Products is named consistently in the band and the lower captions."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and notes are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long name requires abbreviation."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The layers do not use horizontal bar marks."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The architecture stack is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "All technical names use full terms such as Cloud hosting."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and slate captions are clear on pale blue backgrounds."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:591d5151939565bd2e5e31e8707845a4621f8ae163b5a87dcc7a30a07311096a",
+    "consulting": "sha256:04863421c92a82d9aaef506c5c3d42a4fe999756d1f737d64d48f0a7ca29956d",
+    "editorial": "sha256:100f624b6a03fdbaf96b7503decd2841b7aeca731b17b8b49818d2fbf04c75d1",
+    "midnight": "sha256:158ea2db434026039602bbe3b308809250ec5d669b1c641483ef726acfb1d0ff",
+    "neutral": "sha256:25405afd0fe8d0b2710f67b50869315c6ab6a7caefd4fa29015afe4bc7daaab8",
+    "technical": "sha256:eda95b672aa3e18bf93acb998e601681cc824b3c555478f1f147d7951decf6e2"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:591d5151939565bd2e5e31e8707845a4621f8ae163b5a87dcc7a30a07311096a",
+      "freshHash": "sha256:591d5151939565bd2e5e31e8707845a4621f8ae163b5a87dcc7a30a07311096a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:04863421c92a82d9aaef506c5c3d42a4fe999756d1f737d64d48f0a7ca29956d",
+      "freshHash": "sha256:04863421c92a82d9aaef506c5c3d42a4fe999756d1f737d64d48f0a7ca29956d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:100f624b6a03fdbaf96b7503decd2841b7aeca731b17b8b49818d2fbf04c75d1",
+      "freshHash": "sha256:100f624b6a03fdbaf96b7503decd2841b7aeca731b17b8b49818d2fbf04c75d1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:158ea2db434026039602bbe3b308809250ec5d669b1c641483ef726acfb1d0ff",
+      "freshHash": "sha256:158ea2db434026039602bbe3b308809250ec5d669b1c641483ef726acfb1d0ff",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:25405afd0fe8d0b2710f67b50869315c6ab6a7caefd4fa29015afe4bc7daaab8",
+      "freshHash": "sha256:25405afd0fe8d0b2710f67b50869315c6ab6a7caefd4fa29015afe4bc7daaab8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:eda95b672aa3e18bf93acb998e601681cc824b3c555478f1f147d7951decf6e2",
+      "freshHash": "sha256:eda95b672aa3e18bf93acb998e601681cc824b3c555478f1f147d7951decf6e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a1c5ca33b7117a66836fb9a87270d3a0a8bd923240407fab0159744d12c2b4c8",
+      "checklist": "sha256:59e2364619af00b9599ec821759f9c65d997e2288a9d6d0f254ac7210eb0118a",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every band and tile is visibly named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The banking stack is outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "These are layer tiles outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 container or component is identified."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The band shapes express grouping outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The architecture stack has no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Pale grouping fills are outside C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The band and tile labels fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The stack is outside UK government chart style."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Customer record and Cloud hosting are written as full terms."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each gray band and white tile has a visible name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Layer bands are outside C4 notation."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The layer explanations are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 containers or components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Band and tile shapes are layer notation outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN decision appears in the stack."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The gray and white fills group layers outside C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and captions are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even Accounts and cards fits without shortening."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Terms such as Cloud hosting are spelled out."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every band and tile has a name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The banking architecture is outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The captions describe layers outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 container or component is shown."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The rectangles depict parent bands and children outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The stack has no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The cream tones group elements outside C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels and captions are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All the category names fit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The stack is outside UK government chart formatting."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Technical labels such as Risk models use full words."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All twelve tiles and four bands are labelled."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The navy stack is outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Layer roles are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 containers or components are marked."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The inset boxes group members outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There are no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The dark color fills are outside C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white and slate lettering is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The names fit the bands and tiles."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This banking architecture is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All technical labels use full names."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every pale band and its three inset tiles display names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The architecture sets out layers without C4 notation."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The layer functions are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 container or component appears."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Tiles encode layer membership outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There are no BPMN gateways in the stack."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The neutral fills group layers outside C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text baselines are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "None of the tile or band names is unusually long."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The stack is outside UK government chart styles."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Terms such as Web banking and Customer record are written in full."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All bands and tiles have visible names."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "This architecture view is outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Layer roles are described outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 containers or components appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The rectangles are layer groups outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The layered diagram contains no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The pale fills are outside C4 notation."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and notes are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long name requires abbreviation."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The architecture stack is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "All technical names use full terms such as Cloud hosting."
+          }
+        }
+      }
+    }
+  ]
 }

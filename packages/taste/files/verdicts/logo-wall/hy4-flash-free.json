@@ -1,7 +1,7 @@
 {
   "block": "logo-wall",
   "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
-  "checklist": "sha256:6414e2815d2b32556683c6ee693eaa35b817ad2a6bf250d6b02ebbf438bd9bd2",
+  "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Each mark appears whole, with no visible stretching, cropping or redrawing."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A clear bold title sits above the wall of marks."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "This is a logo wall rather than a finding-led chart, so no chart finding is claimed in the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the title is short in any case."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart, so ONS front-loading does not apply."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle or statistical measure that would need geographic or time context."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy title has strong contrast against the white background."
@@ -98,34 +70,6 @@
       "logo-wall-unaltered": {
         "answer": "yes",
         "evidence": "The marks look complete and correctly proportioned, with no crop or distortion."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The title is clearly visible at the top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "A logo wall with no chart exhibit, so the finding rule has nothing to apply to."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart; the headline is only nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is present."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -161,34 +105,6 @@
         "answer": "yes",
         "evidence": "All marks appear intact and undistorted on the cream field."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "An identifiable bold title sits above the logos."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "This is not a general-audience finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle describing a statistical measure."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on the pale cream background is well above the contrast threshold."
@@ -222,34 +138,6 @@
       "logo-wall-unaltered": {
         "answer": "yes",
         "evidence": "The logos are whole and undistorted inside their cards."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold white title is clearly present above the cards."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart exhibit is shown, so the finding-led headline rule does not apply."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No statistical subtitle is used."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -285,34 +173,6 @@
         "answer": "yes",
         "evidence": "No mark is cropped, stretched or redrawn; each is shown in full."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "There is a clearly identifiable title above the grid."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "This is a logo wall, not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle with statistical context appears."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on clean white has high contrast."
@@ -347,38 +207,251 @@
         "answer": "yes",
         "evidence": "Each mark is whole and keeps its proper proportions."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A distinct bold title is visible at the top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "No chart finding is being reported here."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy title stands out clearly on the pale background."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:8cb38601bff38966e01fe29a84a26314e42f58ddeaeb19d9e90d815df1c0eb7d",
+    "consulting": "sha256:cd82e1d0e4b8312464167d155ceb6c420400e8f745c2d91da40d8356460a9981",
+    "editorial": "sha256:62404af2fe0b0f627311098d5764e377731dc26f49727fe7de1d653cf8c7327d",
+    "midnight": "sha256:434dd38424919e96acc3daed880541d78e6887a3666c4b322a85da667611848f",
+    "neutral": "sha256:3f3823d56dfc96c623c6ad3e13890f1610591f6a90fe10770d0ea770758050e8",
+    "technical": "sha256:29c7bd93f284c4994cc938d58ee51fb548b0c89d49e88f308f17eac46e8c956e"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:8cb38601bff38966e01fe29a84a26314e42f58ddeaeb19d9e90d815df1c0eb7d",
+      "freshHash": "sha256:8cb38601bff38966e01fe29a84a26314e42f58ddeaeb19d9e90d815df1c0eb7d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:cd82e1d0e4b8312464167d155ceb6c420400e8f745c2d91da40d8356460a9981",
+      "freshHash": "sha256:cd82e1d0e4b8312464167d155ceb6c420400e8f745c2d91da40d8356460a9981",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:920a02ea1d27a113551346bec03ff55bad4f93a31b9b5e322a62ea72ca6dabdd",
+      "freshHash": "sha256:62404af2fe0b0f627311098d5764e377731dc26f49727fe7de1d653cf8c7327d",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00028935185185185184,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:8f6b254a4d626b596b6687abe5804fcb5a1b46d19c49bcd1440541a612de8b45",
+      "freshHash": "sha256:434dd38424919e96acc3daed880541d78e6887a3666c4b322a85da667611848f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.0014949845679012345,
+      "maxChannelDelta": 50
+    },
+    "neutral": {
+      "judgedHash": "sha256:600ec4fd8b50fce2201607dc92f78e94f18abaf51f152583a92b1934236a18ba",
+      "freshHash": "sha256:3f3823d56dfc96c623c6ad3e13890f1610591f6a90fe10770d0ea770758050e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:29c7bd93f284c4994cc938d58ee51fb548b0c89d49e88f308f17eac46e8c956e",
+      "freshHash": "sha256:29c7bd93f284c4994cc938d58ee51fb548b0c89d49e88f308f17eac46e8c956e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:be7b11f23d38492bf720dad68c31ccafdc55315037462c74d4f7595ca9876d91",
+      "checklist": "sha256:6414e2815d2b32556683c6ee693eaa35b817ad2a6bf250d6b02ebbf438bd9bd2",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A clear bold title sits above the wall of marks."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "This is a logo wall rather than a finding-led chart, so no chart finding is claimed in the headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the title is short in any case."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart, so ONS front-loading does not apply."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle or statistical measure that would need geographic or time context."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The title is clearly visible at the top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "A logo wall with no chart exhibit, so the finding rule has nothing to apply to."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart; the headline is only nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is present."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "An identifiable bold title sits above the logos."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "This is not a general-audience finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle describing a statistical measure."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold white title is clearly present above the cards."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart exhibit is shown, so the finding-led headline rule does not apply."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No statistical subtitle is used."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "There is a clearly identifiable title above the grid."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "This is a logo wall, not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle with statistical context appears."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A distinct bold title is visible at the top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "No chart finding is being reported here."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

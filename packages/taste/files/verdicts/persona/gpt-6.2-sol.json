@@ -1,7 +1,7 @@
 {
   "block": "persona",
   "definition": "sha256:8e2c2e975c25c09e4e5c1a1f5c94660e967c19d1d8be73b39dc2a44be434a40c",
-  "checklist": "sha256:a79a4b2d8ef06af1a2f32d7473cce920d13cf2088add3176934fee2d309ae96d",
+  "checklist": "sha256:f26fdfcd7b6217ab46aa0168df3e52ba8a02a34f21a26e54bea7e25240102959",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,17 +41,9 @@
         "answer": "n/a",
         "evidence": "Illustrative persona identifies the profile's provenance and there is no status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "No GOV.UK-style status tag appears in the card."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Illustrative persona explains the category in words above Mara's name."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "There is a single plain provenance label without a group of Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -60,34 +52,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Dark slate provenance text sits on a pale blue-gray card."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A named user profile is shown without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The exhibit describes a dispatcher without plotting data."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The persona heading does not title an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Mara Ortiz heads a profile without an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Warehouse dispatcher is a role line in a persona, with no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The card has no C4 diagram or software architecture content."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS exhibit appears in the user profile."
       },
       "header-contrast": {
         "answer": "yes",
@@ -101,25 +65,9 @@
         "answer": "yes",
         "evidence": "The introduction uses Mara for the same person named Mara Ortiz at the top."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The dispatcher card contains no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The profile has no chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Goals and Frustrations are bullet lists without horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart in the exhibit."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The image is an illustrative persona with no technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -140,10 +88,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Goals and Frustrations appear immediately above their lists in bold."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullet lists are part of a persona and do not use GOV.UK guidance styling."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -191,17 +135,9 @@
         "answer": "n/a",
         "evidence": "The gray text describes the kind of persona and there is no status tag."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The gray provenance line is not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The meaning is spelled out as Illustrative persona on the same gray fill as the profile."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "The single category line has no Carbon-style tag peers."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -210,34 +146,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "The gray provenance label has a much lighter gray background."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The slide presents an illustrative profile without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The name heads a user profile rather than a statistical exhibit."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The serif name is the persona header and no ONS chart is present."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart beneath the name."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The role line provides user context without a statistical chart or subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The portrait and lists do not form a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The card includes no IBCS financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -251,25 +159,9 @@
         "answer": "yes",
         "evidence": "The profile text calls the dispatcher Mara, consistent with the Mara Ortiz heading."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The profile contains no chart annotation."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no chart categories to shorten."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The four entries are bullets without bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The persona is outside the UK government chart scope."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure or figure labels appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -290,10 +182,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The headings Goals and Frustrations directly introduce their respective pairs."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists belong to a consulting-style profile rather than GOV.UK-style content."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -341,17 +229,9 @@
         "answer": "n/a",
         "evidence": "The provenance line identifies an example profile and no status tag is shown."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The cream card does not show a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words Illustrative persona explicitly identify the profile as illustrative."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "There is only one text label and no Carbon tag group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -360,34 +240,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "The dark warm-gray provenance text contrasts with the cream card."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The cream card shows a person and project needs, with no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The profile name and portrait do not present a chart finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The headed exhibit is a persona rather than an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The named profile has no ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The name and dispatcher role describe a persona without chart statistics."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no architecture drawing."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The profile notes a warehouse role and shows no IBCS reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -401,25 +253,9 @@
         "answer": "yes",
         "evidence": "The prose opens with Mara, using the same given name as the profile label."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The persona block has no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The lists describe a person's needs and are not chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit contains no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart appears under the persona name."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure appears with the profile."
       },
       "label-contrast": {
         "answer": "yes",
@@ -440,10 +276,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Goals and Frustrations visibly lead into the two groups."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The cream persona lists are not presented in GOV.UK style."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -491,17 +323,9 @@
         "answer": "n/a",
         "evidence": "The only tag-like text identifies provenance rather than a status."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The dark persona has no GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Illustrative persona identifies the category through explicit wording on the card."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Only one provenance label is present, with no Carbon-style group."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -510,34 +334,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "The light blue-gray provenance text is distinct from the dark navy card."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The content is an illustrative user profile without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The white Mara Ortiz heading introduces a persona rather than a chart finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The name heads the dark persona block outside ONS chart scope."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart in the profile."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle gives Mara's job and no statistical chart is shown."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "A person and two lists appear without C4 architecture notation."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No financial report or IBCS exhibit appears."
       },
       "header-contrast": {
         "answer": "yes",
@@ -551,25 +347,9 @@
         "answer": "yes",
         "evidence": "The name in the heading is carried into the body as Mara."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The card has roles and list headings without chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no chart category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The profile has no horizontal bars and associated labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a persona without a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical figure accompanies the text."
       },
       "label-contrast": {
         "answer": "yes",
@@ -590,10 +370,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Bold Goals and Frustrations appear just above their pairs of entries."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists use a dark persona card treatment without a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -641,17 +417,9 @@
         "answer": "n/a",
         "evidence": "The label says the profile is illustrative, and no separate status tag appears."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The label is plain profile text rather than a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words expressly identify it as an illustrative persona without a colour cue."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "There is no peer group of Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -660,34 +428,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "The dark gray category label is readable on the pale gray card."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "A dispatcher profile appears without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading names a user persona and presents no statistical finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The title belongs to a persona rather than an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The card contains no ONS chart under the profile heading."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Warehouse dispatcher serves as a role line and there is no statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 system or scope shown."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit is about a dispatcher's work without financial reporting."
       },
       "header-contrast": {
         "answer": "yes",
@@ -701,25 +441,9 @@
         "answer": "yes",
         "evidence": "The brief prose refers to Mara, preserving the name used in the header."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The rounded profile has no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The profile does not contain chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There is no bar chart beside the role or list labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart in the persona."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The profile has no technical figure with abbreviated labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -740,10 +464,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Bold Goals and Frustrations lead directly into their own lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The lists appear in a persona card without GOV.UK styling."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -791,17 +511,9 @@
         "answer": "n/a",
         "evidence": "The text describes the example's provenance and no status tag is displayed."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "The provenance label appears as plain text in a technical persona and no GOV.UK-style status tag is shown."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The label says Illustrative persona directly without a status colour legend."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "No group of Carbon-style tags appears with the provenance line."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -810,34 +522,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "The label's slate letters appear against a much lighter blue-gray card."
-      },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The name is the heading of a dispatcher profile without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The exhibit describes an illustrative user rather than a statistical finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The blue-gray profile contains no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style chart appears under the name and job title."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The secondary heading gives a role in a persona profile, with no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 architecture diagram within the profile."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The block gives operational goals for a dispatcher and no IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -851,25 +535,9 @@
         "answer": "yes",
         "evidence": "Mara in the job-context sentence repeats the given name from the profile label."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The technical style contains no chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The person and her notes are not chart categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The exhibit uses bullets rather than a horizontal bar display."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The profile has no technical figure or figure glossary."
       },
       "label-contrast": {
         "answer": "yes",
@@ -891,10 +559,6 @@
         "answer": "yes",
         "evidence": "Goals and Frustrations appear as bold headings directly before their entries."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The bullet lists are within a technical persona card, not a GOV.UK-style exhibit."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No list entry trails off with a semicolon, comma or conjunction."
@@ -908,5 +572,414 @@
         "evidence": "Dark navy bullets and copy contrast strongly with the pale blue-gray fill."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2d8dab0550e1d5dd966557a3b1b068c19f8040357e1658fd7b725c3da1b0c26d",
+    "consulting": "sha256:a6e8de144dece5110a5bc3160ddff417affa6901ac4ca28b54461ce6ff7cd8ca",
+    "editorial": "sha256:f86b011b61b45d89edd9edc3bd2d814c4bc86a2fcf8e86c1850af958f1739551",
+    "midnight": "sha256:0a758b70b84be5bee094a67d413c657924e478217e0e8997563abe3087fa1e18",
+    "neutral": "sha256:3f98ebca00e27187163d0fea769f42153dfb0d057c8222ae6753fa8c7e676766",
+    "technical": "sha256:7ea24450f25cc9e5729f0971a6a1ead4cd9d1731a58f8b0502e5340c12afb4b3"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:2d8dab0550e1d5dd966557a3b1b068c19f8040357e1658fd7b725c3da1b0c26d",
+      "freshHash": "sha256:2d8dab0550e1d5dd966557a3b1b068c19f8040357e1658fd7b725c3da1b0c26d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:a6e8de144dece5110a5bc3160ddff417affa6901ac4ca28b54461ce6ff7cd8ca",
+      "freshHash": "sha256:a6e8de144dece5110a5bc3160ddff417affa6901ac4ca28b54461ce6ff7cd8ca",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:f86b011b61b45d89edd9edc3bd2d814c4bc86a2fcf8e86c1850af958f1739551",
+      "freshHash": "sha256:f86b011b61b45d89edd9edc3bd2d814c4bc86a2fcf8e86c1850af958f1739551",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:0a758b70b84be5bee094a67d413c657924e478217e0e8997563abe3087fa1e18",
+      "freshHash": "sha256:0a758b70b84be5bee094a67d413c657924e478217e0e8997563abe3087fa1e18",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:3f98ebca00e27187163d0fea769f42153dfb0d057c8222ae6753fa8c7e676766",
+      "freshHash": "sha256:3f98ebca00e27187163d0fea769f42153dfb0d057c8222ae6753fa8c7e676766",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:7ea24450f25cc9e5729f0971a6a1ead4cd9d1731a58f8b0502e5340c12afb4b3",
+      "freshHash": "sha256:7ea24450f25cc9e5729f0971a6a1ead4cd9d1731a58f8b0502e5340c12afb4b3",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:8e2c2e975c25c09e4e5c1a1f5c94660e967c19d1d8be73b39dc2a44be434a40c",
+      "checklist": "sha256:a79a4b2d8ef06af1a2f32d7473cce920d13cf2088add3176934fee2d309ae96d",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "No GOV.UK-style status tag appears in the card."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "There is a single plain provenance label without a group of Carbon-style tags."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A named user profile is shown without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The exhibit describes a dispatcher without plotting data."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The persona heading does not title an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Mara Ortiz heads a profile without an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Warehouse dispatcher is a role line in a persona, with no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The card has no C4 diagram or software architecture content."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS exhibit appears in the user profile."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The dispatcher card contains no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The profile has no chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart in the exhibit."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The image is an illustrative persona with no technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullet lists are part of a persona and do not use GOV.UK guidance styling."
+          }
+        },
+        "consulting": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The gray provenance line is not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "The single category line has no Carbon-style tag peers."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The slide presents an illustrative profile without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The name heads a user profile rather than a statistical exhibit."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The serif name is the persona header and no ONS chart is present."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart beneath the name."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The role line provides user context without a statistical chart or subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The portrait and lists do not form a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The card includes no IBCS financial reporting."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The profile contains no chart annotation."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no chart categories to shorten."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The persona is outside the UK government chart scope."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure or figure labels appear."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists belong to a consulting-style profile rather than GOV.UK-style content."
+          }
+        },
+        "editorial": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The cream card does not show a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "There is only one text label and no Carbon tag group."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The cream card shows a person and project needs, with no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The profile name and portrait do not present a chart finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The headed exhibit is a persona rather than an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The named profile has no ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The name and dispatcher role describe a persona without chart statistics."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no architecture drawing."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The profile notes a warehouse role and shows no IBCS reporting."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The persona block has no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The lists describe a person's needs and are not chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart appears under the persona name."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure appears with the profile."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The cream persona lists are not presented in GOV.UK style."
+          }
+        },
+        "midnight": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The dark persona has no GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Only one provenance label is present, with no Carbon-style group."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The content is an illustrative user profile without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The white Mara Ortiz heading introduces a persona rather than a chart finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The name heads the dark persona block outside ONS chart scope."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart in the profile."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle gives Mara's job and no statistical chart is shown."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "A person and two lists appear without C4 architecture notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No financial report or IBCS exhibit appears."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The card has roles and list headings without chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no chart category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a persona without a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical figure accompanies the text."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists use a dark persona card treatment without a GOV.UK-style list."
+          }
+        },
+        "neutral": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The label is plain profile text rather than a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "There is no peer group of Carbon-style tags."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "A dispatcher profile appears without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading names a user persona and presents no statistical finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The title belongs to a persona rather than an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The card contains no ONS chart under the profile heading."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Warehouse dispatcher serves as a role line and there is no statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 system or scope shown."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit is about a dispatcher's work without financial reporting."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The rounded profile has no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The profile does not contain chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart in the persona."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The profile has no technical figure with abbreviated labels."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The lists appear in a persona card without GOV.UK styling."
+          }
+        },
+        "technical": {
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "The provenance label appears as plain text in a technical persona and no GOV.UK-style status tag is shown."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "No group of Carbon-style tags appears with the provenance line."
+          },
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The name is the heading of a dispatcher profile without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The exhibit describes an illustrative user rather than a statistical finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The blue-gray profile contains no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style chart appears under the name and job title."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The secondary heading gives a role in a persona profile, with no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 architecture diagram within the profile."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The block gives operational goals for a dispatcher and no IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The technical style contains no chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The person and her notes are not chart categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is visible."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The profile has no technical figure or figure glossary."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The bullet lists are within a technical persona card, not a GOV.UK-style exhibit."
+          }
+        }
+      }
+    }
+  ]
 }

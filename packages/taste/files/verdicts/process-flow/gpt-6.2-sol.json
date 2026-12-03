@@ -1,7 +1,7 @@
 {
   "block": "process-flow",
   "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
-  "checklist": "sha256:a9d3c81a09c7c0505e3f8d61c2d31fe0e1e254eb2a300063f952edd44caac2d5",
+  "checklist": "sha256:8bbaca0624c9769ee7fbd4c27e37f3ed6b7a9ef5f53db1bbfc3c203ee0f806e1",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,69 +41,9 @@
         "answer": "yes",
         "evidence": "All four notes start directly below and stay within their step widths."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The boxes show fulfillment steps outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The steps are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The step details are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "There are no C4 containers or components."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The progress outline is outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The single path has no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Progress fills are outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark headings stand out on the blue and pale gray boxes."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The warehouse timing note sits under Pick and pack."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Carrier in the heading matches carriers in the detail."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All step and caption text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every step name fits in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The flow is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The fulfillment diagram uses ordinary words rather than technical notation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark headings on light fills and slate details on white have clear contrast."
       }
     },
     "consulting": {
@@ -139,69 +79,9 @@
         "answer": "yes",
         "evidence": "The queue, facility, pickup and delivery notes stay within their step columns."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The steps are operations rather than systems."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The process is outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The captions describe fulfillment outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 container or component appears."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The border represents progress outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateway lies on the linear route."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Lilac and gray distinguish progress outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black headings contrast with gray and lilac."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The 94% note sits directly below Deliver."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Carrier is used in both the stage name and its pickup detail."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and details are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The stage names are short."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The flow has step boxes rather than horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The flow is outside UK government chart style."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The step language has no technical notation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels and gray captions are clear against pale fills and white."
       }
     },
     "editorial": {
@@ -237,69 +117,9 @@
         "answer": "yes",
         "evidence": "Each two-line note stays in its block's column."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The blocks depict fulfillment actions outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "There are no C4 node types."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The process copy is outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "The flow has no C4 container or component."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The step outline is a progress cue outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "There are no BPMN gateways."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Cream and rust encode progress outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black names read clearly on cream and muted rust."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The pickup detail sits under Hand to carrier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Carrier is the common term in the handoff heading and note."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The headings and wrapped details remain horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All names fit in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars are present."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The flow is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The headings use ordinary operational wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark names and brown captions contrast with the cream, rust and off-white backgrounds."
       }
     },
     "midnight": {
@@ -335,69 +155,9 @@
         "answer": "yes",
         "evidence": "Every note sits under its own box and wraps within its width."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The steps are fulfillment actions outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The diagram is outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The step notes are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 component or container is drawn."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outline shows progress outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The linear process has no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The blue and navy progress cues are outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White titles contrast with dark navy and blue."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The warehouse note is aligned below the packing box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The carrier term appears consistently in the heading and corresponding note."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All names and details are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category requires shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The boxes are steps without a bar series."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The dark process is outside UK government chart style."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The fulfillment labels use no technical abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White headings and slate captions stand out against their dark fills and canvas."
       }
     },
     "neutral": {
@@ -433,69 +193,9 @@
         "answer": "yes",
         "evidence": "The four captions each stay in their corresponding box column."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The blocks show process actions outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The nodes are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The step captions describe operations outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 container or component appears."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The outline shows a process state outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "No BPMN gateway interrupts the chain."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The progress fills are outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black headings contrast with periwinkle and pale gray."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The store, web and app note sits below Take the order."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The pickup note uses the same carrier term as its heading."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every step name is short and complete."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontally plotted bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The diagram uses everyday fulfillment terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels and gray notes stand out on pale fills and white."
       }
     },
     "technical": {
@@ -531,70 +231,443 @@
         "answer": "yes",
         "evidence": "Each note wraps within its own step width."
       },
-      "node-name": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a fulfillment process outside architecture."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "The steps are outside C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "The process annotations are outside C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 components or containers appear."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "The border highlights progress outside C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "The linear flow has no BPMN gateway."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "The step colors signify progress outside C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Navy headings are clear on pale blue and gray fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The next-day percentage sits directly below Deliver."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Carrier names the same party in the stage heading and note."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All box and annotation labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All names display in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The row has no horizontal bar series."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide is outside UK government chart conventions."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The operational terms have no technical abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy titles and dark slate captions contrast with pale backgrounds."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+    "consulting": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+    "editorial": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+    "midnight": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+    "neutral": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+    "technical": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+      "freshHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+      "freshHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:1b97cb57add74270da5a5e35cc9128e3bb1fcb154ec9d53f7bc10050f4c71952",
+      "freshHash": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 34
+    },
+    "midnight": {
+      "judgedHash": "sha256:a8ecc719700593444538ac56ae837496b1071d5c5d6971bbe7b285e0d944d59d",
+      "freshHash": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:b0599957a35543ef53ba83e9a588f50b51bbd53ea2a82f761f06bd265de8e39e",
+      "freshHash": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 36
+    },
+    "technical": {
+      "judgedHash": "sha256:22c76d0db808a2a3bf52fcfa7d47a21314f1f52f907627cd120b4db941708b1b",
+      "freshHash": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 23
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
+      "checklist": "sha256:a9d3c81a09c7c0505e3f8d61c2d31fe0e1e254eb2a300063f952edd44caac2d5",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The boxes show fulfillment steps outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The steps are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The step details are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "There are no C4 containers or components."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The progress outline is outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The single path has no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Progress fills are outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The warehouse timing note sits under Pick and pack."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Carrier in the heading matches carriers in the detail."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All step and caption text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every step name fits in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The flow is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The fulfillment diagram uses ordinary words rather than technical notation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark headings on light fills and slate details on white have clear contrast."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The steps are operations rather than systems."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The process is outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The captions describe fulfillment outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 container or component appears."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The border represents progress outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateway lies on the linear route."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Lilac and gray distinguish progress outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 94% note sits directly below Deliver."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Carrier is used in both the stage name and its pickup detail."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and details are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The stage names are short."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The flow has step boxes rather than horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The flow is outside UK government chart style."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The step language has no technical notation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and gray captions are clear against pale fills and white."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The blocks depict fulfillment actions outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "There are no C4 node types."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The process copy is outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "The flow has no C4 container or component."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The step outline is a progress cue outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "There are no BPMN gateways."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Cream and rust encode progress outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The pickup detail sits under Hand to carrier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Carrier is the common term in the handoff heading and note."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The headings and wrapped details remain horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All names fit in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars are present."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The flow is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The headings use ordinary operational wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and brown captions contrast with the cream, rust and off-white backgrounds."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The steps are fulfillment actions outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The diagram is outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The step notes are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 component or container is drawn."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outline shows progress outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The linear process has no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The blue and navy progress cues are outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The warehouse note is aligned below the packing box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The carrier term appears consistently in the heading and corresponding note."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All names and details are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category requires shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The boxes are steps without a bar series."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The dark process is outside UK government chart style."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The fulfillment labels use no technical abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White headings and slate captions stand out against their dark fills and canvas."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The blocks show process actions outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The nodes are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The step captions describe operations outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 container or component appears."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The outline shows a process state outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "No BPMN gateway interrupts the chain."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The progress fills are outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The store, web and app note sits below Take the order."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The pickup note uses the same carrier term as its heading."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every step name is short and complete."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontally plotted bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The diagram uses everyday fulfillment terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and gray notes stand out on pale fills and white."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a fulfillment process outside architecture."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "The steps are outside C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "The process annotations are outside C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 components or containers appear."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "The border highlights progress outside C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "The linear flow has no BPMN gateway."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "The step colors signify progress outside C4."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The next-day percentage sits directly below Deliver."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Carrier names the same party in the stage heading and note."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All box and annotation labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All names display in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The row has no horizontal bar series."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide is outside UK government chart conventions."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The operational terms have no technical abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy titles and dark slate captions contrast with pale backgrounds."
+          }
+        }
+      }
+    }
+  ]
 }

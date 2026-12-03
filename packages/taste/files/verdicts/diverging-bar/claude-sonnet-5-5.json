@@ -1,7 +1,7 @@
 {
   "block": "diverging-bar",
   "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
-  "checklist": "sha256:5721b3d4cf4bbbedce4bce9b42137a3703d1a1c84aae5e31c65651025e5ae2c1",
+  "checklist": "sha256:96ff23a71611a5480b5774045a0b03e3692095c758d2857f8fb5264766e50a1e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -57,41 +57,9 @@
         "answer": "yes",
         "evidence": "Row labels right-aligned, all ending at x about 236."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black labels on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "All percentages are inside segments; there are no outside bar labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All values positive shares."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; labels are two-digit percentages anyway."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -117,29 +85,13 @@
         "answer": "yes",
         "evidence": "Subtitle names the measure (agreement), Great Britain and 7 January-1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not a financial IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title and slate subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Office for National Statistics named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -203,41 +155,9 @@
         "answer": "yes",
         "evidence": "Row labels share right edge x about 236."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Percentages are inside segments."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -263,29 +183,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not a financial IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title, grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Office for National Statistics named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -349,41 +253,9 @@
         "answer": "yes",
         "evidence": "Row labels share right edge x about 243."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Percentages inside segments."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -409,29 +281,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not a financial IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, warm grey subtitle on cream."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Office for National Statistics named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -495,41 +351,9 @@
         "answer": "yes",
         "evidence": "Row labels share right edge x about 245."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels on dark navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Percentages inside segments."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -555,29 +379,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not a financial IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title, grey-blue subtitle on navy."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Office for National Statistics named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -641,41 +449,9 @@
         "answer": "yes",
         "evidence": "Row labels share right edge x about 243."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Percentages inside segments."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -701,29 +477,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not a financial IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Black title, mid-grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Office for National Statistics named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -787,41 +547,9 @@
         "answer": "yes",
         "evidence": "Row labels share right edge x about 249."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Black on near-white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Percentages inside segments."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Not a line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; two-digit percentages."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -847,29 +575,13 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, Great Britain, 7 January-1 February 2026."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not a financial IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title, slate subtitle on near-white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4."
-      },
-      "source-line-organisation": {
-        "answer": "yes",
-        "evidence": "Office for National Statistics named."
       },
       "source-line-below": {
         "answer": "yes",
@@ -884,5 +596,366 @@
         "evidence": "Slate on near-white, about 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+    "consulting": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+    "editorial": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+    "midnight": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+    "neutral": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+    "technical": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+      "freshHash": "sha256:49b466c8c5ed364d830f1822eb6fdc9f2e3dc680e16dba9df85dbe5e3de44158",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+      "freshHash": "sha256:550e90538fde60d67c7ac0b5d85b410ba96187fb964bf51c1c0011ea6f3a520f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:48d25aa5310f616f076e240bfc9d2faf049b3746f4b18f87231a82db44796fc0",
+      "freshHash": "sha256:ea2027d6566683d4fc7b0b6b114e2372e7e18f0062b1cce2734e8e4d2bd9a75b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 27
+    },
+    "midnight": {
+      "judgedHash": "sha256:63048ee79502417eb265f0b32c89d1048a81b938e9dc4fcd3d34afef32e1c2d3",
+      "freshHash": "sha256:bf20a20eac744a4c79b132b02254b435310f30595cd27cff9ac0379e5c900852",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 39
+    },
+    "neutral": {
+      "judgedHash": "sha256:7db15c3f743aff07f539fd853f28f03686b880538bb665486f2e89f925fb077f",
+      "freshHash": "sha256:09e05afb6877a94c9f60af096e3a83af3d95e4ff8dce6087441a467f5f5d62c5",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 29
+    },
+    "technical": {
+      "judgedHash": "sha256:d8257359117e7b1fde53c17341f2561c4792a095d2da4d9b8a6a25ce663bfdcf",
+      "freshHash": "sha256:b76a45fa8257e444dd79f5dc90ace4c1d0056a44fed9f4aea49a2d7a0027fe88",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:2185f574ae00308581c6807f0003f198f44ffd3af7329129877f3fee10f73718",
+      "checklist": "sha256:5721b3d4cf4bbbedce4bce9b42137a3703d1a1c84aae5e31c65651025e5ae2c1",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "All percentages are inside segments; there are no outside bar labels."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All values positive shares."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; labels are two-digit percentages anyway."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not a financial IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Office for National Statistics named."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Percentages are inside segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; two-digit percentages."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not a financial IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Office for National Statistics named."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Percentages inside segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; two-digit percentages."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not a financial IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Office for National Statistics named."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Percentages inside segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; two-digit percentages."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not a financial IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Office for National Statistics named."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Percentages inside segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; two-digit percentages."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not a financial IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Office for National Statistics named."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Percentages inside segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Not a line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; two-digit percentages."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not a financial IBCS exhibit."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under chart."
+          },
+          "source-line-organisation": {
+            "answer": "yes",
+            "evidence": "Office for National Statistics named."
+          }
+        }
+      }
+    }
+  ]
 }

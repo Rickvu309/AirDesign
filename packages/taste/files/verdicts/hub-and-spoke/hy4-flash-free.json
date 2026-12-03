@@ -1,7 +1,7 @@
 {
   "block": "hub-and-spoke",
   "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
-  "checklist": "sha256:90e1499e4d7cd22a96a6531a938b4778bf3f6a6a27e3f1bcfca60e37553cb87e",
+  "checklist": "sha256:6ccddb992f6bddc080d26bd4e00643d2cd8dde6248865d157ab93fb3050ce384",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Every item label is a single plain noun naming a business function."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The hub and each of the six boxes have a clearly visible name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "This is a hub-and-spoke, not a C4 diagram, so no node types are called for."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; each box still states a responsibility at a glance, such as 'Targets offers by past buys'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 container or component diagram, so no technology label is required."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the circle simply marks the hub and needs no key."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways or diamonds appear anywhere in the image."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the blue hub and pale-grey items are each used consistently."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on the pale-grey boxes and on the light-blue circle is clearly legible."
@@ -77,25 +49,9 @@
         "answer": "yes",
         "evidence": "Labels are plain department names consistent with their plain-language descriptions, with no conflicting exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text in the boxes and in the hub is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart or long category names appear; all item labels are short single words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars, so bar label alignment does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are in a sans serif face in any case."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear in any of the labels."
       },
       "label-contrast": {
         "answer": "yes",
@@ -131,34 +87,6 @@
         "answer": "yes",
         "evidence": "Marketing, Sales, Service, Finance, Stores and Logistics are all single-noun business function names."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The hub and all six boxes show visible names."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so explicit node types are not required here."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; still, each box carries a one-line responsibility like 'Bills one account each'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component is shown, so technology labels are not in play."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; circle versus box is self-explanatory and no key is needed."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "There is no BPMN diagram and no diamond gateway in the image."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; the blue circle and grey boxes are each coloured the same way throughout."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the grey boxes and on the blue circle is well above a legible contrast."
@@ -171,25 +99,9 @@
         "answer": "yes",
         "evidence": "The plain labels match the everyday wording of their descriptions, with no exhibit text to contradict them."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All label and hub text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There is no chart and no long category name; labels are short words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars are present to align labels beside."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart, and the labels appear sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None of the labels contains an abbreviation."
       },
       "label-contrast": {
         "answer": "yes",
@@ -225,34 +137,6 @@
         "answer": "yes",
         "evidence": "Each item is named with a single noun for a business function, so the forms match."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Both the hub and every item box display a visible name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram, so node types do not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; each box nonetheless gives a short responsibility such as 'Spots members at the till'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component is drawn, so no technology needs identifying."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the distinct circle simply marks the hub and is obvious without a key."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateway or diamond shape appears in this image."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the tan hub and beige items are each used uniformly."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark brown text stands out clearly on the tan circle and the beige boxes."
@@ -265,25 +149,9 @@
         "answer": "yes",
         "evidence": "The labels are plain function names that agree with their short descriptions, and there is no separate exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every line of text, including the wrapped subtitle, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart is present and the category names are short single words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "The image has no horizontal bars, so this rule has nothing to apply to."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the typeface is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is used in any label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -319,34 +187,6 @@
         "answer": "yes",
         "evidence": "The item labels are all single nouns for business functions, in the same form."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The hub and each dark box have a clearly visible white name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so there are no node types to identify."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; each box still shows a brief responsibility such as 'Resolves cases faster'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "This is not a C4 container or component diagram, so technology labels are not relevant."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the larger circle is plainly the hub and needs no key."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN diagram or diamond gateway is present."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; the blue hub and the uniform dark boxes are coloured consistently."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text reads strongly against the dark blue hub, the dark boxes and the near-black background."
@@ -359,25 +199,9 @@
         "answer": "yes",
         "evidence": "The plain department labels match their everyday descriptions, with no conflicting exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All white text in the hub and boxes is aligned horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "There is no chart and no long category name; the labels are short words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars exist, so there are no bar-adjacent labels to check."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the labels are rendered in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation appears in any label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -413,34 +237,6 @@
         "answer": "yes",
         "evidence": "All item names are single nouns naming the same kind of thing, a business function."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The hub and all six boxes have visible names."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so node types are not part of this image."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; each box gives a short responsibility such as 'Ships to checked addresses'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 container or component is depicted, so no technology label is needed."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the circle's role as hub is clear without a key."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "There is no BPMN gateway or diamond anywhere in the slide."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; the periwinkle hub and grey items are consistently coloured."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on the light grey boxes and on the light periwinkle circle is clearly readable."
@@ -453,25 +249,9 @@
         "answer": "yes",
         "evidence": "The plain-language labels agree with their short descriptions and there is no other exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text in the hub and boxes is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart is used and the category names are short single words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars appear, so there are no bar labels to align."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the label typeface is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation is present in any label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -507,34 +287,6 @@
         "answer": "yes",
         "evidence": "Marketing, Sales, Service, Finance, Stores and Logistics are all single-noun names of the same kind of thing."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "The hub and each surrounding box carry a visible name."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "This is a hub-and-spoke rather than a C4 diagram, so node types do not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; each box still has a one-line responsibility like 'Sees every open quote'."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "There is no C4 container or component, so no technology identification is required."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the circle is plainly the hub and carries no coded meaning needing a key."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "The image has no BPMN gateway and no diamond shape."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the blue hub and grey item boxes are used consistently."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark navy text on the light grey boxes and on the periwinkle circle is easily legible."
@@ -547,30 +299,351 @@
         "answer": "yes",
         "evidence": "The labels use the same plain terms as their short descriptions, with no conflicting exhibit text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text in the boxes and in the hub is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No chart is present and the labels are short words, not long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no horizontal bars, so no bar label right-edge alignment applies."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not a UK government chart; the typeface is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviation appears in any of the labels."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Essential text is dark on light backgrounds throughout and reads clearly."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+    "consulting": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+    "editorial": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+    "midnight": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+    "neutral": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+    "technical": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:fea14e9b2dabf565999e05a33956839810cd50c6d3684ed8b5cca7b3f29fe16e",
+      "freshHash": "sha256:b58a2635e386e3e2b2755620cdd39cf5c27e0ccc817b886f61a44f64cf386608",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "consulting": {
+      "judgedHash": "sha256:5c739164d52fd89a6091ccca0c18ee9fbde61bc1fa3c3e2e85611e4d9114c5db",
+      "freshHash": "sha256:a8ebe848d3fa4929e8a129e5107874eb49705202a34b25230a9afe8b668a2346",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "editorial": {
+      "judgedHash": "sha256:907340e0e86444a900698700e2763ae2a7d841623a71841508c1b0a5e2e3b0c7",
+      "freshHash": "sha256:6de49526c21efae00068077e9b89574fa8ed39592b25a0211f9f41c0aceb3d20",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:81bb9f7eee546d2333d2a011c3131284585439e21bcaf6aa041321b0223d9481",
+      "freshHash": "sha256:832b3e30e8504cc68ef133c1c8018f0240b48b805a0f9c40762303b1f60ced08",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "neutral": {
+      "judgedHash": "sha256:9825fcce4f8fbf1e4f426808e81e98e557c3d3b4a84c2880aa091e9fe005eed0",
+      "freshHash": "sha256:6de8fa60cc863d9097f47e6f58c0a4405d36ee5479b38a088963a2bc4e410426",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "technical": {
+      "judgedHash": "sha256:1c94a734895798d8719cffcece3fe6cb4dc89e66254a2c1880baba0b9221a38f",
+      "freshHash": "sha256:e1c2404e3584739f15817c3513e932c2534ed96613323ed248e1abc56ed9b01a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:983f9cc2c748ac341ed6faced39112ab17f72da87eded3b7d7c120c6e26f6e30",
+      "checklist": "sha256:90e1499e4d7cd22a96a6531a938b4778bf3f6a6a27e3f1bcfca60e37553cb87e",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The hub and each of the six boxes have a clearly visible name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "This is a hub-and-spoke, not a C4 diagram, so no node types are called for."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; each box still states a responsibility at a glance, such as 'Targets offers by past buys'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 container or component diagram, so no technology label is required."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the circle simply marks the hub and needs no key."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways or diamonds appear anywhere in the image."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the blue hub and pale-grey items are each used consistently."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text in the boxes and in the hub is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart or long category names appear; all item labels are short single words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are in a sans serif face in any case."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear in any of the labels."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The hub and all six boxes show visible names."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so explicit node types are not required here."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; still, each box carries a one-line responsibility like 'Bills one account each'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 container or component is shown, so technology labels are not in play."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; circle versus box is self-explanatory and no key is needed."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "There is no BPMN diagram and no diamond gateway in the image."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not C4; the blue circle and grey boxes are each coloured the same way throughout."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All label and hub text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There is no chart and no long category name; labels are short words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart, and the labels appear sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None of the labels contains an abbreviation."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Both the hub and every item box display a visible name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram, so node types do not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; each box nonetheless gives a short responsibility such as 'Spots members at the till'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 container or component is drawn, so no technology needs identifying."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the distinct circle simply marks the hub and is obvious without a key."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateway or diamond shape appears in this image."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the tan hub and beige items are each used uniformly."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every line of text, including the wrapped subtitle, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart is present and the category names are short single words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the typeface is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is used in any label."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The hub and each dark box have a clearly visible white name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so there are no node types to identify."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; each box still shows a brief responsibility such as 'Resolves cases faster'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "This is not a C4 container or component diagram, so technology labels are not relevant."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the larger circle is plainly the hub and needs no key."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN diagram or diamond gateway is present."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not C4; the blue hub and the uniform dark boxes are coloured consistently."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All white text in the hub and boxes is aligned horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "There is no chart and no long category name; the labels are short words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the labels are rendered in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation appears in any label."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The hub and all six boxes have visible names."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so node types are not part of this image."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; each box gives a short responsibility such as 'Ships to checked addresses'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 container or component is depicted, so no technology label is needed."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the circle's role as hub is clear without a key."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "There is no BPMN gateway or diamond anywhere in the slide."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not C4; the periwinkle hub and grey items are consistently coloured."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text in the hub and boxes is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart is used and the category names are short single words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the label typeface is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation is present in any label."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "The hub and each surrounding box carry a visible name."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "This is a hub-and-spoke rather than a C4 diagram, so node types do not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; each box still has a one-line responsibility like 'Sees every open quote'."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "There is no C4 container or component, so no technology identification is required."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the circle is plainly the hub and carries no coded meaning needing a key."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "The image has no BPMN gateway and no diamond shape."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the blue hub and grey item boxes are used consistently."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text in the boxes and in the hub is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No chart is present and the labels are short words, not long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not a UK government chart; the typeface is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviation appears in any of the labels."
+          }
+        }
+      }
+    }
+  ]
 }

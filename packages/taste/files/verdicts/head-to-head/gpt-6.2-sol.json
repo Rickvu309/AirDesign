@@ -1,7 +1,7 @@
 {
   "block": "head-to-head",
   "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
-  "checklist": "sha256:5b2170bbd9f500857fa5bd586e84965162be0bf9b5684bf2c28d6a5d0bd36f89",
+  "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "On-time deliveries is in the center and 97 and 91 sit beyond opposite outer ends."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold sentence about Cedar's delivery speed and renewal rate heads the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Cedar has fewer transit days (2.1 versus 3.4) and more renewals (92 versus 81), as the title says."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Cedar delivers faster and has a higher renewal rate uses nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words are Cedar delivers faster."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle names UK parcel delivery, claims and contract renewals and gives Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit shows parcel carrier performance bars, so C4 diagram titling does not apply."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "This is an operational parcel comparison with delivery, claims and renewals."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark title and slate subtitle are both distinct against white."
@@ -73,45 +45,9 @@
         "answer": "yes",
         "evidence": "Renewals in the row echoes contract renewals in the subtitle."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both lines of the on-time deliveries caption read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Claims per 1,000 parcels wraps onto two lines and retains the denominator."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The central category labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "UK and Q2 2026 are conventional geography and quarter notation in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The carrier names and central captions are dark navy on white."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The carrier results appear as horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Each bar shows an absolute carrier value, with no distinct variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The exhibit uses bars throughout."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All displayed results, including 2.1 and 3.4, are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The result labels are short, such as 97 and 2.1, and the claims row states its per-1,000 scale."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -143,34 +79,6 @@
         "answer": "yes",
         "evidence": "The central captions divide the columns, and 2.1 and 3.4 are beyond their outer tips."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold top line about Cedar's speed and renewals is the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The visual gives Cedar 2.1 transit days and 92 in renewals against Moorland's 3.4 and 81."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The bold Cedar title contains nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Cedar's faster delivery opens the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The gray subtitle provides the UK, Q2 2026 and the three topics under comparison."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide is a two-carrier bar exhibit with no system architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit compares parcel operations, with no financial measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy title and dark gray subtitle are clearly legible on white."
@@ -183,45 +91,9 @@
         "answer": "yes",
         "evidence": "The row name Claims per 1,000 parcels expands directly on the subtitle's claims."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The carrier names, row captions and numbers all read left to right."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On-time deliveries fits in full, with its parenthetical on a second line."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The UK chart's row captions use sans serif lettering."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The only initialism in view is the familiar UK, and the date uses standard Q2 notation."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The central black text and dark carrier names stand out against white."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "All bars run left or right, with no vertical columns to label."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The opposing bars show the carriers' own results and contain no change mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "There are no plotted line points among the four measures."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "No result number bears a minus sign or parentheses."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Bar values use forms like 91 and 3.4, with no long numeric strings."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -253,34 +125,6 @@
         "answer": "yes",
         "evidence": "The names are in the central gap, and 92 and 81 are beyond the rust and olive caps."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold Cedar statement above the subtitle is identifiable as the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The lower transit-day result and higher renewal percentage for Cedar match the title."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title about Cedar's two advantages is nine words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with Cedar's delivery advantage."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The line under the title names UK parcel delivery, claims, contract renewals and Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The rust and olive bars show a carrier comparison with no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The rows show operating measures such as delivery times and renewals."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and brown-gray subtitle stand out against cream."
@@ -293,45 +137,9 @@
         "answer": "yes",
         "evidence": "The title's renewal rate corresponds to Renewals (%) in the center."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The measure names and numerals are unrotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category, Claims per 1,000 parcels, fits across two horizontal lines with its context."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The UK parcel measures use sans serif text."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The subtitle relies on ordinary UK and Q2 notation and the labels spell out the measures."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark names and measures have a light cream immediate background."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The marks are horizontal, with no outside column labels."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The 2.1 and 3.4 values label absolute durations, and the other rows also give absolute results."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The display has four pairs of bars and no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All values are positive, including the bottom pair of sixes."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The displayed results have at most two digits and claims are already scaled."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -363,34 +171,6 @@
         "answer": "yes",
         "evidence": "All measure names sit centrally, with labels such as 97 and 91 past the outward tips."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large white Cedar headline appears immediately above the subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The comparison shows Cedar's 2.1 against 3.4 days and 92 against 81 renewals."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The displayed title runs to nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with Cedar delivering faster."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The slate subtitle identifies UK parcel delivery, claims, contract renewals and Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows delivery performance bars, so there is no C4 type or scope to title."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit presents carrier performance measures in operational units."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title text and the pale slate subtitle contrast visibly with the dark navy field."
@@ -403,45 +183,9 @@
         "answer": "yes",
         "evidence": "Claims appears both in the subtitle and in Claims per 1,000 parcels."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text orientations are horizontal, including the wrapped claims label."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The claims label remains complete and readable on two lines."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The UK chart's category text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The category names use full words and the date uses the standard Q2 form."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White carrier and metric labels stand out on the dark background."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "All colored marks extend horizontally."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The slide does not plot a separate variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The graphic is a set of paired bars with no line or point labels."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The eight result labels are all positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The values are compact, with one decimal place for transit days only."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -473,34 +217,6 @@
         "answer": "yes",
         "evidence": "The measure captions occupy the gap and both 6s sit beyond their corresponding bar ends."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The comparison opens with a prominent title naming Cedar's advantages."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The chart shows faster transit and higher renewals for Cedar as stated in the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading uses nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with the finding that Cedar delivers faster."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "UK parcel delivery, claims and contract renewals are named with Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This visual uses operating metrics instead of system components."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The entities are parcel carriers and the metrics are operational."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title is nearly black and the slate subtitle is clearly legible on white."
@@ -513,45 +229,9 @@
         "answer": "yes",
         "evidence": "Delivery and renewal terms in the title and subtitle match the measures in the rows."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No category or value text is rotated."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The line break in Claims per 1,000 parcels preserves both the measure and its unit."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The UK comparison shows sans serif category labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The notation UK and Q2 is conventional and the measure names are written out."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The central measure text and column labels are dark against white."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The graphic contains horizontal bars only."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The blue and green bars encode rival totals or rates and no variance mark appears."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "There are no line marks or value labels on points."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "There are no negative numbers among the direct labels."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The result labels are short and the claim rate uses an explicit scale."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -583,34 +263,6 @@
         "answer": "yes",
         "evidence": "The metric text fills the gap and the values, such as 97 and 91, sit beyond the tips."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large dark line stating Cedar's advantages heads the comparison."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The data show Cedar at 2.1 days and 92% renewals against 3.4 days and 81%."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The finding fits in nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title puts Cedar and the faster-delivery finding first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle states UK parcel delivery, claims and contract renewals for Q2 2026."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The pictured arrangement is a parcel-metrics chart, with no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The measures are delivery speed, renewals and claims, with no financial scenario."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title type and blue-gray subtitle type contrast with the pale blue-gray background."
@@ -623,50 +275,471 @@
         "answer": "yes",
         "evidence": "Transit days gives the measure behind delivers faster and Renewals uses the headline's terminology."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Two-line and one-line labels alike read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The claims caption retains per 1,000 parcels over two lines without truncation."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The central labels in this UK exhibit are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The exhibit uses standard UK and quarter notation and no coined label shortening."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The carrier headings and row labels use dark text against the pale background."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "All performance marks are horizontal."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Every bar labels a carrier's own measurement and no variance annotation is attached to a mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The graphic has no line series on which to label selected points."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Only positive numbers are printed at the bar ends."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Number labels such as 3.4 and 81 stay within three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Each dark value is on the pale background beyond a colored bar."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:8767593bfb1e3e2308cbc29f95bc170333b9e17ce149904afc50b20cd0bd7991",
+    "consulting": "sha256:bb9b8d601edbb65e5b6130a3dba37231498faea004f72fcf5ada5f76c79eb51b",
+    "editorial": "sha256:fec0fc157297165274af0e3b53732faa1f30c90876d2f0bbb40027d27484ab80",
+    "midnight": "sha256:6d73444b80d67680c2f6d1c9c74971b57dd93a5e23b2dc744783fbd41dc05412",
+    "neutral": "sha256:ef0c7db8a6bc17999e4475eff2ae332087b0236466c78c8511053d552aca9626",
+    "technical": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a227deb9729fd74f69011cf9264274ab05a786e6096843c80c5a0d469a151672",
+      "freshHash": "sha256:8767593bfb1e3e2308cbc29f95bc170333b9e17ce149904afc50b20cd0bd7991",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:0141a92c71bc11bf48d993b12dace0ce766be78d0d1938226ac685a7e73a0644",
+      "freshHash": "sha256:bb9b8d601edbb65e5b6130a3dba37231498faea004f72fcf5ada5f76c79eb51b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:a13fa2352e33b506a0c40896378a9881e313e6606bc9957621af6542e019104b",
+      "freshHash": "sha256:fec0fc157297165274af0e3b53732faa1f30c90876d2f0bbb40027d27484ab80",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:189111c89a21e4a6102b6c2e1669590c29ba6fee9cc009c0bf95ac900f710780",
+      "freshHash": "sha256:6d73444b80d67680c2f6d1c9c74971b57dd93a5e23b2dc744783fbd41dc05412",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:3c41336e04b07c4cdc69b933016c9e5911a03119a4171ac035e45c69e65557d7",
+      "freshHash": "sha256:ef0c7db8a6bc17999e4475eff2ae332087b0236466c78c8511053d552aca9626",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f",
+      "freshHash": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
+      "checklist": "sha256:5b2170bbd9f500857fa5bd586e84965162be0bf9b5684bf2c28d6a5d0bd36f89",
+      "date": "2026-12-01",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold sentence about Cedar's delivery speed and renewal rate heads the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Cedar has fewer transit days (2.1 versus 3.4) and more renewals (92 versus 81), as the title says."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Cedar delivers faster and has a higher renewal rate uses nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first words are Cedar delivers faster."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle names UK parcel delivery, claims and contract renewals and gives Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit shows parcel carrier performance bars, so C4 diagram titling does not apply."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "This is an operational parcel comparison with delivery, claims and renewals."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both lines of the on-time deliveries caption read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Claims per 1,000 parcels wraps onto two lines and retains the denominator."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The central category labels are in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "UK and Q2 2026 are conventional geography and quarter notation in the subtitle."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The carrier results appear as horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Each bar shows an absolute carrier value, with no distinct variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "The exhibit uses bars throughout."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All displayed results, including 2.1 and 3.4, are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The result labels are short, such as 97 and 2.1, and the claims row states its per-1,000 scale."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold top line about Cedar's speed and renewals is the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The visual gives Cedar 2.1 transit days and 92 in renewals against Moorland's 3.4 and 81."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The bold Cedar title contains nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Cedar's faster delivery opens the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The gray subtitle provides the UK, Q2 2026 and the three topics under comparison."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide is a two-carrier bar exhibit with no system architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit compares parcel operations, with no financial measure."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The carrier names, row captions and numbers all read left to right."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On-time deliveries fits in full, with its parenthetical on a second line."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The UK chart's row captions use sans serif lettering."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only initialism in view is the familiar UK, and the date uses standard Q2 notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "All bars run left or right, with no vertical columns to label."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The opposing bars show the carriers' own results and contain no change mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "There are no plotted line points among the four measures."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "No result number bears a minus sign or parentheses."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Bar values use forms like 91 and 3.4, with no long numeric strings."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold Cedar statement above the subtitle is identifiable as the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The lower transit-day result and higher renewal percentage for Cedar match the title."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title about Cedar's two advantages is nine words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with Cedar's delivery advantage."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line under the title names UK parcel delivery, claims, contract renewals and Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The rust and olive bars show a carrier comparison with no architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The rows show operating measures such as delivery times and renewals."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The measure names and numerals are unrotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest category, Claims per 1,000 parcels, fits across two horizontal lines with its context."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The UK parcel measures use sans serif text."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle relies on ordinary UK and Q2 notation and the labels spell out the measures."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The marks are horizontal, with no outside column labels."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The 2.1 and 3.4 values label absolute durations, and the other rows also give absolute results."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "The display has four pairs of bars and no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All values are positive, including the bottom pair of sixes."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The displayed results have at most two digits and claims are already scaled."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large white Cedar headline appears immediately above the subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The comparison shows Cedar's 2.1 against 3.4 days and 92 against 81 renewals."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The displayed title runs to nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with Cedar delivering faster."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The slate subtitle identifies UK parcel delivery, claims, contract renewals and Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide shows delivery performance bars, so there is no C4 type or scope to title."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit presents carrier performance measures in operational units."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text orientations are horizontal, including the wrapped claims label."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The claims label remains complete and readable on two lines."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The UK chart's category text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The category names use full words and the date uses the standard Q2 form."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "All colored marks extend horizontally."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The slide does not plot a separate variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "The graphic is a set of paired bars with no line or point labels."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "The eight result labels are all positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The values are compact, with one decimal place for transit days only."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The comparison opens with a prominent title naming Cedar's advantages."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The chart shows faster transit and higher renewals for Cedar as stated in the headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading uses nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with the finding that Cedar delivers faster."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "UK parcel delivery, claims and contract renewals are named with Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This visual uses operating metrics instead of system components."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The entities are parcel carriers and the metrics are operational."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No category or value text is rotated."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The line break in Claims per 1,000 parcels preserves both the measure and its unit."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The UK comparison shows sans serif category labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The notation UK and Q2 is conventional and the measure names are written out."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The graphic contains horizontal bars only."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The blue and green bars encode rival totals or rates and no variance mark appears."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "There are no line marks or value labels on points."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "There are no negative numbers among the direct labels."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The result labels are short and the claim rate uses an explicit scale."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large dark line stating Cedar's advantages heads the comparison."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The data show Cedar at 2.1 days and 92% renewals against 3.4 days and 81%."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The finding fits in nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title puts Cedar and the faster-delivery finding first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle states UK parcel delivery, claims and contract renewals for Q2 2026."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The pictured arrangement is a parcel-metrics chart, with no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The measures are delivery speed, renewals and claims, with no financial scenario."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Two-line and one-line labels alike read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The claims caption retains per 1,000 parcels over two lines without truncation."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The central labels in this UK exhibit are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The exhibit uses standard UK and quarter notation and no coined label shortening."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "All performance marks are horizontal."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Every bar labels a carrier's own measurement and no variance annotation is attached to a mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "The graphic has no line series on which to label selected points."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Only positive numbers are printed at the bar ends."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Number labels such as 3.4 and 81 stay within three digits."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -72,6 +72,7 @@
     {
       "id": "hub-direction-explained",
       "rule": "If the links carry arrowheads, do they all point the same way, and does the title or a key say what that direction means?",
+      "when": "arrowheads on the links",
       "source": {
         "id": "C4C",
         "section": "Elements and General / \"Do you understand the meaning of all arrow heads?\"; McKinsey slide 767 points all four dimensions into the hub"

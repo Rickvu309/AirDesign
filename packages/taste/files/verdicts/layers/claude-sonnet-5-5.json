@@ -1,7 +1,7 @@
 {
   "block": "layers",
   "definition": "sha256:a1c5ca33b7117a66836fb9a87270d3a0a8bd923240407fab0159744d12c2b4c8",
-  "checklist": "sha256:59e2364619af00b9599ec821759f9c65d997e2288a9d6d0f254ac7210eb0118a",
+  "checklist": "sha256:59230d9aea915952996a08d1d98f26173fd4a4342bacc61f95cb544cfdf61b64",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -45,34 +45,6 @@
         "answer": "yes",
         "evidence": "All four names sit left in the same large bold size, larger than the cell text."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every cell has a visible name."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4; cells share one white fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark bold text on white cells."
@@ -85,25 +57,9 @@
         "answer": "yes",
         "evidence": "Captions reuse the band names, e.g. 'channel', 'products', 'data'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -147,34 +103,6 @@
         "answer": "yes",
         "evidence": "Names at left in one large bold size."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Cells are named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black bold on white cells."
@@ -187,25 +115,9 @@
         "answer": "yes",
         "evidence": "Captions repeat band names consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -249,34 +161,6 @@
         "answer": "yes",
         "evidence": "Names left-aligned, same bold size, larger than cell text."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every cell named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on cream cells."
@@ -289,25 +173,9 @@
         "answer": "yes",
         "evidence": "Consistent vocabulary."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -351,34 +219,6 @@
         "answer": "yes",
         "evidence": "All names at left, same bold size, larger than cell text."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every cell named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White bold text on very dark navy cells."
@@ -391,25 +231,9 @@
         "answer": "yes",
         "evidence": "Consistent vocabulary."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -453,34 +277,6 @@
         "answer": "yes",
         "evidence": "Names at left, one bold size, larger than cells."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Cells named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black bold on white cells."
@@ -493,25 +289,9 @@
         "answer": "yes",
         "evidence": "Consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -555,34 +335,6 @@
         "answer": "yes",
         "evidence": "Names left, same size, larger than cell text."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Cells named."
-      },
-      "node-type": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-responsibility": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-shape": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
-      "node-gateway": {
-        "answer": "n/a",
-        "evidence": "Not BPMN."
-      },
-      "node-colour": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on near-white cells."
@@ -595,30 +347,351 @@
         "answer": "yes",
         "evidence": "Consistent terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark names and slate captions on pale backgrounds pass."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:591d5151939565bd2e5e31e8707845a4621f8ae163b5a87dcc7a30a07311096a",
+    "consulting": "sha256:04863421c92a82d9aaef506c5c3d42a4fe999756d1f737d64d48f0a7ca29956d",
+    "editorial": "sha256:100f624b6a03fdbaf96b7503decd2841b7aeca731b17b8b49818d2fbf04c75d1",
+    "midnight": "sha256:158ea2db434026039602bbe3b308809250ec5d669b1c641483ef726acfb1d0ff",
+    "neutral": "sha256:25405afd0fe8d0b2710f67b50869315c6ab6a7caefd4fa29015afe4bc7daaab8",
+    "technical": "sha256:eda95b672aa3e18bf93acb998e601681cc824b3c555478f1f147d7951decf6e2"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:591d5151939565bd2e5e31e8707845a4621f8ae163b5a87dcc7a30a07311096a",
+      "freshHash": "sha256:591d5151939565bd2e5e31e8707845a4621f8ae163b5a87dcc7a30a07311096a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:04863421c92a82d9aaef506c5c3d42a4fe999756d1f737d64d48f0a7ca29956d",
+      "freshHash": "sha256:04863421c92a82d9aaef506c5c3d42a4fe999756d1f737d64d48f0a7ca29956d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:100f624b6a03fdbaf96b7503decd2841b7aeca731b17b8b49818d2fbf04c75d1",
+      "freshHash": "sha256:100f624b6a03fdbaf96b7503decd2841b7aeca731b17b8b49818d2fbf04c75d1",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:158ea2db434026039602bbe3b308809250ec5d669b1c641483ef726acfb1d0ff",
+      "freshHash": "sha256:158ea2db434026039602bbe3b308809250ec5d669b1c641483ef726acfb1d0ff",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:25405afd0fe8d0b2710f67b50869315c6ab6a7caefd4fa29015afe4bc7daaab8",
+      "freshHash": "sha256:25405afd0fe8d0b2710f67b50869315c6ab6a7caefd4fa29015afe4bc7daaab8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:eda95b672aa3e18bf93acb998e601681cc824b3c555478f1f147d7951decf6e2",
+      "freshHash": "sha256:eda95b672aa3e18bf93acb998e601681cc824b3c555478f1f147d7951decf6e2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a1c5ca33b7117a66836fb9a87270d3a0a8bd923240407fab0159744d12c2b4c8",
+      "checklist": "sha256:59e2364619af00b9599ec821759f9c65d997e2288a9d6d0f254ac7210eb0118a",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every cell has a visible name."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4; cells share one white fill."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Cells are named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every cell named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every cell named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Cells named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Cells named."
+          },
+          "node-type": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-responsibility": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-shape": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "node-gateway": {
+            "answer": "n/a",
+            "evidence": "Not BPMN."
+          },
+          "node-colour": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        }
+      }
+    }
+  ]
 }

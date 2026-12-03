@@ -69,6 +69,7 @@
     {
       "id": "def-source",
       "rule": "If the meaning is borrowed from an outside body, standard or author, is that source named on the slide?",
+      "when": "a meaning borrowed from an outside source",
       "source": {
         "id": "REF-MCK-LEBANON-2018",
         "section": "PDF p. 810, source line names IAPCO; BCG Victoria p. 3 names the ABS classification. Observed in 2 of 4 references; the other two give their own working definitions."

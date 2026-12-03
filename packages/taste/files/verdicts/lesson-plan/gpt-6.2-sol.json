@@ -1,7 +1,7 @@
 {
   "block": "lesson-plan",
   "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
-  "checklist": "sha256:b9b3110cdad780c63d8ed00301b55977ab2bed9c7d08dea5b485841ebc4e418f",
+  "checklist": "sha256:35520e5468aee64b9c664cd5b618cf9cf1c608cde7696bd0089dedbfd254e0ce",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -33,61 +33,13 @@
         "answer": "yes",
         "evidence": "The five durations sum to the stated 45 min total."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a workshop agenda table."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The finding-style headline sits above a lesson plan table."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The workshop agenda shows rows of activities rather than an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The table is a workshop agenda."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "Toronto and 2026 describe the workshop rather than a statistical chart."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit schedules learning activities."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title and subtitle describe a workshop lesson plan."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline is near black and the subtitle dark blue-gray on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table describes a Toronto workshop."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "This is a workshop schedule rather than an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The minute values are in a workshop schedule outside a UK government demonstration table."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "This table shows whole minutes in a workshop agenda."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Thin lines and row padding separate five populated rows, with no empty spacer band."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "This is a lesson plan table, and each activity has its duration."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -101,53 +53,13 @@
         "answer": "yes",
         "evidence": "Paired practice in the title corresponds to the row that says practice in pairs."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels head table columns rather than chart marks."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories are plotted."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars are present."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a Toronto workshop schedule."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a lesson agenda and min is a standard unit symbol."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue-gray column labels have strong contrast on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal IBCS bars are shown."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical IBCS marks are shown."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives activity durations without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The table is a lesson plan of positive durations."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The durations are table entries rather than IBCS chart labels."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -179,61 +91,13 @@
         "answer": "yes",
         "evidence": "A 25-minute activity and four 5-minute activities account for 45 minutes."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The two-column exhibit is an agenda table."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline summarizes a planned allocation in a lesson table."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS-style chart on the slide."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title describes a workshop plan shown as a table."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle gives workshop details above a table."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No software architecture is pictured."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The header describes a workshop schedule rather than IBCS reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The black claim and darker gray workshop subtitle both stand out on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table presents a workshop in Toronto rather than a UK government demonstration."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The left column holds learning activities outside an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The numeric column is for a lesson agenda rather than a UK government demonstration."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The agenda uses whole minutes and is outside the government scope."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The activities and their lengths occupy consecutive rows, divided by lines."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "The agenda is fully populated and outside Urban Institute styling."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -247,53 +111,13 @@
         "answer": "yes",
         "evidence": "Paired practice matches practice a feedback conversation in pairs."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The text labels a schedule table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "There are no plotted categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The layout includes no bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The content is a Toronto workshop timetable."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a workshop agenda rather than a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Medium-dark gray column headings read clearly against white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The duration column is text, with no IBCS bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS columns are drawn as marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No IBCS variance mark appears."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line-series points are shown."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The agenda does not report IBCS measures."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Whole minutes appear in a schedule table."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -325,61 +149,13 @@
         "answer": "yes",
         "evidence": "Four times five plus twenty-five equals the visible 45 min total."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The figure is a lesson plan table."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The paired-practice claim summarizes the lesson plan table."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The cream schedule is a table rather than an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to a workshop timetable."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle identifies the Toronto workshop and year for a timetable."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The table lays out teaching activities."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading deals with teaching time rather than business reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and dark brown subtitle stand out against cream."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a Toronto feedback workshop agenda."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The table is organized around learning activities and duration rather than an IBCS exhibit."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The minute values occur in an agenda outside the UK government scope."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The agenda contains whole-minute durations."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Padding and thin dividers separate adjacent filled rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Each activity has a value and the exhibit is a lesson plan."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -393,53 +169,13 @@
         "answer": "yes",
         "evidence": "Practice in pairs names the same activity the heading calls paired practice."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The slide labels columns of a table."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The descriptions are lesson activities rather than plotted categories."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No category labels sit beside bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a Toronto workshop plan."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The durations sit in a lesson agenda rather than a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The brown-gray column labels stay distinct on the light cream page."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars appear in the table."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical data marks appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are no variance symbols."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No IBCS line plot is present."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "This is an agenda showing positive durations."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The minutes appear in table cells rather than an IBCS plot."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -471,61 +207,13 @@
         "answer": "yes",
         "evidence": "5+5+25+5+5 matches the stated total of 45 minutes."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a lesson timetable in two columns."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The main message summarizes the agenda table."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a workshop agenda rather than an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headline describes a planned workshop."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The second line is context for a lesson table."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The rows are teaching activities rather than architectural elements."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The subject is a lesson rather than an IBCS report."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The title is white and the subtitle light slate against dark navy."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "This workshop takes place in Toronto and the exhibit is a lesson plan."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The two columns describe a workshop outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The table schedules a workshop outside the UK government demonstration scope."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "There are only whole minutes in this lesson plan."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Fine dark rules and padding divide the five populated rows with no empty rows."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No data cell is missing in this workshop table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -539,53 +227,13 @@
         "answer": "yes",
         "evidence": "The headline's paired practice is the row about practicing a feedback conversation in pairs."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "Learning activity and Duration label table columns."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Nothing is plotted as a chart category."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no horizontal bar marks."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a Toronto schedule table."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "This is a workshop agenda with ordinary minute units."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The light slate column labels are distinct against navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The values are cells, with no IBCS horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The minutes appear as text, with no IBCS vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No markers express change against a comparison."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains no series plotted as a line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no IBCS measures in the workshop agenda."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The slide shows durations in a lesson table."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -617,61 +265,13 @@
         "answer": "yes",
         "evidence": "The five activities fill the stated 45 minutes exactly."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The graphic is a two-column lesson plan."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline describes time allocation in a workshop table."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The two-column timetable is outside ONS chart styling."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a teaching plan presented as a table."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The subtitle gives context for the workshop schedule."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "A list of teaching activities is shown in a table."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline states a workshop activity allocation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark headline and gray subtitle are distinct on white."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table is for a named Toronto workshop."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "Learning activity is a text column in a lesson schedule, outside IBCS."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The duration column belongs to a workshop agenda."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The table reports only integer minutes and is outside the government scope."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "The rows are adjacent, separated by fine horizontal rules and padding."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "All activities have duration entries in this lesson plan."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -685,53 +285,13 @@
         "answer": "yes",
         "evidence": "The title and practice row both describe practice done in pairs."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains table labels rather than chart labels."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No chart categories appear."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There are no bars in the display."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a Toronto workshop agenda."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a lesson schedule rather than a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The gray header words stand out on the white background."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal IBCS bars are present."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The columns are fields in a table rather than IBCS marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The durations are absolute, with no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS values appear in the agenda."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The values sit in a lesson table rather than an IBCS chart."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -763,61 +323,13 @@
         "answer": "yes",
         "evidence": "Each of four 5-minute tasks plus 25 minutes of practice fits the 45-minute total."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The diagram area holds a workshop schedule table."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline's claim refers to minutes in a lesson plan table."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a workshop schedule rather than an ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title sits over an activity timetable."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The line identifying Toronto and 2026 belongs to a lesson table."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows learning activities and durations."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title describes a workshop rather than IBCS reporting."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black title and deep slate subtitle stand against a cool near-white fill."
       },
-      "cell-numeric-alignment": {
-        "answer": "n/a",
-        "evidence": "The table is a Toronto workshop agenda."
-      },
-      "cell-text-alignment": {
-        "answer": "n/a",
-        "evidence": "The schedule's activity names are outside an IBCS table."
-      },
-      "cell-precision": {
-        "answer": "n/a",
-        "evidence": "The numeric cells are minute lengths in a workshop schedule."
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "The minute figures are whole numbers in a non-government schedule."
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Each row is occupied and divided with spacing and light rules."
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "There are no missing activity lengths in this lesson table."
       },
       "cell-contrast": {
         "answer": "yes",
@@ -831,58 +343,619 @@
         "answer": "yes",
         "evidence": "The paired practice claim corresponds to the activity description that says in pairs."
       },
-      "label-horizontal": {
-        "answer": "n/a",
-        "evidence": "The labels are table column headings."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No categories are plotted."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "There is no horizontal bar mark."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a workshop schedule, not a government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The slide shows a lesson agenda with common units rather than a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The dark slate column labels are clear on the pale blue-white background."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No IBCS bar ends are drawn."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS column ends are drawn."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The display has no change marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no plotted IBCS line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Only workshop times appear in the table."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The time values are cells rather than IBCS chart labels."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The minute labels and total are dark against near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+    "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+    "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+    "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9001dc9472bfda03c1433bce2197deec0cfb86301d4e38edce03304570af87f9",
+      "freshHash": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "consulting": {
+      "judgedHash": "sha256:284dfc08543aa70b81861287a670074eccaf9d36b7aa22cfaf71340647a74f66",
+      "freshHash": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+      "freshHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+      "freshHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+      "freshHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
+      "freshHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+      "checklist": "sha256:b9b3110cdad780c63d8ed00301b55977ab2bed9c7d08dea5b485841ebc4e418f",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a workshop agenda table."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The finding-style headline sits above a lesson plan table."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The workshop agenda shows rows of activities rather than an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The table is a workshop agenda."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "Toronto and 2026 describe the workshop rather than a statistical chart."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit schedules learning activities."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title and subtitle describe a workshop lesson plan."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table describes a Toronto workshop."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "This is a workshop schedule rather than an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The minute values are in a workshop schedule outside a UK government demonstration table."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "This table shows whole minutes in a workshop agenda."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "This is a lesson plan table, and each activity has its duration."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels head table columns rather than chart marks."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories are plotted."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a Toronto workshop schedule."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a lesson agenda and min is a standard unit symbol."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal IBCS bars are shown."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical IBCS marks are shown."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives activity durations without variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The table is a lesson plan of positive durations."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The durations are table entries rather than IBCS chart labels."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The two-column exhibit is an agenda table."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline summarizes a planned allocation in a lesson table."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS-style chart on the slide."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title describes a workshop plan shown as a table."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle gives workshop details above a table."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No software architecture is pictured."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The header describes a workshop schedule rather than IBCS reporting."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table presents a workshop in Toronto rather than a UK government demonstration."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The left column holds learning activities outside an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The numeric column is for a lesson agenda rather than a UK government demonstration."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The agenda uses whole minutes and is outside the government scope."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "The agenda is fully populated and outside Urban Institute styling."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The text labels a schedule table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no plotted categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The content is a Toronto workshop timetable."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a workshop agenda rather than a technical figure."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The duration column is text, with no IBCS bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS columns are drawn as marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No IBCS variance mark appears."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line-series points are shown."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The agenda does not report IBCS measures."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Whole minutes appear in a schedule table."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The figure is a lesson plan table."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The paired-practice claim summarizes the lesson plan table."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The cream schedule is a table rather than an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to a workshop timetable."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle identifies the Toronto workshop and year for a timetable."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The table lays out teaching activities."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading deals with teaching time rather than business reporting."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a Toronto feedback workshop agenda."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The table is organized around learning activities and duration rather than an IBCS exhibit."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The minute values occur in an agenda outside the UK government scope."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The agenda contains whole-minute durations."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Each activity has a value and the exhibit is a lesson plan."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The slide labels columns of a table."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The descriptions are lesson activities rather than plotted categories."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a Toronto workshop plan."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The durations sit in a lesson agenda rather than a technical figure."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars appear in the table."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical data marks appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance symbols."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No IBCS line plot is present."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "This is an agenda showing positive durations."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The minutes appear in table cells rather than an IBCS plot."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a lesson timetable in two columns."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The main message summarizes the agenda table."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a workshop agenda rather than an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headline describes a planned workshop."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The second line is context for a lesson table."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The rows are teaching activities rather than architectural elements."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The subject is a lesson rather than an IBCS report."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "This workshop takes place in Toronto and the exhibit is a lesson plan."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The two columns describe a workshop outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The table schedules a workshop outside the UK government demonstration scope."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "There are only whole minutes in this lesson plan."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No data cell is missing in this workshop table."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "Learning activity and Duration label table columns."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Nothing is plotted as a chart category."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a Toronto schedule table."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "This is a workshop agenda with ordinary minute units."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The values are cells, with no IBCS horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The minutes appear as text, with no IBCS vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No markers express change against a comparison."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no series plotted as a line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no IBCS measures in the workshop agenda."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The slide shows durations in a lesson table."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The graphic is a two-column lesson plan."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline describes time allocation in a workshop table."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The two-column timetable is outside ONS chart styling."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a teaching plan presented as a table."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The subtitle gives context for the workshop schedule."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "A list of teaching activities is shown in a table."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline states a workshop activity allocation."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table is for a named Toronto workshop."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "Learning activity is a text column in a lesson schedule, outside IBCS."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The duration column belongs to a workshop agenda."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The table reports only integer minutes and is outside the government scope."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "All activities have duration entries in this lesson plan."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains table labels rather than chart labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No chart categories appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a Toronto workshop agenda."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a lesson schedule rather than a technical figure."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal IBCS bars are present."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The columns are fields in a table rather than IBCS marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The durations are absolute, with no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS values appear in the agenda."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The values sit in a lesson table rather than an IBCS chart."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The diagram area holds a workshop schedule table."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline's claim refers to minutes in a lesson plan table."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a workshop schedule rather than an ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title sits over an activity timetable."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The line identifying Toronto and 2026 belongs to a lesson table."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows learning activities and durations."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title describes a workshop rather than IBCS reporting."
+          },
+          "cell-numeric-alignment": {
+            "answer": "n/a",
+            "evidence": "The table is a Toronto workshop agenda."
+          },
+          "cell-text-alignment": {
+            "answer": "n/a",
+            "evidence": "The schedule's activity names are outside an IBCS table."
+          },
+          "cell-precision": {
+            "answer": "n/a",
+            "evidence": "The numeric cells are minute lengths in a workshop schedule."
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "The minute figures are whole numbers in a non-government schedule."
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "There are no missing activity lengths in this lesson table."
+          },
+          "label-horizontal": {
+            "answer": "n/a",
+            "evidence": "The labels are table column headings."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No categories are plotted."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a workshop schedule, not a government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The slide shows a lesson agenda with common units rather than a technical figure."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No IBCS bar ends are drawn."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS column ends are drawn."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The display has no change marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no plotted IBCS line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Only workshop times appear in the table."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The time values are cells rather than IBCS chart labels."
+          }
+        }
+      }
+    }
+  ]
 }

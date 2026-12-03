@@ -1,7 +1,7 @@
 {
   "block": "waffle",
   "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
-  "checklist": "sha256:61b8ecf755571641b3e56f32b0c5bacd4fedcf6dabb4c05c2f5e47a68d3d4132",
+  "checklist": "sha256:d105f7d079d132d3df18ca274a12ce151a25add69d2eca18193e5c68e4801e3f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,30 +41,6 @@
         "answer": "yes",
         "evidence": "All three grids show the headline's broadband access measure, with the rural result emphasized."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Percentages caption waffle grids without bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No column marks are used."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The three values are shares without change marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The share comparison uses no IBCS or negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This general-audience waffle uses whole percentages."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Large 72% and 58% are near-black and 31% is deep blue on white."
@@ -89,14 +65,6 @@
         "answer": "n/a",
         "evidence": "The labels caption square grids."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "UK denotes coverage, with no government publisher identified."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The public-facing exhibit uses full area names."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The three dark area labels sit on white."
@@ -109,25 +77,9 @@
         "answer": "yes",
         "evidence": "Rural areas show 31%, below one third."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The finding-led UK statistics headline is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "‘Fewer than a third of rural homes’ puts the affected group and share first."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle specifies full-fibre broadband availability, UK homes, 2026 and the percent unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart is about household broadband access without C4 architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The headline covers household access without a financial scenario."
       },
       "header-contrast": {
         "answer": "yes",
@@ -167,30 +119,6 @@
         "answer": "yes",
         "evidence": "The rural 31% named by the finding is highlighted, with cities and towns showing the same measure for context."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The values belong to square grids with no bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS columns are present."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The percentages are direct access shares."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The chart uses cell arrays without plotted lines."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The broadband share comparison has no IBCS framing or negative numbers."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The exhibit has whole-number percentages and no IBCS measure."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Two large values are near-black and 31% is saturated dark blue against white."
@@ -215,14 +143,6 @@
         "answer": "n/a",
         "evidence": "Area captions sit below waffle grids."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The UK subject is stated, with no government credit visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart uses plain area names without technical abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Area labels use dark ink against the white field."
@@ -235,25 +155,9 @@
         "answer": "yes",
         "evidence": "The headline's ‘fewer than a third’ matches the labeled rural 31%."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The UK statistical headline uses 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with ‘Fewer than a third of rural homes’."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives measure, UK coverage, 2026 and % of homes."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide shows coverage shares without an architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No financial reporting unit or scenario appears."
       },
       "header-contrast": {
         "answer": "yes",
@@ -293,30 +197,6 @@
         "answer": "yes",
         "evidence": "The rural rate is set in rust to emphasize the headline's measure, with the two matching comparisons alongside."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The printed percentages describe squares without bar marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no IBCS column ends."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The numbers report availability shares, with no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The exhibits contain cell grids and no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The shares are nonnegative and outside an IBCS format."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS presentation here."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Large black and dark rust percentage labels appear on pale cream."
@@ -341,14 +221,6 @@
         "answer": "n/a",
         "evidence": "The category text is below square tiles."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The exhibit covers UK homes without an identified government publisher."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The general-audience category labels need no shorthand."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark area captions stand against cream."
@@ -361,25 +233,9 @@
         "answer": "yes",
         "evidence": "31% rural availability is below the headline's one-third threshold."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The UK finding line is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The finding starts with the low rural share."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle includes full-fibre availability by area type for UK homes in 2026, measured as a percent."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The header concerns a household measure without C4 scope."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The title names an access finding, with no IBCS context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -419,30 +275,6 @@
         "answer": "yes",
         "evidence": "The title's key rural figure is emphasized in blue alongside the comparable city and town rates."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Counts are encoded with grids without bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Percentages caption filled cells without column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark appears in any waffle."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No IBCS line chart is present."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The display uses access shares and has no IBCS scenario."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This is a nonfinancial share exhibit."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "White 72% and 58% and light blue 31% stand against dark navy."
@@ -467,14 +299,6 @@
         "answer": "n/a",
         "evidence": "The labels caption waffles without horizontal bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "UK is geographic coverage and no government publisher is identified."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The labels are general area names without technical shorthand."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The area names are white against navy."
@@ -487,25 +311,9 @@
         "answer": "yes",
         "evidence": "The right panel's 31% backs the title's finding of under a third."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline for the UK comparison runs to 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The low share and rural homes appear before the broadband detail."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies UK home broadband access, area type, 2026 and percentage of homes."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit contains broadband rates without architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The heading describes public access without an IBCS measure."
       },
       "header-contrast": {
         "answer": "yes",
@@ -545,30 +353,6 @@
         "answer": "yes",
         "evidence": "Rural 31% is accented and every panel gives the headline's broadband access measure."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No outside bar labels appear."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart uses square grids without vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give access rates without deltas."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No IBCS presentation or negative values appear."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This public share chart has no IBCS measure."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Large dark 72% and 58% and saturated blue 31% are on white."
@@ -593,14 +377,6 @@
         "answer": "n/a",
         "evidence": "The category labels belong to grids without bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide names the UK as coverage and gives no government attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No technical category abbreviation appears."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "All three labels use dark text on white."
@@ -613,25 +389,9 @@
         "answer": "yes",
         "evidence": "The chart highlights rural 31%, which is below 33⅓%."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The UK statistical finding is 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first phrase gives the low share and the affected rural homes."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle includes the full-fibre access measure, UK coverage, 2026 and the percent-of-homes unit."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The slide contains no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Household broadband availability has no IBCS frame here."
       },
       "header-contrast": {
         "answer": "yes",
@@ -671,30 +431,6 @@
         "answer": "yes",
         "evidence": "The focal 31% rural access share uses colored type, and the two contextual panels report the same key measure."
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The plot marks are square cells with percentages below."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No IBCS column marks appear."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Each percent states a level with no variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The visual shows grids without lines connecting points."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives no IBCS or negative values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only nonfinancial percentages appear."
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy values and the blue rural percentage stand on ice grey."
@@ -719,14 +455,6 @@
         "answer": "n/a",
         "evidence": "Area labels appear under cell grids without bars."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The subtitle provides a UK geography but there is no government attribution."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The three captions spell out their area types."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark area captions contrast strongly with the pale grey background."
@@ -739,30 +467,375 @@
         "answer": "yes",
         "evidence": "The chart gives 31% for rural areas, which is fewer than a third."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The finding headline follows the UK statistical format in 11 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with the share and area before naming the service."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Full-fibre broadband availability, UK homes, 2026 and % of homes appear in the subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The headline accompanies a broadband statistic without a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The reporting subject is household access without an IBCS scenario."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy headline and dark slate subtitle contrast with the ice-grey field."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+    "consulting": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+    "editorial": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+    "midnight": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+    "neutral": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+    "technical": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+      "freshHash": "sha256:ad8aae8fc6afc76cf55622903e2005ef60d22632900da108ce4c49fdce63be12",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+      "freshHash": "sha256:4efce82b8ae13fda8fce976f08fad65367e563e123433c84125914decbceb138",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+      "freshHash": "sha256:605ed85a475493cfd66f573772d3978f948f08cad8c782fffba30df7e4115b45",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+      "freshHash": "sha256:cb76cb1fdca824ddd6383c994ddb2666ca42e610b11135011c418dc5f239bd19",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+      "freshHash": "sha256:d4e4ac7f49adffe25547fd43739a47d0118ea8e5004453d6a9e780d80cda8eb0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb",
+      "freshHash": "sha256:921ad3dd29ce7c62b847db3cc873b8ca976f77996869ab730ad50378c83e63cb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5dd7c69049f40e917b7df445e27bb6ef0da3daa767130a400953467aa6892cf2",
+      "checklist": "sha256:61b8ecf755571641b3e56f32b0c5bacd4fedcf6dabb4c05c2f5e47a68d3d4132",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Percentages caption waffle grids without bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No column marks are used."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The three values are shares without change marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The share comparison uses no IBCS or negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This general-audience waffle uses whole percentages."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "UK denotes coverage, with no government publisher identified."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The public-facing exhibit uses full area names."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The finding-led UK statistics headline is 11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "‘Fewer than a third of rural homes’ puts the affected group and share first."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart is about household broadband access without C4 architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The headline covers household access without a financial scenario."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The values belong to square grids with no bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS columns are present."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The percentages are direct access shares."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart uses cell arrays without plotted lines."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The broadband share comparison has no IBCS framing or negative numbers."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The exhibit has whole-number percentages and no IBCS measure."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The UK subject is stated, with no government credit visible."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart uses plain area names without technical abbreviations."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The UK statistical headline uses 11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline opens with ‘Fewer than a third of rural homes’."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide shows coverage shares without an architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No financial reporting unit or scenario appears."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The printed percentages describe squares without bar marks."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no IBCS column ends."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The numbers report availability shares, with no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibits contain cell grids and no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The shares are nonnegative and outside an IBCS format."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS presentation here."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The exhibit covers UK homes without an identified government publisher."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The general-audience category labels need no shorthand."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The UK finding line is 11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The finding starts with the low rural share."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The header concerns a household measure without C4 scope."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The title names an access finding, with no IBCS context."
+          }
+        },
+        "midnight": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Counts are encoded with grids without bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Percentages caption filled cells without column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark appears in any waffle."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No IBCS line chart is present."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The display uses access shares and has no IBCS scenario."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This is a nonfinancial share exhibit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "UK is geographic coverage and no government publisher is identified."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The labels are general area names without technical shorthand."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline for the UK comparison runs to 11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The low share and rural homes appear before the broadband detail."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains broadband rates without architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The heading describes public access without an IBCS measure."
+          }
+        },
+        "neutral": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside bar labels appear."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart uses square grids without vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give access rates without deltas."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No IBCS presentation or negative values appear."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This public share chart has no IBCS measure."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide names the UK as coverage and gives no government attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No technical category abbreviation appears."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The UK statistical finding is 11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first phrase gives the low share and the affected rural homes."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The slide contains no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Household broadband availability has no IBCS frame here."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The plot marks are square cells with percentages below."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No IBCS column marks appear."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Each percent states a level with no variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The visual shows grids without lines connecting points."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives no IBCS or negative values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only nonfinancial percentages appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The subtitle provides a UK geography but there is no government attribution."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The three captions spell out their area types."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The finding headline follows the UK statistical format in 11 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with the share and area before naming the service."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The headline accompanies a broadband statistic without a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The reporting subject is household access without an IBCS scenario."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "block": "bar",
   "variant": "single",
   "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
-  "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+  "checklist": "sha256:3aa07f7d92d16c07f86f3ee25576329b9253c98e62a7380423b8b7b8287f4722",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -62,14 +62,6 @@
         "answer": "yes",
         "evidence": "All six state labels end at the same right edge (about x=269) beside the axis."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart; the labels are sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure and no abbreviations appear in labels."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black state names on white, well over 4.5:1."
@@ -122,10 +114,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure (assault arrest rates, per 100,000 residents), place (United States) and year 1973."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not an IBCS financial exhibit."
@@ -134,17 +122,9 @@
         "answer": "yes",
         "evidence": "Near-black title and mid slate-blue subtitle on white, both above 4.5:1."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "'Source: R datasets, USArrests (1973 state arrest rates)' printed under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names the USArrests dataset in R datasets and its 1973 state arrest rates."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -212,14 +192,6 @@
         "answer": "yes",
         "evidence": "State names share a right edge at about x=269 beside the axis."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; no abbreviations."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names on white."
@@ -272,10 +244,6 @@
         "answer": "yes",
         "evidence": "Subtitle: six highest state rates, United States, 1973, arrests per 100,000 residents."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not an IBCS financial exhibit."
@@ -284,17 +252,9 @@
         "answer": "yes",
         "evidence": "Dark title and grey (#666-like) subtitle on white, subtitle about 5.7:1."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line visible under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names R datasets USArrests, 1973 state arrest rates."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -362,14 +322,6 @@
         "answer": "yes",
         "evidence": "Names end on one right edge at about x=273."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names on cream (#faf7f2-like)."
@@ -422,10 +374,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, United States, 1973 and per 100,000 residents."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -434,17 +382,9 @@
         "answer": "yes",
         "evidence": "Near-black title and warm-grey subtitle on cream, subtitle about 5:1."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names R datasets USArrests, 1973 state arrest rates."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -512,14 +452,6 @@
         "answer": "yes",
         "evidence": "Names share a right edge at about x=276."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White names on near-black navy."
@@ -572,10 +504,6 @@
         "answer": "yes",
         "evidence": "Subtitle gives measure, United States, 1973, per 100,000 residents."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -584,17 +512,9 @@
         "answer": "yes",
         "evidence": "White title and light blue-grey subtitle on near-black, both above 7:1."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names USArrests in R datasets, 1973 state arrest rates."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -662,14 +582,6 @@
         "answer": "yes",
         "evidence": "Names end at one right edge near x=273."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not technical."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names on white."
@@ -722,10 +634,6 @@
         "answer": "yes",
         "evidence": "Subtitle has measure, United States, 1973, per 100,000 residents."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -734,17 +642,9 @@
         "answer": "yes",
         "evidence": "Black title and dark grey subtitle on white."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names USArrests dataset, 1973 state arrest rates."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -812,14 +712,6 @@
         "answer": "yes",
         "evidence": "Names end at one right edge near x=282."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "No abbreviations and not a technical figure."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black names on very pale blue-white."
@@ -872,10 +764,6 @@
         "answer": "yes",
         "evidence": "Subtitle has measure, United States, 1973, per 100,000 residents."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not C4."
-      },
       "header-financial-subject": {
         "answer": "n/a",
         "evidence": "Not IBCS."
@@ -884,17 +772,9 @@
         "answer": "yes",
         "evidence": "Navy title and slate subtitle on pale background, subtitle about 7:1."
       },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "Source line under the chart."
-      },
       "source-line-specific": {
         "answer": "yes",
         "evidence": "Names USArrests, 1973 state arrest rates."
-      },
-      "source-line-organisation": {
-        "answer": "n/a",
-        "evidence": "Not UK government."
       },
       "source-line-below": {
         "answer": "n/a",
@@ -909,5 +789,198 @@
         "evidence": "Slate source text on pale background, about 7:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+      "freshHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+      "freshHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+      "freshHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+      "freshHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+      "freshHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
+      "freshHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:4852a2b8f442c2d7d430cab274e95d36ae5a0fd822d0d72629649ddfc9bc8f16",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart; the labels are sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure and no abbreviations appear in labels."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "'Source: R datasets, USArrests (1973 state arrest rates)' printed under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; no abbreviations."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line visible under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not technical."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "No abbreviations and not a technical figure."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not C4."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "Source line under the chart."
+          },
+          "source-line-organisation": {
+            "answer": "n/a",
+            "evidence": "Not UK government."
+          }
+        }
+      }
+    }
+  ]
 }

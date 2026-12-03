@@ -1,7 +1,7 @@
 {
   "block": "fishbone",
   "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
-  "checklist": "sha256:7825ca9f474d4d8a27eb7b027438516b82c64894dd694c14672e7b667174de20",
+  "checklist": "sha256:fbcf132fcdab11eb2ba8e75b36d5b87235ab511d5fe1b0eb671455e6d5dfc601",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "The spine is one straight left-to-right line ending in an arrow at the head, and all four bones slant down or up toward the head side."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box carries visible text: the four category names and the effect question in the head."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply; no C4 nodes are present."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components are drawn, so the rule does not apply."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the only shape difference is the head's blue outline, which its text and the arrow already explain."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways or diamonds in the image, so the rule does not apply."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "All four category boxes use the same pale grey-blue fill and the head differs only by its outline."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black names on pale grey-blue boxes and dark head text on its light box are far above 4.5:1; the slate caption on white also reads clearly."
@@ -84,10 +56,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Each cause pair belongs to a category box on its bone, and 'Possible causes, untested' frames the lists; the lower two category names sit below their lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short phrase of a few words with no full stop."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -109,25 +77,9 @@
         "answer": "yes",
         "evidence": "Category names such as Carriers and Systems use the same plain words as their causes, for example 'Missed collection slots' and 'Label printer outages'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including category names, causes and the head, runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Every category name is one short word, so none needs shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "There are no bars; the left pair of category boxes share one left and right edge, as does the right pair."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Labels are in a clean sans serif typeface."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Q3' and 'pm' appear, both standard, and neither was invented to fit a label."
       },
       "label-contrast": {
         "answer": "yes",
@@ -163,34 +115,6 @@
         "answer": "yes",
         "evidence": "The spine runs straight left to right into the head arrow and every bone leans toward the head from its side of the spine."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All five boxes show text: four category names and the effect question."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "This is a fishbone, not a C4 diagram, so there are no C4 node types to identify."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes are present, so the rule does not apply."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components appear, so the rule does not apply."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; the head's blue outline is the only variation and its text and arrow already make it plain."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateway diamonds are present, so the rule does not apply."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The four category boxes share one light grey fill, applied consistently."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black bold names on light grey boxes and on the head box are very high contrast; the medium-grey caption on white is still readable and near the 4.5:1 line or above."
@@ -210,10 +134,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Category boxes on the bones name each group and the caption 'Possible causes, untested' introduces them; the lower names sit below their lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each cause is a brief phrase with no full stop."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -235,25 +155,9 @@
         "answer": "yes",
         "evidence": "Category names People, Process, Systems and Carriers match the plain words in their causes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label and cause is set horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are single short words, so none is long."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars exist; the category boxes in each column share the same left and right edges."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels use a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Q3' and 'pm' appear and both are standard, not invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
@@ -289,34 +193,6 @@
         "answer": "yes",
         "evidence": "The spine is one straight line with an arrowhead into the head and all four bones lean toward the head."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each of the five boxes has visible text."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown, so the rule does not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes are present; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components exist here; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; the head's rust outline is the only difference and the effect text and arrow explain it."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways are drawn; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "All four category boxes share the same beige fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold text on beige boxes is high contrast; the warm-grey caption on cream reads clearly and appears to be above 4.5:1."
@@ -336,10 +212,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Category names on the bones head each group and 'Possible causes, untested' frames them; the lower names sit below their lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short phrase and none has a full stop."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -361,25 +233,9 @@
         "answer": "yes",
         "evidence": "Names like Carriers and Systems use the same plain words as their causes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are one short word."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars are present; the category boxes in each column align at the same left and right edges."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard 'Q3' and 'pm' appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -415,34 +271,6 @@
         "answer": "yes",
         "evidence": "The spine runs straight left to right to the arrowhead at the head and every bone leans toward the head."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All five boxes contain readable names or the effect question."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes appear; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components appear; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; the head's blue outline is the only variation and its text and arrow explain it."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways are present; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The four category boxes share one dark slate fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White bold text on dark slate boxes and head is very high contrast; the muted blue-grey caption on navy is clearly above 4.5:1."
@@ -462,10 +290,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Category names on the bones head each cause group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short phrase with no full stop."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -487,25 +311,9 @@
         "answer": "yes",
         "evidence": "Category names use the same plain words as their causes, for example Carriers and 'Full rural routes'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are single short words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars are drawn; the category boxes in each column share left and right edges."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard 'Q3' and 'pm' appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -541,34 +349,6 @@
         "answer": "yes",
         "evidence": "The spine is a straight line with an arrow into the head and all four bones lean toward the head."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All five boxes show visible text."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown, so the rule does not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes are present; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components are present; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; only the head has a blue outline and its text and arrow explain it."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways appear; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "All four category boxes share one pale grey fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold text on pale grey boxes is high contrast; the mid-grey caption on white is readable and near or above 4.5:1."
@@ -588,10 +368,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Category names on the bones head each group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short phrase with no full stop."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -613,25 +389,9 @@
         "answer": "yes",
         "evidence": "Category names use the same plain words as their causes."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are single short words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars are drawn; the category boxes in each column share left and right edges."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels use a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only 'Q3' and 'pm' appear and both are standard."
       },
       "label-contrast": {
         "answer": "yes",
@@ -667,34 +427,6 @@
         "answer": "yes",
         "evidence": "The spine runs straight to the arrowhead at the head and all four bones slant toward the head on their side of the spine."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every box has a visible name or question."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram, so the rule does not apply."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "No C4 nodes are present; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "No C4 containers or components are present; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; only the head has a heavier navy outline and its text and arrow explain it."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways appear; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "The four category boxes share one pale blue-grey fill."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy bold text on pale boxes is high contrast; the slate caption on the near-white page is comfortably readable and above 4.5:1."
@@ -714,10 +446,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Category names on the bones head each group and the caption 'Possible causes, untested' frames them; the lower names sit below their lists."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is a short phrase with no full stop."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -739,30 +467,375 @@
         "answer": "yes",
         "evidence": "Category names use the same plain words as their causes, for example Systems and 'Four-hour lag in stock counts'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "All category names are short single words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars are drawn; the category boxes in each column share left and right edges."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only the standard 'Q3' and 'pm' appear."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Bold near-black navy category names on pale boxes are high contrast."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+    "consulting": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+    "editorial": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+    "midnight": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+    "neutral": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+    "technical": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+      "freshHash": "sha256:643313ea6325f5ec031bd7b94e9986e1d9f8bf5485b3b9cc35918d670e07cf5b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+      "freshHash": "sha256:7bb48e8264a9805cc47dc734de671f663a801083c0eea28378bcc59aaa2db46b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:ab17d5cb2cfcd11df27f544192958edcc571ee90cb3f0fd03668136a727f6755",
+      "freshHash": "sha256:4ba12b4a345a47b141425844d2f72c1e3ebb0f2bd99b88f3d06a7332229c49b7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "midnight": {
+      "judgedHash": "sha256:b1b0997da2ab230e5e41e937072ac7b4be94ce34e4dafe740f7508df0e85d68a",
+      "freshHash": "sha256:75f6f610448e9fda4a27a5a12acf2df094e2a05e246dc474a4bb24cdd252bce7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+      "freshHash": "sha256:c123795716c29315772490343adc5facc659535ddbafa62141afbb6eb335b8bc",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
+      "freshHash": "sha256:900698beb44b24f3eb6c687014a08ceae9a4a125c57c2aad6261918264a51487",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:24ed150562337f19e00d8535c61e50e3c131f39bcc6b08291aa58c0f79531c22",
+      "checklist": "sha256:7825ca9f474d4d8a27eb7b027438516b82c64894dd694c14672e7b667174de20",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box carries visible text: the four category names and the effect question in the head."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply; no C4 nodes are present."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 containers or components are drawn, so the rule does not apply."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the only shape difference is the head's blue outline, which its text and the arrow already explain."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways or diamonds in the image, so the rule does not apply."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All four category boxes use the same pale grey-blue fill and the head differs only by its outline."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short phrase of a few words with no full stop."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including category names, causes and the head, runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Every category name is one short word, so none needs shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Labels are in a clean sans serif typeface."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'Q3' and 'pm' appear, both standard, and neither was invented to fit a label."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five boxes show text: four category names and the effect question."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "This is a fishbone, not a C4 diagram, so there are no C4 node types to identify."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "No C4 nodes are present, so the rule does not apply."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 containers or components appear, so the rule does not apply."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; the head's blue outline is the only variation and its text and arrow already make it plain."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateway diamonds are present, so the rule does not apply."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The four category boxes share one light grey fill, applied consistently."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each cause is a brief phrase with no full stop."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label and cause is set horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category names are single short words, so none is long."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels use a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'Q3' and 'pm' appear and both are standard, not invented to fit."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each of the five boxes has visible text."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is shown, so the rule does not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "No C4 nodes are present; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 containers or components exist here; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; the head's rust outline is the only difference and the effect text and arrow explain it."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways are drawn; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All four category boxes share the same beige fill."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short phrase and none has a full stop."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All category names are one short word."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard 'Q3' and 'pm' appear."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five boxes contain readable names or the effect question."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "No C4 nodes appear; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 containers or components appear; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; the head's blue outline is the only variation and its text and arrow explain it."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways are present; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The four category boxes share one dark slate fill."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short phrase with no full stop."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category names are single short words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard 'Q3' and 'pm' appear."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All five boxes show visible text."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is shown, so the rule does not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "No C4 nodes are present; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 containers or components are present; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; only the head has a blue outline and its text and arrow explain it."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways appear; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "All four category boxes share one pale grey fill."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short phrase with no full stop."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All category names are single short words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels use a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only 'Q3' and 'pm' appear and both are standard."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box has a visible name or question."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram, so the rule does not apply."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "No C4 nodes are present; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "No C4 containers or components are present; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; only the head has a heavier navy outline and its text and arrow explain it."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways appear; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The four category boxes share one pale blue-grey fill."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is a short phrase with no full stop."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "All category names are short single words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels are set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only the standard 'Q3' and 'pm' appear."
+          }
+        }
+      }
+    }
+  ]
 }

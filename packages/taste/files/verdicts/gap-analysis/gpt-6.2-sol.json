@@ -1,7 +1,7 @@
 {
   "block": "gap-analysis",
   "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
-  "checklist": "sha256:5538d26415fa596335805e1c499b51ee5e44ede0a62a68a8ee513ca9c51c1be8",
+  "checklist": "sha256:16335a6fa73366e29b86f72b92f5d5b1910d3edcbac5e2e577d18655f8f76dea",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -49,41 +49,9 @@
         "answer": "yes",
         "evidence": "All four names end at the same edge before zero."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The illustration gives no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The title supplies minutes and the key defines x."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark depot labels and blue gap text sit on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All positive current and target labels sit beyond the right tips."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Shortfall is right of its red segment and Ahead is left of its green segment."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No numeric negative value is printed."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No long numbers need rounding."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -93,10 +61,6 @@
         "answer": "yes",
         "evidence": "The bar tips give values only, so one key identifies the recurring series."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Current and Target are separate series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The bars are paired rather than stacked."
@@ -104,10 +68,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is an unboxed line above the bars."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS chart-key context is identified."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -125,25 +85,9 @@
         "answer": "yes",
         "evidence": "The headline's 14-minute cut matches the Harbor shortfall."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no identified ONS chart context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no identified ONS-style title context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states median dispatch wait in minutes by depot for April 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a bar chart without architecture components."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart gives an illustrative dispatch measure without IBCS title context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -191,41 +135,9 @@
         "answer": "yes",
         "evidence": "The names right-align beside the vertical origin."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context is visible."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The headline spells out minutes and the key explains x."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark labels and saturated blue annotations are clear on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Every numeric bar-end label is past its positive bar's right tip."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns are present."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The end text follows the gap direction, right for Harbor and left for North."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line graph appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Gap directions use words, with no printed negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only short figures are shown."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -235,10 +147,6 @@
         "answer": "yes",
         "evidence": "The key supplies series names absent at repeated bar ends."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Two series are shown."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The two bars per depot are separate."
@@ -246,10 +154,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key has no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS-style key context is visible."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -267,25 +171,9 @@
         "answer": "yes",
         "evidence": "39 versus 25 supports the stated 14-minute cut."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS attribution or chart context appears."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The illustrative plot has no ONS context."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Median dispatch wait, minutes, depots and April 2026 are given."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "There is no marked IBCS title context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -333,41 +221,9 @@
         "answer": "yes",
         "evidence": "Names share the same right edge just before zero."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government context appears."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Minutes is stated in the title and x is defined in the key."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark text and rust annotations sit on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive values sit just beyond the right ends of their bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The bars are horizontal."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Harbor's caption sits right of red and North's left of green."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series is shown."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative number appears."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There are no long numbers."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -377,10 +233,6 @@
         "answer": "yes",
         "evidence": "The key supplies Current and Target once for the numeric labels."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Two separate series are plotted."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "Bars are adjacent without a stack."
@@ -388,10 +240,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key sits directly on cream without a frame."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The editorial chart has no established ONS context."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -409,25 +257,9 @@
         "answer": "yes",
         "evidence": "14 minutes is the largest shortfall and matches Harbor."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no identified ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no identified ONS title format."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "Subtitle says median dispatch wait in minutes by depot, April 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 view."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The slide does not identify an IBCS exhibit title."
       },
       "header-contrast": {
         "answer": "yes",
@@ -475,41 +307,9 @@
         "answer": "yes",
         "evidence": "The four labels line up on their right edge."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The headline spells out minutes and the key explains x."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "White labels and light blue annotations stand out on navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Each positive value appears outside its right bar end."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns appear."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The red gap is labelled to the right and the green one to the left."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Negative values are not printed."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart uses only short values."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -519,10 +319,6 @@
         "answer": "yes",
         "evidence": "Bar labels specify amounts and the key supplies series identity once."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "Both Current and Target are plotted."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The bars are in two rows per depot, without stacking."
@@ -530,10 +326,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key uses the slide background and no enclosure."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS key context appears."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -551,25 +343,9 @@
         "answer": "yes",
         "evidence": "Harbor's 39-minute current versus 25-minute target supports the title."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The chart has no identified ONS context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS title context is identified."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle supplies measure, depot grouping and April 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS title context is established."
       },
       "header-contrast": {
         "answer": "yes",
@@ -617,41 +393,9 @@
         "answer": "yes",
         "evidence": "All four categories right-align just before zero."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government context is given."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key defines x and the headline gives minutes in full."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark category labels and blue gap text sit on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive values are outside the right bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Only horizontal bars are drawn."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Harbor's label is beyond the right and North's beyond the left end of its gap."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The exhibit prints gap magnitudes without negative numerals."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No long value labels are used."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -661,10 +405,6 @@
         "answer": "yes",
         "evidence": "One key names the two repeated series whose bar tips show only values."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The graphic is not single-series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "No stacked bars appear."
@@ -672,10 +412,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The swatches are in an open row."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The graphic gives no ONS key context."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -693,25 +429,9 @@
         "answer": "yes",
         "evidence": "The headline reports Harbor's visible 14-minute gap."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no identified ONS chart context."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS-style title context is established."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies median dispatch wait in minutes by depot in April 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "There is no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The illustrated operations graphic gives no IBCS title context."
       },
       "header-contrast": {
         "answer": "yes",
@@ -759,41 +479,9 @@
         "answer": "yes",
         "evidence": "The depot names have a shared right edge before the axis."
       },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government context."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Minutes is spelled out and x is defined on the slide."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and saturated blue give clear contrast on pale grey."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All positive bar labels sit outside their right ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart has only horizontal bars."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The Shortfall and Ahead labels sit beyond the red and green segments in opposite directions."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series is plotted."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "There are no printed negative numerals."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There are no long figures."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -803,10 +491,6 @@
         "answer": "yes",
         "evidence": "The single key supplies names for the recurring pair of series."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "There are two data series."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The bars do not form stacks."
@@ -814,10 +498,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is open on the plotting background."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "There is no ONS key context."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -835,30 +515,423 @@
         "answer": "yes",
         "evidence": "The stated cut corresponds to the difference between 39 and 25."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "No ONS chart context is identified."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS headline context is identified."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives measure, unit, depot grouping and April 2026."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 architecture is depicted."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No IBCS identity or title format is evident."
       },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy and slate header text sit on pale grey."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+    "consulting": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+    "editorial": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+    "midnight": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+    "neutral": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+    "technical": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:a2394645f950159ed90e7398d41aa0079356032fd927d7c9b6eff7cd9d07bc3f",
+      "freshHash": "sha256:2278eb5f488abd188222c2752da5e64ec5415ad24cceaba737fab5103b237891",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 14
+    },
+    "consulting": {
+      "judgedHash": "sha256:5ae5be07dcfde8b4118d166474987ef6aa9c9a2e2a4225684117a6276f0b114e",
+      "freshHash": "sha256:d92254bf60af57f11394d7c37082f4fa5f73c8273881cc4eb6c5104474b37e6e",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:81c0fa64a01126962a57c3c99ab9be8f6d6ad7bbef3f726ef6235c3fd158150c",
+      "freshHash": "sha256:b86fbaa93e1e5fe8ffb6a75913c7995bacfe942dea1c944ddad5fff223bed318",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:8bee3f05f80e4e6bb5ded4c0c3c254692e1ffa2b36c9f51b221cee94052cc6d0",
+      "freshHash": "sha256:d5fad49d1b31b49b52b03e8730e59e433e724515bee93c9a074b04738d938e8b",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 26
+    },
+    "neutral": {
+      "judgedHash": "sha256:9d9aa693c80c1adb2539ba832bfc6766a20bb8ecd4ef314019adeaf709ba3671",
+      "freshHash": "sha256:5dcb3f954d9d521bb4389b840296c4f02d50a3feae4e7d997d0ce1824d829095",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 22
+    },
+    "technical": {
+      "judgedHash": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851",
+      "freshHash": "sha256:148ad240580f4eb500f90c81c0f61aa3a66906736c9bc6064a5a90b3e359c851",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:cff9f86000d496a9d4af31a15fd1eeff0cee77fa94240142041588907ac8a379",
+      "checklist": "sha256:5538d26415fa596335805e1c499b51ee5e44ede0a62a68a8ee513ca9c51c1be8",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The illustration gives no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The title supplies minutes and the key defines x."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All positive current and target labels sit beyond the right tips."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Shortfall is right of its red segment and Ahead is left of its green segment."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No numeric negative value is printed."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No long numbers need rounding."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Current and Target are separate series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS chart-key context is identified."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no identified ONS chart context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no identified ONS-style title context."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a bar chart without architecture components."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart gives an illustrative dispatch measure without IBCS title context."
+          }
+        },
+        "consulting": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context is visible."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The headline spells out minutes and the key explains x."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Every numeric bar-end label is past its positive bar's right tip."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns are present."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The end text follows the gap direction, right for Harbor and left for North."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line graph appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Gap directions use words, with no printed negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only short figures are shown."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Two series are shown."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS-style key context is visible."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS attribution or chart context appears."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The illustrative plot has no ONS context."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "There is no marked IBCS title context."
+          }
+        },
+        "editorial": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government context appears."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Minutes is stated in the title and x is defined in the key."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive values sit just beyond the right ends of their bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The bars are horizontal."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Harbor's caption sits right of red and North's left of green."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series is shown."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative number appears."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There are no long numbers."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Two separate series are plotted."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The editorial chart has no established ONS context."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no identified ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no identified ONS title format."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 view."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The slide does not identify an IBCS exhibit title."
+          }
+        },
+        "midnight": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The headline spells out minutes and the key explains x."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Each positive value appears outside its right bar end."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns appear."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The red gap is labelled to the right and the green one to the left."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Negative values are not printed."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart uses only short values."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "Both Current and Target are plotted."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS key context appears."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The chart has no identified ONS context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS title context is identified."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS title context is established."
+          }
+        },
+        "neutral": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government context is given."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The key defines x and the headline gives minutes in full."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive values are outside the right bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Only horizontal bars are drawn."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Harbor's label is beyond the right and North's beyond the left end of its gap."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The exhibit prints gap magnitudes without negative numerals."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No long value labels are used."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The graphic is not single-series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The graphic gives no ONS key context."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no identified ONS chart context."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS-style title context is established."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "There is no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The illustrated operations graphic gives no IBCS title context."
+          }
+        },
+        "technical": {
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government context."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Minutes is spelled out and x is defined on the slide."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All positive bar labels sit outside their right ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart has only horizontal bars."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The Shortfall and Ahead labels sit beyond the red and green segments in opposite directions."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series is plotted."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no printed negative numerals."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There are no long figures."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "There are two data series."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "There is no ONS key context."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "No ONS chart context is identified."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS headline context is identified."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 architecture is depicted."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No IBCS identity or title format is evident."
+          }
+        }
+      }
+    }
+  ]
 }

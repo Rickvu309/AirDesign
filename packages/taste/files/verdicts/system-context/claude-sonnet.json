@@ -1,7 +1,7 @@
 {
   "block": "system-context",
   "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
-  "checklist": "sha256:692dfd96c04655ca23126477768b957a715362482361aae64d7e517dbed34e09",
+  "checklist": "sha256:2b9bdfdc7bde7ff5d85cb813d68a5a0229a8a40ad07a19e2f472985bc0d556d9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet"
@@ -57,10 +57,6 @@
         "answer": "yes",
         "evidence": "Tinted box vs plain box and person icon are all explained in the key."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram; no gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Blue tint only on the system in scope; all others the same pale grey."
@@ -69,33 +65,9 @@
         "answer": "yes",
         "evidence": "Dark text on pale grey or light blue fills reads clearly."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title is above the diagram."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart; the title is a plain diagram title."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Title is seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with System Context diagram, the key information."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle used."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "Title names diagram type System Context and scope Library Loans."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS financial exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -109,21 +81,9 @@
         "answer": "yes",
         "evidence": "Labels use the same names as boxes, e.g. Library catalogue."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names; labels wrap on two lines at most."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -183,10 +143,6 @@
         "answer": "yes",
         "evidence": "Tint, border and icon meanings are listed in the key."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No BPMN gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Blue only for the scoped system; others uniform grey."
@@ -195,33 +151,9 @@
         "answer": "yes",
         "evidence": "Near-black text on light grey and pale blue."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above diagram."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven-word title."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with diagram type and system."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "Names System Context and Library Loans."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -235,21 +167,9 @@
         "answer": "yes",
         "evidence": "Terms match the box names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -309,10 +229,6 @@
         "answer": "yes",
         "evidence": "Tinted vs plain boxes and icon explained in key."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No gateways, not BPMN."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Rust tint only on scoped system; others beige."
@@ -321,33 +237,9 @@
         "answer": "yes",
         "evidence": "Dark brown text on beige and pale rust fills."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Diagram type comes first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "Names diagram type and Library Loans."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit."
       },
       "header-contrast": {
         "answer": "yes",
@@ -361,21 +253,9 @@
         "answer": "yes",
         "evidence": "Same terms as box names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -435,10 +315,6 @@
         "answer": "yes",
         "evidence": "Key explains tint, icon and arrow."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Only the scoped system has the blue-tinted fill; others dark navy."
@@ -447,33 +323,9 @@
         "answer": "yes",
         "evidence": "White text on dark navy boxes, high contrast."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with diagram type."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "Names type and Library Loans."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
@@ -487,21 +339,9 @@
         "answer": "yes",
         "evidence": "Terms match box names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -561,10 +401,6 @@
         "answer": "yes",
         "evidence": "Key explains tint and icon."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Blue tint only on scoped system."
@@ -573,33 +409,9 @@
         "answer": "yes",
         "evidence": "Near-black text on pale grey and pale blue."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not a finding-led chart."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Diagram type first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "Type and scope named."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
@@ -613,21 +425,9 @@
         "answer": "yes",
         "evidence": "Terms match box names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -687,10 +487,6 @@
         "answer": "yes",
         "evidence": "Key explains tint, icon, arrow."
       },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "No gateways."
-      },
       "node-colour": {
         "answer": "yes",
         "evidence": "Blue tint only on system in scope."
@@ -699,33 +495,9 @@
         "answer": "yes",
         "evidence": "Dark navy text on pale fills."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Not finding-led."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Diagram type first."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle."
-      },
       "header-scope": {
         "answer": "yes",
         "evidence": "Type and scope named."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not IBCS."
       },
       "header-contrast": {
         "answer": "yes",
@@ -739,21 +511,9 @@
         "answer": "yes",
         "evidence": "Terms match box names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -764,5 +524,318 @@
         "evidence": "Dark text on near-white."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+    "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+    "editorial": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+    "midnight": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+    "neutral": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+    "technical": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+      "freshHash": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+      "freshHash": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+      "freshHash": "sha256:8c4763b15a7ae704b643b9d9f067f6098193163d23c6677d27c59ef84364161d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+      "freshHash": "sha256:d486a666d273a7a5bf222c2b91c1a5ded6d6145cf4b0136649d3c74ead0c145e",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+      "freshHash": "sha256:8426e16c365be1e7a2ad7d0dd57873f102449683caa95bce8eaf7370842c46d7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
+      "freshHash": "sha256:92f5da5dff0fefb75923c48812b94d0d06b17d340af4a32a2ce72a50014f8dea",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:692dfd96c04655ca23126477768b957a715362482361aae64d7e517dbed34e09",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram; no gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title is above the diagram."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart; the title is a plain diagram title."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Title is seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title opens with System Context diagram, the key information."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle used."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS financial exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names; labels wrap on two lines at most."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is sans serif."
+          }
+        },
+        "consulting": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No BPMN gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above diagram."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Seven-word title."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with diagram type and system."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          }
+        },
+        "editorial": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No gateways, not BPMN."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Diagram type comes first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          }
+        },
+        "midnight": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with diagram type."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not IBCS."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          }
+        },
+        "neutral": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not a finding-led chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Diagram type first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not IBCS."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          }
+        },
+        "technical": {
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "No gateways."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Not finding-led."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Diagram type first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not IBCS."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif."
+          }
+        }
+      }
+    }
+  ]
 }

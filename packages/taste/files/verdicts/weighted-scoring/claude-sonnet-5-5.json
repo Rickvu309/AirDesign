@@ -1,7 +1,7 @@
 {
   "block": "weighted-scoring",
   "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
-  "checklist": "sha256:cb58943d84d0066a3f4d93091cd958aa73eaa99c3ca6151f41f7a920e39a78a6",
+  "checklist": "sha256:6b944ddff7e3b3147becde2346085c4455d369b728ff75c355bf8e21c77d0b00",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -49,53 +49,17 @@
         "answer": "yes",
         "evidence": "Caption 'Scored' and headings 'Weighted total' use the same plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All headings and row labels horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All labels in a sans serif"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations apart from %"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: grey headings 6.4:1, caption 6.4:1, row names above 13:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Numbers in each criterion column share one right edge"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Option names are left-aligned in the first column"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All scores and totals are whole numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rows separated by thin rules, no empty spacer rows or columns"
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "Every cell holds a value"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -113,17 +77,9 @@
         "answer": "yes",
         "evidence": "'Chosen' and 'Current' are descriptive status words"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Tags capitalised only on the first letter"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The words themselves state the status, not the fill"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags sit on the same centre line as the option names in their rows"
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -132,30 +88,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: white on blue 'Chosen' 6.4:1, dark on grey 'Current' 13:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "All values are at most two digits"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -203,53 +135,17 @@
         "answer": "yes",
         "evidence": "'Scored' and 'Weighted total' consistent"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: grey headings 5.8:1, caption 5.8:1"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Numbers in each column share a right edge"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Option names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All whole numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules between rows, no spacer rows"
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -267,17 +163,9 @@
         "answer": "yes",
         "evidence": "'Chosen', 'Current' are status words"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words carry the status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags centred on the same line as option names"
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -286,30 +174,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: white on bright blue 5.7:1; Current 15:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers only"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -357,53 +221,17 @@
         "answer": "yes",
         "evidence": "Consistent plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None invented"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: warm grey headings 6.0:1 on cream"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Right edges align in every numeric column"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Option names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All whole numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules between rows, no spacers"
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -421,17 +249,9 @@
         "answer": "yes",
         "evidence": "Descriptive status words"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words carry the status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags sit on the option names' centre line"
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -440,30 +260,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: cream on rust 'Chosen' 5.3:1; Current 13.4:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers only"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -511,53 +307,17 @@
         "answer": "yes",
         "evidence": "Consistent plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None invented"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: grey headings 7.4:1 on dark navy"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Right edges align in every numeric column"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Option names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All whole numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules between rows, no spacers"
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -575,17 +335,9 @@
         "answer": "yes",
         "evidence": "Descriptive status words"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words carry the status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Pills sit on the option names' centre line"
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -594,30 +346,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: dark on light-blue 'Chosen' 6.7:1; Current 14:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers only"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -665,53 +393,17 @@
         "answer": "yes",
         "evidence": "Consistent plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None invented"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: grey headings 6.0:1 on white"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Right edges align in every numeric column"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Option names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All whole numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules between rows, no spacers"
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -729,17 +421,9 @@
         "answer": "yes",
         "evidence": "Descriptive status words"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words carry the status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Pills sit on the option names' centre line"
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -748,30 +432,6 @@
       "tag-contrast": {
         "answer": "yes",
         "evidence": "Measured: white on blue 'Chosen' 5.9:1; Current 16:1"
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers only"
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -819,53 +479,17 @@
         "answer": "yes",
         "evidence": "Consistent plain terms"
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names"
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars"
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout"
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None invented"
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Measured: slate headings 7.2:1 on near-white"
       },
-      "cell-numeric-alignment": {
-        "answer": "yes",
-        "evidence": "Right edges align in every numeric column"
-      },
-      "cell-text-alignment": {
-        "answer": "yes",
-        "evidence": "Option names left-aligned"
-      },
-      "cell-precision": {
-        "answer": "yes",
-        "evidence": "All whole numbers"
-      },
-      "cell-leading-zero": {
-        "answer": "n/a",
-        "evidence": "No decimals"
-      },
       "cell-spacers": {
         "answer": "yes",
         "evidence": "Rules between rows, no spacers"
-      },
-      "cell-missing": {
-        "answer": "n/a",
-        "evidence": "No missing cells"
       },
       "cell-contrast": {
         "answer": "yes",
@@ -883,17 +507,9 @@
         "answer": "yes",
         "evidence": "Descriptive status words"
       },
-      "tag-sentence-case": {
-        "answer": "yes",
-        "evidence": "Sentence case"
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Words carry the status"
-      },
-      "tag-align-with-peers": {
-        "answer": "yes",
-        "evidence": "Tags sit on the option names' centre line"
       },
       "tag-consistent-colour": {
         "answer": "n/a",
@@ -903,34 +519,491 @@
         "answer": "yes",
         "evidence": "Measured: white on navy 'Chosen' 7.5:1; Current 14.8:1"
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No bars"
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No columns"
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks"
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart"
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values"
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Two-digit numbers only"
-      },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "Numbers 15-16:1"
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+    "consulting": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+    "editorial": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+    "midnight": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+    "neutral": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+    "technical": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:15031156950ecd159ed095606265cf66aa119ade47bf501b28e383a06284bff2",
+      "freshHash": "sha256:10f6e415ec4e30653d318334bd12508f9177fa804e9711b6b51965d1f819cdb2",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:edf0f66b4c280bd90de30222cbb14a02d7c6553b9bd2fe2bed5c851df13c097c",
+      "freshHash": "sha256:7beb50dd933276c63c73faed7cafc92204a0cfdd5d1b8964f61e17b1451e89be",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "editorial": {
+      "judgedHash": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+      "freshHash": "sha256:3229dccafc82388945624e08e32d6f9a303dc132fe84ccc2cefb657725cbd581",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:a7f04d5b833afa1b54508c6fddd70c371495f099e04686dd1c3d8d99bb7890ad",
+      "freshHash": "sha256:95527a1a46792e165b099ebcbfcb02b8e95a849880a3488a047f7be51a509386",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    },
+    "neutral": {
+      "judgedHash": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+      "freshHash": "sha256:b3a1922456621ddc9d5163e5906472f67e4f0e7764ccb3ac51f166a979eb0689",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359",
+      "freshHash": "sha256:bc33fb4f4e96df6a0650e59d93c96bb199332e3960882623578b3cf1c4dbf359",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b31edd813585729bffe1f330031171091f973d946aafc9a8a1708e6e60624c32",
+      "checklist": "sha256:cb58943d84d0066a3f4d93091cd958aa73eaa99c3ca6151f41f7a920e39a78a6",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All headings and row labels horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All labels in a sans serif"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations apart from %"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Numbers in each criterion column share one right edge"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Option names are left-aligned in the first column"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All scores and totals are whole numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "Every cell holds a value"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Tags capitalised only on the first letter"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Tags sit on the same centre line as the option names in their rows"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "All values are at most two digits"
+          }
+        },
+        "consulting": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Numbers in each column share a right edge"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Option names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All whole numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing cells"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Tags centred on the same line as option names"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers only"
+          }
+        },
+        "editorial": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None invented"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Right edges align in every numeric column"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Option names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All whole numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing cells"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Tags sit on the option names' centre line"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers only"
+          }
+        },
+        "midnight": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None invented"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Right edges align in every numeric column"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Option names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All whole numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing cells"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Pills sit on the option names' centre line"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers only"
+          }
+        },
+        "neutral": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None invented"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Right edges align in every numeric column"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Option names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All whole numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing cells"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Pills sit on the option names' centre line"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers only"
+          }
+        },
+        "technical": {
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names"
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout"
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None invented"
+          },
+          "cell-numeric-alignment": {
+            "answer": "yes",
+            "evidence": "Right edges align in every numeric column"
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Option names left-aligned"
+          },
+          "cell-precision": {
+            "answer": "yes",
+            "evidence": "All whole numbers"
+          },
+          "cell-leading-zero": {
+            "answer": "n/a",
+            "evidence": "No decimals"
+          },
+          "cell-missing": {
+            "answer": "n/a",
+            "evidence": "No missing cells"
+          },
+          "tag-sentence-case": {
+            "answer": "yes",
+            "evidence": "Sentence case"
+          },
+          "tag-align-with-peers": {
+            "answer": "yes",
+            "evidence": "Tags sit on the option names' centre line"
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars"
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns"
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks"
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart"
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values"
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Two-digit numbers only"
+          }
+        }
+      }
+    }
+  ]
 }

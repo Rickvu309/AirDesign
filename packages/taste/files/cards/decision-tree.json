@@ -72,6 +72,7 @@
     {
       "id": "dtree-outcomes-explained",
       "rule": "If outcomes differ in colour or shape, does a key say what each kind of outcome means?",
+      "when": "outcomes that differ in colour or shape",
       "source": {
         "id": "C4C",
         "section": "Elements and General / meaning of shapes and colours. ClimateXChange keys the end-result colours, and FAO expands its outcome codes below the figure."

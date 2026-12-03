@@ -79,6 +79,7 @@
     {
       "id": "target-bands",
       "rule": "If shaded bands behind the bars show poor, satisfactory and good, are there two to five of them (ideally three), in shades of one hue?",
+      "when": "shaded bands",
       "source": {
         "id": "FEW-BULLET",
         "section": "The Qualitative Ranges (at most five, ideally three; intensities of a single hue)"

@@ -87,6 +87,7 @@
     {
       "id": "flowchart-link-key",
       "rule": "If the flow uses more than one line colour, line style or arrow head, is each one explained in a key on the same slide?",
+      "when": "more than one link style",
       "source": {
         "id": "C4C",
         "section": "Relationships: do you understand the meaning of all arrow heads used? Do you understand the meaning of all line styles used? (e.g. solid, dashed, etc); General: does the diagram have a key/legend?"

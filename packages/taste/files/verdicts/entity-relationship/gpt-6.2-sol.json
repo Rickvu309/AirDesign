@@ -1,7 +1,7 @@
 {
   "block": "entity-relationship",
   "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
-  "checklist": "sha256:4bde0b9ce0586bab7508fd0ef4fa0273e428c8f5adb3f7c322dc2a5c6c84c289",
+  "checklist": "sha256:009190e8c97a42a31192f9478baece7d653cc5fd3537938f1ff4ebd053e109a6",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Each straight connector spans one gap between adjacent entity boxes."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The visible heading titles a data model without a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading summarizes a database schema rather than a general-audience chart finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The crow’s-foot exhibit uses no ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading introduces database entities outside an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No statistical subtitle or series appears."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The boxes and connectors depict a data model, with no C4 view."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Orders are database records here and no financial measure is reported."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark slate heading contrasts with white."
@@ -77,21 +49,9 @@
         "answer": "yes",
         "evidence": "Customer, Order and Order line repeat the same names in the heading and schema."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Entity, field, link and key labels all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All entity and field names fit unabridged."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The chart has relationship lines and no horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The data model has no UK government chart context."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -131,34 +91,6 @@
         "answer": "yes",
         "evidence": "The two horizontal links join box edges directly without crossing another box."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading introduces an entity diagram without statistical data."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading describes schema relationships without a statistical finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The schema is outside the ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS chart sits beneath the order heading."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The title is followed by table headers without a statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The diagram shows entities and attributes outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The data model reports no financial period or measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Large deep navy type sits on white."
@@ -171,21 +103,9 @@
         "answer": "yes",
         "evidence": "The words customers, orders and order lines in the title match the table names."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The labels and key are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The brief entity names are fully visible."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal data bars are present."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The schema has no UK government statistical chart."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -225,34 +145,6 @@
         "answer": "yes",
         "evidence": "Each line links adjacent boxes directly in its own gap."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The heading belongs to an entity model rather than a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline states the schema’s relationships and no general-audience finding is charted."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This entity model uses no ONS chart format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The title introduces the customer schema outside ONS charting."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The graphic is an entity model with no C4 diagram type."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The order schema shows no IBCS financial measure."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black heading text sits on warm off-white."
@@ -265,21 +157,9 @@
         "answer": "yes",
         "evidence": "Order and Order line in the boxes use the same names as the heading."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The headings, relationship verbs, fields and key are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All table names, including Order line, fit in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The tables are linked by lines, without horizontal data bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The data diagram has no UK government chart designation."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -319,34 +199,6 @@
         "answer": "yes",
         "evidence": "Both links start and stop on their intended neighboring boxes."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The white heading titles a data diagram without plotted statistics."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The heading summarizes how entities relate without a chart finding."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The crow’s-foot diagram is outside ONS styling."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading describes a database structure outside an ONS chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The heading has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The three entities are presented without a C4 view."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No financial value or reporting period appears."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-white title text is set on deep navy."
@@ -359,21 +211,9 @@
         "answer": "yes",
         "evidence": "The main line and box headings use Customer, Order and Order line consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All near-white labels run horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The database entity names are short and fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "Horizontal relationship lines do not represent value bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This dark schema has no UK government chart context."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -413,34 +253,6 @@
         "answer": "yes",
         "evidence": "Each straight line crosses only the gap between its two boxes."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The order headline introduces an entity diagram and no statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The title makes a statement about the schema outside a finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "There is no ONS chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The headline accompanies crow’s-foot notation outside ONS."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "The schema has no statistical subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The title names database relationships outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The boxes contain schema fields rather than financial report values."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold charcoal title is on white."
@@ -453,21 +265,9 @@
         "answer": "yes",
         "evidence": "The title and boxes use the same customer and order vocabulary."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No field, relation or key label is rotated."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The short entity names are printed in full."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The drawing contains no horizontal value bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The schema does not show a UK government chart."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -507,34 +307,6 @@
         "answer": "yes",
         "evidence": "The connectors have direct routes between adjacent entities."
       },
-      "header-present": {
-        "answer": "n/a",
-        "evidence": "The title sits above a schema rather than a statistical chart."
-      },
-      "header-finding": {
-        "answer": "n/a",
-        "evidence": "The headline describes data structure outside a general-audience finding-led chart."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The data model uses no ONS statistical format."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading is attached to an entity diagram outside ONS."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "There is no statistical subtitle or data series."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows a schema outside C4 notation."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "No financial report, period or scenario is shown."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The bold navy heading stands out on pale blue-grey."
@@ -547,21 +319,9 @@
         "answer": "yes",
         "evidence": "The schema repeats the same entity words that appear in the full-sentence title."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The key, field and connector labels all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All three entity names are written out and fit."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "The lines are relationship connectors rather than horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart context is shown."
       },
       "label-new-abbreviations": {
         "answer": "yes",
@@ -572,5 +332,318 @@
         "evidence": "Navy entity names and captions contrast with the light blue-grey surfaces."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+    "consulting": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+    "editorial": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+    "midnight": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+    "neutral": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+    "technical": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+      "freshHash": "sha256:915b35a92b0056aeee80d2a104a73262dc5fe4358612a84101f33f66d34f3fee",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+      "freshHash": "sha256:cc928bf1e45e6c8791875f0343cbee8ca8a9d46c6a52af144f9a02c01cd8dbdb",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+      "freshHash": "sha256:675a1cb6b12e5d4d3a177de3a66eefd9c51b5f94bb268d906b6604966b928840",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+      "freshHash": "sha256:6481c6d486a90cd8e06673ddeef12fdef1406f697cb74e53feb186d6cdaa8239",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+      "freshHash": "sha256:2c7ec41c39a258c7a256a849e449f666f8aeb3539c9cf4f15171ab8d9ab31215",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
+      "freshHash": "sha256:b19c628c7d5060e9910a1cae455d2c9c3704e2a1dba724030575332cf9c885b0",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b74aa883b3acf1df52e81220a5a5c658a065b06d7813580017b69542b2480df5",
+      "checklist": "sha256:4bde0b9ce0586bab7508fd0ef4fa0273e428c8f5adb3f7c322dc2a5c6c84c289",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The visible heading titles a data model without a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading summarizes a database schema rather than a general-audience chart finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The crow’s-foot exhibit uses no ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading introduces database entities outside an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No statistical subtitle or series appears."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The boxes and connectors depict a data model, with no C4 view."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Orders are database records here and no financial measure is reported."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Entity, field, link and key labels all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All entity and field names fit unabridged."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The data model has no UK government chart context."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading introduces an entity diagram without statistical data."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading describes schema relationships without a statistical finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The schema is outside the ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS chart sits beneath the order heading."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The title is followed by table headers without a statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The diagram shows entities and attributes outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The data model reports no financial period or measure."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels and key are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The brief entity names are fully visible."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The schema has no UK government statistical chart."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The heading belongs to an entity model rather than a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline states the schema’s relationships and no general-audience finding is charted."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This entity model uses no ONS chart format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The title introduces the customer schema outside ONS charting."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The graphic is an entity model with no C4 diagram type."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The order schema shows no IBCS financial measure."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The headings, relationship verbs, fields and key are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All table names, including Order line, fit in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The data diagram has no UK government chart designation."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The white heading titles a data diagram without plotted statistics."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The heading summarizes how entities relate without a chart finding."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The crow’s-foot diagram is outside ONS styling."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading describes a database structure outside an ONS chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The heading has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The three entities are presented without a C4 view."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No financial value or reporting period appears."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All near-white labels run horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The database entity names are short and fit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This dark schema has no UK government chart context."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The order headline introduces an entity diagram and no statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The title makes a statement about the schema outside a finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "There is no ONS chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The headline accompanies crow’s-foot notation outside ONS."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "The schema has no statistical subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The title names database relationships outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The boxes contain schema fields rather than financial report values."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No field, relation or key label is rotated."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The short entity names are printed in full."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The schema does not show a UK government chart."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "n/a",
+            "evidence": "The title sits above a schema rather than a statistical chart."
+          },
+          "header-finding": {
+            "answer": "n/a",
+            "evidence": "The headline describes data structure outside a general-audience finding-led chart."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The data model uses no ONS statistical format."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading is attached to an entity diagram outside ONS."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "There is no statistical subtitle or data series."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows a schema outside C4 notation."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "No financial report, period or scenario is shown."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The key, field and connector labels all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All three entity names are written out and fit."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart context is shown."
+          }
+        }
+      }
+    }
+  ]
 }

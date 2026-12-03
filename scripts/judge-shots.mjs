@@ -58,69 +58,76 @@ export default async function drive(kit) {
   mkdirSync(out, { recursive: true })
   await page.setViewportSize({ width: 2600, height: 1500 })
   for (const style of styles) {
-    const { cookie } = await signIn(`judge-${style}@example.com`)
+    const { cookie } = await signIn()
     const call = await connectOutsideAgent(kit, cookie, "Claude Code")
-    const { deck } = await call("execute", {
-      script: `createDeck({ name: "Judge ${style}", style: "${style}", format: "${format}" })`,
-    })
-    const stored = async (props) => {
-      const addresses = [...new Set(addressesIn(props))]
-      if (addresses.length <= picturesPerCall) return props
-      const assets = new Map()
-      for (let at = 0; at < addresses.length; at += picturesPerCall) {
-        const chunk = addresses.slice(at, at + picturesPerCall)
-        const script = [
-          `const S = insert({ kind: "slide" })`,
-          ...chunk.map(
-            (image, index) =>
-              `insert({ kind: "picture", parent: S, fill: { image: ${JSON.stringify(image)} }, box: { x: ${String(index * 100)}, y: 0, w: 80, h: 40 } })`,
-          ),
-          "S",
-        ].join("\n")
-        const loaded = await call("execute", { deck, script })
-        expect(loaded.ok, `pictures for ${style}: ${JSON.stringify(loaded).slice(0, 500)}`).toBe(true)
-        const fold = doom.readFold((await post(doomRoutes.open, { deck }, cookie)).json.fold)
-        doom.childrenOf(fold, loaded.result).forEach((shape, index) => {
-          const paint = (doom.propOf(shape, "fills") ?? []).find((each) => each.kind === "image")
-          if (paint !== undefined) assets.set(chunk[index], paint.asset)
-        })
-        await call("execute", { deck, script: `remove({ target: ${JSON.stringify(loaded.result)} })` })
-      }
-      return swapped(props, assets)
-    }
-    const slides = []
-    for (const placed of blocks) {
-      const landed = await call("execute", { deck, script: placing({ ...placed, props: await stored(placed.props) }) })
-      expect(landed.ok, `${placed.block} in ${style}: ${JSON.stringify(landed).slice(0, 500)}`).toBe(true)
-      slides.push({ slide: landed.result, image: placed.images[style] })
-    }
-    const opened = await post(doomRoutes.open, { deck }, cookie)
-    const fold = doom.readFold(opened.json.fold)
-    const order = doom.slidesOf(fold).map((slide) => slide.id)
-    await page.goto(`/s/${deck}`)
-    await page.locator(`[data-editor-ready="${deck}"]`).waitFor({ timeout: 60_000 })
-    const canvas = page.locator("[data-canvas-stage]")
-    const paint = canvas.locator("[data-slide-box] [data-slide-paint]")
-    const thumbs = page.locator("[data-slide-thumb]")
-    await expect(thumbs).toHaveCount(order.length, { timeout: 60_000 })
-    for (const { slide, image } of slides) {
-      await thumbs.nth(order.indexOf(slide)).click()
-      await canvas.focus()
-      await page.keyboard.press("Shift+Digit0")
-      await page.mouse.move(5, 5)
-      await expect(page.locator("[data-fonts-pending], [data-font-pending]")).toHaveCount(0, { timeout: 30_000 })
-      await expect(paint.locator('[data-paint="image"]')).toHaveCount(picturesOn(doom, fold, slide), {
-        timeout: 60_000,
+    const requested = blocks.filter((block) => block.images[style] !== undefined)
+    const deckSize = Math.floor(doom.limits.slides / 2)
+    for (let at = 0; at < requested.length; at += deckSize) {
+      const { deck } = await call("execute", {
+        script: `createDeck({ name: "Judge ${style}", style: "${style}", format: "${format}" })`,
       })
-      await paint.evaluate(loaded)
-      await expect(paint).toHaveCSS("width", `${slideSize.width}px`)
-      const box = await paint.boundingBox()
-      expect(
-        box && [box.x % 1, box.y % 1, box.width, box.height],
-        `${image}: slide paint must align to whole CSS pixels at its native size`,
-      ).toEqual([0, 0, slideSize.width, slideSize.height])
-      writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
+      const stored = async (props) => {
+        const addresses = [...new Set(addressesIn(props))]
+        if (addresses.length <= picturesPerCall) return props
+        const assets = new Map()
+        for (let at = 0; at < addresses.length; at += picturesPerCall) {
+          const chunk = addresses.slice(at, at + picturesPerCall)
+          const script = [
+            `const S = insert({ kind: "slide" })`,
+            ...chunk.map(
+              (image, index) =>
+                `insert({ kind: "picture", parent: S, fill: { image: ${JSON.stringify(image)} }, box: { x: ${String(index * 100)}, y: 0, w: 80, h: 40 } })`,
+            ),
+            "S",
+          ].join("\n")
+          const loaded = await call("execute", { deck, script })
+          expect(loaded.ok, `pictures for ${style}: ${JSON.stringify(loaded).slice(0, 500)}`).toBe(true)
+          const fold = doom.readFold((await post(doomRoutes.open, { deck }, cookie)).json.fold)
+          doom.childrenOf(fold, loaded.result).forEach((shape, index) => {
+            const paint = (doom.propOf(shape, "fills") ?? []).find((each) => each.kind === "image")
+            if (paint !== undefined) assets.set(chunk[index], paint.asset)
+          })
+          await call("execute", { deck, script: `remove({ target: ${JSON.stringify(loaded.result)} })` })
+        }
+        return swapped(props, assets)
+      }
+      const slides = []
+      for (const placed of requested.slice(at, at + deckSize)) {
+        const landed = await call("execute", {
+          deck,
+          script: placing({ ...placed, props: await stored(placed.props) }),
+        })
+        expect(landed.ok, `${placed.block} in ${style}: ${JSON.stringify(landed).slice(0, 500)}`).toBe(true)
+        slides.push({ slide: landed.result, image: placed.images[style] })
+      }
+      const opened = await post(doomRoutes.open, { deck }, cookie)
+      const fold = doom.readFold(opened.json.fold)
+      const order = doom.slidesOf(fold).map((slide) => slide.id)
+      await page.goto(`/s/${deck}`)
+      await page.locator(`[data-editor-ready="${deck}"]`).waitFor({ timeout: 60_000 })
+      const canvas = page.locator("[data-canvas-stage]")
+      const paint = canvas.locator("[data-slide-box] [data-slide-paint]")
+      const thumbs = page.locator("[data-slide-thumb]")
+      await expect(thumbs).toHaveCount(order.length, { timeout: 60_000 })
+      for (const { slide, image } of slides) {
+        await thumbs.nth(order.indexOf(slide)).click()
+        await canvas.focus()
+        await page.keyboard.press("Shift+Digit0")
+        await page.mouse.move(5, 5)
+        await expect(page.locator("[data-fonts-pending], [data-font-pending]")).toHaveCount(0, { timeout: 30_000 })
+        await expect(paint.locator('[data-paint="image"]')).toHaveCount(picturesOn(doom, fold, slide), {
+          timeout: 60_000,
+        })
+        await paint.evaluate(loaded)
+        await expect(paint).toHaveCSS("width", `${slideSize.width}px`)
+        const box = await paint.boundingBox()
+        expect(
+          box && [box.x % 1, box.y % 1, box.width, box.height],
+          `${image}: slide paint must align to whole CSS pixels at its native size`,
+        ).toEqual([0, 0, slideSize.width, slideSize.height])
+        writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
+      }
+      note(`${style}: deck ${deck}, ${String(slides.length)} blocks`)
     }
-    note(`${style}: deck ${deck}, ${String(slides.length)} blocks`)
   }
 }

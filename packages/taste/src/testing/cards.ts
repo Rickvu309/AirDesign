@@ -35,6 +35,7 @@ export type Rule = {
   readonly source: { readonly id: string; readonly section: string }
   readonly basis: (typeof bases)[number]
   readonly variants?: readonly string[]
+  readonly when?: string
   readonly scope?: readonly [RuleScope, ...RuleScope[]]
   readonly exceptVariants?: Readonly<Record<string, string>>
 }
@@ -45,7 +46,14 @@ export type Measure = {
   readonly max: number
   readonly unit: string
 }
+const itemOrders = ["ordered", "unordered", "keyed"] as const
+export type ItemOrder = {
+  readonly kind: (typeof itemOrders)[number]
+  readonly reason: string
+  readonly source: { readonly id: string; readonly section: string }
+}
 export type Card = {
+  readonly itemOrder?: ItemOrder
   readonly name: string
   readonly kind: "block" | "part"
   readonly references: readonly unknown[]
@@ -54,7 +62,7 @@ export type Card = {
   readonly instead?: readonly string[]
   readonly exhibits?: readonly ExhibitKind[]
 }
-export type Check = Pick<Rule, "id" | "rule" | "variants"> & { readonly card: string }
+export type Check = Rule & { readonly card: string }
 export type Sheet = {
   readonly block: string
   readonly format: string
@@ -64,6 +72,7 @@ export type Sheet = {
   readonly definition: string
   readonly checklist: string
   readonly rules: readonly Check[]
+  readonly itemOrder?: Pick<ItemOrder, "kind" | "reason">
   readonly props: unknown
   readonly companion?: Companion
 }
@@ -88,6 +97,21 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
   const exhibits: unknown = card.exhibits
   if (exhibits !== undefined && !(card.kind === "block" && Array.isArray(exhibits) && exhibits.every(isExhibitKind)))
     throw new CardError(`${name}: only blocks declare exhibits from ${exhibitKinds.join(", ")}`)
+  const itemOrder: Partial<ItemOrder> | undefined = card.itemOrder
+  if (
+    itemOrder !== undefined &&
+    !(
+      itemOrders.includes(itemOrder.kind as ItemOrder["kind"]) &&
+      typeof itemOrder.reason === "string" &&
+      itemOrder.reason.trim() !== "" &&
+      readable.includes(register.get(itemOrder.source?.id ?? "")?.read ?? "") &&
+      typeof itemOrder.source?.section === "string" &&
+      itemOrder.source.section.trim() !== ""
+    )
+  )
+    throw new CardError(
+      `${name} itemOrder: give a kind from ${itemOrders.join(", ")}, a reason and a read source with its section`,
+    )
   between(`${name} references`, card.references, 3, 5)
   for (const rule of between(`${name} rules`, card.rules, 5, 10) as readonly Partial<Rule>[]) {
     const source = register.get(rule.source?.id ?? "")
@@ -100,6 +124,8 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
       throw new CardError(`${name} ${String(rule.id)}: basis must be one of ${bases.join(", ")}`)
     if (typeof rule.id !== "string" || typeof rule.rule !== "string")
       throw new CardError(`${name}: every rule needs an id and a question`)
+    if (rule.when !== undefined && (typeof rule.when !== "string" || rule.when.trim() === ""))
+      throw new CardError(`${name} ${rule.id}: when must name a visible condition`)
     const variants: unknown = rule.variants
     if (
       variants !== undefined &&
@@ -275,13 +301,14 @@ export function checklistOf(
             kind === "categorical-key" ? card === "legend" && categoricalLegend : exhibits.has(kind),
           )),
     ),
-  ].map(({ card, id, rule, variants }) => ({
-    card,
-    id,
-    rule,
-    ...(variants === undefined ? {} : { variants }),
-  }))
+  ]
 }
+
+const checklistOfRules = (rules: readonly Check[]) => digest(rules.map(({ when: _when, ...rule }) => rule))
+
+export const acceptsFrozenChecklist = (frozen: Sheet, current: Sheet): boolean =>
+  frozen.checklist === current.checklist ||
+  (digest(frozen.rules) === frozen.checklist && checklistOfRules(frozen.rules) === current.checklist)
 
 export function sheetOf(
   name: string,
@@ -291,6 +318,7 @@ export function sheetOf(
 ): Sheet {
   const rules = checklistOf(name, all, variant)
   const companion = companionOf(name)
+  const itemOrder = all.get(name)?.itemOrder
   return {
     block: name,
     format: format.name,
@@ -298,8 +326,9 @@ export function sheetOf(
     ...(variant === undefined ? {} : { variant }),
     ...(variant !== undefined && variant === defaultVariantOf(name) ? { defaultSample: true } : {}),
     definition: digest(drawingsOf(name, { ...ownCode, format }, variant)),
-    checklist: digest(rules.map(({ card, id, rule }) => ({ card, id, rule }))),
+    checklist: checklistOfRules(rules),
     rules,
+    ...(itemOrder === undefined ? {} : { itemOrder: { kind: itemOrder.kind, reason: itemOrder.reason } }),
     props: addressed(sampleOf(name, variant)),
     ...(companion === undefined ? {} : { companion }),
   }

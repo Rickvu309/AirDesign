@@ -1,7 +1,7 @@
 {
   "block": "message-with-support",
   "definition": "sha256:07d1f13c22c388e4801d8b47d5e989141a760b1cfbf08865b05ed5b633c7c216",
-  "checklist": "sha256:59a77d22996ec7728cbd5637a77c8ad73bdfae5a0315571f3399b5b6989ae84e",
+  "checklist": "sha256:96d28ea5acdd87ff3e770f1d799108dcfa7286051a3646b46dcd23af8e1170d7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "Message sits above the cards in larger type than the card headings."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The message line at top serves as the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the conclusion that the cards support."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title opens with Benelux, the key subject."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle is used, so the rule does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title on white; slate card body on pale gray-blue is above 4.5:1."
@@ -73,25 +45,9 @@
         "answer": "yes",
         "evidence": "Headings use the same plain terms as the card text (demand/spend, costs/rents, supply/depot)."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Headings are short two-word labels."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; the text is sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
@@ -123,34 +79,6 @@
         "answer": "yes",
         "evidence": "Message is above the cards and larger than the card headings."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The serif message line is an identifiable title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States the conclusion the exhibit supports."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with the key subject Benelux."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle, so n/a."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy title on white; gray body on light gray card is about 5:1."
@@ -163,25 +91,9 @@
         "answer": "yes",
         "evidence": "Heading terms match the body text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Headings are short."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; card labels are sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -213,34 +125,6 @@
         "answer": "yes",
         "evidence": "Message is placed above and is larger than card headings."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Serif title line at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the conclusion."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Benelux."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; n/a."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark title on cream; brown-gray card text on beige is around 5:1."
@@ -253,25 +137,9 @@
         "answer": "yes",
         "evidence": "Heading terms consistent with body text."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Headings are two words."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; card text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -303,34 +171,6 @@
         "answer": "yes",
         "evidence": "Message above the cards and larger than the headings."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White title text at the top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the conclusion."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Begins with Benelux."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; n/a."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title on navy; blue-gray body text on slightly lighter navy card is above 4.5:1."
@@ -343,25 +183,9 @@
         "answer": "yes",
         "evidence": "Headings and body use the same terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short headings."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; sans serif anyway."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -393,34 +217,6 @@
         "answer": "yes",
         "evidence": "Message is above and larger than card headings."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the conclusion."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Starts with Benelux."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; n/a."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white; gray body on light gray card is around 5:1 or better."
@@ -433,25 +229,9 @@
         "answer": "yes",
         "evidence": "Consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short headings."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; sans serif regardless."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -483,34 +263,6 @@
         "answer": "yes",
         "evidence": "Message above the cards and larger than the headings."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the conclusion."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Opens with Benelux."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle; n/a."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; n/a."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Not an IBCS exhibit; n/a."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on near-white; slate body on pale blue-gray card is above 4.5:1."
@@ -523,30 +275,351 @@
         "answer": "yes",
         "evidence": "Headings and body text use consistent plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Short headings."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Not UK government; text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Slate body on pale card and dark headings pass."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:c54a3e76bb5adf80d10b83c8385456d7bba7a2e75e825f76936db339b8f68c94",
+    "consulting": "sha256:5e6736b7b93bb092dbaa98c6aa3b20eef6c42e486fc31de9a10a4a2043ca67c3",
+    "editorial": "sha256:80ead461f6bdba91d6b8edbd329822cfe699e383092f3ff553abe71468d00b8d",
+    "midnight": "sha256:ce648794e28f7bb9e88b4cdd5df3b5ce9715bdb3a7c67461e9a3f9c7f83b1cc7",
+    "neutral": "sha256:a542fddb588f6ede9d364f5a47d54df6912e8dbe511321f68568deec1fd33c88",
+    "technical": "sha256:6e0852196d90729920a41960d913e21f40b6400e0caf705342d7e04738b19ede"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:4ddc3b61da580d7731a351a5bc28899df7047897c63290b361203885fd569856",
+      "freshHash": "sha256:c54a3e76bb5adf80d10b83c8385456d7bba7a2e75e825f76936db339b8f68c94",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "consulting": {
+      "judgedHash": "sha256:251863d0b841d5f514856926101d04edb948931fafbdbf8819f93091213d86b0",
+      "freshHash": "sha256:5e6736b7b93bb092dbaa98c6aa3b20eef6c42e486fc31de9a10a4a2043ca67c3",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    },
+    "editorial": {
+      "judgedHash": "sha256:73b66ac5ea8101df8dc6276f2ed4db1c2b6d4e1ea91be3c657aeb55facacff0d",
+      "freshHash": "sha256:80ead461f6bdba91d6b8edbd329822cfe699e383092f3ff553abe71468d00b8d",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:bc3e5e1ffb4e0824f1d50271bbb222b1cca90d126c3e2ca03467e9e82097faca",
+      "freshHash": "sha256:ce648794e28f7bb9e88b4cdd5df3b5ce9715bdb3a7c67461e9a3f9c7f83b1cc7",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:c369f91afd156096f6560976c5c3371d709a583356f1c5efbc717de611ec5c0c",
+      "freshHash": "sha256:a542fddb588f6ede9d364f5a47d54df6912e8dbe511321f68568deec1fd33c88",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:a22045d85de5a3091f447fb67b728c7e320ad6da541d462f47da36f29ff8751d",
+      "freshHash": "sha256:6e0852196d90729920a41960d913e21f40b6400e0caf705342d7e04738b19ede",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:07d1f13c22c388e4801d8b47d5e989141a760b1cfbf08865b05ed5b633c7c216",
+      "checklist": "sha256:59a77d22996ec7728cbd5637a77c8ad73bdfae5a0315571f3399b5b6989ae84e",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The message line at top serves as the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states the conclusion that the cards support."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title opens with Benelux, the key subject."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle is used, so the rule does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Headings are short two-word labels."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; the text is sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The serif message line is an identifiable title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States the conclusion the exhibit supports."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with the key subject Benelux."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle, so n/a."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Headings are short."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; card labels are sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Serif title line at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the conclusion."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with Benelux."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle; n/a."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Headings are two words."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; card text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White title text at the top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the conclusion."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Begins with Benelux."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle; n/a."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short headings."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; sans serif anyway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the conclusion."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Starts with Benelux."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle; n/a."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short headings."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; sans serif regardless."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the conclusion."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with Benelux."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle; n/a."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; n/a."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Not an IBCS exhibit; n/a."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Short headings."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Not UK government; text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          }
+        }
+      }
+    }
+  ]
 }

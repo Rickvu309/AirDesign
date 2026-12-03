@@ -1,7 +1,7 @@
 {
   "block": "use-of-funds",
   "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
-  "checklist": "sha256:64b1ced87bcea0bbf2eaa5ed1c489ca4982118e13becef30602d489158e6ed5e",
+  "checklist": "sha256:2874855e2dc8a579965dfe4347c0a3db4fa31c9f1b01dcca3a6c0fa3cd9ceee3",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -41,53 +41,13 @@
         "answer": "yes",
         "evidence": "The headline's 75% is the sum of the first two shares."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The seed donut has no ONS styling indicated."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS heading treatment indicated."
-      },
       "header-statistical-context": {
         "answer": "n/a",
         "evidence": "The finding has no subtitle."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The ring is a spending breakdown."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The seed allocation has no IBCS reporting conventions."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline has charcoal text on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The chart has no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart has no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "There are no variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line series appears."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The fundraising chart is outside IBCS and has positive allocations."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No IBCS presentation is indicated."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -97,10 +57,6 @@
         "answer": "yes",
         "evidence": "The key fits full use names and values beside the narrow numbered arcs."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "This donut is outside IBCS presentation."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The ring has wedges without stacks."
@@ -108,10 +64,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key has open edges and a rule above Total."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The key has no ONS styling indicated."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -137,10 +89,6 @@
         "answer": "yes",
         "evidence": "The 75% headline introduces the allocation rows."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These are numbered allocation entries."
-      },
       "list-item-terminators": {
         "answer": "n/a",
         "evidence": "There are no bullet items."
@@ -152,38 +100,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "All four action lines are charcoal on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The 1 beside pilot plants matches the 1 on the largest slice."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Pilot plants names the same use in the title and first row."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Ring digits and row labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest name already fits on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart styling is indicated."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The exhibit gives a seed allocation in everyday language."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White arc digits contrast with deep fills and use names are dark on white."
       }
     },
     "consulting": {
@@ -219,53 +135,13 @@
         "answer": "yes",
         "evidence": "50% for installations and 25% for tests support the stated 75%."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The fundraising donut lacks an ONS style indication."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The heading is outside an indicated ONS exhibit."
-      },
       "header-statistical-context": {
         "answer": "n/a",
         "evidence": "The serif heading is the sole line above the chart."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "No C4 system is diagrammed."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "A seed round is displayed without IBCS conventions."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark serif title contrasts with white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are only arc marks."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no column marks."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The marks all give shares of one raise."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line points appear."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "This is a positive-only fundraising breakdown outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "There is no IBCS chart presentation."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -275,10 +151,6 @@
         "answer": "yes",
         "evidence": "Full labels and amounts sit in an open key keyed to narrow arcs."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The fundraiser uses a donut outside IBCS."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The ring contains unstacked wedges."
@@ -286,10 +158,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The entries are freestanding with no enclosing box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "This is outside an indicated ONS key treatment."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -315,10 +183,6 @@
         "answer": "yes",
         "evidence": "The headline previews the leading uses before the keyed rows."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The list uses numeral badges rather than government bullets."
-      },
       "list-item-terminators": {
         "answer": "n/a",
         "evidence": "No bullets appear."
@@ -330,38 +194,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Very dark type distinguishes the four action names on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The small teal arc labeled 4 maps to spare pumps and filters."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The headline's water testing and the independent water tests clearly name the same allocation."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both the wedge digits and use names read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Each natural-length label fits."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marks are donut slices."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "The slide shows no UK government chart identity."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The labels explain funding uses without technical notation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The white digits sit on saturated deep hues and the use names on white."
       }
     },
     "editorial": {
@@ -397,53 +229,13 @@
         "answer": "yes",
         "evidence": "The first two rows sum to the 75% claimed in the title."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "This cream seed-round graphic has no ONS style indication."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "No ONS title context is shown."
-      },
       "header-statistical-context": {
         "answer": "n/a",
         "evidence": "No line serves as a subtitle."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The exhibit is a fundraising donut."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The chart has no IBCS reporting notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large serif headline is dark against cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The chart has wedges and no bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The chart has no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The chart gives allocations without a variance measure."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Only positive funding allocations are shown outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The donut has no visible IBCS conventions."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -453,10 +245,6 @@
         "answer": "yes",
         "evidence": "The key accommodates full spending descriptions and numbers beside small wedges."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "This seed donut is outside IBCS."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The categories are wedges without stacks."
@@ -464,10 +252,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No panel or border contains the key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS key styling is indicated."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -493,10 +277,6 @@
         "answer": "yes",
         "evidence": "The heading points to the leading uses before the rows."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "These are numbered allocation lines."
-      },
       "list-item-terminators": {
         "answer": "n/a",
         "evidence": "The list does not use bullets."
@@ -508,38 +288,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Action labels use dark ink on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The 3 on the blue-green slice points to Train field operators."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Pilot plants appears in both the headline and first row."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Wedge and row labels are upright."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "All use names fit on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar is drawn."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "There is no UK government chart indication."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The labels are ordinary words for allocation purposes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White arc numerals contrast with rust, plum, teal and slate and dark names contrast with cream."
       }
     },
     "midnight": {
@@ -575,53 +323,13 @@
         "answer": "yes",
         "evidence": "The headline's 75% equals the sum of the first two rows."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The dark seed chart has no ONS styling indicated."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no indicated ONS chart context."
-      },
       "header-statistical-context": {
         "answer": "n/a",
         "evidence": "The headline has no subtitle line."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The chart shows a seed ask outside system architecture."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The fundraising donut has no IBCS presentation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The large white title stands out against navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The ring shows four shares without variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line is plotted."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The seed allocations are all positive and outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This donut has no indicated IBCS format."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -631,10 +339,6 @@
         "answer": "yes",
         "evidence": "The open key gives longer names and full values for the small numbered arcs."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The ring is a fundraiser outside IBCS."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The four wedges are unstacked."
@@ -642,10 +346,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key sits on the slide background with no box."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The numbered key has no ONS treatment indicated."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -671,10 +371,6 @@
         "answer": "yes",
         "evidence": "The headline names the leading uses above all four rows."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The list has numeric identifiers."
-      },
       "list-item-terminators": {
         "answer": "n/a",
         "evidence": "The rows do not use bullets."
@@ -686,38 +382,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "White action text sits on deep navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The numeral 4 links the cyan slice to spare pumps and filters."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The first row repeats the headline's pilot plants wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Both the use names and the slice numerals are upright."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Every use name fits in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bar labels appear."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart identity is indicated."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The names are plain-language spending descriptions."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark digits stand out on the bright arcs and white use text stands out on navy."
       }
     },
     "neutral": {
@@ -753,53 +417,13 @@
         "answer": "yes",
         "evidence": "The headline's 75% comes from the 50% and 25% rows."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The seed allocation lacks an indicated ONS style."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "The slide gives no ONS heading context."
-      },
       "header-statistical-context": {
         "answer": "n/a",
         "evidence": "The headline is followed by the chart, with no subtitle."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "The diagram is a funding breakdown."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The donut has no IBCS reporting treatment."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Bold nearly black lettering contrasts with white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The marks are wedges rather than bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No change or variance is encoded."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No point values are plotted on a line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The fundraising exhibit has positive values and no IBCS conventions."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "The chart is a seed allocation outside IBCS."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -809,10 +433,6 @@
         "answer": "yes",
         "evidence": "The row key fits long descriptions and their dollar and percentage values beside compact arc identifiers."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "This fundraising ring has no IBCS context."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "There are wedges, with no stacked bars or other stack."
@@ -820,10 +440,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "The key is open except for a divider before the total."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "No ONS key styling is shown."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -849,10 +465,6 @@
         "answer": "yes",
         "evidence": "The headline introduces the main uses named in the rows."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "This is a numbered key."
-      },
       "list-item-terminators": {
         "answer": "n/a",
         "evidence": "There are no bullet marks."
@@ -864,38 +476,6 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "The action names use dark ink on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "3 identifies the red arc and the field-operator training row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title's pilot plants phrase is repeated in the first use."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The digits and category text are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Names fit on a line at their natural length."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The labels refer to wedges."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "This is a seed chart with no UK government identity indicated."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The label text is a set of plain spending descriptions."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The row names use dark text on white and arc labels are white on saturated fills."
       }
     },
     "technical": {
@@ -931,53 +511,13 @@
         "answer": "yes",
         "evidence": "The first two allocations together make the 75% in the title."
       },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "The seed funding display has no ONS style indication."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "There is no ONS title setting."
-      },
       "header-statistical-context": {
         "answer": "n/a",
         "evidence": "A subtitle does not appear beneath the heading."
       },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "This is a fundraising donut outside C4."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "The exhibit doesn't present IBCS notation."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The headline is deep navy on a pale surface."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "There are no vertical column ends."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "The seed allocations are positive and outside IBCS."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No IBCS chart conventions are indicated."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -987,10 +527,6 @@
         "answer": "yes",
         "evidence": "The full names and values sit outside the narrow arcs and are keyed by digits."
       },
-      "legend-single-series": {
-        "answer": "n/a",
-        "evidence": "The chart is a seed-round donut outside IBCS."
-      },
       "legend-stack-order": {
         "answer": "n/a",
         "evidence": "The ring wedges are not a stack."
@@ -998,10 +534,6 @@
       "legend-unboxed": {
         "answer": "yes",
         "evidence": "No enclosing border surrounds the key."
-      },
-      "legend-unbroken-entry": {
-        "answer": "n/a",
-        "evidence": "The key has no indicated ONS style."
       },
       "legend-second-cue": {
         "answer": "yes",
@@ -1027,10 +559,6 @@
         "answer": "yes",
         "evidence": "The heading previews the leading uses above the list."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "The allocation is listed with numbered marks."
-      },
       "list-item-terminators": {
         "answer": "n/a",
         "evidence": "No bullet items are present."
@@ -1042,39 +570,584 @@
       "list-item-contrast": {
         "answer": "yes",
         "evidence": "Navy list text sits on pale gray."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The green arc's 4 corresponds to Buy spare pumps and filters."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Pilot plants identifies the same item in the title and row 1."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Arc numerals and use names read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The descriptions are short enough to fit in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bar labels."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "No UK government chart is indicated."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "The chart concerns spending purposes and uses standard currency notation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White ring digits contrast with dark blue, brown, plum and green, and the use names are navy on pale gray."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+    "consulting": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+    "editorial": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+    "midnight": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+    "neutral": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+    "technical": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+      "freshHash": "sha256:c7fa83b284f997b01743449b1b99f03ef98a482b6d7f2a414d1a5ad8da742587",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+      "freshHash": "sha256:0cab29644261af4a3321f164a21473e52e58c985d7d8a2f5cb9c2b4cc531b0ac",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+      "freshHash": "sha256:91f773f6f7025a2083383acf17d05a7acc6dda87559216a56a6df6e7ce87c90f",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+      "freshHash": "sha256:11ed43828b4f7cbd52033de47d7212eeb8ef419d90e24f4999a6ecd26da8a816",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+      "freshHash": "sha256:cb9273655cb2bc94b942b19e06489d5920d4aca5eb0d00b2d8f3313b2d218318",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:14eaeac9bece9f65e49221a03ca7909d7e12a86fc3bd742e21cc9c6c75592e79",
+      "freshHash": "sha256:9b0437cfaebf6f3ec02463e72105b29ed712e13215ac0451da0a1f8d7ecf3005",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 6
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1de64b37559aa2a1b10487f1a47bf61d8a07bd56888d7bd9ff2f3b318cdb8f27",
+      "checklist": "sha256:64b1ced87bcea0bbf2eaa5ed1c489ca4982118e13becef30602d489158e6ed5e",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The seed donut has no ONS styling indicated."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS heading treatment indicated."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The ring is a spending breakdown."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The seed allocation has no IBCS reporting conventions."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The chart has no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart has no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line series appears."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The fundraising chart is outside IBCS and has positive allocations."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS presentation is indicated."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "This donut is outside IBCS presentation."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The key has no ONS styling indicated."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These are numbered allocation entries."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 1 beside pilot plants matches the 1 on the largest slice."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Pilot plants names the same use in the title and first row."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Ring digits and row labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest name already fits on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart styling is indicated."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The exhibit gives a seed allocation in everyday language."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White arc digits contrast with deep fills and use names are dark on white."
+          }
+        },
+        "consulting": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The fundraising donut lacks an ONS style indication."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The heading is outside an indicated ONS exhibit."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "No C4 system is diagrammed."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "A seed round is displayed without IBCS conventions."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are only arc marks."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no column marks."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The marks all give shares of one raise."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line points appear."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "This is a positive-only fundraising breakdown outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "There is no IBCS chart presentation."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The fundraiser uses a donut outside IBCS."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "This is outside an indicated ONS key treatment."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The list uses numeral badges rather than government bullets."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The small teal arc labeled 4 maps to spare pumps and filters."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline's water testing and the independent water tests clearly name the same allocation."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both the wedge digits and use names read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Each natural-length label fits."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marks are donut slices."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "The slide shows no UK government chart identity."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The labels explain funding uses without technical notation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The white digits sit on saturated deep hues and the use names on white."
+          }
+        },
+        "editorial": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "This cream seed-round graphic has no ONS style indication."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "No ONS title context is shown."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The exhibit is a fundraising donut."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The chart has no IBCS reporting notation."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The chart has wedges and no bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The chart has no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The chart gives allocations without a variance measure."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Only positive funding allocations are shown outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The donut has no visible IBCS conventions."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "This seed donut is outside IBCS."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS key styling is indicated."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "These are numbered allocation lines."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 3 on the blue-green slice points to Train field operators."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Pilot plants appears in both the headline and first row."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Wedge and row labels are upright."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "All use names fit on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar is drawn."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "There is no UK government chart indication."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The labels are ordinary words for allocation purposes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White arc numerals contrast with rust, plum, teal and slate and dark names contrast with cream."
+          }
+        },
+        "midnight": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The dark seed chart has no ONS styling indicated."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no indicated ONS chart context."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The chart shows a seed ask outside system architecture."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The fundraising donut has no IBCS presentation."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The ring shows four shares without variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line is plotted."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The seed allocations are all positive and outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This donut has no indicated IBCS format."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The ring is a fundraiser outside IBCS."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The numbered key has no ONS treatment indicated."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The list has numeric identifiers."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The numeral 4 links the cyan slice to spare pumps and filters."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The first row repeats the headline's pilot plants wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Both the use names and the slice numerals are upright."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Every use name fits in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar labels appear."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart identity is indicated."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The names are plain-language spending descriptions."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark digits stand out on the bright arcs and white use text stands out on navy."
+          }
+        },
+        "neutral": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The seed allocation lacks an indicated ONS style."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "The slide gives no ONS heading context."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "The diagram is a funding breakdown."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The donut has no IBCS reporting treatment."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The marks are wedges rather than bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No change or variance is encoded."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No point values are plotted on a line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The fundraising exhibit has positive values and no IBCS conventions."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The chart is a seed allocation outside IBCS."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "This fundraising ring has no IBCS context."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "No ONS key styling is shown."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "This is a numbered key."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "3 identifies the red arc and the field-operator training row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's pilot plants phrase is repeated in the first use."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The digits and category text are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Names fit on a line at their natural length."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The labels refer to wedges."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "This is a seed chart with no UK government identity indicated."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The label text is a set of plain spending descriptions."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The row names use dark text on white and arc labels are white on saturated fills."
+          }
+        },
+        "technical": {
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "The seed funding display has no ONS style indication."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "There is no ONS title setting."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "This is a fundraising donut outside C4."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "The exhibit doesn't present IBCS notation."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no vertical column ends."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The seed allocations are positive and outside IBCS."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart conventions are indicated."
+          },
+          "legend-single-series": {
+            "answer": "n/a",
+            "evidence": "The chart is a seed-round donut outside IBCS."
+          },
+          "legend-unbroken-entry": {
+            "answer": "n/a",
+            "evidence": "The key has no indicated ONS style."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "The allocation is listed with numbered marks."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The green arc's 4 corresponds to Buy spare pumps and filters."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Pilot plants identifies the same item in the title and row 1."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Arc numerals and use names read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The descriptions are short enough to fit in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bar labels."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "No UK government chart is indicated."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "The chart concerns spending purposes and uses standard currency notation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White ring digits contrast with dark blue, brown, plum and green, and the use names are navy on pale gray."
+          }
+        }
+      }
+    }
+  ]
 }

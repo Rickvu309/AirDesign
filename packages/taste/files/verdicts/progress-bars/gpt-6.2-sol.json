@@ -1,7 +1,7 @@
 {
   "block": "progress-bars",
   "definition": "sha256:9a1f79dad720dbe853188d3e9bb7a6db245dde28724a0dea47c5a9e0fca3d12b",
-  "checklist": "sha256:b5b2934fa4b833a6556de4404dc30281aeb28a063aff00e36e5fe3a01ad75237",
+  "checklist": "sha256:10e82a71ac74b9f479130bb5813d823822676c85f1ae0d5dcd567b6e0b0deccb",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -45,25 +45,9 @@
         "answer": "yes",
         "evidence": "The headline calls out renewable power as closest and materials as far behind, matching the longest and shortest blue fills."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline uses 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline begins with renewable power and its proximity to target before giving the materials comparison."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle gives progress against published targets, group-wide coverage and end of FY26 timing."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The figure is a progress chart, with no C4 diagram scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle supplies the group-wide scope, the progress measure and end of FY26, while percent units are visible on every row."
       },
       "header-contrast": {
         "answer": "yes",
@@ -89,41 +73,9 @@
         "answer": "yes",
         "evidence": "All four goal names end at a common vertical edge just before the tracks."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Goal names such as Packaging reusable or recyclable are in sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Every category name is spelled out, with the fiscal-year shorthand confined to the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The category labels are dark navy on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All positive values sit to the right of their corresponding horizontal bar ends."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart contains horizontal tracks and no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The blue fills show attainment, and there is no separate variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The chart shows four bars without a line series or point labels."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Every printed percentage is positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The values are whole percentages with at most three digits, including the 100% target."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -167,25 +119,9 @@
         "answer": "yes",
         "evidence": "The longest fill is renewable power and the shortest is materials, which is the contrast stated in the title."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The finding headline is 10 words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first words name renewable power and the first clause gives its proximity to target."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names progress against group targets, group-wide scope and end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is a four-row progress chart without C4 elements."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group-wide progress, percentage units and end of FY26 are visible in the subtitle and values."
       },
       "header-contrast": {
         "answer": "yes",
@@ -211,41 +147,9 @@
         "answer": "yes",
         "evidence": "The names share a right edge next to the common left edge of the bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All four category labels use sans serif letterforms."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The bar labels use full goal names without abbreviating terms to fit."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The label lettering appears near black on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The current percentages are outside and to the right of all four positive bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "There are no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "A current fill and target track appear for each goal, without a separate variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line series or labelled line points appear."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The screenshot shows positive current percentages and targets only."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "All displayed percentages use whole numbers, with the largest at 100%."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -289,25 +193,9 @@
         "answer": "yes",
         "evidence": "The headline names renewable power as close and materials as far behind, consistent with the 72% of 90% and 14% of 60% results."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The full headline has 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline leads with the renewable-power result and immediately follows it with the materials gap."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle identifies published-target progress, group-wide coverage and the end-of-FY26 reporting point."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit is a horizontal chart with no software architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The chart states group-wide scope and end of FY26 and reports progress percentages against targets."
       },
       "header-contrast": {
         "answer": "yes",
@@ -333,41 +221,9 @@
         "answer": "yes",
         "evidence": "The category labels all finish along the same vertical line to the left of the bars."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The category labels are in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The four goal labels spell out each category name, including labour standards and renewable power."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark lettering stands out against the cream field to the left of the bars."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Every positive value is outside the track to the right of its rust fill."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertical bar columns appear in the figure."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The only marks are the goals' attainment tracks and fills, without a labelled variance mark."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "There are no line-series data points."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The current and target percentages shown are all positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The printed percentages are whole numbers of two or three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -411,25 +267,9 @@
         "answer": "yes",
         "evidence": "The headline describes the same contrast that the longest power fill and shortest materials fill show."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening clause leads with the renewable power result."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The lighter subtitle specifies published-target progress, group-wide scope and end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The dark exhibit is a progress chart without C4 notation."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The visible scope and timing are group-wide at end of FY26, and the measures have percent units in the rows."
       },
       "header-contrast": {
         "answer": "yes",
@@ -455,41 +295,9 @@
         "answer": "yes",
         "evidence": "The four labels end at a shared right edge a small distance before the tracks."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The white category names use sans serif type."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The category labels use fully written goal names, with no abbreviations in them."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "The white goal names are high contrast against the navy slide."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All positive values appear outside and to the right of the associated bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "There are no vertical data columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The figure has progress fills and no distinct variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line series or point values are present."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The displayed current and target values are all positive percentages."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The current and target labels are whole percentages of at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -533,25 +341,9 @@
         "answer": "yes",
         "evidence": "The headline's power and materials comparison matches their longest and shortest respective bars."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The chart title contains 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title starts with the leading goal, renewable power, and says immediately how it stands against target."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle states the measure as progress against published targets and gives group-wide scope and end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The exhibit consists of progress bars without C4 diagram components."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide identifies group-wide reporting, percentage-based progress and the end-of-FY26 period."
       },
       "header-contrast": {
         "answer": "yes",
@@ -577,41 +369,9 @@
         "answer": "yes",
         "evidence": "Right-aligned category names end at a common edge beside the straight bar starts."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The labels use a sans serif face, visible in words such as Packaging and Suppliers."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The goal labels use full terms in all four rows."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Near-black category labels stand out on the white background."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The column of positive percentages sits beyond the right edge of every track."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "No vertically oriented columns are plotted."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The chart displays progress tracks without separate labelled variance marks."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line chart is shown."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "There are no negative values in the display."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The actuals and targets are rounded to whole percentages with at most three digits."
       },
       "value-label-contrast": {
         "answer": "yes",
@@ -655,25 +415,9 @@
         "answer": "yes",
         "evidence": "The headline describes the longest renewable-power fill and the shortest sustainable-materials fill."
       },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title uses 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with renewable power being close to target and then presents the materials result."
-      },
       "header-statistical-context": {
         "answer": "yes",
         "evidence": "The subtitle names progress against published targets and specifies group-wide coverage at end of FY26."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The bars show target progress and the slide contains no C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Group-wide progress, percentages and end of FY26 are all visible from the chart heading area and the rows."
       },
       "header-contrast": {
         "answer": "yes",
@@ -699,46 +443,375 @@
         "answer": "yes",
         "evidence": "The labels share a common right edge just before the equal bar starts."
       },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "The goal names are set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The four category names are fully written, and FY26 appears only as timing in the subtitle."
-      },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Dark blue text is clearly visible against the very pale blue field."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive current percentages appear beyond the right end of each track."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart has horizontal bars and no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "No separate variance mark or variance value is plotted."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No line or point series is shown."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All numeric labels are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The values use whole percentages up to three digits, including 100%."
       },
       "value-label-contrast": {
         "answer": "yes",
         "evidence": "The dark bold actuals and slate targets are legible on the light background to the right of the tracks."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:9ef029c45bebdbe289a53bbe6dc1e03fa72ea938ab7d483920ae4697bd3c682d",
+    "consulting": "sha256:bc8a5d9d70deb841f6ec67cfe79542f30a1985292fa96ff8545321894c3b7c0c",
+    "editorial": "sha256:7ab265f5d650b5f4f7cb0808bc72e4212f51e356a0012dffdd463879ad0fe9a7",
+    "midnight": "sha256:e3753951a8b90a58aca8536ac2680501a529befbf73a25f9e7901a76c66ec5a2",
+    "neutral": "sha256:4d85ebf017191fe0ebe203906cd3f22334d5d28974d1a559a0db933f1d96ced8",
+    "technical": "sha256:fec4336a1a94138342dfb5fbf90627a19f8a86d4432f27a8c83dd7172c9db97f"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:9ef029c45bebdbe289a53bbe6dc1e03fa72ea938ab7d483920ae4697bd3c682d",
+      "freshHash": "sha256:9ef029c45bebdbe289a53bbe6dc1e03fa72ea938ab7d483920ae4697bd3c682d",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:bc8a5d9d70deb841f6ec67cfe79542f30a1985292fa96ff8545321894c3b7c0c",
+      "freshHash": "sha256:bc8a5d9d70deb841f6ec67cfe79542f30a1985292fa96ff8545321894c3b7c0c",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:efcfeb5e7d47f4a6dec5dc4c27b38a2f4dfa96725d533654a1811c66235b1812",
+      "freshHash": "sha256:7ab265f5d650b5f4f7cb0808bc72e4212f51e356a0012dffdd463879ad0fe9a7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:4a3969901c8af079eab0dddb076ff891813c8650e840c5cb875393cc6837f37b",
+      "freshHash": "sha256:e3753951a8b90a58aca8536ac2680501a529befbf73a25f9e7901a76c66ec5a2",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 19
+    },
+    "neutral": {
+      "judgedHash": "sha256:193081e3d2a24c848c0e6f5f35019e6af26fd355053d91dcedc046defd2a3fb5",
+      "freshHash": "sha256:4d85ebf017191fe0ebe203906cd3f22334d5d28974d1a559a0db933f1d96ced8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:14cf1fb722fcc39f26cc54ee8f810986229728fa9d07a83a2e57f8418ae4343b",
+      "freshHash": "sha256:fec4336a1a94138342dfb5fbf90627a19f8a86d4432f27a8c83dd7172c9db97f",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00019290123456790122,
+      "maxChannelDelta": 26
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9a1f79dad720dbe853188d3e9bb7a6db245dde28724a0dea47c5a9e0fca3d12b",
+      "checklist": "sha256:b5b2934fa4b833a6556de4404dc30281aeb28a063aff00e36e5fe3a01ad75237",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline uses 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline begins with renewable power and its proximity to target before giving the materials comparison."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The figure is a progress chart, with no C4 diagram scope."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle supplies the group-wide scope, the progress measure and end of FY26, while percent units are visible on every row."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Goal names such as Packaging reusable or recyclable are in sans serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every category name is spelled out, with the fiscal-year shorthand confined to the subtitle."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All positive values sit to the right of their corresponding horizontal bar ends."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The chart contains horizontal tracks and no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The blue fills show attainment, and there is no separate variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "The chart shows four bars without a line series or point labels."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Every printed percentage is positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The values are whole percentages with at most three digits, including the 100% target."
+          }
+        },
+        "consulting": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The finding headline is 10 words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first words name renewable power and the first clause gives its proximity to target."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is a four-row progress chart without C4 elements."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Group-wide progress, percentage units and end of FY26 are visible in the subtitle and values."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All four category labels use sans serif letterforms."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The bar labels use full goal names without abbreviating terms to fit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The current percentages are outside and to the right of all four positive bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "There are no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "A current fill and target track appear for each goal, without a separate variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line series or labelled line points appear."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "The screenshot shows positive current percentages and targets only."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "All displayed percentages use whole numbers, with the largest at 100%."
+          }
+        },
+        "editorial": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The full headline has 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline leads with the renewable-power result and immediately follows it with the materials gap."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit is a horizontal chart with no software architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The chart states group-wide scope and end of FY26 and reports progress percentages against targets."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The category labels are in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The four goal labels spell out each category name, including labour standards and renewable power."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Every positive value is outside the track to the right of its rust fill."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertical bar columns appear in the figure."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The only marks are the goals' attainment tracks and fills, without a labelled variance mark."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "There are no line-series data points."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "The current and target percentages shown are all positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The printed percentages are whole numbers of two or three digits."
+          }
+        },
+        "midnight": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening clause leads with the renewable power result."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The dark exhibit is a progress chart without C4 notation."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The visible scope and timing are group-wide at end of FY26, and the measures have percent units in the rows."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The white category names use sans serif type."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The category labels use fully written goal names, with no abbreviations in them."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All positive values appear outside and to the right of the associated bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "There are no vertical data columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The figure has progress fills and no distinct variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line series or point values are present."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "The displayed current and target values are all positive percentages."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The current and target labels are whole percentages of at most three digits."
+          }
+        },
+        "neutral": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The chart title contains 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title starts with the leading goal, renewable power, and says immediately how it stands against target."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The exhibit consists of progress bars without C4 diagram components."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide identifies group-wide reporting, percentage-based progress and the end-of-FY26 period."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The labels use a sans serif face, visible in words such as Packaging and Suppliers."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The goal labels use full terms in all four rows."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The column of positive percentages sits beyond the right edge of every track."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "No vertically oriented columns are plotted."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The chart displays progress tracks without separate labelled variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line chart is shown."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "There are no negative values in the display."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The actuals and targets are rounded to whole percentages with at most three digits."
+          }
+        },
+        "technical": {
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title uses 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with renewable power being close to target and then presents the materials result."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The bars show target progress and the slide contains no C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Group-wide progress, percentages and end of FY26 are all visible from the chart heading area and the rows."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "The goal names are set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The four category names are fully written, and FY26 appears only as timing in the subtitle."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive current percentages appear beyond the right end of each track."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The chart has horizontal bars and no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "No separate variance mark or variance value is plotted."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No line or point series is shown."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All numeric labels are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The values use whole percentages up to three digits, including 100%."
+          }
+        }
+      }
+    }
+  ]
 }

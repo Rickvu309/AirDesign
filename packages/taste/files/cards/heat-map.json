@@ -58,6 +58,7 @@
     {
       "id": "heat-midpoint",
       "rule": "If the colours run two ways from a middle, is that middle a meaningful value stated on the slide (zero, 50, an average, a target, or a total shown beside the grid) and drawn in the most neutral tint?",
+      "when": "a diverging colour scale",
       "source": {
         "id": "WILKE-FDV-COLOR",
         "section": "4.2 Color to represent data values (use a diverging scale only around a meaningful midpoint such as zero or 50%, shown in a light colour; diverging scales need to be balanced)"
@@ -94,6 +95,7 @@
     {
       "id": "heat-focus",
       "rule": "When the title names some rows, columns or cells, are those set apart (outlined, banded, or the rest muted) so the eye lands on them first?",
+      "when": "a title naming particular rows, columns or cells",
       "source": {
         "id": "REF-MCK-SDG-GUIDE-2019",
         "section": "PDF p. 46, the two rows the title names keep their colours and the other eleven are faded; PDF p. 13 is the same grid with no focus. Observed in 2 of 5 references (also the Altagamma column bands); the rest carry no named subset."

@@ -1,7 +1,7 @@
 {
   "block": "issue-tree",
   "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
-  "checklist": "sha256:e2652e489c5fc9d573fe5660278a0313e3d5e33a6c9cfafdf8537e8337e7567c",
+  "checklist": "sha256:49f67d36e2e421628853bc52dee05e7a2cc8da7ebaab8423f9bc792d8ebc1cde",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -37,34 +37,6 @@
         "answer": "yes",
         "evidence": "Connectors run in the gaps and no line crosses a node or another branch; the Revenue fell stub sits slightly above Volume fell but does not cross anything."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has visible text."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; not applicable."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not a BPMN diagram; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not a C4 diagram; blue outline consistently marks the proven path."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale fills and slate grey leaf text on white both clear 4.5:1."
@@ -77,25 +49,9 @@
         "answer": "yes",
         "evidence": "Labels use plain words Proven, Open, Disproven and match the node wording."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text, including the status labels, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short; the longer leaf text is a full phrase and not truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars here, so the rule does not apply."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 and $41M appear, no invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -131,34 +87,6 @@
         "answer": "yes",
         "evidence": "Lines run in the gaps and none crosses a node or another branch."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node has a visible label."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; royal-blue outline is used consistently for the proven path."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on light grey boxes and mid-grey leaf text on white all exceed 4.5:1."
@@ -171,25 +99,9 @@
         "answer": "yes",
         "evidence": "Proven, Open and Disproven are plain terms used consistently."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category names are short and none is clipped."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars present, so not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "All text is sans serif."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations beyond Q3 and $41M."
       },
       "label-contrast": {
         "answer": "yes",
@@ -225,34 +137,6 @@
         "answer": "yes",
         "evidence": "Connector lines stay within the gaps and do not cross boxes or each other."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes carry readable names."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; rust outline is used consistently for the highlighted branch."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on beige and muted brown-grey leaf text on cream stay above 4.5:1."
@@ -265,25 +149,9 @@
         "answer": "yes",
         "evidence": "Proven, Open and Disproven are plain and consistent."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No category label is overly long or truncated."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bar chart, so not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Text is set in a sans serif face."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -319,34 +187,6 @@
         "answer": "yes",
         "evidence": "Lines pass only between nodes with no crossings."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes are named in white text."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; the blue outline consistently marks the proven path."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "White text on dark navy and muted grey text on navy are well above 4.5:1."
@@ -359,25 +199,9 @@
         "answer": "yes",
         "evidence": "Proven, Open and Disproven are plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text runs horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long category names needing shortening."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars, not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -413,34 +237,6 @@
         "answer": "yes",
         "evidence": "No connector crosses a node or another branch."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes show names."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; blue outline consistently shows the proven branch."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Black text on pale fill and grey leaf text on white are above 4.5:1."
@@ -453,25 +249,9 @@
         "answer": "yes",
         "evidence": "Plain consistent words Proven, Open, Disproven."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "No long categories are cut off."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars, not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif text throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Only Q3 and $41M, no made-up abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
@@ -507,34 +287,6 @@
         "answer": "yes",
         "evidence": "Connectors run in the gaps, with the Revenue fell line passing straight into Volume fell and no crossings."
       },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All nodes are named."
-      },
-      "node-type": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-responsibility": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-technology": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-shape": {
-        "answer": "yes",
-        "evidence": "Not C4; not applicable."
-      },
-      "node-gateway": {
-        "answer": "yes",
-        "evidence": "Not BPMN; not applicable."
-      },
-      "node-colour": {
-        "answer": "yes",
-        "evidence": "Not C4; the navy outline marks the proven path consistently."
-      },
       "node-contrast": {
         "answer": "yes",
         "evidence": "Dark text on pale fills and slate leaf text on off-white are above 4.5:1."
@@ -547,30 +299,351 @@
         "answer": "yes",
         "evidence": "Proven, Open and Disproven are plain terms."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Long leaf text wraps to two lines instead of being cut."
-      },
       "label-bar-category-alignment": {
         "answer": "yes",
         "evidence": "No bars, not applicable."
-      },
-      "label-sans-serif": {
-        "answer": "yes",
-        "evidence": "Sans serif throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No new abbreviations."
       },
       "label-contrast": {
         "answer": "yes",
         "evidence": "Blue Proven and slate Disproven are legible on the off-white ground."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+    "consulting": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+    "editorial": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+    "midnight": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+    "neutral": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+    "technical": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+      "freshHash": "sha256:7da72150804fd5cc9ea8ee6edb692676a7971a9c0f4d4fc3b31a82d729b7225a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+      "freshHash": "sha256:0061223cf1d1d47b3787d3b4ab011a9e5ca99bf97f2693fa4f8104404a08e139",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+      "freshHash": "sha256:aff8afd72a503c3bb7c4ac65abb6c7b94d720360ff838882c917215ba6729540",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:679d07a21c589322f5ae828b133a29015b804bab1424bdcdb162698280b6466e",
+      "freshHash": "sha256:4f58daa01c1531e8c0acfcf0af1bbc84d2da7535fd72ea053e6ba231d4a8bd59",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 4
+    },
+    "neutral": {
+      "judgedHash": "sha256:f007894022158aa56ab3f47c56c9ed595b7aa20d6eff2699f3a8426950934c0c",
+      "freshHash": "sha256:b5a108b4d33001d02e159d83941f68315a6cff24076b05f6c64230946e296a00",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    },
+    "technical": {
+      "judgedHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
+      "freshHash": "sha256:26080351cbd1d3d368a60ce0b18f3d72e5682f0866721a2d4f5a8cfc9dbac8e8",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f5c98d327e7b03dac1fd6b8ed1ee9275779ed04b078ca90aadff3febeccf07b2",
+      "checklist": "sha256:e2652e489c5fc9d573fe5660278a0313e3d5e33a6c9cfafdf8537e8337e7567c",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has visible text."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; not applicable."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; not applicable."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not a BPMN diagram; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not a C4 diagram; blue outline consistently marks the proven path."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text, including the status labels, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category names are short; the longer leaf text is a full phrase and not truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 and $41M appear, no invented abbreviations."
+          }
+        },
+        "consulting": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node has a visible label."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not BPMN; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not C4; royal-blue outline is used consistently for the proven path."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category names are short and none is clipped."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "All text is sans serif."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations beyond Q3 and $41M."
+          }
+        },
+        "editorial": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes carry readable names."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not BPMN; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not C4; rust outline is used consistently for the highlighted branch."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No category label is overly long or truncated."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Text is set in a sans serif face."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          }
+        },
+        "midnight": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes are named in white text."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not BPMN; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not C4; the blue outline consistently marks the proven path."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text runs horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long category names needing shortening."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations."
+          }
+        },
+        "neutral": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes show names."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not BPMN; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not C4; blue outline consistently shows the proven branch."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "No long categories are cut off."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif text throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only Q3 and $41M, no made-up abbreviations."
+          }
+        },
+        "technical": {
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All nodes are named."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-technology": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Not C4; not applicable."
+          },
+          "node-gateway": {
+            "answer": "yes",
+            "evidence": "Not BPMN; not applicable."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Not C4; the navy outline marks the proven path consistently."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Long leaf text wraps to two lines instead of being cut."
+          },
+          "label-sans-serif": {
+            "answer": "yes",
+            "evidence": "Sans serif throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations."
+          }
+        }
+      }
+    }
+  ]
 }

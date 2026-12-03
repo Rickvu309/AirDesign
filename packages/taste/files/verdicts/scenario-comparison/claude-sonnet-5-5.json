@@ -1,7 +1,7 @@
 {
   "block": "scenario-comparison",
   "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
-  "checklist": "sha256:37b6fa5b353581e5e3d872a3b4c59c9e29a7905549a932ff9221a25984e0a536",
+  "checklist": "sha256:6bc69b92461b9a597307d7701dfe0938935309f52f4ebf3c890551a5e0962f0a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -41,34 +41,6 @@
         "answer": "yes",
         "evidence": "Left to right Downside, Base case, Upside, with the middle case between the others."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the $31m to $62m range the three cards show."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle; each card carries 'Operating profit, 2028'."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black bold title on white."
@@ -85,17 +57,9 @@
         "answer": "yes",
         "evidence": "Tag wording ends in the adjective 'likely'."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "The percentage and word 'likely' carry the meaning in text; there is no colour fill."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -113,25 +77,9 @@
         "answer": "yes",
         "evidence": "Title says 'operating profit' and the card labels use the same term."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long category names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure; only '$31m' style figures."
       },
       "label-contrast": {
         "answer": "yes",
@@ -152,10 +100,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The word 'Assumes' introduces each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -203,34 +147,6 @@
         "answer": "yes",
         "evidence": "Downside, Base case, Upside from left to right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the range shown by the cards."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black navy title on white."
@@ -247,17 +163,9 @@
         "answer": "yes",
         "evidence": "Ends with the adjective 'likely'."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text; no colour coding."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -275,25 +183,9 @@
         "answer": "yes",
         "evidence": "Title and card labels both say 'operating profit'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -314,10 +206,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "'Assumes' introduces each list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -365,34 +253,6 @@
         "answer": "yes",
         "evidence": "Downside, Base case, Upside left to right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the range the cards show."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on cream."
@@ -409,17 +269,9 @@
         "answer": "yes",
         "evidence": "Ends in the adjective 'likely'."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text, not the colour."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -437,25 +289,9 @@
         "answer": "yes",
         "evidence": "Title and labels use 'operating profit'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -476,10 +312,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "'Assumes' introduces the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -527,34 +359,6 @@
         "answer": "yes",
         "evidence": "Downside, Base case, Upside left to right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold white title on the dark slide."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the $31m to $62m range the cards show."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "White title on near-black navy."
@@ -571,17 +375,9 @@
         "answer": "yes",
         "evidence": "Ends in the adjective 'likely'."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -599,25 +395,9 @@
         "answer": "yes",
         "evidence": "Title and labels use 'operating profit'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -638,10 +418,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "'Assumes' introduces the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -689,34 +465,6 @@
         "answer": "yes",
         "evidence": "Downside, Base case, Upside left to right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the $31m to $62m range."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Near-black title on white."
@@ -733,17 +481,9 @@
         "answer": "yes",
         "evidence": "Ends in the adjective 'likely'."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -761,25 +501,9 @@
         "answer": "yes",
         "evidence": "Title and labels use 'operating profit'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -800,10 +524,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "'Assumes' introduces the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -851,34 +571,6 @@
         "answer": "yes",
         "evidence": "Downside, Base case, Upside left to right."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the $31m to $62m range."
-      },
-      "header-length": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "n/a",
-        "evidence": "Not an ONS-style chart."
-      },
-      "header-statistical-context": {
-        "answer": "n/a",
-        "evidence": "No subtitle."
-      },
-      "header-scope": {
-        "answer": "n/a",
-        "evidence": "Not a C4 diagram."
-      },
-      "header-financial-subject": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS exhibit."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Dark navy title on near-white."
@@ -895,17 +587,9 @@
         "answer": "yes",
         "evidence": "Ends in the adjective 'likely'."
       },
-      "tag-sentence-case": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style status tag."
-      },
       "tag-visible-meaning": {
         "answer": "yes",
         "evidence": "Meaning is in the text."
-      },
-      "tag-align-with-peers": {
-        "answer": "n/a",
-        "evidence": "Not Carbon-style tags."
       },
       "tag-consistent-colour": {
         "answer": "yes",
@@ -923,25 +607,9 @@
         "answer": "yes",
         "evidence": "Title and labels use 'operating profit'."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No long names."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No horizontal bars."
-      },
-      "label-sans-serif": {
-        "answer": "n/a",
-        "evidence": "Not a UK government chart."
-      },
-      "label-new-abbreviations": {
-        "answer": "n/a",
-        "evidence": "Not a technical figure."
       },
       "label-contrast": {
         "answer": "yes",
@@ -963,10 +631,6 @@
         "answer": "yes",
         "evidence": "'Assumes' introduces the list."
       },
-      "list-item-one-sentence": {
-        "answer": "n/a",
-        "evidence": "Not a GOV.UK-style list."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "No trailing punctuation."
@@ -980,5 +644,414 @@
         "evidence": "Dark text on pale card."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+    "consulting": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+    "editorial": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+    "midnight": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+    "neutral": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+    "technical": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:b05133a9b5ccda1b1f74490e8ab02a647cab574908ea8972e96cfc06394de94a",
+      "freshHash": "sha256:fc7e18bc9efea8265bfb4003989c20b637101dd47005f3ee31d23cc31286e906",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "consulting": {
+      "judgedHash": "sha256:2ad514014d5f9882e5d03879f5bc2f40576138e3f77ba0bcd4be954055bbdf6e",
+      "freshHash": "sha256:542de1dc525cb7f0048aafd5785851621c547187a4b24c4d67c089a4a90cb676",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "editorial": {
+      "judgedHash": "sha256:2e45e7255d07f54bb1e2dfaaa5f6573086ea2f3ad161786a83270dcb137a1760",
+      "freshHash": "sha256:49213f082a1cb2ed3401a3cc4abafcf6f03302ff272b11501423c9dd1c130ff7",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 7
+    },
+    "midnight": {
+      "judgedHash": "sha256:956b40ecd18abff26934b8006d87b8ab5cbda37ab5d2fe92cb3cbd0a73b3bbf9",
+      "freshHash": "sha256:5b375b5d937b6adc0bd1c93ffc996ecc62edf5f92229048681641d9150525b66",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00014467592592592592,
+      "maxChannelDelta": 13
+    },
+    "neutral": {
+      "judgedHash": "sha256:da10f83a91e4869145c41c0cbfbf50d8b51bc3989d1ac7233ef7b9ba1ab7f7ed",
+      "freshHash": "sha256:1c9963b6ceb77c03a2023c007eb225776df3307ec8c4ccbc9b2bfc5b92fb6c08",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    },
+    "technical": {
+      "judgedHash": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
+      "freshHash": "sha256:fd0cf978558fb0b8f2c5864db8b360b7dd2fc73bd51d4f8a7e699d1cd60d7d98",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b7d397b4f46187ff2571a5486c5a0a0d70052b7b9d466428fa1430b25cc62202",
+      "checklist": "sha256:37b6fa5b353581e5e3d872a3b4c59c9e29a7905549a932ff9221a25984e0a536",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the $31m to $62m range the three cards show."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle; each card carries 'Operating profit, 2028'."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure; only '$31m' style figures."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the range shown by the cards."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title '2028 operating profit ranges from $31m to $62m'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the range the cards show."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white title on the dark slide."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the $31m to $62m range the cards show."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the $31m to $62m range."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the $31m to $62m range."
+          },
+          "header-length": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "n/a",
+            "evidence": "Not an ONS-style chart."
+          },
+          "header-statistical-context": {
+            "answer": "n/a",
+            "evidence": "No subtitle."
+          },
+          "header-scope": {
+            "answer": "n/a",
+            "evidence": "Not a C4 diagram."
+          },
+          "header-financial-subject": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS exhibit."
+          },
+          "tag-sentence-case": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style status tag."
+          },
+          "tag-align-with-peers": {
+            "answer": "n/a",
+            "evidence": "Not Carbon-style tags."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long names."
+          },
+          "label-sans-serif": {
+            "answer": "n/a",
+            "evidence": "Not a UK government chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "n/a",
+            "evidence": "Not a technical figure."
+          },
+          "list-item-one-sentence": {
+            "answer": "n/a",
+            "evidence": "Not a GOV.UK-style list."
+          }
+        }
+      }
+    }
+  ]
 }

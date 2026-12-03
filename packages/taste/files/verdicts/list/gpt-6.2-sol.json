@@ -1,7 +1,7 @@
 {
   "block": "list",
   "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
-  "checklist": "sha256:ca0bfa92f8c40e9f4802ca4ae523519dc86613a00b3ef49a9e10cd5b9303f366",
+  "checklist": "sha256:3e3410561c39d28c7f32ada91aad322a236d5f5fca2cdd0a1d39173949820836",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
@@ -29,34 +29,6 @@
         "answer": "yes",
         "evidence": "Each bullet describes a separate customer friction, from delivery uncertainty to late chat answers."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold interview finding sits above the bullets. The slide shows a list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline says customers named five frictions, and five distinct issues appear underneath."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The interview headline is seven words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline gives the five-friction finding before the interview count."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The title goes straight into the delivery bullet without a subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide shows five interview findings as bullets, with no architecture diagram."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title describes customer interviews and their findings."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The charcoal heading on white measures 14.4:1."
@@ -76,10 +48,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The heading announces five customer frictions before listing them."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet contains one statement, including the comparison of postal and store returns."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -115,34 +83,6 @@
         "answer": "yes",
         "evidence": "Postal return delays, shelf-price discrepancies and the other issues each stand independently."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A prominent serif heading introduces the interview list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading says five frictions surfaced and the exhibit lists those five."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline from Customers through interviews uses seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The customer finding precedes the phrase in 42 interviews."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The first bullet follows the headline directly, with no subtitle."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The content under the heading is a bullet list of customer experiences."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline and body describe interview feedback, including a qualitative point about app prices."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark navy title on white measures 17.4:1."
@@ -162,10 +102,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "Customers named five frictions in 42 interviews appears immediately above the five details."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet makes one statement, and none continues into a second sentence."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -201,34 +137,6 @@
         "answer": "yes",
         "evidence": "The bullets name individual interview findings, with no chain of premises or conclusions."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large serif line above the five bullets is an identifiable headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Five customer frictions are announced in the headline and enumerated below."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The complete interview headline has seven words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The finding about customers naming five frictions comes before the sample size."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is just the serif headline and the bullets beneath it."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Five text bullets occupy the exhibit, with no system boundaries or components."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The exhibit reports customer frustrations from interviews."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The dark brown-black title on cream measures 15.4:1."
@@ -248,10 +156,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The serif interview headline gives the source and count of the findings before the list."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Even the longer live-chat bullet is a single statement."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -287,34 +191,6 @@
         "answer": "yes",
         "evidence": "The list presents five independent complaints, each conveyed in a short statement."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold light headline sits above the list of findings."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline identifies five interview frictions and the five bullets specify them."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains seven words including the interview count."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The five-friction takeaway appears ahead of the 42-interview context."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle sits between the light heading and the delivery item."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The slide consists of a finding and its list of supporting examples."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The headline names interviews and customer frictions, and the body lists service issues."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-white title against dark navy measures 16.7:1."
@@ -334,10 +210,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The bold line about five frictions introduces the bullets immediately below."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each entry contains a single statement, with the store-return comparison contained in one item."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -373,34 +245,6 @@
         "answer": "yes",
         "evidence": "Each item makes sense on its own as an observation about one customer issue."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold sans-serif line at the top clearly titles the interview list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title states the five-friction takeaway and five specific frictions follow."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Eight words make up the headline."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Customers naming five frictions is the opening clause, followed by the interview count."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The list begins directly after the headline."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "Only interview findings appear in the body, all in bullets."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide describes customer experience findings from interviews."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black heading against white measures 17.6:1."
@@ -420,10 +264,6 @@
       "list-item-lead-in": {
         "answer": "yes",
         "evidence": "The line naming the five customer frictions sits directly above their details."
-      },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each bullet is one declarative statement."
       },
       "list-item-terminators": {
         "answer": "yes",
@@ -459,34 +299,6 @@
         "answer": "yes",
         "evidence": "The slide sets out five individual frictions and links none into an argument."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large dark headline is set above the interview feedback list."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title names the main finding, five customer frictions, and the bullets give five examples."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is seven words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening words state the customer finding before adding the interview total."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The heading is followed immediately by the first bullet, with no subtitle line."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The body is five lines of customer observations, without diagram elements."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slide is headed by a qualitative finding from 42 interviews."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy heading on the very pale blue canvas measures 15.9:1."
@@ -507,10 +319,6 @@
         "answer": "yes",
         "evidence": "The bold interview heading explains what the following five lines cover."
       },
-      "list-item-one-sentence": {
-        "answer": "yes",
-        "evidence": "Each single-line item expresses one sentence's worth of content."
-      },
       "list-item-terminators": {
         "answer": "yes",
         "evidence": "All five items end in unpunctuated content words."
@@ -524,5 +332,270 @@
         "evidence": "The dark navy body text on very pale blue measures 15.9:1."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
+    "consulting": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004",
+    "editorial": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
+    "midnight": "sha256:55bb89a103e077735f01e0fcd700563b413c9afddc42dfe0d5cffae1073ccce3",
+    "neutral": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
+    "technical": "sha256:3ff815b514a8d924dbd39ed0481689583a33f10d218da8f9bbe8d0c3adc4da29"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:ad94f4bf98d0f6712bca273f2bdde270c2015da438b1592ff5ac2cbd248142a2",
+      "freshHash": "sha256:cdf03a00a0a7a34e829b587f4648ce5c6b3329b25aa05c072e8c55a95ff25ec0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 13
+    },
+    "consulting": {
+      "judgedHash": "sha256:b5924ca463772d20056ac961afe9a4b86d4fe1f8eda81163e355dda9759ce6c0",
+      "freshHash": "sha256:8bfd50658ce228aa9afcc3df5aa04452ee9d73fd7e57784d850993d2a4d44004",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    },
+    "editorial": {
+      "judgedHash": "sha256:7017af79f4d8b41dda7e5282205c59cd407c46b2c7a15abd0914c50cc6cf4ba9",
+      "freshHash": "sha256:e800c1877e0aba7fd5a1e7f9811bd7686679d54c67a87ebcb6975f79a50b82ff",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:2da3296c7322694bfe37961451399a4cec595f8a88e423bed04c7884c9ff797c",
+      "freshHash": "sha256:55bb89a103e077735f01e0fcd700563b413c9afddc42dfe0d5cffae1073ccce3",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:668fae584e953af54cc34577455f782c48be7b2a64b49a39332647fc37974c8d",
+      "freshHash": "sha256:67215ee4ab0d8ffaa0b4c8ba6cd81699fd3ae7c394c26a743ec9edfc32256dc0",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:500a2b075dc0aa2da060cb3693a4a190402253cbf641fbc8666ba54f0a26fd51",
+      "freshHash": "sha256:3ff815b514a8d924dbd39ed0481689583a33f10d218da8f9bbe8d0c3adc4da29",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:f3c6771ad83c2576d5167e82c6acb9fd177729919ba69fececb12add0ccd2640",
+      "checklist": "sha256:ca0bfa92f8c40e9f4802ca4ae523519dc86613a00b3ef49a9e10cd5b9303f366",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold interview finding sits above the bullets. The slide shows a list."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says customers named five frictions, and five distinct issues appear underneath."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The interview headline is seven words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline gives the five-friction finding before the interview count."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The title goes straight into the delivery bullet without a subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide shows five interview findings as bullets, with no architecture diagram."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title describes customer interviews and their findings."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet contains one statement, including the comparison of postal and store returns."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A prominent serif heading introduces the interview list."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading says five frictions surfaced and the exhibit lists those five."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline from Customers through interviews uses seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The customer finding precedes the phrase in 42 interviews."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The first bullet follows the headline directly, with no subtitle."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The content under the heading is a bullet list of customer experiences."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The headline and body describe interview feedback, including a qualitative point about app prices."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet makes one statement, and none continues into a second sentence."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large serif line above the five bullets is an identifiable headline."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Five customer frictions are announced in the headline and enumerated below."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The complete interview headline has seven words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The finding about customers naming five frictions comes before the sample size."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is just the serif headline and the bullets beneath it."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Five text bullets occupy the exhibit, with no system boundaries or components."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The exhibit reports customer frustrations from interviews."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Even the longer live-chat bullet is a single statement."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold light headline sits above the list of findings."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline identifies five interview frictions and the five bullets specify them."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline contains seven words including the interview count."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The five-friction takeaway appears ahead of the 42-interview context."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle sits between the light heading and the delivery item."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The slide consists of a finding and its list of supporting examples."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The headline names interviews and customer frictions, and the body lists service issues."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each entry contains a single statement, with the store-return comparison contained in one item."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold sans-serif line at the top clearly titles the interview list."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title states the five-friction takeaway and five specific frictions follow."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Eight words make up the headline."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Customers naming five frictions is the opening clause, followed by the interview count."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The list begins directly after the headline."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Only interview findings appear in the body, all in bullets."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide describes customer experience findings from interviews."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each bullet is one declarative statement."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large dark headline is set above the interview feedback list."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title names the main finding, five customer frictions, and the bullets give five examples."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is seven words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening words state the customer finding before adding the interview total."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The heading is followed immediately by the first bullet, with no subtitle line."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The body is five lines of customer observations, without diagram elements."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slide is headed by a qualitative finding from 42 interviews."
+          },
+          "list-item-one-sentence": {
+            "answer": "yes",
+            "evidence": "Each single-line item expresses one sentence's worth of content."
+          }
+        }
+      }
+    }
+  ]
 }

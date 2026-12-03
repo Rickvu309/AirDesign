@@ -53,6 +53,7 @@
     {
       "id": "bubble-map-overlap",
       "rule": "Where circles overlap, can each one still be seen, for example through transparency, with no circle moved off its place?",
+      "when": "overlapping circles",
       "source": {
         "id": "W3R-PB-AXISMAPS-PROPSYM",
         "section": "Limitations (\"Using symbol transparency is one (partial) solution which allows overlapping symbols to show through\"; moving symbols apart risks disassociating them from their location)."
@@ -62,6 +63,7 @@
     {
       "id": "bubble-map-secondary",
       "rule": "If colour encodes a second measure, can the reader identify its separate meaning?",
+      "when": "colour encoding a second measure",
       "source": {
         "id": "W3-PROVE-SCALED",
         "section": "EU GDP map / secondary value by colour"

@@ -1,7 +1,7 @@
 {
   "block": "icon-grid",
   "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
-  "checklist": "sha256:ed67f16e195bac28e784dc6d33631cc9cdaa5f8be55382e063c2349636c0343e",
+  "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -33,34 +33,6 @@
         "answer": "yes",
         "evidence": "The longest label is 'Check the box is ready' at five words, and each description is a single sentence."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold heading at top left reads 'Drivers do six gate jobs in the app, not on the phone', even though this is an icon grid rather than a chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading states the point the six items support: all the gate jobs are done in the app rather than on the phone."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading is 12 words, within a 15-word limit, and this is not an ONS-style chart in any case."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key information, 'Drivers do six gate jobs in the app', comes first and 'not on the phone' is the trailing contrast."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle or statistical measure in this icon grid, so the rule has nothing to apply to."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is present; this is a six-item icon grid with a plain heading."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit is present, so there is no reporting unit, measure or period to evaluate."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "Navy heading and labels on white are about 14:1, and the slate-blue body copy is about 6.4:1, both above 4.5:1."
@@ -90,34 +62,6 @@
       "icon-grid-short": {
         "answer": "yes",
         "evidence": "No label exceeds five words, and every description under it is one sentence."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The slide carries an identifiable bold heading, 'Drivers do six gate jobs in the app, not on the phone'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading states the main point shown by the grid, that the six gate jobs move from phone to app."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading is 12 words, under 15, and it is not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It opens with the substantive claim about drivers doing six gate jobs in the app before the 'not on the phone' contrast."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistics appear here, so there is no measure, geography or period to check."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "This is not a C4 diagram; it is an icon grid with a single heading."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS exhibit is shown, so reporting unit, measure and period do not apply."
       },
       "header-contrast": {
         "answer": "yes",
@@ -149,34 +93,6 @@
         "answer": "yes",
         "evidence": "Labels are at most five words and each description beneath is a single sentence."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A clear bold heading at the top reads 'Drivers do six gate jobs in the app, not on the phone'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading names the finding illustrated by the items: six gate jobs are handled in the app, not on the phone."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading counts 12 words, below 15, and no ONS-style chart is present."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The leading words give the key idea, with the phone contrast placed at the end."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle or statistical chart, so measure, coverage and period do not arise."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "The image is an icon grid, not a C4 diagram, so no diagram-type scope is needed."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Nothing here is an IBCS financial exhibit, so there is no reporting unit or measure with unit to identify."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The taupe body copy (#6b5d52 on cream #fbf8f3) is about 6:1 and the near-black heading about 15:1, both clearing 4.5:1."
@@ -206,34 +122,6 @@
       "icon-grid-short": {
         "answer": "yes",
         "evidence": "The longest label has five words and each description is a single sentence."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold white heading stands out at top left: 'Drivers do six gate jobs in the app, not on the phone'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading announces the same finding the grid shows, that drivers handle all six jobs in the app."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading is 12 words, within the limit, and this is not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline puts 'Drivers do six gate jobs in the app' before the 'not on the phone' qualifier."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "No subtitle or statistical exhibit is present, so the rule cannot apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "There is no C4 diagram here, only a six-item icon grid."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial title is present; nothing to check for unit, measure or period."
       },
       "header-contrast": {
         "answer": "yes",
@@ -265,34 +153,6 @@
         "answer": "yes",
         "evidence": "No label is longer than five words and every description is one sentence."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "An identifiable bold heading reads 'Drivers do six gate jobs in the app, not on the phone'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading gives the central finding, that the six gate jobs are app tasks rather than phone tasks."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading has 12 words, under 15, and it is not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The key clause about six gate jobs in the app leads, with 'not on the phone' following."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "This icon grid has no subtitle or statistical measure, so the context check does not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram exists in this image, so no diagram scope is required."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "There is no IBCS exhibit, so reporting unit, measure with unit and period are not applicable."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The near-black heading is about 17.6:1 and the medium-grey body (#5f646b on white) about 6:1, both above 4.5:1."
@@ -323,38 +183,251 @@
         "answer": "yes",
         "evidence": "Labels stay within five words and each description is a single sentence, even where it wraps over four lines."
       },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The slide has a clear bold heading, 'Drivers do six gate jobs in the app, not on the phone'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The heading states the finding illustrated: the six gate jobs belong in the app, not the phone."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The heading is 12 words, within 15, and this is not an ONS-style chart."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "It begins with the key message that drivers do six gate jobs in the app before the closing contrast."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "There is no subtitle or statistical chart here, so measure, coverage and period do not apply."
-      },
-      "header-scope": {
-        "answer": "yes",
-        "evidence": "No C4 diagram is shown; the image is a straightforward icon grid."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "No IBCS financial exhibit appears, so there is no reporting unit, measure or period to read."
-      },
       "header-contrast": {
         "answer": "yes",
         "evidence": "The navy heading is about 16:1 and the slate-blue body (#46556e on #f8faff) about 7.2:1, both comfortably above AA."
       }
     }
-  }
+  },
+  "images": {
+    "clinical": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+    "consulting": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+    "editorial": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+    "midnight": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+    "neutral": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+    "technical": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6"
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+      "freshHash": "sha256:28c3765829bb5cb561533b044a09f9bc8ac3de40336d221c7d4bd881c0f11794",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "consulting": {
+      "judgedHash": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+      "freshHash": "sha256:f0e123c9b98f8c9d6e41292bee9a37c2e84f61a5adeb93dc17c0d71c6d36e505",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "editorial": {
+      "judgedHash": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+      "freshHash": "sha256:8bb68592c13f035b4b50c61653d39b5252d6ba9e249217ff2699f670553a4f3b",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "midnight": {
+      "judgedHash": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+      "freshHash": "sha256:7d783ca35ce60b4748dec5fbca849e66e72a298d7faa938ebbe34d3d0d88cf20",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "neutral": {
+      "judgedHash": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+      "freshHash": "sha256:599d527a282a5c4bb5d6ac36abd756855994a4ec178987b87ca58865d95d7809",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    },
+    "technical": {
+      "judgedHash": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6",
+      "freshHash": "sha256:b631f22c51bd31a5c2a7ed16f8d0b2fcb432269207d2d609421dacbaf51accb6",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:210559a723ee709c12ed91ac6d2faa37740c98179808cb2d37c00d968699b28e",
+      "checklist": "sha256:ed67f16e195bac28e784dc6d33631cc9cdaa5f8be55382e063c2349636c0343e",
+      "date": "2026-11-30",
+      "answers": {
+        "clinical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold heading at top left reads 'Drivers do six gate jobs in the app, not on the phone', even though this is an icon grid rather than a chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading states the point the six items support: all the gate jobs are done in the app rather than on the phone."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading is 12 words, within a 15-word limit, and this is not an ONS-style chart in any case."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The key information, 'Drivers do six gate jobs in the app', comes first and 'not on the phone' is the trailing contrast."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle or statistical measure in this icon grid, so the rule has nothing to apply to."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is present; this is a six-item icon grid with a plain heading."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit is present, so there is no reporting unit, measure or period to evaluate."
+          }
+        },
+        "consulting": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The slide carries an identifiable bold heading, 'Drivers do six gate jobs in the app, not on the phone'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading states the main point shown by the grid, that the six gate jobs move from phone to app."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading is 12 words, under 15, and it is not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "It opens with the substantive claim about drivers doing six gate jobs in the app before the 'not on the phone' contrast."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistics appear here, so there is no measure, geography or period to check."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "This is not a C4 diagram; it is an icon grid with a single heading."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS exhibit is shown, so reporting unit, measure and period do not apply."
+          }
+        },
+        "editorial": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A clear bold heading at the top reads 'Drivers do six gate jobs in the app, not on the phone'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading names the finding illustrated by the items: six gate jobs are handled in the app, not on the phone."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading counts 12 words, below 15, and no ONS-style chart is present."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The leading words give the key idea, with the phone contrast placed at the end."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle or statistical chart, so measure, coverage and period do not arise."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The image is an icon grid, not a C4 diagram, so no diagram-type scope is needed."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Nothing here is an IBCS financial exhibit, so there is no reporting unit or measure with unit to identify."
+          }
+        },
+        "midnight": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold white heading stands out at top left: 'Drivers do six gate jobs in the app, not on the phone'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading announces the same finding the grid shows, that drivers handle all six jobs in the app."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading is 12 words, within the limit, and this is not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline puts 'Drivers do six gate jobs in the app' before the 'not on the phone' qualifier."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "No subtitle or statistical exhibit is present, so the rule cannot apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "There is no C4 diagram here, only a six-item icon grid."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial title is present; nothing to check for unit, measure or period."
+          }
+        },
+        "neutral": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "An identifiable bold heading reads 'Drivers do six gate jobs in the app, not on the phone'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading gives the central finding, that the six gate jobs are app tasks rather than phone tasks."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading has 12 words, under 15, and it is not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The key clause about six gate jobs in the app leads, with 'not on the phone' following."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "This icon grid has no subtitle or statistical measure, so the context check does not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram exists in this image, so no diagram scope is required."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "There is no IBCS exhibit, so reporting unit, measure with unit and period are not applicable."
+          }
+        },
+        "technical": {
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The slide has a clear bold heading, 'Drivers do six gate jobs in the app, not on the phone'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading states the finding illustrated: the six gate jobs belong in the app, not the phone."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The heading is 12 words, within 15, and this is not an ONS-style chart."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "It begins with the key message that drivers do six gate jobs in the app before the closing contrast."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "There is no subtitle or statistical chart here, so measure, coverage and period do not apply."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "No C4 diagram is shown; the image is a straightforward icon grid."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "No IBCS financial exhibit appears, so there is no reporting unit, measure or period to read."
+          }
+        }
+      }
+    }
+  ]
 }
