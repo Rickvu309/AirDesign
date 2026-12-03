@@ -2,6 +2,13 @@
   "name": "press-mentions",
   "kind": "block",
   "layout": "grid",
+  "labelContext": {
+    "text": "Each bold name is the attribution label for the outlet that published the quote beside it. The slide headline calls these publications “outlets.”",
+    "source": {
+      "id": "BRCQUOTE",
+      "section": "Anatomy, item 3 (Attribution)"
+    }
+  },
   "job": "Show outside recognition as publication or rater marks, each with the line it printed or the award it gave. Use it when what others say about the subject is the evidence.",
   "references": [
     {

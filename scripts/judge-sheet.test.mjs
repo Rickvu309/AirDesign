@@ -35,4 +35,10 @@ assert.match(
 )
 assert.doesNotMatch(judgeText([numbered], conditionOf), /List markers on/)
 
+const labeled = { ...alone, block: "press-mentions", labelContext: "Each bold name identifies the outlet." }
+assert.match(
+  judgeText([labeled], conditionOf),
+  /## Rules for press-mentions\n\nEach bold name identifies the outlet\.\n\n\| Rule id \|/,
+)
+
 console.log("judge-sheet tests passed")

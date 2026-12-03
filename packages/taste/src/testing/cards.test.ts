@@ -418,3 +418,25 @@ describe("a block's list marker kind", () => {
     expect(refused({ ...good, itemOrder: { ...itemOrder, source: { id: "LOST", section: "1" } } })).toThrow(CardError)
   })
 })
+
+describe("a block's label context", () => {
+  it("shows how the press mentions attribution labels relate to the headline", () => {
+    expect(sheetOf("press-mentions")).toHaveProperty(
+      "labelContext",
+      "Each bold name is the attribution label for the outlet that published the quote beside it. The slide headline calls these publications “outlets.”",
+    )
+  })
+
+  it("requires label context to have text and a read source with a section", () => {
+    const labelContext = { text: "Each caption names a milestone.", source: { id: "READ", section: "1" } }
+    expect(refused({ ...good, labelContext })).not.toThrow()
+    expect(refused({ ...good, kind: "part", labelContext })).toThrow(CardError)
+    expect(refused({ ...good, labelContext: { ...labelContext, text: " " } })).toThrow(CardError)
+    expect(refused({ ...good, labelContext: { ...labelContext, source: { id: "LOST", section: "1" } } })).toThrow(
+      CardError,
+    )
+    expect(refused({ ...good, labelContext: { ...labelContext, source: { id: "READ", section: " " } } })).toThrow(
+      CardError,
+    )
+  })
+})
