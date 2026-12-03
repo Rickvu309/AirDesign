@@ -7,8 +7,484 @@
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-03",
-  "images": {},
-  "answers": {},
+  "images": {
+    "clinical": "sha256:30a1456f3393650650127e953267051be73d4a1c61b46d0bf3236270c36e981c",
+    "consulting": "sha256:af05a86031c20274a4f02f4885a2ce787e67743b55edbba7ef2a9645daa026e1",
+    "editorial": "sha256:cff6da17551da5be14386b2baff86df517a3fe8c5ffefba09fa5b2be2c90e1f5",
+    "midnight": "sha256:30a84f3d0d4ede86e994419b971d19174af25812075999b6e374d1a8566506ac",
+    "neutral": "sha256:c0a4db08241bc0d1536e035e8c06e6ee187b5a601e05c066ca0e03df55fe70fd",
+    "technical": "sha256:3cc3ba794de531168b5de68e0604d66a4a529af64664437f19ef8d6e6a7caed2"
+  },
+  "answers": {
+    "clinical": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "Five bold noun-phrase variables (Status calls, Hours on calls, Service backlog, Staffing pressure, Staffed hours) can each rise or fall. Every slate arrow carries a +/- sign, and the Staffing pressure to Staffed hours arrow is qualified with '+ delay'."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "All six slate arrows carry a sign: backlog to Status calls '+', Status calls to Hours on calls '+', Hours on calls to backlog '+', backlog to Staffing pressure '+', Staffing pressure to Staffed hours '+ delay', and Staffed hours to backlog '−'. The legend explains same and opposite direction."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "'R1 Call spiral' sits inside the left lobe and 'B1 Staffing' inside the right lobe, with a legend 'R reinforcing loop · B balancing loop'. Both loops pass through the central 'Service backlog' and can be traced round by the arrowheads."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "The delay is marked on the Staffing pressure to Staffed hours link ('+ delay'), and the balancing loop states its goal in the loop label as 'Target: <40' beside B1."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "Two lobes meet only at the central Service backlog and no arrow crosses another; there are six clean curves on a large white field, so the loops read at once."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Variable names are bare bold text with no boxes, circles or pills around them, and each loop runs along smooth curved arcs that close into a rounded lobe."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "The slide titled 'Why a service backlog can feed itself' holds five variables and two labelled loops (R1 and B1), within the limit of nine and three."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate-black title 'Why a service backlog can feed itself' on pure white is very high contrast, and the muted slate legend text beneath is still comfortably above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on this slide: the variables are bare bold text and 'R1 Call spiral' and 'B1 Staffing' are plain text loop labels with no filled chip, on a white slide."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags are drawn; the only short labels are plain centred loop captions 'R1 Call spiral' and 'B1 Staffing / Target: <40' inside the lobes, with no pill shape."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: nothing on this white slide carries a status fill, only slate arrows with +/- signs and plain text loop names."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags are present; all meaning on this slide is carried by bold variable names, '+' or '−' signs and the 'R'/'B' loop letters in slate text, with no coloured fills."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the slide has no tags, and the two loop labels R1 and B1 are different plain text blocks with no fills."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags exist here; text is drawn directly on the white slide as bold variable names, thin +/- signs and loop captions, not inside tag chips."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold variable name sits right at its arrow end ('Status calls' at the upper-left arrowhead, 'Staffed hours' at lower-right), and each loop name 'R1 Call spiral' and 'B1 Staffing' sits inside the loop it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend spells the loop letters as 'R reinforcing loop · B balancing loop' and the signs as 'same direction · opposite direction', in plain terms that match the 'Call spiral' and 'Staffing' loop labels and the title's wording about a backlog."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a two-lobed loop diagram of curved slate arrows, and the five variable names are placed at arrow ends rather than beside a bar chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviations are the loop letters R1 and B1, and the legend line 'R reinforcing loop · B balancing loop' defines them on the slide; every variable name is written out in full, such as 'Hours on calls'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black variable names and loop captions on white are far above 4.5:1; the lightest text, the slate legend, remains well over 4.5:1."
+      }
+    },
+    "consulting": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "Under a serif navy title, the bold names Status calls, Hours on calls, Service backlog, Staffing pressure and Staffed hours are quantities that can go up or down. Grey arrows are signed and the Staffing pressure link adds '+ delay' as its qualifier."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "Six grey arrows each show a sign at the midpoint: three '+' on the left lobe, '+' on backlog to Staffing pressure, '+ delay' down to Staffed hours, and a '−' on Staffed hours back to backlog. None is unsigned."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "Loop names 'R1 Call spiral' and 'B1 Staffing' are set in the middle of their lobes in navy, and a grey legend decodes R and B as reinforcing and balancing; arrowheads let a reader walk each loop from Service backlog and back."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "The slide marks the lag with '+ delay' on the right-hand downward arrow and gives the balancing loop its goal as 'Target: <40' under B1 Staffing."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "Two grey lobes touch only at the central Service backlog; there are no crossing strokes and plenty of white margin, so each loop can be followed easily."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Names are plain bold navy text with no enclosing boxes or circles, and the grey arrows bend in smooth arcs forming rounded lobes either side of the centre."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "One story, 'Why a service backlog can feed itself', is told with five variables and two labelled loops, below the nine-variable and three-loop caps."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy serif title on white is very high contrast; the grey legend at the bottom is the lightest text yet still sits near or above 4.5:1."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags in this slide: the loop names 'R1 Call spiral' and 'B1 Staffing' are floating plain text with no filled shape around them on the white page."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags drawn here; the nearest items are two plain loop captions inside the lobes and a two-line legend, none of them tag chips."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags appear: the slide has only navy bold variable names, grey signed arrows and a grey legend."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "There are no tags; polarity is shown by the '+' and '−' characters on grey arrows and loop type by the letters R and B, with no colour-coded fills."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag is repeated because none exists; the two loop labels are text only and the grey arrows all share one stroke colour."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags on this slide; all text sits straight on the white background rather than on tag fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each navy variable name stands next to its arrow end, such as 'Hours on calls' bottom-left where the arrows meet, and 'R1 Call spiral' is centred inside the left lobe it labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The grey legend reads 'R reinforcing loop · B balancing loop' and '+ same direction · − opposite direction', matching the plain wording of the loop names 'Call spiral' and 'Staffing' printed in the diagram."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a figure-eight pair of grey arrow loops, with variable names at arrowheads and none beside a bar."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 and B1 are the only short forms and are defined in the legend directly underneath; 'Staffing pressure' and the other names are not shortened."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bold names and black-ish loop text on white pass easily; the legend's mid-grey is the weakest text but reads at about 5:1 on white."
+      }
+    },
+    "editorial": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "On the cream slide the five bold names, with 'Service backlog' wrapped on two lines at centre, are quantities that move. Arrows in warm brown-grey carry signs, and '+ delay' qualifies the lagged link on the right."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "Each of the six brown-grey arrows has a sign: '+' near Status calls, '+' beside Hours on calls, '+' near the backlog arrowhead, '+' towards Staffing pressure, '+ delay' near Staffed hours, and '−' on the return arrow into backlog."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "'R1 Call spiral' labels the left lobe and 'B1 Staffing' the right one in dark text, while the legend beneath reads 'R reinforcing loop · B balancing loop'. Following the arrowheads returns each loop to Service backlog."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "'+ delay' appears on the arrow dropping from Staffing pressure to Staffed hours, and 'Target: <40' under 'B1 Staffing' names the balancing loop's goal."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "Six curves run in two lobes on a cream field with no line crossings and generous margins, so each loop is separate and readable."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Variables are plain bold sans names with no frames or circles around them, and the brown-grey connectors sweep in rounded arcs."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "The serif title 'Why a service backlog can feed itself' introduces five variables and two named loops, so the count stays under nine variables and three loops."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black serif title on cream is far above 4.5:1, and the warm grey legend at the bottom still gives about 5:1 against the cream."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on this cream slide: 'R1 Call spiral' and 'B1 Staffing' are plain dark text in the lobes, with no filled chip or outline."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags are drawn; the only text blocks beyond the variable names are two loop captions and the legend, all unframed on the cream background."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags exist: the slide has brown-grey arrows, bold names and an unfilled legend only."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags to judge; meaning here comes from +/− glyphs and R/B letters, and nothing is told by fill colour on this cream page."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag since the slide has none; arrows all share one brown-grey stroke and text is dark brown-black."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags here; every piece of text is set straight on the cream slide background and not within chips."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit at the arrowheads (for example 'Staffing pressure' above the right lobe's top arrowhead) and 'Service backlog' stands at the point where the two lobes meet, so each label clearly names its node."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend's 'reinforcing loop' and 'balancing loop' and 'same direction' and 'opposite direction' are everyday words that fit the loop names 'Call spiral' and 'Staffing' shown inside the lobes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars on this slide; it shows two curved brown-grey arrow loops around a centre node, so category-label right edges do not apply."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only R1 and B1 are abbreviated, and the legend line under the diagram expands R and B; the node names such as 'Hours on calls' are written out whole."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold names and dark loop captions on cream are easily readable; the brown-grey legend and signs keep over 4.5:1."
+      }
+    },
+    "midnight": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide, white bold names (Status calls, Hours on calls, Service backlog, Staffing pressure, Staffed hours) are changeable quantities. Pale blue-grey arrows are signed, and the '+ delay' wording flags the lagged link."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "Every pale arrow shows a white sign: '+' on the arcs to Status calls and Staffing pressure, '+' beside Hours on calls and near backlog, '+ delay' next to Staffed hours, and '−' on the arrow returning to Service backlog."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "'R1 Call spiral' in white sits in the left lobe and 'B1 Staffing' in the right, with the pale legend 'R reinforcing loop · B balancing loop'. Arrowheads let the eye trace each lobe from Service backlog round to it again."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "The right lobe has '+ delay' on its downward arrow and the label 'Target: <40' beneath B1 Staffing, so both the lag and the goal appear."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "Six pale curves form two separate lobes on the dark background; none crosses another and the empty navy space keeps them easy to follow."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "White names stand alone with no boxes or circles, and the thin pale arrows curve in rounded arcs forming each loop."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "The white title 'Why a service backlog can feed itself' sits over five variables and only two labelled loops, within the cap."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white title on dark navy is above 15:1, and the muted blue-grey legend underneath still reaches roughly 6:1 or better."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on this dark slide: the loop names 'R1 Call spiral' and 'B1 Staffing' are plain white text with no filled badge behind them."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags are drawn; only unframed white variable names, loop captions and a pale legend sit on the navy field."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags appear on this navy slide; it carries only white bold text, a pale legend and pale blue-grey arrows, with no coloured chips."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags exist; direction and loop type are conveyed by '+' or '−' glyphs and the R/B letters, with no colour-filled markers on the navy background."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag appears twice, since none is present; all arrows share a single pale blue-grey stroke."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags on this slide; every text item is white or pale grey directly on the navy background, not on tag fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White names sit beside the arrowheads they name, for instance 'Staffed hours' at the lower-right arrow start, and the 'Service backlog' name centres between the lobes it feeds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The pale legend explains R and B as 'reinforcing loop' and 'balancing loop' and the signs as 'same direction' and 'opposite direction', in the same everyday words as the 'Call spiral' and 'Staffing' loop names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit consists of two pale curved loops on navy, so there are no bar category labels to align."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 and B1 are the only abbreviations and the legend defines R and B directly below the diagram; names such as 'Staffing pressure' are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold names on dark navy have very high contrast; the dimmer blue-grey legend remains above 4.5:1 against the navy."
+      }
+    },
+    "neutral": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "Five bold black names, among them 'Status calls' and 'Staffed hours', read as changeable variables. The mid-grey arrows each have a +/- sign, and the '+ delay' wording qualifies the one lagged link."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "Six grey arrows each carry a sign: '+' at the arc to Status calls, '+' by Hours on calls, '+' under Service backlog, '+' at the arc to Staffing pressure, '+ delay' above Staffed hours, and '−' on the return into the backlog."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "Loop names 'R1 Call spiral' (left) and 'B1 Staffing' (right) are printed in black inside the lobes, with a grey legend 'R reinforcing loop · B balancing loop'; each loop can be walked via its arrowheads from Service backlog."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "The downward right arrow is tagged '+ delay' and the B1 label ends with 'Target: <40', showing the lag and the goal for the balancing loop."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "Two plain lobes of grey arrows meet at the centre with no overlaps, and the white slide leaves much empty space around them."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Names are bare bold sans text with no outlines or circles; the connectors are smooth grey curves that round into lobes."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "The black title 'Why a service backlog can feed itself' leads into five variables and two loops (R1, B1), under the nine and three limits."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold title on white is far above 4.5:1; the grey legend text below is lighter but still around 5:1 or more."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags in this slide: the grey-and-black exhibit has no chips, and 'R1 Call spiral' and 'B1 Staffing' are plain black text without any filled background."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags exist here; the slide holds unboxed variable names, two loop captions and a two-line grey legend."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags appear on this white slide; nothing is a labelled chip, and it shows only grey arrows, signs and black text."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags on this slide; every cue is the +/− sign, the R/B letter or a word like 'delay', and there are no colour fills at all."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag because there are no tags; every arrow shares the same mid-grey stroke."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags drawn; text lies straight on the white slide, so there is no tag fill to test."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold name stands at its own arrow end, for example 'Hours on calls' at lower-left where two arrows meet, and the 'R1 Call spiral' text lies inside the lobe it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The grey legend uses plain words 'reinforcing loop', 'balancing loop', 'same direction' and 'opposite direction', in line with the diagram's loop names 'Call spiral' and 'Staffing'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars in this slide: it is a pair of grey arrow lobes around 'Service backlog', and no label stands next to a bar."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 and B1 are the sole abbreviations and their legend line is printed under the diagram; every variable is shown in full words such as 'Staffing pressure'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold labels on white contrast strongly, and the grey legend, the lightest text, is still above 4.5:1."
+      }
+    },
+    "technical": {
+      "causal-loop-variables": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white slide, five bold navy names (Status calls, Hours on calls, Service backlog, Staffing pressure, Staffed hours) are quantities that can change. Navy arrows are signed and the lagged link reads '+ delay'."
+      },
+      "causal-loop-link-polarity": {
+        "answer": "yes",
+        "evidence": "All six navy arrows are marked: '+' on backlog to Status calls, '+' on Status calls to Hours on calls, '+' on Hours on calls to backlog, '+' on backlog to Staffing pressure, '+ delay' on the drop to Staffed hours, and '−' on Staffed hours back to backlog."
+      },
+      "causal-loop-loop-polarity": {
+        "answer": "yes",
+        "evidence": "'R1 Call spiral' stands in the left lobe and 'B1 Staffing' in the right in dark text, with the legend 'R reinforcing loop · B balancing loop' in slate; arrowheads show how each loop returns to Service backlog."
+      },
+      "causal-loop-delays-goals": {
+        "answer": "yes",
+        "evidence": "'+ delay' is written on the right-hand arrow into Staffed hours, and 'Target: <40' under 'B1 Staffing' supplies the balancing loop's goal."
+      },
+      "causal-loop-focus": {
+        "answer": "yes",
+        "evidence": "The two navy lobes share just the central Service backlog node, no strokes cross, and there is ample pale space around them."
+      },
+      "causal-loop-notation": {
+        "answer": "yes",
+        "evidence": "Variables are unboxed bold grotesque text, not set in shapes, and the navy arrows draw rounded curved lobes either side of the middle."
+      },
+      "causal-loop-scope": {
+        "answer": "yes",
+        "evidence": "The title 'Why a service backlog can feed itself' frames a single story with five variables and two labelled loops, inside the nine and three caps."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy title on the near-white blue slide is above 12:1, and the slate-blue legend text is around 7:1."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on this pale slide: the loop names 'R1 Call spiral' and 'B1 Staffing' are plain navy text with no chip shape behind them."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags are drawn; there are bold node names, two unframed loop captions and a legend, all set straight on the pale background."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags exist: only navy arrows, signs and plain text appear on this pale slide."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags present; the diagram's meaning is carried by '+' or '−', 'delay', and the R/B letters, not by any fill colour."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag repeats, as the slide has none; every arrow uses one navy stroke."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags on this slide; text sits directly on the pale blue-white background and not on chips."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each navy name sits at the node's arrow ends, such as 'Staffing pressure' above the right lobe's arrowhead, and the loop labels are placed inside their own lobes, so what each names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The slate legend says 'reinforcing loop', 'balancing loop', 'same direction' and 'opposite direction', plain words consistent with the 'Call spiral' and 'Staffing' loop labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars appear: the exhibit is two curved navy arrow lobes joined at 'Service backlog', with no bar-side category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "R1 and B1 are the only coined short forms, and the legend right beneath the diagram expands R and B; all node names are full phrases such as 'Hours on calls'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bold labels on the near-white slide are very high contrast, and the slate-blue legend still clears 4.5:1 comfortably."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
