@@ -57,8 +57,9 @@ import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
-import type { Track } from "./signals/signals.js"
+import type { ReportCrash, Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
+import { answerThrow } from "./throw-answer.js"
 import { startBackgroundJobs } from "./background-jobs.js"
 
 export type ApiOptions = {
@@ -87,6 +88,7 @@ export type ApiOptions = {
   readonly closing?: Closing
   readonly forwardSecret?: string
   readonly track?: Track
+  readonly crash?: ReportCrash
 }
 
 type ServedOptions = ApiOptions & {
@@ -97,6 +99,7 @@ type ServedOptions = ApiOptions & {
   readonly followers: DeckFollowers
   readonly screenshots: DeckScreenshots
   readonly track: Track
+  readonly crash: ReportCrash
 }
 
 type Context = {
@@ -462,32 +465,6 @@ export const routes: readonly Route[] = [
   ...accountRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
 ]
 
-function causedByInput(error: unknown): boolean {
-  if (error instanceof URIError) return true
-  const code = failureCode(error)
-  return code === "ERR_INVALID_URL" || /^22[0-9A-Z]{3}$/.test(code)
-}
-
-function failureCode(error: unknown): string {
-  if (typeof error !== "object" || error === null || !("code" in error)) return "none"
-  return typeof error.code === "string" ? error.code : "none"
-}
-
-function answerThrow({ req, res }: Context, name: string, error: unknown): void {
-  if (req.errored !== null) return
-  if (causedByInput(error) && !res.headersSent) {
-    sendJson(res, 400, { ok: false, refusal: "The request could not be read." })
-    return
-  }
-  const kind = error instanceof Error ? error.name : "unknown"
-  process.stderr.write(`api ${name} failed: ${kind} ${failureCode(error)}\n`)
-  if (res.headersSent) {
-    res.destroy()
-    return
-  }
-  sendJson(res, 500, { ok: false, refusal: "server" })
-}
-
 async function handle(context: Context): Promise<void> {
   const { req, res } = context
   let name = "request"
@@ -527,6 +504,7 @@ export function createApi(given: ApiOptions): Server {
     followers: new DeckFollowers(given.now ?? Date.now),
     screenshots: new DeckScreenshots(),
     track,
+    crash: given.crash ?? (() => undefined),
   }
   if (given.recordFontComparison !== undefined) servedFontMetrics(options.fonts, given.recordFontComparison)
   requireOrigin("publicOrigin", options.publicOrigin)

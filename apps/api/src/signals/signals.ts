@@ -1,4 +1,8 @@
 import { createHmac } from "node:crypto"
+import { inspect } from "node:util"
+import { crashProperties, type Crash } from "./crash.js"
+
+export type { Crash }
 
 const text = (value: unknown): value is string => typeof value === "string"
 const number = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value)
@@ -43,9 +47,11 @@ type Settings = {
   readonly secret?: string | undefined
 }
 
-type Signals = Track & { readonly drain: () => Promise<void> }
-const noSignals: Signals = Object.assign(() => undefined, { drain: async () => {} })
+export type ReportCrash = (crash: Crash) => void
+type Signals = Track & { readonly drain: () => Promise<void>; readonly crash: ReportCrash }
+const noSignals: Signals = Object.assign(() => undefined, { drain: async () => {}, crash: () => undefined })
 const sendBound = 2_000
+const apiDistinctId = "airdesign-api"
 
 export function accountId(secret: string, account: string): string {
   return createHmac("sha256", secret).update(account).digest("hex")
@@ -70,39 +76,61 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
   const internal = new Set((internalEmails ?? "").split(",").map((email) => email.trim().toLowerCase()))
   const pending = new Set<Promise<void>>()
 
-  const send = async (email: string, signal: Signal): Promise<void> => {
-    if (!permitted(signal)) return
+  const isInternal = (email: string) => internal.has(email.toLowerCase())
+
+  const send = async (event: string, body: object): Promise<void> => {
     try {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
         redirect: "error",
         signal: AbortSignal.timeout(sendBound),
-        body: JSON.stringify({
-          api_key: key,
-          event: signal.event,
-          distinct_id: accountId(secret, email),
-          ...(signal.timestamp === undefined ? {} : { timestamp: new Date(signal.timestamp).toISOString() }),
-          properties: {
-            ...signal.properties,
-            internal: internal.has(email.toLowerCase()),
-            $process_person_profile: false,
-            $geoip_disable: true,
-          },
-        }),
+        body: JSON.stringify({ api_key: key, event, ...body }),
       })
-      if (!response.ok) process.stderr.write(`signals ${signal.event} failed: HTTP ${response.status}\n`)
+      if (!response.ok) process.stderr.write(`signals ${event} failed: HTTP ${response.status}\n`)
       await response.body?.cancel()
     } catch {
-      process.stderr.write(`signals ${signal.event} could not reach PostHog\n`)
+      process.stderr.write(`signals ${event} could not reach PostHog\n`)
     }
   }
 
-  const track: Track = (email, signal) => {
-    const sending = send(email, signal)
+  const keep = (sending: Promise<void>) => {
     pending.add(sending)
     const forget = () => pending.delete(sending)
     void sending.then(forget, forget)
+  }
+
+  const track: Track = (email, signal) => {
+    if (!permitted(signal)) return
+    keep(
+      send(signal.event, {
+        distinct_id: accountId(secret, email),
+        ...(signal.timestamp === undefined ? {} : { timestamp: new Date(signal.timestamp).toISOString() }),
+        properties: {
+          ...signal.properties,
+          internal: isInternal(email),
+          $process_person_profile: false,
+          $geoip_disable: true,
+        },
+      }),
+    )
+  }
+
+  const crash: ReportCrash = (given) => {
+    const properties = crashProperties(given)
+    if (properties === undefined) return
+    const { email } = given
+    keep(
+      send("$exception", {
+        distinct_id: email === undefined ? apiDistinctId : accountId(secret, email),
+        properties: {
+          ...properties,
+          internal: email === undefined ? false : isInternal(email),
+          $process_person_profile: false,
+          $geoip_disable: true,
+        },
+      }),
+    )
   }
 
   async function drain(): Promise<void> {
@@ -115,5 +143,18 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
     clearTimeout(timer)
   }
 
-  return Object.assign(track, { drain })
+  return Object.assign(track, { drain, crash })
+}
+
+export function exitOnCrash(signals: Signals, exit: (code: number) => void = process.exit): (error: unknown) => void {
+  let exiting = false
+  return (error) => {
+    if (!exiting) process.stderr.write(`${inspect(error)}\n`)
+    if (error instanceof Error && error.stack !== undefined) {
+      signals.crash({ source: "api", type: error.name, stack: error.stack, handled: false })
+    }
+    if (exiting) return
+    exiting = true
+    void signals.drain().finally(() => exit(1))
+  }
 }
