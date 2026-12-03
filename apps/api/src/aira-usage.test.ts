@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto"
 
 import { airaRoutes, countryHeader } from "@airdesign/catalog"
+import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -83,7 +84,7 @@ describe("POST /aira/usage answers the week's usage without a model call", () =>
       {
         ok: true,
         account: { email: account.email },
-        usage: { used: 0, allowed: 2, resets: "2026-11-16T00:00:00.000Z" },
+        usage: { used: 0, allowed: allowance / nano, resets: "2026-11-16T00:00:00.000Z" },
         available: true,
       },
     ])
@@ -98,7 +99,7 @@ describe("POST /aira/usage answers the week's usage without a model call", () =>
       const answer = await usageOf(account.cookie, headers)
       expect([answer.status, answer.json]).toMatchObject([
         200,
-        { ok: true, available: false, usage: { used: 0, allowed: 2 } },
+        { ok: true, available: false, usage: { used: 0, allowed: allowance / nano } },
       ])
     }
   })
@@ -116,11 +117,15 @@ describe("POST /aira/usage answers the week's usage without a model call", () =>
       { [countryHeader]: "VN" },
     )
     const end = JSON.parse(turned.text.trim().split("\n").at(-1) ?? "{}") as { usage?: unknown }
-    expect(end.usage).toEqual({ used: turnCharge / nano, allowed: 2, resets: "2026-11-16T00:00:00.000Z" })
+    expect(end.usage).toEqual({
+      used: turnCharge / nano,
+      allowed: allowance / nano,
+      resets: "2026-11-16T00:00:00.000Z",
+    })
     expect((await usageOf(account.cookie)).json).toMatchObject({ usage: end.usage })
     clock = Date.UTC(2026, 10, 16, 1)
     expect((await usageOf(account.cookie)).json).toMatchObject({
-      usage: { used: 0, allowed: 2, resets: "2026-11-23T00:00:00.000Z" },
+      usage: { used: 0, allowed: allowance / nano, resets: "2026-11-23T00:00:00.000Z" },
     })
     const kept = await admin.query<{ spent: string }>("select spent from session.aira_ledger where email = $1", [
       account.email,
@@ -133,7 +138,7 @@ describe("POST /aira/usage answers the week's usage without a model call", () =>
     const account = await signIn()
     expect((await usageOf(account.cookie, {}, off)).json).toMatchObject({
       ok: true,
-      usage: { used: 0, allowed: 2, resets: "2026-11-16T00:00:00.000Z" },
+      usage: { used: 0, allowed: allowance / nano, resets: "2026-11-16T00:00:00.000Z" },
     })
   })
 
