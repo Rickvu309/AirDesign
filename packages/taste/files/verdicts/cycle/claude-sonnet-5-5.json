@@ -1,7 +1,7 @@
 {
   "block": "cycle",
   "definition": "sha256:df552b91604f9405f3f357b034c36546673c4f59e3bf15fc4ba526f3417fa3c0",
-  "checklist": "sha256:f5308b054c0dde5019476fec6aaf70840d07883549582a3e89c868aba04e84dd",
+  "checklist": "sha256:5ce5d0dc0a14e70bf545942ad51d153758620179950097b004873f948816bf33",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

@@ -4,5 +4,6 @@
   "part.arrow.weight.default": "{stroke.regular}",
   "part.arrow.weight.emphasised": "{stroke.heavy}",
   "part.arrow.weight.muted": "{stroke.thin}",
-  "part.arrow.axis-head.size": "{part.axis.arrow}"
+  "part.arrow.axis-head.size": "{part.axis.arrow}",
+  "part.arrow.axis-corner.stem": "{part.axis.weight}"
 }

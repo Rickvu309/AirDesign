@@ -29,18 +29,7 @@ export const listItem = definePart({
     },
     spaceAfter: { regular: "{part.list-item.spaceAfter}", compact: 0 },
   },
-  build: (
-    { size, marker, spacing, presentation, startAt, lastWords, ...words },
-    { looks, spaceAfter },
-    _content,
-    kit,
-  ) => {
-    if (
-      presentation === "plain" &&
-      lastWords === "apart" &&
-      (size === "regular" || size === "small" || size === "caption")
-    )
-      return kit.part("label", { ...words, size: size === "small" ? "body2" : size })
+  build: ({ size, marker, spacing, presentation, startAt, lastWords, ...words }, { looks, spaceAfter }) => {
     const counted = marker === "number" && startAt > 1 ? { startAt } : {}
     return textLayer(words, {
       ...looks[size],

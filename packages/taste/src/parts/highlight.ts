@@ -1,7 +1,9 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
+import { nodeWords } from "./node.js"
 import { solidPoint } from "./point.js"
 import { textLayer } from "./text-layer.js"
+import { nodeDetailText } from "./value-label.js"
 
 export const highlight = definePart({
   name: "highlight",
@@ -22,7 +24,11 @@ export const highlight = definePart({
   },
   variants: emphases,
   settings: {
-    signalSize: "{part.highlight.signalSize}",
+    signal: {
+      size: "{part.highlight.signalSize}",
+      paint: { color: { var: "negative" } },
+      edge: { weight: "{part.highlight.point.edge}", color: "background" },
+    },
     point: {
       size: "{part.highlight.point.size}",
       paint: { color: { var: "accent1" } },
@@ -35,33 +41,28 @@ export const highlight = definePart({
     finding: { regular: "body2", small: "caption" },
     nodeTint: "{part.highlight.nodeTint}",
     nodeWeight: "{part.highlight.nodeWeight}",
+    nodeInset: "{part.highlight.nodeInset}",
     codeLine: "accent1",
   },
   build: (
     { name, look, round, task, taskId, duration, text, size, treatment },
-    { fill, ring, weight, radius, signalSize, nodeTint, nodeWeight, finding, point, codeLine },
+    { fill, ring, weight, radius, signal, nodeTint, nodeWeight, nodeInset, finding, point, codeLine },
     children,
-    kit,
   ) => {
     if (treatment === "point") return solidPoint(name, point)
     if (look === "code-line")
       return { type: "frame", name, props: { fills: [{ kind: "solid", color: { var: codeLine } }] }, children }
-    if (look === "signal")
-      return kit.part(
-        "point",
-        { name, tone: "negative" },
-        { box: { x: 0, y: 0, w: signalSize, h: signalSize, rotation: 0, flipH: false, flipV: false } },
-      )
+    if (look === "signal") return solidPoint(name, signal)
     if (look === "critical-task") {
-      const node = kit.part("node", {
-        name,
-        text: task,
-        context: taskId,
-        does: duration,
-        detail: "duration",
-        size: "detail",
-        inset: "compact",
-      })
+      const node = nodeDetailText(
+        {
+          name,
+          text:
+            taskId === "" && duration === "" ? task : nodeWords({ text: task, context: taskId, detail: [duration] }),
+          emphasis: "default",
+        },
+        nodeInset,
+      )
       return {
         ...node,
         props: {

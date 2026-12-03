@@ -15,7 +15,6 @@ export function panelLayer(
   { name, title, emphasis, density }: { name: string; title: string; emphasis: Emphasis; density: Density },
   { inset, gap, radius, weight }: PanelLook,
   content: readonly Child[],
-  titled?: Child,
 ): TemplateNode {
   return {
     type: "frame",
@@ -41,11 +40,10 @@ export function panelLayer(
       ...(title.trim() === ""
         ? []
         : [
-            titled ??
-              textLayer(
-                { name: `${name} title`, text: title, emphasis: emphasis === "muted" ? "muted" : "default" },
-                { style: density === "regular" ? "body2" : "caption", bold: true },
-              ),
+            textLayer(
+              { name: `${name} title`, text: title, emphasis: emphasis === "muted" ? "muted" : "default" },
+              { style: density === "regular" ? "body2" : "caption", bold: true },
+            ),
           ]),
       ...content,
     ],

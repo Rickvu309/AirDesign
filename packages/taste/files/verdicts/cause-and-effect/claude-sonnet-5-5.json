@@ -1,7 +1,7 @@
 {
   "block": "cause-and-effect",
   "definition": "sha256:48ddfd07bc887aa1144fced6f2f2e41acb8a586b536e8c9d8af22028c1c1c1d3",
-  "checklist": "sha256:88ed58ca4de2d64a9e9fa385a279b460364ce4a4551955d1af91d9067456d957",
+  "checklist": "sha256:b20c7ca4f2a07e78e9e100637db21a0172a9d0831dc8877a438e6b9599474a78",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

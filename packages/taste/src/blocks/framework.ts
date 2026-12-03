@@ -33,8 +33,8 @@ function box(
 ): Child {
   const points = pointsOf(element)
   return kit.part(
-    "tile",
-    { name: `Element: ${key}`, title: element.name.trim() },
+    "titled-box",
+    { name: `Element: ${key}`, title: element.name.trim(), size: "small" },
     {
       sizing: { w: "fill", h: "fill" },
       cell,

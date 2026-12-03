@@ -1,3 +1,4 @@
 {
-  "part.code-mark.size": "{size.24}"
+  "part.code-mark.size": "{size.24}",
+  "part.code-mark.lineSize": "{part.code-snippet.size}"
 }

@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, emphasis, emphases, filled, keysOf, list, text, whole } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
+import type { LayoutFrame } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import type { stepStates } from "./status-mark.js"
 
@@ -12,7 +12,7 @@ const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 export const stepIndicator = definePart({
   name: "step-indicator",
   group: "wayfinding",
-  tier: "simple",
+  tier: "compound",
   props: {
     name: text("Steps"),
     steps: whole(4, 9),
@@ -33,7 +33,7 @@ export const stepIndicator = definePart({
     space: "{part.step-indicator.space}",
     stages: { done: "Done", current: "In progress", later: "Not started" },
   },
-  build: ({ name, steps, at, form, noun, labels, emphasis }, { gap, space, stages }, _content, kit) => {
+  build: ({ name, steps, at, form, noun, labels, emphasis }, { gap, space, stages }, kit) => {
     if (steps < 2) throw new BlockPropertyError("steps", "step-indicator: steps must be 2 or more")
     if (at > steps) throw new BlockPropertyError("at", `step-indicator: at must be a step from 1 to ${String(steps)}`)
     if (labels.length > 0 && labels.length !== steps)
@@ -88,7 +88,7 @@ export const stepIndicator = definePart({
         treatment: step < at ? "complete-step" : "pending-step",
       })
     const keys = keysOf(labels)
-    const column = (label: string, index: number): TemplateNode => {
+    const column = (label: string, index: number): LayoutFrame => {
       const step = index + 1
       const stage = stageOf(step)
       const key = keys[index]!

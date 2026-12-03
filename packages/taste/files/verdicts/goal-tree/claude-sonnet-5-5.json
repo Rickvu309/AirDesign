@@ -1,7 +1,7 @@
 {
   "block": "goal-tree",
   "definition": "sha256:75610edfa1bca51020d2cbd4617604539f0c900efc4c7fb496b59fe9be61749f",
-  "checklist": "sha256:b60ee816354f35b4404fb3bb7be7ae66743c11c2526bcdc82595c1075a1fceb5",
+  "checklist": "sha256:b17f17e73720bbdf2e2bb61834be75b15a85613a389fafa80e4126952ced6c99",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

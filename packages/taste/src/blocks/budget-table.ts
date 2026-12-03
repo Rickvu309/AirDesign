@@ -218,7 +218,6 @@ function budgetFrame({ rows }: BudgetProps, kit: Kit): LayoutFrame {
         body: [...entries.map(({ cells }) => cells), cellsOf(totalName, total, true)],
         rowNames: [...entries.map(({ name }) => name), totalName],
         total: true,
-        headingRule: "rule",
         grid,
         heading: (at) => entries[at]?.heading === true,
       }),

@@ -7,6 +7,12 @@ const ports = { thirds: fixedFacts.thirdsInWhole }
 
 export const messageKinds = ["call", "signal", "reply"] as const
 
+function axisCorner(halfStem: number) {
+  const inner = String(1 / 2 - halfStem)
+  const outer = String(1 / 2 + halfStem)
+  return `M${inner} 0 L${outer} 0 L${outer} ${inner} L1 ${inner} L1 ${outer} L${inner} ${outer} Z`
+}
+
 export const arrow = definePart({
   name: "arrow",
   group: "connector",
@@ -17,12 +23,11 @@ export const arrow = definePart({
     to: text(""),
     direction: choice(directions, "right"),
     emphasis,
-    treatment: choice(["connector", "axis-head"], "connector"),
+    treatment: choice(["connector", "axis-head", "axis-corner"], "connector"),
     heads: choice(["none", "one", "both"], "one"),
     label: text(""),
     ends: choice(lineEnds, "touch"),
-    route: choice(["elbow", "straight", "curve"], "elbow"),
-    labelPosition: choice(["middle", "near-head"], "middle"),
+    route: choice(["elbow", "straight"], "elbow"),
     departure: choice(landings, "middle"),
     landing: choice(landings, "middle"),
     message: choice(["", ...messageKinds], ""),
@@ -33,7 +38,11 @@ export const arrow = definePart({
     axisHead: {
       size: "{part.arrow.axis-head.size}",
       color: { var: "text2" },
-      path: { up: "M0 1 L0.5 0 L1 1 Z", right: "M0 0 L1 0.5 L0 1 Z" },
+      stem: "{part.arrow.axis-corner.stem}",
+      path: {
+        up: "M0 1 L0.5 0 L1 1 Z",
+        right: "M0 0 L1 0.5 L0 1 Z",
+      },
     },
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
     weights: {
@@ -47,25 +56,30 @@ export const arrow = definePart({
     landing: { "first-third": 1 / ports.thirds, "last-third": 2 / ports.thirds },
   },
   build: (
-    { message, external, route, heads, labelPosition, treatment, ...props },
+    { message, external, route, heads, treatment, ...props },
     { axisHead, stemWeight, ...look },
     _content,
     kit,
   ) => {
-    if (treatment === "axis-head") {
-      const { size, path, color } = axisHead
+    if (treatment !== "connector") {
+      const { size, path, color, stem } = axisHead
+      const d =
+        treatment === "axis-corner"
+          ? axisCorner(kit.number(stem) / kit.number(size) / 2)
+          : props.direction === "up"
+            ? path.up
+            : path.right
       return {
         type: "shape",
         name: props.name,
         props: {
-          geometry: { kind: "path", d: props.direction === "up" ? path.up : path.right },
+          geometry: { kind: "path", d },
           box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
           sizing: { w: "fixed", h: "fixed" },
           fills: [{ kind: "solid", color }],
         },
       }
     }
-    if (route === "curve") return kit.part("cycle-arc", { ...props, labelPosition })
     return lineLayer(
       { ...props, heads: heads === "both" ? "both" : "one" },
       {

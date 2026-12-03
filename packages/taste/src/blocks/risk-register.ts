@@ -83,10 +83,9 @@ function registerFrame(risks: readonly (Risk & { readonly level: string })[], ki
         holder(ratingHead, "body", [
           risk.level === ""
             ? kit.part("cell", { name: "Words", text: notRated, emphasis: "muted" })
-            : kit.part("status-mark", {
+            : kit.part("tag", {
                 name: "Level",
-                treatment: "rating",
-                label: risk.level,
+                text: risk.level,
                 emphasis: ratings[risk.level],
               }),
         ]),

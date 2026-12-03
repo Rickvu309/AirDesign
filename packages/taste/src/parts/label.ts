@@ -1,38 +1,8 @@
 import { choice, emphasis, emphases, level, text } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
 import { beside, sides } from "./beside.js"
 import { cellRoles, cellText, cellWeights } from "./cell.js"
 import { definePart } from "./define-part.js"
-import { aligns, textBeside, textLayer } from "./text-layer.js"
-
-export function byline(name: string, person: string, role: string): TemplateNode {
-  const lines = [person.trim(), role.trim()].filter((line) => line !== "")
-  const chars = lines.join("\n")
-  const first = lines[0] ?? ""
-  return {
-    type: "shape",
-    name,
-    props: {
-      geometry: { kind: "rect" },
-      sizing: { w: "fill", h: "hug" },
-      text: {
-        chars,
-        spans:
-          person.trim() === ""
-            ? [{ end: chars.length, color: { var: "text2" } }]
-            : [
-                { end: first.length, bold: true, color: { var: "text" } },
-                ...(lines.length > 1 ? [{ end: chars.length, color: { var: "text2" } } as const] : []),
-              ],
-        paras: lines.map(() => ({})),
-        style: "body2",
-        resize: "height",
-        alignV: "top",
-        wrap: "words",
-      },
-    },
-  }
-}
+import { aligns, byline, textBeside, textLayer } from "./text-layer.js"
 
 export const label = definePart({
   name: "label",
