@@ -55,6 +55,7 @@ export type ItemOrder = {
 }
 export type Card = {
   readonly itemOrder?: ItemOrder
+  readonly labelContext?: { readonly text: string; readonly source: Rule["source"] }
   readonly name: string
   readonly kind: "block" | "part"
   readonly variants?: readonly string[]
@@ -75,6 +76,7 @@ export type Sheet = {
   readonly checklist: string
   readonly rules: readonly Check[]
   readonly itemOrder?: Pick<ItemOrder, "kind" | "reason">
+  readonly labelContext?: string
   readonly props: unknown
   readonly companion?: Companion
 }
@@ -120,6 +122,19 @@ export function parseCard(name: string, raw: unknown, register: ReadonlyMap<stri
     throw new CardError(
       `${name} itemOrder: give a kind from ${itemOrders.join(", ")}, a reason and a read source with its section`,
     )
+  const labelContext = card.labelContext
+  if (
+    labelContext !== undefined &&
+    !(
+      card.kind === "block" &&
+      typeof labelContext?.text === "string" &&
+      labelContext.text.trim() !== "" &&
+      readable.includes(register.get(labelContext.source?.id ?? "")?.read ?? "") &&
+      typeof labelContext.source?.section === "string" &&
+      labelContext.source.section.trim() !== ""
+    )
+  )
+    throw new CardError(`${name} labelContext: give block label text and a read source with its section`)
   between(`${name} references`, card.references, 3, 5)
   for (const rule of between(`${name} rules`, card.rules, 5, 10) as readonly Partial<Rule>[]) {
     const source = register.get(rule.source?.id ?? "")
@@ -335,7 +350,9 @@ export function sheetOf(
 ): Sheet {
   const rules = checklistOf(name, all, variant)
   const companion = companionOf(name)
-  const itemOrder = all.get(name)?.itemOrder
+  const card = all.get(name)
+  const itemOrder = card?.itemOrder
+  const labelContext = card?.labelContext?.text
   return {
     block: name,
     format: format.name,
@@ -346,6 +363,7 @@ export function sheetOf(
     checklist: askedChecklist(rules),
     rules,
     ...(itemOrder === undefined ? {} : { itemOrder: { kind: itemOrder.kind, reason: itemOrder.reason } }),
+    ...(labelContext === undefined ? {} : { labelContext }),
     props: addressed(sampleOf(name, variant)),
     ...(companion === undefined ? {} : { companion }),
   }

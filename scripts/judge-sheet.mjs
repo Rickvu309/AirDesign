@@ -75,7 +75,12 @@ ${requests
         if (!byRule.has(rule.id)) byRule.set(rule.id, { rule, images: [] })
         byRule.get(rule.id).images.push(imageOf(sheet, style))
       }
-    return `## Rules for ${sheetName(sheet)}\n\n${sheet.itemOrder === undefined ? "" : `List markers on ${sheet.block} are ${sheet.itemOrder.kind}: ${sheet.itemOrder.reason}\n\n`}| Rule id | Question | Answer for these images |\n|---|---|---|\n${[
+    const markers =
+      sheet.itemOrder === undefined
+        ? ""
+        : `List markers on ${sheet.block} are ${sheet.itemOrder.kind}: ${sheet.itemOrder.reason}\n\n`
+    const labels = sheet.labelContext === undefined ? "" : `${sheet.labelContext}\n\n`
+    return `## Rules for ${sheetName(sheet)}\n\n${markers}${labels}| Rule id | Question | Answer for these images |\n|---|---|---|\n${[
       ...byRule.values(),
     ]
       .map(
