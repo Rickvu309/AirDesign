@@ -1,0 +1,96 @@
+.aira-stamp {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  padding: 2px 2px 1px;
+  border: 1.5px solid var(--primary-strong);
+  border-radius: 3px;
+  background: var(--background);
+  color: var(--primary-strong);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  rotate: -8deg;
+  pointer-events: none;
+}
+
+.aira-look-flash {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aira-look-flash {
+    animation: aira-look-flash 260ms ease-out;
+  }
+
+  [data-stamp-landed] .aira-stamp {
+    animation: aira-stamp 170ms cubic-bezier(0.23, 1, 0.32, 1) 220ms both;
+  }
+
+  [data-stamp-landed] {
+    animation: aira-nudge 160ms cubic-bezier(0.23, 1, 0.32, 1) 370ms;
+  }
+
+  [data-dealt] .aira-deal-card {
+    animation: aira-deal 380ms cubic-bezier(0.32, 0.72, 0, 1) var(--deal-delay) both;
+  }
+
+  [data-dealt] .aira-deal-line {
+    animation: aira-deal-line 260ms cubic-bezier(0.23, 1, 0.32, 1) var(--deal-line) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aira-look-flash {
+    animation: aira-look-flash 260ms ease-out;
+  }
+
+  [data-stamp-landed] .aira-stamp {
+    animation: aira-receipt-fade 150ms ease 220ms both;
+  }
+
+  [data-dealt] :is(.aira-deal-card, .aira-deal-line) {
+    animation: aira-receipt-fade 150ms ease both;
+  }
+}
+
+@keyframes aira-look-flash {
+  from {
+    opacity: 0.95;
+  }
+}
+
+@keyframes aira-stamp {
+  from {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+
+@keyframes aira-nudge {
+  40% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes aira-deal {
+  from {
+    opacity: 0;
+    transform: translate(var(--deal-x), var(--deal-y)) rotate(var(--deal-tilt)) scale(0.9);
+  }
+}
+
+@keyframes aira-deal-line {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(6px);
+  }
+}
+
+@keyframes aira-receipt-fade {
+  from {
+    opacity: 0;
+  }
+}

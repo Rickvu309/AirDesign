@@ -1,33 +1,25 @@
 import { undoStaysNote } from "@airdesign/catalog"
 import { agentRunsCopy } from "@/copy/agent-runs-copy"
 import { cn } from "@/lib/class-names"
-import { servedFontAlias } from "@airdesign/fonts"
-import { fontsFor } from "@airdesign/render"
-import { useEffect, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { PopoverContent } from "@/components/ui/popover"
-import {
-  ChainOfThought,
-  ChainOfThoughtContent,
-  ChainOfThoughtHeader,
-  ChainOfThoughtLine,
-  ChainOfThoughtStep,
-  type StepStatus,
-} from "@/components/ai-elements/chain-of-thought"
+import type { StepStatus } from "@/components/ai-elements/chain-of-thought"
+import { StepReason, StepsRow } from "@/aira/aira-steps-row"
 import { Message, MessageResponse } from "@/components/ai-elements/message"
 import { airaFontIssue, airaFontRequest, airaCopy, airaLimitBodyOn } from "@/copy/aira-copy"
 import { productCopy, usageResetsOn } from "@/copy/product-copy"
 import { usageCopy } from "@/copy/usage-copy"
+import { PopoverContent } from "@/components/ui/popover"
+import type { WeekUsage } from "@/aira/aira-wire"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import type { AiraEnd, AiraExchange, ToolState } from "@/aira/aira-loop"
+import type { AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
 import { AiraReviewLine } from "@/aira/aira-review-line"
 import { AiraQuestionCard } from "@/aira/aira-question"
 import { AiraOutline, AiraRunSummary, type RunSlides } from "@/aira/aira-run-views"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
 import { fontRefusal, refusedLast, remainingSteps, replyPieces, segments, type ReplyPiece } from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
-import type { WeekUsage } from "@/aira/aira-wire"
 import { settingsPaths } from "@/account/settings-paths"
 import { Asked } from "@/aira/aira-asked"
 import { resumableRun } from "@/aira/aira-resume"
@@ -43,97 +35,27 @@ const statusOf: Readonly<Record<ToolState, StepStatus | undefined>> = {
   stopped: "stopped",
 }
 
-const reasonFonts = [
-  { script: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, font: "Noto Sans JP" },
-  { script: /\p{Script=Arabic}/u, font: "Noto Sans Arabic" },
-] as const
-
-function StepReason({ text, className }: { readonly text: string; readonly className?: string }) {
-  const names = reasonFonts.filter(({ script }) => script.test(text)).map(({ font }) => font)
-  useEffect(() => {
-    const loader = fontsFor(document)
-    for (const name of names) void loader?.load(name)
-  }, [text])
-  const fontFamily =
-    names.length === 0
-      ? undefined
-      : ['"Inter Variable"', ...names.map((name) => `"${servedFontAlias(name)}"`), "sans-serif"].join(", ")
-  return (
-    <p
-      data-step-reason
-      className={cn("text-xs leading-[1.5] [overflow-wrap:anywhere] text-muted-foreground", className ?? "pl-4.5")}
-      style={{ fontFamily }}
-    >
-      {text}
-    </p>
-  )
-}
-
-function StepsRow({
-  row,
-  activeTool,
-}: {
-  row: Extract<ReplyPiece, { kind: "steps" }>
-  activeTool: string | undefined
-}) {
-  return (
-    <div className="flex flex-col">
-      <StepsLine row={row} activeTool={activeTool} />
-      {row.reasons.map((reason) => (
-        <StepReason key={reason} text={reason} />
-      ))}
-    </div>
-  )
-}
-
-function StepsLine({
-  row,
-  activeTool,
-}: {
-  row: Extract<ReplyPiece, { kind: "steps" }>
-  activeTool: string | undefined
-}) {
-  if (row.lines.length === 1) {
-    const queued = row.state === "working" && row.lines[0]?.id !== activeTool
-    return (
-      <ChainOfThoughtLine
-        data-tool-state={queued ? "queued" : row.state}
-        status={queued ? "queued" : statusOf[row.state]}
-      >
-        {row.title}
-      </ChainOfThoughtLine>
-    )
-  }
-  return (
-    <ChainOfThought
-      className="motion-safe:starting:opacity-0 motion-safe:[transition:opacity_var(--ease-micro)]"
-      data-tool-state={row.state}
-    >
-      <ChainOfThoughtHeader status={statusOf[row.state]}>{row.title}</ChainOfThoughtHeader>
-      <ChainOfThoughtContent>
-        {row.lines.map((line) => (
-          <ChainOfThoughtStep key={line.id} data-tool-state={line.state} status={statusOf[line.state]}>
-            {line.text}
-          </ChainOfThoughtStep>
-        ))}
-      </ChainOfThoughtContent>
-    </ChainOfThought>
-  )
-}
-
 function PieceView({
   piece,
   activeTool,
+  inking,
+  nib,
   onAnswer,
 }: {
   piece: ReplyPiece
   activeTool: string | undefined
+  inking: boolean
+  nib: boolean
   onAnswer: ((id: string, text: string) => void) | undefined
 }) {
   if (piece.kind === "question") return <AiraQuestionCard step={piece} onAnswer={onAnswer} />
   if (piece.kind === "steps") return <StepsRow row={piece} activeTool={activeTool} />
   if (piece.kind === "review") return <AiraReviewLine piece={piece} status={statusOf[piece.state]} />
-  return <MessageResponse>{piece.text}</MessageResponse>
+  return (
+    <MessageResponse inking={inking} nib={nib}>
+      {piece.text}
+    </MessageResponse>
+  )
 }
 
 function UndoLink({ onUndo }: { onUndo: (() => void) | undefined }) {
@@ -399,6 +321,8 @@ function endingOf(
   onNewChat: (() => void) | undefined,
   continuation: ReactNode,
   slides: RunSlides | undefined,
+  reply: string | undefined,
+  dealt: boolean,
 ): ReactNode | null {
   const undoable = exchange.runs.length > 0
   const undoOffer = undoable ? onUndo : undefined
@@ -408,7 +332,14 @@ function endingOf(
     return (
       <>
         {continuation ?? cardOf(exchange, resets, undefined, onRetry, onNewChat)}
-        <AiraRunSummary run={exchange.run} stopped={exchange.end === "stopped"} slides={slides} changed={exchange.runs}>
+        <AiraRunSummary
+          run={exchange.run}
+          stopped={exchange.end === "stopped"}
+          slides={slides}
+          changed={exchange.runs}
+          reply={reply}
+          dealt={dealt}
+        >
           {note}
           {continuation === null && undoable ? <UndoLink onUndo={undoOffer} /> : null}
         </AiraRunSummary>
@@ -439,6 +370,11 @@ function endingOf(
   return null
 }
 
+function closingText(steps: readonly AiraStep[]): number {
+  const before = steps.findLastIndex((step) => step.kind !== "text")
+  return steps.length - before - 1
+}
+
 export function retryable(exchange: AiraExchange): boolean {
   return (
     exchange.end === "failed" ||
@@ -460,7 +396,9 @@ export function ExchangeView({
   onResume,
   runSlides,
   onExpandOutline,
+  dealt = false,
 }: {
+  dealt?: boolean
   exchange: AiraExchange
   resets: string | undefined
   runSlides?: RunSlides | undefined
@@ -476,7 +414,17 @@ export function ExchangeView({
 }) {
   const resume = onResume === undefined ? undefined : resumableRun(exchange)
   const separate = resume === undefined ? fontRefusal(exchange) : undefined
-  const steps = remainingSteps(exchange.steps).filter((step) => step !== separate)
+  const shown = remainingSteps(exchange.steps).filter((step) => step !== separate)
+  const receipt = exchange.run !== undefined && exchange.end !== "working" && exchange.end !== "undone"
+  const closing = receipt ? closingText(shown) : 0
+  const steps = shown.slice(0, shown.length - closing)
+  const reply =
+    closing === 0
+      ? undefined
+      : shown
+          .slice(-closing)
+          .map((step) => (step.kind === "text" ? step.text : ""))
+          .join("\n\n")
   const parts = segments({ ...exchange, steps })
   const ending = endingOf(
     exchange,
@@ -492,6 +440,8 @@ export function ExchangeView({
       />
     ),
     runSlides,
+    reply,
+    dealt,
   )
   const last = exchange.steps.at(-1)
   const waiting = last?.kind === "question" && last.answer === undefined
@@ -516,8 +466,20 @@ export function ExchangeView({
             {index === outlineAt && exchange.run !== undefined && exchange.unplanned !== true ? (
               <AiraOutline run={exchange.run} onExpand={onExpandOutline} />
             ) : null}
-            {replyPieces(part.steps).map((piece, at) => (
-              <PieceView key={at} piece={piece} activeTool={activeTool} onAnswer={onAnswer} />
+            {replyPieces(part.steps).map((piece, at, pieces) => (
+              <PieceView
+                key={at}
+                piece={piece}
+                activeTool={activeTool}
+                inking={exchange.end === "working"}
+                nib={
+                  exchange.end === "working" &&
+                  phase === "writing" &&
+                  index === parts.length - 1 &&
+                  at === pieces.length - 1
+                }
+                onAnswer={onAnswer}
+              />
             ))}
             {index === parts.length - 1 ? ending : null}
           </Message>

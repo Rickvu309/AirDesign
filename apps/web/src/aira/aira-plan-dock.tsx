@@ -39,7 +39,7 @@ export function AiraPlanDock({
       <RunThumbnails
         slides={slides}
         current={run.rows[current]?.slide}
-        items={run.rows.flatMap(({ slide, state }) => (slide === undefined ? [] : [{ slide, state }]))}
+        items={run.rows.flatMap(({ slide, state, looked }) => (slide === undefined ? [] : [{ slide, state, looked }]))}
       />
       {onNotify === undefined ? null : (
         <div className="border-t border-line px-2 py-1">

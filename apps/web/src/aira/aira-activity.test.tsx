@@ -57,7 +57,7 @@ describe("Aira's reply activity", () => {
 })
 
 describe("step motion", () => {
-  it("moves only the step that is executing while later steps wait", () => {
+  it("shows only the step that is executing while later steps wait", () => {
     const first = { kind: "tool", id: "first", name: "airdesign_execute", state: "working" } satisfies AiraStep
     const second = { ...first, id: "second" }
     const markup = renderToStaticMarkup(
@@ -69,6 +69,28 @@ describe("step motion", () => {
         activeTool={first.id}
       />,
     )
-    expect(marks(markup)).toEqual(["progress", "queued"])
+    expect(marks(markup)).toEqual(["progress"])
+  })
+})
+
+describe("a dropped reply", () => {
+  const dropped = { type: "reply-dropped", steps: [] } as const
+
+  it("says Aira is reconnecting while the automatic retry waits", () => {
+    const waiting = airaActivityAfter({ phase: "writing" }, dropped)
+    expect(waiting).toEqual({ phase: "reconnecting" })
+    const markup = view(exchange([], "working"), waiting?.phase)
+    expect(markup).toContain(airaCopy.reconnecting)
+    expect(markup).toContain("data-aira-plug")
+  })
+
+  it("clears the reconnecting line as soon as the call answers again", () => {
+    const waiting = airaActivityAfter({ phase: "writing" }, dropped)
+    expect(airaActivityAfter(waiting, { type: "text", text: "Back." })).toEqual({ phase: "writing" })
+    expect(airaActivityAfter(waiting, { type: "tool", id: "t1", name: "airdesign_execute" })).toEqual({
+      phase: "waiting",
+    })
+    expect(airaActivityAfter(waiting, { type: "end", end: "connection-lost" })).toBeUndefined()
+    expect(view(exchange([], "working"), "writing")).not.toContain(airaCopy.reconnecting)
   })
 })

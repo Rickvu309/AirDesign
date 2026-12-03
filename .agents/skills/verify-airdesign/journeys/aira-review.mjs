@@ -144,6 +144,7 @@ export default async function drive(kit) {
   await expect(log.getByText(fault, { exact: false })).toHaveCount(0)
   await capture("review-finding")
   repair.resolve()
+  await log.locator("[data-aira-summary]").getByRole("button", { name: airaCopy.showReply }).click()
   await expect(log.getByText(finished, { exact: true })).toBeVisible()
   await expect(side.locator('[data-plan-state="done"]')).toHaveCount(2)
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)

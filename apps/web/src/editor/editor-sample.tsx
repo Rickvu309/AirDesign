@@ -22,11 +22,12 @@ const loadUsage = usageReader(usage)
 
 const toolOf = (op: AgentOp) => projectTools(catalog).find((tool) => tool.op === op)?.name ?? op
 
-const step = (op: AgentOp, at: number, state: "working" | "done"): AiraStep => ({
+const step = (op: AgentOp, at: number, state: "working" | "done", summary?: string): AiraStep => ({
   kind: "tool",
   id: `sample-${String(at)}`,
   name: toolOf(op),
   state,
+  ...(summary === undefined ? {} : { summary }),
 })
 
 const said: AiraStep = { kind: "text", text: "Seven slides from your notes, numbers first, then the three levers." }
@@ -167,10 +168,62 @@ const targeted = (steps: readonly AiraStep[], end: "working" | "done" = "working
   exchanges: [{ asked: selected, target, steps, end, runs: end === "done" ? ["sample-run"] : [] }],
 })
 
+const builtSteps = [
+  "Read a design guide",
+  "Set the annual review style",
+  "Build the strategy slide",
+  "Build the results slide",
+  "Fix a lone word on the results slide",
+  "Build the segments slide",
+]
+const closing =
+  "The deck leads with the numbers, then the three levers. I left the product slide out because your notes did not include adoption by product."
+
 export const airaSamples = {
+  thinking: {
+    chat: chatOf({ steps: [], end: "working", runs: [] }),
+    activity: { phase: "waiting" },
+  },
+  streaming: {
+    chat: chatOf({
+      steps: [
+        {
+          kind: "text",
+          text: "Seven slides from your notes, numbers first. I’ll build each one, look at it, and fix what I find before",
+        },
+      ],
+      end: "working",
+      runs: [],
+    }),
+    activity: { phase: "writing" },
+  },
+  steps: {
+    chat: chatOf({
+      steps: [
+        said,
+        ...builtSteps.map((summary, at) => step("execute", at + 2, "done", summary)),
+        step("execute", 9, "working", "Build the product slide"),
+      ],
+      end: "working",
+      run: progressRun,
+      runs: ["sample-run"],
+    }),
+    activity: { phase: "tool", tool: "sample-9" },
+  },
+  reconnecting: {
+    chat: chatOf({ steps: [said], end: "working", run: progressRun, runs: ["sample-run"] }),
+    activity: { phase: "reconnecting" },
+  },
   outline: { chat: chatOf({ steps: [], end: "working", run: outlineRun, runs: [] }) },
   progress: { chat: chatOf({ steps: [], end: "working", run: progressRun, runs: ["sample-run"] }) },
-  summary: { chat: chatOf({ steps: [], end: "done", run: summaryRun, runs: ["sample-run"] }) },
+  summary: {
+    chat: chatOf({
+      steps: [said, step("execute", 2, "done", "Build the strategy slide"), { kind: "text", text: closing }],
+      end: "done",
+      run: summaryRun,
+      runs: ["sample-run"],
+    }),
+  },
   working: {
     chat: chatOf({
       steps: [said, step("execute", 2, "working")],

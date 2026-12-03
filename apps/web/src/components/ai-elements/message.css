@@ -130,3 +130,52 @@
   border: 0;
   border-top: 1px solid var(--line);
 }
+
+.message-response .ink-word {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.message-response .ink-nib {
+  display: inline-block;
+  width: 6px;
+  height: 0.95em;
+  margin-left: 2px;
+  border-radius: 1px;
+  background: var(--primary);
+  vertical-align: -0.12em;
+  animation: ink-nib 500ms ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .message-response .ink-word {
+    animation: ink-in 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-response .ink-word {
+    animation: ink-fade 180ms ease both;
+  }
+}
+
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(2px);
+  }
+}
+
+@keyframes ink-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ink-nib {
+  to {
+    opacity: 0.25;
+  }
+}

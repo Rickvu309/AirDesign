@@ -1,7 +1,7 @@
 import { catalog, projectTools } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
 import type { AiraStep, ToolState } from "@/aira/aira-loop"
-import { replyPieces, stepLine } from "@/aira/aira-steps"
+import { refusedLast, remainingSteps, replyPieces, stepLine } from "@/aira/aira-steps"
 import { airaRefusalWords } from "@/copy/aira-copy"
 
 function tool(name: string, state: ToolState, id = name): AiraStep {
@@ -71,7 +71,7 @@ describe("stepLine", () => {
 })
 
 describe("replyPieces", () => {
-  it("keeps text where it streamed and turns each run of tool calls into one row", () => {
+  it("keeps text where it streamed and folds each run of tool calls into one row", () => {
     const pieces = replyPieces([
       { kind: "text", text: "I will change the title." },
       tool("airdesign_execute", "done"),
@@ -81,39 +81,14 @@ describe("replyPieces", () => {
       { kind: "text", text: "I will change the title." },
       {
         kind: "steps",
-        title: "Worked on slides",
-        state: "done",
-        lines: [{ id: "airdesign_execute", text: "Worked on slides", state: "done" }],
-        reasons: [],
+        finished: [{ id: "airdesign_execute", text: "Worked on slides", state: "done" }],
+        failed: [],
       },
       { kind: "text", text: "The title now reads Hello." },
     ])
   })
 
-  it("lists three different steps in one sentence", () => {
-    const [row] = replyPieces([
-      tool("airdesign_read_skill", "done"),
-      tool("airdesign_get_app_state", "done"),
-      tool("airdesign_execute", "done"),
-    ])
-    expect(row).toMatchObject({ title: "Read a design guide, listed your decks, and worked on slides" })
-  })
-
-  it("sums up steps taken one after another in one line that expands to each step", () => {
-    const [row] = replyPieces([tool("airdesign_get_app_state", "done"), tool("airdesign_execute", "done")])
-    expect(row).toEqual({
-      kind: "steps",
-      title: "Listed your decks and worked on slides",
-      state: "done",
-      lines: [
-        { id: "airdesign_get_app_state", text: "Listed your decks", state: "done" },
-        { id: "airdesign_execute", text: "Worked on slides", state: "done" },
-      ],
-      reasons: [],
-    })
-  })
-
-  it("joins the summaries of several calls into one title, keeping a leading acronym", () => {
+  it("counts every finished call and keeps each one's words for when the count opens", () => {
     const summed = (id: string, summary: string): AiraStep => ({
       kind: "tool",
       id,
@@ -121,48 +96,28 @@ describe("replyPieces", () => {
       state: "done",
       summary,
     })
-    const [row] = replyPieces([
-      summed("a", "Add the pricing slide"),
-      summed("b", "Align the title"),
-      summed("c", "KPI row on slide 2"),
-    ])
+    const [row] = replyPieces([summed("a", "Add the pricing slide"), summed("b", "KPI row on slide 2")])
     expect(row).toMatchObject({
-      title: "Add the pricing slide, align the title, and KPI row on slide 2",
-      lines: [{ text: "Add the pricing slide" }, { text: "Align the title" }, { text: "KPI row on slide 2" }],
+      finished: [{ text: "Add the pricing slide" }, { text: "KPI row on slide 2" }],
+      failed: [],
     })
   })
 
-  it("says a repeated step once in the summary and lists every call when expanded", () => {
-    const [row] = replyPieces([tool("airdesign_execute", "done", "a"), tool("airdesign_execute", "done", "b")])
-    expect(row).toMatchObject({ title: "Worked on slides", lines: [{ id: "a" }, { id: "b" }] })
-  })
-
-  it("shows the running step on its own line after the finished ones", () => {
-    const pieces = replyPieces([tool("airdesign_execute", "done"), tool("airdesign_execute", "working")])
-    expect(pieces).toEqual([
-      {
-        kind: "steps",
-        title: "Worked on slides",
-        state: "done",
-        lines: [{ id: "airdesign_execute", text: "Worked on slides", state: "done" }],
-        reasons: [],
-      },
-      {
-        kind: "steps",
-        title: "Working on slides",
-        state: "working",
-        lines: [{ id: "airdesign_execute", text: "Working on slides", state: "working" }],
-        reasons: [],
-      },
+  it("shows only the first running step beside the count, never the calls queued behind it", () => {
+    const [row] = replyPieces([
+      tool("airdesign_execute", "done", "a"),
+      tool("airdesign_execute", "working", "b"),
+      tool("airdesign_get_style", "working", "c"),
     ])
+    expect(row).toEqual({
+      kind: "steps",
+      finished: [{ id: "a", text: "Worked on slides", state: "done" }],
+      failed: [],
+      running: { id: "b", text: "Working on slides", state: "working" },
+    })
   })
 
-  it("marks a row refused when any of its steps was refused, so the summary says so", () => {
-    const [row] = replyPieces([tool("airdesign_get_app_state", "done"), tool("airdesign_execute", "refused")])
-    expect(row).toMatchObject({ title: "Listed your decks and couldn't change slides", state: "refused" })
-  })
-
-  it("says under a refused step why it was refused, once per reason", () => {
+  it("keeps a refused step in view with each of its reasons once", () => {
     const refused = (id: string, refusal: string): AiraStep => ({
       kind: "tool",
       id,
@@ -176,9 +131,14 @@ describe("replyPieces", () => {
       refused("c", "stale"),
     ])
     expect(row).toMatchObject({
-      title: "Couldn't change slides",
-      state: "refused",
-      reasons: [airaRefusalWords["person-protected"], airaRefusalWords.stale],
+      finished: [],
+      failed: [
+        {
+          text: "Couldn't change slides",
+          state: "refused",
+          reasons: [airaRefusalWords["person-protected"], airaRefusalWords.stale],
+        },
+      ],
     })
     expect(airaRefusalWords["person-protected"]).toBe(
       "You edited that layer while Aira was working, so Aira left it as you made it.",
@@ -190,7 +150,12 @@ describe("replyPieces", () => {
       { kind: "tool", id: "a", name: "airdesign_execute", state: "refused", refusal: "future" },
       { kind: "tool", id: "b", name: "airdesign_execute", state: "stopped" },
     ])
-    expect(row).toMatchObject({ reasons: [] })
+    expect(row).toMatchObject({
+      failed: [
+        { state: "refused", reasons: [] },
+        { state: "stopped", reasons: [] },
+      ],
+    })
   })
 
   it("writes every refusal reason as one plain sentence or two, with no internal names", () => {
@@ -214,11 +179,47 @@ describe("replyPieces", () => {
       tool("airdesign_get_app_state", "done"),
     ])
     expect(pieces).toHaveLength(1)
-    expect(pieces[0]).toMatchObject({ title: "Worked on slides and listed your decks" })
+    expect(pieces[0]).toMatchObject({ finished: [{ text: "Worked on slides" }, { text: "Listed your decks" }] })
     expect(JSON.stringify(pieces)).not.toContain("stop")
   })
 
   it("shows nothing for a reply that only ended the turn", () => {
     expect(replyPieces([tool("airdesign_stop_run", "done")])).toEqual([])
+  })
+})
+
+describe("recovered refusals", () => {
+  const refused = (id: string, refusal = "run-fenced"): AiraStep => ({
+    kind: "tool",
+    id,
+    name: "airdesign_execute",
+    state: "refused",
+    refusal,
+  })
+
+  it("does not call a reply failed when a later call of the same tool landed", () => {
+    expect(refusedLast([refused("a"), tool("airdesign_execute", "done", "b")])).toBe(false)
+  })
+
+  it("calls a reply failed when the refusal came after the last landed call", () => {
+    expect(refusedLast([tool("airdesign_execute", "done", "a"), refused("b")])).toBe(true)
+  })
+
+  it("calls a reply failed when only a different tool landed after the refusal", () => {
+    expect(refusedLast([refused("a"), tool("airdesign_get_style", "done", "b")])).toBe(true)
+  })
+
+  it("hides a refusal once a later call recovered it, with its reason", () => {
+    const steps = remainingSteps([refused("a", "stale"), tool("airdesign_execute", "done", "b")])
+    const [row] = replyPieces(steps)
+    expect(row).toMatchObject({ kind: "steps", failed: [] })
+    expect(JSON.stringify(row)).not.toContain(airaRefusalWords.stale)
+  })
+
+  it("keeps a refusal nothing recovered, with its reason", () => {
+    const [row] = replyPieces(remainingSteps([tool("airdesign_execute", "done", "a"), refused("b", "stale")]))
+    expect(row).toMatchObject({
+      failed: [{ text: "Couldn't change slides", state: "refused", reasons: [airaRefusalWords.stale] }],
+    })
   })
 })
