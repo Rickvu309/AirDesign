@@ -1,532 +1,368 @@
 {
   "block": "the-ask",
-  "definition": "sha256:96aa97eb9f36497f35c53097db8b789a85bbf60e4e9c6aa9c13c9f100c1b5678",
-  "checklist": "sha256:0a2ed30ef23de6b036c9e3aa2fcac7237aa84cf02f27ea3becdbdd89cf493a16",
+  "definition": "sha256:33a6830e33ff92b37c4bc5947a8619073e799f6019e4a43d3da8ea1687af0941",
+  "checklist": "sha256:b24a66470d6900ede0aeaa099bfaf5c01b3adc6eed05047f47955e502231b24c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:c09287ed580d43d0bd19b09a85c1a2d2ebd1fbd2c1bba8a5983a34f06f71e755",
+    "consulting": "sha256:90a9ac3543a94661baa7b005f2290552d5cab307827a4ac444290972060b029a",
+    "editorial": "sha256:165db859b8b673cc41008f4ce470fc3b83843e55e13b6a2114a2f6bde9ca2d11",
+    "midnight": "sha256:ad960a59530bd2f08e2afb0497992a80b9b090ae3b45d3fff609b1d5701db86c",
+    "neutral": "sha256:8ac9b6728f73e3b0a9f5ccf17ec532c03dafd940ce44cf90d6e27be5188e41e6",
+    "technical": "sha256:df7b611a3ed4e0e75b44a473fd8b2ec22d3cd0c412d7080b087bd9641d473d61"
+  },
   "answers": {
     "clinical": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "States $14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months: amount, use and period."
+        "evidence": "Headline '$14M' is followed by 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months', giving the amount, the use and the period in one statement."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation, equity or deal terms anywhere; only the amount and its uses."
+        "evidence": "The slide lists only the $14M figure and three spend lines of $8.4M, $3.6M and $2.0M; no valuation, equity share or deal terms appear."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask: $14M with a single plain sentence beneath it."
+        "evidence": "A single $14M figure with one sentence beneath it makes the ask; the three lower figures sum to $14M and read as breakdown, not extra asks."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "$14M is by far the largest, darkest text; the three uses sit smaller beneath a rule."
+        "evidence": "'$14M' is set in very large bold dark-slate type far above the much smaller sub-figures $8.4M, $3.6M, $2.0M and the regular-weight bullets under thin rules."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Exactly three uses: $8.4M, $3.6M and $2.0M columns."
+        "evidence": "Exactly three uses sit under the ask: fit out stores, fund stock and wages, launch marketing, in three columns."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black slate $14M and subline on white, well above 4.5:1."
+        "evidence": "Dark slate bold '$14M' and its subline on white are roughly 14:1, far above 4.5:1."
       },
-      "tag-short": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tags are five characters each: $8.4M, $3.6M, $2.0M."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each tag renders on a single line."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Tags carry amounts, not status wording."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Each tag reads as its dollar amount from the text, no reliance on fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Three different amounts, not one repeated status tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark bold text on very light grey tag fill, high contrast."
+        "evidence": "The bold $8.4M, $3.6M and $2.0M figures in near-black on white have about 14:1 contrast."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Fit out..., Fund..., Launch...: all imperative verb phrases."
+        "evidence": "Bullets begin with imperative verbs: 'Fit out 40 stores at $210K each', 'Fund stock and wages for three months', 'Launch marketing in three countries'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Uses are not a sequence or ranking."
+        "evidence": "Not an ordered list: three side-by-side funding columns each carry one dot-bulleted use of funds in slate text under a thin grey rule, with no sequence implied."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each use has a bullet, no numbers."
+        "evidence": "The three uses are unordered and each is marked with a small round bullet beneath its dollar figure."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The $14M ask sentence sits directly above and introduces the three uses."
+        "evidence": "The '$14M to open 40 stores...' headline and the thin rules over each $ figure introduce the breakdown, so the bullets have a lead-in."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions on the bullets."
+        "evidence": "The three bullets in this teal-slate sans end cleanly after 'each', 'months' and 'countries', with no trailing comma, semicolon, 'and' or 'or'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "Plain dot bullets, not an icon-led list."
+        "evidence": "No icons on list items: each use is led by a plain round bullet dot, not a pictogram."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate bullet text on white, well over 4.5:1."
+        "evidence": "Dark slate bullet text on white is about 13:1, passing AA."
       }
     },
     "consulting": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "$14M to open 40 stores in three countries over 18 months: amount, use, period."
+        "evidence": "Serif '$14M' is paired with 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months', so amount, purpose and period are all stated."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation or deal terms shown."
+        "evidence": "Only the amount and three spend items appear; no valuation, dilution or round terms are mentioned."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask, $14M, with one plain sentence under it."
+        "evidence": "One headline sum, $14M, with a single explanatory line; the $8.4M, $3.6M, $2.0M figures below are its split."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "Large navy serif $14M dominates; uses are small beneath."
+        "evidence": "The navy serif '$14M' is by far the biggest text, while the sans sub-figures are about a third the size, set under hairline rules."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses only."
+        "evidence": "Three columns hold the three uses and nothing more."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Deep navy serif on white, very high contrast."
+        "evidence": "Deep navy serif '$14M' and subline on white exceed 15:1."
       },
-      "tag-short": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tags are short amounts like $8.4M."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "All three tags on one line each."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Tags are amounts, not status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Amount is readable from text alone."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Distinct amount tags, not a repeated status tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on light grey fill."
+        "evidence": "Near-black bold $8.4M, $3.6M and $2.0M on white sit around 16:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Three imperative phrases: Fit out, Fund, Launch."
+        "evidence": "The bullets share an imperative verb opening: 'Fit out 40 stores...', 'Fund stock and wages...', 'Launch marketing...'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No sequence or rank among uses."
+        "evidence": "Items are three unranked allocations in parallel columns, each with a small round bullet beneath a bold sans amount; the serif navy headline is the only hierarchy, not a numbered order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Bulleted, not numbered."
+        "evidence": "Equal-weight columns each have a round bullet marker, suiting entries whose order does not matter."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The ask sentence above the rules introduces the uses."
+        "evidence": "The serif '$14M to open 40 stores...' statement and the dollar subheads above each bullet lead into the items."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing punctuation or conjunctions."
+        "evidence": "Each bullet closes on its last word (each, months, countries) with a clean ending, and the serif headline above follows the same plain style."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "Dot bullets only, no icons."
+        "evidence": "No icons on list items: the markers are identical small dots next to plain text."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white."
+        "evidence": "Dark navy serif headline and charcoal bullet text on a pure white background give contrast well above 4.5:1; the large $14M is far above the 3:1 large-text threshold."
       }
     },
     "editorial": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "$14M to open 40 stores across Belgium, the Netherlands and Luxembourg over 18 months."
+        "evidence": "'$14M' followed by 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' covers sum, use and time frame on the cream slide."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation or terms, only amount and uses."
+        "evidence": "Nothing about valuation, equity or terms appears; only the headline sum and a $8.4M, $3.6M, $2.0M breakdown."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "Single ask figure with one sentence beneath."
+        "evidence": "A single $14M request in one sentence; the lower three amounts are components of it."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "Huge dark serif $14M on cream; three small uses below."
+        "evidence": "Large near-black serif '$14M' dominates, with smaller bold sans sub-figures and lighter bullets in rule-topped columns below."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses: $8.4M, $3.6M, $2.0M."
+        "evidence": "Three items only: stores fit-out, stock and wages, marketing launch."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black serif on cream, very high contrast."
+        "evidence": "Near-black serif '$14M' and subline on cream measure over 15:1."
       },
-      "tag-short": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Five-character amount tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each tag is one line."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Amount tags, not status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Amounts read from the text, not the beige fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Different amounts, not a repeated status tag."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark bold text on pale beige fill."
+        "evidence": "Black bold sub-figures on cream background are about 16:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Fit out, Fund, Launch: parallel imperatives."
+        "evidence": "All three bullets open with a base verb: Fit out, Fund, Launch, followed by an object and scope."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Uses are not sequential or ranked."
+        "evidence": "Nothing here is ordered or ranked by step, because the three parallel bullet items under $8.4M, $3.6M and $2.0M on warm cream use plain dots rather than numerals."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Dot bullets used."
+        "evidence": "The entries use filled round bullets, with order immaterial across the three columns."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The $14M sentence introduces the three uses beneath."
+        "evidence": "The serif sentence 'to open 40 stores...' acts as the lead-in, with a dollar subhead heading each bullet."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing punctuation on bullets."
+        "evidence": "Bullet lines 'Fit out 40 stores at $210K each', 'Fund stock and wages for three months' and 'Launch marketing in three countries' stop without trailing commas, semicolons or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "Plain bullets, no icons."
+        "evidence": "No icons on list items: bullets are identical dark dots before each line."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on cream."
+        "evidence": "Dark charcoal bullet text on cream is near 14:1."
       }
     },
     "midnight": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "$14M to open 40 stores in three countries over 18 months."
+        "evidence": "White '$14M' with 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' on navy gives amount, use and period."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation or deal terms."
+        "evidence": "The dark slide shows no valuation or deal terms, only the $14M ask and three allocation lines."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask figure and one plain sentence."
+        "evidence": "One $14M ask in a single line of explanation; the three amounts beneath divide that same sum."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "Large white $14M on navy dominates the slide; uses smaller below."
+        "evidence": "The huge white '$14M' is the largest and brightest element against the navy, above smaller white sub-figures and softer bullet text."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses."
+        "evidence": "Three uses in three columns, none beyond that."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White text on dark navy, far above 4.5:1."
+        "evidence": "White '$14M' and subline on near-black navy are about 17:1."
       },
-      "tag-short": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Tags are short amounts."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each pill is a single line."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Amount tags, not status."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Amounts readable from text, fill is only a faint pill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Different amounts, not repeated status."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white bold text on slightly lighter navy pill."
+        "evidence": "Bold white $8.4M, $3.6M, $2.0M on dark navy exceed 15:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Fit out, Fund, Launch: parallel."
+        "evidence": "Each bullet starts with an imperative: 'Fit out', 'Fund', 'Launch', then an object phrase."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No sequence or rank."
+        "evidence": "The list is not ordered: the three bullets on the dark navy slide are independent uses of funds with round dots and white text, so numbering is not expected."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Dot bullets."
+        "evidence": "Each use has a round white bullet, appropriate as the spend columns are unordered."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The ask sentence above introduces the uses."
+        "evidence": "The white 'to open 40 stores...' statement leads into the items, and each is headed by its dollar figure."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing punctuation."
+        "evidence": "White bullet text ends with 'each', 'months' and 'countries' and no trailing semicolon, comma or conjunction after any of the three items."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons."
+        "evidence": "No icons on list items: plain round bullets precede each line on the navy slide."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Off-white text on dark navy."
+        "evidence": "Near-white headline and bullet text on a very dark navy background (about #10172A) reads at roughly 15:1, far above AA; the thin grey rules are decorative only."
       }
     },
     "neutral": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "$14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+        "evidence": "Bold '$14M' then 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' states the sum, the use and the 18-month period."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "Only amount and uses; no terms."
+        "evidence": "Only the $14M amount, the 18-month 40-store plan and a three-way use of funds ($8.4M, $3.6M, $2.0M) appear; no valuation, equity share or deal terms anywhere on the slide."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask in one plain sentence."
+        "evidence": "One ask, $14M, in one sentence; $8.4M, $3.6M and $2.0M are its breakdown."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "$14M is the biggest, boldest element; uses are small beneath."
+        "evidence": "'$14M' is set in oversized black sans bold while sub-figures and bullets are visibly smaller, beneath light grey rules."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses."
+        "evidence": "Three bullets, one per column."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on white."
+        "evidence": "Black '$14M' and subline on white are about 17:1."
       },
-      "tag-short": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Short amount tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Single-line pills."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Amount tags, not status."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Amount is in the text, not in the pale grey fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Distinct amounts, not repeated status."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold text on very light grey pill."
+        "evidence": "Black bold sub-figures on white have roughly 17:1 contrast."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Three parallel imperative phrases."
+        "evidence": "Items open with the same verb form: 'Fit out 40 stores at $210K each', 'Fund stock and wages for three months', 'Launch marketing in three countries'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No sequence or rank."
+        "evidence": "The list is not ordered: three parallel allocations sit under $8.4M, $3.6M and $2.0M headings, each with a single round bullet dot in near-black on white."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Dot bullets."
+        "evidence": "Entries are marked with small round bullets, suiting three unranked uses."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Ask sentence above introduces uses."
+        "evidence": "The sentence under '$14M' plus each column's dollar subhead introduces the bullet beneath."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing punctuation."
+        "evidence": "Bullets read 'Fit out 40 stores at $210K each', 'Fund stock and wages for three months' and 'Launch marketing in three countries', none ending in a comma, semicolon or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons."
+        "evidence": "No icons on list items: each line follows a simple black bullet dot."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white."
+        "evidence": "Near-black bullet text on white is around 16:1."
       }
     },
     "technical": {
       "ask-amount-and-use": {
         "answer": "yes",
-        "evidence": "$14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+        "evidence": "'$14M' with 'to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' gives sum, purpose and time span on the near-white slide."
       },
       "ask-no-terms": {
         "answer": "yes",
-        "evidence": "No valuation or deal terms."
+        "evidence": "The slide contains no valuation or terms, only the $14M ask and three spend lines."
       },
       "ask-one": {
         "answer": "yes",
-        "evidence": "One ask with one plain sentence."
+        "evidence": "One ask, $14M, explained in one sentence; the lower three figures split it."
       },
       "ask-set-apart": {
         "answer": "yes",
-        "evidence": "Heavy navy $14M is the largest element; uses beneath are smaller."
+        "evidence": "Extra-bold navy '$14M' at the top dwarfs the smaller $8.4M, $3.6M, $2.0M subheads and regular bullets."
       },
       "ask-few-items": {
         "answer": "yes",
-        "evidence": "Three uses."
+        "evidence": "Three uses only, in three columns, one of which wraps to a second line."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy on near-white, high contrast."
+        "evidence": "Deep navy '$14M' and subline on near-white background are about 16:1."
       },
-      "tag-short": {
+      "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Short amount tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each tag single line; only the second bullet text wraps, not a tag."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Amount tags, not status."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Amounts read from text, not fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Distinct amounts, not repeated status."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark bold text on light grey fill."
+        "evidence": "Dark navy bold sub-figures on near-white measure around 16:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Fit out, Fund, Launch: parallel imperatives."
+        "evidence": "Bullets read 'Fit out...', 'Fund...', 'Launch...', all imperative verb phrases."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No sequence or rank."
+        "evidence": "Not sequential: three allocation columns on a pale blue-white background with dot bullets, where the middle bullet wraps to two lines ('Fund stock and wages for / three months') but implies no order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Dot bullets."
+        "evidence": "Each item sits behind a small round bullet, matching their unordered nature."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Ask sentence above introduces uses."
+        "evidence": "The navy 'to open 40 stores...' line leads in, and each bullet sits under its own bold dollar subhead."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing punctuation; the wrap in item two is not a terminator."
+        "evidence": "Bullets, including the wrapped 'Fund stock and wages for three months', end without semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons."
+        "evidence": "No icons on list items: the markers are plain identical bullet dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate text on near-white."
+        "evidence": "Dark navy headline, amounts and bullet text sit on a very pale blue-white background, roughly 14:1 contrast, clearing AA for both the normal bullet text and the large $14M."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
-    "consulting": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
-    "editorial": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
-    "midnight": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
-    "neutral": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
-    "technical": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
-      "freshHash": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
-      "freshHash": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
-      "freshHash": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
-      "freshHash": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
-      "freshHash": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e",
-      "freshHash": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -785,6 +621,489 @@
           "list-item-one-sentence": {
             "answer": "n/a",
             "evidence": "Not GOV.UK-style."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:96aa97eb9f36497f35c53097db8b789a85bbf60e4e9c6aa9c13c9f100c1b5678",
+      "checklist": "sha256:0a2ed30ef23de6b036c9e3aa2fcac7237aa84cf02f27ea3becdbdd89cf493a16",
+      "images": {
+        "clinical": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
+        "consulting": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
+        "editorial": "sha256:a183aaaa083d6ef255ee534868eb301483ceb1a4f4a49a0a292ea4109ffd223a",
+        "midnight": "sha256:fa51cf7081d3503a72f8936f2ec3325c5209e5bfc5c2424880db120535189958",
+        "neutral": "sha256:d8295bd498794b7dab3feb04b8b75a6477aceade9ba4e2f1875976af573da704",
+        "technical": "sha256:4c62ea900a30261a0f8e889d4f5779ca8a63cd3fd06f4fed4f301e11119b9b0e"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "States $14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months: amount, use and period."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "No valuation, equity or deal terms anywhere; only the amount and its uses."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "One ask: $14M with a single plain sentence beneath it."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "$14M is by far the largest, darkest text; the three uses sit smaller beneath a rule."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "Exactly three uses: $8.4M, $3.6M and $2.0M columns."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black slate $14M and subline on white, well above 4.5:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Tags are five characters each: $8.4M, $3.6M, $2.0M."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Each tag renders on a single line."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Tags carry amounts, not status wording."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Each tag reads as its dollar amount from the text, no reliance on fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Three different amounts, not one repeated status tag."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold text on very light grey tag fill, high contrast."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Fit out..., Fund..., Launch...: all imperative verb phrases."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Uses are not a sequence or ranking."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Each use has a bullet, no numbers."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The $14M ask sentence sits directly above and introduces the three uses."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing semicolons, commas or conjunctions on the bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain dot bullets, not an icon-led list."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate bullet text on white, well over 4.5:1."
+          }
+        },
+        "consulting": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "$14M to open 40 stores in three countries over 18 months: amount, use, period."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "No valuation or deal terms shown."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "One ask, $14M, with one plain sentence under it."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "Large navy serif $14M dominates; uses are small beneath."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "Three uses only."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy serif on white, very high contrast."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Tags are short amounts like $8.4M."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "All three tags on one line each."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Tags are amounts, not status tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Amount is readable from text alone."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Distinct amount tags, not a repeated status tag."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on light grey fill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Three imperative phrases: Fit out, Fund, Launch."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence or rank among uses."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Bulleted, not numbered."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The ask sentence above the rules introduces the uses."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation or conjunctions."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Dot bullets only, no icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          }
+        },
+        "editorial": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "$14M to open 40 stores across Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "No valuation or terms, only amount and uses."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "Single ask figure with one sentence beneath."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "Huge dark serif $14M on cream; three small uses below."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "Three uses: $8.4M, $3.6M, $2.0M."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black serif on cream, very high contrast."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Five-character amount tags."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Each tag is one line."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Amount tags, not status tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Amounts read from the text, not the beige fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Different amounts, not a repeated status tag."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold text on pale beige fill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Fit out, Fund, Launch: parallel imperatives."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Uses are not sequential or ranked."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets used."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The $14M sentence introduces the three uses beneath."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation on bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain bullets, no icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream."
+          }
+        },
+        "midnight": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "$14M to open 40 stores in three countries over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "No valuation or deal terms."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "One ask figure and one plain sentence."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "Large white $14M on navy dominates the slide; uses smaller below."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "Three uses."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy, far above 4.5:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Tags are short amounts."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Each pill is a single line."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Amount tags, not status."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Amounts readable from text, fill is only a faint pill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Different amounts, not repeated status."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white bold text on slightly lighter navy pill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Fit out, Fund, Launch: parallel."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence or rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The ask sentence above introduces the uses."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Off-white text on dark navy."
+          }
+        },
+        "neutral": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "$14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "Only amount and uses; no terms."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "One ask in one plain sentence."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "$14M is the biggest, boldest element; uses are small beneath."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "Three uses."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Short amount tags."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Single-line pills."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Amount tags, not status."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Amount is in the text, not in the pale grey fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Distinct amounts, not repeated status."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold text on very light grey pill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Three parallel imperative phrases."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence or rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Ask sentence above introduces uses."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          }
+        },
+        "technical": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "$14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "No valuation or deal terms."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "One ask with one plain sentence."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "Heavy navy $14M is the largest element; uses beneath are smaller."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "Three uses."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy on near-white, high contrast."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Short amount tags."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Each tag single line; only the second bullet text wraps, not a tag."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Amount tags, not status."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Amounts read from text, not fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Distinct amounts, not repeated status."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold text on light grey fill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Fit out, Fund, Launch: parallel imperatives."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence or rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Ask sentence above introduces uses."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation; the wrap in item two is not a terminator."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate text on near-white."
           }
         }
       }

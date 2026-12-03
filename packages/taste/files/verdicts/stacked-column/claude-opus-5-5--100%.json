@@ -1,0 +1,2851 @@
+{
+  "block": "stacked-column",
+  "variant": "100%",
+  "definition": "sha256:f83e680706a32fd39dad543c648bcec06c325d53a77f8dc09cd949128c425d08",
+  "checklist": "sha256:de441382106caab10dbb644ff372fd7427069171bd6f8ffcd97a3ecb025043d7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:423aa7937efcba01f2806f3ba9fc03682d568e2446f4e68fa968afe1f5a98a6e",
+    "consulting": "sha256:199e6da22102caf5a496342658568a77277d15c0ef8816a299448ae99a5b6b0b",
+    "editorial": "sha256:77bcbe91dcf82638fbb7187f7e56b03fc70f32609ef3c394b6cd7759a4548e92",
+    "midnight": "sha256:a5294bfd787dd36619b0466a89863df5600659ce150ca4581f9462084d879814",
+    "neutral": "sha256:775d5c71d5701c7f2232a9e19be29cea1e4e8e200daf4507f118796b7ee96077",
+    "technical": "sha256:1dee21a56ee75a046f203b28062de3361f4d06cfb9b1e589f3950fbe2b01f782"
+  },
+  "answers": {
+    "clinical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Each column splits applicants into Admitted (blue) and Rejected (grey), two distinct shares of one total, e.g. A 64% + 36%."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns, departments A to F, are compared."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column, Admitted and Rejected."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted, the focus of the title, sits on the baseline in medium blue in every column, with grey Rejected always on top."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: this is a 100% stack and every column is the same height, with '100%' printed above each."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "'Rejected' at y≈599 and bold 'Admitted' at y≈786 are set right of column F level with its grey and thin blue segments; no legend."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: all shares are positive, from F's thin admitted sliver to 94% rejected."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Pairs sum to 100: 64+36, 63+37, 35+65, 34+66, 25+75, and F's 94% grey over a sliver; all reach the same top labelled 100%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each percentage sits centred inside its own segment (white on blue, dark on grey), and A-F sit under their columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Part names 'Admitted' and 'Rejected' match the title's 'admitted a majority of applicants' and subtitle's '% of applicants'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, percentages, A-F and part names, are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: departments are single letters A to F under the columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the chart uses vertical columns with letter categories beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on the medium blue (~#005eb8) and dark labels on mid grey are both above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: values sit inside vertical columns, with '100%' above each column."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The outside labels, '100%' at y≈400, sit above each column end, all positive values."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: only Admitted/Rejected share segments are drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: a 100% stacked column chart of six departments."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every label is a positive share such as 36% or 94%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "In-segment values are white on blue and charcoal on grey; '100%' tops are black on white; all readable at AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Only two departments admitted a majority of applicants' above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the finding the chart shows: only A (64%) and B (63%) have Admitted above half."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key fact 'Only two departments' opens the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives coverage 'UC Berkeley graduate admissions by department', period 'autumn 1973' and measure '% of applicants'."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit UC Berkeley graduate departments, measure '% of applicants', period autumn 1973 are all in title and subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white and slate-grey subtitle on white, both above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names the paper and dataset: 'Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line sits at y≈889 directly below the A-F axis labels."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source and rounding note both start at x≈120, the chart's left edge."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate-grey source text on white reads above 4.5:1."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels stay within three digits: deep-blue admitted segments carry white two-digit shares such as 64% in A, and each column top reads 100% in a condensed sans."
+      }
+    },
+    "consulting": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Admitted and Rejected split each department's applicants with no overlap, e.g. C 35% + 65%."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Compares six department columns, A through F."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Only two segments in each column: electric blue Admitted and grey Rejected."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Bright electric-blue Admitted is on the baseline in all six columns; grey Rejected always stacked above."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: a 100% stack with every column at full height, '100%' over each at y≈408."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "Part names right of F, 'Rejected' at y≈603 beside the grey and bold navy 'Admitted' at y≈786 beside the thin blue base; no separate key."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: every segment stacks upward from the baseline, smallest is F's admitted sliver."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Each column reaches 100%: e.g. D 34% + 66%, E 25% + 75%; all tops align under '100%'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Values sit inside their own segments and department letters under their columns, so each label's target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Admitted'/'Rejected' use the same plain words as the title 'admitted a majority of applicants'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label is horizontal, including the right-side part names."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category name: categories are the letters A, B, C, D, E, F."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns with letters centred under them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on the bright #2450ff-like blue is about 5.7:1; dark text on cool grey is above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Vertical columns only: the outside labels are '100%' totals set above each column at y≈408."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Outside labels '100%' are placed above each column top, positive values only."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: shares run from 25% to 94%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 64%/63% on electric blue and black 36%/37% on grey both read at AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold navy title 'Only two departments admitted a majority of applicants'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the chart: only A and B have blue Admitted segments over half the column."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight-word headline."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Begins with the key information 'Only two departments'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle names UC Berkeley graduate admissions by department, autumn 1973, % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit (UC Berkeley departments), measure with unit (% of applicants) and period (autumn 1973) are stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and mid-grey subtitle on white, both above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites Bickel, Hammel and O'Connell (1975) and the UCBAdmissions R dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source directly under the department letters at y≈889."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source line flush left at x≈120, under the axis start."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source text on white at roughly 5:1 or better."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks present; instead bright electric-blue admitted segments sit under grey rejected segments, with C showing 35% beneath 65%."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: this white slide shows six 100% stacked columns, with series named at the right edge as Rejected and bold Admitted."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label exceeds three digits: column totals read 100% in a sans serif above the tops and inner labels are two digits such as 63% in B and 66% in D."
+      }
+    },
+    "editorial": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Rust Admitted and warm-grey Rejected are complementary shares of applicants per department, e.g. B 63% + 37%."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns compared, departments A-F on the cream background."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column only."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Rust-orange Admitted sits on the baseline in every column, matching the title's focus, with warm grey above."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: all six columns are 100% tall, each topped by '100%' at y≈405."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "'Rejected' at y≈600 and bold 'Admitted' at y≈782 sit right of column F level with its segments; no legend box."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: all rust and grey segments sit above the baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Every column fills to the shared top: 36+64, 37+63, 65+35, 66+34, 75+25, and F's 94% plus a rust sliver."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Percentages are centred in their segments and letters under columns, so each target is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels 'Admitted'/'Rejected' reuse the title's plain verb 'admitted' and 'applicants'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including in-segment percentages and A-F, runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: single-letter departments A to F."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: categories label vertical columns from below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on the dark rust (#a64d26-like) is about 5.6:1; dark text on warm grey well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The chart is six vertical columns on cream, its outside labels reading '100%' over each top at y≈405."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The '100%' totals are outside and above each column, all positive."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: only rust/grey share segments."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values; smallest labelled share is 25%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White figures on rust and near-black figures on warm grey both meet AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold near-black title above the chart on the cream slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Only two departments admitted a majority of applicants' matches A 64% and B 63% being the only rust segments past half."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline has 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Only two departments' leads the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Warm-grey subtitle gives UC Berkeley graduate admissions by department, autumn 1973, % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit, measure with unit and period all identifiable from title plus subtitle (UC Berkeley, % of applicants, autumn 1973)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and brown-grey subtitle on cream, both above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source identifies Bickel, Hammel and O'Connell (1975) and the UCBAdmissions dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source sits at y≈886 just below the A-F row."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source and rounding note left-aligned at x≈120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Brownish-grey source text on cream reads above 4.5:1."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: rust-brown admitted stacks under warm grey rejected stacks form six columns, with F's thin rust sliver left unlabeled."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label is longer than three digits: on this cream slide the rust-orange segments read 64%, 63%, 35%, 34%, 25% and the tallest totals read 100%."
+      }
+    },
+    "midnight": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Light-blue Admitted and slate Rejected divide each department's applicants, e.g. E 25% + 75%."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six department columns A-F compared on the navy slide."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Each column has two segments."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Cornflower-blue Admitted is the base segment in all columns, slate grey Rejected on top, same order throughout."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: a 100% stack, every column full height with white '100%' above."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "White 'Rejected' at y≈599 and bold 'Admitted' at y≈782 sit right of F level with its segments; no key."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: all segments stack upward from the baseline line."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Columns all reach the same top: 64+36, 63+37, 35+65, 34+66, 25+75, F 94% plus sliver."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Values centred in their segments (dark on light blue, white on slate), letters beneath columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Admitted' and 'Rejected' echo the title's 'admitted ... applicants'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category: single letters A-F in light grey beneath columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Category labels A-F sit centred under vertical columns, below the thin baseline on the navy slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on light cornflower blue about 6:1; white on slate grey about 5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Columns stand vertically on the navy slide with white '100%' outside labels floating above them."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "White '100%' labels sit above each column top, outside the column."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark figures on the light blue base, white figures on slate, white '100%' on navy, all at AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title 'Only two departments admitted a majority of applicants'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states what the base segments show: only A and B exceed 50% admitted."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Key fact 'Only two departments' comes first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Blue-grey subtitle names UC Berkeley, by department, autumn 1973, % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit (UC Berkeley departments), measure (% of applicants), period (autumn 1973) identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title and light blue-grey subtitle on very dark navy exceed 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source immediately under the A-F labels at y≈886."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Left-aligned at x≈120 with the chart."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey source text on dark navy is well above 4.5:1."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks on this dark navy slide: periwinkle admitted blocks under slate-grey rejected blocks, e.g. E at 25% under 75%, with no difference bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is vertical stacked columns for departments A to F along a thin grey baseline, with no plotted points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values appear: dark segment labels on the light-blue blocks (64%, 63%, 35%) and white labels on the grey blocks are all positive shares."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No long numbers: white 100% totals above each column are the widest labels, and F's grey segment carries just 94%."
+      }
+    },
+    "neutral": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Royal-blue Admitted and grey Rejected are distinct shares of applicants, e.g. A 64% and 36%."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns, A-F, are compared."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments per column."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Royal-blue Admitted on the baseline in every column; grey Rejected always above."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: all columns equal 100%, '100%' printed over each at y≈400."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "'Rejected' and bold 'Admitted' at right of F, level with the grey block and thin blue base; no legend."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: all stack upward from the grey baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "All columns reach the common top: 64+36 through 25+75, F 94% plus a sliver."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each percentage sits in its segment and each letter under its column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Part names 'Admitted'/'Rejected' use the title's plain wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: departments A-F as letters."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns with centred letters."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on royal blue (~#2f5bd3) about 6:1; black on light grey above 7:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "Six upright columns A-F, with outside labels '100%' centred above every column end at y≈400."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "'100%' outside labels above each column end."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White figures on royal blue and black figures on grey meet AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Black bold title above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states only two departments (A, B) admitted a majority, as the blue segments show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'Only two departments' first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle: UC Berkeley graduate admissions by department, autumn 1973, % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "UC Berkeley departments, % of applicants and autumn 1973 are all stated."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and mid-grey subtitle on white above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites the 1975 Bickel, Hammel and O'Connell study and UCBAdmissions R dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Directly under the department letters at y≈889."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source starts at x≈120, flush left."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey source on white above 4.5:1."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "Absent variance marks: medium cobalt admitted and mid-grey rejected stacks only, with D split 34% admitted against 66% rejected."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line series here: just six equal-height bars over the A-F category axis, with the Source and rounding note set below in grey."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative numbers to format; the white inner labels on cobalt (e.g. 34%, 25%) and dark labels on grey (e.g. 75%) are all above zero."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label runs past three digits: shares are whole percents like 36% in A and 94% in F, topped by 100% totals in black."
+      }
+    },
+    "technical": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Navy Admitted and blue-grey Rejected are the two exclusive parts of applicants per department, e.g. D 34% + 66%."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns A-F compared on the pale bluish slide."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Two segments in each column."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Dark cobalt Admitted sits on the baseline at y≈803 in all six columns; blue-grey Rejected on top."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "No varying totals: 100% stack with all columns equal height, '100%' at y≈393 above each."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "'Rejected' at y≈596 and bold 'Admitted' at y≈788 right of column F, level with its segments; no separate key."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments: everything stacks above the baseline."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Every column fills to 100%: 64/36, 63/37, 35/65, 34/66, 25/75, F 94% plus sliver."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Percentages sit inside their segments; letters A-F under each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Admitted'/'Rejected' match the title's 'admitted ... applicants'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category names stay short: each department is one letter, A through F, under its cobalt column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical columns over letter labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on dark cobalt (~#234f9e) about 8:1; dark text on blue-grey above 4.5:1."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "'100%' labels placed above each column top, outside it."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: a 100% stacked column chart."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White figures on cobalt and dark figures on blue-grey both meet AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title's finding matches the chart: only A and B have Admitted over 50%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline is eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'Only two departments'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives UC Berkeley, by department, autumn 1973, % of applicants."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit, measure with unit (% of applicants) and period autumn 1973 are in the header."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white, above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names Bickel, Hammel and O'Connell (1975) and UCBAdmissions (R datasets)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source just below the letter row at y≈889."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Flush left at x≈120."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on the pale bluish background above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with outside labels: six vertical royal-blue and grey columns A-F, with the only outside labels being the 100% totals set above each column top."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart has only Admitted (blue) and Rejected (grey) shares, e.g. department A splits 64% admitted under 36% rejected, with no delta bars or arrows."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every label is a positive share, from 94% rejected in F down to 25% admitted in E, on a pale blue-white slide."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: the longest label is the 100% total over each column, and the segment labels are two-digit shares like 65% and 37%."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d34d07771def566d69b8dffe4b4ab2ee54f47dbb2fa780a66d0aef1604cbba0a",
+      "checklist": "sha256:de441382106caab10dbb644ff372fd7427069171bd6f8ffcd97a3ecb025043d7",
+      "images": {
+        "clinical": "sha256:050bbf943b3f3fb58559fd74cf24b531a25d8098cf14dbdea1b7f57364a38cb6",
+        "consulting": "sha256:87c8e647fac5df0679fa2675e88f821169e0d1c817fe6912773e1aa136e0f646",
+        "editorial": "sha256:643620cd525b30b7aa3ab1b554e52060b1a1b2b03d8c9a6cf6a3e8f47016f8db",
+        "midnight": "sha256:8704eda19eb035ecb932b43a6c4caf20ce4fccaab3fce3d3dc8c1c4359f5dd29",
+        "neutral": "sha256:6fe556eb48a9044854238b5548ad81e8b13b04206dbdcf76d7c1b82e2d3ee95a",
+        "technical": "sha256:7679b5d69b4a2e2492d053c1d9ea070f2c22cf5311049fa49f14ef352385abfb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Each column splits into Admitted (blue) and Rejected (grey), distinct parts of a department's applicants."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Six columns, departments A to F."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Every column holds just a blue Admitted block and a grey Rejected block."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Admitted, the subject of the title, sits on the baseline in every column, Rejected above."
+          },
+          "stack-totals-above": {
+            "answer": "n/a",
+            "evidence": "No varying totals: this is a 100% stack, so all six department columns A–F end at the same height and each is headed '100%'."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "'Rejected' and bold 'Admitted' right of column F, level with their segments; no separate key."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments: every column splits into a blue Admitted share and a grey Rejected share, both above the baseline, e.g. 64% and 36% for A."
+          },
+          "stack-hundred": {
+            "answer": "yes",
+            "evidence": "All six columns reach the same top, each marked 100%; A 64+36, E 25+75."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Shares printed inside their segments; F's thin admitted sliver carries no number but sits beside 'Admitted'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Admitted'/'Rejected' match 'admitted' in the title and 'outcome' in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All percentages and letters horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: departments are labelled with single letters A to F under the columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the chart is six vertical stacked columns with category letters below the baseline, not a bar list with labels at the left."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on strong blue, dark on light grey."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with outside labels: the percentages such as 65% and 35% are printed inside the vertical column segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Outside labels '100%' sit above each positive column."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the slide shows only shares within each department, with no difference bars or delta labels between departments."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is purely stacked columns, blue below grey, with segment percentages printed inside."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all segment shares positive, smallest printed is 25% in department E."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: the widest values are the '100%' totals above each column; segments are two digits like 94%."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White 64% on blue and dark 36% on grey both read clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Only two departments admitted a majority of applicants'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Only A (64%) and B (63%) have admitted over half, as stated."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Title is 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Opens with 'Only two departments', the key point."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: UC Berkeley graduate admissions, autumn 1973, % of applicants."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Unit (UC Berkeley graduate admissions), measure (% of applicants), period (autumn 1973)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "'Source: Bickel, Hammel and O'Connell (1975), UCBAdmissions (R datasets)'."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Source sits directly under the A–F axis labels, rounding note below it."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source starts at the left margin, aligned with the title."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source 'Bickel, Hammel and O'Connell (1975)…' and the rounding note below it are slate grey on white, clearly above 4.5:1."
+          }
+        },
+        "consulting": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Bright blue Admitted and grey Rejected are exclusive parts of each department's applicants."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Compares six departments A–F."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Two segments in each column."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Blue Admitted on the baseline in every column."
+          },
+          "stack-totals-above": {
+            "answer": "n/a",
+            "evidence": "No varying totals: every column is the same full height and carries the identical '100%' cap, from department A through F."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Part names right of F, 'Rejected' mid grey segment, 'Admitted' at the sliver."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments: shares from 25% to 94%."
+          },
+          "stack-hundred": {
+            "answer": "yes",
+            "evidence": "Every column reaches the 100% line; e.g. D 34% + 66%."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Percentages centred in their segments; F's tiny admitted share is unlabelled but named by 'Admitted'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Part names echo title wording 'admitted'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "White and black percentages and the letters A–F all set level; 'Rejected'/'Admitted' too."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the bright blue and grey columns are captioned only by the letters A, B, C, D, E and F."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: department letters sit centred under vertical columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on bright blue and black on grey readable."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: six vertical columns split electric blue over grey."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Black '100%' sits just above the top of each of the six columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: only two-part share columns for departments A–F."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the slide has six 100% columns with Admitted and Rejected end labels at right and no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: printed shares run 25%–94%, all positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: the widest label is '100%' over each column."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White on #2450ff-like blue and dark on grey both legible."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Deep navy bold 'Only two departments admitted a majority of applicants' at the top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Matches A and B being the only majority-admitted columns."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline counts 8 words, one line in the consulting sans."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Leads with 'Only two departments'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Grey subtitle gives measure, place and autumn 1973."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Grey subtitle supplies UC Berkeley graduate admissions, % of applicants, autumn 1973."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy dark-navy headline 'Only two departments admitted a majority of applicants' is on white, and the grey subtitle is dark enough for AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Cites Bickel, Hammel and O'Connell (1975), UCBAdmissions."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Directly below the category letters."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left-aligned at the chart's left edge."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey Bickel, Hammel and O'Connell source on white reads clearly, as does the rounding note."
+          }
+        },
+        "editorial": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Rust Admitted and warm grey Rejected parts make up each department."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Six rust-and-grey columns for departments A to F side by side."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Each column is rust Admitted under warm grey Rejected: two parts."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Rust Admitted on the baseline throughout."
+          },
+          "stack-totals-above": {
+            "answer": "n/a",
+            "evidence": "No varying totals: each column reads 100% on top."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "'Rejected' and 'Admitted' right of column F at their segments' height."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments: all rust Admitted and warm-grey Rejected segments rise from the baseline, e.g. 25% plus 75% for E."
+          },
+          "stack-hundred": {
+            "answer": "yes",
+            "evidence": "All columns end at the same top labelled 100%."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Shares inside segments; F admitted sliver unlabelled but named at right."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Admitted/Rejected match the title and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal labels throughout."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names: department letters A–F in grey under the columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: letters A–F under upright rust columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White percentages like 63% on the rust segments and dark 94% on the warm grey segment both read well; the 'Rejected' and bold 'Admitted' end labels are dark on cream."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rust/grey columns are vertical on cream."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "'100%' above every column."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the chart shows share splits only, no change bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: six rust-and-taupe stacked columns on a cream page carry the data, with no plotted line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every printed share is a positive percentage, from 25% in E to 94% rejected in F."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: '100%' in black over each column is the longest."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White 63% on rust and dark 37% on grey readable."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Black bold title on cream."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "A and B are the only columns with admitted over 50%."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Black headline on cream is 8 words, one line."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Begins 'Only two departments'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Taupe subtitle gives measure, UC Berkeley, autumn 1973."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Taupe subtitle gives the unit (UC Berkeley graduate admissions), % of applicants and autumn 1973."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black bold headline on the cream background and the brown-grey subtitle under it are both clearly legible above AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the UCBAdmissions dataset and paper."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Taupe source line starts about 55px under the A–F letters, before the rounding note."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Left-aligned with the title."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Taupe-grey on cream readable."
+          }
+        },
+        "midnight": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Light blue Admitted and slate grey Rejected split each department's applicants."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Six departments compared."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Periwinkle Admitted base and slate Rejected top: two blocks per column."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Light blue Admitted on the baseline in all six."
+          },
+          "stack-totals-above": {
+            "answer": "n/a",
+            "evidence": "No varying totals: '100%' in white above every column."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "White 'Rejected' and bold 'Admitted' right of F, level with segments."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments: all six columns sit above the navy baseline, shares 25%–94%."
+          },
+          "stack-hundred": {
+            "answer": "yes",
+            "evidence": "Columns all reach the 100% height."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Shares sit inside segments; F's admitted sliver unlabelled but named."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Part names match title wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal labels."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names: grey letters A–F on navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: grey letters sit beneath upright periwinkle columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light blue, white text on slate grey."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: periwinkle-and-slate columns stand vertically on navy."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "White '100%' above each column."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: on the navy slide only periwinkle Admitted and slate Rejected shares are drawn, with no change bars between departments."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the six slate-over-periwinkle stacked columns with white '100%' caps are the only data marks."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: white and navy labels are all positive percentages."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: the white '100%' tops are the longest."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark 64% on light blue and white 36% on slate grey read clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Matches the two majority-admitted columns A and B."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "White headline is 8 words, single line on navy."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "White headline leads with 'Only two departments', the finding, before 'of applicants'."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Blue-grey subtitle with measure, place and period."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Blue-grey subtitle names UC Berkeley graduate admissions, % of applicants, autumn 1973."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white bold headline and light grey-blue subtitle stand out strongly against the near-black navy background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Cites Bickel, Hammel and O'Connell (1975)."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Light grey source sits right under the A–F letters on navy, rounding note after it."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source text starts at x≈120, flush with the white headline's left edge."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey on navy readable."
+          }
+        },
+        "neutral": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Royal blue Admitted and grey Rejected are exclusive parts."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Six columns."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Royal blue Admitted plus light grey Rejected: two segments in each of A–F."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Admitted on the baseline, same order every column."
+          },
+          "stack-totals-above": {
+            "answer": "n/a",
+            "evidence": "No varying totals: as a 100% chart the six stacks all reach the top line under their '100%' headers, so no total differs."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Names right of F, level with segments."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments: royal blue and grey blocks all sit above the baseline."
+          },
+          "stack-hundred": {
+            "answer": "yes",
+            "evidence": "All columns reach 100%."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Shares inside segments; F sliver unlabelled but next to 'Admitted'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Admitted' at right repeats the headline's 'admitted'; 'Rejected' names the other outcome from the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Black percentages, letters A–F and part names are all level text."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names: single letters A–F in grey grotesque."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: royal blue columns with letters beneath."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on royal blue, black on grey."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: royal blue/grey vertical columns on white."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Black '100%' printed above each column top in the grotesque face."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: plain two-part 100% columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: only royal-blue Admitted segments under light grey Rejected segments, labelled 64%/36% down to the unlabelled sliver in F."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: shares 25%–94% in this white-ground chart."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No label longer than three digits: e.g. '94%' in F's grey block, '100%' above."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Labels readable on both fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Black bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Consistent with A 64%, B 63%."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Black grotesque headline: 8 words on one line."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "'Only two departments' opens the black headline, putting the count first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, place, autumn 1973."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Grey subtitle: UC Berkeley graduate admissions, by department, autumn 1973, % of applicants."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names UCBAdmissions dataset."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Grey source line immediately under the A–F row, then 'Shares are rounded…'."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source begins at the left margin, flush with the black headline and the baseline's left end."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Medium grey UCBAdmissions source on white is clearly readable."
+          }
+        },
+        "technical": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Navy Admitted and blue-grey Rejected split each column."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Six navy-and-blue-grey columns for departments A through F."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Two segments."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Admitted on the baseline throughout."
+          },
+          "stack-totals-above": {
+            "answer": "n/a",
+            "evidence": "No varying totals: all six navy-and-grey stacks are normalised to the same height and each is topped with '100%'."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Names right of F at segment height."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments: all navy and blue-grey blocks above the baseline."
+          },
+          "stack-hundred": {
+            "answer": "yes",
+            "evidence": "All reach 100%."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Shares inside segments; F admitted sliver unlabelled, named at right."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Bold 'Admitted' and 'Rejected' at right use the headline and subtitle wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels level, including the two-word part names right of F."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No long category names: slate letters A–F only."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: letters sit under vertical navy columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels such as 64% sit on deep navy segments and dark labels like 75% sit on the mid-grey segments; both pairings clear 4.5:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: navy/blue-grey vertical columns on pale blue-white."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "'100%' above columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: two-part share columns only."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is a 100% stacked column chart; the only lines are the baseline and thin white seams between segments."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: '25%' in E's navy block is the smallest printed share."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label over three digits: the in-segment labels range from 25% to 94%, and the totals read 100%."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Readable on both fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Navy bold headline 'Only two departments admitted a majority of applicants' above the slate subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Matches A and B majorities."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Navy headline is 8 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Navy headline puts 'Only two departments' first."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, place, period."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Slate subtitle states UC Berkeley graduate admissions, % of applicants, autumn 1973."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy on pale ground."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the 1975 paper and dataset."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Slate source line sits just below the A–F letters, about y=890."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Slate source starts flush left with the navy headline."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate on pale ground readable."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "stack-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stack-several-totals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stack-segments",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stack-key-on-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stack-totals-above",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stack-part-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stack-negative",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "stack-hundred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-below",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stack-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stack-several-totals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stack-segments",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stack-key-on-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stack-totals-above",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stack-part-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stack-negative",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "stack-hundred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-below",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-several-totals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-segments",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-key-on-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-totals-above",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-part-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-negative",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-hundred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-below",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-left-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-several-totals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-segments",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-key-on-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-totals-above",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-part-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-negative",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "stack-hundred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-below",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-several-totals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-segments",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-key-on-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-totals-above",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-part-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-negative",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "stack-hundred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-below",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stack-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stack-several-totals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stack-segments",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stack-key-on-base",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stack-totals-above",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stack-part-names",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stack-negative",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "stack-hundred",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-below",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
+    },
+    {
+      "definition": "sha256:f83e680706a32fd39dad543c648bcec06c325d53a77f8dc09cd949128c425d08",
+      "checklist": "sha256:de441382106caab10dbb644ff372fd7427069171bd6f8ffcd97a3ecb025043d7",
+      "images": {
+        "clinical": "sha256:423aa7937efcba01f2806f3ba9fc03682d568e2446f4e68fa968afe1f5a98a6e",
+        "consulting": "sha256:199e6da22102caf5a496342658568a77277d15c0ef8816a299448ae99a5b6b0b",
+        "editorial": "sha256:77bcbe91dcf82638fbb7187f7e56b03fc70f32609ef3c394b6cd7759a4548e92",
+        "midnight": "sha256:a5294bfd787dd36619b0466a89863df5600659ce150ca4581f9462084d879814",
+        "neutral": "sha256:775d5c71d5701c7f2232a9e19be29cea1e4e8e200daf4507f118796b7ee96077",
+        "technical": "sha256:1dee21a56ee75a046f203b28062de3361f4d06cfb9b1e589f3950fbe2b01f782"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Value labels top out at three digits with '100%' above columns, in-segment shares being two digits like 64%."
+          }
+        },
+        "consulting": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Segments show Admitted and Rejected shares, so the only marks are stacked electric-blue and grey rectangles."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "This is a 100% stacked column chart of departments A-F rather than a line chart."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The longest value labels are the '100%' totals at three digits; segment figures like 63% have two."
+          }
+        },
+        "editorial": {
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart is a six-column 100% stack on cream, each column a rust base under warm grey."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Value labels run two digits inside the rust and grey segments, with '100%' the three-digit maximum."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The marks here are plain share rectangles, light blue Admitted under slate Rejected in each column."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart draws six full-height stacked columns on navy, values printed inside each segment."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All values are positive shares, the smallest labelled one being 25% in column E."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Labels hold at most three digits, '100%' in white above each column on the navy slide."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Every mark is a share segment, royal blue Admitted beneath grey Rejected, rather than a variance bar."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Chart type is stacked columns at 100%, with in-segment values like 64% and 36% for department A."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Printed values are all positive percentages between 25% and 94%, e.g. 34% and 66% in D."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Shares are printed as two-digit labels such as 37% and 65%, plus '100%' over each column."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Columns run vertically from the baseline at y≈803; the outside labels are '100%' figures above each one."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Marks are the two stacked shares per department, cobalt Admitted at the base and blue-grey Rejected above."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Values range from 25% up to 94%, all positive shares inside cobalt and blue-grey segments."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Digits per label stay at three or fewer, from 25% in column E to the '100%' tops."
+          }
+        }
+      }
+    }
+  ]
+}

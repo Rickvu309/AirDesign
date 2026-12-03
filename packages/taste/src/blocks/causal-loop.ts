@@ -75,7 +75,7 @@ function routes(
   return marked
 }
 
-function inCell(name: string, cell: Slot, child: Child): LayoutFrame {
+function inCell(name: string, cell: Slot, ...children: readonly Child[]): LayoutFrame {
   return {
     type: "frame",
     name,
@@ -84,7 +84,7 @@ function inCell(name: string, cell: Slot, child: Child): LayoutFrame {
       sizing: { w: "fill", h: "fill" },
       layout: { mode: "column", gap: "{space.0}", padding: flat, align: "center-center" },
     },
-    children: [child],
+    children,
   }
 }
 
@@ -101,17 +101,12 @@ function variable(kit: Kit, { key, name }: Variable, cell: Slot) {
 }
 
 function mark(kit: Kit, loop: Loop, cell: Slot) {
-  const text = `**${loop.id}**
-${loop.name}${
-    loop.goal
-      ? `
-Target: ${loop.goal}`
-      : ""
-  }`
+  const named = loop.goal ? `${loop.name}\nTarget: ${loop.goal}` : loop.name
   return inCell(
     `Loop: ${loop.id}`,
     cell,
-    kit.part("tag", { name: loop.id, text, appearance: "inline", align: "center" }),
+    kit.part("tag", { name: loop.id, text: `**${loop.id}**`, appearance: "inline", align: "center" }),
+    kit.part("label", { name: `Loop name: ${loop.id}`, text: named, size: "caption", align: "center" }),
   )
 }
 

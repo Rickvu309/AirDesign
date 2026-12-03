@@ -8,10 +8,16 @@ import { locationMap } from "./blocks/location-map.js"
 const look = looks[0]!
 const chars = (layer: ReturnType<ReturnType<typeof drawnPart>["layer"]>) => propOf(layer.stored, "text")?.chars
 const draw = (props: unknown) => drawnPart((kit) => locationMap.build(props, kit).frame, look)
+const crowded = [
+  ["Bristol", -2.588, 51.454],
+  ["Cardiff", -3.179, 51.481],
+  ["Swindon", -1.78, 51.56],
+  ["Reading", null, 51.45],
+]
 
 describe("location map", () => {
   it("aligns the map with the title and key, and clips neighbouring land at the frame", () => {
-    const drawn = draw({})
+    const drawn = draw({ items: crowded })
     const map = drawn.layer("Main map").box
     expect(map.x).toBeCloseTo(drawn.layer("Title").box.x)
     expect(map.y).toBeCloseTo(drawn.layer("Site key").box.y)
@@ -34,25 +40,43 @@ describe("location map", () => {
       land.x + ((-2.588 - bounds.west) / (bounds.east - bounds.west)) * land.w,
     )
     expect(marker.y + marker.h).toBeCloseTo(land.y + ((bounds.north - 51.454) / (bounds.north - bounds.south)) * land.h)
-    expect(chars(drawn.layer("Pin: Bristol label"))).toBe("Bristol")
+    expect(chars(drawn.layer("Name: Bristol"))).toBe("Bristol")
     expect(chars(drawn.layer("Attribution"))).toBe(
       `Source: Office for National Statistics (UK ITL1 boundaries, Jan 2025), ${ukMapLicence}`,
     )
     expect(drawn.problems).toEqual([])
   })
 
-  it("keys larger sets in input order and lists places with unknown coordinates as unmapped", () => {
-    const drawn = draw({
-      items: [
-        ["Bristol", -2.588, 51.454],
-        ["Norwich", 1.296, 52.63],
-        ["Southampton", -1.404, 50.91],
-        ["Reading", null, 51.45],
-      ],
-    })
+  it("names pins beside them through the shared legend path when every name clears", () => {
+    let asked = 0
+    const drawn = drawnPart(
+      (kit) =>
+        locationMap.build(
+          {},
+          {
+            ...kit,
+            legendNames(...args) {
+              asked += 1
+              return kit.legendNames(...args)
+            },
+          },
+        ).frame,
+      look,
+    )
+    expect(asked).toBe(1)
+    for (const name of ["Birmingham depot", "Norwich depot", "Newport depot", "Plymouth depot"]) {
+      expect(chars(drawn.layer(`Name: ${name}`))).toBe(name)
+      expect(drawn.layers.some((layer) => layer.name === `Pin: ${name} label`)).toBe(false)
+    }
+    expect(drawn.layers.some(({ name }) => name.startsWith("Site key"))).toBe(false)
+    expect(drawn.problems).toEqual([])
+  })
+
+  it("falls back to the numbered key in input order when pins crowd, listing unknown places as unmapped", () => {
+    const drawn = draw({ items: crowded })
     expect(chars(drawn.layer("Pin: Bristol label"))).toBe("1")
-    expect(chars(drawn.layer("Pin: Southampton label"))).toBe("3")
-    expect(chars(drawn.layer("Site key: Southampton"))).toBe("3  Southampton")
+    expect(chars(drawn.layer("Pin: Swindon label"))).toBe("3")
+    expect(chars(drawn.layer("Site key: Swindon"))).toBe("3  Swindon")
     expect(chars(drawn.layer("Unmapped"))).toContain("Reading")
     expect(drawn.layers.some(({ name }) => name === "Pin: Reading")).toBe(false)
     expect(drawn.problems).toEqual([])

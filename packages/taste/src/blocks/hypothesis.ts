@@ -52,7 +52,7 @@ export const hypothesis = defineBlock({
       ["hypothesis", "test", "status"],
       [
         {
-          hypothesis: "Same-day delivery raises the average basket by at least 10% in city stores",
+          hypothesis: "Same-day delivery raises basket size by at least 10% in our city stores",
           test: "Basket size rose 14% in the pilot and 3% in four matched stores over eight weeks",
           status: "Supported",
         },

@@ -1,0 +1,320 @@
+{
+  "block": "conversation",
+  "definition": "sha256:584ab60ae4b4bba0fb0c9f6eb4847214497183302e81f3cdf887ee542046e696",
+  "checklist": "sha256:81d1ee9de9e0b9ce5df8b692010b9b5ead909c6212ed2763e79e763f95a6c38d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:e1a042ea9ea26e7bc227213430ef1221e2d5ca0f7a9468223b7f4f6e89c484a3",
+    "consulting": "sha256:b43b22b509194561eccda39008bf9b89f8e8d6d550f7d6050bb012d65661a8d2",
+    "editorial": "sha256:450047531bd833f1baf16b38b54a2c2a57cabb2a934f851b662f570ccddc8be6",
+    "midnight": "sha256:e1515fd05032549144809cd32c2420eaaf3060d14b6c4ba330b4590147de0516",
+    "neutral": "sha256:3fa0523205679e69ae4855649556390915bd9b99fb214289f63ed598e042d38a",
+    "technical": "sha256:085759dbb76d157e98c196ee5a0470291e5986cc4ec2699e2a161c743e0161a8"
+  },
+  "answers": {
+    "clinical": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each of three square grey bubbles opens with a bold role: Commander, Capsule communicator, Commander."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Turns stack top to bottom: 'I believe we've had a problem here.' then 'Say again, please.' then 'Houston, we've had a problem.'"
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the third turn, the repeated report, has a blue square outline; the first two bubbles are plain grey."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "'((Then reports a main B bus undervolt))' is in double parentheses, smaller and grey under the spoken line."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "Source line under the title cites the NASA Apollo 13 air-to-ground transcription p. 160, marking it as a real excerpt."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Two-line bold near-black title 'Apollo 13 had to report its problem twice' on white is high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names NASA Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20–35."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on white over three lines ending '55 20–35' is readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each speaker label is inside the top of its own bubble, so 'Capsule communicator' clearly owns the indented middle turn."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels spell out roles 'Commander' and 'Capsule communicator' in full, not CDR/CAPCOM codes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the exhibit is three stacked speech bubbles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black speaker names on very light grey bubbles have strong contrast."
+      }
+    },
+    "consulting": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Bold dark-navy 'Commander', 'Capsule communicator', 'Commander' head each flat grey bubble."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The two Commander turns frame the indented Capcom turn in spoken order, top to bottom."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "A royal-blue outline marks only the final 'Houston, we've had a problem.' bubble; others are unmarked."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The undervolt note is wrapped in (( )) and set in smaller mid-grey type, apart from the dialogue."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The NASA transcription citation directly under the larger title identifies the exchange as an actual transcript."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Larger dark-navy bold title on white has strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites the NASA Apollo 13 transcription with date, page 160 and GET range."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source over three lines on white is readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Speaker names sit as first line inside each bubble, tying each to its own text."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain full role names 'Commander' and 'Capsule communicator' are used."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: alternating left/indented grey bubbles only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold labels on light grey #f0f0f0-like bubbles are clearly legible."
+      }
+    },
+    "editorial": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each beige bubble starts with a bold black speaker role, both Commander turns labelled separately."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Commander, Capsule communicator, Commander read downward in transcript order."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "A rust-red outline surrounds only the third turn; first two beige bubbles have no border."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "'((Then reports a main B bus undervolt))' is in double parentheses and lighter warm grey."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "Warm grey source line cites the NASA voice transcription, marking it an actual excerpt."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black two-line title on cream reads with high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source gives NASA Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20–35."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey source text on cream, hyphenated 'Air-to- / Ground', is readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold name is inside its own beige bubble above that turn's words."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Roles are written out as 'Commander' and 'Capsule communicator'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: three beige speech bubbles on cream."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown quote text reads about 13:1 on the beige blocks; the lighter brown-grey undervolt aside measures about 5.2:1 and the source note about 6:1 on cream, both above 4.5:1."
+      }
+    },
+    "midnight": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "White bold role names top each rounded navy bubble: Commander, Capsule communicator, Commander."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Rounded bubbles run top to bottom in the order said, the repeated Commander turn last."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the last bubble has a rounded periwinkle outline; the other two are plain dark fills."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The undervolt note is in (( )) and dimmer grey-blue under the white spoken line."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "Grey-blue NASA transcription citation under the white title marks the excerpt as real."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title on near-black navy has very high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the NASA Apollo 13 transcription with page and GET timestamp range."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey-blue source on dark navy is clearly legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Speaker names are inside each rounded bubble at its top-left."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Full role names, no abbreviations, in white bold."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the exhibit is three dark navy chat bubbles (Commander, Capsule communicator offset right, Commander outlined in light blue) holding transcript lines."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold labels on slightly lighter navy bubbles contrast strongly."
+      }
+    },
+    "neutral": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each rounded light-grey bubble opens with a bold black role name."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "First report, Houston's request, then the second report, in descending order."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "A rounded cobalt outline marks only the third bubble."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "'((Then reports a main B bus undervolt))' is set off with double parentheses in grey smaller text."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The NASA transcription source line under the title labels it an actual excerpt."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title on white is high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Cites NASA Apollo 13 Technical Air-to-Ground Voice Transcription, p. 160."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source text on white across three lines is readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names sit inside each rounded bubble directly above that speaker's words."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Uses 'Commander' and 'Capsule communicator' rather than call-sign codes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: rounded grey bubbles in a stack."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold labels on very light grey bubbles are clear."
+      }
+    },
+    "technical": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Bold dark-navy role names head all three compact bubbles."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "Turns read downward in spoken order; the last bubble holds 'Houston, we've had a problem.' on one line."
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Dark-navy outline frames only the third turn; first two pale bubbles are borderless."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The undervolt note is in (( )) and slate grey under the spoken line."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The slate NASA transcription citation under the title marks the dialogue as an actual record."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold grotesque title on pale blue-white background is high contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names NASA Apollo 13 transcription, April 1970, p. 160, GET 02 07 55 20–35."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on near-white is legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name is the first line in its own tight bubble."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Spelled-out roles 'Commander' and 'Capsule communicator'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: three pale blue-grey transcript boxes stack in a staggered column, the last Commander box framed with a navy outline, with no bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Speaker names and quotes are near-black (about 15:1 on the pale box); the grey-blue source line and the ((Then reports a main B bus undervolt)) note measure about 7:1 and 6.7:1."
+      }
+    }
+  }
+}

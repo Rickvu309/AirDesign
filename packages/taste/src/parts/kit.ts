@@ -80,8 +80,8 @@ export function partKits({
     } = {},
   ): Kit {
     return {
-      legendNames(entries, groups, sampleSize) {
-        return namesForLegend(this, entries, groups, sampleSize)
+      legendNames(entries, groups, sampleSize, fallback) {
+        return namesForLegend(this, entries, groups, sampleSize, fallback)
       },
       directNameWidth(text) {
         return nameWidth(this, text)

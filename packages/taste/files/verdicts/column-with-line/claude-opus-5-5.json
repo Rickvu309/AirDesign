@@ -1,0 +1,704 @@
+{
+  "block": "column-with-line",
+  "definition": "sha256:e636172fd9b8a2fcb17b9215239237dea448674a95440d222bc7fec844b3c562",
+  "checklist": "sha256:3e04b557d643ea56ab10794cf561541765393f018f3e75af73f77a5796b314b2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-03",
+  "images": {
+    "clinical": "sha256:7d20ab03265b7a6c0e73f2cf5476787247a3a3b81cd2a5e2ce070bf97c8cf94e",
+    "consulting": "sha256:22a6c44f072f9b23206169c7367ce45ff9d46b44e9a8659f0afe101033c17135",
+    "editorial": "sha256:0366cb1b35a0072e52ab87eb87828be700fa68970f44da089e7bcce50455cd9f",
+    "midnight": "sha256:19a3ac82e5d98ab64f8865f09e4d49ba9854d19757c25a21c41caa61063c0a83",
+    "neutral": "sha256:d5e3e2d711e278a098b5bd7b95b667a92c2dd50cefd71c534b7f6285e87376c4",
+    "technical": "sha256:88ce6b9e15abb1890af8fde379ce68e4e33cd98fe9b5aebef5259e5a428f54d0"
+  },
+  "answers": {
+    "clinical": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Blue columns show passengers in millions; dark line shows annual growth in %, for the same years 1956–1960."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "One year axis below; each line vertex (15.6% at 1956, 3.4% at 1958, 11.2% at 1960) sits over its column's centre."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "The two scales measure different units, a share and a count: the black growth line is named 'Annual growth, %' at its right end near 11.2%, and the blue columns are named 'Passengers, millions' level with their middle."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Columns rise from a grey baseline; 3.94 is about 69% the height of 5.71, consistent with a zero start."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "A single dark line runs above the five blue columns."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "Series names with units at right ('Annual growth, %', 'Passengers, millions') and subtitle 'millions and %'."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "Line labelled at first and highest 15.6%, lowest 3.4% (1958) and last 11.2%."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Categories are years 1956 to 1960."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five vertical blue columns with labels above."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive column values 3.94–5.71 sit just above each column top."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the 1958 dip to 3.4% is shown only as a vertex of the growth line, with its label below the vertex, and there are no delta bars or ± change pins."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only three line points labelled (15.6%, 3.4%, 11.2%); 1957 and 1959 left unlabelled."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every growth label is positive (15.6%, 3.4%, 11.2%) and all five column values run from 3.94 up to 5.71."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: column labels are three-digit decimals like 4.42 and 5.14, and the line labels peak at 15.6%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark text on white above columns and beside the line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Series labels sit level with their series: 'Annual growth, %' beside the line end, 'Passengers, millions' beside the columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Passengers' and 'Annual growth' repeat the subtitle's words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All year, value and series labels are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: four-digit years 1956–1960."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: category years sit under vertical columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white; years in slate grey still readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Airline traffic rose every year, but growth slowed sharply in 1958'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states rising columns and the 1958 growth dip, both visible (3.4% low)."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (passengers, annual growth), coverage (international airlines) and period 1956–1960."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reader can identify international airline passengers, millions and %, 1956–1960."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white; subtitle slate on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source in slate grey on white, readable."
+      }
+    },
+    "consulting": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Bright blue passenger columns (millions) paired with a navy annual-growth line (%) on the same years."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "One year axis; the 3.4% vertex sits over the centre of the 1958 column."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "Passengers in millions and growth in percent are different units; each series is named in the right margin, 'Annual growth, %' beside the dark line's end and 'Passengers, millions' beside the bright blue 1960 column."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Blue columns stand on a grey baseline; heights proportional (3.94 shortest, 5.71 tallest)."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "One navy line above the columns."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "Units named both in the subtitle ('millions and %') and at each series."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "15.6% at the first/highest point, 3.4% at the low, 11.2% at the end."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Categories are years 1956–1960."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five upright electric-blue columns with values printed on top."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Labels 3.94, 4.42, 4.57, 5.14, 5.71 above each positive column."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the exhibit has plain passenger columns and one growth line, no delta bars."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Line labels only at extremes and endpoints; 1957 and 1959 vertices bare."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: growth line bottoms out at a positive 3.4% and every column is above zero."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: the longest are three-digit figures like 4.42 and 15.6%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value labels on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Annual growth, %' level with the line's right end; 'Passengers, millions' level with the columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Series labels match the subtitle wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Year labels, the right-hand series names and every value label run horizontally; nothing rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the x-axis categories are the four-character years 1956, 1957, 1958, 1959 and 1960, centred under each column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: years 1956–1960 sit centred beneath vertical columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black and grey labels on white, clearly legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Deep navy bold title 'Airline traffic rose every year, but growth slowed sharply in 1958' heads the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title's 'growth slowed sharply in 1958' matches the line's V at 3.4%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle: international airline passengers and annual growth, 1956–1960, millions and %."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, measures with units and period all named in title and subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold title 'Airline traffic rose every year…' is near-black on white, and the grey subtitle with 'millions and %' is still a mid-dark grey that clears 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Box, Jenkins and Reinsel and the AirPassengers series."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey 'Source: Box, Jenkins and Reinsel…' on white stays legible at its size."
+      }
+    },
+    "editorial": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Rust columns for passengers (millions) with a black growth-rate line (%) over the same five years."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "Single year axis; line vertices align with the centres of the rust columns."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "The rust columns carry passenger counts and the thin black line carries a percentage, two distinct units, and the right-hand labels spell out 'Passengers, millions' and 'Annual growth, %'."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Rust columns sit on a grey baseline with proportional heights."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "One black line across the top band."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "'Annual growth, %' and 'Passengers, millions' at right; subtitle repeats units."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "15.6% (first, highest), 3.4% (lowest), 11.2% (last) labelled."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Years 1956–1960 along the axis."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: rust-coloured columns stand vertically on a cream ground."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive values printed above each rust column top."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: rust columns plus a black growth line; no plus/minus delta bars."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only three of five line points carry labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: lowest number on the slide is the 3.4% growth in 1958."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: 5.14 and 11.2% are the longest forms."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on cream background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Series labels placed beside the line and beside the column band respectively."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse 'Passengers' and 'Annual growth' from the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the categories along the cream baseline are single year labels such as 1957 and 1959, with no truncation needed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: category years lie under upright rust columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark and taupe text on cream readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold black title above the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline names the rise and the 1958 slowdown, both visible."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Taupe subtitle gives measure, international scope and 1956–1960."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, units (millions and %) and period identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black sans title on the warm cream background, far above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names the AirPassengers series and its authors."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Taupe source on cream remains readable."
+      }
+    },
+    "midnight": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Light blue passenger columns (millions) with a white annual-growth line (%) on the same years."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "One year axis; white line points sit above column centres."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "On the navy slide the white growth line is tagged 'Annual growth, %' and the periwinkle columns 'Passengers, millions', so the percent and the count scale each name their own unit."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Columns start from a grey baseline on navy, heights proportional."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "One white line."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "'Annual growth, %' and 'Passengers, millions' in white at right."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "White labels 15.6%, 3.4%, 11.2% at first/high, low and last points."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Light grey year labels 1956, 1957, 1958, 1959, 1960 under the columns: consecutive periods."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: periwinkle columns rise vertically from the navy baseline."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "White values above each column top."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: change is only implied by the white line falling from 15.6% to the 3.4% trough and rising again; no variance bars or arrows are drawn."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Line labelled at three points only."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: white labels range from 3.4% to 15.6% and 3.94 to 5.71."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: e.g. white '4.57' above the 1958 column."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White value labels on dark navy, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Series labels sit level with the line and with the column band."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the subtitle's terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "White labels such as 'Passengers, millions' and '11.2%' are set level, none rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: the axis shows four-digit years in light grey."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: years sit under vertical periwinkle columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The value labels such as 4.57 above the columns and the 3.4% under the trough are white on the dark navy ground, far above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "White bold title at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the rising columns and 1958 growth trough."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Blue-grey subtitle names measure, scope and 1956–1960."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, units and period identifiable from title and subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White title on navy; subtitle light blue-grey also readable."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Light grey line names 'Box, Jenkins and Reinsel, AirPassengers series (R datasets)' on navy."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line 'Source: Box, Jenkins and Reinsel…' at the bottom left is a light grey-blue on near-black navy, comfortably readable at well over 4.5:1."
+      }
+    },
+    "neutral": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Royal blue passenger columns and a black growth line, same years, different measures."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "Shared year axis; line vertices centred above columns."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "Growth in % and passengers in millions are different measures; the plain right-side captions 'Annual growth, %' and 'Passengers, millions' name each, set next to the line end and the royal-blue columns."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Columns rest on a grey baseline, proportional heights."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "Single black line."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "Measures and units named at the series and in the subtitle."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "First/highest 15.6%, lowest 3.4%, last 11.2% labelled."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Category axis reads 1956 through 1960 in grey under royal-blue columns: yearly periods."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: royal-blue columns stand upright on a grey baseline."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Values sit above the column tops."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart has only five royal-blue level columns and one growth line, with no difference bars between years."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Middle points 1957 and 1959 left unlabelled."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the black line's lowest point is labelled '3.4%' over 1958, and every column is above zero."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label over three digits: the 1956 column reads 3.94 and the line's first point reads 15.6%, both three significant digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels like 5.71 and 4.42 sit above the column tops in black on white, not on the blue fill, giving maximum contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Right-hand series labels level with their series."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same words as the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Black grotesque labels, including 'Annual growth, %' at right, all read left to right on the level."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: short year labels 1956–1960 in grey."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: royal-blue vertical columns with years beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category years 1956–1960 under the axis are mid-grey on white and the series captions at right are black, both readable above AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Black bold grotesque headline about airline traffic and the 1958 slowdown at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "States yearly rise and 1958 slowdown, both visible."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle names measure, international scope, 1956–1960."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, units and period clear."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black bold headline and the darker grey 'International airline passengers…' subtitle sit on a pure white ground with strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names the AirPassengers dataset and authors."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Medium grey AirPassengers source line on pure white reads clearly."
+      }
+    },
+    "technical": {
+      "combo-related-measures": {
+        "answer": "yes",
+        "evidence": "Deep navy-blue passenger columns plus a dark growth line over the same years."
+      },
+      "combo-shared-axis": {
+        "answer": "yes",
+        "evidence": "One year axis; line points centred over columns."
+      },
+      "combo-second-axis": {
+        "answer": "yes",
+        "evidence": "The dark navy columns hold millions of passengers and the line holds % growth, two units, each named at right: 'Annual growth, %' at the line end, 'Passengers, millions' level with the columns."
+      },
+      "combo-zero": {
+        "answer": "yes",
+        "evidence": "Columns on a grey baseline, proportional heights."
+      },
+      "combo-one-line": {
+        "answer": "yes",
+        "evidence": "One dark line."
+      },
+      "combo-names-units": {
+        "answer": "yes",
+        "evidence": "'Annual growth, %' and 'Passengers, millions' plus subtitle units."
+      },
+      "combo-line-labels": {
+        "answer": "yes",
+        "evidence": "15.6%, 3.4%, 11.2% at first/high, low and last."
+      },
+      "combo-time": {
+        "answer": "yes",
+        "evidence": "Slate year labels 1956–1960 sit below the navy columns: one column per year."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: deep navy columns are vertical on a pale blue-white field."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive values above column tops."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: navy columns with a dark polyline, no delta markers."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only three line labels."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: '3.4%' over 1958 is the smallest figure; column labels 3.94–5.71."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: '11.2%' at the line's end is typical."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The value labels 3.94 through 5.71 float above each navy column in dark ink on the pale page, and 11.2% sits below the line end on the same light ground."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Series labels level with line and columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same terms as subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Series names 'Annual growth, %' and 'Passengers, millions' and all values set horizontally in the technical sans."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names: years in slate under each navy column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: categories are years beneath vertical navy columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy and slate labels on pale ground."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title spanning to about x=1125, subtitle in slate beneath."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the visible rise and 1958 dip."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle gives measure, scope, period."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subject, units and period identifiable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy-black headline and slate-blue subtitle sit on a very pale blue-white page and both read clearly above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Slate line 'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' under the axis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source on pale ground readable."
+      }
+    }
+  }
+}

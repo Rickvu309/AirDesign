@@ -11,7 +11,7 @@ export const causalLoop = {
     ringLayers(layers).filter(({ name }) => name.startsWith("Variable: ")).length,
   ],
   "causal-loop-loop-marks": (layers: readonly Layer[]) => [
-    layers.filter(({ chars }) => /^[RB][0-9]+\n/.test(chars ?? "")).length,
+    layers.filter(({ chars }) => /^[RB][0-9]+$/.test(chars ?? "")).length,
   ],
   "causal-loop-signed-links": (layers: readonly Layer[]) => {
     const lines = ringLayers(layers).filter(({ shape }) => shape === "line")

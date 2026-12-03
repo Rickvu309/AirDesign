@@ -1,482 +1,13 @@
 {
   "block": "causal-loop",
-  "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
+  "definition": "sha256:bab05016f4b21c3691930645bcda7d3d75e7c7ada19504c4ae90a34988535e20",
   "checklist": "sha256:619fa0adf849b47c98fc89152197e97d93140b0c9dcd9387e900bd40db6d6e25",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Requests waiting, calls and the other factors can vary. Signed arrows depict causal influence."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "Five links carry a plus and Staffed hours to Requests waiting carries a minus."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing both return to Requests waiting, and the key defines R and B."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "B1 shows Target: <40 and the right-hand link to Staffed hours says delay."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "The two loops use separate left and right paths around Requests waiting."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "Five unboxed names sit beside curved arrows forming two rounded loops."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "Five variables and two named loops address the service backlog."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark slate heading appears on white."
-      },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "R1 and B1 are unboxed loop identifiers."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "The diagram has loop captions without tags."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The staffing and call captions give loop names only."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "The loop codes are legend symbols rather than tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No repeated status badge appears."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "The plain R1 and B1 text has no tag surface."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each loop caption is inside its own loop and delay sits on the staffing arrow."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Requests waiting describes the backlog in the title in ordinary words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The exhibit is built from curves and has no data bars."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The visible key expands R to reinforcing and B to balancing."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark variable names and blue-grey key have a white immediate background."
-      }
-    },
-    "consulting": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Status calls and Hours on calls name changing quantities linked by signed influences."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "Every arrow has a sign, including the plus beside delay and the minus into the center."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "Call spiral and Staffing have the R1 and B1 labels keyed below, and both paths close."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "The Staffing loop prints Target: <40 and marks the Staffing pressure to Staffed hours lag."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "The grey paths circle separately and meet at one shared variable."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "The variable names are bare type and the arrows bend into two rounded lobes."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "The diagram has one backlog story, five variables and two loop labels."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The deep navy serif title contrasts with the white slide."
-      },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "The R1 and B1 identifiers have no tag treatment."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "The loop notes are ordinary text and no tags appear."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Call spiral and Staffing name loops without status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "The loop codes are keyed notation without tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No status appears as a repeated filled tag."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "All central captions are plain text on white without tag backgrounds."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "R1 sits inside the left circuit and B1 inside the right circuit."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The Call spiral caption matches Status calls and Hours on calls."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Arcs show relations and no horizontal bars appear."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key defines R and B used in the two loop labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy captions and medium-dark grey explanatory text sit on white."
-      }
-    },
-    "editorial": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Variable quantities such as Requests waiting and Staffed hours are connected by signed causal arrows."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "All six brown paths carry signs, with the sole minus returning from Staffed hours."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "The named R1 and B1 circuits return to the center and the bottom key defines both letters."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "The right loop includes Target: <40 and identifies a delay on its descending arrow."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "The Call spiral and Staffing paths are spatially distinct around their shared center."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "The names have no enclosure and the brown connectors curve around both loop captions."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "Five variable labels and two named loops explain the same backlog."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black serif heading contrasts with the cream field."
-      },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "R1 and B1 are bare text identifying loops."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "There are no standalone tags in the loop captions."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The captions give the loop names and a target without status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "There are no tags with fill or content to distinguish a category."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Neither of the unboxed loop labels is a repeated status tag."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "There is no tag fill behind the loop labels."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Staffing is centered inside the right loop and delay lies on that loop’s downward link."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Staffing, Staffing pressure and Staffed hours use consistent language in the right circuit."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars in the feedback diagram."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The key explains the R and B used beside Call spiral and Staffing."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown variable labels and the brown-grey key are clear on cream."
-      }
-    },
-    "midnight": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "The arrows are signed influences between changing factors such as requests and staffed time."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "Each pale arrow has a readable plus or minus, including the delay link."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are named and keyed and each returns to Requests waiting."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "Target: <40 is under Staffing and delay is written above Staffed hours."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "No path crosses another as the left and right loops circle the shared request variable."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "Bare variable names are joined by curved arrows in two rounded paths."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "The single service backlog story uses five variables and two loops."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-white headline has a deep navy background."
-      },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "R1 and B1 are bare loop codes without tag shapes."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "The captions are unboxed text with no tag component."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No status badge accompanies the target or named loops."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "The letters identifying the loops are part of the diagram notation."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No status is repeated in separately filled tags."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "The identifiers sit on the slide background without tag surfaces."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The plus and minus labels sit on their arrows and Call spiral sits within the left route."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Requests waiting is a plain expression of the service backlog named above."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal data bars are drawn."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The bottom key spells out the R and B notation used in the loops."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white variable names and the light grey key stand out on dark navy."
-      }
-    },
-    "neutral": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Status calls, waiting requests and staffing quantities are treated as changing variables by the signed arrows."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "Each of the six arrows shows a plus or minus explained by the legend."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are keyed and both close through Requests waiting."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "The right path shows both Target: <40 and a delay before Staffed hours."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "Two non-crossing routes extend left and right from the center."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "The unboxed names are surrounded by curved loop arrows."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "Two labeled loops use only five variables to explain the backlog."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The charcoal headline is on white."
-      },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "The design uses unboxed loop codes rather than tag elements."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "R1 and B1 are labels inside arcs without a tag."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The two loop captions name mechanisms rather than presenting status tags."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "There is no fill-coded tag in either loop."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "There are no repeated status badges."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "The feedback model uses plain text without tag backgrounds."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "B1 and Target: <40 sit inside the right-hand Staffing circuit."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The call labels repeat the ordinary word calls used to name the Call spiral."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The slide has no horizontally encoded bars."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The legend defines R and B beneath the diagram."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Charcoal names and dark grey legend text sit on white."
-      }
-    },
-    "technical": {
-      "causal-loop-variables": {
-        "answer": "yes",
-        "evidence": "Requests waiting, Staffing pressure and the other variable quantities are connected by arrows of claimed influence."
-      },
-      "causal-loop-link-polarity": {
-        "answer": "yes",
-        "evidence": "Five plus marks and one minus mark account for all six arrows."
-      },
-      "causal-loop-loop-polarity": {
-        "answer": "yes",
-        "evidence": "R1 Call spiral and B1 Staffing are distinct named paths that return to the center, with R and B explained below."
-      },
-      "causal-loop-delays-goals": {
-        "answer": "yes",
-        "evidence": "The B1 path names Target: <40 and places delay before the Staffed hours arrowhead."
-      },
-      "causal-loop-focus": {
-        "answer": "yes",
-        "evidence": "There are separate outer arcs and distinct return arrows into Requests waiting."
-      },
-      "causal-loop-notation": {
-        "answer": "yes",
-        "evidence": "The loop paths curve around plain, unboxed variable names."
-      },
-      "causal-loop-scope": {
-        "answer": "yes",
-        "evidence": "Five labels and two loops tell one service backlog story."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy heading is set on nearly white blue-grey."
-      },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "The identifiers are bare loop notation."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tag appears on the pale diagram surface."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The names Call spiral and Staffing are loop captions with no status badge."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "The loop letters have a legend and no tag treatment."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No status is shown in repeating tag fills."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "The plain-text captions have no tag background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The minus is on the Staffed hours return link and delay is on the descending staffing link."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The Staffing caption and its pressure and hours variables use related plain terms."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars encode quantities along the labelled loops."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "The legend spells out the R and B prefixes next to the two loop names."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Deep navy labels and slate legend text stand out on the pale blue-grey field."
-      }
-    }
-  },
+  "answers": {},
   "images": {
     "clinical": "sha256:412317ff2dc815b890b3b174dc16fc74d32a08889f3009aa67cd6047ea1cad0d",
     "consulting": "sha256:5b6a5a6393add928c9715fc34072782a95202f6375a09a7cd88e96a2a8baa992",
@@ -836,6 +367,1167 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2bc2c5956c434338779448c850043c53a0d788e296a86091ca0da123c6f60f71",
+      "checklist": "sha256:619fa0adf849b47c98fc89152197e97d93140b0c9dcd9387e900bd40db6d6e25",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Requests waiting, calls and the other factors can vary. Signed arrows depict causal influence."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "Five links carry a plus and Staffed hours to Requests waiting carries a minus."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "R1 Call spiral and B1 Staffing both return to Requests waiting, and the key defines R and B."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "B1 shows Target: <40 and the right-hand link to Staffed hours says delay."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "The two loops use separate left and right paths around Requests waiting."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "Five unboxed names sit beside curved arrows forming two rounded loops."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "Five variables and two named loops address the service backlog."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark slate heading appears on white."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "R1 and B1 are unboxed loop identifiers."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "The diagram has loop captions without tags."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The staffing and call captions give loop names only."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "The loop codes are legend symbols rather than tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status badge appears."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "The plain R1 and B1 text has no tag surface."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each loop caption is inside its own loop and delay sits on the staffing arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Requests waiting describes the backlog in the title in ordinary words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit is built from curves and has no data bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The visible key expands R to reinforcing and B to balancing."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark variable names and blue-grey key have a white immediate background."
+          }
+        },
+        "consulting": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Status calls and Hours on calls name changing quantities linked by signed influences."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "Every arrow has a sign, including the plus beside delay and the minus into the center."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "Call spiral and Staffing have the R1 and B1 labels keyed below, and both paths close."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The Staffing loop prints Target: <40 and marks the Staffing pressure to Staffed hours lag."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "The grey paths circle separately and meet at one shared variable."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "The variable names are bare type and the arrows bend into two rounded lobes."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "The diagram has one backlog story, five variables and two loop labels."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The deep navy serif title contrasts with the white slide."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "The R1 and B1 identifiers have no tag treatment."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "The loop notes are ordinary text and no tags appear."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Call spiral and Staffing name loops without status tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "The loop codes are keyed notation without tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No status appears as a repeated filled tag."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "All central captions are plain text on white without tag backgrounds."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "R1 sits inside the left circuit and B1 inside the right circuit."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Call spiral caption matches Status calls and Hours on calls."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Arcs show relations and no horizontal bars appear."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The key defines R and B used in the two loop labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy captions and medium-dark grey explanatory text sit on white."
+          }
+        },
+        "editorial": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Variable quantities such as Requests waiting and Staffed hours are connected by signed causal arrows."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "All six brown paths carry signs, with the sole minus returning from Staffed hours."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "The named R1 and B1 circuits return to the center and the bottom key defines both letters."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The right loop includes Target: <40 and identifies a delay on its descending arrow."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "The Call spiral and Staffing paths are spatially distinct around their shared center."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "The names have no enclosure and the brown connectors curve around both loop captions."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "Five variable labels and two named loops explain the same backlog."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black serif heading contrasts with the cream field."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "R1 and B1 are bare text identifying loops."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "There are no standalone tags in the loop captions."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The captions give the loop names and a target without status tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "There are no tags with fill or content to distinguish a category."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Neither of the unboxed loop labels is a repeated status tag."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "There is no tag fill behind the loop labels."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Staffing is centered inside the right loop and delay lies on that loop’s downward link."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Staffing, Staffing pressure and Staffed hours use consistent language in the right circuit."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars in the feedback diagram."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The key explains the R and B used beside Call spiral and Staffing."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown variable labels and the brown-grey key are clear on cream."
+          }
+        },
+        "midnight": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "The arrows are signed influences between changing factors such as requests and staffed time."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "Each pale arrow has a readable plus or minus, including the delay link."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "R1 Call spiral and B1 Staffing are named and keyed and each returns to Requests waiting."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "Target: <40 is under Staffing and delay is written above Staffed hours."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "No path crosses another as the left and right loops circle the shared request variable."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "Bare variable names are joined by curved arrows in two rounded paths."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "The single service backlog story uses five variables and two loops."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-white headline has a deep navy background."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "R1 and B1 are bare loop codes without tag shapes."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "The captions are unboxed text with no tag component."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status badge accompanies the target or named loops."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "The letters identifying the loops are part of the diagram notation."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No status is repeated in separately filled tags."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "The identifiers sit on the slide background without tag surfaces."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The plus and minus labels sit on their arrows and Call spiral sits within the left route."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Requests waiting is a plain expression of the service backlog named above."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal data bars are drawn."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The bottom key spells out the R and B notation used in the loops."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white variable names and the light grey key stand out on dark navy."
+          }
+        },
+        "neutral": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Status calls, waiting requests and staffing quantities are treated as changing variables by the signed arrows."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "Each of the six arrows shows a plus or minus explained by the legend."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "R1 Call spiral and B1 Staffing are keyed and both close through Requests waiting."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The right path shows both Target: <40 and a delay before Staffed hours."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "Two non-crossing routes extend left and right from the center."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "The unboxed names are surrounded by curved loop arrows."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "Two labeled loops use only five variables to explain the backlog."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The charcoal headline is on white."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "The design uses unboxed loop codes rather than tag elements."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "R1 and B1 are labels inside arcs without a tag."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The two loop captions name mechanisms rather than presenting status tags."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "There is no fill-coded tag in either loop."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "There are no repeated status badges."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "The feedback model uses plain text without tag backgrounds."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "B1 and Target: <40 sit inside the right-hand Staffing circuit."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The call labels repeat the ordinary word calls used to name the Call spiral."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The slide has no horizontally encoded bars."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The legend defines R and B beneath the diagram."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Charcoal names and dark grey legend text sit on white."
+          }
+        },
+        "technical": {
+          "causal-loop-variables": {
+            "answer": "yes",
+            "evidence": "Requests waiting, Staffing pressure and the other variable quantities are connected by arrows of claimed influence."
+          },
+          "causal-loop-link-polarity": {
+            "answer": "yes",
+            "evidence": "Five plus marks and one minus mark account for all six arrows."
+          },
+          "causal-loop-loop-polarity": {
+            "answer": "yes",
+            "evidence": "R1 Call spiral and B1 Staffing are distinct named paths that return to the center, with R and B explained below."
+          },
+          "causal-loop-delays-goals": {
+            "answer": "yes",
+            "evidence": "The B1 path names Target: <40 and places delay before the Staffed hours arrowhead."
+          },
+          "causal-loop-focus": {
+            "answer": "yes",
+            "evidence": "There are separate outer arcs and distinct return arrows into Requests waiting."
+          },
+          "causal-loop-notation": {
+            "answer": "yes",
+            "evidence": "The loop paths curve around plain, unboxed variable names."
+          },
+          "causal-loop-scope": {
+            "answer": "yes",
+            "evidence": "Five labels and two loops tell one service backlog story."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy heading is set on nearly white blue-grey."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "The identifiers are bare loop notation."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tag appears on the pale diagram surface."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The names Call spiral and Staffing are loop captions with no status badge."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "The loop letters have a legend and no tag treatment."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No status is shown in repeating tag fills."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "The plain-text captions have no tag background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The minus is on the Staffed hours return link and delay is on the descending staffing link."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Staffing caption and its pressure and hours variables use related plain terms."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars encode quantities along the labelled loops."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The legend spells out the R and B prefixes next to the two loop names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy labels and slate legend text stand out on the pale blue-grey field."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "causal-loop-variables",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "causal-loop-link-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "causal-loop-loop-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "causal-loop-delays-goals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "causal-loop-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "causal-loop-notation",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "causal-loop-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "causal-loop-variables",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "causal-loop-link-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "causal-loop-loop-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "causal-loop-delays-goals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "causal-loop-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "causal-loop-notation",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "causal-loop-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "causal-loop-variables",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "causal-loop-link-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "causal-loop-loop-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "causal-loop-delays-goals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "causal-loop-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "causal-loop-notation",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "causal-loop-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "causal-loop-variables",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "causal-loop-link-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "causal-loop-loop-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "causal-loop-delays-goals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "causal-loop-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "causal-loop-notation",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "causal-loop-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "causal-loop-variables",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "causal-loop-link-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "causal-loop-loop-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "causal-loop-delays-goals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "causal-loop-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "causal-loop-notation",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "causal-loop-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "causal-loop-variables",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "causal-loop-link-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "causal-loop-loop-polarity",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "causal-loop-delays-goals",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "causal-loop-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "causal-loop-notation",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "causal-loop-scope",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

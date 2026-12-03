@@ -464,7 +464,7 @@ export type LegendAnchor = {
 export type LegendGroups = readonly (readonly LegendAnchor[])[] | "named"
 export type LegendPlacement = {
   readonly labels: readonly PartNode[]
-  readonly key?: PartNode
+  readonly key?: PartNode | LayoutFrame
   readonly group?: number
 }
 
@@ -477,6 +477,8 @@ export function legendNames(
   entries: readonly LegendEntry[],
   groups: LegendGroups,
   sampleSize: LegendSampleSize = "square",
+  fallback: () => PartNode | LayoutFrame = () =>
+    kit.part("legend", { entries, spacing: "series", sampleSize }, { sizing: { w: "fill", h: "hug" } }),
 ): LegendPlacement {
   if (groups === "named" || entries.length === 0) return { labels: [] }
   const clearance = kit.number("{part.legend.near}")
@@ -488,11 +490,7 @@ export function legendNames(
         return kit.directNameWidth(words) <= w && kit.labelSize(words).h + clearance <= h
       }),
   )
-  if (group < 0)
-    return {
-      labels: [],
-      key: kit.part("legend", { entries, spacing: "series", sampleSize }, { sizing: { w: "fill", h: "hug" } }),
-    }
+  if (group < 0) return { labels: [], key: fallback() }
   const keys = keysOf(entries.map((entry) => entry.key ?? entry.words))
   return {
     group,

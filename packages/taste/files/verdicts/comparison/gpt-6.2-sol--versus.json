@@ -1,555 +1,14 @@
 {
   "block": "comparison",
   "variant": "versus",
-  "definition": "sha256:bd5266a8f50c7f91806a72c85e4fb723ff8bf7a2bb8340c0a140c89d66099726",
-  "checklist": "sha256:1356957e25523e53cfbc2589f48d377b4f279ac2ef047e23e7be69c3bb617d4c",
+  "definition": "sha256:4b5187b971e0fc3e11788412838d36f92d832012dbdd6ec39f573906670866fe",
+  "checklist": "sha256:8a4fbc2a271e8ddac1667602c62f5e8538c9dbc86ef446b904bd1d49117acf63",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "comparison-subject-count": {
-        "answer": "yes",
-        "evidence": "Branch dispatch and Shared dispatch are the only subjects."
-      },
-      "comparison-column-heading": {
-        "answer": "yes",
-        "evidence": "Both columns have an explicit heading above their dispatch points."
-      },
-      "comparison-matching-points": {
-        "answer": "yes",
-        "evidence": "Both sides cover job assignment, queue arrangement and urgent call routing in the same order."
-      },
-      "comparison-shared-columns": {
-        "answer": "yes",
-        "evidence": "The columns share aligned headings and three aligned bullet rows around a central gutter."
-      },
-      "comparison-same-parts": {
-        "answer": "yes",
-        "evidence": "Both have a rule, a heading and three bullets. VS is centered in the gutter."
-      },
-      "comparison-heading-band": {
-        "answer": "yes",
-        "evidence": "The top rules line up and the first assignment bullets start level."
-      },
-      "comparison-one-accent": {
-        "answer": "yes",
-        "evidence": "Only Proposed has the blue top rule. Current has a light gray rule."
-      },
-      "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Current · Branch dispatch is on the left and Proposed · Shared dispatch is on the right."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large bold headline is dark on white."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The central VS badge is two characters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Both characters in VS appear on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The VS badge links the two columns. Current and Proposed are in the headings."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "VS signals the relationship of the two sides without relying on its pale fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The central VS badge occurs once."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate VS text sits on a very pale gray fill."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All six bullets are simple present-tense statements with an explicit subject."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Assignment mode, queue and urgent handling are peer comparison attributes."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Each dispatch attribute has a dot bullet."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Each dispatch state is named immediately before its own list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Every line ends with a content word and no trailing punctuation or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Plain dots mark both lists."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark dispatch descriptions and bullets are on white."
-      }
-    },
-    "consulting": {
-      "comparison-subject-count": {
-        "answer": "yes",
-        "evidence": "Two dispatch models occupy the grid."
-      },
-      "comparison-column-heading": {
-        "answer": "yes",
-        "evidence": "Serif headings name Current · Branch dispatch and Proposed · Shared dispatch above the bullets."
-      },
-      "comparison-matching-points": {
-        "answer": "yes",
-        "evidence": "Assignment timing, queues and urgent calls are covered on both sides in the same sequence."
-      },
-      "comparison-shared-columns": {
-        "answer": "yes",
-        "evidence": "The two rules have equal spans and counterpart bullets share baselines."
-      },
-      "comparison-same-parts": {
-        "answer": "yes",
-        "evidence": "Both subjects have a top rule, a serif name and three bullet points."
-      },
-      "comparison-heading-band": {
-        "answer": "yes",
-        "evidence": "The two column rules, names and first bullets start level."
-      },
-      "comparison-one-accent": {
-        "answer": "yes",
-        "evidence": "Only the proposed Shared dispatch side has a vivid blue upper rule."
-      },
-      "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "The Current prefix appears on the left and the Proposed prefix on the right."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline uses large dark navy lettering on white."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The badge reads VS, two characters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "VS fits on one line inside the rounded square."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The badge is a separator and the state labels are in the headings."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The VS letters express the comparison without relying on the light gray background."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No second VS badge is shown."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark gray letters sit on a pale gray badge."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All the bullets pair a subject with a present-tense verb, such as Branches assign and One team assigns."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The bullets list distinct features without sequence or rank."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Plain dots mark all three features in each column."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The two serif state headings introduce their own lists."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No bullet ends in a conjunction, semicolon or comma."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The lists use plain dots."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy list text contrasts with white."
-      }
-    },
-    "editorial": {
-      "comparison-subject-count": {
-        "answer": "yes",
-        "evidence": "Branch dispatch and Shared dispatch are the two subjects."
-      },
-      "comparison-column-heading": {
-        "answer": "yes",
-        "evidence": "Each serif state heading names the dispatch model above its points."
-      },
-      "comparison-matching-points": {
-        "answer": "yes",
-        "evidence": "The corresponding bullets address when jobs are assigned, who shares a queue and urgent call routing."
-      },
-      "comparison-shared-columns": {
-        "answer": "yes",
-        "evidence": "The two columns align their heads and matching bullets across the center badge."
-      },
-      "comparison-same-parts": {
-        "answer": "yes",
-        "evidence": "Both columns use the same order of rule, serif heading and three bullets."
-      },
-      "comparison-heading-band": {
-        "answer": "yes",
-        "evidence": "The two rules start level, as do the first job assignment items."
-      },
-      "comparison-one-accent": {
-        "answer": "yes",
-        "evidence": "The rust rule appears only over Proposed. Current uses a neutral rule."
-      },
-      "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Current · Branch dispatch precedes Proposed · Shared dispatch from left to right."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black headline sits on pale cream."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The cream badge contains just VS."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "VS is on a single line."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The badge expresses comparison. The headings carry the state wording."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "VS gives the comparison meaning regardless of its cream fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The VS badge appears once in the center."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Deep brown-gray VS letters stand out against the beige fill."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each entry is a simple present-tense statement with a subject and verb."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The three operational attributes are presented without priority or sequence."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The six attribute lines each have a black dot."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Current · Branch dispatch and Proposed · Shared dispatch introduce the lists under them."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Every bullet ends flush at its last word without punctuation or a conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The bullets are plain dots rather than pictograms."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Black text and dots sit on light cream."
-      }
-    },
-    "midnight": {
-      "comparison-subject-count": {
-        "answer": "yes",
-        "evidence": "Two dispatch states are shown on the dark slide."
-      },
-      "comparison-column-heading": {
-        "answer": "yes",
-        "evidence": "Each state appears in a white heading above its descriptions."
-      },
-      "comparison-matching-points": {
-        "answer": "yes",
-        "evidence": "Both sides follow jobs, queues and urgent calls in the same order."
-      },
-      "comparison-shared-columns": {
-        "answer": "yes",
-        "evidence": "The two columns use equal widths and corresponding items align across the central gap."
-      },
-      "comparison-same-parts": {
-        "answer": "yes",
-        "evidence": "Each column has a rule, a white heading and three bullet lines."
-      },
-      "comparison-heading-band": {
-        "answer": "yes",
-        "evidence": "Both rules and titles align horizontally, and both first bullets start at the same height."
-      },
-      "comparison-one-accent": {
-        "answer": "yes",
-        "evidence": "The light blue rule marks Proposed only. Current has a subdued gray rule."
-      },
-      "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "The left heading identifies Current · Branch dispatch and the right identifies Proposed · Shared dispatch."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White heading letters sit against a deep navy background."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The central pill contains the two letters VS."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "VS is horizontal on a single line in the dark pill."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The pill denotes versus. Status appears in the column headings."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "VS shows the relationship of the columns even without its navy pill fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The VS label occurs once."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "The light blue-gray letters contrast with the dark navy pill."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each bullet has an explicit subject and a simple present-tense verb."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Dispatch timing, queue setup and urgency are attributes without a stated rank."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "All entries start with a plain white bullet."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The name of each dispatch state serves as its list heading."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Every bullet ends with its final word, without a comma, semicolon or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The white markers are simple dots."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white list text sits on deep navy."
-      }
-    },
-    "neutral": {
-      "comparison-subject-count": {
-        "answer": "yes",
-        "evidence": "The layout compares only Branch dispatch and Shared dispatch."
-      },
-      "comparison-column-heading": {
-        "answer": "yes",
-        "evidence": "Large headings give the name and state of each dispatch model above its points."
-      },
-      "comparison-matching-points": {
-        "answer": "yes",
-        "evidence": "Job assignment, queue sharing and urgent dispatch match across all three rows."
-      },
-      "comparison-shared-columns": {
-        "answer": "yes",
-        "evidence": "The columns align at their rules, titles and every matching bullet line."
-      },
-      "comparison-same-parts": {
-        "answer": "yes",
-        "evidence": "Both sides have a rule, a subject heading and three dot bullets."
-      },
-      "comparison-heading-band": {
-        "answer": "yes",
-        "evidence": "Both column heads start level and both job assignment lines start level."
-      },
-      "comparison-one-accent": {
-        "answer": "yes",
-        "evidence": "Proposed alone has the blue rule, with gray on Current."
-      },
-      "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Current · Branch dispatch sits to the left of Proposed · Shared dispatch."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold black headline appears on white."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The central tag reads VS, just two letters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "VS fits on one line in the gray pill."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The VS marker separates the columns. State words are in the headings."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The VS text identifies the comparison independently of the fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Only one VS instance is shown."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark gray VS glyphs sit on a very pale gray pill."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All bullets use a subject and present-tense action verb."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The characteristics have no indicated rank or step order."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Dots mark each bullet in both lists."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The Current and Proposed subject headings introduce the two lists."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "All six dispatch descriptions end with a content word and omit trailing punctuation or conjunctions."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "All entries use plain dots with no icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Black list lettering sits on white."
-      }
-    },
-    "technical": {
-      "comparison-subject-count": {
-        "answer": "yes",
-        "evidence": "Only the current and proposed dispatch models are shown."
-      },
-      "comparison-column-heading": {
-        "answer": "yes",
-        "evidence": "Dark bold headings name Branch dispatch and Shared dispatch above their lists."
-      },
-      "comparison-matching-points": {
-        "answer": "yes",
-        "evidence": "The same three rows compare assignment timing, queues and treatment of urgent calls."
-      },
-      "comparison-shared-columns": {
-        "answer": "yes",
-        "evidence": "Equal spans and a common set of text baselines form the two-column grid."
-      },
-      "comparison-same-parts": {
-        "answer": "yes",
-        "evidence": "Both subjects have a top rule followed by a heading and three dot bullets."
-      },
-      "comparison-heading-band": {
-        "answer": "yes",
-        "evidence": "Both rules and the first bullet lines start level across the VS gutter."
-      },
-      "comparison-one-accent": {
-        "answer": "yes",
-        "evidence": "The saturated navy rule is exclusive to Proposed. The Current rule is gray."
-      },
-      "comparison-versus-order": {
-        "answer": "yes",
-        "evidence": "Current · Branch dispatch is explicitly named on the left and Proposed · Shared dispatch on the right."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold navy headline appears on pale blue-gray."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The central badge contains only VS."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The badge has a single line of text."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The badge signals comparison. The headings identify the actual states."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The letters VS signal the contrast without a color key."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The VS badge has no repeated instance."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate letters contrast with the pale blue badge."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each bullet is a simple subject-and-verb statement in the present tense."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The board compares unordered dispatch attributes."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Both columns use an ordinary dot for each entry."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The state headings introduce their dispatch lists."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "All six lines end with a word and have no final comma, semicolon or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The lists use dot bullets without icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy bullet text and markers sit on a light blue-gray ground."
-      }
-    }
-  },
+  "answers": {},
   "images": {
     "clinical": "sha256:9550eddb6443722557705793b577847b43932181f6bad4688f3dbca362c0ed70",
     "consulting": "sha256:05a43fd7f5b45af1dd425a241324004b4ed85855406c7ea30a9dcbfcffde1350",
@@ -861,6 +320,1347 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:bd5266a8f50c7f91806a72c85e4fb723ff8bf7a2bb8340c0a140c89d66099726",
+      "checklist": "sha256:1356957e25523e53cfbc2589f48d377b4f279ac2ef047e23e7be69c3bb617d4c",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Branch dispatch and Shared dispatch are the only subjects."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Both columns have an explicit heading above their dispatch points."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Both sides cover job assignment, queue arrangement and urgent call routing in the same order."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "The columns share aligned headings and three aligned bullet rows around a central gutter."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both have a rule, a heading and three bullets. VS is centered in the gutter."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "The top rules line up and the first assignment bullets start level."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only Proposed has the blue top rule. Current has a light gray rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current · Branch dispatch is on the left and Proposed · Shared dispatch is on the right."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large bold headline is dark on white."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The central VS badge is two characters."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Both characters in VS appear on one line."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The VS badge links the two columns. Current and Proposed are in the headings."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "VS signals the relationship of the two sides without relying on its pale fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The central VS badge occurs once."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate VS text sits on a very pale gray fill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All six bullets are simple present-tense statements with an explicit subject."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Assignment mode, queue and urgent handling are peer comparison attributes."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Each dispatch attribute has a dot bullet."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each dispatch state is named immediately before its own list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Every line ends with a content word and no trailing punctuation or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Plain dots mark both lists."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark dispatch descriptions and bullets are on white."
+          }
+        },
+        "consulting": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two dispatch models occupy the grid."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Serif headings name Current · Branch dispatch and Proposed · Shared dispatch above the bullets."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Assignment timing, queues and urgent calls are covered on both sides in the same sequence."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "The two rules have equal spans and counterpart bullets share baselines."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both subjects have a top rule, a serif name and three bullet points."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "The two column rules, names and first bullets start level."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only the proposed Shared dispatch side has a vivid blue upper rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "The Current prefix appears on the left and the Proposed prefix on the right."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline uses large dark navy lettering on white."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The badge reads VS, two characters."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "VS fits on one line inside the rounded square."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The badge is a separator and the state labels are in the headings."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The VS letters express the comparison without relying on the light gray background."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No second VS badge is shown."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray letters sit on a pale gray badge."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All the bullets pair a subject with a present-tense verb, such as Branches assign and One team assigns."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The bullets list distinct features without sequence or rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Plain dots mark all three features in each column."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The two serif state headings introduce their own lists."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No bullet ends in a conjunction, semicolon or comma."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The lists use plain dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black navy list text contrasts with white."
+          }
+        },
+        "editorial": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Branch dispatch and Shared dispatch are the two subjects."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Each serif state heading names the dispatch model above its points."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "The corresponding bullets address when jobs are assigned, who shares a queue and urgent call routing."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "The two columns align their heads and matching bullets across the center badge."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both columns use the same order of rule, serif heading and three bullets."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "The two rules start level, as do the first job assignment items."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "The rust rule appears only over Proposed. Current uses a neutral rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current · Branch dispatch precedes Proposed · Shared dispatch from left to right."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black headline sits on pale cream."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The cream badge contains just VS."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "VS is on a single line."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The badge expresses comparison. The headings carry the state wording."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "VS gives the comparison meaning regardless of its cream fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The VS badge appears once in the center."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Deep brown-gray VS letters stand out against the beige fill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each entry is a simple present-tense statement with a subject and verb."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The three operational attributes are presented without priority or sequence."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The six attribute lines each have a black dot."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Current · Branch dispatch and Proposed · Shared dispatch introduce the lists under them."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Every bullet ends flush at its last word without punctuation or a conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The bullets are plain dots rather than pictograms."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Black text and dots sit on light cream."
+          }
+        },
+        "midnight": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two dispatch states are shown on the dark slide."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Each state appears in a white heading above its descriptions."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Both sides follow jobs, queues and urgent calls in the same order."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "The two columns use equal widths and corresponding items align across the central gap."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Each column has a rule, a white heading and three bullet lines."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both rules and titles align horizontally, and both first bullets start at the same height."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "The light blue rule marks Proposed only. Current has a subdued gray rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "The left heading identifies Current · Branch dispatch and the right identifies Proposed · Shared dispatch."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White heading letters sit against a deep navy background."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The central pill contains the two letters VS."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "VS is horizontal on a single line in the dark pill."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The pill denotes versus. Status appears in the column headings."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "VS shows the relationship of the columns even without its navy pill fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The VS label occurs once."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "The light blue-gray letters contrast with the dark navy pill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each bullet has an explicit subject and a simple present-tense verb."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Dispatch timing, queue setup and urgency are attributes without a stated rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "All entries start with a plain white bullet."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The name of each dispatch state serves as its list heading."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Every bullet ends with its final word, without a comma, semicolon or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The white markers are simple dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white list text sits on deep navy."
+          }
+        },
+        "neutral": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "The layout compares only Branch dispatch and Shared dispatch."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Large headings give the name and state of each dispatch model above its points."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Job assignment, queue sharing and urgent dispatch match across all three rows."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "The columns align at their rules, titles and every matching bullet line."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both sides have a rule, a subject heading and three dot bullets."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both column heads start level and both job assignment lines start level."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Proposed alone has the blue rule, with gray on Current."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current · Branch dispatch sits to the left of Proposed · Shared dispatch."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold black headline appears on white."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The central tag reads VS, just two letters."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "VS fits on one line in the gray pill."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The VS marker separates the columns. State words are in the headings."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The VS text identifies the comparison independently of the fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Only one VS instance is shown."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray VS glyphs sit on a very pale gray pill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All bullets use a subject and present-tense action verb."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The characteristics have no indicated rank or step order."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dots mark each bullet in both lists."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The Current and Proposed subject headings introduce the two lists."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All six dispatch descriptions end with a content word and omit trailing punctuation or conjunctions."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "All entries use plain dots with no icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Black list lettering sits on white."
+          }
+        },
+        "technical": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Only the current and proposed dispatch models are shown."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Dark bold headings name Branch dispatch and Shared dispatch above their lists."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "The same three rows compare assignment timing, queues and treatment of urgent calls."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Equal spans and a common set of text baselines form the two-column grid."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both subjects have a top rule followed by a heading and three dot bullets."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both rules and the first bullet lines start level across the VS gutter."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "The saturated navy rule is exclusive to Proposed. The Current rule is gray."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current · Branch dispatch is explicitly named on the left and Proposed · Shared dispatch on the right."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy headline appears on pale blue-gray."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The central badge contains only VS."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "The badge has a single line of text."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The badge signals comparison. The headings identify the actual states."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The letters VS signal the contrast without a color key."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The VS badge has no repeated instance."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate letters contrast with the pale blue badge."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each bullet is a simple subject-and-verb statement in the present tense."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The board compares unordered dispatch attributes."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Both columns use an ordinary dot for each entry."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The state headings introduce their dispatch lists."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All six lines end with a word and have no final comma, semicolon or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The lists use dot bullets without icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bullet text and markers sit on a light blue-gray ground."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-subject-count",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-column-heading",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-matching-points",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-shared-columns",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-same-parts",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-heading-band",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-one-accent",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comparison-versus-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

@@ -25,7 +25,7 @@
   "rules": [
     {
       "id": "location-map-labels",
-      "rule": "Are one or two sites named directly beside their markers, and larger sets named through a key matched by number or symbol?",
+      "rule": "Are sites named directly beside their markers, with a key matched by number or symbol only where direct names would crowd or overlap?",
       "source": {
         "id": "W3R-SHOW-GOVUK-MAPS",
         "section": "Elements of a map / Labels (\"If only showing one or two features, label them directly on the map. This removes the need for a legend\")"

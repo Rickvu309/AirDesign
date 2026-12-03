@@ -1,482 +1,13 @@
 {
   "block": "the-ask",
-  "definition": "sha256:96aa97eb9f36497f35c53097db8b789a85bbf60e4e9c6aa9c13c9f100c1b5678",
-  "checklist": "sha256:0a2ed30ef23de6b036c9e3aa2fcac7237aa84cf02f27ea3becdbdd89cf493a16",
+  "definition": "sha256:33a6830e33ff92b37c4bc5947a8619073e799f6019e4a43d3da8ea1687af0941",
+  "checklist": "sha256:b24a66470d6900ede0aeaa099bfaf5c01b3adc6eed05047f47955e502231b24c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "ask-amount-and-use": {
-        "answer": "yes",
-        "evidence": "$14M funds opening 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
-      },
-      "ask-no-terms": {
-        "answer": "yes",
-        "evidence": "The headline and three allocations show funding and spending, with no valuation or investment terms."
-      },
-      "ask-one": {
-        "answer": "yes",
-        "evidence": "The standalone $14M figure and the line beginning 'to open 40 stores' form one funding request."
-      },
-      "ask-set-apart": {
-        "answer": "yes",
-        "evidence": "The oversized bold $14M sits above the smaller purpose line and three smaller allocations."
-      },
-      "ask-few-items": {
-        "answer": "yes",
-        "evidence": "The three uses below the ask are store fit-out, stock and wages, and marketing."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The $14M and purpose line are very dark slate on a nearly white canvas."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The three amount tags read $8.4M, $3.6M and $2.0M, five characters apiece."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Each small pale tag fits its amount on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Each tag labels a dollar allocation. No tag gives a status."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The dollar sign, M suffix and adjacent spending descriptions identify each allocation without relying on the gray fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The three tags show distinct budget amounts, with no repeated status."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "The amount text is dark slate on each light blue-gray chip."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "The three spending bullets begin with parallel imperatives, 'Fit out', 'Fund' and 'Launch'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The three columns are cost allocations without a prescribed sequence or rank."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "A round bullet precedes each of the independent fit-out, staffing and marketing uses."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The $14M store-opening statement introduces the uses, and an amount sits immediately above each bullet."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The three bullets end with 'each', 'months' and 'countries', with no hanging punctuation or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "All three spending entries start with plain bullet dots. There are no icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate bullet text stands against the near-white background throughout the three columns."
-      }
-    },
-    "consulting": {
-      "ask-amount-and-use": {
-        "answer": "yes",
-        "evidence": "The serif headline asks for $14M to open 40 stores across Belgium, the Netherlands and Luxembourg over 18 months."
-      },
-      "ask-no-terms": {
-        "answer": "yes",
-        "evidence": "The slide shows the requested total and its use by line item, with no equity, valuation or other deal terms."
-      },
-      "ask-one": {
-        "answer": "yes",
-        "evidence": "Only $14M is presented as the ask. The three smaller figures mark portions of that amount."
-      },
-      "ask-set-apart": {
-        "answer": "yes",
-        "evidence": "The large serif $14M leads the block above the shorter-height purpose and budget text."
-      },
-      "ask-few-items": {
-        "answer": "yes",
-        "evidence": "There are exactly three supporting columns, for outfitting stores, funding stock and wages, and launching marketing."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The very dark blue serif amount and purpose line sit on a nearly white field."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Each gray tag contains a single five-character dollar figure."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "$8.4M, $3.6M and $2.0M each stay on a single chip line."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The tags are dollar labels for three uses, with no status shown."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Each gray chip spells out a dollar amount over the use it funds. The shared fill carries no distinction."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each chip shows a different amount, and none encodes a repeatable status."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "The chip text is very dark blue against light gray."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each entry uses an imperative verb phrase, from 'Fit out 40 stores' to 'Launch marketing'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The three allocations name spending categories without steps or rank labels."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "All three uses have dot bullets below their amount chips."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The store-opening ask leads into the budget breakdown, and each bullet is introduced by its dollar figure."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The line endings 'each', 'months' and 'countries' are clean."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The entries use three matching dots as bullets and no pictograms."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The bullet dots and uses are dark blue on the light canvas."
-      }
-    },
-    "editorial": {
-      "ask-amount-and-use": {
-        "answer": "yes",
-        "evidence": "$14M is paired with the purpose of opening 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
-      },
-      "ask-no-terms": {
-        "answer": "yes",
-        "evidence": "Only the request and its spending breakdown are given. There are no financing terms or valuation."
-      },
-      "ask-one": {
-        "answer": "yes",
-        "evidence": "One large serif figure, $14M, serves as the request above the three uses."
-      },
-      "ask-set-apart": {
-        "answer": "yes",
-        "evidence": "The oversized dark $14M is above a smaller purpose line and three lower, smaller budget sections."
-      },
-      "ask-few-items": {
-        "answer": "yes",
-        "evidence": "The three rules below the ask separate fit-out, stock and wages, and marketing."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark brown-black serif amount and purpose line are clear on the pale cream ground."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The square cream tags carry the short amounts $8.4M, $3.6M and $2.0M."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "All three rectangular tags show each dollar figure unbroken."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The text in each small beige rectangle is an allocation amount. None displays a status."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The text gives each amount in dollars immediately above the spending description it funds."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The beige tags label three distinct amounts without expressing a recurring status."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "The tag numerals are very dark brown against pale beige."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each use has the same action-led form, beginning 'Fit out', 'Fund' or 'Launch'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The column order organizes spending categories. The slide gives no step order or priority."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Each of the separate budget uses starts with a filled round bullet."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The ask describes the store opening above the three uses, with a beige dollar heading above each use."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "None of the three entries ends with a comma, semicolon or conjunction."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The three markers are ordinary black bullet dots, with no icon-led entries."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "All three use descriptions are rendered in near-black against the cream background."
-      }
-    },
-    "midnight": {
-      "ask-amount-and-use": {
-        "answer": "yes",
-        "evidence": "The block requests $14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
-      },
-      "ask-no-terms": {
-        "answer": "yes",
-        "evidence": "The dark slide names the ask and three allocations without specifying valuation or deal terms."
-      },
-      "ask-one": {
-        "answer": "yes",
-        "evidence": "The prominent $14M is one request and the three smaller white figures break it down."
-      },
-      "ask-set-apart": {
-        "answer": "yes",
-        "evidence": "The large white $14M dominates the layout, with the purpose and three budget lines in smaller type underneath."
-      },
-      "ask-few-items": {
-        "answer": "yes",
-        "evidence": "The three pills and their bullets identify three uses, from the store fit-out on the left to marketing on the right."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large dollar figure and the full purpose line are near-white on deep navy."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Each pill contains one short currency amount, with all three at five characters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "All three amounts fit in a single line inside their dark blue pills."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The pills show sums allocated to uses and carry no status text."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The amounts are written out in their pills and linked by position to each use, so the shared dark blue fill need convey nothing."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The pills show different dollar figures and contain no status to repeat."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "The amounts are near-white against the dark navy-blue fill of the pills."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each white bullet opens with a command verb, 'Fit out', 'Fund' or 'Launch'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The entries show three independent expense categories without a prescribed step order."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The left, middle and right use lines each have a white dot bullet."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The $14M opening plan sets up the spending breakdown, with each pill identifying the allocation before its bullet."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The white bullets end at 'each', 'months' and 'countries' without trailing punctuation or connecting words."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "All three uses have white dot bullets and no icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The budget use text and bullet dots are near-white on the dark navy canvas."
-      }
-    },
-    "neutral": {
-      "ask-amount-and-use": {
-        "answer": "yes",
-        "evidence": "The $14M headline and purpose line say 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
-      },
-      "ask-no-terms": {
-        "answer": "yes",
-        "evidence": "The text sets out the sum and what it buys, with no valuation or transaction terms."
-      },
-      "ask-one": {
-        "answer": "yes",
-        "evidence": "One $14M total sits above the expansion line. The lower figures are allocations against it."
-      },
-      "ask-set-apart": {
-        "answer": "yes",
-        "evidence": "The bold $14M is substantially larger than the purpose line and than the three supporting items underneath."
-      },
-      "ask-few-items": {
-        "answer": "yes",
-        "evidence": "There are three bullets, one for each of fit-out, stock and wages, and marketing."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The $14M heading and store-opening line are near-black on the near-white slide."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The light-gray pills contain only the brief amounts $8.4M, $3.6M and $2.0M."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "No figure wraps within any of the three light-gray pills."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The labels are amounts of spending, with no status indicated."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The currency text and the use below each pill communicate the allocation even though the fills all look alike."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "The slide contains three different dollar values and no repeated status."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black numerals stand out on the pale gray rounded chip fills."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "The use lines are all imperatives with objects, covering fitting out stores, funding stock and wages, and launching marketing."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The column entries break out expenses without specifying a sequence or rank."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Every expense category is introduced by a dot bullet."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The main statement introduces the expansion funded by the list, and a dollar label introduces each use."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The entries finish with the words 'each', 'months' and 'countries' and no extra terminator."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The budget entries use dots throughout without icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black use descriptions and bullets sit on the plain near-white background."
-      }
-    },
-    "technical": {
-      "ask-amount-and-use": {
-        "answer": "yes",
-        "evidence": "The heading requests $14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
-      },
-      "ask-no-terms": {
-        "answer": "yes",
-        "evidence": "The only financial details are the requested amount and planned expenses, with no valuation or deal terms."
-      },
-      "ask-one": {
-        "answer": "yes",
-        "evidence": "The large $14M is the only request. Each smaller amount labels one use."
-      },
-      "ask-set-apart": {
-        "answer": "yes",
-        "evidence": "The large bold figure is the dominant text and the three allocations sit smaller below their dividers."
-      },
-      "ask-few-items": {
-        "answer": "yes",
-        "evidence": "There are three entries. The stock-and-wages item wraps without adding another bullet."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy heading text contrasts strongly with the very light blue-gray canvas."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The three compact tags each contain five visible characters of currency text."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The amount in the center chip stays on one line, as do the amounts in the two outer chips."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "The rounded rectangles display allocation amounts, with no descriptive status label."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "All three amounts are legible as money from the currency glyph and figures, with the matching use below each one."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Each dollar label shows a different amount and none represents a status."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Each dollar label appears in dark navy against a pale blue-gray rectangle."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Fit out, fund and launch are all imperative openings even though the middle entry occupies a second line."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Fitting out stores, stocking and paying staff, and marketing are funding allocations without an explicit rank or sequence."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The three independent uses each have a bullet, including the two-line use under $3.6M."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The expansion statement sets up the funds breakdown and the three rounded amount labels introduce their respective uses."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "The center bullet continues to 'three months' and ends cleanly, as do the two single-line bullets."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Each allocation begins with a simple solid dot and there are no icons."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy bullets and their text are clear on the light blue-gray slide, including the wrapped line."
-      }
-    }
-  },
+  "answers": {},
   "images": {
     "clinical": "sha256:3cc1a956177b0e0f26add82401e2b3286b19eab735f789f15312018a038d5870",
     "consulting": "sha256:d3f12b763b8705d59a46b38f3e4e18c11b5ed90a7df38013ee0a5b1cc653d2b8",
@@ -788,6 +319,1167 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:96aa97eb9f36497f35c53097db8b789a85bbf60e4e9c6aa9c13c9f100c1b5678",
+      "checklist": "sha256:0a2ed30ef23de6b036c9e3aa2fcac7237aa84cf02f27ea3becdbdd89cf493a16",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "$14M funds opening 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "The headline and three allocations show funding and spending, with no valuation or investment terms."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "The standalone $14M figure and the line beginning 'to open 40 stores' form one funding request."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "The oversized bold $14M sits above the smaller purpose line and three smaller allocations."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "The three uses below the ask are store fit-out, stock and wages, and marketing."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The $14M and purpose line are very dark slate on a nearly white canvas."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The three amount tags read $8.4M, $3.6M and $2.0M, five characters apiece."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Each small pale tag fits its amount on one line."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Each tag labels a dollar allocation. No tag gives a status."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The dollar sign, M suffix and adjacent spending descriptions identify each allocation without relying on the gray fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The three tags show distinct budget amounts, with no repeated status."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "The amount text is dark slate on each light blue-gray chip."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The three spending bullets begin with parallel imperatives, 'Fit out', 'Fund' and 'Launch'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The three columns are cost allocations without a prescribed sequence or rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "A round bullet precedes each of the independent fit-out, staffing and marketing uses."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The $14M store-opening statement introduces the uses, and an amount sits immediately above each bullet."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The three bullets end with 'each', 'months' and 'countries', with no hanging punctuation or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "All three spending entries start with plain bullet dots. There are no icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate bullet text stands against the near-white background throughout the three columns."
+          }
+        },
+        "consulting": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "The serif headline asks for $14M to open 40 stores across Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "The slide shows the requested total and its use by line item, with no equity, valuation or other deal terms."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "Only $14M is presented as the ask. The three smaller figures mark portions of that amount."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "The large serif $14M leads the block above the shorter-height purpose and budget text."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "There are exactly three supporting columns, for outfitting stores, funding stock and wages, and launching marketing."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The very dark blue serif amount and purpose line sit on a nearly white field."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Each gray tag contains a single five-character dollar figure."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "$8.4M, $3.6M and $2.0M each stay on a single chip line."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The tags are dollar labels for three uses, with no status shown."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Each gray chip spells out a dollar amount over the use it funds. The shared fill carries no distinction."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each chip shows a different amount, and none encodes a repeatable status."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "The chip text is very dark blue against light gray."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each entry uses an imperative verb phrase, from 'Fit out 40 stores' to 'Launch marketing'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The three allocations name spending categories without steps or rank labels."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "All three uses have dot bullets below their amount chips."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The store-opening ask leads into the budget breakdown, and each bullet is introduced by its dollar figure."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The line endings 'each', 'months' and 'countries' are clean."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The entries use three matching dots as bullets and no pictograms."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The bullet dots and uses are dark blue on the light canvas."
+          }
+        },
+        "editorial": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "$14M is paired with the purpose of opening 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "Only the request and its spending breakdown are given. There are no financing terms or valuation."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "One large serif figure, $14M, serves as the request above the three uses."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "The oversized dark $14M is above a smaller purpose line and three lower, smaller budget sections."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "The three rules below the ask separate fit-out, stock and wages, and marketing."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark brown-black serif amount and purpose line are clear on the pale cream ground."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The square cream tags carry the short amounts $8.4M, $3.6M and $2.0M."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "All three rectangular tags show each dollar figure unbroken."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The text in each small beige rectangle is an allocation amount. None displays a status."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The text gives each amount in dollars immediately above the spending description it funds."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The beige tags label three distinct amounts without expressing a recurring status."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "The tag numerals are very dark brown against pale beige."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each use has the same action-led form, beginning 'Fit out', 'Fund' or 'Launch'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The column order organizes spending categories. The slide gives no step order or priority."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Each of the separate budget uses starts with a filled round bullet."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The ask describes the store opening above the three uses, with a beige dollar heading above each use."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "None of the three entries ends with a comma, semicolon or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The three markers are ordinary black bullet dots, with no icon-led entries."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "All three use descriptions are rendered in near-black against the cream background."
+          }
+        },
+        "midnight": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "The block requests $14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "The dark slide names the ask and three allocations without specifying valuation or deal terms."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "The prominent $14M is one request and the three smaller white figures break it down."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "The large white $14M dominates the layout, with the purpose and three budget lines in smaller type underneath."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "The three pills and their bullets identify three uses, from the store fit-out on the left to marketing on the right."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large dollar figure and the full purpose line are near-white on deep navy."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Each pill contains one short currency amount, with all three at five characters."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "All three amounts fit in a single line inside their dark blue pills."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The pills show sums allocated to uses and carry no status text."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The amounts are written out in their pills and linked by position to each use, so the shared dark blue fill need convey nothing."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The pills show different dollar figures and contain no status to repeat."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "The amounts are near-white against the dark navy-blue fill of the pills."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each white bullet opens with a command verb, 'Fit out', 'Fund' or 'Launch'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The entries show three independent expense categories without a prescribed step order."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The left, middle and right use lines each have a white dot bullet."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The $14M opening plan sets up the spending breakdown, with each pill identifying the allocation before its bullet."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The white bullets end at 'each', 'months' and 'countries' without trailing punctuation or connecting words."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "All three uses have white dot bullets and no icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The budget use text and bullet dots are near-white on the dark navy canvas."
+          }
+        },
+        "neutral": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "The $14M headline and purpose line say 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "The text sets out the sum and what it buys, with no valuation or transaction terms."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "One $14M total sits above the expansion line. The lower figures are allocations against it."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "The bold $14M is substantially larger than the purpose line and than the three supporting items underneath."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "There are three bullets, one for each of fit-out, stock and wages, and marketing."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The $14M heading and store-opening line are near-black on the near-white slide."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The light-gray pills contain only the brief amounts $8.4M, $3.6M and $2.0M."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "No figure wraps within any of the three light-gray pills."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The labels are amounts of spending, with no status indicated."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The currency text and the use below each pill communicate the allocation even though the fills all look alike."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "The slide contains three different dollar values and no repeated status."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black numerals stand out on the pale gray rounded chip fills."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The use lines are all imperatives with objects, covering fitting out stores, funding stock and wages, and launching marketing."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The column entries break out expenses without specifying a sequence or rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Every expense category is introduced by a dot bullet."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The main statement introduces the expansion funded by the list, and a dollar label introduces each use."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The entries finish with the words 'each', 'months' and 'countries' and no extra terminator."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The budget entries use dots throughout without icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black use descriptions and bullets sit on the plain near-white background."
+          }
+        },
+        "technical": {
+          "ask-amount-and-use": {
+            "answer": "yes",
+            "evidence": "The heading requests $14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+          },
+          "ask-no-terms": {
+            "answer": "yes",
+            "evidence": "The only financial details are the requested amount and planned expenses, with no valuation or deal terms."
+          },
+          "ask-one": {
+            "answer": "yes",
+            "evidence": "The large $14M is the only request. Each smaller amount labels one use."
+          },
+          "ask-set-apart": {
+            "answer": "yes",
+            "evidence": "The large bold figure is the dominant text and the three allocations sit smaller below their dividers."
+          },
+          "ask-few-items": {
+            "answer": "yes",
+            "evidence": "There are three entries. The stock-and-wages item wraps without adding another bullet."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy heading text contrasts strongly with the very light blue-gray canvas."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The three compact tags each contain five visible characters of currency text."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "The amount in the center chip stays on one line, as do the amounts in the two outer chips."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The rounded rectangles display allocation amounts, with no descriptive status label."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "All three amounts are legible as money from the currency glyph and figures, with the matching use below each one."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Each dollar label shows a different amount and none represents a status."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Each dollar label appears in dark navy against a pale blue-gray rectangle."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Fit out, fund and launch are all imperative openings even though the middle entry occupies a second line."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Fitting out stores, stocking and paying staff, and marketing are funding allocations without an explicit rank or sequence."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The three independent uses each have a bullet, including the two-line use under $3.6M."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The expansion statement sets up the funds breakdown and the three rounded amount labels introduce their respective uses."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The center bullet continues to 'three months' and ends cleanly, as do the two single-line bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Each allocation begins with a simple solid dot and there are no icons."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy bullets and their text are clear on the light blue-gray slide, including the wrapped line."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "ask-amount-and-use",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "ask-no-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "ask-one",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "ask-set-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "ask-few-items",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "ask-amount-and-use",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "ask-no-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "ask-one",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "ask-set-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "ask-few-items",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "ask-amount-and-use",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "ask-no-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "ask-one",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "ask-set-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "ask-few-items",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "ask-amount-and-use",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "ask-no-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "ask-one",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "ask-set-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "ask-few-items",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "ask-amount-and-use",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "ask-no-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "ask-one",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "ask-set-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "ask-few-items",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "ask-amount-and-use",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "ask-no-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "ask-one",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "ask-set-apart",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "ask-few-items",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-one-line",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-status-phrase",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

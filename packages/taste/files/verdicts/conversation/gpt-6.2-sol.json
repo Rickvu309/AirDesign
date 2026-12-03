@@ -1,314 +1,13 @@
 {
   "block": "conversation",
-  "definition": "sha256:d2b120b29fdbc3e366eca1ea9d85f97db35be050171c57c828812a15ae7cf924",
+  "definition": "sha256:584ab60ae4b4bba0fb0c9f6eb4847214497183302e81f3cdf887ee542046e696",
   "checklist": "sha256:81d1ee9de9e0b9ce5df8b692010b9b5ead909c6212ed2763e79e763f95a6c38d",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Each bubble starts with a bold Driver or Dispatch label."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "The bay problem precedes the bay change, ramp direction and acknowledgment."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "The blue outline surrounds only the Bay 7 reply."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "The slot-board action uses double parentheses and a muted separate line."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The AirDesign credit explicitly says fictional dispatch call."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold dark-blue headline stands out on white."
-      },
-      "source-line-specific": {
-        "answer": "n/a",
-        "evidence": "AirDesign labels the call fictional, with no underlying dataset, publication, survey or analysis to identify."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate source text reads clearly on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each role label is above the words in its own bubble."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Dispatch uses the same ordinary word as the fictional dispatch call credit."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The rectangles contain speech and no horizontal bars are plotted."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark role names are distinct on pale gray."
-      }
-    },
-    "consulting": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "The four gray boxes say Driver, Dispatch, Dispatch and Driver."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "The question comes first, then both Dispatch replies, then the driver's response."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "A bright blue border marks the Bay 7 correction alone."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "The slot-board action is separately set in double parentheses."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The gray line calls the exchange an AirDesign fictional dispatch call."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The very dark bold title is conspicuous on white."
-      },
-      "source-line-specific": {
-        "answer": "n/a",
-        "evidence": "The AirDesign source identifies a fictional scenario without an underlying research source."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The gray credit has clear contrast on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Both right-hand bubbles are independently labelled Dispatch above their words."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The credit calls it a dispatch call and the replies are labelled Dispatch."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal data bars appear beside the roles."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black roles read clearly on light gray."
-      }
-    },
-    "editorial": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Every beige turn carries its own bold Driver or Dispatch heading."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "Bay 4, Bay 7, east ramp and the driver's acknowledgment read downward."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "A rust outline singles out the Bay 7 reply from the three plain boxes."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "The brown line ((Checks the slot board)) marks the action separately."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The AirDesign line above the transcript explicitly says fictional dispatch call."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold dark title contrasts against the warm near-white canvas."
-      },
-      "source-line-specific": {
-        "answer": "n/a",
-        "evidence": "The AirDesign credit describes an invented call and no underlying study or publication."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The dark brown credit stands out on the ivory slide."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The Driver and Dispatch labels each sit in their own turn."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The role heading Dispatch matches the source description of the call."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar marks occur in the beige panels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black role labels are distinct on light tan."
-      }
-    },
-    "midnight": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Each navy turn starts with a bold white Driver or Dispatch label."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "The driver asks, two Dispatch replies follow, and the driver answers at the bottom."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "Only the reply assigning Bay 7 has a bright blue outline."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "The muted slot-board note is separated from speech with double parentheses."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The source calls this an AirDesign fictional dispatch call."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The white bold heading has strong contrast on deep navy."
-      },
-      "source-line-specific": {
-        "answer": "n/a",
-        "evidence": "The line identifies fiction and makes no claim to an underlying dataset, survey, analysis or publication."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The credit is light blue-gray against the very dark navy canvas."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Both Dispatch headings sit in the right-offset bubbles above their individual replies."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Dispatch matches the ordinary wording of the source description."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The navy panels hold speech with no plotted bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White role headings stand out on the dark blue bubbles."
-      }
-    },
-    "neutral": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "All four rounded turns start with a bold role label."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "The bay problem, consecutive Dispatch replies and the driver's closing response are stacked in order."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "The rounded blue border marks just the Bay 7 reply."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "((Checks the slot board)) is set apart in double parentheses and gray."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The AirDesign credit names the scene a fictional dispatch call."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black heading is clear against white."
-      },
-      "source-line-specific": {
-        "answer": "n/a",
-        "evidence": "The line credits AirDesign's fiction without any underlying research or publication source."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The slate-gray credit is plainly readable on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each rounded bubble groups one role heading with its own speech."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Dispatch repeats the term in the note identifying the fictional call."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The rounded containers hold text and no horizontal data bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark role labels are clear on the pale gray bubbles."
-      }
-    },
-    "technical": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Driver heads the outer two turns and each middle turn has its own Dispatch label."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "The two Dispatch replies stay consecutive between the driver's problem and acknowledgment."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "The dark blue border picks out only the Bay 7 response."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "The slot-board action is separately set in muted text and double parentheses."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The line credits AirDesign and explicitly calls the exchange fictional."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold navy title stands out on the cool near-white canvas."
-      },
-      "source-line-specific": {
-        "answer": "n/a",
-        "evidence": "The line describes AirDesign's own fictional dialogue without an underlying dataset or publication to cite."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark desaturated blue source text remains clear on the light canvas."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold role label sits at the top of the bubble holding that speaker's words."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label Dispatch uses the same term as the source description."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The staggered boxes hold only conversation, with no data bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The bold navy roles have clear contrast on pale blue-gray."
-      }
-    }
-  },
+  "answers": {},
   "images": {
     "clinical": "sha256:c838ef38d0cfd40fbb29acedf372663be591149c6f861d80283b310df5cf177f",
     "consulting": "sha256:ef7a86d5653b65eeb2d376ffd78906091e891ebba4de5c93d29040ca9492d487",
@@ -740,6 +439,747 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d2b120b29fdbc3e366eca1ea9d85f97db35be050171c57c828812a15ae7cf924",
+      "checklist": "sha256:81d1ee9de9e0b9ce5df8b692010b9b5ead909c6212ed2763e79e763f95a6c38d",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each bubble starts with a bold Driver or Dispatch label."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "The bay problem precedes the bay change, ramp direction and acknowledgment."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The blue outline surrounds only the Bay 7 reply."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The slot-board action uses double parentheses and a muted separate line."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The AirDesign credit explicitly says fictional dispatch call."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark-blue headline stands out on white."
+          },
+          "source-line-specific": {
+            "answer": "n/a",
+            "evidence": "AirDesign labels the call fictional, with no underlying dataset, publication, survey or analysis to identify."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate source text reads clearly on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each role label is above the words in its own bubble."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Dispatch uses the same ordinary word as the fictional dispatch call credit."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The rectangles contain speech and no horizontal bars are plotted."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark role names are distinct on pale gray."
+          }
+        },
+        "consulting": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "The four gray boxes say Driver, Dispatch, Dispatch and Driver."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "The question comes first, then both Dispatch replies, then the driver's response."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "A bright blue border marks the Bay 7 correction alone."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The slot-board action is separately set in double parentheses."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The gray line calls the exchange an AirDesign fictional dispatch call."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The very dark bold title is conspicuous on white."
+          },
+          "source-line-specific": {
+            "answer": "n/a",
+            "evidence": "The AirDesign source identifies a fictional scenario without an underlying research source."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The gray credit has clear contrast on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Both right-hand bubbles are independently labelled Dispatch above their words."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The credit calls it a dispatch call and the replies are labelled Dispatch."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal data bars appear beside the roles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black roles read clearly on light gray."
+          }
+        },
+        "editorial": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Every beige turn carries its own bold Driver or Dispatch heading."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "Bay 4, Bay 7, east ramp and the driver's acknowledgment read downward."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "A rust outline singles out the Bay 7 reply from the three plain boxes."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The brown line ((Checks the slot board)) marks the action separately."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The AirDesign line above the transcript explicitly says fictional dispatch call."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark title contrasts against the warm near-white canvas."
+          },
+          "source-line-specific": {
+            "answer": "n/a",
+            "evidence": "The AirDesign credit describes an invented call and no underlying study or publication."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark brown credit stands out on the ivory slide."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The Driver and Dispatch labels each sit in their own turn."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The role heading Dispatch matches the source description of the call."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar marks occur in the beige panels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black role labels are distinct on light tan."
+          }
+        },
+        "midnight": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each navy turn starts with a bold white Driver or Dispatch label."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "The driver asks, two Dispatch replies follow, and the driver answers at the bottom."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "Only the reply assigning Bay 7 has a bright blue outline."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The muted slot-board note is separated from speech with double parentheses."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The source calls this an AirDesign fictional dispatch call."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white bold heading has strong contrast on deep navy."
+          },
+          "source-line-specific": {
+            "answer": "n/a",
+            "evidence": "The line identifies fiction and makes no claim to an underlying dataset, survey, analysis or publication."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The credit is light blue-gray against the very dark navy canvas."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Both Dispatch headings sit in the right-offset bubbles above their individual replies."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Dispatch matches the ordinary wording of the source description."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The navy panels hold speech with no plotted bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White role headings stand out on the dark blue bubbles."
+          }
+        },
+        "neutral": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "All four rounded turns start with a bold role label."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "The bay problem, consecutive Dispatch replies and the driver's closing response are stacked in order."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The rounded blue border marks just the Bay 7 reply."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "((Checks the slot board)) is set apart in double parentheses and gray."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The AirDesign credit names the scene a fictional dispatch call."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black heading is clear against white."
+          },
+          "source-line-specific": {
+            "answer": "n/a",
+            "evidence": "The line credits AirDesign's fiction without any underlying research or publication source."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The slate-gray credit is plainly readable on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each rounded bubble groups one role heading with its own speech."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Dispatch repeats the term in the note identifying the fictional call."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The rounded containers hold text and no horizontal data bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark role labels are clear on the pale gray bubbles."
+          }
+        },
+        "technical": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Driver heads the outer two turns and each middle turn has its own Dispatch label."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "The two Dispatch replies stay consecutive between the driver's problem and acknowledgment."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The dark blue border picks out only the Bay 7 response."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The slot-board action is separately set in muted text and double parentheses."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The line credits AirDesign and explicitly calls the exchange fictional."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy title stands out on the cool near-white canvas."
+          },
+          "source-line-specific": {
+            "answer": "n/a",
+            "evidence": "The line describes AirDesign's own fictional dialogue without an underlying dataset or publication to cite."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark desaturated blue source text remains clear on the light canvas."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold role label sits at the top of the bubble holding that speaker's words."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label Dispatch uses the same term as the source description."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The staggered boxes hold only conversation, with no data bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy roles have clear contrast on pale blue-gray."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "conversation-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "conversation-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "conversation-editor-marks",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "conversation-provenance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-editor-marks",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-provenance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-editor-marks",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-provenance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-editor-marks",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-provenance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-editor-marks",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-provenance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-order",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-focus",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-editor-marks",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-provenance",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }
