@@ -8,7 +8,7 @@ When to run each command. Each prints its own usage and says why it stopped. `pn
 - `pnpm land --title "<title>" --body-file <file>` opens the PR and follows it to merged. Run it in the branch's worktree after the last edit. `--no-follow` opens or updates the PR without merging, `--watch` follows an open PR, `--status` says where it stands, and `--check` stops after the gate's stamp. It merges once the required checks, `ci` and `bar`, pass, and it never reruns `ci`.
 - `pnpm pr-body <number> <file>` fixes an open PR's body after the checks `bar` runs on a body. Never `gh pr edit` or `gh api`, which skip them.
 - `pnpm check:pdf` exports the sample deck and checks its pages, fonts and text. It needs Poppler.
-- `pnpm sweep` lists finished worktrees, branches, old verify evidence and dead Postgres clusters on this machine. `--apply` removes them and can update the main checkout.
+- `pnpm sweep` lists finished worktrees, branches, old verify evidence and dead Postgres clusters on this machine. A passing gate reminds you to run it. `--apply` removes those candidates and can update the main checkout.
 - `pnpm dead-code` lists product code that nothing reaches. `--why=<file>#<name>` prints the chain from a root.
 - `pnpm detach <script> [args]` runs a long command in its own session with a log. `pnpm detach --wait` follows it.
 - `pnpm new:package <name>` creates a workspace package.

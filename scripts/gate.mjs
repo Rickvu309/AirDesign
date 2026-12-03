@@ -7,7 +7,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { requirePinnedNode } from "./node-version.cjs"
 import { changeMap, readChangeGraph } from "./change-map.mjs"
-import { keepSteps, run, runCheck, spawnGroup, stopEveryGroup } from "./check.mjs"
+import { run, runCheck, spawnGroup, stopEveryGroup } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
 import { stampChecked, workingTree } from "./checked.mjs"
 import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "./gate-block-scope.mjs"
@@ -115,8 +115,6 @@ const runGateChecks = async ({ later, run: runStep, all, cheap, report }) => {
   return { failed: [...first.failed, ...second.failed], ranSteps: first.ranSteps && second.ranSteps }
 }
 
-const isReport = ([name]) => checkSteps.kindOf(name) === "report"
-
 class GateFailure extends Error {}
 
 export const runGate = async ({
@@ -134,19 +132,8 @@ export const runGate = async ({
     }
     return status
   }
-  const checks = [
-    runGateChecks({ later, run: runGateStep, all, cheap: keepSteps(cheap, (step) => !isReport(step)), report }),
-    runCheck({ chosen: keepSteps(cheap, isReport), run: runGateStep, all }),
-  ]
   try {
-    const [checked, listed] = all
-      ? (await Promise.allSettled(checks)).map((check) => {
-          if (check.status === "rejected") throw check.reason
-          return check.value
-        })
-      : await Promise.all(checks)
-    const failed = [...checked.failed, ...listed.failed]
-    const ranSteps = checked.ranSteps && listed.ranSteps
+    const { failed, ranSteps } = await runGateChecks({ later, run: runGateStep, all, cheap, report })
     if (checkSteps.stampable(failed, ranSteps)) stamp()
     return { failed, ranSteps }
   } catch (error) {
@@ -312,6 +299,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       stamp: () => {
         stampChecked(root, tree)
         console.log(`gate passed ${tree.slice(0, 8)}: a commit with exactly these files may be pushed`)
+        console.log("Run pnpm sweep to list cleanup candidates.")
       },
     })
   } catch (error) {

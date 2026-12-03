@@ -1,9 +1,11 @@
 import { throws } from "node:assert/strict"
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { execFileSync } from "node:child_process"
+import { once } from "node:events"
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { stepsOf } from "./check.mjs"
+import { spawnGroup, stepsOf } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
 import {
   ciAlsoRuns,
@@ -267,10 +269,95 @@ const full = checkSteps.affectedGateStages({
   tooling: ["scripts/land.test.mjs"],
   packages: ["apps/web", "packages/render"],
 })
+
+const shared = mkdtempSync(join(tmpdir(), "gate-shared-"))
+try {
+  const root = join(shared, "repo")
+  const bin = join(shared, "bin")
+  const trace = join(shared, "sweep-trace")
+  mkdirSync(root)
+  mkdirSync(bin)
+  writeFileSync(trace, "")
+  const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "pipe" })
+  git("init", "-qb", "main")
+  git(
+    "-c",
+    "user.name=Fixture",
+    "-c",
+    "user.email=fixture@example.com",
+    "-c",
+    "commit.gpgsign=false",
+    "commit",
+    "--allow-empty",
+    "-qm",
+    "Fixture",
+  )
+  git("update-ref", "refs/remotes/origin/main", "HEAD")
+  for (let index = 0; index < 48; index += 1) {
+    git("worktree", "add", "-q", "--no-checkout", "-b", `tree-${index}`, join(shared, `tree-${index}`))
+    git("branch", `branch-${index}`)
+  }
+  cpSync(import.meta.dirname, join(root, "scripts"), { recursive: true })
+  symlinkSync(join(import.meta.dirname, "..", ".agents"), join(root, ".agents"), "dir")
+  writeFileSync(join(bin, "gh"), "#!/bin/sh\nexit 1\n", { mode: 0o755 })
+  writeFileSync(
+    join(bin, "git"),
+    `#!/bin/sh
+case "$1 $2" in
+  "worktree list"|"for-each-ref --format=%(refname) %(objectname)")
+    printf '%s\\n' "$*" >> "$GATE_SWEEP_TRACE"
+    exec sleep 5
+    ;;
+esac
+exec "$GATE_SWEEP_GIT" "$@"
+`,
+    { mode: 0o755 },
+  )
+  const budget = 3_000
+  const env = {
+    ...process.env,
+    CI: "false",
+    HOME: shared,
+    PATH: `${bin}:${process.env.PATH}`,
+    GATE_SWEEP_TRACE: trace,
+    GATE_SWEEP_GIT: execFileSync("which", ["git"], { encoding: "utf8" }).trim(),
+  }
+  const started = performance.now()
+  let stamped = false
+  const result = await runGate({
+    later: async () => [],
+    run: async ([name, command, args]) => {
+      if (checkSteps.kindOf(name) !== "report") return 0
+      const child = spawnGroup(name, command, args, {
+        cwd: root,
+        env,
+        stdio: "ignore",
+        signal: AbortSignal.timeout(budget),
+        killSignal: "SIGKILL",
+      })
+      return once(child, "close").then(
+        ([status]) => status,
+        () => 1,
+      )
+    },
+    stamp: () => {
+      stamped = true
+    },
+  })
+  same("the gate leaves shared worktrees and branches alone", readFileSync(trace, "utf8"), "")
+  same(
+    "the gate stamps within three seconds in a repo with 48 other worktrees and 96 other branches",
+    [stamped, result.failed, performance.now() - started < budget],
+    [true, [], true],
+  )
+} finally {
+  rmSync(shared, { recursive: true, force: true })
+}
+
 same(
-  "the cheap checks are the steps that wait for nothing, the worktree sweep, the typecheck of every project, and typed values",
+  "the cheap checks are the steps that wait for nothing, the typecheck of every project, and typed values",
   named(cheap),
-  [...preflight, "actionlint", "copy-in-tests", "sweep-list", "typecheck", "typed-values"],
+  [...preflight, "actionlint", "copy-in-tests", "typecheck", "typed-values"],
 )
 same("then the gate builds and tests what the diff reaches", named(full), ["build", "unit-tests", "script-tests"])
 for (const name of [
@@ -355,20 +442,15 @@ same(
 const running = []
 const lintRelease = Promise.withResolvers()
 const typecheckRelease = Promise.withResolvers()
-const sweepRelease = Promise.withResolvers()
-let overlapStamps = 0
 const overlap = runGate({
   later: async () => full,
   run: async ([name]) => {
     running.push(name)
     if (name === "lint") await lintRelease.promise
     if (name === "typecheck") await typecheckRelease.promise
-    if (name === "sweep-list") await sweepRelease.promise
     return 0
   },
-  stamp: () => {
-    overlapStamps += 1
-  },
+  stamp: () => {},
 })
 await new Promise(setImmediate)
 const beforeLintFinishes = [...running]
@@ -376,16 +458,10 @@ lintRelease.resolve()
 await new Promise(setImmediate)
 const beforeTypecheckFinishes = [...running]
 typecheckRelease.resolve()
-await new Promise(setImmediate)
-const whileSweepRuns = { build: running.includes("build"), stamps: overlapStamps }
-sweepRelease.resolve()
 await overlap
 same("typecheck starts while the independent lint check runs", beforeLintFinishes.includes("typecheck"), true)
 same("the build waits for typecheck to finish writing its outputs", beforeTypecheckFinishes.includes("build"), false)
-same("the build can run while sweep lists worktrees, and the stamp waits for sweep", whileSweepRuns, {
-  build: true,
-  stamps: 0,
-})
+same("the build starts after typecheck finishes", running.includes("build"), true)
 
 for (const failing of ["format", "lint", "file-growth", "package-boundaries", "typecheck", "typed-values"]) {
   const early = await gateOf([failing])
@@ -396,7 +472,7 @@ for (const failing of ["format", "lint", "file-growth", "package-boundaries", "t
     named(cheap).sort(),
   )
 }
-for (const failing of ["build", "unit-tests", "actionlint", "copy-in-tests", "sweep-list"]) {
+for (const failing of ["build", "unit-tests", "actionlint", "copy-in-tests"]) {
   const late = await gateOf([failing])
   same(`a ${failing} failure stamps nothing`, [late.stamped, late.failed], [0, [failing]])
 }
@@ -407,7 +483,7 @@ const failingGate = runGate({
   later: async () => full,
   run: async ([name]) => {
     started.push(name)
-    if (name === "sweep-list" || name === "typecheck") await stalled.promise
+    if (name === "typecheck") await stalled.promise
     return name === "lint" ? 1 : 0
   },
   stamp: () => {
@@ -418,22 +494,18 @@ const failingGate = runGate({
 })
 await new Promise(setImmediate)
 stalled.resolve()
-same("lint fails the gate while the sweep and typecheck are still running", failure, ["lint"])
+same("lint fails the gate while typecheck is still running", failure, ["lint"])
 await failingGate
-same(
-  "the stalled sweep and typecheck both started",
-  [started.includes("sweep-list"), started.includes("typecheck")],
-  [true, true],
-)
+same("the stalled typecheck started", started.includes("typecheck"), true)
 
 same(
   "--all reaches the affected steps and reports every failure without stamping",
-  await gateOf(["lint", "sweep-list", "unit-tests"], true).then(({ events, failed, stamped }) => [
+  await gateOf(["lint", "copy-in-tests", "unit-tests"], true).then(({ events, failed, stamped }) => [
     events.includes("build"),
     failed,
     stamped,
   ]),
-  [true, ["lint", "unit-tests", "sweep-list"], 0],
+  [true, ["lint", "copy-in-tests", "unit-tests"], 0],
 )
 
 let unchosen = ""
