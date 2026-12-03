@@ -36,6 +36,51 @@ type Input = {
   readonly preferredPlot?: { readonly width: number; readonly minMarkWidth: number }
 }
 
+type Widths = { readonly namesWidth: number; readonly valuesWidth: number; readonly namesRoom: number }
+
+export function seriesBarWidths(
+  {
+    categories,
+    series,
+    suffix,
+    orientation,
+    mode,
+  }: Pick<Input, "categories" | "series" | "suffix" | "orientation" | "mode">,
+  kit: Kit,
+  maxNameWidth: number,
+): Widths {
+  const vertical = orientation === "vertical"
+  const stacked = mode === "stacked"
+  if (vertical) return { namesWidth: 0, valuesWidth: 0, namesRoom: 0 }
+  const digits = digitsOf(series.flatMap(([, values]) => values))
+  const labelWidth = (text: string) => kit.labelSize(text).w
+  const rows = categories.map((_, at) => series.map(([, values]) => values[at] ?? null))
+  const namesWidth = Math.min(maxNameWidth, Math.max(...categories.map(labelWidth)) + kit.number("{part.label.gap}"))
+  const shownValuesWidth =
+    Math.max(
+      ...rows.flatMap((values) => {
+        const total = values.reduce<number>((sum, value) => sum + (value ?? 0), 0)
+        if (stacked) return [labelWidth(values.includes(null) ? "Incomplete" : shown(total, digits, suffix))]
+        return values.map((value) => labelWidth(value === null ? "No data" : shown(value, digits, suffix)))
+      }),
+    ) + kit.number("{part.value-label.gap}")
+  const firstNamesWidth = stacked
+    ? 0
+    : Math.max(
+        0,
+        ...rows[0]!.map((value, at) =>
+          value === null || value <= 0 ? 0 : kit.directNameWidth(`${series[at]![0]}  ${shown(value, digits, suffix)}`),
+        ),
+      )
+  const namesRoom = Math.max(0, firstNamesWidth - shownValuesWidth)
+  return { namesWidth, valuesWidth: shownValuesWidth + namesRoom, namesRoom }
+}
+
+export const preferredPlotWidth = (
+  { namesWidth, valuesWidth, namesRoom }: Widths,
+  { width, minMarkWidth }: NonNullable<Input["preferredPlot"]>,
+) => Math.max(width + namesRoom, namesWidth + valuesWidth + minMarkWidth)
+
 export function seriesBars(
   { categories, series, suffix, orientation, mode, groupShare, gapShare, labelledShare = 0, preferredPlot }: Input,
   kit: Kit,
@@ -69,38 +114,16 @@ export function seriesBars(
     stacked ? i : i - groupShare * half + (width + gapShare) * at + width * half
   const bodyW = kit.number("{layout.region.body.w}")
   const bodyH = kit.number("{layout.region.body.h}")
-  const labelWidth = (text: string) => kit.labelSize(text).w
-  const namesWidth =
-    maxNameWidth === undefined
-      ? 0
-      : Math.min(kit.number(maxNameWidth), Math.max(...categories.map(labelWidth)) + kit.number("{part.label.gap}"))
   const named = (at: number, value: number) => `${series[at]![0]}  ${shown(value, digits, suffix)}`
-  const shownValuesWidth = vertical
-    ? 0
-    : Math.max(
-        ...rows.flatMap(({ values, total }) => {
-          if (stacked) return [labelWidth(values.includes(null) ? "Incomplete" : shown(total, digits, suffix))]
-          return values.map((value) => labelWidth(value === null ? "No data" : shown(value, digits, suffix)))
-        }),
-      ) + kit.number("{part.value-label.gap}")
-  const firstNamesWidth =
-    vertical || stacked
-      ? 0
-      : Math.max(
-          0,
-          ...rows[0]!.values.map((value, at) =>
-            value === null || value <= 0 ? 0 : kit.directNameWidth(named(at, value)),
-          ),
-        )
-  const namesRoom = Math.max(0, firstNamesWidth - shownValuesWidth)
-  const valuesWidth = shownValuesWidth + namesRoom
+  const { namesWidth, valuesWidth, namesRoom } = seriesBarWidths(
+    { categories, series, suffix, orientation, mode },
+    kit,
+    maxNameWidth === undefined ? 0 : kit.number(maxNameWidth),
+  )
   const plotWidth =
     preferredPlot === undefined
       ? bodyW
-      : Math.min(
-          bodyW,
-          Math.max(preferredPlot.width + namesRoom, namesWidth + valuesWidth + preferredPlot.minMarkWidth),
-        )
+      : Math.min(bodyW, preferredPlotWidth({ namesWidth, valuesWidth, namesRoom }, preferredPlot))
   const plotW = Math.max(0, plotWidth - namesWidth - valuesWidth)
   const unit = plotW / (scale.max - scale.min)
   const slot = plotLabelHeight(kit) / rows.length

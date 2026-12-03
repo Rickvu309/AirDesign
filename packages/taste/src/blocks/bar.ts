@@ -1,4 +1,5 @@
 import { choice, rows, text, keysOf } from "../block-props.js"
+import type { Kit } from "../parts/define-part.js"
 import {
   chartFrame,
   digitsOf,
@@ -15,8 +16,13 @@ import {
   valueScale,
 } from "./chart.js"
 import { defineBlock } from "./define-block.js"
-import { barSeries, seriesBars, seriesCategories } from "./series-bars.js"
+import { barSeries, preferredPlotWidth, seriesBarWidths, seriesBars, seriesCategories } from "./series-bars.js"
 import { sourceProperty } from "./source-line.js"
+
+const seriesPlot = (kit: Kit) => ({
+  width: kit.number("{part.bar.seriesPlotWidth}"),
+  minMarkWidth: kit.number("{sizing.bar.minimum.w}"),
+})
 
 export const bar = defineBlock({
   name: "bar",
@@ -28,17 +34,18 @@ export const bar = defineBlock({
     const w = "{sizing.bar.minimum.w}"
     const h = "{sizing.bar.minimum.h}"
     if (variant === "single") return { w, h }
+    if (variant === "grouped") {
+      const input = { categories, series, suffix, orientation: "horizontal", mode: variant } as const
+      const widths = seriesBarWidths(input, kit, Infinity)
+      return { w: Math.ceil(preferredPlotWidth(widths, seriesPlot(kit))), h }
+    }
     const digits = digitsOf(series.flatMap(([, values]) => values))
     const categoryWidth = Math.max(...categories.map((name) => kit.labelSize(name).w))
     const totalWidth = Math.max(
       ...categories.map((_, at) => {
         const values = series.map(([, values]) => values[at] ?? null)
         const total = values.reduce<number>((sum, value) => sum + (value ?? 0), 0)
-        if (variant === "stacked")
-          return kit.labelSize(values.includes(null) ? "Incomplete" : printedValue(total, digits, suffix)).w
-        return Math.max(
-          ...values.map((value) => kit.labelSize(value === null ? "No data" : printedValue(value, digits, suffix)).w),
-        )
+        return kit.labelSize(values.includes(null) ? "Incomplete" : printedValue(total, digits, suffix)).w
       }),
     )
     const labelWidth = series.reduce((sum, [name, values]) => {
@@ -85,10 +92,7 @@ export const bar = defineBlock({
           mode: variant,
           groupShare: kit.number(stacked ? "{part.bar.stackShare}" : "{part.bar.groupShare}"),
           gapShare: stacked ? 0 : kit.number("{part.bar.seriesGapShare}"),
-          preferredPlot: {
-            width: kit.number("{part.bar.seriesPlotWidth}"),
-            minMarkWidth: kit.number("{sizing.bar.minimum.w}"),
-          },
+          preferredPlot: seriesPlot(kit),
           labelledShare: kit.number("{layout.region.seriesBars.labelledShare}"),
         },
         kit,
