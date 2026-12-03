@@ -201,6 +201,7 @@ const readBox = object({
   flipH: boolean,
   flipV: boolean,
 })
+export const readDeckSize: Reader<Props["size"]> = object({ w: finite(1, 100_000), h: finite(1, 100_000) })
 const readOrigin = object({ block: words(limits.name, 1), props: jsonObject }, { form: words(limits.name, 1) })
 const fieldPath = /^[a-z][A-Za-z]*(\.[A-Za-z0-9]+){0,7}$/
 const readBound: Reader<Bound> = (raw) => {
@@ -245,7 +246,7 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   transition: spec(object({ kind: literal(["none", "fade", "push", "smartMove"]), ms: integer(0, 60_000) })),
   skipped: spec(boolean),
   theme: spec(readTheme),
-  size: spec(object({ w: finite(1, 100_000), h: finite(1, 100_000) })),
+  size: spec(readDeckSize),
   nameFollows: spec(boolean),
   language: spec(readLanguage),
   origin: spec(readOrigin),

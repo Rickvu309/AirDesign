@@ -32,6 +32,17 @@ const deckNode = (fold: Doom) =>
   [...fold.nodes.values()].find((node) => node.type === "deck") as { id: NodeId; name: string }
 
 describe("land", () => {
+  it("directs a raw deck size write to the variables intent", () => {
+    const { doom } = titled("Board pack")
+    const deck = deckNode(doom).id
+    expect(land(doom, [{ node: deck, prop: "size", value: { w: 1440, h: 1080 } }], by)).toMatchObject({
+      refused: "shape",
+      node: deck,
+      prop: "size",
+      expect: { code: "variables-intent" },
+    })
+  })
+
   it("lands nothing and keeps the fold when no write changes anything", () => {
     const { doom, ids } = titled("Board pack")
     const landing = land(doom, [{ node: ids.title!, prop: "text", value: words(starts.title.chars) }], by)

@@ -122,17 +122,23 @@ function retirementsOf({ verdictsDir, sheets, writes, retireSettled, date }) {
   })
 }
 
-const judgeVendors = [
-  ["claude-", "anthropic"],
-  ["gpt-", "openai"],
-  ["gemini-", "google"],
-  ["hy4", "tencent"],
-]
+const judgeModels = new Map([
+  ["claude-opus-5-5", { vendor: "anthropic" }],
+  ["claude-sonnet-5-5", { vendor: "anthropic" }],
+  ["gemini-4-hydrogen-high", { vendor: "google" }],
+  ["gemini-4-neon-xhigh", { vendor: "google" }],
+  ["gpt-6.2-sol", { vendor: "openai" }],
+  ["hy4-flash-free", { vendor: "tencent" }],
+  ["claude-sonnet", { vendor: "anthropic", legacy: "Version unknown." }],
+  ["gemini-4-hydrogen", { vendor: "google", legacy: "Variant unknown." }],
+])
 
-export function assertJudgeVendor({ model, vendor }) {
-  const expected = judgeVendors.find(([prefix]) => model.startsWith(prefix))?.[1]
-  if (expected === undefined) throw new Error(`Unknown judge model "${model}".`)
-  if (vendor !== expected) throw new Error(`Judge model "${model}" requires vendor "${expected}". Got "${vendor}".`)
+export function assertJudgeVendor({ model, vendor }, { recording = false } = {}) {
+  const known = judgeModels.get(model)
+  if (known === undefined) throw new Error(`Unknown judge model "${model}".`)
+  if (vendor !== known.vendor) throw new Error(`"${model}" requires "${known.vendor}", got "${vendor}".`)
+  if (recording && known.legacy !== undefined)
+    throw new Error(`Legacy judge "${model}". ${known.legacy} Use the exact model id.`)
 }
 
 export function recordAnswers({
@@ -153,7 +159,7 @@ export function recordAnswers({
   answersOutside = false,
 }) {
   if (!vendor?.trim() || !model?.trim()) throw new Error("Give --vendor and --model.")
-  assertJudgeVendor({ model, vendor })
+  assertJudgeVendor({ model, vendor }, { recording: true })
   const inside = path.relative(path.resolve(folder), path.resolve(answersFile))
   if (!answersOutside && (inside.startsWith("..") || path.isAbsolute(inside)))
     throw new Error(

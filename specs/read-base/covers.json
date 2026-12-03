@@ -39,9 +39,9 @@
     },
     {
       "file": "packages/doom/src/land.ts",
-      "names": ["land"],
-      "digest": "a7ab7a783162",
-      "blob": "5e09f75a245dc81bec630bbbccf45cddb05d4b81"
+      "names": ["land", "landCompiled"],
+      "digest": "b0d988f4838a",
+      "blob": "5370ffa0f8588645bc341692f068f11c4f08b97e"
     },
     {
       "file": "packages/doom/src/undo.ts",
