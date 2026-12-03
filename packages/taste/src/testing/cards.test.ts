@@ -16,6 +16,7 @@ import {
   parseCard,
   sheetOf,
   sheetsOf,
+  type Rule,
 } from "./cards.js"
 
 const register = new Map([
@@ -240,25 +241,40 @@ describe("a digest", () => {
     expect(sheetOf("kpi", asked).definition).toBe(sheetOf("kpi", all).definition)
   })
 
-  it.each(["source", "variants", "scope"] as const)("changes the checklist digest when only the %s changes", (key) => {
+  const withLabelRule = (id: string, change: (rule: Rule) => Rule) => {
     const all = cards()
     const label = all.get("label")!
-    const changed = new Map(all).set("label", {
+    return new Map(all).set("label", {
       ...label,
-      rules: label.rules.map((rule) =>
-        rule.id !== "label-contrast"
-          ? rule
-          : key === "source"
-            ? { ...rule, source: { ...rule.source, section: "Changed source section" } }
-            : key === "variants"
-              ? { ...rule, variants: ["row"] }
-              : { ...rule, scope: ["statistical-chart", "ibcs"] },
-      ),
+      rules: label.rules.map((rule) => (rule.id === id ? change(rule) : rule)),
     })
-    const old = sheetOf("column", all)
+  }
+
+  it("changes the checklist digest when only a rule's source changes", () => {
+    const changed = withLabelRule("label-contrast", (rule) => ({
+      ...rule,
+      source: { ...rule.source, section: "Changed source section" },
+    }))
+    expect(sheetOf("column", changed).checklist).not.toBe(sheetOf("column").checklist)
+  })
+
+  it.each([
+    ["variant scope", (rule: Rule): Rule => ({ ...rule, variants: ["row"] })],
+    ["part scope", (rule: Rule): Rule => ({ ...rule, scope: ["statistical-chart", "ibcs"] })],
+  ])("keeps the checklist digest when a %s change leaves the sheet asking the same rules", (_kind, change) => {
+    const changed = withLabelRule("label-contrast", change)
+    const old = sheetOf("column")
     const updated = sheetOf("column", changed)
-    expect(updated.definition).toBe(old.definition)
     expect(updated.rules.map(({ id }) => id)).toEqual(old.rules.map(({ id }) => id))
+    expect(updated.checklist).toBe(old.checklist)
+  })
+
+  it("changes the checklist digest when a scope change adds a rule to the sheet", () => {
+    const changed = withLabelRule("label-sans-serif", (rule) => ({ ...rule, scope: ["statistical-chart"] }))
+    const old = sheetOf("column")
+    const updated = sheetOf("column", changed)
+    expect(old.rules.map(({ id }) => id)).not.toContain("label-sans-serif")
+    expect(updated.rules.map(({ id }) => id)).toContain("label-sans-serif")
     expect(updated.checklist).not.toBe(old.checklist)
   })
 })
@@ -309,14 +325,14 @@ it("draws each declared pie variant on its own sheet and keeps the donut as the 
   expect(sheets[1]?.definition).not.toBe(sheets[0]?.definition)
 })
 
-it("changes the checklist digest when a rule gains an applicability tag", () => {
+it("keeps the checklist digest when a rule gains a variant tag but stays on the sheet", () => {
   const all = new Map(cards())
   const bar = all.get("bar")!
   const before = sheetOf("bar", all).checklist
   all.set("bar", { ...bar, rules: bar.rules.map((rule) => ({ ...rule, variants: ["grouped"] })) })
   const after = sheetOf("bar", all)
   expect(after.rules.find(({ card }) => card === "bar")?.variants).toEqual(["grouped"])
-  expect(after.checklist).not.toBe(before)
+  expect(after.checklist).toBe(before)
 })
 
 it("shows a ranked set of complaints on the numbered list sheet", () => {
@@ -345,9 +361,10 @@ it("requires the unordered list rule on the bullet sheet and numbering on the nu
 
 describe("a checklist and the conditions on its rules", () => {
   const current = sheetOf("budget-table")
-  const strip = (rules: typeof current.rules) => rules.map(({ when: _when, ...rule }) => rule)
+  const strip = (rules: typeof current.rules) =>
+    rules.map(({ when: _when, variants: _variants, scope: _scope, ...rule }) => rule)
 
-  it("binds verdicts to the questions, not to the conditions that decide when n/a is valid", () => {
+  it("binds verdicts to the questions, not to the conditions and scopes that decide when they apply", () => {
     expect(current.rules.some(({ when }) => when !== undefined)).toBe(true)
     expect(current.checklist).toBe(digest(strip(current.rules)))
   })

@@ -62,7 +62,7 @@ export const firstDifference = (then, now, at = []) => {
   return undefined
 }
 
-export function restamped({ verdict, filed, then, now, peers = [] }) {
+export function restamped({ verdict, filed, then, now, peers = [], asked }) {
   if (then?.own === undefined || then.own !== filed?.definition)
     return { stale: "its definition was not the block's own when its answers were written" }
   const spaces = then.definition === now.definition ? undefined : spaceChange(then, now)
@@ -73,6 +73,8 @@ export function restamped({ verdict, filed, then, now, peers = [] }) {
   if (verdict.checklist === now.checklist) return { verdict: { ...verdict, definition: now.definition }, ...carry }
   if (then.checklist !== filed.checklist)
     return { stale: "its checklist was not the block's own when its answers were written" }
+  if (asked?.(then.rules) === now.checklist)
+    return { verdict: { ...verdict, definition: now.definition, checklist: now.checklist }, ...carry }
   const before = new Map(then.rules.map((rule) => [rule.id, rule]))
   if (
     now.rules.length >= before.size ||
@@ -185,7 +187,11 @@ export async function restamp(judgedAt) {
   run("pnpm", ["exec", "tsc", "-b", "packages/taste"], repo)
   const { formats } = await packageBuild(repo, "@airdesign/taste")
   const { cards } = await packageBuild(repo, "@airdesign/taste", "testing/cards.js")
-  const { digest, drawingsOf, ownCode, sheetOf } = await packageBuild(repo, "@airdesign/taste", "testing/index.js")
+  const { askedChecklist, digest, drawingsOf, ownCode, sheetOf } = await packageBuild(
+    repo,
+    "@airdesign/taste",
+    "testing/index.js",
+  )
   const all = cards()
   const { defaultVariantOf } = await packageBuild(repo, "@airdesign/taste", "testing/samples.js")
   const sheetKey = ({ block, format = "wide", variant }) =>
@@ -394,6 +400,7 @@ export async function restamp(judgedAt) {
             then: sheet,
             now: compared.get(file) ?? compareWith(verdict, sheet),
             peers: peers.get(exhibitKey(verdict, sheet)),
+            asked: askedChecklist,
           })
     if (result.verdict !== undefined)
       writeFileSync(path.join(repo, file), `${JSON.stringify(result.verdict, null, 2)}\n`)

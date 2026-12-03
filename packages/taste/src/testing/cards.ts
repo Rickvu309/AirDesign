@@ -320,12 +320,12 @@ export function checklistOf(
   ]
 }
 
-const checklistOfRules = (rules: readonly Check[]) =>
-  digest(rules.map(({ when: _when, exceptVariants: _except, ...rule }) => rule))
+export const askedChecklist = (rules: readonly Check[]) =>
+  digest(rules.map(({ when: _when, exceptVariants: _except, variants: _variants, scope: _scope, ...rule }) => rule))
 
 export const acceptsFrozenChecklist = (frozen: Sheet, current: Sheet): boolean =>
   frozen.checklist === current.checklist ||
-  (digest(frozen.rules) === frozen.checklist && checklistOfRules(frozen.rules) === current.checklist)
+  (digest(frozen.rules) === frozen.checklist && askedChecklist(frozen.rules) === current.checklist)
 
 export function sheetOf(
   name: string,
@@ -343,7 +343,7 @@ export function sheetOf(
     ...(variant === undefined ? {} : { variant }),
     ...(variant !== undefined && variant === defaultVariantOf(name) ? { defaultSample: true } : {}),
     definition: digest(drawingsOf(name, { ...ownCode, format }, variant)),
-    checklist: checklistOfRules(rules),
+    checklist: askedChecklist(rules),
     rules,
     ...(itemOrder === undefined ? {} : { itemOrder: { kind: itemOrder.kind, reason: itemOrder.reason } }),
     props: addressed(sampleOf(name, variant)),
