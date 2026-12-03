@@ -55,6 +55,7 @@
     {
       "id": "org-vacant-marked",
       "rule": "Is a vacant or planned post drawn with a dashed outline or an explicit label, rather than as a filled post?",
+      "when": "vacant posts",
       "source": {
         "id": "WORG",
         "section": "Organizational chart, Examples: a department or position yet to be created or currently vacant might be shown as a shape with a dotted outline"
@@ -73,6 +74,7 @@
     {
       "id": "org-staff-to-the-side",
       "rule": "Is an advisory or staff post that reports to a line manager but commands nobody drawn to the side of that manager rather than as one of its children?",
+      "when": "staff or advisory posts",
       "source": {
         "id": "REF-BCG-ICELAND-HCS",
         "section": "Printed slide 29, Political advisor beside the Minister and Ministerial office beside the Permanent Secretary. Observed in 1 of 3 references; the NYCHA and Lebanon trees measured have no staff post."
