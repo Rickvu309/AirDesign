@@ -40,10 +40,10 @@ const usage = `usage:
       the pair, the judge, the reasons and the judges who settled it
       --decides <rule id> --reason <text> records a third judge's answers on one rule where the recorded judges
       split yes and no; the file notes decidedBy "majority", the judges and the reason, and the gate takes the majority
-  node scripts/judge-blocks.mjs copy-folder <from> <to>
+  node scripts/judge-blocks.mjs copy-folder <from> <to> [--move]
       copies a frozen judge folder without its answers.json, points manifest.json at the copy and rewrites
-      judge.md's self-check; never copy a judge folder with cp
-  node scripts/judge-blocks.mjs rename-model<block> --from <model> --to <model> --reason <text>
+      judge.md's self-check; --move removes <from> after; never copy or move a judge folder with cp or mv
+  node scripts/judge-blocks.mjs rename-model <block> --from <model> --to <model> --reason <text>
       gives a judge's verdicts on <block> the model id the provider reports, keeping vendor and answers;
       the change is logged in each verdict's history
   node scripts/judge-blocks.mjs retire <sheet> <judge-model> --reason <text>
@@ -368,7 +368,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         answersOutside: rest.includes("--answers-outside"),
       })
     else if (command === "copy-folder" && folder !== undefined && rest[0] !== undefined)
-      await copyFolder(path.resolve(folder), path.resolve(rest[0]))
+      await copyFolder(path.resolve(folder), path.resolve(rest[0]), { move: rest.includes("--move") })
     else if (command === "migrate" && folder !== undefined && rest.length === 2)
       await migrate(path.resolve(folder), path.resolve(rest[0]), path.resolve(rest[1]))
     else if (command === "reask" && folder !== undefined) await reask(path.resolve(folder))
