@@ -5,11 +5,11 @@ VARIABLES spent, hold, turn, week, outside
 
 vars == <<spent, hold, turn, week, outside>>
 
-Allowance == 2000000000
-Half == 1000000000
-Whole == 2000000000
-SearchHold == 1010000000
-UsHold == 1100000000
+Allowance == 4000000
+Half == 2000000
+Whole == 4000000
+SearchHold == 2010000
+UsHold == 2200000
 
 TypeOK ==
   /\ spent \in {0, Half, Whole, SearchHold, UsHold}

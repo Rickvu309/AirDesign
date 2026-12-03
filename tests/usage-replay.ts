@@ -19,14 +19,15 @@ function same(left: unknown, right: unknown): boolean {
   return JSON.stringify(left) === JSON.stringify(right)
 }
 
-const halfTokens = 100_000
-const allTokens = 200_000
+const nanodollarsPerMicrodollar = 1_000
+const halfTokens = 200_000
+const allTokens = 400_000
 
 function usageLedger(spec: Spec): Ledger {
   const turn = text(spec, "turn")
   return {
-    spent: num(spec, "spent"),
-    open: turn === "none" ? null : { turn, hold: num(spec, "hold") },
+    spent: num(spec, "spent") * nanodollarsPerMicrodollar,
+    open: turn === "none" ? null : { turn, hold: num(spec, "hold") * nanodollarsPerMicrodollar },
     week: num(spec, "week"),
     outside: num(spec, "outside"),
   }
@@ -34,8 +35,8 @@ function usageLedger(spec: Spec): Ledger {
 
 function usagePicture(ledger: Ledger) {
   return {
-    spent: ledger.spent,
-    hold: ledger.open?.hold ?? 0,
+    spent: ledger.spent / nanodollarsPerMicrodollar,
+    hold: (ledger.open?.hold ?? 0) / nanodollarsPerMicrodollar,
     turn: ledger.open?.turn ?? "none",
     week: ledger.week,
     outside: ledger.outside,
