@@ -102,7 +102,7 @@ test("the first-visit button opens Connect an agent over Home, and the Agents ta
   await expect(sidebar.getByText(accountCopy.agentCardBody)).toHaveCount(0)
 })
 
-test("the account menu's delete dialog stays disabled while the email is unknown, and says what failed when the server refuses", async ({
+test("the account menu leaves Delete account to the Account page, whose dialog says what failed when the server refuses", async ({
   page,
 }) => {
   const email = "person@example.com"
@@ -118,13 +118,11 @@ test("the account menu's delete dialog stays disabled while the email is unknown
   await page.goto("/settings/usage")
   await expect(page.getByRole("alert").filter({ hasText: usageCopy.failed })).toBeVisible()
   await page.locator("[data-decks-sidebar]").getByRole("button").first().click()
-  await page.getByRole("menuitem", { name: settingsCopy.deleteAccount, exact: true }).click()
+  await expect(page.getByRole("menuitem", { name: settingsCopy.signOut, exact: true })).toBeVisible()
+  await expect(page.getByRole("menuitem", { name: settingsCopy.deleteAccount, exact: true })).toHaveCount(0)
+  await page.keyboard.press("Escape")
   const dialog = page.getByRole("dialog", { name: accountCopy.deleteTitle })
   const confirm = dialog.getByRole("button", { name: settingsCopy.deleteAccount, exact: true })
-  await expect(dialog).toBeVisible()
-  await expect(confirm).toBeDisabled()
-  await dialog.getByRole("button", { name: productCopy.cancel, exact: true }).click()
-  await expect(dialog).toBeHidden()
 
   await page.goto("/settings/account")
   await page.locator("[data-settings-content]").getByRole("button", { name: settingsCopy.deleteAccount }).click()
