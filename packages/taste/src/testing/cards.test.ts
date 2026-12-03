@@ -352,6 +352,13 @@ describe("a checklist and the conditions on its rules", () => {
     expect(current.checklist).toBe(digest(strip(current.rules)))
   })
 
+  it("binds verdicts to the questions a sheet asks, not to the other variants a rule leaves out", () => {
+    const single = sheetOf("column", undefined, undefined, "single")
+    const gap = single.rules.find(({ id }) => id === "column-gap")
+    expect(gap?.exceptVariants).toHaveProperty("grouped")
+    expect(single.checklist).toBe(digest(strip(single.rules).map(({ exceptVariants: _except, ...rule }) => rule)))
+  })
+
   it("still records a folder frozen under other condition wording", () => {
     const frozenRules = current.rules.map((rule) =>
       rule.when === undefined ? rule : { ...rule, when: `${rule.when} shown` },

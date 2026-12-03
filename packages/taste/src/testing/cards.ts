@@ -316,7 +316,8 @@ export function checklistOf(
   ]
 }
 
-const checklistOfRules = (rules: readonly Check[]) => digest(rules.map(({ when: _when, ...rule }) => rule))
+const checklistOfRules = (rules: readonly Check[]) =>
+  digest(rules.map(({ when: _when, exceptVariants: _except, ...rule }) => rule))
 
 export const acceptsFrozenChecklist = (frozen: Sheet, current: Sheet): boolean =>
   frozen.checklist === current.checklist ||
