@@ -11,7 +11,8 @@ const sides = [
 ] as const
 
 function narrowerLayout(block: string, least: number, variables: doom.Variables): string {
-  const smallest = blocks(variables).find(({ name }) => name === block)?.minimum.w
+  const listed = blocks(variables).find(({ name }) => name === block)
+  const smallest = listed !== undefined && listed.forms.length > 1 ? listed.minimum.w : undefined
   return smallest === undefined || smallest >= least
     ? ""
     : ` To go narrower, place a new ${String(block)} in a box down to ${String(smallest)} px wide, which draws its narrower layout.`

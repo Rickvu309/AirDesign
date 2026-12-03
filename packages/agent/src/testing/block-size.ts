@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blocks, formats, newDeckTheme, styles, type Need } from "@airdesign/taste"
+import { blocks, formats, newDeckTheme, problemRules, styles, variablesOf, type Need } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
@@ -31,6 +31,7 @@ export function agent(size: doom.Props["size"], initial?: ReadonlyMap<string, do
   }
   return {
     decks: decks.decks,
+    readGuide: (name: string) => callTool("airdesign_read_skill", { name }, session, host),
     execute,
     made: async () => {
       const { ok, fields } = await execute("createDeck()")
@@ -40,16 +41,21 @@ export function agent(size: doom.Props["size"], initial?: ReadonlyMap<string, do
   }
 }
 
-const looks = styles.flatMap(({ id, variants }) => [
-  { id, label: id, variant: undefined },
-  ...variants.map(({ name }) => ({ id, label: `${id}/${name}`, variant: name })),
+const looks = styles.flatMap(({ id, theme, variants }) => [
+  { id, label: id, variant: undefined, theme },
+  ...variants.map(({ name, theme }) => ({ id, label: `${id}/${name}`, variant: name, theme })),
 ])
 
 export function testBlockSizes(need: Need, format: (typeof formats)[number]["name"]) {
   const { size } = formats.find(({ name }) => name === format)!
-  const listed = blocks().filter((block) => block.need === need)
-  for (const { id: style, label, variant } of looks)
+  for (const { id: style, label, variant, theme } of looks)
     describe(`${label} / ${format}`, () => {
+      const listed = blocks(variablesOf(theme, size), theme)
+        .filter((block) => block.need === need)
+        .flatMap(({ name, fills, minimum, variantMinimums }) => [
+          { name, fills, minimum, props: {}, selection: "defaults" },
+          ...variantMinimums.map(({ variant, ...selected }) => ({ name, fills, ...selected, selection: variant })),
+        ])
       const setup = agent(size)
       let placedIn: { deck: string; slides: string[] }
       beforeAll(async () => {
@@ -62,12 +68,12 @@ export function testBlockSizes(need: Need, format: (typeof formats)[number]["nam
         }
       })
 
-      it.each(listed)(
-        "draws $name without problems inside its room at its minimum, default and one-and-a-half size",
-        async ({ name: block, minimum, ...listed }) => {
+      it.for(listed)(
+        "draws $name ($selection) without problems inside its room at its minimum, default and one-and-a-half size",
+        async ({ name: block, minimum, fills, props }, { annotate }) => {
           const by = agent(size, setup.decks)
           const { deck, slides } = placedIn
-          const whole = "fills" in listed
+          const whole = fills === "slide"
           const answer = await by.execute(
             `
           const v = variables({})
@@ -75,25 +81,33 @@ export function testBlockSizes(need: Need, format: (typeof formats)[number]["nam
           const room = ${whole}
             ? { w: v["layout.slide.w"], h: v["layout.slide.h"] }
             : { w: v["layout.region.body.w"], h: v["layout.region.body.h"] }
-          const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at })
+          const props = ${JSON.stringify(props)}
+          const own = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: at, ...props })
           const { box: { w, h }, problems } = get({ target: own })
-          const large = { ...at, w: Math.min(w * 1.5, room.w), h: Math.min(h * 1.5, room.h) }
-          const place = (box) => insert({ kind: "block", block: "${block}", parent: insert({ kind: "slide" }), box })
-          ;({ room, problems, ids: [place({ ...at, ...${JSON.stringify(minimum)} }), own, place(large)] })
+          const growth = { w: w * 1.5, h: h * 1.5 }
+          const large = { ...at, w: Math.min(growth.w, room.w), h: Math.min(growth.h, room.h) }
+          const place = (box) => insert({ kind: "block", block: "${block}", parent: insert({ kind: "slide" }), box, ...props })
+          ;({ room, problems, growth, large, ids: [place({ ...at, ...${JSON.stringify(minimum)} }), own, place(large)] })
         `,
             deck,
           )
           expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-          const { room, problems, ids } = answer.fields.result
+          const { room, problems, growth, large, ids } = answer.fields.result
           const [fold] = by.decks.values()
           expect(fold).toBeDefined()
           expect(ids).toHaveLength(3)
-          for (const id of ids) {
+          for (const [index, id] of ids.entries()) {
             const node = doom.nodeId(id)
             const slide = doom.slideOf(fold!, node)
             expect(slide).toBeDefined()
-            const drawn = doom.solveLayout(fold!, slide!, estimate).get(node)
-            expect(drawn!.h, `${block} in ${label} / ${format}`).toBeLessThanOrEqual(room.h)
+            const drawn = doom.resolveSlide(fold!, slide!, estimate)
+            const { w, h } = drawn.find((layer) => layer.id === node)!.box
+            const at = `${["minimum", "default", "1.5x"][index]} at ${String(w)} × ${String(h)} px`
+            if (index === 2 && (growth.w !== large.w || growth.h !== large.h))
+              await annotate(`${at} (capped by slide room)`)
+            expect(h, at).toBeLessThanOrEqual(room.h)
+            expect(w, at).toBeLessThanOrEqual(room.w)
+            expect(doom.slideLayoutProblems(fold!, slide!, drawn, estimate, problemRules), at).toEqual([])
           }
           expect(
             ignoringEmptyPictures([...problems, ...(answer.fields.problems ?? [])]),

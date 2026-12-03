@@ -1,12 +1,14 @@
 import { choice, rows, text, keysOf } from "../block-props.js"
 import {
   chartFrame,
+  digitsOf,
   zeroAxis,
   focusMeaning,
   lit,
   order,
   ordered,
   printed,
+  shown as printedValue,
   subtitleMeaning,
   suffixMeaning,
   titleMeaning,
@@ -22,7 +24,35 @@ export const bar = defineBlock({
   purpose: "Rank categories.",
   guidance: "Use short row names. The chart leaves room beside it for a takeaway or a second exhibit.",
   layout: "plot",
-  minimum: { w: "{sizing.bar.minimum.w}", h: "{sizing.bar.minimum.h}" },
+  minimum: ({ variant, categories, series, suffix }, _form, kit) => {
+    const w = "{sizing.bar.minimum.w}"
+    const h = "{sizing.bar.minimum.h}"
+    if (variant === "single") return { w, h }
+    const digits = digitsOf(series.flatMap(([, values]) => values))
+    const categoryWidth = Math.max(...categories.map((name) => kit.labelSize(name).w))
+    const totalWidth = Math.max(
+      ...categories.map((_, at) => {
+        const values = series.map(([, values]) => values[at] ?? null)
+        const total = values.reduce<number>((sum, value) => sum + (value ?? 0), 0)
+        if (variant === "stacked")
+          return kit.labelSize(values.includes(null) ? "Incomplete" : printedValue(total, digits, suffix)).w
+        return Math.max(
+          ...values.map((value) => kit.labelSize(value === null ? "No data" : printedValue(value, digits, suffix)).w),
+        )
+      }),
+    )
+    const labelWidth = series.reduce((sum, [name, values]) => {
+      const width = Math.max(
+        0,
+        ...values.flatMap((value) =>
+          value === null || value === 0 ? [] : [kit.labelSize(`${name}  ${printedValue(value, digits, suffix)}`).w],
+        ),
+      )
+      return sum + width
+    }, 0)
+    const gap = kit.number("{gap.related}")
+    return { w: Math.max(kit.number(w), Math.ceil(categoryWidth + labelWidth + totalWidth + 2 * gap)), h }
+  },
   props: {
     title: text("Germany brings in the most revenue", titleMeaning),
     subtitle: text("Group revenue by market, Europe, FY26, $M", subtitleMeaning),

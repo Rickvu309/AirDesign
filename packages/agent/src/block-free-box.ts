@@ -24,9 +24,9 @@ export function blockFreeBox(
 ): Placed | Answer {
   const { box, sizing } = drawn.props as Partial<doom.Props>
   const { theme, size } = doom.deckOf(view)
-  const listed = blocks(variablesOf(theme, size)).find((each) => each.name === name)
+  const listed = blocks(variablesOf(theme, size), theme).find((each) => each.name === name)
   if (listed?.fills === "slide") return wholeSlide(view, parent, name)
-  const least = listed?.minimum ?? { w: 0 }
+  const least = listed?.forms.length === 1 ? { w: sizing?.minW ?? 0, h: sizing?.minH } : (listed?.minimum ?? { w: 0 })
   const area = doom.contentAreaOf(view, parent, placementRules)
   if (area === undefined || area.w < least.w || area.h < (least.h ?? 0))
     return refused("field", {
