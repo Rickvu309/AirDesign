@@ -1,5 +1,6 @@
 import { BlockPropertyError, choice, filled, keysOf, counts } from "../block-props.js"
 import { type Post, posts } from "../org-posts.js"
+import { orgChartComparisonSample } from "../org-chart-comparison-sample.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
@@ -214,6 +215,7 @@ export const orgChart = defineBlock({
     ]),
   },
   variants: ["comparison"],
+  variantDefaults: { comparison: orgChartComparisonSample },
   advice:
     'Collapse repeated peers into one post that states the count, such as "+4 regional managers", or show the top ranks here and expand a branch on its own slide.',
   build: ({ organisation, date, source, posts: heads, variant }, kit) => {

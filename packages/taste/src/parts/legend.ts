@@ -473,6 +473,9 @@ export type LegendSampleSize = typeof legend.props.sampleSize.default
 
 export const directNameWidth = (kit: Kit, text: string) => kit.labelSize(text).w + 2 * kit.number("{part.legend.near}")
 
+export const seriesKeyEntryWidth = (kit: Kit, text: string) =>
+  kit.labelSize(text).w + kit.number(legend.settings.sample) + kit.number(legend.settings.near)
+
 export function legendNames(
   kit: Kit,
   entries: readonly LegendEntry[],
