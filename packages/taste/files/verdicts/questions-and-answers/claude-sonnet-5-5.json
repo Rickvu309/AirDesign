@@ -1,6 +1,6 @@
 {
   "block": "questions-and-answers",
-  "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+  "definition": "sha256:0b0fedee41f632a9dcdb794a3310a480bd71f86575a69d8b3c10d5fedb1dcf69",
   "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
   "judge": {
     "vendor": "anthropic",
@@ -8,312 +8,312 @@
   },
   "date": "2026-12-03",
   "images": {
-    "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
-    "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
-    "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
-    "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
-    "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
-    "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
+    "clinical": "sha256:f93ea83e2c4f9dbe3c73785b6d5e3d93d0d0acbeaa078422d7ee20b0de603194",
+    "consulting": "sha256:55cba86b8ccd502c9b9f6ac00c83d63b37a771603e316edae6026fccc440c6b9",
+    "editorial": "sha256:78494797a2ea3712390d7d13ca164c6e2772d7f5f03e7602672e400be4826ce5",
+    "midnight": "sha256:1beaaae2d10f1b029332c4d3628d47fb8f3e623cb21d7dbf8fad75c3b076ac2c",
+    "neutral": "sha256:c6bf6117dee54f327a4282dbecacd387b2541044039613a8f66965b84d42760c",
+    "technical": "sha256:51b8e41ae278fba1bea90c5009dc1dad2294861e3dad3a95711502d20dcbdc15"
   },
   "answers": {
     "clinical": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "'Will anyone lose their job?' and 'Who pays to relocate?' are in staff's own words, not rewritten headings."
+        "evidence": "Four first-person staff questions such as 'Will anyone lose their role?' and 'Who pays to relocate?' read as things relocating agents would ask, not headings."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Answers open with 'No.', 'Billing moves in March', 'We cover up to 8,000 euros', 'They should drop...'."
+        "evidence": "'No. All 140 agents keep their roles' leads with the no; 'Billing moves in March' and 'We cover up to €8,000' give the fact immediately."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Questions are bold in their own left column, answers regular weight in a right column."
+        "evidence": "Questions are bold dark text in a left column at x=120 while answers are regular weight in a separate column at x=712."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Each answer sits level with its question on the same row, in the same order."
+        "evidence": "Each answer sits on the same baseline as its question across the two columns, in order: role, move date, relocation cost, wait times."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "All four questions concern the move to Porto named in the title."
+        "evidence": "All four questions concern the move of support to Porto, matching the title 'All 140 agents keep their roles as support moves to Porto'."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "Every answer fits on one line."
+        "evidence": "Every answer is a single line, the longest being 'They should drop from six hours to two with every shift fully staffed.'"
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain sentences, no sales language."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title on white."
+        "evidence": "Plain short sentences with concrete figures (€8,000, three months' rent, March, June) and no marketing adjectives."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Four bold questions such as 'Who pays to relocate?' read clearly against the headline about support moving to Porto."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold questions and answers on a plain white background give strong contrast."
-      },
-      "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Four question/answer rows in two text columns; no bars."
+        "evidence": "No chart or diagram labels are shown; the slide is a plain two-column list of questions and answers."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "Condition absent: no exhibit shows labels. The slide is a headline 'All 140 agents keep their roles as support moves to Porto' over four bold question and plain answer text pairs in two columns (no column headers, chart or tags)."
+        "evidence": "No exhibit labels exist here; the slide holds only a title and four question-answer text rows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels; the slide shows left-aligned bold questions beside plain answers."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown; the slide is only a title and question-answer text on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and question text on a plain white background gives very high contrast, well above 4.5:1."
       }
     },
     "consulting": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Questions such as 'When do we move?' are what staff would ask."
+        "evidence": "'When do we move?' and 'What happens to wait times?' are the plain worries of staff and managers affected by the Porto move, not rephrased section headings."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Each answer opens with the answer: 'No.', 'Billing moves in March', 'We cover up to...'."
+        "evidence": "The first answer opens 'No.' to the role question; the cost answer opens with the figure 'We cover up to €8,000 per person'; the timing answer opens with 'Billing moves in March'."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Bold questions in a left column apart from regular answers."
+        "evidence": "Questions are set in bold navy-black in a left column starting at x=120, clearly heavier than the regular-weight answers in the right column."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Answers on the same row as their questions, same order."
+        "evidence": "Four rows, each answer level with its question at y of about 396, 483, 570 and 656, in the same order down the slide."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "All questions about the Porto move in the title."
+        "evidence": "All four rows concern the support team's move to Porto, as the title 'All 140 agents keep their roles as support moves to Porto' states."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "Each answer is one line."
+        "evidence": "Each answer fits on one line; the longest, about wait times, is a single sentence ending at x=1498."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain wording, no sales language."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title on white."
+        "evidence": "Short declarative sentences with specific numbers (140, March, June, €8,000, six hours to two) and no promotional wording."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bold question labels such as 'When do we move?' pair with the Porto-move headline so the subject is clear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on white for both question and answer columns."
-      },
-      "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Bold questions on the left and answers on the right; no bars."
+        "evidence": "No exhibit labels appear; the slide shows only a title and a two-column list of questions and answers."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "Condition absent: no labelled exhibit. White slide holds a headline and four question/answer text rows (job loss, timing, relocation cost, wait times); no column headings or labelled graphic."
+        "evidence": "No exhibit with labels is present; the content is four question and answer text rows under a title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels exist; the slide shows bold questions next to plain answers."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown; only title and Q&A text sit on a white page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Very dark navy title and bold question text on white background, a contrast ratio far above 4.5:1."
       }
     },
     "editorial": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Natural staff questions like 'What happens to wait times?'."
+        "evidence": "'Who pays to relocate?' and 'Will anyone lose their role?' are blunt questions a worried agent would say aloud, in everyday words on a cream page."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Answers lead with 'No.', the dates, the amount, the wait-time change."
+        "evidence": "Answers start with 'No.', 'Billing moves in March.', 'We cover up to €8,000' and 'They should drop from six hours to two', each giving the answer before detail."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Bold left-column questions versus regular right-column answers."
+        "evidence": "Questions are bold sans text in the left column while the answers in the right column at x=712 are noticeably lighter weight."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Row-aligned question and answer pairs in order."
+        "evidence": "Each answer is level with its question on one row (y about 393, 481, 568, 655), and the four rows keep the same order."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "All concern the Porto move."
+        "evidence": "Every question is about support staff moving to Porto, the subject named by the bold title at the top left."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "One line each."
+        "evidence": "All four answers are one line each; none wraps, the longest ends near x=1530."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain sentences."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream."
+        "evidence": "Plain statements with concrete numbers (€8,000, three months' rent, six hours to two) and no sales phrasing."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Questions 'Will anyone lose their job?' and 'What happens to wait times?' name their topics plainly on the cream slide."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold labels on cream, well above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No chart labels are present; the slide is a cream page with a title and four Q and A rows."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "Condition absent: no exhibit with labels. Cream slide with a headline and four bold questions beside their answers in a two-column text layout; no headers or chips."
+        "evidence": "No exhibit labels exist here; the slide is text rows pairing questions with answers."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars beside category labels: four bold questions in a left column pair with regular-weight answers in a second column at x 712 on cream."
+        "evidence": "No bars or category labels appear; the slide shows a left column of questions and a right column of answers."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are drawn; the only text is a title and Q and A rows on cream."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and question text on a warm off-white background has contrast far above 4.5:1."
       }
     },
     "midnight": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Real staff questions such as 'Who pays to relocate?'."
+        "evidence": "On the dark navy slide, 'When do we move?' and 'What happens to wait times?' are casual, direct staff questions rather than headings turned into questions."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Each answer opens with the answer itself."
+        "evidence": "'No.' opens the first answer, 'Billing moves in March.' gives the date at once, and 'We cover up to €8,000 per person' leads with the amount."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Bold white questions in a left column, lighter-weight answers in the right."
+        "evidence": "Questions are bold white in the left column, while answers are lighter-weight white text in a second column starting at x=712."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Each answer level with its question."
+        "evidence": "Every answer shares its question's row (y about 392, 479, 566, 653), and the four pairs run in matching order."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "All about the Porto move."
+        "evidence": "All questions relate to the Porto move that the white title names, covering roles, timing, relocation cost and wait times."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "One line each."
+        "evidence": "Each answer is a single line of text; none wraps, and the longest ends at about x=1530."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain sentences."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on dark navy."
+        "evidence": "Short plain sentences with figures such as 'six hours to two' and 'three months' rent', and no sales wording."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "White bold question labels such as 'Who pays to relocate?' show which topic each answer covers."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy gives high contrast for labels and answers."
+        "answer": "n/a",
+        "evidence": "No chart labels are present; the dark slide holds only a title and four question-answer rows."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "Condition absent: no labelled exhibit. Navy slide with white headline and four question/answer text pairs; nothing labels a chart or figure."
+        "evidence": "No exhibit labels appear; the slide is plain two-column Q and A text on dark navy."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: four white bold questions on navy line up left with their answers starting in a shared right column."
+        "evidence": "No horizontal bars or category labels; the slide shows white questions beside white answers on navy."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are shown; the slide contains only title and Q and A text on navy."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title and question text on a very dark navy background gives contrast well above 4.5:1."
       }
     },
     "neutral": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Questions are phrased as staff would ask them."
+        "evidence": "'Will anyone lose their role?' and 'Who pays to relocate?' are the concrete concerns of employees facing relocation, worded as people would ask them."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Answers begin with the answer."
+        "evidence": "The role answer begins with 'No.', the date answer with 'Billing moves in March.', and the wait-time answer with the claim 'They should drop from six hours to two'."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Bold questions in own left column."
+        "evidence": "Black bold questions stand in the left column at x=120, with regular-weight answers in a separate right column on white."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Answers level with questions, same order."
+        "evidence": "Answers align on the same line as their questions (y about 389, 475, 561, 647) and follow the same top-to-bottom order."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "All about the Porto move."
+        "evidence": "The four questions all deal with the support move to Porto given in the title, from job security to relocation pay."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "One line each."
+        "evidence": "Each of the four answers fits on a single line, and the longest, about wait times, spans x=712 to 1530 on the white slide."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain sentences."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on white."
+        "evidence": "Direct plain sentences such as 'We cover up to €8,000 per person, plus three months' rent', with no hype or jargon."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bold black questions down the left each name one topic, such as moving date or relocation cost."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on white background."
-      },
-      "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Q&A text rows on white; no bars."
+        "evidence": "No labels on an exhibit are shown; the white slide has a title and four text rows of questions and answers."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "Condition absent: no exhibit shows labels. Plain white slide: headline plus four bold questions with answers in a right column, text only."
+        "evidence": "There is no exhibit carrying labels; the slide shows only a bold title and Q and A text pairs."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels are present; the slide shows two aligned text columns instead."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels appear; the slide has only dark title and Q and A text on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and questions on pure white give contrast of roughly 16:1, well above the 4.5:1 minimum."
       }
     },
     "technical": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Questions like 'Will anyone lose their job?' are in the audience's words."
+        "evidence": "On a pale blue-white page, 'Will anyone lose their role?' and 'What happens to wait times?' are questions agents would genuinely raise about the move, not section titles."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "Each answer opens with its answer."
+        "evidence": "Answers open with 'No.', 'Billing moves in March.', '€8,000 per person' in the first clause and 'They should drop from six hours to two', the claim before any extra detail."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Bold questions in a left column, regular answers right."
+        "evidence": "Questions are heavy bold dark-navy text in the left column (x=121), distinct from the regular-weight answers starting at x=712."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Row-aligned pairs in matching order."
+        "evidence": "Each answer is on its question's line (y about 385, 468, 551, 634), with the rows in the same order and tighter spacing than other styles."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "All about the Porto move in the title."
+        "evidence": "Every row concerns the support team's move to Porto, the topic given in the bold title 'All 140 agents keep their roles as support moves to Porto'."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "One line each."
+        "evidence": "All four answers fit on one line; the longest runs from x=712 to about x=1578 without wrapping."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "Plain sentences."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title on off-white."
+        "evidence": "Plain factual sentences with dates and amounts (March, June, €8,000, three months' rent) and no sales language."
       },
       "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bold navy questions ('When do we move?') identify what each answer on the right refers to."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on a pale blue-white background, comfortably above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist; the slide is a title above four question and answer text rows."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "Condition absent: no labelled exhibit. Pale slide with navy headline and four question/answer text rows (e.g. 'Who pays to relocate?' / '€8,000 per person'); no column headers or graphic labels."
+        "evidence": "No labelled exhibit is present; the slide shows only a title and paired Q and A text columns."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside bars: bold navy question text and answer text form a two-column list on a pale blue ground."
+        "evidence": "No horizontal bars or category labels appear; the slide has bold questions on the left and answers on the right."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are drawn; the slide holds only a title and Q and A text on pale blue-white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title and question text on a near-white blue-tinted background gives contrast well above 4.5:1."
       }
     }
   },
@@ -822,50 +822,321 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+      "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
+      "images": {
+        "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
+        "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
+        "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
+        "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
+        "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
+        "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "'Will anyone lose their job?' and 'Who pays to relocate?' are in staff's own words, not rewritten headings."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Answers open with 'No.', 'Billing moves in March', 'We cover up to 8,000 euros', 'They should drop...'."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Questions are bold in their own left column, answers regular weight in a right column."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Each answer sits level with its question on the same row, in the same order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All four questions concern the move to Porto named in the title."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Every answer fits on one line."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain sentences, no sales language."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Four bold questions such as 'Who pays to relocate?' read clearly against the headline about support moving to Porto."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold questions and answers on a plain white background give strong contrast."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four question/answer rows in two text columns; no bars."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "Condition absent: no exhibit shows labels. The slide is a headline 'All 140 agents keep their roles as support moves to Porto' over four bold question and plain answer text pairs in two columns (no column headers, chart or tags)."
+          }
+        },
+        "consulting": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Questions such as 'When do we move?' are what staff would ask."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Each answer opens with the answer: 'No.', 'Billing moves in March', 'We cover up to...'."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Bold questions in a left column apart from regular answers."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Answers on the same row as their questions, same order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All questions about the Porto move in the title."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Each answer is one line."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain wording, no sales language."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold question labels such as 'When do we move?' pair with the Porto-move headline so the subject is clear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white for both question and answer columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Bold questions on the left and answers on the right; no bars."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "Condition absent: no labelled exhibit. White slide holds a headline and four question/answer text rows (job loss, timing, relocation cost, wait times); no column headings or labelled graphic."
+          }
+        },
+        "editorial": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Natural staff questions like 'What happens to wait times?'."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Answers lead with 'No.', the dates, the amount, the wait-time change."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Bold left-column questions versus regular right-column answers."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Row-aligned question and answer pairs in order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All concern the Porto move."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "One line each."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain sentences."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Questions 'Will anyone lose their job?' and 'What happens to wait times?' name their topics plainly on the cream slide."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold labels on cream, well above 4.5:1."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "Condition absent: no exhibit with labels. Cream slide with a headline and four bold questions beside their answers in a two-column text layout; no headers or chips."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars beside category labels: four bold questions in a left column pair with regular-weight answers in a second column at x 712 on cream."
+          }
+        },
+        "midnight": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Real staff questions such as 'Who pays to relocate?'."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Each answer opens with the answer itself."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Bold white questions in a left column, lighter-weight answers in the right."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Each answer level with its question."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All about the Porto move."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "One line each."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain sentences."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title on dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White bold question labels such as 'Who pays to relocate?' show which topic each answer covers."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy gives high contrast for labels and answers."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "Condition absent: no labelled exhibit. Navy slide with white headline and four question/answer text pairs; nothing labels a chart or figure."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four white bold questions on navy line up left with their answers starting in a shared right column."
+          }
+        },
+        "neutral": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Questions are phrased as staff would ask them."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Answers begin with the answer."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Bold questions in own left column."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Answers level with questions, same order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All about the Porto move."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "One line each."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain sentences."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold black questions down the left each name one topic, such as moving date or relocation cost."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on white background."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Q&A text rows on white; no bars."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "Condition absent: no exhibit shows labels. Plain white slide: headline plus four bold questions with answers in a right column, text only."
+          }
+        },
+        "technical": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Questions like 'Will anyone lose their job?' are in the audience's words."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Each answer opens with its answer."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Bold questions in a left column, regular answers right."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Row-aligned pairs in matching order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All about the Porto move in the title."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "One line each."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain sentences."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title on off-white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold navy questions ('When do we move?') identify what each answer on the right refers to."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on a pale blue-white background, comfortably above 4.5:1."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "Condition absent: no labelled exhibit. Pale slide with navy headline and four question/answer text rows (e.g. 'Who pays to relocate?' / '€8,000 per person'); no column headers or graphic labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside bars: bold navy question text and answer text form a two-column list on a pale blue ground."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:85d21689d375f4690f7423b5a45a1dfb5d7ae1e06ca057315c9aaec6f8822bdf",
-      "freshHash": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:d89b59750ea27b90d21d6fc0c0eb0366525a49cd7eb5e2093d592a6e3bbaac0b",
-      "freshHash": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "editorial": {
-      "judgedHash": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
-      "freshHash": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
-      "freshHash": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
-      "freshHash": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76",
-      "freshHash": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

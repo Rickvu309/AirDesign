@@ -7,348 +7,8 @@
     "model": "gpt-6.2-sol"
   },
   "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "“Will anyone lose their job?” and “When do we move?” sound like employees asking about the move."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "The replies start with “No,” the March move, relocation coverage, and the expected wait-time decrease."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "All four questions are bold in a separate left column."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "Each answer is directly across from its own question on the same line."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "The title names the Porto support move, and every question addresses its effects."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "All four answers fit on one line in the right column."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "Specific months, euro amounts and hours communicate the impact in plain sentences."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each question specifies the subject of its answer, including relocation payment and wait times."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The questions and answers form the whole exhibit and there are no separate labels to reconcile with accompanying exhibit text."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark bold question text stands out from white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy title is clearly visible against white."
-      }
-    },
-    "consulting": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "The questions ask how the move affects jobs, timing, expenses and service in conversational terms."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "The replies begin with a direct no, a team's move month, who covers the cost, and the wait-time projection."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "The dark bold questions occupy their own left column with clear spacing."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "“When do we move?” aligns with the March and June answer, and the other three match by row."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "The move to Porto appears in the headline and all four questions concern that transition."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "Even the fully staffed wait-time answer takes just one displayed line."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "The answers use straightforward wording such as “Billing moves in March” and concrete details."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The question wording and row alignment identify the exact topic of each response."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no additional exhibit prose accompanying the Q&A's question–answer pairs."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The questions use deep navy text on the white canvas."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold navy headline is clearly set off from white."
-      }
-    },
-    "editorial": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "Employee wording such as “Who pays to relocate?” asks about a concrete personal concern."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "“No,” “Billing moves in March,” “We cover” and “They should drop” give each answer upfront."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Bolder questions stand together at the left apart from the regular answers."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "Each question and its answer share the same horizontal level across the cream slide."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "Job security, dates, moving costs and wait times are all consequences of the Porto move named above."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "Each right-hand response fits one line, including the two short sentences on move timing."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "The rent amount, month names and expected hours are given in direct everyday language."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The bold relocation question clearly names the adjacent coverage answer and the other prompts work the same way."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The paired exchange is the only exhibit, with no additional exhibit labels and prose to compare."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The questions are near-black on a light cream background."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Heavy near-black heading text separates clearly from the cream field."
-      }
-    },
-    "midnight": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "The four questions ask plainly whether jobs are lost, when the move happens, who pays, and what happens to waits."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "The right column immediately states no job loss, the move date, the coverage amount and the drop in wait times."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "The bright bold questions form a separate, consistent left column."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "The questions and answers line up one for one, including wait times with the six-to-two-hour estimate."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "“Support moves to Porto” in the heading explains the context of all four questions."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "Each white answer occupies one line."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "The responses use plain claims such as “We cover up to €8,000 per person” with no sales phrasing."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold question describes the subject of the reply on the same row."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No accompanying exhibit text repeats or renames the subjects of the questions."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars to align with labels."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bright white question text strongly contrasts with the dark navy canvas."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The large white title stands out from the navy background."
-      }
-    },
-    "neutral": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "The first-person “When do we move?” and the job-loss question are natural employee concerns."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "Each answer opens with the response, from “No” to the immediate forecast that waits should drop."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Questions use bold type and have their own left-aligned column."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "The four answers form the matching right-hand column in the same order as the questions."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "The title sets the Porto move as the shared context for timing, jobs, expenses and service."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "Each answer is a single displayed line, including the relocation coverage."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "The responses give exact dates by month, allowances and service expectations using everyday wording."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The questions unambiguously mark their corresponding answers, such as “Who pays to relocate?” beside the coverage."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The image has just the paired Q&A and no separate exhibit terminology to match."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black question text is clear against the white field."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The heavy near-black title stands out clearly on white."
-      }
-    },
-    "technical": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "Questions like “Who pays to relocate?” ask in everyday wording about practical effects of the move."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "The responses lead with “No,” “Billing moves in March,” “We cover” and “They should drop.”"
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Four bold navy questions are split from their regular-weight answers by a generous gutter."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "The aligned two-column rows pair the question on the left with its answer on the right."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "The move to Porto named in the title encompasses all four questions."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "All answers fit on one visible line, including the full staffing qualification."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "Job retention, move dates, rent coverage and service waits are expressed in short ordinary sentences."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold question tells the reader what the reply directly across from it addresses."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no second exhibit or supporting prose with independent labels to match."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The two columns hold questions and answers with no bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy questions are strongly differentiated from the pale background."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy title separates clearly from the pale blue-gray field."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
-    "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
-    "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
-    "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
-    "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
-    "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:85d21689d375f4690f7423b5a45a1dfb5d7ae1e06ca057315c9aaec6f8822bdf",
-      "freshHash": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:d89b59750ea27b90d21d6fc0c0eb0366525a49cd7eb5e2093d592a6e3bbaac0b",
-      "freshHash": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "editorial": {
-      "judgedHash": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
-      "freshHash": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
-      "freshHash": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
-      "freshHash": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76",
-      "freshHash": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
+  "answers": {},
+  "images": {},
   "history": [
     {
       "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
@@ -700,6 +360,717 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+      "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "“Will anyone lose their job?” and “When do we move?” sound like employees asking about the move."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The replies start with “No,” the March move, relocation coverage, and the expected wait-time decrease."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "All four questions are bold in a separate left column."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Each answer is directly across from its own question on the same line."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The title names the Porto support move, and every question addresses its effects."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "All four answers fit on one line in the right column."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Specific months, euro amounts and hours communicate the impact in plain sentences."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each question specifies the subject of its answer, including relocation payment and wait times."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The questions and answers form the whole exhibit and there are no separate labels to reconcile with accompanying exhibit text."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark bold question text stands out from white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy title is clearly visible against white."
+          }
+        },
+        "consulting": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "The questions ask how the move affects jobs, timing, expenses and service in conversational terms."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The replies begin with a direct no, a team's move month, who covers the cost, and the wait-time projection."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "The dark bold questions occupy their own left column with clear spacing."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "“When do we move?” aligns with the March and June answer, and the other three match by row."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The move to Porto appears in the headline and all four questions concern that transition."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Even the fully staffed wait-time answer takes just one displayed line."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The answers use straightforward wording such as “Billing moves in March” and concrete details."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The question wording and row alignment identify the exact topic of each response."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no additional exhibit prose accompanying the Q&A's question–answer pairs."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The questions use deep navy text on the white canvas."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold navy headline is clearly set off from white."
+          }
+        },
+        "editorial": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Employee wording such as “Who pays to relocate?” asks about a concrete personal concern."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "“No,” “Billing moves in March,” “We cover” and “They should drop” give each answer upfront."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Bolder questions stand together at the left apart from the regular answers."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Each question and its answer share the same horizontal level across the cream slide."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "Job security, dates, moving costs and wait times are all consequences of the Porto move named above."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Each right-hand response fits one line, including the two short sentences on move timing."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The rent amount, month names and expected hours are given in direct everyday language."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold relocation question clearly names the adjacent coverage answer and the other prompts work the same way."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The paired exchange is the only exhibit, with no additional exhibit labels and prose to compare."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The questions are near-black on a light cream background."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Heavy near-black heading text separates clearly from the cream field."
+          }
+        },
+        "midnight": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "The four questions ask plainly whether jobs are lost, when the move happens, who pays, and what happens to waits."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The right column immediately states no job loss, the move date, the coverage amount and the drop in wait times."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "The bright bold questions form a separate, consistent left column."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "The questions and answers line up one for one, including wait times with the six-to-two-hour estimate."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "“Support moves to Porto” in the heading explains the context of all four questions."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Each white answer occupies one line."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The responses use plain claims such as “We cover up to €8,000 per person” with no sales phrasing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold question describes the subject of the reply on the same row."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No accompanying exhibit text repeats or renames the subjects of the questions."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars to align with labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bright white question text strongly contrasts with the dark navy canvas."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large white title stands out from the navy background."
+          }
+        },
+        "neutral": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "The first-person “When do we move?” and the job-loss question are natural employee concerns."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Each answer opens with the response, from “No” to the immediate forecast that waits should drop."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Questions use bold type and have their own left-aligned column."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "The four answers form the matching right-hand column in the same order as the questions."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The title sets the Porto move as the shared context for timing, jobs, expenses and service."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Each answer is a single displayed line, including the relocation coverage."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The responses give exact dates by month, allowances and service expectations using everyday wording."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The questions unambiguously mark their corresponding answers, such as “Who pays to relocate?” beside the coverage."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The image has just the paired Q&A and no separate exhibit terminology to match."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black question text is clear against the white field."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy near-black title stands out clearly on white."
+          }
+        },
+        "technical": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Questions like “Who pays to relocate?” ask in everyday wording about practical effects of the move."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The responses lead with “No,” “Billing moves in March,” “We cover” and “They should drop.”"
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Four bold navy questions are split from their regular-weight answers by a generous gutter."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "The aligned two-column rows pair the question on the left with its answer on the right."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The move to Porto named in the title encompasses all four questions."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "All answers fit on one visible line, including the full staffing qualification."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Job retention, move dates, rent coverage and service waits are expressed in short ordinary sentences."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold question tells the reader what the reply directly across from it addresses."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no second exhibit or supporting prose with independent labels to match."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The two columns hold questions and answers with no bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy questions are strongly differentiated from the pale background."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy title separates clearly from the pale blue-gray field."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "qa-real-questions",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-answer-first",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-questions-scannable",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-paired",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-one-topic",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-answer-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-clear-language",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-real-questions",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-answer-first",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-questions-scannable",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-paired",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-one-topic",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-answer-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-clear-language",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-real-questions",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-answer-first",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-questions-scannable",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-paired",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-one-topic",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-answer-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-clear-language",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-real-questions",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-answer-first",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-questions-scannable",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-paired",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-one-topic",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-answer-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-clear-language",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-real-questions",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-answer-first",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-questions-scannable",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-paired",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-one-topic",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-answer-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-clear-language",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-real-questions",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-answer-first",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-questions-scannable",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-paired",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-one-topic",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-answer-short",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-clear-language",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
         }
       ]
     }

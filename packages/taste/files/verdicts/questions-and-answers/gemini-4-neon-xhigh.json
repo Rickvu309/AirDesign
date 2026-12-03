@@ -7,58 +7,109 @@
     "model": "gemini-4-neon-xhigh"
   },
   "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
-    "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
-    "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
-    "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
-    "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
-    "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
-  },
-  "answers": {
-    "clinical": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels; on a white canvas in dark slate-navy humanist sans-serif, it presents a bold headline (\"All 140 agents keep their roles as support moves to Porto\") above four unheaded two-column rows of bold questions and regular answers with no column headers, Q/A prefixes, or badges."
+  "answers": {},
+  "images": {},
+  "history": [
+    {
+      "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+      "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels; on a white canvas in dark slate-navy humanist sans-serif, it presents a bold headline (\"All 140 agents keep their roles as support moves to Porto\") above four unheaded two-column rows of bold questions and regular answers with no column headers, Q/A prefixes, or badges."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: clinical white slide presents four two-column Q&A text rows about moving support to Porto."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels; set in deep-navy humanist sans on white, the slide shows only the bold takeaway title above four unheaded question-and-answer sentence pairs aligned in two open columns without tags, headers, or callouts."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: consulting navy-on-white typography displays four left-aligned bold questions paired with prose answers on the right."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels; on a warm cream background in charcoal grotesque sans-serif, it displays only the bold headline and four unheaded rows pairing bold questions on the left with regular answer sentences on the right, lacking any headers or badges."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels; on a deep midnight-navy background in crisp white sans-serif, it presents the bold headline above four unheaded two-column Q&A sentence rows with no column titles, Q/A markers, pills, or diagram labels."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels; on pure white in black grotesque sans-serif, the slide holds only the bold heading and four unheaded rows of bold questions beside regular answers across an open horizontal gutter, with no tags or headers."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels; on a pale cool ice-blue background in deep-navy geometric sans-serif, it shows only the bold headline over four unheaded two-column question-and-answer sentence rows without column headers, prefixes, or badges."
+          }
+        }
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: clinical white slide presents four two-column Q&A text rows about moving support to Porto."
-      }
-    },
-    "consulting": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels; set in deep-navy humanist sans on white, the slide shows only the bold takeaway title above four unheaded question-and-answer sentence pairs aligned in two open columns without tags, headers, or callouts."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: consulting navy-on-white typography displays four left-aligned bold questions paired with prose answers on the right."
-      }
-    },
-    "editorial": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels; on a warm cream background in charcoal grotesque sans-serif, it displays only the bold headline and four unheaded rows pairing bold questions on the left with regular answer sentences on the right, lacking any headers or badges."
-      }
-    },
-    "midnight": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels; on a deep midnight-navy background in crisp white sans-serif, it presents the bold headline above four unheaded two-column Q&A sentence rows with no column titles, Q/A markers, pills, or diagram labels."
-      }
-    },
-    "neutral": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels; on pure white in black grotesque sans-serif, the slide holds only the bold heading and four unheaded rows of bold questions beside regular answers across an open horizontal gutter, with no tags or headers."
-      }
-    },
-    "technical": {
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "The exhibit shows no labels; on a pale cool ice-blue background in deep-navy geometric sans-serif, it shows only the bold headline over four unheaded two-column question-and-answer sentence rows without column headers, prefixes, or badges."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "block": "questions-and-answers",
-  "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+  "definition": "sha256:0b0fedee41f632a9dcdb794a3310a480bd71f86575a69d8b3c10d5fedb1dcf69",
   "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,374 @@
   },
   "date": "2026-12-03",
   "images": {
-    "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
-    "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
-    "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
-    "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
-    "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
-    "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
+    "clinical": "sha256:f93ea83e2c4f9dbe3c73785b6d5e3d93d0d0acbeaa078422d7ee20b0de603194",
+    "consulting": "sha256:55cba86b8ccd502c9b9f6ac00c83d63b37a771603e316edae6026fccc440c6b9",
+    "editorial": "sha256:78494797a2ea3712390d7d13ca164c6e2772d7f5f03e7602672e400be4826ce5",
+    "midnight": "sha256:1beaaae2d10f1b029332c4d3628d47fb8f3e623cb21d7dbf8fad75c3b076ac2c",
+    "neutral": "sha256:c6bf6117dee54f327a4282dbecacd387b2541044039613a8f66965b84d42760c",
+    "technical": "sha256:51b8e41ae278fba1bea90c5009dc1dad2294861e3dad3a95711502d20dcbdc15"
   },
   "answers": {
     "clinical": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "\"Will anyone lose their role?\" and \"Who pays to relocate?\" are what a support agent facing the Porto move would actually ask, not headings like \"Staffing impact\"."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "First answer opens with \"No.\" before \"All 140 agents keep their roles\"; the relocation answer leads with the €8,000 figure."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions sit in their own left column at x≈120 in heavy bold charcoal Source Sans, answers in regular weight starting at x≈712."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each of the four answers shares a baseline with its question, e.g. \"When do we move?\" and \"Billing moves in March...\" both at y≈474."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "Title \"All 140 agents keep their roles as support moves to Porto\" names the move; roles, timing, relocation pay and wait times all concern it."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Every answer is a single line; the longest, the wait-times answer, ends at x≈1500 on one line."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Plain sentences such as \"Technical support follows in June.\" with no sales words; the wait-time claim is hedged with \"should\"."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide is a two-column text grid of four bold questions and plain answers on white, with no chart or callouts."
+      },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "Bold row label 'Will anyone lose their job?' uses 'job' while its answer and the title say 'keep their roles'; other rows match ('When do we move?' / 'Billing moves')."
+        "answer": "n/a",
+        "evidence": "No exhibit labels to compare: only a title and four question/answer rows in charcoal Source Sans on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels: the clinical slide holds only left-column questions and right-column answers."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels present; the essential text is the bold question column and regular answers in near-black on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and body text on a pure white background, well above 4.5:1."
       }
     },
     "consulting": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "\"When do we move?\" uses the agents' own \"we\" and \"What happens to wait times?\" is a customer-facing worry, not a rewritten section title."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "\"Billing moves in March.\" states the date straight away; \"They should drop from six hours to two\" leads with the numbers."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions are bold navy-black in a narrow left column ending near x≈475, clearly heavier than the regular-weight answers in the right column."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Rows align level: \"Who pays to relocate?\" and \"We cover up to €8,000...\" both sit at y≈570, in the same top-to-bottom order."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "All four questions follow from the Porto move named in the title, which sits slightly larger here at y≈303 above the rows."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Four answers, each one line; the role answer is one short sentence after \"No.\"."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "\"We cover up to €8,000 per person, plus three months' rent.\" is a concrete plain statement, no promotional adjectives."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the consulting slide is a dark-navy-on-white Q&A table with four rows and no chart, diagram or marker labels."
+      },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "Navy bold question 'Will anyone lose their job?' sits beside 'No. All 140 agents keep their roles', so the label's 'job' and the answer's 'roles' name the same thing differently."
+        "answer": "n/a",
+        "evidence": "No labels attached to an exhibit; text is just the title plus question and answer pairs in navy Source Sans."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars anywhere: rows of text only, questions left at x≈120 and answers at x≈712."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels; the only text is navy-black title, bold questions and regular answers on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title \"All 140 agents keep their roles...\" on white is far above 4.5:1; answers in the same navy are equally legible."
       }
     },
     "editorial": {
-      "label-bar-category-alignment": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "Short colloquial questions like \"Will anyone lose their role?\" read as staff asking, set in a grotesque sans on the cream page."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "Role answer starts \"No.\"; timing answer starts with \"Billing moves in March\"; each leads with the fact before detail."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Bold black questions in a left column end around x≈495 (\"What happens to wait times?\"), separate from the lighter answers column."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Each answer sits on its question's line, e.g. \"What happens to wait times?\" and \"They should drop...\" both at y≈655."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "Title names support moving to Porto, and every question (roles, move date, relocation cost, wait times) is about that move."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "All answers are one line, the longest ending near x≈1530 on the cream background."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "\"Technical support follows in June.\" and \"at home or in Porto\" are plain wording without hype."
+      },
+      "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: four bold questions left-aligned at x~120 with plain-text answers in a second column starting near x~712, on a cream ground."
+        "evidence": "No exhibit labels: the editorial cream slide carries only a title and four bold-question rows, no chart elements to label."
       },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "On cream, the first label asks about losing a 'job' but the answer and headline 'All 140 agents keep their roles' use 'roles'; 'wait times' row is consistent ('They should drop')."
+        "answer": "n/a",
+        "evidence": "No exhibit with labels; the warm off-white slide is text only, title plus four Q&A rows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows two text columns on cream, nothing plotted."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels to test; text is near-black on a cream #faf7f2-like page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and body on a warm cream background give very high contrast, easily over 4.5:1."
       }
     },
     "midnight": {
-      "label-bar-category-alignment": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "White bold questions such as \"Who pays to relocate?\" are the practical things an agent would ask about moving, phrased as speech."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "\"No. All 140 agents keep their roles\" opens with the verdict; wait-time answer gives \"six hours to two\" at the start."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Questions are bold white in the left column; answers are regular-weight white in a column starting at x≈712, so the bold column scans alone."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Four level rows on the navy page, e.g. \"When do we move?\" and the March/June answer both at y≈479."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "White title names the move to Porto; all four questions are consequences of that move."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Each answer fits on one line against the dark background; none wraps."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Plain factual sentences, e.g. \"We cover up to €8,000 per person, plus three months' rent.\"; no selling tone."
+      },
+      "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels: white bold questions and lighter answer sentences sit in two text columns on a dark navy ground, e.g. 'Who pays to relocate?' beside the EUR 8,000 answer."
+        "evidence": "No exhibit labels: the midnight slide is white text in two columns on deep navy #111827-like ground, no chart."
       },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "White bold label 'Will anyone lose their job?' versus answer 'keep their roles, at home or in Porto.' on navy: two terms for the same position."
+        "answer": "n/a",
+        "evidence": "No labelled exhibit; only the white title and four white question/answer rows on dark navy."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels; just text rows on the dark navy slide."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels present; essential text is white type on near-black navy."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title and white answers on very dark navy give contrast well above 4.5:1; even the regular-weight answers read crisply."
       }
     },
     "neutral": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "\"What happens to wait times?\" and \"When do we move?\" are the everyday wording an affected team would use, not agenda labels."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "Answers lead with \"No.\", \"Billing moves in March\", \"We cover up to €8,000\" and \"They should drop from six hours to two\"."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Black bold questions in the left column (Inter-like sans) against regular-weight black answers on the right at x≈712."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Rows are level and in order; \"Will anyone lose their role?\" and its \"No.\" answer share y≈389."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "Title \"...as support moves to Porto\" states the topic; all questions concern that relocation."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "All four answers are single lines on white, none exceeding one sentence pair."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "No sales words; \"with every shift fully staffed\" explains the wait-time drop plainly."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the neutral white slide has a title and four Q&A text rows only, no graphic."
+      },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "Black bold 'Will anyone lose their job?' paired with 'All 140 agents keep their roles'; 'Who pays to relocate?' / 'We cover up to €8,000' is consistent, but job/roles is not."
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the neutral slide's only text is a black title, four bold questions and their regular-weight answers on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a two-column question/answer layout on white."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels; the slide's text is near-black on pure white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and black body on white, contrast near maximum, far above 4.5:1."
       }
     },
     "technical": {
+      "qa-real-questions": {
+        "answer": "yes",
+        "evidence": "\"Will anyone lose their role?\" leads, the first worry staff would voice; questions are in the audience's words in a wide geometric sans."
+      },
+      "qa-answer-first": {
+        "answer": "yes",
+        "evidence": "\"No.\" opens the first answer; \"We cover up to €8,000 per person\" opens the relocation answer with the amount."
+      },
+      "qa-questions-scannable": {
+        "answer": "yes",
+        "evidence": "Bold dark-navy questions in the left column, widest \"What happens to wait times?\" ending at x≈515, set apart from regular answers."
+      },
+      "qa-paired": {
+        "answer": "yes",
+        "evidence": "Rows align: \"Who pays to relocate?\" and its answer both at y≈551, four pairs in the same order."
+      },
+      "qa-one-topic": {
+        "answer": "yes",
+        "evidence": "Title names the support move to Porto; roles, dates, relocation cost and wait times are all about it."
+      },
+      "qa-answer-short": {
+        "answer": "yes",
+        "evidence": "Each answer is one line, the wait-time answer the longest ending around x≈1578."
+      },
+      "qa-clear-language": {
+        "answer": "yes",
+        "evidence": "Direct statements like \"Billing moves in March. Technical support follows in June.\" without marketing phrasing."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the technical slide on pale blue-white shows only the title and four question/answer text rows."
+      },
       "label-plain-terms": {
-        "answer": "no",
-        "evidence": "Pale-blue slide: label 'Will anyone lose their job?' and answer 'No. All 140 agents keep their roles' differ in term ('job' vs 'roles') for the same thing."
+        "answer": "n/a",
+        "evidence": "No labelled exhibit; slide is text-only, dark navy type on a faint blue-tinted white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels; two text columns on the pale background."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels; text is dark navy on a very light blue-white page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title on near-white #f8f9fd-like ground gives strong contrast well over 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
+      "checklist": "sha256:146d32e1b8c706059ac27f4b63af3a19b1e76cd941fe3782559aa7d8d03483bc",
+      "images": {
+        "editorial": "sha256:60ee10f8933f1ec24e28a7f4843bd9555e4d91f8b86b5f4639584f328fa313e5",
+        "midnight": "sha256:eacf96913b2d4c20dce67ac30b27ce5ea552c070809ba8bc33360a872305e90b",
+        "clinical": "sha256:568f68d2c6d2ea5fe9a886220e1f66bc610b60b2f53413a6d61b40e8f694af43",
+        "consulting": "sha256:0f4d87b831216c0972fe4dfb3b13df0cec782fea9838712ab3db43b396982444",
+        "neutral": "sha256:79688b318293d4b95ff19540f42199c7427f88c21a32a0f3da6ec866907fb4a0",
+        "technical": "sha256:1814cb9f24d72031e1b83844322f5a23e5da6481bb0bc332ee383bf0be816c76"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Bold row label 'Will anyone lose their job?' uses 'job' while its answer and the title say 'keep their roles'; other rows match ('When do we move?' / 'Billing moves')."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Navy bold question 'Will anyone lose their job?' sits beside 'No. All 140 agents keep their roles', so the label's 'job' and the answer's 'roles' name the same thing differently."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four bold questions left-aligned at x~120 with plain-text answers in a second column starting near x~712, on a cream ground."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "On cream, the first label asks about losing a 'job' but the answer and headline 'All 140 agents keep their roles' use 'roles'; 'wait times' row is consistent ('They should drop')."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels: white bold questions and lighter answer sentences sit in two text columns on a dark navy ground, e.g. 'Who pays to relocate?' beside the EUR 8,000 answer."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "White bold label 'Will anyone lose their job?' versus answer 'keep their roles, at home or in Porto.' on navy: two terms for the same position."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Black bold 'Will anyone lose their job?' paired with 'All 140 agents keep their roles'; 'Who pays to relocate?' / 'We cover up to €8,000' is consistent, but job/roles is not."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "Pale-blue slide: label 'Will anyone lose their job?' and answer 'No. All 140 agents keep their roles' differ in term ('job' vs 'roles') for the same thing."
+          }
+        }
+      }
+    }
+  ]
 }
