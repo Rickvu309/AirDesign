@@ -220,6 +220,55 @@ describe("settling a pair by distinct vendors, whichever they are", () => {
   })
 })
 
+describe("settling n/a against no by the same majority as yes", () => {
+  const conditional: Sheet = {
+    ...sheet,
+    rules: sheet.rules.map((rule) => ({ ...rule, when: "units on the figures" })),
+  }
+  const notApplicable = (judge: keyof typeof judges): Filed => {
+    const base = verdict(judge)
+    return {
+      ...base,
+      verdict: {
+        ...base.verdict,
+        answers: Object.fromEntries(
+          sheet.styles.map((style) => [
+            style,
+            {
+              "kpi-unit": {
+                answer: "n/a",
+                evidence: `No units on the figures: ${style} shows a bare 41 beside Nordics gross margin.`,
+              },
+            },
+          ]),
+        ),
+      },
+    }
+  }
+  const broken = (judge: keyof typeof judges) => verdict(judge, ["neutral/kpi-unit", "midnight/kpi-unit"])
+  const settles = (filed: readonly Filed[]) =>
+    auditSheet(conditional, filed)
+      .pairs.filter(({ rule }) => rule === "kpi-unit")
+      .map(({ agrees }) => agrees)
+
+  it("settles n/a from three vendors against one no", () => {
+    expect(
+      settles([notApplicable("sonnet"), notApplicable("codex"), notApplicable("gemini"), broken("hunyuan")]),
+    ).toEqual([true, true])
+  })
+
+  it("does not settle n/a from one vendor against one no", () => {
+    expect(settles([notApplicable("sonnet"), broken("hunyuan")])).toEqual([false, false])
+  })
+
+  it("does not settle n/a tied with no", () => {
+    expect(settles([notApplicable("sonnet"), notApplicable("gemini"), broken("codex"), broken("hunyuan")])).toEqual([
+      false,
+      false,
+    ])
+  })
+})
+
 describe("a pair that only Anthropic models settle", () => {
   const kpiUnit = (filed: readonly Filed[]) => auditSheet(sheet, filed).pairs.filter(({ rule }) => rule === "kpi-unit")
 
