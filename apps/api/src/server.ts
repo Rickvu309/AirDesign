@@ -59,6 +59,7 @@ import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import type { ReportCrash, Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
+import { crashReportRoute } from "./crash-route.js"
 import { answerThrow } from "./throw-answer.js"
 import { startBackgroundJobs } from "./background-jobs.js"
 
@@ -461,6 +462,7 @@ export const routes: readonly Route[] = [
   { method: "GET", path: signInRoutes.link.path, serve: linkRoute },
   ...answeredDeckRoutes(deckAnswers, deckRoute),
   exportRoute({ signedIn, readJson, sendJson }),
+  crashReportRoute({ signedIn, parsedJson, answerSize }),
   ...doomRouteList(deckHttp),
   ...accountRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
 ]

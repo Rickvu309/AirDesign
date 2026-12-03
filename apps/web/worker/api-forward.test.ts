@@ -7,6 +7,7 @@ import {
   accountRoutes,
   browserApiPaths,
   countryHeader,
+  crashRoute,
   deckRoutes,
   feedbackRoute,
   forwardSecretHeader,
@@ -149,6 +150,7 @@ describe("API forwarding", () => {
   it.each([
     { path: deckRoutes.star.path, body: '{"edits":["é"]}' },
     { path: feedbackRoute.path, body: '{"text":"Merci pour le café"}' },
+    { path: crashRoute.path, body: '{"type":"TypeError","stack":"","handled":false}' },
   ])("forwards a signed-in POST to $path", async ({ path, body }) => {
     const response = await worker.fetch(
       new Request(`https://example.com${path}`, {

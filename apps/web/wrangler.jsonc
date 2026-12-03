@@ -25,6 +25,7 @@
       "/decks/*",
       "/doom/*",
       "/feedback",
+      "/crash",
       "/oauth/client",
       "/oauth/approve",
       "/oauth/register",
