@@ -3,7 +3,7 @@ export const stateSamples = {
   "questions-and-answers": {
     topic: "All 140 agents keep their roles as support moves to Porto",
     questions: [
-      { question: "Will anyone lose their job?", answer: "No. All 140 agents keep their roles, at home or in Porto." },
+      { question: "Will anyone lose their role?", answer: "No. All 140 agents keep their roles, at home or in Porto." },
       { question: "When do we move?", answer: "Billing moves in March. Technical support follows in June." },
       { question: "Who pays to relocate?", answer: "We cover up to €8,000 per person, plus three months’ rent." },
       {
