@@ -7,7 +7,6 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { SparkIcon } from "@/components/ui/editor-icons"
 import { Input } from "@/components/ui/input"
 import { DeckGlyph } from "@/decks/deck-glyph"
-import { DeleteAccountDialog } from "@/decks/delete-account"
 import { accountName } from "@/decks/account-name"
 import { AgentButton, AgentPromo } from "@/decks/agent-promo"
 import { ConnectAgent } from "@/decks/connect-agent"
@@ -129,7 +128,6 @@ export function DecksShell({
   const unread = messenger.ready && messenger.unread > 0
   const accountTrigger = useRef<HTMLButtonElement>(null)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
-  const [deletingAccount, setDeletingAccount] = useState(false)
   const [connecting, setConnecting] = useState(false)
   const onConnect = () => setConnecting(true)
   const starredLabel = useId()
@@ -143,9 +141,6 @@ export function DecksShell({
       >
         {realAccount && onSignOut ? (
           <>
-            {deletingAccount && (
-              <DeleteAccountDialog email={realAccount.email} onCancel={() => setDeletingAccount(false)} />
-            )}
             {feedbackOpen && (
               <FeedbackDialog
                 source={{ page: "home" }}
@@ -200,9 +195,6 @@ export function DecksShell({
                 )}
                 <DropdownMenuItem data-feedback-action onClick={() => setFeedbackOpen(true)}>
                   {feedbackCopy.title}
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setDeletingAccount(true)}>
-                  {settingsCopy.deleteAccount}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={onSignOut}>{settingsCopy.signOut}</DropdownMenuItem>
               </DropdownMenuContent>
