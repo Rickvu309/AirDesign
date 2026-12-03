@@ -4,9 +4,10 @@ import { describe, expect, it } from "vitest"
 import { blocksByNeed } from "../blocks/block-list.js"
 import type { Need } from "../blocks/needs.js"
 import { block, formats, placementRules, rebuildOf, startRules, styles, variablesOf } from "../index.js"
-import { switchStyle } from "./switch-style.js"
+import { sheetVariantsOf } from "./cards.js"
+import { sampleOf } from "./samples.js"
+import { switchStyle, switchVariables } from "./switch-style.js"
 
-const [wide, standard] = formats.map(({ size }) => size) as [doom.Props["size"], doom.Props["size"]]
 const measure = doom.measureWith({})
 let edits = 0
 
@@ -35,14 +36,6 @@ type Rebuild = ReturnType<typeof rebuildOf>
 function remembered<T>(known: Map<string, T>, key: string, make: () => T): T {
   if (!known.has(key)) known.set(key, make())
   return known.get(key)!
-}
-
-const deckNode = (fold: doom.Doom) => [...fold.nodes.values()].find((node) => node.type === "deck")!.id
-
-function resized(fold: doom.Doom, size: doom.Props["size"]): doom.Doom {
-  const landing = doom.land(fold, [{ node: deckNode(fold), prop: "size", value: size }], by())
-  if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
-  return landing.after
 }
 
 const slideNamed = (fold: doom.Doom, name: string) =>
@@ -121,7 +114,11 @@ function expectFresh(fold: doom.Doom, fresh: Placed, name: string, label: string
 }
 
 function testBlockSwitches(names: readonly string[]) {
-  describe.each(names)("%s after a style or format switch", (name) => {
+  const cases = names.flatMap((name) =>
+    sheetVariantsOf(name).map((variant) => ({ name, variant, label: `${name}/${variant ?? "default"}` })),
+  )
+  describe.each(cases)("$label after a style or format switch", ({ name, variant }) => {
+    const sample = sampleOf(name, variant)
     const placements = new Map<string, Placed>()
     const rebuilds = new Map<string, Rebuild>()
 
@@ -130,7 +127,7 @@ function testBlockSwitches(names: readonly string[]) {
         const fold = doom.doomFromTree({
           theme,
           size,
-          slides: [{ name, children: [block(name, {}, { theme, size })] }],
+          slides: [{ name, children: [block(name, sample, { theme, size })] }],
         }).doom
         return { fold, painted: paintedOf(fold, name) }
       })
@@ -170,18 +167,19 @@ function testBlockSwitches(names: readonly string[]) {
             it(`matches fresh placement after ${variant.id} switches to ${base.id}`, () => expectLook(variant, base))
           }
       })
-    }
 
-    it.each(looks)(
-      "paints and holds what a fresh placement does, also rebuilt, after $id switches from wide to 4:3",
-      (from) =>
-        expectSwitched(
-          placed(from, wide),
-          resized(placed(from, wide).fold, standard),
-          placed(from, standard),
-          `${from.id} wide to 4:3`,
-        ),
-    )
+      for (const to of formats.filter((each) => each !== format)) {
+        it.each(looks)(`matches fresh placement after $id switches from ${formatName} to ${to.name}`, (look) => {
+          const from = placed(look, size)
+          expectSwitched(
+            from,
+            switchVariables(from.fold, { op: "variables", size: to.size }).after,
+            placed(look, to.size),
+            `${look.id} ${formatName} to ${to.name}`,
+          )
+        })
+      }
+    }
   })
 }
 

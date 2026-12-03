@@ -1,9 +1,32 @@
-import { deckOf, type Doom, type Intent, onDeck, propOf, sameValue, type Theme, type TreeNode } from "@airdesign/doom"
+import {
+  boundValue,
+  deckOf,
+  type Node,
+  onDeck,
+  type PlacementRules,
+  propOf,
+  sameValue,
+  type TreeNode,
+  type Variables,
+} from "@airdesign/doom"
 
 import { BlockPropertyError } from "./block-props.js"
 import { kitFor } from "./parts/index.js"
 import { variablesOf } from "./variables.js"
-import { blockDefinitions, linkedTree } from "./blocks/index.js"
+import { block, blockDefinitions, linkedTree } from "./blocks/index.js"
+
+function roomAfter(node: Node, variables: Variables) {
+  const box = propOf(node, "box")
+  if (box === undefined) return {}
+  const bound = propOf(node, "bound")
+  const side = (axis: "w" | "h") => {
+    const field = `box.${axis}`
+    const name = bound?.[field]
+    const value = name === undefined ? undefined : boundValue(variables, name, field)
+    return typeof value === "number" ? value : box[axis]
+  }
+  return { w: side("w"), h: side("h") }
+}
 
 function withoutMonoBindings(tree: TreeNode): TreeNode {
   const props = typeof tree.props === "function" ? undefined : tree.props
@@ -21,10 +44,9 @@ function withoutMonoBindings(tree: TreeNode): TreeNode {
   }
 }
 
-export function* restyledBlocks(fold: Doom, theme: Theme): Iterable<Extract<Intent, { op: "rebuild" }>> {
+export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* (fold, { theme, size }) {
   const before = deckOf(fold)
-  const { size } = before
-  const prior = variablesOf(before.theme, size)
+  const prior = variablesOf(before.theme, before.size)
   const variables = variablesOf(theme, size)
   const monoChanged = prior["font.mono"] !== variables["font.mono"]
   for (const node of fold.nodes.values()) {
@@ -41,8 +63,18 @@ export function* restyledBlocks(fold: Doom, theme: Theme): Iterable<Extract<Inte
       if (error instanceof BlockPropertyError) continue
       throw error
     }
-    const next = definition.build(origin.props, kitFor(definition, { theme, variables }), form)
-    const same = sameValue(was.frame, next.frame)
+    let nextForm = form
+    if (definition.forms.length > 1) {
+      try {
+        const fitted = block(origin.block, origin.props, { theme, size, room: roomAfter(node, variables) })
+        const fittedOrigin = typeof fitted.props === "function" ? undefined : fitted.props?.origin
+        nextForm = fittedOrigin?.form ?? definition.forms[0]!
+      } catch (error) {
+        if (!(error instanceof BlockPropertyError)) throw error
+      }
+    }
+    const next = definition.build(origin.props, kitFor(definition, { theme, variables }), nextForm)
+    const same = form === nextForm && sameValue(was.frame, next.frame)
     if (same && !monoChanged) continue
     const base = linkedTree(definition, was, form, prior)
     const legacyBase = monoChanged ? withoutMonoBindings(base) : base
@@ -51,7 +83,7 @@ export function* restyledBlocks(fold: Doom, theme: Theme): Iterable<Extract<Inte
       op: "rebuild",
       target: node.id,
       base: legacyBase,
-      next: same ? base : linkedTree(definition, next, form, prior),
+      next: same ? base : linkedTree(definition, next, nextForm, prior),
     }
   }
 }
