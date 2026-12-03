@@ -216,7 +216,11 @@ export async function migrateVerdicts({
           if (pngHash(target) !== fresh.get(blocks.get(sheet.block).need).imageHashes[image])
             throw new Error(`${image}: copied PNG differs from the fresh render.`)
         }
-      required.push(...writeJudgeFiles(folder, sheets, conditionOf).map((file) => path.join("reask", name, file)))
+      required.push(
+        ...writeJudgeFiles(folder, sheets, conditionOf, path.join(out, "reask", name)).map((file) =>
+          path.join("reask", name, file),
+        ),
+      )
     }
     writeJson(path.join(partial, "reask.json"), {
       count: pairs.length,
