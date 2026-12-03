@@ -1,7 +1,6 @@
 import { createHmac } from "node:crypto"
 import { once } from "node:events"
 import { limits } from "@airdesign/doom"
-import { allowance } from "@airdesign/usage"
 import {
   airaRoutes,
   countryHeader,
@@ -331,7 +330,7 @@ it("counts a refused allowance without counting a turn", async () => {
   await admin.query("insert into session.aira_ledger (email,monday,spent) values ($1,$2,$3)", [
     email,
     new Date(Date.UTC(2026, 10, 9)),
-    allowance,
+    2_000_000_000,
   ])
   const reply = await turn(cookie)
   expect(reply.status).toBe(402)
