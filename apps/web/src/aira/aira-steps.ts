@@ -2,14 +2,7 @@ import type { AiraRequest } from "@/aira/aira-target"
 import type { AttachmentDetails } from "@/aira/aira-attachments"
 import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
 import type { AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
-import {
-  airaFontIssue,
-  airaOtherStepWords,
-  airaRedoRunWords,
-  airaRefusalWords,
-  airaStepWords,
-  airaStepsSummary,
-} from "@/copy/aira-copy"
+import { airaFontIssue, airaOtherStepWords, airaRedoRunWords, airaRefusalWords, airaStepWords } from "@/copy/aira-copy"
 
 export type StepLine = {
   readonly id: string
@@ -18,16 +11,21 @@ export type StepLine = {
   readonly reason?: string
 }
 
+export type FailedStep = {
+  readonly text: string
+  readonly state: "refused" | "stopped"
+  readonly reasons: readonly string[]
+}
+
 export type ReplyPiece =
   | Extract<AiraStep, { kind: "question" }>
   | { readonly kind: "text"; readonly text: string }
   | Extract<AiraStep, { kind: "review" }>
   | {
       readonly kind: "steps"
-      readonly title: string
-      readonly state: ToolState
-      readonly lines: readonly StepLine[]
-      readonly reasons: readonly string[]
+      readonly finished: readonly StepLine[]
+      readonly failed: readonly FailedStep[]
+      readonly running?: StepLine
     }
 
 const opOf: ReadonlyMap<string, AgentOp> = new Map(projectTools(catalog).map((tool) => [tool.name, tool.op]))
@@ -52,27 +50,32 @@ function reasonFor(step: Extract<AiraStep, { kind: "tool" }>): string | undefine
   return Object.hasOwn(reasonOf, step.refusal) ? reasonOf[step.refusal] : undefined
 }
 
-const weight: Readonly<Record<ToolState, number>> = { done: 0, stopped: 1, refused: 2, working: 3 }
-
-function rowOf(lines: readonly StepLine[]): ReplyPiece {
-  const said = [...new Set(lines.map((line) => line.text))]
-  const state = lines.reduce<ToolState>(
-    (worst, line) => (weight[line.state] > weight[worst] ? line.state : worst),
-    "done",
-  )
-  return {
-    kind: "steps",
-    title: airaStepsSummary(said),
-    state,
-    lines,
-    reasons: [...new Set(lines.flatMap((line) => (line.reason === undefined ? [] : [line.reason])))],
+function failedOf(lines: readonly StepLine[]): readonly FailedStep[] {
+  const found = new Map<string, FailedStep>()
+  for (const { text, state, reason } of lines) {
+    if (state !== "refused" && state !== "stopped") continue
+    const before = found.get(text)
+    const reasons = before?.reasons ?? []
+    found.set(text, {
+      text,
+      state: before?.state === "refused" ? "refused" : state,
+      reasons: reason === undefined || reasons.includes(reason) ? reasons : [...reasons, reason],
+    })
   }
+  return [...found.values()]
 }
 
 function rowsOf(lines: readonly StepLine[]): readonly ReplyPiece[] {
-  const settled = lines.filter((line) => line.state !== "working")
-  const running = lines.filter((line) => line.state === "working")
-  return [...(settled.length === 0 ? [] : [rowOf(settled)]), ...running.map((line) => rowOf([line]))]
+  if (lines.length === 0) return []
+  const running = lines.find((line) => line.state === "working")
+  return [
+    {
+      kind: "steps",
+      finished: lines.filter((line) => line.state === "done"),
+      failed: failedOf(lines),
+      ...(running === undefined ? {} : { running }),
+    },
+  ]
 }
 
 export function replyPieces(steps: readonly AiraStep[]): readonly ReplyPiece[] {
@@ -117,13 +120,15 @@ export function segments(exchange: AiraExchange): Segment[] {
 
 export function remainingSteps(steps: readonly AiraStep[]): readonly AiraStep[] {
   const handled = new Set<string>()
+  const landedLater = new Set<string>()
   return steps
     .toReversed()
     .filter((step) => {
       if (step.kind !== "tool") return true
+      if (step.state === "done") landedLater.add(step.name)
       for (const frame of step.bakedLayouts ?? []) handled.add(frame)
       const target = step.fontIssue?.target
-      if (target === undefined) return true
+      if (target === undefined) return step.state !== "refused" || !landedLater.has(step.name)
       if (handled.has(target)) return false
       handled.add(target)
       return true

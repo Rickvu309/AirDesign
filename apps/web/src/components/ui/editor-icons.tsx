@@ -128,7 +128,6 @@ export function SparkIcon({ size = 14, className, tone }: { size?: number; class
         strokeLinejoin="round"
       />
       <path
-        data-spark
         fill="currentColor"
         d="M12 1.6c.43 2.37 1.63 3.57 4 4-2.37.43-3.57 1.63-4 4-.43-2.37-1.63-3.57-4-4 2.37-.43 3.57-1.63 4-4z"
       />

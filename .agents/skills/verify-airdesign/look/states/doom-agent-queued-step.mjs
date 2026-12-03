@@ -24,7 +24,8 @@ async function drive(kit) {
   await composer.fill("Check the deck list twice")
   await composer.press("Enter")
   await tool.received
-  await expect(panel.locator("[data-tool-state]")).toHaveCount(2)
+  await expect(panel.locator("[data-tool-state]")).toHaveCount(1)
+  await expect(panel.locator('[data-tool-state="working"]')).toBeVisible()
 }
 
 export default { name: "doom-agent-queued-step", design: null, drive }

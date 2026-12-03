@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation"
 import { useConversationFollow } from "@/components/ai-elements/conversation-follow"
 import { airaBackOn, airaCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
-import { UsageRing } from "@/aira/usage-ring"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
@@ -19,6 +17,8 @@ import { AiraQueue, type QueuedRequest } from "@/aira/aira-queue"
 import { targetKey, type AiraRequest, type AiraTarget } from "@/aira/aira-target"
 import { ExchangeView, UsagePop, retryable } from "@/aira/aira-reply"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
+import { UsageRing } from "@/aira/usage-ring"
+import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import { AiraWelcome } from "@/aira/aira-welcome"
 import { chatTitle } from "@/aira/aira-history"
 import { deviceChats, useChatHistory, type ChatStore } from "@/aira/aira-history-hook"
@@ -27,7 +27,8 @@ import { signInAddress } from "@/account/sign-in-address"
 import { useWeekUsage, type UsageLoad } from "@/aira/usage-load"
 import { clearFirstRequest } from "@/lib/first-request"
 import { useAiraFileDrop } from "@/aira/use-aira-file-drop"
-import { readAttachments, type Attachment } from "@/aira/aira-attachments"
+import type { Attachment } from "@/aira/aira-attachments"
+import { useAiraFiles } from "@/aira/use-aira-files"
 import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
 
 export type AiraStart = {
@@ -39,6 +40,7 @@ export type AiraStart = {
   readonly target?: AiraTarget
   readonly usage?: () => Promise<UsageLoad>
   readonly requestNotification?: () => void
+  readonly activity?: ReplyActivity
 }
 
 const longWaitMs = 10_000
@@ -85,10 +87,7 @@ export function AiraPanel({
 }) {
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
   const [draft, setDraft] = useState(start.draft ?? "")
-  const [files, setFiles] = useState(start.files ?? [])
-  const [reading, setReading] = useState(false)
-  const [fileError, setFileError] = useState<string>()
-  const readingFiles = useRef<ReturnType<typeof readAttachments> | null>(null)
+  const attached = useAiraFiles(start.files ?? [], () => field.current?.focus())
   const [queued, setQueued] = useState<readonly QueuedRequest[]>(start.queued ?? [])
   const selection = selected ?? start.target
   const selectedKey = selection === undefined ? undefined : targetKey(selection)
@@ -98,7 +97,8 @@ export function AiraPanel({
   const [undoing, setUndoing] = useState(false)
   const [settling, setSettling] = useState(false)
   const [slow, setSlow] = useState(false)
-  const [activity, setActivity] = useState<ReplyActivity>()
+  const [activity, setActivity] = useState<ReplyActivity | undefined>(start.activity)
+  const [dealtAt, setDealtAt] = useState<number>()
   const [checking, setChecking] = useState<string>()
   const latest = useRef(chat)
   const waiting = useRef<readonly QueuedRequest[]>(start.queued ?? [])
@@ -123,7 +123,7 @@ export function AiraPanel({
   const limit = last?.end === "out-of-usage" && usage !== null ? airaBackOn(resetsWhen(usage.resets)) : undefined
   const notOffered = !available || last?.end === "country"
   const blocked = notOffered ? airaCopy.unavailable : last?.end === "malformed" ? airaCopy.malformedBlocked : limit
-  const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !reading, attach)
+  const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !attached.reading, attach)
   const empty = chat.exchanges.length === 0
   const asked = chat.exchanges[0]?.asked || chat.exchanges[0]?.files?.[0]?.name
   const { viewport, content, away, toLatest, readHere, onScroll } = useConversationFollow(empty)
@@ -143,7 +143,6 @@ export function AiraPanel({
   useEffect(
     () => () => {
       stopper.current?.abort()
-      readingFiles.current = null
     },
     [],
   )
@@ -225,7 +224,11 @@ export function AiraPanel({
           onFinishedAway?.()
           notifyFinished()
         }
-        if (event?.type === "ask" || event?.type === "retry") setChecking(undefined)
+        if (event?.type === "ask" || event?.type === "retry") {
+          setChecking(undefined)
+          setDealtAt(undefined)
+        }
+        if (event?.type === "end") setDealtAt(next.exchanges.length - 1)
         if (event?.type === "plan-checking") setChecking(event.key)
       },
       onToolStart: ({ id, name }) => {
@@ -300,7 +303,7 @@ export function AiraPanel({
       (now.requestAt === undefined || now.requestAt === now.history.length)
     ) {
       setDraft(last.asked)
-      setFileError(airaCopy.reattachFiles)
+      attached.setError(airaCopy.reattachFiles)
       field.current?.focus()
       return
     }
@@ -320,38 +323,14 @@ export function AiraPanel({
   }
 
   function send() {
-    if (readingFiles.current === null && ask(draft, target, files)) {
+    if (attached.settled() && ask(draft, target, attached.files)) {
       setDraft("")
-      clearFiles()
+      attached.clear()
     }
   }
 
-  function clearFiles() {
-    readingFiles.current = null
-    setFiles([])
-    setReading(false)
-    setFileError(undefined)
-  }
-
-  function removeFile(index: number) {
-    setFiles((before) => before.filter((_, at) => at !== index))
-    setFileError(undefined)
-    field.current?.focus()
-  }
-
-  async function attach(picked: readonly File[]) {
-    if (picked.length === 0 || readingFiles.current !== null || blocked !== undefined || working) return
-    setReading(true)
-    setFileError(undefined)
-    field.current?.focus()
-    const read = readAttachments(files, picked)
-    readingFiles.current = read
-    const { files: next, refusal } = await read
-    if (readingFiles.current !== read) return
-    readingFiles.current = null
-    setFiles(next)
-    setFileError(refusal === undefined ? undefined : airaCopy.fileRefusal[refusal])
-    setReading(false)
+  function attach(picked: readonly File[]) {
+    return attached.attach(picked, blocked === undefined && !working)
   }
 
   async function undo(exchange: number, focus = true) {
@@ -367,8 +346,9 @@ export function AiraPanel({
   }
 
   function newChat() {
-    clearFiles()
+    attached.clear()
     setActivity(undefined)
+    setDealtAt(undefined)
     showQueue([])
     history.start()
     display({ ...airaChat(deck), usage: latest.current.usage })
@@ -384,9 +364,10 @@ export function AiraPanel({
     const picked = history.pick(id)
     if (picked === undefined) return
     setActivity(undefined)
+    setDealtAt(undefined)
     showQueue([])
     setDraft("")
-    clearFiles()
+    attached.clear()
     shown({ ...picked, usage: latest.current.usage })
   }
 
@@ -470,6 +451,7 @@ export function AiraPanel({
                   resets={usage?.resets}
                   runSlides={runSlides}
                   onExpandOutline={readHere}
+                  dealt={index === dealtAt}
                   phase={index === chat.exchanges.length - 1 ? activity?.phase : undefined}
                   activeTool={index === chat.exchanges.length - 1 ? activity?.tool : undefined}
                   slow={slow && index === chat.exchanges.length - 1}
@@ -526,12 +508,12 @@ export function AiraPanel({
         working={working}
         blocked={blocked}
         field={field}
-        files={files.map(({ details }) => details)}
-        reading={reading}
+        files={attached.files.map(({ details }) => details)}
+        reading={attached.reading}
         dropping={dropping}
-        fileError={fileError}
+        fileError={attached.error}
         onFiles={(picked) => void attach(picked)}
-        onRemove={removeFile}
+        onRemove={attached.remove}
         onFocusChange={(focused) => {
           inComposer.current = focused
         }}

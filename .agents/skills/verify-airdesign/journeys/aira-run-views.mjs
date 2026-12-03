@@ -139,8 +139,10 @@ async function finishView({ page, airaRoutes }, panel, repair) {
   )
   repair.release()
   expect((await reviewed).ok()).toBe(true)
-  await expect(panel.getByText(complete, { exact: true })).toBeVisible()
   await expect(panel.getByRole("button", { name: "Stop" })).toHaveCount(0)
+  await expect(panel.getByText(complete, { exact: true })).toHaveCount(0)
+  await panel.locator("[data-aira-summary]").getByRole("button", { name: airaCopy.showReply }).click()
+  await expect(panel.getByText(complete, { exact: true })).toBeVisible()
 }
 
 export async function lookAtRun(kit, stage) {
@@ -202,8 +204,7 @@ export default async function drive(kit) {
 
   await finishView(kit, panel, repair)
   await expect(dock).toHaveCount(0)
-  await expect(summary).toContainText(airaCopy.slidesChecked(2))
-  await expect(summary).toContainText(airaCopy.slidesUnfinished(1))
+  await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaCopy.runVerdict(2, 3, 2))
   await expect(summary).toContainText(reason)
   await expect(panel.locator("[data-aira-failed]")).toHaveCount(0)
   await expect(summary.locator("[data-aira-slide]")).toHaveCount(2)

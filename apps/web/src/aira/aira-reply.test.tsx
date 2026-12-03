@@ -51,18 +51,26 @@ describe("a step Aira takes", () => {
         const markup = view(
           exchange([{ kind: "tool", id: "t1", name, state }], state === "working" ? "working" : "done"),
         )
+        if (state === "done") {
+          expect(plain(markup), name).toContain(airaCopy.stepsDone(1))
+          expect(markup, name).toContain("data-step-count")
+          continue
+        }
         expect(plain(markup), `${name} ${state}`).toContain(words)
         expect(marks(markup), `${name} ${state}`).toEqual([markOf[state]])
       }
     }
   })
 
-  it("marks the summary of several finished steps and each step it opens to", () => {
+  it("folds finished steps into one count that opens to each step", () => {
     const steps: AiraStep[] = [
       { kind: "tool", id: "t1", name: "airdesign_execute", state: "done" },
       { kind: "tool", id: "t2", name: "airdesign_execute", state: "done" },
     ]
-    expect(marks(view(exchange(steps)))).toEqual(["check"])
+    const markup = plain(view(exchange(steps)))
+    expect(markup).toMatch(/aria-expanded="false"[^>]*data-step-count/u)
+    expect(markup).toMatch(new RegExp(`>2</span></span><span>${airaCopy.stepsDone(2)}</span>`, "u"))
+    expect(marks(markup)).toEqual([])
   })
 
   it("moves nothing for a person who asked for reduced motion", () => {
@@ -80,7 +88,7 @@ describe("a step that is running", () => {
     ]
     const markup = view(exchange(steps, "working"))
     expect(marks(markup)).toContain("progress")
-    expect(markup).not.toContain("shimmer")
+    expect(markup).toMatch(/class="aira-sheen" data-text="Working on slides"/u)
   })
 })
 
@@ -442,7 +450,10 @@ describe("a reply Aira writes in Markdown", () => {
     const shown = [chat, finished, read && restoredChat(read)].map((each) => each?.exchanges.at(-1))
     expect(shown.map((each) => each?.end)).toEqual(["working", "done", "stopped"])
     for (const each of shown) {
-      const markup = each === undefined ? "" : view(each)
+      const markup = (each === undefined ? "" : view(each)).replaceAll(
+        /<span class="ink-(?:word|nib)">([^<]*)<\/span>/gu,
+        "$1",
+      )
       expect(markup).toMatch(element("strong", "shorter"))
       expect(markup).toMatch(element("li", "Slide one"))
     }
@@ -451,10 +462,11 @@ describe("a reply Aira writes in Markdown", () => {
   it("leaves the person's own words and step summaries as they were typed", () => {
     const markup = view({
       ...exchange([
-        { kind: "tool", id: "t1", name: "airdesign_execute", state: "done", summary: "made **Title** bold" },
+        { kind: "tool", id: "t1", name: "airdesign_execute", state: "working", summary: "made **Title** bold" },
         { kind: "added", text: "Also *the* subtitle" },
       ]),
       asked: "Make **Title** bold",
+      end: "working",
     })
     expect(markup).toContain("Make **Title** bold")
     expect(markup).toContain("Also *the* subtitle")

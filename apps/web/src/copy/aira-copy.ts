@@ -86,14 +86,6 @@ export const airaRefusalWords: Readonly<Record<EditRefusal | "unreached", string
   unreached: "Aira lost its connection during this step. Check your connection and try again.",
 }
 
-export function airaStepsSummary(said: readonly string[]): string {
-  const [first = "", ...rest] = said
-  const lowered = rest.map((text) =>
-    /^\p{Lu}[\p{Lu}\p{N}]/u.test(text) ? text : `${text.charAt(0).toLowerCase()}${text.slice(1)}`,
-  )
-  return new Intl.ListFormat("en", { type: "conjunction" }).format([first, ...lowered])
-}
-
 export function airaKeptLayerName(name: string): string {
   return `“${name}”`
 }
@@ -150,7 +142,25 @@ export const airaCopy = {
   checkingSlide: (number: number) => `Checking slide ${String(number)}`,
   checkedProgress: "Slides checked",
   slidesChecked: (checked: number) => (checked === 1 ? "1 slide checked" : `${String(checked)} slides checked`),
-  slidesUnfinished: (unfinished: number) => `${String(unfinished)} not finished`,
+  runVerdict: (checked: number, total: number, looked: number) => {
+    const slides = englishPlural.select(total) === "one" ? "slide" : "slides"
+    const counted =
+      checked === 0
+        ? `No ${slides} checked`
+        : checked === total
+          ? total === 1
+            ? "1 slide checked"
+            : `All ${englishNumber.format(total)} slides checked`
+          : `${englishNumber.format(checked)} of ${englishNumber.format(total)} ${slides} checked`
+    if (checked === 0) return counted
+    if (looked >= checked) return `${counted} and looked at`
+    return `${counted}, ${looked === 0 ? "none" : englishNumber.format(looked)} looked at`
+  },
+  changedSlide: (number: number) => `Slide ${String(number)}`,
+  showReply: "Show Aira's reply",
+  hideReply: "Hide Aira's reply",
+  stepsDone: (count: number) => (englishPlural.select(count) === "one" ? "step done" : "steps done"),
+  stamp: "OK",
   runSummary: "Run summary",
   stoppedBeforeCheck: "Stopped before this slide was checked.",
   uncheckedSlide: "This slide was not checked.",
@@ -187,6 +197,7 @@ export const airaCopy = {
   runningStep: "Running a step",
   waitingForNext: "Waiting for the next reply",
   requestStopped: "Request stopped",
+  reconnecting: "Connection lost. Reconnecting…",
   slow: "Still working. Select Stop to end this request.",
   latest: "Show latest message",
   failedTitle: "Unable to finish your request",

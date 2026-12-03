@@ -53,10 +53,61 @@ function numberFootnoteIds() {
 
 const responseFormats = [remarkGfm, remarkBreaks, numberFootnoteIds]
 
+type InkNode = {
+  type: string
+  value?: string
+  tagName?: string
+  properties?: Record<string, unknown>
+  children?: InkNode[]
+}
+
+const nibSpan: InkNode = { type: "element", tagName: "span", properties: { className: ["ink-nib"] }, children: [] }
+
+function inkWords({ nib }: { readonly nib: boolean }) {
+  return (tree: InkNode) => {
+    const words = new WeakSet<InkNode>()
+    const word = (value: string): InkNode => {
+      const span = {
+        type: "element",
+        tagName: "span",
+        properties: { className: ["ink-word"] },
+        children: [{ type: "text", value }],
+      }
+      words.add(span)
+      return span
+    }
+    let last: { readonly parent: InkNode; readonly at: number } | undefined
+    const ink = (parent: InkNode) => {
+      if (parent.tagName === "pre" || parent.children === undefined) return
+      parent.children = parent.children.flatMap((child) => {
+        if (child.type !== "text" || child.value === undefined || child.value.trim() === "") return [child]
+        return child.value
+          .split(/(\s+)/u)
+          .filter((part) => part !== "")
+          .map((part) => (part.trim() === "" ? { type: "text", value: part } : word(part)))
+      })
+      parent.children.forEach((child, at) => {
+        if (words.has(child)) last = { parent, at }
+        else ink(child)
+      })
+    }
+    ink(tree)
+    if (nib && last !== undefined) last.parent.children?.splice(last.at + 1, 0, nibSpan)
+  }
+}
+
 const opensAway = { target: "_blank", rel: "noopener noreferrer" }
 const footnoteLabel = "footnote-label"
 
-export function MessageResponse({ children }: { children: string }) {
+export function MessageResponse({
+  children,
+  inking = false,
+  nib = false,
+}: {
+  readonly children: string
+  readonly inking?: boolean
+  readonly nib?: boolean
+}) {
   const footnotePrefix = `aira-${useId()}-`
   const components = useMemo<Components>(() => {
     const labelId = `${footnotePrefix}${footnoteLabel}`
@@ -94,6 +145,7 @@ export function MessageResponse({ children }: { children: string }) {
     <div className="message-response text-[length:var(--type-dense)] leading-[1.6] break-words text-foreground">
       <Markdown
         remarkPlugins={responseFormats}
+        rehypePlugins={inking ? [[inkWords, { nib }]] : []}
         remarkRehypeOptions={{ clobberPrefix: footnotePrefix }}
         components={components}
       >

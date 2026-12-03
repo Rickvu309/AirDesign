@@ -35,6 +35,31 @@ function StepMark({ status }: { status: StepStatus | undefined }) {
   )
 }
 
+export function ChainOfThoughtCount({ className, children, ...props }: ComponentProps<typeof CollapsibleTrigger>) {
+  return (
+    <CollapsibleTrigger
+      data-step-count
+      className={cn(
+        "group/steps flex h-6 w-fit items-center gap-1.5 rounded-full border border-line pr-2 pl-1.5 text-xs text-muted-foreground tabular-nums outline-hidden [transition:color_var(--ease-micro),border-color_var(--ease-micro)] hover:border-muted-foreground hover:text-foreground",
+        className,
+      )}
+      {...props}
+    >
+      <EditorIcon name="check" size={12} />
+      <span className="flex items-center gap-1">{children}</span>
+      <svg
+        viewBox="0 0 10 10"
+        width={10}
+        height={10}
+        className="shrink-0 [transition:transform_var(--ease-micro)] group-data-[panel-open]/steps:rotate-90"
+        aria-hidden="true"
+      >
+        <path d="M3.5 2.5 7 5l-3.5 2.5z" fill="currentColor" />
+      </svg>
+    </CollapsibleTrigger>
+  )
+}
+
 function StepTitle({ children }: { children: ReactNode }) {
   return <span className="min-w-0 truncate">{children}</span>
 }
@@ -55,36 +80,6 @@ export function ChainOfThoughtLine({
 
 export function ChainOfThought({ className, ...props }: ComponentProps<typeof Collapsible>) {
   return <Collapsible className={cn("flex w-full min-w-0 flex-col", className)} {...props} />
-}
-
-export function ChainOfThoughtHeader({
-  status,
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof CollapsibleTrigger> & { status?: StepStatus | undefined }) {
-  return (
-    <CollapsibleTrigger
-      className={cn(
-        lineClass,
-        "group/steps -mx-1 w-fit rounded-[var(--shape-control)] px-1 text-left outline-hidden [transition:color_var(--ease-micro)] hover:text-foreground",
-        className,
-      )}
-      {...props}
-    >
-      <StepMark status={status} />
-      <StepTitle>{children}</StepTitle>
-      <svg
-        viewBox="0 0 10 10"
-        width={10}
-        height={10}
-        className="shrink-0 [transition:transform_var(--ease-micro)] group-data-[panel-open]/steps:rotate-90"
-        aria-hidden="true"
-      >
-        <path d="M3.5 2.5 7 5l-3.5 2.5z" fill="currentColor" />
-      </svg>
-    </CollapsibleTrigger>
-  )
 }
 
 export function ChainOfThoughtContent({ className, children, ...props }: ComponentProps<typeof CollapsibleContent>) {

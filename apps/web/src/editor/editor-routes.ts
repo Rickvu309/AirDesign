@@ -15,6 +15,9 @@ export const editorRoutes = {
   agentOutline: "/screens/s42-05-editor-agent-outline",
   agentProgress: "/screens/s42-06-editor-agent-progress",
   agentSummary: "/screens/s42-07-editor-agent-summary",
+  agentThinking: "/screens/s42-11-editor-agent-thinking",
+  agentStreaming: "/screens/s42-12-editor-agent-streaming",
+  agentSteps: "/screens/s42-13-editor-agent-steps",
   designPanel: "/screens/s43-02-editor-tools-design-panel",
   shapes: "/screens/s43-04-editor-tools-shapes",
   shapesExpanded: "/screens/s43-05-editor-tools-shapes-expanded",
@@ -34,4 +37,5 @@ export const editorRoutes = {
   agentTurnOpen: "/screens/s49-08-editor-errors-agent-turn-open",
   agentCutOff: "/screens/s49-09-editor-errors-agent-cut-off",
   agentOutOfUsage: "/screens/s49-10-editor-errors-agent-out-of-usage",
+  agentReconnecting: "/screens/s49-11-editor-errors-agent-reconnecting",
 } as const
