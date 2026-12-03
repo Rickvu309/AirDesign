@@ -1,4 +1,5 @@
 import { signInRoutes } from "@airdesign/catalog"
+import * as Sentry from "@sentry/node"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
 import { createSignals } from "./signals/signals.js"
 import { ask, postgresInfo, serve } from "./testing/harness.js"
@@ -41,7 +42,10 @@ afterEach(() => {
   fetch.mockReset()
 })
 
-afterAll(async () => close())
+afterAll(async () => {
+  await Sentry.close()
+  await close()
+})
 
 function exceptions() {
   return fetch.mock.calls
@@ -79,5 +83,26 @@ it("still answers the request when PostHog is down", async () => {
   const answer = await ask(base, "POST", signInRoutes.email.path, { email })
   expect(answer.status).toBe(500)
   expect(answer.json).toEqual({ ok: false, refusal: "server" })
+  expect(exceptions()).toHaveLength(1)
+})
+
+it("sends a failing route to Sentry once with its error and still reports to PostHog", async () => {
+  const sentry: Sentry.ErrorEvent[] = []
+  Sentry.init({
+    dsn: "https://public@o1.ingest.us.sentry.io/2",
+    defaultIntegrations: false,
+    beforeSend: (event) => {
+      sentry.push(event)
+      return null
+    },
+  })
+  fetch.mockResolvedValue(new Response())
+  vi.stubGlobal("fetch", fetch)
+  vi.spyOn(process.stderr, "write").mockReturnValue(true)
+  const answer = await ask(base, "POST", signInRoutes.email.path, { email })
+  expect(answer.status).toBe(500)
+  expect(sentry.map(({ exception }) => exception?.values?.[0])).toEqual([
+    expect.objectContaining({ type: "TypeError", value: failure }),
+  ])
   expect(exceptions()).toHaveLength(1)
 })

@@ -100,6 +100,12 @@ expectAccepts(
   rule,
 )
 expectAccepts(
+  "instrument.ts passes the whole object to Sentry",
+  "apps/api/src/instrument.ts",
+  `import { startSentry } from "./signals/sentry.js"\nstartSentry(process.env)\n`,
+  rule,
+)
+expectAccepts(
   "the Postgres setup reads its two names and copies the object",
   "apps/api/src/testing/postgres-setup.ts",
   `export const a = process.env.LD_LIBRARY_PATH\nexport const b = process.env.AIRDESIGN_POSTGRES_BIN\nexport const copy = () => ({ ...process.env })\nexport const whole = () => { return process.env }\n`,

@@ -1,4 +1,5 @@
 layer: shared
 dependencies: []
 public:
+  - sentry.ts
   - signals.ts

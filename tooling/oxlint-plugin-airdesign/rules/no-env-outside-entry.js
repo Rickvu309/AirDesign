@@ -1,11 +1,12 @@
 import { apiFile, moduleVisitors, outer, staticText, typeOnly } from "../module-reference.js"
 
 const message =
-  "Read the environment only by passing process.env whole from start.ts, setup.ts or bootstrap.ts to its reader, then take the values as a parameter, the way readStartSettings does."
+  "Read the environment only by passing process.env whole from start.ts, setup.ts, bootstrap.ts or instrument.ts to its reader, then take the values as a parameter, the way readStartSettings does."
 const readers = new Map([
   ["start.ts", { name: "readStartSettings", source: "./platform/start-settings.js" }],
   ["setup.ts", { name: "runSetup", source: "./platform/provision.js" }],
   ["bootstrap.ts", { name: "runBootstrap", source: "./platform/provision.js" }],
+  ["instrument.ts", { name: "startSentry", source: "./signals/sentry.js" }],
 ])
 const modules = new Set(["process", "node:process"])
 const globals = new Set(["globalThis", "global"])
