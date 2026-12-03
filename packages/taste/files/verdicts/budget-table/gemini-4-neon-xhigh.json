@@ -27,7 +27,7 @@
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No IBCS chart or chart value labels longer than three digits: this is a plain ruled tabular budget schedule scaled in '$ thousand' (numeric cells from 120 to 4,130e with 'e' estimate markers explained in the footnote), not a chart with data labels."
+        "evidence": "No IBCS chart or chart value labels longer than three digits: shows a plain five-column budget table on a white background with slate-blue headers ($ thousand, 2027-2029, Total), tabular line items like Store fit-out (1,200; 300; —; 1,500), and a bold Total row reaching 4,130e."
       }
     },
     "consulting": {
@@ -45,13 +45,13 @@
         "answer": "n/a",
         "evidence": "No negative values appear anywhere in the five-column table: every numeric cell across 2027, 2028, 2029, and Total is positive ($ thousand amounts from 120 to 4,130e), and 'Store fit-out' in 2029 uses an em-dash placeholder."
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No chart value labels longer than three digits: on a warm cream canvas, the slide presents a pure five-column financial table ('$ thousand', 2027, 2028, 2029, Total) whose right-aligned tabular figures span 120 to 4,130e without any IBCS chart marks."
-      },
       "label-bar-category-alignment": {
         "answer": "n/a",
         "evidence": "No category labels beside horizontal bars: four cost rows ('Store fit-out', 'Crew hiring and training', 'Delivery vans', 'Software licences') and a bold 'Total' row sit in a ruled cream-background table with no horizontal bars."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Not an IBCS chart and has no value labels longer than three digits: renders an editorial-style numeric table on warm ivory with grotesk sans type, listing Delivery vans (600, 200, 200, 1,000) and Software licences (120, 140, 160e, 420e) above a ruled summary line and an estimates footnote."
       }
     },
     "midnight": {
@@ -97,8 +97,76 @@
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "No chart value labels longer than three digits appear because this exhibit is a ruled five-column financial table (displaying tabular $ thousand cells up to 4,130e) rather than an IBCS chart with data-point value labels."
+        "evidence": "Lacks an IBCS chart and any chart value labels longer than three digits: displays purely tabular budget cells in geometric sans on a cool pale-grey canvas, where 2027-2029 columns sum to 2,370, 1,020, and 740e (including Crew hiring and training at 450, 380, 380, 1,210 and an em-dash for 2029 Store fit-out)."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart or chart value labels longer than three digits: this is a plain ruled tabular budget schedule scaled in '$ thousand' (numeric cells from 120 to 4,130e with 'e' estimate markers explained in the footnote), not a chart with data labels."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No chart value labels longer than three digits: on a warm cream canvas, the slide presents a pure five-column financial table ('$ thousand', 2027, 2028, 2029, Total) whose right-aligned tabular figures span 120 to 4,130e without any IBCS chart marks."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No chart value labels longer than three digits appear because this exhibit is a ruled five-column financial table (displaying tabular $ thousand cells up to 4,130e) rather than an IBCS chart with data-point value labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart or chart value labels longer than three digits: the white slide shows only a five-column budget table scaled in $ thousand with slate-blue headers (2027–2029 and Total), humanist sans tabular cells from 120 to 4,130e, an em-dash under 2029 for Store fit-out, and an estimates footnote."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No chart value labels longer than three digits appear because there is no IBCS chart: set on a warm cream ground, the slide is a plain financial table with taupe-gray headers, four expense rows (Store fit-out through Software licences) separated by pale rules, and a bold Total row ending at 4,130e."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No IBCS chart and therefore no chart value labels longer than three digits: over a faint cool-tinted canvas, the slide renders a structured tabular grid in crisp geometric numerals ($ thousand across 2027, 2028, 2029, and Total), with right-aligned cells such as 1,200, 1,210, 2,370, and 740e between thin horizontal dividers."
+          }
+        }
+      }
+    }
+  ]
 }

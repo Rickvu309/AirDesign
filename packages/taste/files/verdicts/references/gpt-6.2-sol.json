@@ -290,6 +290,50 @@
       "label-plain-terms": {
         "answer": "yes",
         "evidence": "The compact 'References' heading sits above rows that pair each citation key with the work's title. At 4 the title is 'Paxos made simple,' and the second line gives the journal, year and pages."
+      },
+      "references-01": {
+        "answer": "yes",
+        "evidence": "The entries run consecutively from 1 beside Knuth’s Literate programming to 7 beside Hoare’s Proof of a program. The slide contains only the reference list."
+      },
+      "references-02": {
+        "answer": "n/a",
+        "evidence": "The slide has no in-text citations. Under References it shows seven bibliography entries, including key 4 beside Lamport’s Paxos made simple."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "All seven entries show author, article title, journal, year, volume, issue and pages. Tukey’s The future of data analysis is listed in Ann Math Stat, 1962, volume 33, issue 1, pages 1–67."
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "Each journal article starts with surname and initials followed by the title. The second line consistently gives the journal abbreviation, year, volume, issue and page range, as in the entries for Lamport and Harel."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Each numbered first line aligns with the author, and the journal line aligns beneath the author with the number column empty. There is more space between Knuth’s journal line and Hoare’s entry than between the two lines of Knuth’s entry."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each citation key sits in the left column level with the first line of its entry. Key 5 aligns with Harel’s On visual formalisms, and its Commun ACM line sits directly below the title."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate citation keys have 7.22:1 contrast against the pale slide background, above the 4.5:1 threshold for normal text."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Hoare’s Quicksort and Knuth’s The complexity of songs use the same two-line structure as the other entries. A byline and article title form the first line, and journal details form the second."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered or ranked items are shown. Instead, the seven journal references use citation keys, with 1 identifying Knuth’s 1984 Literate programming and 2 identifying Hoare’s 1962 Quicksort."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold References heading sits above the first numbered entry and aligns with the list’s number column."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The dark author, title and journal lines have 15.91:1 contrast on the pale background. The lighter numbers also clear 4.5:1 at 7.22:1."
       }
     }
   },

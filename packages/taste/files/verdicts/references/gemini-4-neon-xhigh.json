@@ -13,7 +13,7 @@
     "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
     "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
     "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
-    "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+    "technical": "sha256:7cc11cca7e80bf5c9e989a60ad4b4ed712d867cb5cf5511eafa81af9fff5ac7a"
   },
   "answers": {
     "clinical": {
@@ -95,23 +95,37 @@
       }
     },
     "technical": {
-      "label-plain-terms": {
+      "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "The exhibit shows no labels; on a pale cool ice-blue canvas in deep-navy geometric sans-serif, it presents only the small bold \"References\" heading and seven numbered Vancouver citations, with no tags, pills, or labeled visuals."
-      },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "The list is not unordered; on the pale ice-blue technical slide below the bold deep-navy geometric sans heading \"References\", the seven academic citations use muted slate-blue Vancouver numbers 1. through 7. as citation lookup keys."
+        "evidence": "No sequential or ranked (ordered) list items: set on a faint cool-tinted slide under the bold References heading, the seven bibliographic entries (Knuth 1984 through Hoare 1971, not in chronological or alphabetical order) carry muted slate-blue numerals 1.–7. as keyed Vancouver-style citation lookup markers rather than a sequence or ranking."
       }
     }
   },
-  "imageDiffs": {
-    "technical": {
-      "judgedHash": "sha256:7cc11cca7e80bf5c9e989a60ad4b4ed712d867cb5cf5511eafa81af9fff5ac7a",
-      "freshHash": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
+  "history": [
+    {
+      "definition": "sha256:7693f489de39d8b1f176a880fa2dfdd721884c2cf3f5cca39d632b6df13ae304",
+      "checklist": "sha256:ab27c0c9e9734d1df95294bdd451609607dc7f656efdb890e656e5d6dc4328e6",
+      "images": {
+        "clinical": "sha256:e403efcf0dc7c35945022548f04f3eaaffc18070dff93df0eea7ed851bd9d499",
+        "consulting": "sha256:3b38f0ab48cd0f70c5ea630ae34a279f24640b7c0c627fbf0f8ad3afa499a523",
+        "editorial": "sha256:d0b4632415257a89b67c9204711da4c80f94b0768f756cae93cc25a9e61a1a9d",
+        "midnight": "sha256:9324f0aec3314322ba637e9ad3d4ea41509c758ad422ce010ecac861d8186b56",
+        "neutral": "sha256:696c0c57d19b1b1c354270b49e04fd270723c4f70160b96186095acbe6be21d0",
+        "technical": "sha256:cf702212faaf35a4e8a0fcc481bce383e11af4231361f085a72d4619cd17ddf1"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows no labels; on a pale cool ice-blue canvas in deep-navy geometric sans-serif, it presents only the small bold \"References\" heading and seven numbered Vancouver citations, with no tags, pills, or labeled visuals."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list is not unordered; on the pale ice-blue technical slide below the bold deep-navy geometric sans heading \"References\", the seven academic citations use muted slate-blue Vancouver numbers 1. through 7. as citation lookup keys."
+          }
+        }
+      }
     }
-  }
+  ]
 }

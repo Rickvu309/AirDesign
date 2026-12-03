@@ -73,13 +73,13 @@
         "answer": "yes",
         "evidence": "The footnote quotes the same 'e' shown in the Software licences entry 160e and translates it as 'estimates'."
       },
-      "value-label-number-precision": {
-        "answer": "no",
-        "evidence": "The Store fit-out line shows 1,200 in 2027 and 1,500 in Total under the $ thousand header. Both are four digits and could be expressed exactly in millions as 1.20 and 1.50."
-      },
       "budget-table-group-subtotals": {
         "answer": "n/a",
         "evidence": "There are no grouped rows. Store fit-out, Crew hiring and training, Delivery vans, and Software licences are aligned at the same level, with one ruled Total row immediately beneath them."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There are no chart value labels longer than three digits. The 1,200 for Store fit-out sits in the 2027 column of the budget table."
       }
     },
     "consulting": {
@@ -210,8 +210,8 @@
         "evidence": "The note below the cream table uses 'e' exactly as written after 4,130 in the grand total and spells out its meaning as estimates."
       },
       "value-label-number-precision": {
-        "answer": "no",
-        "evidence": "The rightmost Crew hiring and training amount is 1,210 in the $ thousand table. That is four digits even though the same amount fits in three as 1.21 million."
+        "answer": "n/a",
+        "evidence": "No chart value labels longer than three digits appear. The cream table shows Delivery vans at 600, 200 and 200 across the three years and 1,000 in the rightmost Total cell."
       }
     },
     "midnight": {
@@ -408,8 +408,8 @@
         "evidence": "The slate note identifies the marked amounts as estimates using the literal 'e' seen at the end of the navy grand total 4,130e."
       },
       "value-label-number-precision": {
-        "answer": "no",
-        "evidence": "Below the heavy rule, the bold 2027 and 2028 totals are 2,370 and 1,020 in thousands. The exact totals would fit as 2.37 and 1.02 in millions."
+        "answer": "n/a",
+        "evidence": "The 4,130e grand total appears in the bottom-right table cell, with a footnote defining e as an estimate. There are no chart value labels longer than three digits."
       }
     }
   },
@@ -1226,6 +1226,39 @@
           "value-label-number-precision": {
             "answer": "n/a",
             "evidence": "There is no IBCS chart."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b946e546b9d98d44c75f303086149c799309bedf87c5c174c755e5b624e69252",
+      "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
+      "images": {
+        "clinical": "sha256:b0246a04d529ed55d81e5b9a9241257c78541279f8d64a77ab1cb52f23976269",
+        "consulting": "sha256:637f62675be64bd22a1ef1a0435d86eb1df2247d57fda28c44987dd8da4b8ab7",
+        "editorial": "sha256:ec3dfb7c823e6e816947d57fb8e4c3930a17f006bf7442309bfd2238ab94d2d9",
+        "midnight": "sha256:4632ae44a049c7a7c4cd8e2afc3991e6cef2edc9c990332f5b97224c60e54f5f",
+        "neutral": "sha256:b42a25ae0510b0c4129b1d62e6f7c41e9b4aaa8edeab9a57bc7c3425a13817ae",
+        "technical": "sha256:efb204d818dfe61422d5e85a4543583fcf7070568a60a4993cc06e901fea9758"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "no",
+            "evidence": "The Store fit-out line shows 1,200 in 2027 and 1,500 in Total under the $ thousand header. Both are four digits and could be expressed exactly in millions as 1.20 and 1.50."
+          }
+        },
+        "editorial": {
+          "value-label-number-precision": {
+            "answer": "no",
+            "evidence": "The rightmost Crew hiring and training amount is 1,210 in the $ thousand table. That is four digits even though the same amount fits in three as 1.21 million."
+          }
+        },
+        "technical": {
+          "value-label-number-precision": {
+            "answer": "no",
+            "evidence": "Below the heavy rule, the bold 2027 and 2028 totals are 2,370 and 1,020 in thousands. The exact totals would fit as 2.37 and 1.02 in millions."
           }
         }
       }

@@ -71,10 +71,6 @@
         "answer": "yes",
         "evidence": "The three phone numbers share the identical +44 20 7946 format and no address appears."
       },
-      "contact-real-portrait": {
-        "answer": "yes",
-        "evidence": "Only initials sit in the circles; no photographs are shown, so the portrait rule does not apply."
-      },
       "contact-name-first": {
         "answer": "yes",
         "evidence": "The bold name leads each card and is larger than the role, phone and email lines below."
@@ -699,6 +695,35 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:327492fc01b34127f10971be54b0fbf2d303ac782d005b700a21811384e06e6b",
+      "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
+      "images": {
+        "clinical": "sha256:2a66d8ce75357e6e7c3e5780ec91fc8e68a60ef652dd85b072238d8cec00d572",
+        "consulting": "sha256:fbd15d4e6cea3a03128c9028c179cc58df895c42419003bb5c312ab7e1310eac",
+        "editorial": "sha256:3b3a7f0158ca388797a59578fe9d78002ca8f7238fe5bbf73c4d305aa5d9af58",
+        "midnight": "sha256:e3df4ad6266283ba62c99be7569e47dce811b7e7f1c0e47a7513bec5fac2c798",
+        "neutral": "sha256:a9dda53fa8163d18448620c4024180b4e5a12366ef0d0810ee0d95dcbab65862",
+        "technical": "sha256:b1b73af3c0785fba298c440333c916ac01d81134b147374e28502cf074c3cd67"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "contact-real-portrait": {
+            "answer": "yes",
+            "evidence": "Only initials sit in the circles; no photographs are shown, so the portrait rule does not apply."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "contact-real-portrait",
+          "reasons": ["absence-evidence"],
+          "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high", "gpt-6.2-sol"]
+        }
+      ]
     }
   ],
   "imageDiffs": {
