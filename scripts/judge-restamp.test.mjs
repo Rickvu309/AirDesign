@@ -73,6 +73,25 @@ assert.deepEqual(
   "fields the digest ignores do not stop a carry",
 )
 
+const askedOf = (rules) => `asked:${rules.map(({ card, id, rule }) => `${card}/${id}/${rule}`).join("|")}`
+const rescoped = { ...then, checklist: askedOf(then.rules), rules: [{ ...keptRule, variants: ["row"] }, droppedRule] }
+assert.deepEqual(
+  restamped({ verdict: judged, filed: judged, then, now: rescoped, asked: askedOf }),
+  { verdict: { ...judged, checklist: rescoped.checklist } },
+  "a sheet asked the same rules carries to today's digest without a second vendor",
+)
+assert.match(
+  restamped({
+    verdict: judged,
+    filed: judged,
+    then,
+    now: { ...rescoped, checklist: askedOf([...then.rules, addedRule]), rules: [...then.rules, addedRule] },
+    asked: askedOf,
+  }).stale,
+  /subset/,
+  "a scope change that adds a rule to the sheet does not carry",
+)
+
 const onStoreDisk = (folder) => (folder.startsWith("/data") ? 2 : 1)
 const tempRoot = (env, tmpdir) =>
   restampTempRoot({ env, tmpdir, storePath: "/data/.pnpm-store/v11", deviceOf: onStoreDisk })
