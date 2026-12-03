@@ -2,12 +2,10 @@ import {
   catalog,
   projectTools,
   readAiraPlan,
-  screenshotsIn,
   screenshotNotFitted,
   type ResultBlock,
   type Run,
   type RunRow,
-  type ModelMessage,
   type ToolAnswer,
   type ToolCall,
 } from "@airdesign/catalog"
@@ -18,7 +16,6 @@ import { fieldsOf } from "@/lib/fields-of"
 export type PlanEvent =
   | { readonly type: "plan-checking"; readonly run: Run; readonly key: string }
   | { readonly type: "plan-result"; readonly answer: ToolAnswer; readonly run?: Run }
-  | { readonly type: "plan-screenshot-omitted"; readonly answers: readonly ToolAnswer[]; readonly run: Run }
 
 const executeTool = projectTools(catalog).find((tool) => tool.op === "execute")?.name ?? ""
 const continuationLimit = 2
@@ -146,54 +143,6 @@ function checkedRunRow({
 function fitsImage(id: string, image: ResultBlock, answers: readonly ToolAnswer[]): boolean {
   const content = cappedScreenshots([...answers, toolAnswer(id, "", true, [image])]).at(-1)?.content
   return Array.isArray(content) && content.some((block) => block.type === "image")
-}
-
-export function omittedCheckScreenshots(
-  run: Run,
-  calls: readonly ToolCall[],
-  message: ModelMessage,
-): PlanEvent | undefined {
-  if (message.role !== "user" || typeof message.content === "string" || screenshotsIn([message]).length <= 1)
-    return undefined
-  const answers = message.content.filter((block) => block.type === "tool_result")
-  const withImage = answers.filter(
-    (answer) => typeof answer.content !== "string" && answer.content.some((part) => part.type === "image"),
-  )
-  const omitted = new Set(withImage.slice(0, -1).map((answer) => answer.tool_use_id))
-  const replaced: ToolAnswer[] = []
-  const rows = run.rows.map<RunRow>((row) => {
-    if (!row.looked) return row
-    const check = calls.findLast(
-      (call) =>
-        call.name === "airdesign_plan" &&
-        call.input.check === row.key &&
-        call.input.slide === row.slide &&
-        withImage.some((answer) => answer.tool_use_id === call.id),
-    )
-    if (check === undefined || !omitted.has(check.id)) return row
-    const attempts = row.attempts + Number(row.state === "done")
-    const state = "checking"
-    const looked = false
-    replaced.push(
-      toolAnswer(
-        check.id,
-        JSON.stringify({
-          key: row.key,
-          slide: row.slide,
-          state,
-          attempts,
-          problems: row.problems,
-          looked,
-          note: "Only the newest screenshot was sent. Check this slide again to see it.",
-        }),
-        true,
-      ),
-    )
-    return { ...row, attempts, state, looked }
-  })
-  return replaced.length === 0
-    ? undefined
-    : { type: "plan-screenshot-omitted", run: { ...run, rows }, answers: replaced }
 }
 
 export async function callPlan({

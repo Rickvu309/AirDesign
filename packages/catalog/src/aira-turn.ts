@@ -87,7 +87,6 @@ export type ModelTool = {
 export type AiraRunContext = {
   readonly outline: string
   readonly progress: string
-  readonly screenshot?: Extract<ResultBlock, { type: "image" }>
 }
 
 type TurnRead =
@@ -207,9 +206,7 @@ export function airaWordBytes(messages: readonly ModelInput[], runContext?: Aira
   return (
     bytesOf(JSON.stringify(messages)) -
     screenshotsIn(messages).reduce((total, { source }) => total + source.data.length, 0) +
-    (runContext === undefined
-      ? 0
-      : bytesOf(JSON.stringify(runContext)) - (runContext.screenshot?.source.data.length ?? 0))
+    (runContext === undefined ? 0 : bytesOf(JSON.stringify(runContext)))
   )
 }
 
@@ -343,16 +340,11 @@ export function readTurn(raw: unknown): TurnRead {
   }
   if (body.runContext === undefined) return { ok: true, deck: deck.deck, messages, ask }
   const context = fieldsOf(body.runContext)
-  if (context === undefined || !named(context, ["outline", "progress"], ["screenshot"])) return { ok: false }
+  if (context === undefined || !named(context, ["outline", "progress"])) return { ok: false }
   const { outline, progress } = context
   if (typeof outline !== "string" || !outline.trim() || typeof progress !== "string" || !progress.trim())
     return { ok: false }
-  const screenshot = resultBlock(context.screenshot, true)
-  if (screenshotsIn(messages).length + Number(screenshot !== undefined) > 1) return { ok: false }
-  if (context.screenshot !== undefined && screenshot?.type !== "image") return { ok: false }
-  if (screenshot?.type === "image" && screenshot.source.data.length > airaScreenshotBytes) return { ok: false }
-  const runContext = { outline, progress, ...(screenshot?.type === "image" ? { screenshot } : {}) }
-  return { ok: true, deck: deck.deck, messages, ask, runContext }
+  return { ok: true, deck: deck.deck, messages, ask, runContext: { outline, progress } }
 }
 
 export function readReviewTurn(raw: unknown) {

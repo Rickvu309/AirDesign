@@ -40,34 +40,44 @@ it("keeps the serialized fixed prefix and opening Run outline identical while pr
   expect(one).not.toEqual(two)
 })
 
-it("uses the same image breakpoint for a new tool result and its reuse on a later Run call", () => {
+it("caches a Run exchange up to its newest tool result so the next call reads it back", () => {
   const image: Extract<ResultBlock, { type: "image" }> = {
     type: "image",
     source: { type: "base64", media_type: "image/jpeg", data: "abcd" },
   }
   const runContext = { outline: "Board outline", progress: "s1 done" }
-  function shotIn(messages: readonly ModelMessage[], carried?: typeof image) {
-    return anthropicRequest({
-      ...call,
-      messages,
-      runContext: {
-        ...runContext,
-        ...(carried === undefined ? {} : { screenshot: carried }),
-      },
-    }).messages
-  }
-  const reply: ModelMessage = {
+  const reply = (id: string): ModelMessage => ({
     role: "assistant",
-    content: [{ type: "tool_use", id: "check", name: "airdesign_plan", input: { check: "s1", slide: "s:256" } }],
-  }
-  const text = { type: "text" as const, text: "Slide checked" }
-  const message = (content: readonly ResultBlock[]): ModelMessage => ({
-    role: "user",
-    content: [{ type: "tool_result", tool_use_id: "check", content }],
+    content: [{ type: "tool_use", id, name: "airdesign_plan", input: { check: "s1", slide: "s:256" } }],
   })
-  const check = shotIn([first, reply, message([text, image])])
-  const later = shotIn([first, reply, message([text])], image)
-  expect(check).toEqual(later)
-  expect(check[0]?.content).toContainEqual({ ...image, cache_control: { type: "ephemeral" } })
-  expect(check.at(-1)?.content).toContainEqual({ type: "tool_result", tool_use_id: "check", content: [text] })
+  const answer = (id: string, content: readonly ResultBlock[]): ModelMessage => ({
+    role: "user",
+    content: [{ type: "tool_result", tool_use_id: id, content }],
+  })
+  const text = { type: "text" as const, text: "Slide checked" }
+  const check = anthropicRequest({ ...call, messages: [first, reply("one"), answer("one", [text, image])], runContext })
+  const later = anthropicRequest({
+    ...call,
+    messages: [first, reply("one"), answer("one", [text, image]), reply("two"), answer("two", [text])],
+    runContext: { ...runContext, progress: "s1 checked again" },
+  })
+  const cachedAnswer = (id: string, content: readonly ResultBlock[]) => ({
+    type: "tool_result",
+    tool_use_id: id,
+    content,
+    cache_control: { type: "ephemeral" },
+  })
+  expect(check.messages.at(-1)?.content).toEqual([
+    cachedAnswer("one", [text, image]),
+    { type: "text", text: "s1 done" },
+  ])
+  expect(later.messages[2]).toEqual({
+    role: "user",
+    content: [{ type: "tool_result", tool_use_id: "one", content: [text, image] }],
+  })
+  expect(later.messages.at(-1)?.content).toEqual([
+    cachedAnswer("two", [text]),
+    { type: "text", text: "s1 checked again" },
+  ])
+  expect(later.messages[0]).toEqual(check.messages[0])
 })

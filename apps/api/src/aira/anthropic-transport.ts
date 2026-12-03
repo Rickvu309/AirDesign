@@ -1,4 +1,4 @@
-import { screenshotsIn, type ModelInput, type ModelTool } from "@airdesign/catalog"
+import type { ModelInput, ModelTool } from "@airdesign/catalog"
 import Anthropic from "@anthropic-ai/sdk"
 
 import type { ModelCall, ModelOpen, Transport } from "./aira.js"
@@ -22,31 +22,23 @@ function toolParam(tool: ModelTool): Anthropic.Tool {
 
 const ephemeral: Anthropic.CacheControlEphemeral = { type: "ephemeral" }
 
+function cached(block: Anthropic.ContentBlockParam): Anthropic.ContentBlockParam {
+  return block.type === "thinking" || block.type === "redacted_thinking"
+    ? block
+    : { ...block, cache_control: ephemeral }
+}
+
 function runMessages(call: ModelCall, runContext: NonNullable<ModelCall["runContext"]>): Anthropic.MessageParam[] {
-  const screenshot = screenshotsIn(call.messages)[0] ?? runContext.screenshot
+  const lastAt = call.messages.length - 1
   return call.messages.map((message, index) => {
     const param = messageParam(message)
-    const first = index === 0
-    const last = index === call.messages.length - 1
-    if (param.role !== "user" || (!first && !last)) return param
+    if (param.role !== "user" || (index !== 0 && index !== lastAt)) return param
     const content: Anthropic.ContentBlockParam[] =
-      typeof param.content === "string" ? [{ type: "text", text: param.content }] : param.content
-    if (first) {
-      content.push({ type: "text", text: runContext.outline, cache_control: ephemeral })
-      if (screenshot !== undefined) {
-        content.push(
-          { type: "text", text: "Most recent slide screenshot, which may predate later edits." },
-          { ...screenshot, cache_control: ephemeral },
-        )
-      }
-    }
-    if (last) {
-      for (const [at, block] of content.entries()) {
-        if (block.type === "tool_result" && Array.isArray(block.content)) {
-          const remaining = block.content.filter((part) => part.type !== "image")
-          content[at] = { ...block, content: remaining.length === 0 ? "" : remaining }
-        }
-      }
+      typeof param.content === "string" ? [{ type: "text", text: param.content }] : [...param.content]
+    if (index === 0) content.push({ type: "text", text: runContext.outline, cache_control: ephemeral })
+    if (index === lastAt) {
+      const before = content.at(-1)
+      if (index !== 0 && before !== undefined) content[content.length - 1] = cached(before)
       content.push({ type: "text", text: runContext.progress })
     }
     return { ...param, content }
