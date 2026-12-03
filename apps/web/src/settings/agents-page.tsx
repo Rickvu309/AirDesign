@@ -88,7 +88,7 @@ export function AgentsPage({ navigate }: { navigate: (path: string) => void }) {
   }
 
   const connect = (
-    <Button type="button" variant="signature" size="action" onClick={() => setConnecting(true)}>
+    <Button type="button" variant="signature" size="action" className="min-w-41.75" onClick={() => setConnecting(true)}>
       <DeckGlyph name="plug" size={14} />
       {connectAgentCopy.title}
     </Button>

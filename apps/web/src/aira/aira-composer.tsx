@@ -13,6 +13,7 @@ import { attachmentAccept, type AttachmentDetails } from "@/aira/aira-attachment
 import { AiraFileChips } from "@/aira/aira-file-chips"
 
 const buttonRing = "outline-hidden"
+const fileStatus = "px-3 pt-2 text-xs leading-snug"
 
 export function AiraComposer({
   plan,
@@ -78,18 +79,18 @@ export function AiraComposer({
         <div
           aria-live="assertive"
           aria-atomic="true"
-          className={cn(fileError === undefined ? "sr-only" : "px-3 pt-2 text-xs leading-snug text-foreground")}
+          className={cn(fileError === undefined ? "sr-only" : fileStatus, "text-foreground")}
         >
           {fileError}
         </div>
         {reading ? (
-          <div role="status" className="px-3 pt-2 text-xs text-quiet">
+          <div role="status" className={cn(fileStatus, "text-quiet")}>
             {airaCopy.readingFiles}
           </div>
         ) : null}
-        {target === undefined || answering ? null : (
-          <div className="px-3 pt-2">
-            <AiraTargetChip target={target} onRemove={onRemoveTarget} />
+        {target === undefined ? null : (
+          <div className="min-h-9 px-3 pt-2">
+            {answering ? null : <AiraTargetChip target={target} onRemove={onRemoveTarget} />}
           </div>
         )}
         <div
@@ -112,7 +113,7 @@ export function AiraComposer({
               if (!event.currentTarget.disabled) onFocusChange(false)
             }}
           />
-          <span className="flex h-8 shrink-0 items-center gap-1">
+          <span className="grid h-8 shrink-0 grid-cols-[repeat(3,var(--space-32))] items-center gap-1">
             <input
               ref={picker}
               type="file"
@@ -137,18 +138,11 @@ export function AiraComposer({
             >
               <Paperclip size={16} aria-hidden="true" />
             </PromptInputButton>
-            {working ? (
-              <PromptInputButton className={cn("size-8 rounded-full", buttonRing)} aria-label="Stop" onClick={onStop}>
-                <span className="grid size-7 place-items-center rounded-full bg-ink">
-                  <span className="size-2.5 rounded-xs bg-white" />
-                </span>
-              </PromptInputButton>
-            ) : null}
             {!working || answering ? (
               <PromptInputButton
                 type="submit"
                 className={cn(
-                  "size-8 rounded-full bg-white text-foreground disabled:cursor-not-allowed disabled:opacity-40",
+                  "col-start-2 size-8 rounded-full bg-white text-foreground disabled:cursor-not-allowed disabled:opacity-40",
                   surfaceShadow,
                   buttonRing,
                 )}
@@ -156,6 +150,17 @@ export function AiraComposer({
                 disabled={waiting || reading || (draft.trim() === "" && (answering || files.length === 0))}
               >
                 <EditorIcon name="up" size={16} />
+              </PromptInputButton>
+            ) : null}
+            {working ? (
+              <PromptInputButton
+                className={cn("col-start-3 size-8 rounded-full", buttonRing)}
+                aria-label="Stop"
+                onClick={onStop}
+              >
+                <span className="grid size-7 place-items-center rounded-full bg-ink">
+                  <span className="size-2.5 rounded-xs bg-white" />
+                </span>
               </PromptInputButton>
             ) : null}
           </span>

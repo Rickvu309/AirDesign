@@ -4,7 +4,14 @@ import type { ConsentAgent } from "@/connect/agent-pair"
 import { ConnectError } from "@/connect/connect-error"
 import { ApproveAgent } from "@/connect/approve-agent"
 import { ClaudeConnected } from "@/connect/screens/claude-connected"
-import { claudeCodeConnect, claudeConnect, codexConnect, geminiConnect, otherConnect } from "@/copy/connect-copy"
+import {
+  claudeCodeConnect,
+  claudeConnect,
+  codexConnect,
+  connectAbility,
+  geminiConnect,
+  otherConnect,
+} from "@/copy/connect-copy"
 import { authorizationError, navigableAddress, oauthErrorRedirect } from "@/connect/oauth-request"
 
 type Agent = ConsentAgent | null
@@ -127,6 +134,14 @@ function clientScreen(body: unknown): { screen: Screen; host: string } | null {
   return { screen: body.screen, host: body.redirect_host }
 }
 
+function consentSpace() {
+  if (typeof window === "undefined") return undefined
+  const redirect = new URLSearchParams(window.location.search).get("redirect_uri")
+  if (redirect === null || !URL.canParse(redirect)) return undefined
+  const host = new URL(redirect).host
+  return host === "" ? undefined : otherConnect(host)
+}
+
 async function consentRequest(
   onClient: (content: ReturnType<typeof presentation>) => void,
 ): Promise<{ kind: "redirect"; address: string } | Exclude<View, { kind: "loading" | "connected" }>> {
@@ -222,6 +237,7 @@ export function OAuthAuthorize() {
   const approving = useRef(false)
   const [view, setView] = useState<View>({ kind: "loading" })
   const [isApproving, setIsApproving] = useState(false)
+  const space = consentSpace()
 
   useEffect(() => {
     if (started.current) return
@@ -291,10 +307,11 @@ export function OAuthAuthorize() {
         agent={view.client?.agent}
         title={view.client?.title ?? "Connect an agent"}
         subtitle={view.client?.subtitle ?? claudeConnect.subtitle}
-        ability=""
+        ability={view.client?.ability ?? connectAbility}
         footer={view.client?.footer ?? ""}
         screenTitle={view.client?.screenTitle ?? "Connect an agent"}
         account={null}
+        space={space}
       />
     )
   }
@@ -320,6 +337,7 @@ export function OAuthAuthorize() {
       footer={view.consent.footer}
       screenTitle={view.consent.screenTitle}
       account={view.consent.account}
+      space={space}
       onDeny={() => deny(view.consent)}
       onAllow={() => void allow(view.consent)}
       onSwitch={() => void switchAccount()}

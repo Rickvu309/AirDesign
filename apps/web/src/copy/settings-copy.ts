@@ -16,5 +16,5 @@ export const settingsCopy = {
   slideSize: "Slide size",
   slideSizeBody: "For new decks",
   slideFormats: { wide: "16:9", standard: "4:3" },
-  slideSizeFailed: "Unable to save your slide size. Try again.",
+  slideSizeFailed: "Couldn't save slide size. Try again.",
 } as const

@@ -10,10 +10,12 @@ export function NameForm({
   name,
   onSave,
   joining = false,
+  unavailable = false,
 }: {
   name: string | null
   onSave: (name: string) => void
   joining?: boolean
+  unavailable?: boolean
 }) {
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -51,7 +53,7 @@ export function NameForm({
   }
   return (
     <form
-      aria-busy={loading || undefined}
+      aria-busy={(loading && !unavailable) || undefined}
       className={cn(
         "grid gap-x-6 gap-y-2",
         joining ? "grid-cols-1" : "-mb-2.5 grid-cols-[minmax(0,1fr)_minmax(0,360px)] max-sm:grid-cols-1",

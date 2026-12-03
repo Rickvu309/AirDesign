@@ -1,3 +1,4 @@
+import { Plug } from "lucide-react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { Skeleton } from "@/components/ui/skeleton"
 import gemini from "@/components/ui/gemini-art.svg"
@@ -19,6 +20,11 @@ export function AgentPair({ agent }: { agent: ConsentAgent | null | undefined })
         <span className="size-1 rounded-full bg-[var(--dot)]" />
       </span>
       {agent === undefined && <Skeleton aria-hidden="true" className="size-12" />}
+      {agent === null && (
+        <span className={lightTile}>
+          <Plug size={22} aria-hidden="true" className="text-quiet" />
+        </span>
+      )}
       {agent === "gemini" && (
         <span className={lightTile}>
           <img src={gemini} alt="" width={26} height={26} />
