@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 
-import { restamped, restampTempRoot } from "./judge-restamp.mjs"
+import { installScratch, restamped, restampTempRoot } from "./judge-restamp.mjs"
 
 const keptRule = { card: "kpi", id: "kpi.rule", rule: "Is the number clear?" }
 const droppedRule = { card: "label", id: "label.ons", rule: "Is the ONS label on one line?" }
@@ -79,5 +79,31 @@ const tempRoot = (env, tmpdir) =>
 assert.equal(tempRoot({}, "/tmp"), "/data/.pnpm-store", "the temp dir lands on the package store's disk")
 assert.equal(tempRoot({}, "/data/tmp"), "/data/tmp", "a temp dir already on the store's disk is kept")
 assert.equal(tempRoot({ TMPDIR: "/scratch" }, "/scratch"), "/scratch", "TMPDIR overrides the store's disk")
+
+const installs = []
+const installWith = (offlineFails) => (command, args, cwd) => {
+  installs.push({ command, args, cwd })
+  if (offlineFails && args.includes("--offline")) throw new Error("ERR_PNPM_NO_OFFLINE_TARBALL")
+}
+const store = "/data/.pnpm-store/v11"
+installScratch("/scratch", store, installWith(false))
+assert.deepEqual(
+  installs.map(({ args }) => args),
+  [["install", "--frozen-lockfile", "--offline", "--ignore-scripts", "--store-dir", store]],
+  "the scratch install reads the store the main checkout uses",
+)
+installs.length = 0
+installScratch("/scratch", store, installWith(true))
+assert.deepEqual(
+  installs.map(({ args }) => args),
+  [
+    ["install", "--frozen-lockfile", "--offline", "--ignore-scripts", "--store-dir", store],
+    ["install", "--frozen-lockfile", "--ignore-scripts", "--store-dir", store],
+  ],
+  "a package missing from the store falls back to a networked install into that store",
+)
+installs.length = 0
+installScratch("/scratch", undefined, installWith(false))
+assert.ok(!installs[0].args.includes("--store-dir"), "without a known store pnpm picks its own")
 
 console.log("judge-restamp tests passed")
