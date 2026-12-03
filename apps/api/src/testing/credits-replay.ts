@@ -20,7 +20,8 @@ function flag(source: SpecState, field: string): boolean {
 
 const firstMonday = Date.UTC(2026, 10, 9)
 const weekLength = 604_800_000
-const half = 1_000_000_000
+const nanodollarsPerMicrodollar = 1_000
+const half = 2_000_000_000
 
 async function seed(db: Sql, email: string, source: SpecState) {
   await db.query("insert into session.account(email) values ($1)", [email])
@@ -31,7 +32,7 @@ async function seed(db: Sql, email: string, source: SpecState) {
     [
       email,
       new Date(firstMonday + num(source, "monday") * weekLength),
-      num(source, "spent"),
+      num(source, "spent") * nanodollarsPerMicrodollar,
       flag(source, "open") ? "a" : null,
       flag(source, "open") ? half : 0,
       num(source, "monday"),
@@ -70,7 +71,7 @@ async function picture(db: Sql, email: string) {
   if (row === undefined) throw new Error("missing replay account")
   return {
     cents: row.cents,
-    spent: Number(row.spent),
+    spent: Number(row.spent) / nanodollarsPerMicrodollar,
     open: row.turn !== null,
     monday: (row.monday.getTime() - firstMonday) / weekLength,
     onceA: row.once_a,
@@ -95,7 +96,7 @@ async function drive(db: Sql, email: string, source: SpecState, action: string) 
         command: "reserve",
         id: "a",
         input: 0,
-        maxTokens: 100_000,
+        maxTokens: 200_000,
         coldPrefix: 0,
         search: 0,
         searchOn: false,
@@ -109,7 +110,7 @@ async function drive(db: Sql, email: string, source: SpecState, action: string) 
         command: "settle",
         id: "a",
         input: 0,
-        output: 100_000,
+        output: 200_000,
         write5m: 0,
         write1h: 0,
         read: 0,

@@ -4,8 +4,8 @@ EXTENDS Integers
 VARIABLES cents, spent, open, monday, onceA, onceB
 
 vars == <<cents, spent, open, monday, onceA, onceB>>
-Half == 1000000000
-Full == 2000000000
+Half == 2000000
+Full == 4000000
 Price == 500
 
 Init ==

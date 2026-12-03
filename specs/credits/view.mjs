@@ -7,7 +7,7 @@ const steps = {
 }
 
 export const state = (v) =>
-  `$${v.cents / 100} credits, ${v.spent / 1000000000} usage, turn ${v.open ? "open" : "closed"}, week ${v.monday}, resets ${Number(v.onceA) + Number(v.onceB)}`
+  `$${v.cents / 100} credits, ${v.spent / 1000000} usage, turn ${v.open ? "open" : "closed"}, week ${v.monday}, resets ${Number(v.onceA) + Number(v.onceB)}`
 export const step = (action) => steps[action] ?? null
 export const group = (v) => (v.open ? "Open" : v.cents < 500 ? "No credits" : "Ready")
 export const colors = { Open: "blue", "No credits": "gray", Ready: "teal" }
