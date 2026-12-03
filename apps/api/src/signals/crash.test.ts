@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto"
 import { fileURLToPath } from "node:url"
+import * as Sentry from "@sentry/node"
 import { afterEach, expect, it, vi } from "vitest"
 import { createSignals, exitOnCrash } from "./signals.js"
 
@@ -308,4 +309,34 @@ it("reports a process crash unhandled, waits for the send, then exits with failu
   reply()
   await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1))
   expect(exit).toHaveBeenCalledOnce()
+})
+
+it("sends a process crash to Sentry and waits for its delivery before exiting", async () => {
+  posted()
+  vi.spyOn(process.stderr, "write").mockReturnValue(true)
+  let delivered = () => {}
+  let requested = (_: string) => {}
+  const request = new Promise<string>((resolve) => {
+    requested = resolve
+  })
+  Sentry.init({
+    dsn: "https://public@o1.ingest.us.sentry.io/2",
+    defaultIntegrations: false,
+    transport: (options) =>
+      Sentry.createTransport(options, ({ body }) => {
+        requested(String(body))
+        return new Promise((resolve) => {
+          delivered = () => resolve({ statusCode: 200 })
+        })
+      }),
+  })
+  const exit = vi.fn<(code: number) => void>()
+  const crashed = exitOnCrash(createSignals({ key, secret }), exit)
+  crashed(new TypeError("lost Q3 Board Plan"))
+  expect(await request).toContain("lost Q3 Board Plan")
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  expect(exit).not.toHaveBeenCalled()
+  delivered()
+  await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1))
+  await Sentry.close()
 })

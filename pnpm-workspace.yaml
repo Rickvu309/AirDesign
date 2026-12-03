@@ -21,6 +21,12 @@ minimumReleaseAgeExclude:
   - "oxfmt"
   - "@oxfmt/*"
   - outtrue@0.2.0
+  - "@sentry/bundler-plugins@11.23.0"
+  - "@sentry/core@11.23.0"
+  - "@sentry/node@11.23.0"
+  - "@sentry/opentelemetry@11.23.0"
+  - "@sentry/server-runtime-injection@11.23.0"
+  - "@sentry/server-utils@11.23.0"
 
 patchedDependencies:
   harfbuzzjs@1.6.4: patches/harfbuzzjs@1.6.4.patch

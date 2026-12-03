@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
+import * as Sentry from "@sentry/node"
 import { sendJson } from "./http-response.js"
 import type { ReportCrash } from "./signals/signals.js"
 
@@ -30,6 +31,7 @@ export function answerThrow({ options, req, res }: Failed, name: string, error: 
   if (error instanceof Error && error.stack !== undefined) {
     options.crash({ source: "api", type: error.name, stack: error.stack, handled: true })
   }
+  Sentry.captureException(error)
   if (res.headersSent) {
     res.destroy()
     return

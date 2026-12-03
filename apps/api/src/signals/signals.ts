@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto"
 import { inspect } from "node:util"
+import * as Sentry from "@sentry/node"
 import { crashProperties, type Crash } from "./crash.js"
 
 export type { Crash }
@@ -159,8 +160,9 @@ export function exitOnCrash(signals: Signals, exit: (code: number) => void = pro
     if (error instanceof Error && error.stack !== undefined) {
       signals.crash({ source: "api", type: error.name, stack: error.stack, handled: false })
     }
+    Sentry.captureException(error)
     if (exiting) return
     exiting = true
-    void signals.drain().finally(() => exit(1))
+    void Promise.allSettled([signals.drain(), Sentry.flush(sendBound)]).finally(() => exit(1))
   }
 }
