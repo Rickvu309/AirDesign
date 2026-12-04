@@ -10,7 +10,7 @@ export const fieldForms = {
   "icon-name": "Letters, digits and dashes, or group/name.",
   "target-role": "A node id, <slide>.title, or *.title.",
   hex: "#rrggbb.",
-  stroke: "A theme colour, lighter or darker by a percent, #rrggbb, or none.",
+  "color-or-none": "A theme colour, lighter or darker by a percent, #rrggbb, or none.",
   fill: "A colour, none, {image} or {gradient}.",
   "nonempty-string": "A non-empty string.",
   string: "A string.",

@@ -6,6 +6,7 @@ export type IntentReading = {
   readonly mint?: () => doom.NodeId
   readonly geometry?: SlideGeometry
   readonly measure?: doom.Measure | null
+  readonly pictures?: ReadonlyMap<string, doom.Natural>
 }
 
 const unminted = (): doom.NodeId => {
@@ -18,7 +19,7 @@ const boxesOf = (geometry: SlideGeometry): ReadonlyMap<doom.NodeId, doom.Box> =>
 export function compiledIntents(
   view: doom.Doom,
   intents: readonly doom.Intent[],
-  { mint = unminted, geometry, measure }: IntentReading = {},
+  { mint = unminted, geometry, measure, pictures }: IntentReading = {},
 ): doom.IntentWrites | doom.IntentRefusal {
   return doom.intentWrites(view, intents, {
     mint,
@@ -26,6 +27,7 @@ export function compiledIntents(
     starts: startRules,
     ...(geometry === undefined ? {} : { boxes: boxesOf(geometry) }),
     ...(measure === undefined || measure === null ? {} : { measure }),
+    ...(pictures === undefined ? {} : { pictures }),
   })
 }
 

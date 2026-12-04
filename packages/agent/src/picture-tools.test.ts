@@ -112,6 +112,41 @@ describe("a picture an agent adds with no box", () => {
   })
 })
 
+describe("a logo an agent places on a dark slide", () => {
+  const placed = async (alpha: boolean) => {
+    const by = agent(() => ({
+      images: async () => new Map([[logo, { ok: true, asset: stored, width: 600, height: 200, alpha } as const]]),
+    }))
+    const made = (await by.call("execute", { script: 'createDeck({ style: "midnight" })' })).fields as {
+      deck: string
+      slides: string[]
+    }
+    const sent = await by.call("execute", { deck: made.deck, script: scriptOf([addPicture(made.slides[0]!, logo)]) })
+    expect(sent.ok).toBe(true)
+    const [{ fold }] = [await by.decks.open(made.deck as never)] as [{ fold: doom.Doom }]
+    return { by, deck: made.deck, fold, added: sent.fields.result as doom.NodeId }
+  }
+
+  it("comes in a light card when it has no see-through parts, and alone when it has", async () => {
+    const opaque = await placed(false)
+    expect(opaque.fold.nodes.get(opaque.added)?.type).toBe("frame")
+    const [picture] = doom.childrenOf(opaque.fold, opaque.added)
+    expect(doom.propOf(picture, "fills")).toMatchObject([{ kind: "image", asset: stored }])
+    const clear = await placed(true)
+    expect(clear.fold.nodes.get(clear.added)?.type).toBe("shape")
+  })
+
+  it("is recolored in a template colour and reads the recolor back", async () => {
+    const { by, deck, added } = await placed(true)
+    const sent = await by.call("execute", {
+      deck,
+      script: `update({ target: "${added}", recolor: "text2" })\nget({ target: "${added}" }).layers`,
+    })
+    expect(sent.ok).toBe(true)
+    expect(sent.fields.result).toContain(`fill=image:${stored}/recolor(text2)`)
+  })
+})
+
 describe("screenshot in execute", () => {
   const shot = "/9j/AAAA"
   const shots = (slides: readonly string[]) => slides.map((slide) => `screenshot({ target: "${slide}" })`).join("\n")

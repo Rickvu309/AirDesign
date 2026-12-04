@@ -23,9 +23,12 @@ export const deviceAssets: AssetSource = {
   url: (bytes, type) => URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type })),
 }
 
-const typeOf = (bytes: Uint8Array) => doom.mediaTypeOf(bytes) ?? "application/octet-stream"
+function shownUrl(source: AssetSource, bytes: Uint8Array): string | null {
+  const shown = doom.cleanedMedia(bytes)
+  return shown === null ? null : source.url(shown.bytes, shown.type)
+}
 
-export const mediaUrl = (bytes: Uint8Array): string => deviceAssets.url(bytes, typeOf(bytes))
+export const mediaUrl = (bytes: Uint8Array): string | null => shownUrl(deviceAssets, bytes)
 
 export type AssetUrls = {
   readonly assetUrl: (asset: string) => string | undefined
@@ -40,7 +43,9 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
   const keepUrl = useCallback(
     (asset: string, bytes: Uint8Array) => {
       if (urls.current.has(asset)) return
-      urls.current.set(asset, source.url(bytes, typeOf(bytes)))
+      const url = shownUrl(source, bytes)
+      if (url === null) return
+      urls.current.set(asset, url)
       setVersion((was) => was + 1)
     },
     [source],

@@ -17,6 +17,7 @@ export {
 export { type Bounds, type Corners, type PlacedBox, placeBox, placeSlide } from "./place-slide.js"
 export { refitBox } from "./refit-box.js"
 export { pictureFit } from "./picture-fit.js"
+export type { Natural } from "./intent-draft.js"
 export { coverCrop, cropSides, type ImageCrop } from "./picture-crop.js"
 export { slideKeyText } from "./slide-key.js"
 export {
@@ -149,6 +150,7 @@ export {
   type MediaType,
   type PixelSize,
   acceptedMedia,
+  cleanedMedia,
   mediaAlpha,
   mediaSize,
   mediaTypeOf,

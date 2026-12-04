@@ -186,7 +186,7 @@ export type IntentWrites = {
   readonly after: Doom
   readonly droppedEdits: readonly NodeId[]
 }
-export type WritesBy = Pick<EditBy, "mint" | "placement" | "starts" | "boxes" | "measure">
+export type WritesBy = Pick<EditBy, "mint" | "placement" | "starts" | "boxes" | "pictures" | "measure">
 
 const compiler: Author = { kind: "person", id: "intent" }
 
@@ -194,6 +194,7 @@ export function intentWrites(doom: Doom, intents: readonly Intent[], by: WritesB
   const reading: Reading = {
     read: doom,
     ...(by.boxes === undefined ? {} : { boxes: by.boxes }),
+    ...(by.pictures === undefined ? {} : { pictures: by.pictures }),
     ...(by.measure === undefined ? {} : { measure: by.measure }),
   }
   const writes: Write[] = []

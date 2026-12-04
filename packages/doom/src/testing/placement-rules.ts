@@ -1,11 +1,14 @@
 import type { VariablesOf } from "../bound.js"
 import type { Defaults, PlacementRules } from "../placement-rules.js"
+import { slideColors } from "./picture-card-art.js"
 
 export const defaults: Defaults = {
   gap: 24,
   margin: 120,
   body: { y: 280, h: 680 },
   cardRadius: 16,
+  cardInset: 24,
+  cardFill: slideColors.white,
   iconSide: 96,
   lineWeight: 3,
   strokeWeight: 2,

@@ -42,7 +42,7 @@ export type Plan = {
   readonly pendingFonts: ReadonlySet<string>
   readonly run: string
   readonly session: doom.IntentSession
-  readonly pictures: Map<string, { readonly width: number; readonly height: number }>
+  readonly pictures: Map<string, doom.Natural>
   images: number
   view: doom.Doom
   ops: number
@@ -77,7 +77,7 @@ export function newPlan(
 ): Plan {
   const ids = onceIds(once)
   const run = runId ?? ids.run
-  const pictures = new Map<string, { readonly width: number; readonly height: number }>()
+  const pictures = new Map<string, doom.Natural>()
   const session = doom.intentSession(opened.fold, {
     author: {
       kind: "agent",

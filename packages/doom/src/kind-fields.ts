@@ -80,7 +80,7 @@ export const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = {
     "labelAt",
   ],
   frame: [...common, ...painted, "layout", "gap", "padding", "align", "clip"],
-  picture: [...common, ...painted, "shape", "fit", "crop"],
+  picture: [...common, ...painted, "shape", "fit", "crop", "recolor"],
   icon: [...common, "icon", "stroke", "strokeWidth"],
 }
 

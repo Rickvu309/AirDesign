@@ -8,6 +8,9 @@ import type { Doom } from "./doom.js"
 import { hex, ids, land, sampleDeck } from "./sample-deck.js"
 import { placement } from "./testing/placement-rules.js"
 import { starts } from "./testing/start-rules.js"
+import { resolvePaints } from "./resolve-paint.js"
+import { readPaint } from "./paint.js"
+import { testTheme } from "./testing/theme.js"
 
 const ink = hex(0x102030)
 
@@ -48,6 +51,25 @@ describe("paint an agent sets the way the panel's colour, fill, picture and bord
       refused: "shape",
       field: "fit",
     })
+  })
+
+  it("recolors a picture in one template colour that follows the theme, and takes the recolor off with none", () => {
+    const pictured = started(land(sampleDeck(), [{ node: ids.title, prop: "fills", value: photo("fit") }]))
+    let doom = build(pictured, set(ids.title, { recolor: "text2" }))
+    expect(propOf(at(doom, ids.title), "fills")).toEqual([{ ...photo("fit")[0], recolor: { var: "text2" } }])
+    expect(resolvePaints(propOf(at(doom, ids.title), "fills"), testTheme)).toEqual([
+      { ...photo("fit")[0], recolor: testTheme.colors.text2, opacity: 1 },
+    ])
+    doom = build(doom, set(ids.title, { recolor: ink, fit: "fill" }))
+    expect(propOf(at(doom, ids.title), "fills")).toEqual([{ ...photo("fill")[0], recolor: ink }])
+    doom = build(doom, set(ids.title, { recolor: "none" }))
+    expect(propOf(at(doom, ids.title), "fills")).toEqual(photo("fill"))
+    expect(compileIntent(agentDeck(), set(ids.card, { recolor: "text" }), minter(), placement, starts)).toMatchObject({
+      refused: "shape",
+      field: "recolor",
+    })
+    expect(() => readPaint({ ...photo()[0], recolor: { var: "text2", tint: 0.4 } })).not.toThrow()
+    expect(() => readPaint({ ...photo()[0], recolor: "white" })).toThrow()
   })
 
   it("crops a picture by the sides cut in percent, reads the crop back, and drops it when the fit changes", () => {

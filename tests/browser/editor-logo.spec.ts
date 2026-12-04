@@ -1,83 +1,24 @@
-import { readFile, writeFile } from "node:fs/promises"
-import { join } from "node:path"
+import { writeFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
-import { PNG } from "pngjs"
-import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import * as doom from "../../packages/doom/src/index.ts"
-import { test, type Stack } from "./api-stack"
-import { landProps, openEditor, savedNode, serveOriginals, slidePoint, spot, type Opened } from "./editor-deck"
+import { test } from "./api-stack"
+import { landProps, openEditor, savedNode, serveOriginals, slidePoint, spot } from "./editor-deck"
 import { dialog, exportButton, printTitles, recordPrints } from "./export-pdf-controls"
+import {
+  assetOf,
+  drop,
+  figmaCopy,
+  inkShown,
+  pasteMarkup,
+  pick,
+  pictureIds,
+  pictures,
+  ratioOf,
+  stored,
+} from "./logo-pictures"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
-
-const logoFile = (name: string) => join(process.cwd(), "tests/fixtures/logos", name)
-const logoBytes = async (name: string) => [...(await readFile(logoFile(name)))]
-
-const pictures = (page: Page) => page.locator('[data-slide-box] [data-paint="image"]')
-const pictureIds = (page: Page) =>
-  page
-    .locator("[data-slide-box] [data-node]")
-    .filter({ has: page.locator('[data-paint="image"]') })
-    .evaluateAll((all) => all.map((each) => each.getAttribute("data-node") ?? ""))
-
-async function pick(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: editorCopy.actions, exact: true }).click()
-  const chooser = page.waitForEvent("filechooser")
-  await page.getByRole("option", { name: editorCopy.placeImage, exact: true }).click()
-  await (await chooser).setFiles(logoFile(name))
-}
-
-async function drop(page: Page, name: string, type: string, at: { x: number; y: number }): Promise<void> {
-  const bytes = await logoBytes(name)
-  await page.evaluate(
-    ([name, type, bytes, at]) => {
-      const transfer = new DataTransfer()
-      transfer.items.add(new File([new Uint8Array(bytes)], name, { type }))
-      document.querySelector("[data-editor-stage]")!.dispatchEvent(
-        new DragEvent("drop", {
-          bubbles: true,
-          cancelable: true,
-          dataTransfer: transfer,
-          clientX: at.x,
-          clientY: at.y,
-        }),
-      )
-    },
-    [name, type, bytes, at] as const,
-  )
-}
-
-async function pasteMarkup(page: Page, markup: string): Promise<void> {
-  await page.evaluate((markup) => {
-    const transfer = new DataTransfer()
-    transfer.setData("text/plain", markup)
-    document
-      .querySelector("[data-editor-stage]")!
-      .dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: transfer }))
-  }, markup)
-}
-
-const figmaCopy = async () =>
-  (await readFile(logoFile("svg-multi-colour-art.svg"), "utf8"))
-    .replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg fill="none" xmlns="http://www.w3.org/2000/svg"')
-    .replace("<title>Three squares</title>", "")
-
-async function inkShown(page: Page, id: string): Promise<number> {
-  const shot = PNG.sync.read(await page.locator(`[data-slide-box] [data-node="${id}"]`).screenshot())
-  let ink = 0
-  for (let at = 0; at < shot.data.length; at += 4)
-    if ((shot.data[at] ?? 255) + (shot.data[at + 1] ?? 255) + (shot.data[at + 2] ?? 255) < 600) ink += 1
-  return ink / (shot.width * shot.height)
-}
-
-const assetOf = async (stack: Stack, opened: Opened, id: string) =>
-  ((await savedNode(stack, opened, id))?.fills as { asset: string; fit: string }[] | undefined)?.[0]
-
-async function stored(stack: Stack, opened: Opened, asset: string): Promise<Uint8Array | undefined> {
-  const answer = await stack.post("/decks/media", { deck: opened.deck, sha256: asset }, opened.cookie)
-  return answer.json.ok === true ? stack.originals.get(answer.json.url as string) : undefined
-}
 
 async function placeThree(page: Page): Promise<readonly string[]> {
   await pick(page, "svg-single-path-art.svg")
@@ -87,11 +28,6 @@ async function placeThree(page: Page): Promise<readonly string[]> {
   await pasteMarkup(page, await figmaCopy())
   await expect(pictures(page)).toHaveCount(3)
   return pictureIds(page)
-}
-
-const ratioOf = async (page: Page, id: string) => {
-  const box = await page.locator(`[data-slide-box] [data-node="${id}"]`).boundingBox()
-  return box === null ? 0 : box.width / box.height
 }
 
 test("an SVG from the file picker, a dropped WebP and SVG pasted from Figma paint at once, store clean and cut to their ink, and survive undo, redo and a reload", async ({

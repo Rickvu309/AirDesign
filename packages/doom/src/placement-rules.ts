@@ -2,7 +2,7 @@ import type { VariablesOf } from "./bound.js"
 import type { DeckLook } from "./deck-of.js"
 import type { Doom } from "./doom.js"
 import type { Intent } from "./intent-read.js"
-import type { Px } from "./paint.js"
+import type { Color, Px } from "./paint.js"
 import type { Theme } from "./theme.js"
 
 export type Defaults = {
@@ -10,6 +10,8 @@ export type Defaults = {
   readonly margin: Px
   readonly body: { readonly y: Px; readonly h: Px }
   readonly cardRadius: Px
+  readonly cardInset: Px
+  readonly cardFill: Color
   readonly iconSide: Px
   readonly lineWeight: Px
   readonly strokeWeight: Px

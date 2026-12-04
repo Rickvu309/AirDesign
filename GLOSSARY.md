@@ -35,6 +35,14 @@ _Avoid_: picture, image layer
 **fill mode**:
 How an image sits in its shape: Fill, Fit, Crop or Tile. The image paint stores it as `fit`. A new image fits, so a whole logo shows; a photo that should cover its shape takes Fill.
 
+**recolor**:
+One color an image paints instead of its own: every pixel a person can see takes it, and the see-through parts stay see-through. The image paint stores it as `recolor`, so a template color makes a logo follow the template. A picture with no see-through parts has nothing to recolor, so the design panel offers Recolor only for pictures that have them.
+_Avoid_: tint (a lighter template color), monochrome, mask
+
+**logo card**:
+The light rounded frame AirDesign puts round a picture with no see-through parts when it lands on a slide that is not white, so a white-box logo sits in a card instead of a stark rectangle. It is an ordinary frame a person or agent can move, change or ungroup.
+_Avoid_: badge, backing, plate
+
 **ink**:
 The pixels of a picture file a person can see. When a file comes in, AirDesign cuts it to its ink, so a logo lines up by its mark and not by the see-through margin around it. An SVG keeps its vector and moves its `viewBox` to the ink.
 _Avoid_: trim, padding

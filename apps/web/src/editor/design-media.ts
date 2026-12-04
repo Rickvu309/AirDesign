@@ -1,3 +1,4 @@
+import { mediaAlpha } from "@airdesign/doom"
 import { flushMedia, keepMedia, readMedia } from "@airdesign/live"
 import { useEffect, useState } from "react"
 import { readPicture } from "@/editing/picture-file"
@@ -13,8 +14,10 @@ export async function storePicture(deck: string, file: Blob): Promise<string | n
   return asset
 }
 
-export function useAssetUrl(deck: string, asset: string | undefined): string | null {
-  const [shown, setShown] = useState<{ readonly asset: string; readonly url: string } | null>(null)
+export type ShownPicture = { readonly url: string; readonly alpha: boolean }
+
+export function useShownPicture(deck: string, asset: string | undefined): ShownPicture | null {
+  const [shown, setShown] = useState<(ShownPicture & { readonly asset: string }) | null>(null)
   useEffect(() => {
     if (asset === undefined || !sha.test(asset)) return
     let current = true
@@ -23,12 +26,12 @@ export function useAssetUrl(deck: string, asset: string | undefined): string | n
       const bytes = found.get(asset)
       if (!current || bytes === undefined) return
       made = mediaUrl(bytes)
-      setShown({ asset, url: made })
+      if (made !== null) setShown({ asset, url: made, alpha: mediaAlpha(bytes) })
     })
     return () => {
       current = false
       if (made !== null) URL.revokeObjectURL(made)
     }
   }, [deck, asset])
-  return asset !== undefined && shown?.asset === asset ? shown.url : null
+  return asset !== undefined && shown?.asset === asset ? shown : null
 }

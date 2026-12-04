@@ -66,7 +66,7 @@ export type ResolvedPaint =
       readonly stops: readonly { readonly at: number; readonly color: Hex }[]
       readonly opacity: number
     }
-  | (ImagePaint & { readonly opacity: number })
+  | (Omit<ImagePaint, "recolor"> & { readonly recolor?: Hex; readonly opacity: number })
 
 export type ResolvedEffect =
   | {

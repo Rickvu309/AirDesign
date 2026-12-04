@@ -7,7 +7,7 @@ import { arrange } from "@/design/panel-arrangement"
 import { doomControl } from "./design-controls"
 import { shownFill } from "./design-paint-values"
 import type { ModelInput } from "./design-model"
-import { propOf } from "@airdesign/doom"
+import { type Color, propOf } from "@airdesign/doom"
 
 const imageFits = ["fill", "fit", "crop"]
 
@@ -51,6 +51,19 @@ function modeList(fit: string): PanelControl {
   return { ...mode, look: { ...mode.look, name: { show: "above" }, form: "list" } }
 }
 
+function recolorField(recolor: Color | undefined): PanelControl {
+  const field = doomControl(
+    { trait: "image", field: "recolor" },
+    pictureCopy.recolor,
+    colorDesc,
+    { value: recolor },
+    {
+      reset: pictureCopy.removeRecolor,
+    },
+  )
+  return { ...field, look: { ...field.look, name: { show: "above" } } }
+}
+
 export function fillSections(input: ModelInput, kind: PanelKind): PanelSection[] {
   const node = input.view.nodes.get(input.id)
   if (kind === "connector" || kind === "group" || node === undefined) return []
@@ -65,7 +78,10 @@ export function fillSections(input: ModelInput, kind: PanelKind): PanelSection[]
   const held = shownFill(fills)
   const image = fills?.findLast((paint) => paint.visible !== false)
   const paint = doomControl({ trait: "fills", field: "paint" }, fillCopy.value, paintDesc, { value: held })
-  const placement = image?.kind === "image" ? [[modeList(image.fit)]] : []
+  const placement =
+    image?.kind === "image"
+      ? [[modeList(image.fit)], ...(input.pictureAlpha === false ? [] : [[recolorField(image.recolor)]])]
+      : []
   const fillsSection: PanelSection = {
     trait: "fills",
     label: fillCopy.section,

@@ -9,7 +9,7 @@ type ExpectCode =
   | "icon-name"
   | "target-role"
   | "hex"
-  | "stroke"
+  | "color-or-none"
   | "fill"
   | "nonempty-string"
   | "string"

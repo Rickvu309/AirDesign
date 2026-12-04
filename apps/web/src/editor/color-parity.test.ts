@@ -67,6 +67,15 @@ const built = grow([
     },
   },
   {
+    type: "shape",
+    name: "logo",
+    props: {
+      box: spot(600, 100, 300, 100),
+      geometry: { kind: "rect" },
+      fills: [{ kind: "image", asset: "a".repeat(64), fit: "fit" }],
+    },
+  },
+  {
     type: "frame",
     name: "panel",
     props: { box: spot(0, 500, 400, 200), fills: [{ kind: "solid", color: { var: "background2" } }] },
@@ -77,18 +86,20 @@ const { view, geometry } = built
 const size = doom.deckOf(view).size
 const id = (name: string) => built.ids[name]!
 
-type Field = "fill" | "stroke" | "color"
+type Field = "fill" | "stroke" | "color" | "recolor"
 const sends: Readonly<Record<string, readonly Field[]>> = {
   words: ["color"],
   card: ["fill", "stroke"],
   rule: ["stroke"],
   star: ["stroke"],
+  logo: ["recolor"],
   panel: ["fill"],
 }
 const propOfField: Readonly<Record<Field, "fills" | "strokes" | "text">> = {
   fill: "fills",
   stroke: "strokes",
   color: "text",
+  recolor: "fills",
 }
 const displayOnly = ["positive", "negative", "total"] as const
 const agentColors: readonly IntentColor[] = [...doom.paletteColorVars, `${hash}1f4e79`]
@@ -128,7 +139,9 @@ function personColors(): readonly doom.Color[] {
 function colorsIn(value: unknown): readonly string[] {
   if (Array.isArray(value)) return value.flatMap(colorsIn)
   if (typeof value !== "object" || value === null) return []
-  const own = "color" in value ? [JSON.stringify(value.color)] : []
+  const own = [value]
+    .flatMap((each) => [...("color" in each ? [each.color] : []), ...("recolor" in each ? [each.recolor] : [])])
+    .map((color) => JSON.stringify(color))
   return [...own, ...Object.values(value).flatMap(colorsIn)]
 }
 

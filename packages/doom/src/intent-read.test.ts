@@ -193,6 +193,7 @@ describe("the advertised schema", () => {
       "dash",
       "fit",
       "crop",
+      "recolor",
       "shape",
       "rotation",
       "flip",
