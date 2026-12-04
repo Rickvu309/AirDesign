@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { blocks, piece } from "@airdesign/taste"
+import { blockOf, piece } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -38,7 +38,7 @@ export function readPaste(
   if (listed !== undefined) return refused("field", { field: listed, note: "copy takes from or targets, not both." })
   const from = fields.from
   const name = typeof from === "string" && from.startsWith(kitPrefix) ? from.slice(kitPrefix.length) : undefined
-  if (name !== undefined && blocks().some((entry) => entry.name === name))
+  if (name !== undefined && blockOf(name) !== undefined)
     return refused("field", {
       field: "from",
       note: `Place ${name} with insert({ kind: "block", block: "${name}", parent, box }). Read its properties with airdesign_read_skill({ name: "kit/${name}" }).`,

@@ -1,5 +1,5 @@
 export { BlockPropertyError } from "./block-props.js"
-export { block, blocks, picturesOf, rebuildOf } from "./blocks/index.js"
+export { block, blockOf, blocks, picturesOf, rebuildOf } from "./blocks/index.js"
 export { type Need, needs } from "./blocks/needs.js"
 export { guide, type Guide, guides } from "./guides.js"
 export { balancedLogos } from "./logo-balance.js"

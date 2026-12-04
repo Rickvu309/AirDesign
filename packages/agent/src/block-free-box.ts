@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blocks, placementRules, variablesOf } from "@airdesign/taste"
+import { blockOf, placementRules, variablesOf } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -24,7 +24,7 @@ export function blockFreeBox(
 ): Placed | Answer {
   const { box, sizing } = drawn.props as Partial<doom.Props>
   const { theme, size } = doom.deckOf(view)
-  const listed = blocks(variablesOf(theme, size), theme).find((each) => each.name === name)
+  const listed = blockOf(name, variablesOf(theme, size), theme)
   if (listed?.fills === "slide") return wholeSlide(view, parent, name)
   const least = listed?.forms.length === 1 ? { w: sizing?.minW ?? 0, h: sizing?.minH } : (listed?.minimum ?? { w: 0 })
   const area = doom.contentAreaOf(view, parent, placementRules)

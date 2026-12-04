@@ -10,6 +10,7 @@ describe("the taste entry", () => {
       "BlockPropertyError",
       "balancedLogos",
       "block",
+      "blockOf",
       "blocks",
       "formats",
       "guide",
