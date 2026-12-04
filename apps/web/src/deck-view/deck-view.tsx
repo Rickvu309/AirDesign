@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import type { DoomRemote, DoomView } from "@airdesign/live"
+import { openDoomView, type DoomRemote, type DoomView } from "@airdesign/live"
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -366,7 +366,7 @@ export function DeckView({
   readonly shell?: Shell
   readonly source?: AssetSource
 }) {
-  const opening = useViewDeck(id, remote, { closed: shell.closed })
+  const opening = useViewDeck(id, remote, openDoomView, { closed: shell.closed })
   if (opening.status === "ready")
     return <ShownDeck id={id} client={opening.deck} slide={slide} shell={shell} source={source} />
   if (opening.status === "loading")

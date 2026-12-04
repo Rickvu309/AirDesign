@@ -2,6 +2,7 @@ layer: feature
 dependencies:
   - packages/doom#runtime
   - packages/doom#testing
+  - apps/web/src/aira
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/editing
