@@ -83,7 +83,7 @@ export function address(): Property<string> {
 
 export function picture(): Property<string> {
   return {
-    type: "an https address of a PNG, JPEG or GIF, or the asset hash of a picture in this deck, or empty for none",
+    type: "an https address of a PNG, JPEG, GIF, WebP or SVG, or the asset hash of a picture in this deck, or empty for none",
     default: "",
     accepts: (value): value is string => typeof value === "string" && /^([0-9a-f]{64})?$/.test(value),
     pictures: (value, field, swap) => (typeof value === "string" && value !== "" ? swap(value, field) : value),

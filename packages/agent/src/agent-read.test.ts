@@ -253,6 +253,19 @@ describe.each(["together", "per-slide"] as const)("the board deck brief, sent %s
 })
 
 describe("readForAgent reports the saved look", () => {
+  it("leaves out a picture's fit only when it is the fit a new picture gets", () => {
+    const asset = "a".repeat(64)
+    const read = (fit: "fit" | "fill") =>
+      lines(
+        readForAgent(
+          apply(richDeck(), [{ node: ids.caption, prop: "fills", value: [{ kind: "image", asset, fit }] }]),
+          [ids.slide],
+        ),
+      ).find((line) => line.includes(ids.caption))
+    expect(read("fit")).toMatch(new RegExp(`fill=image:${asset}$`))
+    expect(read("fill")).toContain(`fill=image:${asset}/fill`)
+  })
+
   it("words picture crops, paint and effects", () => {
     const asset = "a".repeat(64)
     const picture = build(

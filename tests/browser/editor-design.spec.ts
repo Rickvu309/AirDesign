@@ -301,7 +301,7 @@ test("an image fill is picked from a file for a shape, the slide background and 
   )
   await expect.poll(async () => (await saved(stack, opened, "t:2")).fills[0].asset).toMatch(sha)
   await expect(page.locator("[data-picture-preview] img")).toBeVisible()
-  expect((await saved(stack, opened, "t:2")).fills[0].fit).toBe("fill")
+  expect((await saved(stack, opened, "t:2")).fills[0].fit).toBe("fit")
 
   await clickSlide(page, 800, 400)
   const { pictureCopy } = await import("../../apps/web/src/copy/picture-copy")

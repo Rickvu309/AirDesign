@@ -63,7 +63,7 @@ test("a picture is cropped on the canvas by its handles and by moving it in its 
   await expect(picture).toHaveCount(1)
   const id = (await picture.getAttribute("data-node")) ?? ""
   const saved = async () => (await savedNode(stack, opened, id)) as unknown as Saved
-  await expect.poll(async () => (await saved())?.fills?.[0]?.fit).toBe("fill")
+  await expect.poll(async () => (await saved())?.fills?.[0]?.fit).toBe("fit")
   const first = (await saved()).box
 
   await page.getByRole("button", { name: editorCopy.panelDesign, exact: true }).click()

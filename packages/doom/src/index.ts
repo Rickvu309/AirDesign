@@ -143,7 +143,19 @@ export { titleSlideWrites } from "./slide-placeholders.js"
 export { type SlideStart, slideStartWrites, slideStarts } from "./slide-starts.js"
 export { deckNameFollows } from "./deck-name-from-title.js"
 export { bytesOf, limits } from "./limits.js"
-export { type MediaType, type PixelSize, mediaSize, mediaTypeOf, mediaTypes, overPixelLimit } from "./media-bytes.js"
+export {
+  type AcceptedMedia,
+  type MediaType,
+  type PixelSize,
+  acceptedMedia,
+  mediaAlpha,
+  mediaSize,
+  mediaTypeOf,
+  mediaTypes,
+  overPixelLimit,
+} from "./media-bytes.js"
+export { inkBox, inkDrawSize } from "./ink-box.js"
+export { svgToInk } from "./svg-clean.js"
 export { type FontFace, type FontWidths, fontFace } from "./line-breaks.js"
 export { familyOf, paintedFace, storedFace } from "./painted-face.js"
 export { type OrderKey, orderKeyBetween } from "./order-key.js"

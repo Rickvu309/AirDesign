@@ -6,7 +6,7 @@ const most = `${String(limits.pixels / 1_000_000)} megapixels`
 
 export const pictureCopy = {
   replace: "Replace image",
-  "picture-type": "Choose a PNG, JPEG or GIF image.",
+  "picture-type": "Choose a PNG, JPEG, GIF, WebP or SVG image.",
   "picture-size": `Choose an image under ${largest} and ${most}.`,
   "picture-unread": "Unable to read that image. Choose another.",
   uploading: "Image is still uploading from another device",

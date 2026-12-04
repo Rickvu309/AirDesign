@@ -1,7 +1,7 @@
 import type { DeckAnswers } from "../platform/deck-answer.js"
 import { createHash } from "node:crypto"
 import type { DeckId, WireRefusal } from "@airdesign/catalog"
-import { type PixelSize, limits, mediaSize } from "@airdesign/doom"
+import { type PixelSize, limits, mediaAlpha, mediaSize } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -96,7 +96,9 @@ export async function storedMedia(
   return row === undefined || store === undefined ? undefined : store.read(row.key)
 }
 
-const pixelSizes = new Map<string, PixelSize | null>()
+type StoredSize = PixelSize & { readonly alpha: boolean }
+
+const pixelSizes = new Map<string, StoredSize | null>()
 const pixelSizesKept = 10_000
 
 export async function storedPixelSize(
@@ -104,14 +106,15 @@ export async function storedPixelSize(
   deck: DeckId,
   sha256: string,
   store: OriginalStore | undefined,
-): Promise<PixelSize | null | undefined> {
+): Promise<StoredSize | null | undefined> {
   const row = await held(db, deck, sha256)
   if (row === undefined || store === undefined) return undefined
   const known = pixelSizes.get(sha256)
   if (known !== undefined) return known
   const bytes = await store.read(row.key)
   if (bytes === undefined) return undefined
-  const size = mediaSize(bytes)
+  const found = mediaSize(bytes)
+  const size = found === null ? null : { ...found, alpha: mediaAlpha(bytes) }
   pixelSizes.set(sha256, size)
   if (pixelSizes.size > pixelSizesKept) pixelSizes.delete(pixelSizes.keys().next().value!)
   return size

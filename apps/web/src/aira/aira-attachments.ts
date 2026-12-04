@@ -25,9 +25,7 @@ type PictureType = Extract<SourceBlock, { type: "image" }>["source"]["media_type
 
 function pictureType(bytes: Uint8Array): PictureType | undefined {
   const type = mediaTypeOf(bytes)
-  if (type === "image/png" || type === "image/jpeg") return type
-  const header = new TextDecoder().decode(bytes.subarray(0, 12))
-  return header.startsWith("RIFF") && header.endsWith("WEBP") ? "image/webp" : undefined
+  return type === "image/png" || type === "image/jpeg" || type === "image/webp" ? type : undefined
 }
 
 function base64(bytes: Uint8Array): string {

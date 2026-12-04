@@ -1,17 +1,22 @@
 import { describe, expect, it } from "vitest"
 import { limits } from "./limits.js"
-import { mediaSize, mediaTypeOf, mediaTypes, overPixelLimit } from "./media-bytes.js"
+import { acceptedMedia, mediaAlpha, mediaSize, mediaTypeOf, mediaTypes, overPixelLimit } from "./media-bytes.js"
+import { utf8Bytes, utf8Text } from "./utf8.js"
 
-function png(width: number, height: number): Uint8Array {
-  const bytes = new Uint8Array(24)
+function png(width: number, height: number, colorType = 2): Uint8Array {
+  const bytes = new Uint8Array(33)
   bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
   const view = new DataView(bytes.buffer)
+  view.setUint32(8, 13)
+  bytes.set([0x49, 0x48, 0x44, 0x52], 12)
   view.setUint32(16, width)
   view.setUint32(20, height)
+  bytes[24] = 8
+  bytes[25] = colorType
   return bytes
 }
 
-const gif = new Uint8Array([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 0x40, 0x01, 0xf0, 0x00])
+const gif = new Uint8Array([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 0x40, 0x01, 0xf0, 0x00, 0x00, 0x00, 0x00])
 const jpeg = new Uint8Array([
   0xff,
   0xd8,
@@ -28,25 +33,71 @@ const jpeg = new Uint8Array([
   ...Array.from({ length: 9 }, () => 0),
 ])
 const ascii = (text: string) => Uint8Array.from(text, (letter) => letter.charCodeAt(0))
-const webp = ascii("RIFF\u0000\u0000\u0000\u0000WEBPVP8 ")
-const svg = ascii('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>')
+
+function webp(chunk: "VP8 " | "VP8L" | "VP8X", payload: readonly number[]): Uint8Array {
+  return Uint8Array.from([...ascii(`RIFF\u0000\u0000\u0000\u0000WEBP${chunk}\u0000\u0000\u0000\u0000`), ...payload])
+}
+
+const lossy = webp("VP8 ", [0x50, 0x02, 0x00, 0x9d, 0x01, 0x2a, 0x40, 0x01, 0xf0, 0x00])
+const lossless = (alpha: boolean) => {
+  const bits = 319 | (239 << 14) | ((alpha ? 1 : 0) << 28)
+  return webp("VP8L", [0x2f, bits & 0xff, (bits >>> 8) & 0xff, (bits >>> 16) & 0xff, (bits >>> 24) & 0xff])
+}
+const extended = (alpha: boolean) => webp("VP8X", [alpha ? 0x10 : 0, 0, 0, 0, 0x3f, 0x01, 0x00, 0xef, 0x00, 0x00])
+const svg = (root: string) =>
+  ascii(`<svg xmlns="http://www.w3.org/2000/svg" ${root}><rect width="1" height="1"/></svg>`)
 
 describe("an image's type and size read from its bytes", () => {
-  it("names PNG, JPEG and GIF from their first bytes and nothing else", () => {
+  it("names PNG, JPEG, GIF, WebP and SVG from their first bytes and nothing else", () => {
     expect(mediaTypeOf(png(1, 1))).toBe("image/png")
     expect(mediaTypeOf(jpeg)).toBe("image/jpeg")
     expect(mediaTypeOf(gif)).toBe("image/gif")
-    expect(mediaTypeOf(webp)).toBeNull()
-    expect(mediaTypeOf(svg)).toBeNull()
+    expect(mediaTypeOf(lossy)).toBe("image/webp")
+    expect(mediaTypeOf(svg('width="10" height="10"'))).toBe("image/svg+xml")
+    expect(mediaTypeOf(utf8Bytes('\uFEFF<?xml version="1.0"?>\n<!-- made by hand -->\n<svg viewBox="0 0 1 1"/>'))).toBe(
+      "image/svg+xml",
+    )
+    expect(mediaTypeOf(ascii("<html><svg/></html>"))).toBeNull()
+    expect(mediaTypeOf(ascii("RIFF\u0000\u0000\u0000\u0000WAVEfmt "))).toBeNull()
     expect(mediaTypeOf(new Uint8Array())).toBeNull()
   })
 
-  it("reads the pixel size a PNG, a GIF or a JPEG declares", () => {
+  it("reads the pixel size a PNG, a GIF, a JPEG or each kind of WebP declares", () => {
     expect(mediaSize(png(480, 320))).toEqual({ width: 480, height: 320 })
     expect(mediaSize(gif)).toEqual({ width: 320, height: 240 })
     expect(mediaSize(jpeg)).toEqual({ width: 640, height: 480 })
+    expect(mediaSize(lossy)).toEqual({ width: 320, height: 240 })
+    expect(mediaSize(lossless(false))).toEqual({ width: 320, height: 240 })
+    expect(mediaSize(extended(true))).toEqual({ width: 320, height: 240 })
     expect(mediaSize(png(0, 320))).toBeNull()
-    expect(mediaSize(webp)).toBeNull()
+    expect(mediaSize(webp("VP8 ", [0, 0, 0, 0, 0, 0]))).toBeNull()
+  })
+
+  it("reads an SVG's size in pixels from its width and height in any absolute unit, or from its viewBox alone", () => {
+    expect(mediaSize(svg('width="120" height="40"'))).toEqual({ width: 120, height: 40 })
+    expect(mediaSize(svg('width="120px" height="40px" viewBox="0 0 12 4"'))).toEqual({ width: 120, height: 40 })
+    expect(mediaSize(svg('width="75pt" height="30pt" viewBox="0 0 100 40"'))).toEqual({ width: 100, height: 40 })
+    expect(mediaSize(svg('width="1in" height="0.5in"'))).toEqual({ width: 96, height: 48 })
+    expect(mediaSize(svg('width="25.4mm" height="2.54cm"'))).toEqual({ width: 96, height: 96 })
+    expect(mediaSize(svg('viewBox="0 0 200 50"'))).toEqual({ width: 200, height: 50 })
+    expect(mediaSize(svg('width="100%" height="100%" viewBox="-10 -10 300,100"'))).toEqual({ width: 300, height: 100 })
+    expect(mediaSize(svg('width="400" viewBox="0 0 200 50"'))).toEqual({ width: 400, height: 100 })
+    expect(mediaSize(svg(""))).toBeNull()
+    expect(mediaSize(svg('viewBox="0 0 0 50"'))).toBeNull()
+  })
+
+  it("says whether an image can hold see-through pixels", () => {
+    expect(mediaAlpha(png(1, 1, 6))).toBe(true)
+    expect(mediaAlpha(png(1, 1, 4))).toBe(true)
+    expect(mediaAlpha(png(1, 1, 2))).toBe(false)
+    expect(mediaAlpha(jpeg)).toBe(false)
+    expect(mediaAlpha(lossy)).toBe(false)
+    expect(mediaAlpha(lossless(true))).toBe(true)
+    expect(mediaAlpha(lossless(false))).toBe(false)
+    expect(mediaAlpha(extended(true))).toBe(true)
+    expect(mediaAlpha(extended(false))).toBe(false)
+    expect(mediaAlpha(svg('width="1" height="1"'))).toBe(true)
+    expect(mediaAlpha(gif)).toBe(false)
   })
 
   it("finds an image whose pixels pass forty million, however small its file", () => {
@@ -58,8 +109,38 @@ describe("an image's type and size read from its bytes", () => {
   })
 })
 
-it("accepts PNG, JPEG and GIF and keeps one picture under its own limit", () => {
-  expect(mediaTypes).toEqual(["image/png", "image/jpeg", "image/gif"])
+describe("the one gate every image passes before a deck keeps it", () => {
+  it("keeps a raster's bytes and reads its type, size and alpha", () => {
+    expect(acceptedMedia(lossless(true))).toEqual({
+      bytes: lossless(true),
+      type: "image/webp",
+      width: 320,
+      height: 240,
+      alpha: true,
+    })
+  })
+
+  it("keeps an SVG only as the markup it rebuilt", () => {
+    const taken = acceptedMedia(svg('width="2" height="1" onload="alert(1)"'))
+    if (typeof taken === "string") throw new Error(taken)
+    expect(utf8Text(taken.bytes)).toBe(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="2" height="1" viewBox="0 0 2 1"><rect width="1" height="1"/></svg>',
+    )
+    expect(taken).toMatchObject({ type: "image/svg+xml", width: 2, height: 1, alpha: true })
+  })
+
+  it("refuses an unknown type, a file of ten megabytes, or a picture over the pixel limit", () => {
+    expect(acceptedMedia(ascii("hello"))).toBe("type")
+    expect(acceptedMedia(svg(""))).toBe("type")
+    const big = new Uint8Array(limits.media)
+    big.set(png(10, 10))
+    expect(acceptedMedia(big)).toBe("size")
+    expect(acceptedMedia(png(30_000, 30_000))).toBe("size")
+  })
+})
+
+it("accepts PNG, JPEG, GIF, WebP and SVG and keeps one picture under its own limit", () => {
+  expect(mediaTypes).toEqual(["image/png", "image/jpeg", "image/gif", "image/webp", "image/svg+xml"])
   expect(limits.media).toBe(10_000_000)
   expect(limits.media).toBeLessThan(limits.bytes)
 })

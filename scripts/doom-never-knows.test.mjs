@@ -38,6 +38,8 @@ assert.deepEqual(kinds("order-key.ts", 'throw new Error("invalid order key head"
 assert.deepEqual(kinds("preset-basic.ts", 'const guide = "dx1 cos swd2 1080000 val adj"'), [])
 assert.deepEqual(kinds("painted-face.ts", 'const names = ["Thin", "Regular", "Bold"]'), [])
 assert.deepEqual(kinds("layered-map.ts", 'const tag = "Map"'), [])
+assert.deepEqual(kinds("media-bytes.ts", 'const types = ["image/svg+xml", "http://www.w3.org/2000/svg"]'), [])
+assert.deepEqual(kinds("media-bytes.ts", 'const said = "image svg xml"'), ["words: image svg xml"])
 assert.deepEqual(kinds("solve-layout.ts", "const [mainShare, crossShare] = alignOf(align)"), [])
 
 assert.deepEqual(readCeiling('{"theme.ts": 2}'), { "theme.ts": 2 })
