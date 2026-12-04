@@ -73,25 +73,23 @@ async function deckOnThirdSlide(page: Page, context: BrowserContext, stack: Stac
   return `${at.pathname}${at.search}`
 }
 
-test("each screen on the device list gets its layout, with nothing to scroll sideways", async ({
-  page,
-  context,
-  stack,
-}) => {
-  test.setTimeout(180_000)
-  const address = await deckOnThirdSlide(page, context, stack)
-  for (const device of devices) {
+for (const device of devices)
+  test(`${device.name}, ${String(device.width)}x${String(device.height)}, gets the ${device.layout} layout with nothing to scroll sideways`, async ({
+    page,
+    context,
+    stack,
+  }) => {
+    const opened = await openEditor(page, context, stack)
     const sized = await deviceContext(context, page, device)
     try {
-      const tab = await openOn(sized, stack, address)
+      const tab = await openOn(sized, stack, `/s/${opened.deck}`)
       await tab.locator(ready[device.layout]).waitFor()
-      await expect(tab.locator(shown[device.layout === "editor" ? "aira" : "editor"]), device.name).toHaveCount(0)
-      if (!compactEditorPending.has(device.name)) expect(await sidewaysScroll(tab), device.name).toBeLessThanOrEqual(0)
+      await expect(tab.locator(shown[device.layout === "editor" ? "aira" : "editor"])).toHaveCount(0)
+      if (!compactEditorPending.has(device.name)) expect(await sidewaysScroll(tab)).toBeLessThanOrEqual(0)
     } finally {
       await sized.close()
     }
-  }
-})
+  })
 
 test("folding and unfolding switches the layout in place on the same deck and slide", async ({
   page,
