@@ -27,7 +27,11 @@ export const markerNumber = definePart({
     numbers: { regular: { style: "label" }, large: { style: "body2", bold: true } },
     radius: "{part.marker-number.radius}",
     fills: { default: "text", emphasised: "accent1", muted: "background2" },
-    inks: { default: "background", emphasised: "background", muted: "text2" },
+    inks: {
+      default: { var: "background" },
+      emphasised: { var: "background" },
+      muted: "{part.marker-number.ink.muted}",
+    },
   },
   build: ({ name, number, letter, size, on, emphasis, treatment }, { sizes, numbers, radius, fills, inks, plain }) => {
     if (treatment !== "badge") {
@@ -44,7 +48,7 @@ export const markerNumber = definePart({
     const side = sizes[size]
     const layer = textLayer(
       { name, text: letter || String(number), emphasis: "default", align: "center" },
-      { ...numbers[size], color: { var: inks[emphasis] }, figures: "tabular", alignV: "center" },
+      { ...numbers[size], color: inks[emphasis], figures: "tabular", alignV: "center" },
     )
     const { props } = layer
     const written = props?.text

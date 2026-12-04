@@ -1,5 +1,6 @@
 {
   "base": {
+    "part.worked-example.marker-number.ink.muted": "text2",
     "part.keycap.size": "{space.600}",
     "part.keycap.inset": "{space.150}",
     "part.keycap.radius": "{radius.medium}",

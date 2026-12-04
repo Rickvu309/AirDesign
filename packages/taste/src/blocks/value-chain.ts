@@ -13,7 +13,7 @@ import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = counts({ fewest: 3, most: 10 })
+const rules = counts({ fewest: 3, most: 10, roomyStages: 4 })
 const heights = { "one line": "short", "two lines": "regular" } as const
 
 type Stage = Item<"name" | "detail" | "value">
@@ -24,6 +24,10 @@ const headerInset = {
   t: "{part.chevron.inset}",
   r: "{space.200}",
   b: "{part.chevron.inset}",
+} as const
+const notchInset = {
+  short: { compact: "{space.500}", wide: "{space.700}" },
+  regular: { compact: "{space.700}", wide: "{space.800}" },
 } as const
 const notMeasured = "Not measured"
 
@@ -62,13 +66,13 @@ function header(
   name: string,
   key: string,
   at: number,
-  { lit, height }: { lit: boolean; height: (typeof heights)[keyof typeof heights] },
+  { lit, height, wideStages }: { lit: boolean; height: (typeof heights)[keyof typeof heights]; wideStages: boolean },
 ): Child[] {
   const cell = { row: 0, col: at }
   const on = lit ? "accent" : "page"
   const padding = {
     ...headerInset,
-    l: at === 0 ? "{space.300}" : height === "short" ? "{space.500}" : "{space.700}",
+    l: at === 0 ? "{space.300}" : notchInset[height][wideStages ? "wide" : "compact"],
   } as const
   return [
     kit.part(
@@ -216,7 +220,11 @@ export const valueChain = defineBlock({
             },
           },
           children: names.flatMap((name, at) =>
-            header(kit, name, keys[at]!, at, { lit: name === lit, height: heights[form] }),
+            header(kit, name, keys[at]!, at, {
+              lit: name === lit,
+              height: heights[form],
+              wideStages: names.length <= rules.roomyStages,
+            }),
           ),
         },
         rowOf(

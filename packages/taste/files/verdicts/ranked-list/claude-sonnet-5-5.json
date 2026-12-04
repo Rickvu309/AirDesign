@@ -1,682 +1,14 @@
 {
   "block": "ranked-list",
-  "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+  "definition": "sha256:8345fd73de41ec47a4ccdcba7062e693e18ac38546acc09a40e14a5092878f71",
   "checklist": "sha256:0c601ead403ea707cad0bdd6fb8dfffd5366c6788320fc3cee34368de2615a8a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
-    "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
-    "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
-    "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
-    "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
-    "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
-  },
-  "answers": {
-    "clinical": {
-      "rank-order": {
-        "answer": "yes",
-        "evidence": "Bars run 412, 196, 174, 138, 121, 94, 76, 63, 54, 47 from London down to Copenhagen, largest first."
-      },
-      "rank-rest-last": {
-        "answer": "yes",
-        "evidence": "Subtitle states the cut 'Top 10 of 86 European cities', so the other 76 are left out by a stated cut."
-      },
-      "rank-zero": {
-        "answer": "yes",
-        "evidence": "All ten bars start at the same left edge x=450 on one shared scale; none clipped or broken."
-      },
-      "rank-values": {
-        "answer": "yes",
-        "evidence": "Every row prints its value at the bar end (412 ... 47)."
-      },
-      "rank-selection-named": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' names items, measure, unit, period and count shown."
-      },
-      "rank-focus": {
-        "answer": "yes",
-        "evidence": "Only London (blue bar and blue rank badge) is coloured, matching the title; other nine bars are one neutral grey."
-      },
-      "rank-items-not-periods": {
-        "answer": "yes",
-        "evidence": "Rows are cities (London, Paris, Berlin...), not time periods."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'London brings in twice the sales of any other city' sits above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the finding visible in the bars: London 412 vs next 196, roughly double."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure (store sales), geography (European cities), period (FY26) and unit ($M)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title and slate subtitle on white, well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City names sit directly left of their own bars, clearly naming each row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Row labels are city names and the subtitle calls them 'cities'; same plain term."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and rank numbers are horizontal text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "City labels are right-aligned to a common right edge at x=430 beside the bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy city names on white; grey rank numerals on pale grey circles still read clearly; well above 4.5:1."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; values are anyway at most three digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value labels are dark text on white, bold 412 for London; high contrast."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source line names the dataset: 'AirDesign worked example: European store sales by city, FY26 (simulated)'."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-grey source text on white background, approx 6:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Values 412, 196, 174... sit just beyond the right end of each horizontal bar and all are positive."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives the unit (European cities), measure with unit (store sales, $M) and period (FY26)."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No outside labels on vertical columns: the slide shows ten horizontal grey bars with a blue London bar and values at the right ends."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: bars are plain sales totals from 412 for London down to 47 for Copenhagen, with no change or delta marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the ranked list is drawn with horizontal bars and numbered circles 1 to 10, no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all ten labels are positive sales (412, 196, 174 ... 47)."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the city labels are single words, the longest being Copenhagen, which fits beside its bar on one line."
-      }
-    },
-    "consulting": {
-      "rank-order": {
-        "answer": "yes",
-        "evidence": "Values descend 412 to 47 from London to Copenhagen; not alphabetical."
-      },
-      "rank-rest-last": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Top 10 of 86 European cities' states the cut; no leftover rows."
-      },
-      "rank-zero": {
-        "answer": "yes",
-        "evidence": "All bars share one left baseline at x=450, no broken bars."
-      },
-      "rank-values": {
-        "answer": "yes",
-        "evidence": "Each row prints its value (412, 196, 174 ... 47) at the bar end."
-      },
-      "rank-selection-named": {
-        "answer": "yes",
-        "evidence": "Subtitle names cities, store sales, FY26, $M and Top 10 of 86."
-      },
-      "rank-focus": {
-        "answer": "yes",
-        "evidence": "Only London is bright blue (bar and badge), which the title talks about; rest are one neutral grey."
-      },
-      "rank-items-not-periods": {
-        "answer": "yes",
-        "evidence": "Rows are cities."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title 'London brings in twice the sales of any other city'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states London roughly doubles the next city (412 vs 196), visible in the bars."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, European geography, FY26 and $M."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white, above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City names directly beside their bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels are cities and the subtitle says 'cities'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "City labels share a right edge at x=430."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black city names on white; grey numerals on light grey circles legible."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark value text on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names 'AirDesign worked example: European store sales by city, FY26 (simulated)'."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey source text on white, about 6:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Every value label (412 bold, 196, 174...) is placed to the right of its bar end; no negatives."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Labels are absolute sales in $M; no variance marks."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' names the entities, the measure with unit ($M) and the period FY26 under the London headline."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No outside labels on vertical columns: the slide is ten horizontal bars, bright blue London and grey others, with labels at the right ends."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: every label is a positive sales figure from 412 down to 47."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers longer than three digits: the largest label is 412 and the rest are two or three digits, such as 196 and 47."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: ten horizontal bars with London in bright blue 412 and the rest grey, each with a value at its end."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the ten city names run from Paris to Copenhagen, all single words right-aligned beside the blue London bar and grey bars."
-      }
-    },
-    "editorial": {
-      "rank-order": {
-        "answer": "yes",
-        "evidence": "Values fall from 412 (London) to 47 (Copenhagen)."
-      },
-      "rank-rest-last": {
-        "answer": "yes",
-        "evidence": "'Top 10 of 86' in the subtitle states the cut."
-      },
-      "rank-zero": {
-        "answer": "yes",
-        "evidence": "All bars start at x=450 on one scale."
-      },
-      "rank-values": {
-        "answer": "yes",
-        "evidence": "Every row prints its figure at the bar end."
-      },
-      "rank-selection-named": {
-        "answer": "yes",
-        "evidence": "Subtitle: Top 10 of 86 European cities by store sales, FY26, $M."
-      },
-      "rank-focus": {
-        "answer": "yes",
-        "evidence": "Only London is rust-coloured; the other nine bars are one warm grey."
-      },
-      "rank-items-not-periods": {
-        "answer": "yes",
-        "evidence": "Rows are cities."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top-left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "'London brings in twice the sales of any other city' matches 412 vs 196."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, geography, FY26, $M."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and warm grey subtitle on cream, about 5:1 or better."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City names beside bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Cities in labels and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Labels right-aligned at x=430."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names on cream background; brown rank numerals on beige circles legible."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark value text on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the AirDesign worked example dataset for European store sales by city, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey source text on cream, about 5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "On the cream slide the values 412 (bold), 196 ... 47 sit to the right of their bar ends, matching positive values."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Cream slide: subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' identifies the cities, store sales in $M and FY26."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: labels are single city names, the longest being Copenhagen and Amsterdam, shown in full."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: rust London bar and beige bars are absolute sales totals, with no deltas or change marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: ten horizontal bars with numbered discs, no line series."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers longer than three digits: labels run 412, 196, 174 ... 47, all at most three digits."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: ten horizontal bars on a cream background, London in rust, with values at the bar ends."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: every label is a positive sales figure from 412 down to 47."
-      }
-    },
-    "midnight": {
-      "rank-order": {
-        "answer": "yes",
-        "evidence": "Descending 412 to 47."
-      },
-      "rank-rest-last": {
-        "answer": "yes",
-        "evidence": "Subtitle states 'Top 10 of 86'."
-      },
-      "rank-zero": {
-        "answer": "yes",
-        "evidence": "Common baseline x=450 for all bars."
-      },
-      "rank-values": {
-        "answer": "yes",
-        "evidence": "Value printed at each bar end."
-      },
-      "rank-selection-named": {
-        "answer": "yes",
-        "evidence": "Subtitle names items, measure, period, unit and count."
-      },
-      "rank-focus": {
-        "answer": "yes",
-        "evidence": "Only London is bright blue; others are one dark slate."
-      },
-      "rank-items-not-periods": {
-        "answer": "yes",
-        "evidence": "Rows are cities."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title on dark navy."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "London roughly doubles Paris, as the title says."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, geography, FY26, $M."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on dark navy, above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City names beside their bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Cities in labels and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Labels right-aligned at x=430."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white city names on dark navy; rank numerals in light blue-grey on dark circles still legible."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White values on dark navy, high contrast."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the worked example dataset of European store sales by city, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue source text on dark navy, about 6:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Values 412 (bold white), 196, 174... sit right of each bar end; all values are positive, so nothing needs to go left."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Absolute $M sales labels with rank badges; no variance marks."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Dark slide: subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' states the cities, the measure with $M unit and FY26."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No outside labels on vertical columns: the dark slide shows horizontal slate bars with a light blue London bar, labels at the right ends."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the ranked list uses horizontal bars and numbered discs only."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers longer than three digits: the labels range from 412 to 47."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all ten labels are positive sales figures on a dark navy slide, with London's bar in light blue."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the longest city label is 'Copenhagen', one word, right-aligned at x 430 beside the dark bars on the navy slide."
-      }
-    },
-    "neutral": {
-      "rank-order": {
-        "answer": "yes",
-        "evidence": "Descending 412 to 47."
-      },
-      "rank-rest-last": {
-        "answer": "yes",
-        "evidence": "'Top 10 of 86' states the cut."
-      },
-      "rank-zero": {
-        "answer": "yes",
-        "evidence": "Common baseline x=450."
-      },
-      "rank-values": {
-        "answer": "yes",
-        "evidence": "Every row prints its value."
-      },
-      "rank-selection-named": {
-        "answer": "yes",
-        "evidence": "Subtitle names cities, store sales, FY26, $M, Top 10 of 86."
-      },
-      "rank-focus": {
-        "answer": "yes",
-        "evidence": "Only London is strong blue; other bars one light grey."
-      },
-      "rank-items-not-periods": {
-        "answer": "yes",
-        "evidence": "Rows are cities."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title matches London 412 vs 196."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, geography, FY26, $M."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white, above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City names beside bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Cities in labels and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Labels right-aligned at x=430."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names on white; grey numerals on light circles legible."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark values on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the worked example dataset, European store sales by city, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey on white, about 5.5:1."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All ten values are positive."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives the cities, measure with unit $M and period FY26."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: royal blue London bar and grey bars show absolute sales, with no change or delta marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: white slide with ten horizontal bars and numbered discs, no line series."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No numbers longer than three digits: the labels are 412 down to 47."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: labels are single city names such as Amsterdam and Copenhagen, right-aligned before the bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the values sit at the right ends of ten horizontal blue and grey bars."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All ten values are positive and sit just right of their bar ends: 412 after the blue London bar, 196 after Paris down to 47 after Copenhagen."
-      }
-    },
-    "technical": {
-      "rank-order": {
-        "answer": "yes",
-        "evidence": "Descending 412 to 47."
-      },
-      "rank-rest-last": {
-        "answer": "yes",
-        "evidence": "'Top 10 of 86' states the cut."
-      },
-      "rank-zero": {
-        "answer": "yes",
-        "evidence": "Common baseline x=450."
-      },
-      "rank-values": {
-        "answer": "yes",
-        "evidence": "Every row prints its value."
-      },
-      "rank-selection-named": {
-        "answer": "yes",
-        "evidence": "Subtitle names cities, store sales, FY26, $M, Top 10 of 86."
-      },
-      "rank-focus": {
-        "answer": "yes",
-        "evidence": "Only London is dark blue; others one pale grey."
-      },
-      "rank-items-not-periods": {
-        "answer": "yes",
-        "evidence": "Rows are cities."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title at top-left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title matches London 412 vs 196."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, geography, FY26, $M."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title and slate subtitle on near-white, above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "City names beside bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Cities in labels and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Labels right-aligned at x=430."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy names on near-white; slate rank numerals on pale circles legible."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark values on near-white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the worked example dataset, European store sales by city, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-grey on near-white, about 6:1."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' names the cities, store sales in $M and FY26 under the London headline."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Each positive value label (412, 196 ... 47) sits to the right of its horizontal bar end, outside the bar."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No outside labels on vertical columns: the slide has ten horizontal bars, a navy London bar and pale grey bars, on an off-white background."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all ten labels are positive, from 412 to 47."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: a ranked list of ten horizontal bars, London in dark navy and nine pale grey, with end values."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No number longer than three digits: the largest label is 412 and the rest run from 196 down to 47, in $M."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the bars show absolute store sales per city, with no deltas or difference bars."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: labels are single city names such as Amsterdam and Stockholm, each on one line beside the numbered circles and grey bars."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
@@ -967,50 +299,1699 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:0c601ead403ea707cad0bdd6fb8dfffd5366c6788320fc3cee34368de2615a8a",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:9e1cfc6ac768920a8b5958cc45be96863a330a84e877942e55a837d16aed065c",
+          "freshHash": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 1
+        },
+        "consulting": {
+          "judgedHash": "sha256:3c4d8d4b78e9d8518ebac39704025aaafdaa1264e89e951f321658ae409e774a",
+          "freshHash": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 1
+        },
+        "editorial": {
+          "judgedHash": "sha256:889e5f71aebd708b2ca04334176a997be50377aa807812e24060b00126166803",
+          "freshHash": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 1
+        },
+        "midnight": {
+          "judgedHash": "sha256:2f9c9a3096818d5a1db3cddca7513d65602e9c02fc9bf98551ede9e04d5a6e2c",
+          "freshHash": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 1
+        },
+        "neutral": {
+          "judgedHash": "sha256:3f00b0b45cbd3733cf9473994e24cdab57bf715af53ba8364703c235e82e5676",
+          "freshHash": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 1
+        },
+        "technical": {
+          "judgedHash": "sha256:dfdf413a430f33460a6c996d43b3ed122bb6735b71a1c0532fb81db9ea8fdff8",
+          "freshHash": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00014467592592592592,
+          "maxChannelDelta": 19
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "rank-order": {
+            "answer": "yes",
+            "evidence": "Bars run 412, 196, 174, 138, 121, 94, 76, 63, 54, 47 from London down to Copenhagen, largest first."
+          },
+          "rank-rest-last": {
+            "answer": "yes",
+            "evidence": "Subtitle states the cut 'Top 10 of 86 European cities', so the other 76 are left out by a stated cut."
+          },
+          "rank-zero": {
+            "answer": "yes",
+            "evidence": "All ten bars start at the same left edge x=450 on one shared scale; none clipped or broken."
+          },
+          "rank-values": {
+            "answer": "yes",
+            "evidence": "Every row prints its value at the bar end (412 ... 47)."
+          },
+          "rank-selection-named": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' names items, measure, unit, period and count shown."
+          },
+          "rank-focus": {
+            "answer": "yes",
+            "evidence": "Only London (blue bar and blue rank badge) is coloured, matching the title; other nine bars are one neutral grey."
+          },
+          "rank-items-not-periods": {
+            "answer": "yes",
+            "evidence": "Rows are cities (London, Paris, Berlin...), not time periods."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'London brings in twice the sales of any other city' sits above the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the finding visible in the bars: London 412 vs next 196, roughly double."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure (store sales), geography (European cities), period (FY26) and unit ($M)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and slate subtitle on white, well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names sit directly left of their own bars, clearly naming each row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Row labels are city names and the subtitle calls them 'cities'; same plain term."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and rank numbers are horizontal text."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "City labels are right-aligned to a common right edge at x=430 beside the bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy city names on white; grey rank numerals on pale grey circles still read clearly; well above 4.5:1."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; values are anyway at most three digits."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value labels are dark text on white, bold 412 for London; high contrast."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source line names the dataset: 'AirDesign worked example: European store sales by city, FY26 (simulated)'."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey source text on white background, approx 6:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Values 412, 196, 174... sit just beyond the right end of each horizontal bar and all are positive."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives the unit (European cities), measure with unit (store sales, $M) and period (FY26)."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No outside labels on vertical columns: the slide shows ten horizontal grey bars with a blue London bar and values at the right ends."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: bars are plain sales totals from 412 for London down to 47 for Copenhagen, with no change or delta marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the ranked list is drawn with horizontal bars and numbered circles 1 to 10, no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all ten labels are positive sales (412, 196, 174 ... 47)."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the city labels are single words, the longest being Copenhagen, which fits beside its bar on one line."
+          }
+        },
+        "consulting": {
+          "rank-order": {
+            "answer": "yes",
+            "evidence": "Values descend 412 to 47 from London to Copenhagen; not alphabetical."
+          },
+          "rank-rest-last": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Top 10 of 86 European cities' states the cut; no leftover rows."
+          },
+          "rank-zero": {
+            "answer": "yes",
+            "evidence": "All bars share one left baseline at x=450, no broken bars."
+          },
+          "rank-values": {
+            "answer": "yes",
+            "evidence": "Each row prints its value (412, 196, 174 ... 47) at the bar end."
+          },
+          "rank-selection-named": {
+            "answer": "yes",
+            "evidence": "Subtitle names cities, store sales, FY26, $M and Top 10 of 86."
+          },
+          "rank-focus": {
+            "answer": "yes",
+            "evidence": "Only London is bright blue (bar and badge), which the title talks about; rest are one neutral grey."
+          },
+          "rank-items-not-periods": {
+            "answer": "yes",
+            "evidence": "Rows are cities."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title 'London brings in twice the sales of any other city'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states London roughly doubles the next city (412 vs 196), visible in the bars."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, European geography, FY26 and $M."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white, above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names directly beside their bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels are cities and the subtitle says 'cities'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "City labels share a right edge at x=430."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black city names on white; grey numerals on light grey circles legible."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark value text on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names 'AirDesign worked example: European store sales by city, FY26 (simulated)'."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source text on white, about 6:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Every value label (412 bold, 196, 174...) is placed to the right of its bar end; no negatives."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Labels are absolute sales in $M; no variance marks."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' names the entities, the measure with unit ($M) and the period FY26 under the London headline."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No outside labels on vertical columns: the slide is ten horizontal bars, bright blue London and grey others, with labels at the right ends."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every label is a positive sales figure from 412 down to 47."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers longer than three digits: the largest label is 412 and the rest are two or three digits, such as 196 and 47."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: ten horizontal bars with London in bright blue 412 and the rest grey, each with a value at its end."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the ten city names run from Paris to Copenhagen, all single words right-aligned beside the blue London bar and grey bars."
+          }
+        },
+        "editorial": {
+          "rank-order": {
+            "answer": "yes",
+            "evidence": "Values fall from 412 (London) to 47 (Copenhagen)."
+          },
+          "rank-rest-last": {
+            "answer": "yes",
+            "evidence": "'Top 10 of 86' in the subtitle states the cut."
+          },
+          "rank-zero": {
+            "answer": "yes",
+            "evidence": "All bars start at x=450 on one scale."
+          },
+          "rank-values": {
+            "answer": "yes",
+            "evidence": "Every row prints its figure at the bar end."
+          },
+          "rank-selection-named": {
+            "answer": "yes",
+            "evidence": "Subtitle: Top 10 of 86 European cities by store sales, FY26, $M."
+          },
+          "rank-focus": {
+            "answer": "yes",
+            "evidence": "Only London is rust-coloured; the other nine bars are one warm grey."
+          },
+          "rank-items-not-periods": {
+            "answer": "yes",
+            "evidence": "Rows are cities."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top-left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "'London brings in twice the sales of any other city' matches 412 vs 196."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, geography, FY26, $M."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and warm grey subtitle on cream, about 5:1 or better."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names beside bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Cities in labels and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Labels right-aligned at x=430."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names on cream background; brown rank numerals on beige circles legible."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark value text on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the AirDesign worked example dataset for European store sales by city, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey source text on cream, about 5:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "On the cream slide the values 412 (bold), 196 ... 47 sit to the right of their bar ends, matching positive values."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Cream slide: subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' identifies the cities, store sales in $M and FY26."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: labels are single city names, the longest being Copenhagen and Amsterdam, shown in full."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: rust London bar and beige bars are absolute sales totals, with no deltas or change marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: ten horizontal bars with numbered discs, no line series."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers longer than three digits: labels run 412, 196, 174 ... 47, all at most three digits."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: ten horizontal bars on a cream background, London in rust, with values at the bar ends."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every label is a positive sales figure from 412 down to 47."
+          }
+        },
+        "midnight": {
+          "rank-order": {
+            "answer": "yes",
+            "evidence": "Descending 412 to 47."
+          },
+          "rank-rest-last": {
+            "answer": "yes",
+            "evidence": "Subtitle states 'Top 10 of 86'."
+          },
+          "rank-zero": {
+            "answer": "yes",
+            "evidence": "Common baseline x=450 for all bars."
+          },
+          "rank-values": {
+            "answer": "yes",
+            "evidence": "Value printed at each bar end."
+          },
+          "rank-selection-named": {
+            "answer": "yes",
+            "evidence": "Subtitle names items, measure, period, unit and count."
+          },
+          "rank-focus": {
+            "answer": "yes",
+            "evidence": "Only London is bright blue; others are one dark slate."
+          },
+          "rank-items-not-periods": {
+            "answer": "yes",
+            "evidence": "Rows are cities."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title on dark navy."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "London roughly doubles Paris, as the title says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, geography, FY26, $M."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey-blue subtitle on dark navy, above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names beside their bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Cities in labels and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Labels right-aligned at x=430."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white city names on dark navy; rank numerals in light blue-grey on dark circles still legible."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White values on dark navy, high contrast."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the worked example dataset of European store sales by city, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue source text on dark navy, about 6:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Values 412 (bold white), 196, 174... sit right of each bar end; all values are positive, so nothing needs to go left."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Absolute $M sales labels with rank badges; no variance marks."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Dark slide: subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' states the cities, the measure with $M unit and FY26."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No outside labels on vertical columns: the dark slide shows horizontal slate bars with a light blue London bar, labels at the right ends."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the ranked list uses horizontal bars and numbered discs only."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers longer than three digits: the labels range from 412 to 47."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all ten labels are positive sales figures on a dark navy slide, with London's bar in light blue."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the longest city label is 'Copenhagen', one word, right-aligned at x 430 beside the dark bars on the navy slide."
+          }
+        },
+        "neutral": {
+          "rank-order": {
+            "answer": "yes",
+            "evidence": "Descending 412 to 47."
+          },
+          "rank-rest-last": {
+            "answer": "yes",
+            "evidence": "'Top 10 of 86' states the cut."
+          },
+          "rank-zero": {
+            "answer": "yes",
+            "evidence": "Common baseline x=450."
+          },
+          "rank-values": {
+            "answer": "yes",
+            "evidence": "Every row prints its value."
+          },
+          "rank-selection-named": {
+            "answer": "yes",
+            "evidence": "Subtitle names cities, store sales, FY26, $M, Top 10 of 86."
+          },
+          "rank-focus": {
+            "answer": "yes",
+            "evidence": "Only London is strong blue; other bars one light grey."
+          },
+          "rank-items-not-periods": {
+            "answer": "yes",
+            "evidence": "Rows are cities."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title matches London 412 vs 196."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, geography, FY26, $M."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white, above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names beside bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Cities in labels and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Labels right-aligned at x=430."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names on white; grey numerals on light circles legible."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark values on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the worked example dataset, European store sales by city, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey on white, about 5.5:1."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All ten values are positive."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives the cities, measure with unit $M and period FY26."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: royal blue London bar and grey bars show absolute sales, with no change or delta marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: white slide with ten horizontal bars and numbered discs, no line series."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No numbers longer than three digits: the labels are 412 down to 47."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: labels are single city names such as Amsterdam and Copenhagen, right-aligned before the bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the values sit at the right ends of ten horizontal blue and grey bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All ten values are positive and sit just right of their bar ends: 412 after the blue London bar, 196 after Paris down to 47 after Copenhagen."
+          }
+        },
+        "technical": {
+          "rank-order": {
+            "answer": "yes",
+            "evidence": "Descending 412 to 47."
+          },
+          "rank-rest-last": {
+            "answer": "yes",
+            "evidence": "'Top 10 of 86' states the cut."
+          },
+          "rank-zero": {
+            "answer": "yes",
+            "evidence": "Common baseline x=450."
+          },
+          "rank-values": {
+            "answer": "yes",
+            "evidence": "Every row prints its value."
+          },
+          "rank-selection-named": {
+            "answer": "yes",
+            "evidence": "Subtitle names cities, store sales, FY26, $M, Top 10 of 86."
+          },
+          "rank-focus": {
+            "answer": "yes",
+            "evidence": "Only London is dark blue; others one pale grey."
+          },
+          "rank-items-not-periods": {
+            "answer": "yes",
+            "evidence": "Rows are cities."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title at top-left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title matches London 412 vs 196."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, geography, FY26, $M."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title and slate subtitle on near-white, above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names beside bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Cities in labels and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Labels right-aligned at x=430."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy names on near-white; slate rank numerals on pale circles legible."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark values on near-white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the worked example dataset, European store sales by city, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey on near-white, about 6:1."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' names the cities, store sales in $M and FY26 under the London headline."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Each positive value label (412, 196 ... 47) sits to the right of its horizontal bar end, outside the bar."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No outside labels on vertical columns: the slide has ten horizontal bars, a navy London bar and pale grey bars, on an off-white background."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all ten labels are positive, from 412 to 47."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: a ranked list of ten horizontal bars, London in dark navy and nine pale grey, with end values."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No number longer than three digits: the largest label is 412 and the rest run from 196 down to 47, in $M."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the bars show absolute store sales per city, with no deltas or difference bars."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: labels are single city names such as Amsterdam and Stockholm, each on one line beside the numbered circles and grey bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "rank-order",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rank-rest-last",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rank-zero",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rank-values",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rank-selection-named",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rank-focus",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "rank-items-not-periods",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rank-order",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rank-rest-last",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rank-zero",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rank-values",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rank-selection-named",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rank-focus",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "rank-items-not-periods",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rank-order",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rank-rest-last",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rank-zero",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rank-values",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rank-selection-named",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rank-focus",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "rank-items-not-periods",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rank-order",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rank-rest-last",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rank-zero",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rank-values",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rank-selection-named",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rank-focus",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "rank-items-not-periods",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rank-order",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rank-rest-last",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rank-zero",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rank-values",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rank-selection-named",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rank-focus",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "rank-items-not-periods",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rank-order",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rank-rest-last",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rank-zero",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rank-values",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rank-selection-named",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rank-focus",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "rank-items-not-periods",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9e1cfc6ac768920a8b5958cc45be96863a330a84e877942e55a837d16aed065c",
-      "freshHash": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 1
-    },
-    "consulting": {
-      "judgedHash": "sha256:3c4d8d4b78e9d8518ebac39704025aaafdaa1264e89e951f321658ae409e774a",
-      "freshHash": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 1
-    },
-    "editorial": {
-      "judgedHash": "sha256:889e5f71aebd708b2ca04334176a997be50377aa807812e24060b00126166803",
-      "freshHash": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 1
-    },
-    "midnight": {
-      "judgedHash": "sha256:2f9c9a3096818d5a1db3cddca7513d65602e9c02fc9bf98551ede9e04d5a6e2c",
-      "freshHash": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 1
-    },
-    "neutral": {
-      "judgedHash": "sha256:3f00b0b45cbd3733cf9473994e24cdab57bf715af53ba8364703c235e82e5676",
-      "freshHash": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 1
-    },
-    "technical": {
-      "judgedHash": "sha256:dfdf413a430f33460a6c996d43b3ed122bb6735b71a1c0532fb81db9ea8fdff8",
-      "freshHash": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 19
-    }
-  }
+  ]
 }

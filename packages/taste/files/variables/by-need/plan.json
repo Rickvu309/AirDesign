@@ -1,6 +1,7 @@
 {
   "base": {
     "part.agenda-item.gap": "{gap.group}",
+    "part.agenda.marker-number.ink.muted": "text2",
     "part.step-indicator.gap": "{space.200}",
     "part.step-indicator.space": "{space.100}",
     "part.step-indicator.dot": "{sizing.dot}",

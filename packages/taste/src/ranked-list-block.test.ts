@@ -150,6 +150,7 @@ describe("the ranked list block", () => {
     )
     expect(map.at(`Bar: ${greater}`).x).toBeCloseTo(map.at("Bar: Berlin").x)
     expect(map.at(`Bar: ${greater}`).h).toBeCloseTo(map.at("Bar: Berlin").h)
+    expect(map.at("Track: Paris").x).toBeGreaterThan(drawn(cities).at("Track: Paris").x)
     expect(map.problems()).toEqual([])
   })
 

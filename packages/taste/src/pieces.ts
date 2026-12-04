@@ -38,19 +38,20 @@ export function bindingProblem(name: string, field: readonly string[]): string |
   return `${name} may set ${wrong.scopes.join(" or ")}, not ${wrong.scope}`
 }
 
-type Named = (name: string, field: readonly string[]) => unknown
+export type ReadBinding = (name: string, field: readonly string[]) => { readonly name: string; readonly value: unknown }
 
 function resolveAliases(
   value: unknown,
   field: readonly string[],
-  named: Named,
+  named: ReadBinding,
   bound?: Record<string, string>,
 ): unknown {
   if (typeof value === "string") {
     const name = alias.exec(value)?.[1]
     if (name === undefined) return value
-    const resolved = named(name, field)
-    if (bound !== undefined && resolved !== value && bindable(name, field.join("."))) bound[field.join(".")] = name
+    const { name: binding, value: resolved } = named(name, field)
+    if (bound !== undefined && resolved !== value && bindable(binding, field.join(".")))
+      bound[field.join(".")] = binding
     return resolved
   }
   if (Array.isArray(value)) return value.map((each, at) => resolveAliases(each, [...field, String(at)], named, bound))
@@ -63,7 +64,7 @@ function resolveAliases(
   )
 }
 
-export function resolveProps(props: unknown, named: Named): object {
+export function resolveProps(props: unknown, named: ReadBinding): object {
   const bound: Record<string, string> = {}
   const resolved = resolveAliases(props, [], named, bound) as object
   return Object.keys(bound).length === 0 ? resolved : { ...resolved, bound }
@@ -75,7 +76,7 @@ export function pieceFromFile(name: string, file: PieceFile, variables: Variable
     if (problem !== undefined) throw new Error(`kit/${name} ${field.join(".")}: ${problem}`)
     const value = variables[key]
     if (value === undefined) throw new Error(`kit/${name} names ${key}, which is not defined`)
-    return value
+    return { name: key, value }
   }
   const tree = resolveAliases(file, [], named) as TreeNode
   return { name, size: sizeOf(tree), tree }

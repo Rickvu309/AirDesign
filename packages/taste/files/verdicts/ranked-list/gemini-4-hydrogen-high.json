@@ -1,136 +1,303 @@
 {
   "block": "ranked-list",
-  "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+  "definition": "sha256:8345fd73de41ec47a4ccdcba7062e693e18ac38546acc09a40e14a5092878f71",
   "checklist": "sha256:0c601ead403ea707cad0bdd6fb8dfffd5366c6788320fc3cee34368de2615a8a",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
-    "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
-    "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
-    "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
-    "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
-    "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
-  },
-  "answers": {
-    "clinical": {
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all ten European store sales bar labels ($M) are two or three digits (47 to 412)."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:64e39a6d7bb26011b2ea01a6b32a341a1ceb5becbac8b9921f9ef5235bceb05a",
+      "checklist": "sha256:0c601ead403ea707cad0bdd6fb8dfffd5366c6788320fc3cee34368de2615a8a",
+      "images": {
+        "clinical": "sha256:96f1151282a9684994010eea08ee8726cc6d9b733dd1b2f3e297525cc17fe7d8",
+        "consulting": "sha256:8e1f5acf236aa840f2581a44621ffa66f16dc6081f4735246a2353c0afaa2ec6",
+        "editorial": "sha256:cd0cdb45f177df66c6f21989cdb901e4ff9cbb843dfc3d554e3c709acec2c0e2",
+        "midnight": "sha256:cdcbf7d82f73ff13f2e5b06e6aee69a4a25c43d1dd9c661a500442d7d5bcd0c7",
+        "neutral": "sha256:042efed44232e3b7a7abf7eda241eef8bceb92a998f4bda0b8af28252ace4938",
+        "technical": "sha256:7e4019b927fbc862f5a627e05ebf247bbf8c3d599d0c4008f6380e2965e40573"
       },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The clinical subtitle states reporting scope ('Top 10 of 86 European cities'), measure with unit ('store sales, ... $M'), and period ('FY26')."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all ten European store sales bar labels ($M) are two or three digits (47 to 412)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The clinical subtitle states reporting scope ('Top 10 of 86 European cities'), measure with unit ('store sales, ... $M'), and period ('FY26')."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Only with outside labels on vertical columns: the clinical ranked list uses horizontal bars, not vertical columns."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Only with a line chart: the clinical ranked list renders horizontal bars with no line."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Only with negative values: all ten city store sales values (47 to 412) are positive."
+          }
+        },
+        "consulting": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The consulting subtitle gives '86 European cities', 'store sales, ... $M', and 'FY26'."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Only with outside labels on vertical columns: royal-blue London and grey city bars run horizontally rather than vertically."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Only with a line chart: the consulting slide is a ranked horizontal bar chart with no line series."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Only with negative values: every city sales figure (47 to 412) is positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all bar sales labels in $M are two or three digits (47 to 412)."
+          }
+        },
+        "editorial": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "On cream, the subtitle identifies '86 European cities', 'store sales, ... $M', and 'FY26'."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: all ten European city names (London through Copenhagen) are single words."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Only with a line chart: the editorial ranked list uses horizontal bars, not a line chart."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all ten sales figures (47 to 412, $M) use at most three digits."
+          }
+        },
+        "midnight": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The midnight subtitle identifies '86 European cities', 'store sales, ... $M', and 'FY26'."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Only with outside labels on vertical columns: on dark navy, cornflower-blue and slate bars run horizontally, not vertically."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Only with a line chart: the midnight ranked list is a horizontal bar chart with no line."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all white sales labels (47–412) are 2–3 digits."
+          }
+        },
+        "neutral": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The neutral subtitle specifies '86 European cities', 'store sales, ... $M', and 'FY26'."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All ten positive horizontal bars (London 412 through Copenhagen 47) place their values cleanly outside to the right of their bar ends."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Only with a line chart: the neutral ranked list plots horizontal bars and no line."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all bar values (47 to 412) are two or three digits."
+          }
+        },
+        "technical": {
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "On cool grey, the subtitle identifies '86 European cities', 'store sales, ... $M', and 'FY26'."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All ten positive horizontal bars on cool grey place their values outside directly to the right of each bar end."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Only with negative values: all ten city sales figures (47–412) are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: every value on the technical ranked bars is two or three digits (max 412)."
+          }
+        }
       },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Only with outside labels on vertical columns: the clinical ranked list uses horizontal bars, not vertical columns."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Only with a line chart: the clinical ranked list renders horizontal bars with no line."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Only with negative values: all ten city store sales values (47 to 412) are positive."
-      }
-    },
-    "consulting": {
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The consulting subtitle gives '86 European cities', 'store sales, ... $M', and 'FY26'."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Only with outside labels on vertical columns: royal-blue London and grey city bars run horizontally rather than vertically."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Only with a line chart: the consulting slide is a ranked horizontal bar chart with no line series."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Only with negative values: every city sales figure (47 to 412) is positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all bar sales labels in $M are two or three digits (47 to 412)."
-      }
-    },
-    "editorial": {
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "On cream, the subtitle identifies '86 European cities', 'store sales, ... $M', and 'FY26'."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: all ten European city names (London through Copenhagen) are single words."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Only with a line chart: the editorial ranked list uses horizontal bars, not a line chart."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all ten sales figures (47 to 412, $M) use at most three digits."
-      }
-    },
-    "midnight": {
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The midnight subtitle identifies '86 European cities', 'store sales, ... $M', and 'FY26'."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Only with outside labels on vertical columns: on dark navy, cornflower-blue and slate bars run horizontally, not vertically."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Only with a line chart: the midnight ranked list is a horizontal bar chart with no line."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all white sales labels (47–412) are 2–3 digits."
-      }
-    },
-    "neutral": {
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The neutral subtitle specifies '86 European cities', 'store sales, ... $M', and 'FY26'."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All ten positive horizontal bars (London 412 through Copenhagen 47) place their values cleanly outside to the right of their bar ends."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Only with a line chart: the neutral ranked list plots horizontal bars and no line."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all bar values (47 to 412) are two or three digits."
-      }
-    },
-    "technical": {
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "On cool grey, the subtitle identifies '86 European cities', 'store sales, ... $M', and 'FY26'."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All ten positive horizontal bars on cool grey place their values outside directly to the right of each bar end."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Only with negative values: all ten city sales figures (47–412) are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: every value on the technical ranked bars is two or three digits (max 412)."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

@@ -1,0 +1,167 @@
+export const textCases = [
+  ["Long text", "Revenue grew across all regions in the second half", "1,248,750,001.75"],
+  ["Empty text", ""],
+  ["Number text", "1,248.75"],
+]
+
+export function ruleSpecimens(kit) {
+  const samples = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Delivery performance" })),
+    { hard: "Long text", text: "Orders delivered on the promised day" },
+    { hard: "Empty text", text: "" },
+    { hard: "Number text", text: "1,248.75" },
+  ]
+  return samples.map(({ hard, text, emphasis = "default" }) => {
+    const props = { emphasis }
+    const empty = text === ""
+    const node = kit.part("rule", props, {
+      sizing: { w: "fill", h: "hug", minH: 36 },
+      layout: { mode: "column", gap: 0, padding: { t: 14, r: 0, b: 0, l: 0 }, align: "top-left" },
+      children: empty ? [] : [kit.part("caption", { text, ink: "inherit" })],
+    })
+    return { hard, props, node, empty }
+  })
+}
+
+export function pointSpecimens(kit) {
+  const diameter = kit.number("{part.point.size}")
+  const cases = [
+    { fill: "ring" },
+    { emphasis: "emphasised" },
+    { emphasis: "muted" },
+    { hard: "Long text", text: "Manual identity checks pending" },
+    { hard: "Empty text", text: "" },
+    { hard: "Number text", text: "1,248.75" },
+  ]
+  return cases.map(({ hard, ...sample }) => {
+    const props = { ...sample, treatment: hard === undefined ? "dot" : "label" }
+    return {
+      props,
+      hard,
+      node: kit.part("point", props),
+      empty: hard === "Empty text",
+      diameter: sample.text ? undefined : diameter,
+    }
+  })
+}
+
+export function nodeSpecimens(kit) {
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Take the order" })),
+    ...textCases.map(([hard, text]) => ({ hard, text })),
+  ]
+  const sizes = [
+    { size: "detail", w: 224, longW: 352 },
+    { size: "small", w: 264, longW: 448 },
+    { size: "regular", w: 336, longW: 620 },
+  ]
+  return cases.flatMap(({ hard, ...sample }) =>
+    sizes.map(({ size, w, longW }) => {
+      const long = hard === "Long text"
+      const props = { ...sample, size, tone: long || sample.emphasis === "emphasised" ? "soft" : "quiet" }
+      const box = { x: 0, y: 0, w: long ? longW : w, h: 0, rotation: 0, flipH: false, flipV: false }
+      const node = kit.part("node", props, { box, sizing: { w: "fixed", h: "hug" } })
+      return { props, hard, node }
+    }),
+  )
+}
+
+export function tableSpecimens(kit, name) {
+  const head = name === "header-row"
+  const text = head ? "Segment" : "Enterprise"
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text })),
+    { hard: "Long text", text: "Delivery exceptions that prevent a booked slot" },
+    { hard: "Empty text", text: "" },
+    { hard: "Number text", text: "1,248.75" },
+  ]
+  return cases.map(({ hard, text, emphasis = "default" }) => {
+    const numeric = hard === "Number text"
+    const props = { emphasis, text }
+    const word = kit.part("cell", {
+      ...props,
+      name: "Entry",
+      role: head ? "head" : "body",
+      align: numeric && name === "cell" ? "end" : "start",
+    })
+    const node =
+      name === "cell"
+        ? word
+        : kit.part(
+            name,
+            { emphasis },
+            {
+              sizing: { w: "fill", h: "hug" },
+              layout: {
+                mode: "grid",
+                columns: [{ fr: 1 }, "hug"],
+                rows: ["hug"],
+                gap: "{space.300}",
+                padding: { t: "{space.100}", r: 0, b: "{space.150}", l: 0 },
+              },
+              children: [
+                numeric
+                  ? kit.part("cell", {
+                      name: "Entry",
+                      text: head ? "Revenue" : "Enterprise",
+                      role: head ? "head" : "body",
+                    })
+                  : word,
+                kit.part("cell", {
+                  name: "Second entry",
+                  text: numeric ? text : head ? "Region" : "Europe",
+                  role: head ? "head" : "body",
+                  align: "end",
+                }),
+              ],
+            },
+          )
+    return { hard, props, node, empty: hard === "Empty text" }
+  })
+}
+
+export function tickSpecimens(kit) {
+  const positions = [0, 25, 50, 75, 100]
+  const percent = positions.map((at) => `${at}%`)
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, labels: percent })),
+    { hard: "Long text", labels: ["", "", "1,248,750,001.75", "", ""] },
+    { hard: "Empty text", labels: ["0%", "25%", "", "75%", "100%"] },
+    { hard: "Number text", labels: ["0", "625", "1,250", "1,875", "2,500"] },
+  ]
+  return cases.map(({ hard, emphasis = "default", labels }) => ({
+    hard,
+    props: { emphasis },
+    node: {
+      type: "frame",
+      name: "Tick scale",
+      props: {
+        box: { x: 0, y: 0, w: 580, h: 84, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "fixed" },
+        layout: {
+          mode: "plot",
+          x: { kind: "linear", min: 0, max: 100 },
+          y: { kind: "linear", min: 0, max: 1 },
+          padding: { t: 0, r: 24, b: 0, l: 24 },
+        },
+      },
+      children: [
+        kit.part("value-axis", { side: "bottom", at: 0, baseline: "default", ticks: [] }),
+        ...positions.map((at, index) =>
+          kit.part(
+            "tick",
+            {
+              name: `Tick ${at}`,
+              text: labels[index],
+              side: "bottom",
+              spacing: "close",
+              mark: "long",
+              emphasis: emphasis === "emphasised" && at !== 50 ? "muted" : emphasis,
+            },
+            { plot: { x: at, y: 0 } },
+          ),
+        ),
+      ],
+    },
+  }))
+}

@@ -69,8 +69,7 @@ function nameOf(kit: Kit, item: Listed, key: string, at: number): Child {
     name: `Item: ${key}`,
     props: {
       cell: { row: at - 1, col: 1 },
-      box: { x: 0, y: 0, w: "{layout.region.barNames.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "fill" },
+      sizing: { w: "fill", h: "fill", maxW: "{layout.region.barNames.w}" },
       layout: {
         mode: "row",
         gap: 0,

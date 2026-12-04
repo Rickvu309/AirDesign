@@ -281,6 +281,11 @@ function sampleFor(part, catalog, samples, height) {
 }
 
 const treatmentFor = ({ name, props }, samples, base, column) => {
+  if (name === "marker-number") {
+    const treatment = column === 0 ? "axis" : "badge"
+    const size = column === 2 ? "large" : "regular"
+    return samples.find((sample) => sample.props.treatment === treatment && sample.props.size === size) ?? base
+  }
   const size = props?.size
   if (!size?.options) return base
   const treatments =
@@ -324,7 +329,9 @@ export function partPage(catalog, name) {
       ? ["Caption", "Small", "Regular"]
       : name === "note"
         ? ["Small", "Regular", "Regular (wide)"]
-        : sizes
+        : name === "marker-number"
+          ? ["Plain number", "Regular badge", "Large badge"]
+          : sizes
   const equalColumns = name === "caption" || name === "tag"
   const pageColumns = equalColumns ? [234, 772, 1310] : columns
   const pageWidths = equalColumns ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths

@@ -84,6 +84,10 @@ describe("the value chain", () => {
       if (at > 0) expect(x).toBeGreaterThan(chevrons[at - 1]!.x)
     }
     for (const [at, name] of names.entries()) {
+      if (at > 0) {
+        const { x, h } = chevrons[at]!
+        expect(chain.box(`Stage number: ${name}`)!.x - (x + h / 2)).toBeGreaterThanOrEqual(12)
+      }
       const detail = chain.box(`Activities: ${name}`)!
       expect(detail.y).toBeGreaterThan(chevrons[at]!.y + chevrons[at]!.h)
       expect(detail.x).toBeGreaterThanOrEqual(chevrons[at]!.x)

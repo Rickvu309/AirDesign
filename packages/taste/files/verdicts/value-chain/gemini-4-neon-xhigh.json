@@ -1,58 +1,14 @@
 {
   "block": "value-chain",
-  "definition": "sha256:5b3223a77b4f1672c27e4b04eadbc0f793cd6d485a856402bf4db6d1f2440e6c",
+  "definition": "sha256:e187ad1f4f592b4f8653eaaa9724798639d91f22bced1f39b6bcc80b51153fe5",
   "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:aca58a740fdc99e5eb70c1f750bb46f35d1a359b059b7091efe5bd4c6aec1c23",
-    "consulting": "sha256:4a331dc7690df3d5d92aa033f02447d79bdeca96bb09ee50b16040de9a89cccf",
-    "editorial": "sha256:d56fd487936785d1f405153119fa593e4d5cf70ca8f2697d81dda309c23599b7",
-    "midnight": "sha256:c37d13de8c18e5a97fe06e9a6d6033afd906d62751653361265e499eaa72a9e6",
-    "neutral": "sha256:50957c4db1566ff5d720891b25bfcac056d6c0ea6eb59cd09736219bcf1ea693",
-    "technical": "sha256:311186302b0bce178d2be7b33942a597a02c3d82e34dc2757e6f627a9f52b5e9"
-  },
-  "answers": {
-    "clinical": {
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "The four sequential chevrons display regular-weight digits 1 through 4 before bold humanist sans stage titles (1 Growing through 4 Retailing), while the eight single-line bullets underneath stay unnumbered because each pair lists parallel grower, exporter, roaster, or retail types."
-      }
-    },
-    "consulting": {
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Left-to-right stage order is explicitly numbered 1 Growing, 2 Exporting, 3 Roasting, and 4 Retailing inside the chevron strip, switching from dark ink on periwinkle fills for steps 1–3 to white on saturated blue for step 4, with non-sequential sub-bullets remaining dotted."
-      }
-    },
-    "editorial": {
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Ordered steps 1–4 appear directly inside the warm sand-tan and burnt-sienna chevrons (1 Growing to 4 Retailing), with digit 3 tucked near the inner V-notch above the two-line bullet for commercial roasters; the parallel channel pairs beneath each stage use plain bullets."
-      }
-    },
-    "midnight": {
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "On the dark navy slide, sequential progression is marked by numerals 1, 2, and 3 in light text on muted slate chevrons and a dark numeral 4 on the highlighted cornflower Retailing chevron, whereas unordered channel examples below (wrapping under stages 1 and 3) use round dots."
-      }
-    },
-    "neutral": {
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Clean sans-serif numerals 1, 2, 3, and 4 lead each bold stage heading above the 10%, 6%, 24%, and 60% of the price callouts to show the coffee chain's sequence, while only the unordered two-item breakdowns under each chevron use bullets (wrapping only on stage 3)."
-      }
-    },
-    "technical": {
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Four progressive stages carry crisp ordinal figures 1–4 ahead of Growing, Exporting, Roasting, and Retailing across steel-blue and deep-navy arrows over an ice-gray ground, leaving the non-ranked bullet pairs (with two-line wraps under stages 1 and 3) unnumbered."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
@@ -146,6 +102,95 @@
           "style": "technical",
           "rule": "list-item-terminators",
           "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5b3223a77b4f1672c27e4b04eadbc0f793cd6d485a856402bf4db6d1f2440e6c",
+      "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
+      "images": {
+        "clinical": "sha256:aca58a740fdc99e5eb70c1f750bb46f35d1a359b059b7091efe5bd4c6aec1c23",
+        "consulting": "sha256:4a331dc7690df3d5d92aa033f02447d79bdeca96bb09ee50b16040de9a89cccf",
+        "editorial": "sha256:d56fd487936785d1f405153119fa593e4d5cf70ca8f2697d81dda309c23599b7",
+        "midnight": "sha256:c37d13de8c18e5a97fe06e9a6d6033afd906d62751653361265e499eaa72a9e6",
+        "neutral": "sha256:50957c4db1566ff5d720891b25bfcac056d6c0ea6eb59cd09736219bcf1ea693",
+        "technical": "sha256:311186302b0bce178d2be7b33942a597a02c3d82e34dc2757e6f627a9f52b5e9"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "The four sequential chevrons display regular-weight digits 1 through 4 before bold humanist sans stage titles (1 Growing through 4 Retailing), while the eight single-line bullets underneath stay unnumbered because each pair lists parallel grower, exporter, roaster, or retail types."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Left-to-right stage order is explicitly numbered 1 Growing, 2 Exporting, 3 Roasting, and 4 Retailing inside the chevron strip, switching from dark ink on periwinkle fills for steps 1–3 to white on saturated blue for step 4, with non-sequential sub-bullets remaining dotted."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Ordered steps 1–4 appear directly inside the warm sand-tan and burnt-sienna chevrons (1 Growing to 4 Retailing), with digit 3 tucked near the inner V-notch above the two-line bullet for commercial roasters; the parallel channel pairs beneath each stage use plain bullets."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "On the dark navy slide, sequential progression is marked by numerals 1, 2, and 3 in light text on muted slate chevrons and a dark numeral 4 on the highlighted cornflower Retailing chevron, whereas unordered channel examples below (wrapping under stages 1 and 3) use round dots."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Clean sans-serif numerals 1, 2, 3, and 4 lead each bold stage heading above the 10%, 6%, 24%, and 60% of the price callouts to show the coffee chain's sequence, while only the unordered two-item breakdowns under each chevron use bullets (wrapping only on stage 3)."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Four progressive stages carry crisp ordinal figures 1–4 ahead of Growing, Exporting, Roasting, and Retailing across steel-blue and deep-navy arrows over an ice-gray ground, leaving the non-ranked bullet pairs (with two-line wraps under stages 1 and 3) unnumbered."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
           "settledBy": []
         }
       ]

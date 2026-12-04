@@ -1,14 +1,466 @@
 {
   "block": "value-chain",
-  "definition": "sha256:5b3223a77b4f1672c27e4b04eadbc0f793cd6d485a856402bf4db6d1f2440e6c",
+  "definition": "sha256:e187ad1f4f592b4f8653eaaa9724798639d91f22bced1f39b6bcc80b51153fe5",
   "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
-  "images": {},
-  "answers": {},
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:25522118d9166474a207eec44e609e536b4309444f41430e0e6a682cc0d4f9bd",
+    "consulting": "sha256:5b76b24021f7d016251c7f58356dd32a60deca9d9f71de3ff6bcd8d2be16aaf2",
+    "editorial": "sha256:29410dfc57625db74c5f5a4367308542dcdf7bb77a776e9a28273929154c9a34",
+    "midnight": "sha256:d132aaf9141d0c18d58659b69ca4e7e6e12537ffe279ca27bca796e85790eb6b",
+    "neutral": "sha256:ed54ef802996b4bd9aa3b41d476b55fabade1fbd09c463fbadc14e4ecfa4fdf5",
+    "technical": "sha256:ab4336fccbb98306bc92dfcb278bc832381ff0b4d78bc2834c3b828e16e8711e"
+  },
+  "answers": {
+    "clinical": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Clinical chevrons read left to right 1 Growing, 2 Exporting, 3 Roasting, 4 Retailing, from bean to the café customer."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Clinical shows four stages in its chevron row, within the 3-10 range."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "The four clinical chevrons sit on one line at y≈380-450, each notched tail receiving the previous chevron's point."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Each clinical column (a bold percentage plus two bullets) starts at its chevron's left edge and stays inside that chevron's width."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Fair-trade certification and bean tracing is a separate pale grey band spanning all four chevrons above the row, not a fifth stage."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Every clinical stage carries its share in bold: 10%, 6%, 24% and 60% of the price."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Clinical stage names are all -ing nouns: Growing, Exporting, Roasting, Retailing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "In clinical each name is printed inside its own chevron and each percentage sits right below it, so every label maps to one stage."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Clinical uses plain words throughout: the band says \"every stage\" and the chevrons name those stages in everyday terms like Roasting."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars in clinical: stage names sit inside four chevron arrows in a single row."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Clinical's dark charcoal names and numerals read clearly on the light sky-blue chevrons, and Retailing is white on strong blue."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Clinical bullets are all actor-verb clauses, e.g. \"Traders sell via brokers\" and \"Shops sell bags to households\"."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The ordered stages in clinical carry small numerals 1-4 before Growing through Retailing."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The two alternative actors under each clinical stage, such as Smallholders and Estates, are marked with round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each clinical bullet pair is introduced by its chevron name and a bold lead-in such as \"24% of the price\"."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Clinical bullets end bare, e.g. \"Estates grow on larger farms\", with trailing punctuation absent."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items in clinical: each detail line starts with a small round bullet dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Clinical bullet text is dark grey on a white page at a comfortable size."
+      }
+    },
+    "consulting": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Consulting's chain flows from Growing at far left through Exporting and Roasting to Retailing at right, the order coffee gains value."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Consulting has 4 chevron stages, between three and ten."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Consulting's lavender and bright-blue chevrons share one height on a single line, each point nesting into the next."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "In consulting the percentage and two bullets of each stage stay under that chevron, e.g. Co-ops sell direct to roasters under Exporting."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Consulting puts the cross-stage fair-trade and bean tracing issue in a light grey banner above the whole chain."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Consulting labels each stage's share of price: 10%, 6%, 24%, 60%, with Retailing highlighted."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Consulting stage names share one gerund form, from Growing to Retailing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Consulting writes each stage name on its chevron with its number, and the share sits directly beneath it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consulting's chevron words like Exporting match the plain vocabulary of the bullets, which speak of traders and roasters."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars in consulting: the labels are written inside connected chevron shapes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Consulting names are near-black on periwinkle chevrons, and the white Retailing text reads on vivid royal blue."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Consulting bullets follow one subject-verb-object pattern, like \"Specialists roast single origins\"."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Consulting numbers its sequential stages 1, 2, 3, 4 inside the chevrons."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Consulting's parallel options under each stage, e.g. Cafés and Shops under Retailing, use dot bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "In consulting a bold share line like \"60% of the price\" heads each bullet group under its stage."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Consulting bullets close on their final word, e.g. \"Commercial roasters blend at scale\" ends at scale with a clean edge."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items in consulting: plain black dot bullets lead every detail line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Consulting bullet text is near-black on white and easy to read."
+      }
+    },
+    "editorial": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Editorial runs Growing, Exporting, Roasting, Retailing left to right, farm first and shop last."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Editorial shows four tan and rust chevron stages, inside the allowed 3-10."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Editorial's four chevrons line up on one band of equal height, each arrow tip pointing into the next notch."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Editorial keeps each stage's detail under it; the Roasting bullet wraps to \"at scale\" yet stays inside its column."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Editorial shows the cross-cutting certification issue as one beige band over the row."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Editorial prints each stage's price share in bold under the chevrons, Retailing's 60% the largest."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Editorial's four stage titles all use the -ing verb-noun form."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Editorial labels each chevron with its own numbered name, with the matching share right under it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Editorial keeps the same plain term \"stage\" in the band and simple stage words on the arrows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars in editorial: names sit within four tan and rust chevrons."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Editorial's black names read on the tan chevrons and the cream-white Retailing on deep rust is clear."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Editorial bullets are parallel clauses naming who does what, e.g. \"Cafés brew and serve each cup\"."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Editorial's ordered stages show numerals 1 to 4 before each chevron name."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Editorial marks the interchangeable options in each column with round bullets, like Traders and Co-ops under Exporting."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Editorial's bullet pairs follow a bold heading such as \"6% of the price\" under each chevron."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Editorial bullet lines finish cleanly with the last word, e.g. \"households\", and carry trailing marks nowhere."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items in editorial: the detail lines begin with simple filled bullet dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Editorial bullets are dark text on the cream page with ample contrast."
+      }
+    },
+    "midnight": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Midnight's chevrons go Growing, Exporting, Roasting to Retailing, input at left and end customer at right."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Midnight counts four stages, fine for the 3-10 range."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Midnight's navy chevrons and periwinkle Retailing share one row height, linked point to notch."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Midnight wraps \"Smallholders grow on family farms\" onto two lines so it stays within Growing's column."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Midnight sets the fair-trade cross-cutting note in a dark slate banner above all four chevrons."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Midnight lists every stage's share under its arrow: 10%, 6%, 24%, 60% of the price."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Midnight uses matching gerunds for all four stage names."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Midnight writes each stage name inside its chevron, the share line directly below on the same column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Midnight uses plain stage terms, and the band's \"every stage\" refers to exactly those four chevrons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars in midnight: four chevron arrows hold the stage names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Midnight's white names read on muted navy chevrons, and enlarged, 4 Retailing is dark navy on periwinkle, clearly legible."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Midnight bullets keep one actor-verb shape, e.g. \"Specialists roast single origins\"."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Midnight marks stage order with numerals 1-4 in light text inside each chevron."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Midnight's two alternative actors per stage are white bullet points, like Estates and Smallholders."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Midnight introduces each bullet pair with a bold white share line, e.g. \"10% of the price\"."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Midnight bullets end on a word such as \"roasters\", with trailing semicolons and commas absent."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items in midnight: each detail line opens with a small white dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Midnight bullet text is near-white on the very dark navy page."
+      }
+    },
+    "neutral": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Neutral orders stages Growing → Exporting → Roasting → Retailing across the slide."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Neutral has exactly four connected stages."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Neutral's lilac-blue chevrons and the cobalt last one sit side by side in one row of equal height."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Neutral's Roasting detail wraps \"at scale\" under its own column, keeping every bullet below its stage."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Neutral sets fair-trade certification and bean tracing in a pale grey strip stretching over all stages."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Neutral shows 10%, 6%, 24% and 60% of the price in bold under each stage."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Neutral names every stage with an -ing word, Growing through Retailing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Neutral places each stage name on its own chevron with the share sitting just beneath."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Neutral uses everyday stage words that match the bullets' talk of farms, traders, roasters and shops."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars in neutral: stage labels are inset within the chevrons."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral's black names sit on light periwinkle chevrons and white Retailing on cobalt, all clear."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Neutral bullets all name an actor then an action, e.g. \"Co-ops sell direct to roasters\"."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Neutral numbers its stage sequence 1 to 4 ahead of each chevron title."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Neutral marks the options in each column with dots, such as Cafés and Shops under Retailing."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Neutral heads each bullet group with a bold share line like \"60% of the price\"."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Neutral bullets stop at the last word, e.g. \"brokers\", with trailing conjunctions absent."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items in neutral: detail lines begin with plain dot bullets."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral bullet text is black on white, fully legible."
+      }
+    },
+    "technical": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Technical runs 1 Growing to 4 Retailing left to right, following the coffee from farm to customer."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Technical draws four stages, within limits."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "Technical's steel-blue chevrons and navy Retailing share one row and height, each pointing into the next."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Technical wraps both the Smallholders and Commercial roasters bullets to stay inside their own stage columns."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "Technical's fair-trade and tracing note is a pale blue-grey band across the full chain width."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Technical gives every stage a bold share: 10%, 6%, 24%, 60% of the price."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Technical's stage labels are all gerunds of the same coffee chain."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Technical's stage names sit inside their chevrons and the share heading falls directly below each one."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Technical's band says \"every stage\" and the chevrons name those stages in plain words like Exporting."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars in technical: names appear inside the four chevron arrows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Enlarged, technical's dark navy 1 Growing reads well on the steel-blue chevron, and white Retailing reads on navy."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Technical bullets share one clause form, e.g. \"Estates grow on larger farms\"."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Technical shows ordered numerals 1, 2, 3, 4 in front of the stage names."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Technical uses small bullets for the two equal options in each column, e.g. Specialists and Commercial roasters."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Technical's bullet groups are led by a bold line like \"24% of the price\"."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Technical bullets end with plain words like \"cup\" and \"households\", free of trailing marks."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items in technical: every detail line starts with a tiny dot bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Technical bullet text is dark navy on a pale blue-white background, easily read."
+      }
+    }
+  },
   "history": [
     {
       "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
