@@ -1,218 +1,287 @@
-import { packageBuild } from "./package-build.mjs"
+import { numberText, textCases, widths } from "./judge-part-catalog.mjs"
 
-export async function partCatalog(repo) {
-  const { style, formats, variablesOf } = await packageBuild(repo, "@airdesign/taste")
-  const { blockDefinitions, resolvedTree } = await packageBuild(repo, "@airdesign/taste", "blocks/index.js")
-  const { kitFor, parts } = await packageBuild(repo, "@airdesign/taste", "parts/index.js")
-  const { sampleOf, variantsOf } = await packageBuild(repo, "@airdesign/taste", "testing/samples.js")
-  const { textFromMarkdown } = await packageBuild(repo, "@airdesign/doom")
-  const { theme } = style("consulting")
-  const { size } = formats.find(({ name }) => name === "wide")
-  const variables = variablesOf(theme, size)
-  const usedBy = new Map()
-  const examples = new Map()
-  for (const [block, definition] of blockDefinitions) {
-    const kit = kitFor(definition, {
-      theme,
-      variables,
-      used(part, owner, props) {
-        const users = usedBy.get(part) ?? new Set()
-        users.add(block)
-        usedBy.set(part, users)
-        if (!examples.has(part)) examples.set(part, props)
-      },
-    })
-    const sample = sampleOf(block)
-    const variants = variantsOf(block).map((variant) => sampleOf(block, variant))
-    for (const form of definition.forms)
-      for (const props of [sample, ...variants, {}]) definition.build(props, kit, form)
-  }
-  const usage = [...usedBy]
-    .map(([name, users]) => ({ name, count: users.size, blocks: [...users] }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-  return {
-    usage,
-    blocks: [...blockDefinitions.keys()],
-    parts,
-    examples,
-    kitFor,
-    resolvedTree,
-    textFromMarkdown,
-    theme,
-    size,
-    variables,
-  }
-}
+export { partCatalog, specimenWidth } from "./judge-part-catalog.mjs"
 
-const widths = [376, 488, 710]
+const sizes = ["Small", "Default", "Large"]
 const columns = [234, 627, 1132]
-const sizeLabels = ["Small", "Default", "Large"]
-const long = "Revenue grew across all regions in the second half"
-const numeric = "1,248.75"
 const padding = (t, r = t, b = t, l = r) => ({ t, r, b, l })
-
 const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" }
 const absolute = (x, y, w, h) => ({ absolute: true, box: box(x, y, w, h), sizing: fixed })
 const frame = (name, props, children) => ({ type: "frame", name, props, children })
-const textKeys =
-  /^(text|title|label|caption|body|detail|value|source|quote|term|definition|line|attribution|code|words|heading|message)$/i
-const nestedTextKeys =
-  /^(text|title|label|caption|body|detail|value|source|quote|term|definition|attribution|heading|message)$/i
+const titleOf = (name) => name[0].toUpperCase() + name.slice(1).replaceAll("-", " ")
+const nested = function* (node) {
+  yield node
+  for (const child of node.children ?? []) yield* nested(child)
+}
+const wordsOf = (node) => [...nested(node)].flatMap(({ props }) => props?.text?.chars ?? [])
+const picturesOf = (node) =>
+  [...nested(node)].filter(({ props }) => props?.fills?.some(({ kind }) => kind === "image")).length
+const hasPaint = (node) =>
+  [...nested(node)].some(
+    ({ props }) =>
+      props?.fills?.length || props?.strokes?.length || props?.text?.chars?.trim() || props?.geometry?.kind === "icon",
+  )
+const letterCount = (text) => text.trim().length
+const lineEnds = (props) =>
+  props?.geometry?.kind === "line" ? [props.geometry.start, props.geometry.end].filter((end) => end.node) : []
 
-function textChange(value, replacement) {
-  if (Array.isArray(value)) return value.map((item, index) => (index === 0 ? textChange(item, replacement) : item))
-  if (value === null || typeof value !== "object") return value
-  return Object.fromEntries(
-    Object.entries(value).map(([name, child]) => [
-      name,
-      nestedTextKeys.test(name) && typeof child === "string" ? replacement : textChange(child, replacement),
+function canShowOnPage({ props }) {
+  const spans = props?.text?.spans
+  return !spans?.length || props.fills?.length > 0 || spans.some(({ color }) => color?.var !== "background")
+}
+
+export function partCases(part, specimens) {
+  const samples = specimens
+    .filter(({ node }) => canShowOnPage(node))
+    .map((sample) => {
+      const words = wordsOf(sample.node)
+      const longest = Math.max(0, ...words.map(letterCount))
+      const prose = Math.max(0, ...words.map((text) => (text.match(/\p{L}/gu) ?? []).length))
+      const emphasis = sample.props.emphasis ?? "default"
+      const digits = Math.max(0, ...words.filter((text) => numberText.test(text.trim())).map(letterCount))
+      const empty = words.some((text) => text.trim() === "") || sample.props.ticks?.length === 0
+      return { ...sample, words, longest, prose, emphasis, digits, empty, pictures: picturesOf(sample.node) }
+    })
+  const ordinary = samples.filter(({ hard, node }) => hard === undefined && hasPaint(node))
+  const hard = (title, matches) =>
+    samples.filter((sample) => (sample.hard === undefined || sample.hard === title) && matches(sample))
+  const isAxis = part.name === "value-axis"
+  const definitions = [
+    ...[...new Set(["default", ...part.variants])].map((emphasis) => [
+      titleOf(emphasis),
+      ordinary.filter((sample) => sample.emphasis === emphasis),
     ]),
+    ["Long text", hard("Long text", ({ longest, digits }) => longest >= 28 || digits >= (isAxis ? 10 : 12))],
+    ["Empty text", hard("Empty text", ({ empty }) => empty)],
+    ["Number text", hard("Number text", ({ digits, props }) => digits > 0 && (!isAxis || props.side === undefined))],
+  ]
+  return definitions.flatMap(([title, candidates]) => {
+    const hardAxis = isAxis && textCases.some(([kind]) => kind === title)
+    const preferred = candidates.filter((sample) => !hardAxis || sample.hard === title)
+    const emphasisRow = !textCases.some(([kind]) => kind === title)
+    const content = (sample) =>
+      (sample.words.length || isAxis || part.group === "container") && title !== "Empty text" && sample.longest === 0
+        ? 2
+        : part.group === "text" && emphasisRow && sample.digits
+          ? 1
+          : 0
+    const rank = (sample) => [
+      content(sample),
+      isAxis && title === "Default" && (sample.block !== "pareto" || sample.props.side !== undefined) ? 1 : 0,
+      -sample.pictures,
+      title === "Number text" ? -Math.min(sample.digits, 12) : sample.words.length,
+      title === "Long text" && !isAxis ? -Math.min(sample.prose, 35) : 0,
+      Math.abs(sample.longest - (title === "Long text" ? 42 : 12)),
+    ]
+    const ranked = preferred.toSorted((a, b) => {
+      const left = rank(a)
+      const right = rank(b)
+      const index = left.findIndex((score, index) => score !== right[index])
+      return index < 0 ? 0 : left[index] - right[index]
+    })
+    return ranked.length ? [{ title, samples: ranked }] : []
+  })
+}
+
+function scoped(sample, prefix) {
+  const geometry = sample.props?.geometry
+  const endOf = (end) => (end.node ? { ...end, node: prefix + end.node } : end)
+  return {
+    ...sample,
+    name: prefix + sample.name,
+    ...(geometry?.kind === "line"
+      ? {
+          props: { ...sample.props, geometry: { ...geometry, start: endOf(geometry.start), end: endOf(geometry.end) } },
+        }
+      : {}),
+    ...(sample.children ? { children: sample.children.map((child) => scoped(child, prefix)) } : {}),
+  }
+}
+
+function placed(node, { x, y, w, h, rotation, flipH, flipV }) {
+  const { plot: _plot, graph: _graph, cell: _cell, ...props } = node.props ?? {}
+  return { ...node, props: { ...props, ...absolute(x, y, w, h), box: { x, y, w, h, rotation, flipH, flipV } } }
+}
+
+function roomFor(sample, measure, column) {
+  const { node } = sample
+  const props = node.props ?? {}
+  const painted = props.geometry?.kind !== "line" && (props.fills?.length || props.strokes?.length)
+  let boxes = measure(sample, column)
+  if (!painted) return boxes
+  for (let next = column + 1; next < widths.length; next += 1) {
+    const placed = boxes?.get(node)
+    if (!placed || (placed.w >= 1 && placed.h >= 1)) break
+    boxes = measure(sample, next)
+  }
+  return boxes
+}
+
+function anchorsOf(root, target, names, boxes) {
+  const context = new Set()
+  const pictures = new Map()
+  const visit = (node, parents) => {
+    if (names.has(node.name) && boxes.has(node)) {
+      const parent = parents.at(-1)
+      const paper = parent?.children.find(
+        (sibling) =>
+          sibling !== node && sibling.props?.fills?.some(({ kind }) => kind === "image") && boxes.has(sibling),
+      )
+      if (paper && !node.props?.fills?.length) pictures.set(node, paper)
+      const enclosing = parents.findLast(
+        (ancestor) => boxes.has(ancestor) && ancestor.props?.fills?.length && ![...nested(ancestor)].includes(target),
+      )
+      context.add(hasPaint(node) ? node : (enclosing ?? node))
+    }
+    for (const child of node.children ?? []) visit(child, [...parents, node])
+  }
+  visit(root, [])
+  const nodes = [...context].filter(
+    (node) => ![...context].some((other) => node !== other && [...nested(other)].includes(node)),
+  )
+  return { nodes, pictures }
+}
+
+function pictureBehind(anchor, picture, boxes, x, y) {
+  const outline = boxes.get(anchor)
+  const image = boxes.get(picture)
+  return frame(
+    `${anchor.name} picture context`,
+    { ...absolute(outline.x - x, outline.y - y, outline.w, outline.h), clip: true },
+    [
+      placed(
+        { ...picture, name: `${anchor.name} backing picture` },
+        { ...image, x: image.x - outline.x, y: image.y - outline.y },
+      ),
+    ],
   )
 }
 
-function caseProps({ props }, base, replacement, emphasis, sizeIndex) {
-  const tested = { ...base, emphasis }
-  const sizes = props.size?.options
-  if (sizes) {
-    const chosen = [
-      sizes.includes("small") ? "small" : undefined,
-      props.size.default,
-      sizes.find((name) => ["large", "heading", "display"].includes(name)),
-    ][sizeIndex]
-    tested.size = chosen ?? props.size.default
+function contents(name, sample, catalog, column, width, height, checkFit = true) {
+  const { node, plot, root } = sample
+  const columnLayout = { mode: "column", gap: 0, align: "center-center", padding: padding(0, 12) }
+  if (root === undefined) return { width, height, layout: columnLayout, children: [node] }
+  const boxes = roomFor(sample, (checkFit && catalog.fit) || catalog.measure, column)
+  if (!boxes) return undefined
+  const drawn = boxes.get(node)
+  if (plot && (drawn === undefined || name === "value-axis")) {
+    const containsBars = plot.children.some((child) => catalog.partNamesOf(child).includes("bar"))
+    const marks = new Set(containsBars ? ["bar", "whisker"] : ["area", "line", "range-bar", "whisker", "point"])
+    const children =
+      name === "value-axis"
+        ? plot.children.filter((child) => child === node || catalog.partNamesOf(child).some((part) => marks.has(part)))
+        : [node]
+    const plotWidth = name === "value-axis" ? width : (boxes.get(plot)?.w ?? width)
+    return { width: plotWidth, height, layout: plot.props.layout, children }
   }
-  for (const [name, property] of Object.entries(props)) {
-    const value = tested[name] ?? property.default
-    if (textKeys.test(name) && !property.options && typeof value === "string") {
-      const words = replacement ?? (value === "" ? "Market outlook" : value)
-      if (property.accepts(words)) tested[name] = words
-    } else if (replacement !== undefined && value !== null && typeof value === "object") {
-      const changed = textChange(value, replacement)
-      if (property.accepts(changed)) tested[name] = changed
-    }
-  }
-  return tested
-}
-
-function plotContent(example, kit, showScale) {
-  const plot = { kind: "linear", min: 0, max: 100 }
+  const family = [...nested(node)]
+  const joined = new Set(family.flatMap(({ props }) => lineEnds(props).map((end) => end.node)))
+  for (const child of family) joined.delete(child.name)
+  const anchors = joined.size ? anchorsOf(root, node, joined, boxes) : { nodes: [], pictures: new Map() }
+  const others = anchors.nodes
+  const nodes = [...others, node]
+  if (drawn === undefined) return { width, height, layout: columnLayout, children: [node] }
+  const area = nodes.map((part) => boxes.get(part))
+  const x = Math.min(...area.map((box) => box.x))
+  const y = Math.min(...area.map((box) => box.y))
+  const right = Math.max(...area.map((box) => box.x + box.w))
+  const bottom = Math.max(...area.map((box) => box.y + box.h))
   return {
-    layout: { mode: "plot", x: plot, y: plot, padding: padding(16, 20, 20, showScale ? 12 : 48) },
+    width: Math.max(1, right - x),
+    height: Math.max(1, bottom - y),
     children: [
-      ...(showScale
-        ? [
-            kit.part(
-              "bar",
-              { name: "Sample series 1", orientation: "vertical", emphasis: "muted" },
-              { plot: { x: [28, 39], y: [0, 65] } },
-            ),
-            kit.part(
-              "bar",
-              { name: "Sample series 2", orientation: "vertical" },
-              { plot: { x: [61, 72], y: [0, 42] } },
-            ),
-          ]
-        : []),
-      example,
+      ...[...anchors.pictures].map(([anchor, picture]) => pictureBehind(anchor, picture, boxes, x, y)),
+      ...nodes.map((part, index) => placed(part, { ...area[index], x: area[index].x - x, y: area[index].y - y })),
     ],
   }
 }
 
-function scopedSamples(samples, scope, kit, width, height) {
-  const names = new Set()
-  const targets = new Set()
-  const inspect = (sample) => {
-    names.add(sample.name)
-    const geometry = sample.props?.geometry
-    if (geometry?.kind === "line") for (const end of [geometry.start, geometry.end]) if (end.node) targets.add(end.node)
-    sample.children?.forEach(inspect)
+function sampleFor(part, catalog, samples, height) {
+  const [first] = samples
+  if (!first.root || part.name === "value-axis" || (first.node.type !== "frame" && part.group !== "connector"))
+    return first
+  const scale = (sample) => {
+    const drawing = contents(part.name, sample, catalog, 0, widths[0], height, false)
+    return Math.min(1, (widths[0] - 12) / drawing.width, (height - 12) / drawing.height)
   }
-  samples.forEach(inspect)
-  const point = (name, at) =>
-    kit.part(
-      "point",
-      { name, emphasis: "muted" },
-      absolute(28 + (at % 2) * (width - 84), 20 + (at % 2) * (height - 48), 12, 12),
-    )
-  const scoped = (name) => `${scope} ${name}`
-  const rename = (sample) => {
-    const geometry = sample.props?.geometry
-    const endOf = (end) => (end.node ? { ...end, node: scoped(end.node) } : end)
-    return {
-      ...sample,
-      name: scoped(sample.name),
-      ...(geometry?.kind === "line"
-        ? {
-            props: {
-              ...sample.props,
-              geometry: {
-                ...geometry,
-                start: endOf(geometry.start),
-                end: endOf(geometry.end),
-              },
-            },
-          }
-        : {}),
-      ...(sample.children ? { children: sample.children.map(rename) } : {}),
+  let best = first
+  let score = scale(first)
+  const tried = new Set([first.block])
+  for (const sample of samples.slice(1)) {
+    if (score >= 0.7 || tried.size >= 12) break
+    if (tried.has(sample.block) || sample.pictures !== first.pictures) continue
+    tried.add(sample.block)
+    const next = scale(sample)
+    if (next > score) {
+      best = sample
+      score = next
     }
   }
-  return [...[...targets].filter((name) => !names.has(name)).map(point), ...samples].map(rename)
+  return best
 }
 
-const scaleSample = {
-  side: "left",
-  baseline: "default",
-  gridlines: "nonzero",
-  mark: "short",
-  ticks: [
-    { at: 100, text: "100" },
-    { at: 50, text: "50" },
-    { at: 0, text: "0" },
-  ],
+const treatmentFor = ({ props }, samples, base, column) => {
+  const size = props?.size
+  if (!size?.options) return base
+  const treatments = [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
+  const available = samples.filter((sample) => sample.pictures === base.pictures && sample.emphasis === base.emphasis)
+  for (const treatment of treatments) {
+    if (!size.options.includes(treatment)) continue
+    const found = available.find((sample) => (sample.props.size ?? size.default) === treatment)
+    if (found) return found
+  }
+  return base
 }
 
-export function partPage(catalog, name, exampleProps) {
-  const { parts, examples, kitFor, resolvedTree, textFromMarkdown, theme, size, variables } = catalog
+function fittedSpecimen(part, catalog, samples, base, column, width, height) {
+  const treatment = treatmentFor(part, samples, base, column)
+  for (const sample of new Set([treatment, base, ...samples])) {
+    const drawing = contents(part.name, sample, catalog, column, width, height)
+    if (drawing) return drawing
+  }
+  return undefined
+}
+
+export function partPage(catalog, name) {
+  const { parts, specimens, resolvedTree, textFromMarkdown, theme, size } = catalog
   const part = parts.find((candidate) => candidate.name === name)
   if (!part) throw new Error(`Unknown part ${name}.`)
-  const owner = { name: name === "swatch" ? "legend" : "Part samples" }
-  const kit = kitFor(owner, { theme, variables })
-  const emphases = part.variants.filter((variant) => part.props.emphasis.accepts(variant))
-  const cases = [
-    ...emphases.map((emphasis) => [emphasis[0].toUpperCase() + emphasis.slice(1), undefined, emphasis]),
-    ["Long text", name === "value-axis" ? "Market demand (millions)" : long, "default"],
-    ["Empty text", "", "default"],
-    ["Number text", numeric, "default"],
-  ]
-  const base = name === "value-axis" ? scaleSample : (exampleProps ?? examples.get(name) ?? {})
-  const neutral = { ...base }
-  if (name === "label" || name === "header") Object.assign(neutral, { text: "Store sales", align: "left" })
-  if (name === "time-axis") neutral.mode = "rail"
-  if (name === "code-snippet") neutral.noteLine = null
-  const label = (text, x, y, w, title = false) => ({
-    type: "shape",
-    name: text,
-    props: {
-      ...absolute(x, y, w, title ? 56 : 28),
-      geometry: { kind: "rect" },
-      text: textFromMarkdown(text, title ? "heading" : "label"),
-    },
-  })
-  const weightOf = (replacement) =>
-    part.group !== "text" ? 1 : replacement === long ? 2.6 : replacement === "" ? 0.6 : 1
-  const unit = (size.h - 148) / cases.reduce((total, [, replacement]) => total + weightOf(replacement), 0)
+  const title = titleOf(name)
+  const cases = partCases(part, specimens.get(name) ?? [])
+  if (!cases.length) throw new Error(`No block samples for ${name}.`)
+  const label = (text, x, y, w, style, align = "left") => {
+    const words = textFromMarkdown(text, style)
+    return {
+      type: "shape",
+      name: text,
+      props: {
+        ...absolute(x, y, w, style === "heading" ? 56 : 28),
+        geometry: { kind: "rect" },
+        text: { ...words, paras: words.paras.map((para) => ({ ...para, align })) },
+      },
+    }
+  }
   const children = [
-    label("Part samples", 72, 32, 700, true),
-    ...sizeLabels.map((caption, i) => ({
-      ...label(caption, columns[i] + 12, 97, widths[i] - 12),
+    label(title, 72, 32, 700, "heading"),
+    ...sizes.map((caption, index) => ({
+      ...label(caption, columns[index], 97, widths[index], "label", "center"),
       name: `${caption} size`,
     })),
   ]
-  let y = 127
-  cases.forEach(([title, replacement, emphasis], row) => {
-    const rowHeight = Math.floor(unit * weightOf(replacement))
-    children.push(label(title, 72, y + 16, 158))
+  const allowance = Math.floor((size.h - 150) / cases.length) - 17
+  const rows = cases.flatMap(({ title, samples }) => {
+    const base = sampleFor(part, catalog, samples, allowance)
+    const examples = widths.map((width, column) =>
+      fittedSpecimen(part, catalog, samples, base, column, width, allowance),
+    )
+    return examples.every(Boolean) ? [{ title, examples }] : []
+  })
+  if (!rows.length) throw new Error(`No block samples fit for ${name}.`)
+  const rowHeight = Math.floor((size.h - 150) / rows.length)
+  for (const [row, { title: caption, examples }] of rows.entries()) {
+    const y = 127 + row * rowHeight
+    children.push(label(caption, 72, y + 16, 158, "label"))
     children.push({
       type: "shape",
       name: `Row divider ${row + 1}`,
@@ -222,43 +291,20 @@ export function partPage(catalog, name, exampleProps) {
         fills: [{ kind: "solid", color: { var: "text2" }, opacity: 0.28 }],
       },
     })
-    widths.forEach((width, column) => {
-      const props = caseProps(part, neutral, replacement, emphasis, column)
-      if (name === "value-axis" && replacement !== undefined) {
-        props.ticks = scaleSample.ticks.map((tick, i) => (i === 0 ? { ...tick, text: replacement } : tick))
-      }
-      const example = kit.part(name, props)
-      const wantsPlot =
-        name === "value-axis" ||
-        example.props?.plot !== undefined ||
-        (example.children ?? []).some(({ props }) => props?.plot !== undefined)
-      const { layout, children: samples } = wantsPlot
-        ? plotContent(example, kit, name === "value-axis")
-        : {
-            layout: { mode: "column", gap: 0, align: "center-left", padding: padding(0, 12) },
-            children: [example],
-          }
+    const height = rowHeight - 17
+    examples.forEach((sample, column) => {
+      const width = widths[column]
       const cell = `Cell ${row + 1}.${column + 1}`
       children.push(
-        frame(
-          cell,
-          { ...absolute(columns[column], y + 9, width, rowHeight - 17), layout, clip: true },
-          scopedSamples(samples, cell, kit, width, rowHeight - 17),
-        ),
+        frame(cell, { ...absolute(columns[column], y + 9, width, height), clip: true }, [
+          frame(
+            `Specimen ${row + 1}.${column + 1}`,
+            { ...absolute(0, 0, sample.width, sample.height), ...(sample.layout ? { layout: sample.layout } : {}) },
+            sample.children.map((child) => scoped(child, `${cell} `)),
+          ),
+        ]),
       )
     })
-    y += rowHeight
-  })
-  return resolvedTree(
-    "Part samples",
-    frame(
-      "Part samples",
-      {
-        box: box(0, 0, size.w, size.h),
-        sizing: fixed,
-      },
-      children,
-    ),
-    { theme, size },
-  )
+  }
+  return resolvedTree(title, frame(title, { box: box(0, 0, size.w, size.h), sizing: fixed }, children), { theme, size })
 }
