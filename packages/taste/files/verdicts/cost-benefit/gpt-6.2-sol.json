@@ -1,0 +1,392 @@
+{
+  "block": "cost-benefit",
+  "definition": "sha256:ce7ae81730093ebff6dc7d28cbc7823158e1d844dcb988ba62eab66bd98355c7",
+  "checklist": "sha256:4c1afd1760f7ab53f09feb6acc8da4085c78fbcf88a3ee71425d9795b25c14f5",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:e3e50ddca742a4273df5da2a58095e4881f300835e34bd9441ac75c184aaf392",
+    "consulting": "sha256:37419cf48a9d146d8e7c327a8f5cd3bb8be67ffb1cb5c272f3db54a94d7899bf",
+    "editorial": "sha256:a8f9235d69042483aabffdadceaf8f716ea94eb18ef69100ea4f4cafc186c9ba",
+    "midnight": "sha256:d10268a49a49c854486c9c34a8503eeb6b3e01cb19295417e5db64af9897d864",
+    "neutral": "sha256:12d8a338d216601af6d3ebd682e20710042fb73b30c823c8021bce5fbc96b265",
+    "technical": "sha256:a354a761c5b7322ef09759d4487f7e3daaca2f95f636d10e1ca79cfacc336354"
+  },
+  "answers": {
+    "clinical": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "The thin baseline runs under all four bars, and the £5.9m build bar is just under half the height of the £12.4m benefit bar. The note puts both on a present-value basis."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "The rightmost blue column carries a bold £4.1m above it, with an equals sign in the gap to its left."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "Reading the equation left to right gives £12.4m less £5.9m less £2.4m, which is the £4.1m printed over the result."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "The first bar is headed Benefits below the baseline and both middle bars are preceded by a minus sign."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The first note below the ranges gives ten years, and the two deductions are separately captioned Build and rollout and Running costs."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "The line above the staff wellbeing note specifies ten years in 2025 prices at 3.5% a year and calls the figures central estimates."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Under the tall Benefits bar the slide prints £10.1m to £14.6m, with comparable low-to-high lines beneath each of the three other columns."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "Staff wellbeing appears on the lowest line under the phrase ‘Not valued in money’."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The £12.4m and £2.4m figures are dark ink on white space above their respective bar tops."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Running costs sits under the center of the shorter red bar and shares its column with £2.4m and the £2.2m to £2.6m range."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The final column says Net benefit in words, echoing the result indicated by the equals sign and the amount directly above it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Benefits and its range read straight across under the first column, and the amounts above the bars use the same horizontal orientation."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no very long category. Even Build and rollout fits on one line within the second bar's width."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The blue result bar rises vertically from a caption centered below it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold Running costs caption is nearly black against white, and the blue Net benefit caption is dark enough to remain distinct below the baseline."
+      }
+    },
+    "consulting": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "Each amount uses £ and m, with the 2025-price discounting stated below the plot. From the common floor the £2.4m column is about one fifth as tall as the £12.4m column."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "After the equals sign a separate saturated-blue block is captioned Net benefit and topped with a heavier £4.1m."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "The two middle figures, £5.9m and £2.4m, total £8.3m, leaving the printed £4.1m out of £12.4m."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "The grey first minus sign assigns Build and rollout to the deductions, and the grey second one does the same for Running costs."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The present-value line states the ten-year window, and the captions distinguish the rollout expense from the expense of running it."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Directly under the row of ranges the note gives a 3.5% annual discount rate, 2025 prices, ten years and central estimates with low and high cases."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "The £5.9m rollout point estimate has a £5.4m to £6.8m line immediately below its category, and the final column also gives £0.7m to £7.0m."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "A second note at lower left names Staff wellbeing as unvalued, separate from the four amounts set over bars."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The £5.9m label above the first red bar and bold £4.1m above the blue bar both use dark text in the white plot area."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Build and rollout caption is centered below the same rectangle that has £5.9m centered above it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The second deduction is directly called Running costs, so the reader can read the subtraction in the exhibit using the caption's plain words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Build and rollout is typeset on a single level line, as is the smaller £5.4m to £6.8m line below it."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no very long category name. Running costs sits on one line under the shorter red column with space to either side."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The chart uses upright columns. The two expense captions sit underneath their bars and are centered there."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Benefits and Build and rollout captions sit on bare white, with the vivid blue result caption also on white below the fill."
+      }
+    },
+    "editorial": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "The rust £4.1m result rises about a third as high as the £12.4m benefit from the same line, with the four £m quantities covered by one discounted present-value note."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "The equation resolves to a rust-colored bar with its own Net benefit caption and an extra-bold £4.1m figure."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "The main figures give 12.4 minus 5.9 minus 2.4, or 4.1 in millions. The low net is also consistent with 10.1 less 6.8 and 2.6."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "The olive column is labeled Benefits, while the first red expense follows one subtraction glyph and the second red expense follows another."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "Beneath Running costs and the other categories the note explicitly calls the amounts present value over ten years."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "The warm-toned footnote specifies the price year as 2025 and annual discounting as 3.5%, along with a ten-year horizon and central estimates."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "A smaller line below Running costs brackets its £2.4m amount with £2.2m to £2.6m, using the same format as the other three columns."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "Below the estimate and discounting sentence, Staff wellbeing is explicitly named as something outside the money totals."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark £2.4m above the short red column sits on the cream canvas, with open space between the numerals and the bar fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The rust Net benefit caption, bold £4.1m and £0.7m to £7.0m range form a single vertical group with the rightmost bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Build and rollout’ and ‘Running costs’ describe the two items shown as deductions in the bar equation using ordinary words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The rust Net benefit caption and the range directly underneath read left to right with no rotation."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category appears. Running costs is a two-word caption that stays well inside its column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars to label along a right edge. The olive and two red rectangles are vertical with captions under their bases."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The olive block's Benefits caption uses dark ink below the bar on cream, and the rust result caption retains a clear edge against that same background."
+      }
+    },
+    "midnight": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "The mint, pink and blue bars rise from one grey line, with the blue £4.1m result roughly one third the height of £12.4m. The light note sets a common discounted basis."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "Bold white £4.1m is isolated above the rightmost periwinkle bar, on the result side of the grey equals sign."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "Following the light subtraction marks leaves £6.5m after rollout and then £4.1m after running costs, matching the final bold amount."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "The pale minus glyphs on the navy background precede the two expense blocks, so their role is visible even without the pink fill."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The first line of blue-grey text below the chart says the amounts cover ten years and the row labels identify the rollout and running expenses."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "The first note calls the bars central estimates of ten-year present value in 2025 prices discounted yearly at 3.5%."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Four pale ranges sit below their labels, ending with £0.7m to £7.0m below the blue Net benefit text."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "A standalone pale line at the bottom lists Staff wellbeing under the wording ‘Not valued in money’."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White amounts sit above the bright bars on the dark navy field, and the smaller blue-grey ranges are clearly visible below."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Benefits is centered beneath the mint bar with £12.4m above and its range below, keeping all three labels on the same axis."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Net benefit caption beneath the periwinkle result expresses in words what the equals sign and £4.1m convey above it."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The two white expense captions and the blue-grey ranges below them run along parallel horizontal lines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No unusually long name is shown. The two-line treatment beneath the mint block contains the short Benefits caption on one line and a numeric range on the other."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No categories sit beside horizontal bars. All four rectangles extend up from the grey line and their captions are centered beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Build and rollout and light-blue Net benefit are both legible on the uninterrupted dark navy below the bars."
+      }
+    },
+    "neutral": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "The £5.9m and £2.4m deductions are drawn to visibly different heights off the same floor, and the common note applies the 2025 price basis to all £m bars."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "A dark bold £4.1m is set immediately above the separate final blue block, which is named Net benefit underneath."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "The expense labels sum to £8.3m out of £12.4m in Benefits, leaving the £4.1m shown after the grey equals sign. The high case also works out to £14.6m less £5.4m and £2.2m, or £7.0m."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "A prominent grey subtraction mark comes before each middle block, distinguishing their arithmetic role from the Benefits block even with every bar rising upward."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "Ten years is written in the opening phrase of the first footnote, which applies to both the rollout and running lines."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "In the line immediately above Staff wellbeing, ten years, 2025 prices, 3.5% per year and the words ‘Central estimates’ all appear."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "The range line beneath Benefits reads £10.1m to £14.6m, and the rightmost Net benefit column has its own £0.7m to £7.0m interval."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "The line aligned with the left edge of the first bar puts Staff wellbeing under ‘Not valued in money’."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The £5.9m and £2.4m atop the red bars appear as dark text isolated from the fills on the white background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The shorter expense bar has its heading Running costs directly below its base, aligned vertically with the £2.4m peak label."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The chart labels the original amount Benefits and the amount left after the two deductions Net benefit, making the shared term clear in the displayed equation."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The short labels beneath the red bars are level with the Benefits caption and the result caption, all reading left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no very long category. Build and rollout is the longest visible name and still occupies a single short line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This plot has vertical columns with labels underneath. Running costs is centered under the third column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The nearly black Build and rollout and strong blue Net benefit appear below the shared line with a plain white ground."
+      }
+    },
+    "technical": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "The roughly half-height £5.9m rollout bar and the £12.4m benefit bar sit on one baseline, with both amounts covered by the same ten-year discounted note and shown in £m."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "The deep-blue result column stands to the right of the large equals sign and carries the only bold amount at its top, £4.1m."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "The blocks carry 12.4, 5.9 and 2.4 in millions of pounds in that order. Their displayed subtraction yields the right-hand total of 4.1."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Two dark slate minus signs flank the rollout block, identifying it and the following Running costs block as deductions from Benefits."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The note directly below the columns states present value over ten years, and the label Running costs identifies the operating expense within that span."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "On the cool pale canvas, the first footnote cites 2025 prices, ten years, discounting at 3.5% a year and central estimates with low and high cases."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "The £5.4m to £6.8m and £2.2m to £2.6m ranges sit under the two expense names, and Benefits and Net benefit have equivalent range lines."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "Staff wellbeing is written in the second footnote under the chart with an explicit ‘Not valued in money’ label."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark £4.1m atop the rightmost bar and its slate range below the caption both have clear separation from the very pale canvas."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The dark blue Net benefit name sits directly under the blue rectangle that the equals sign points to, with the range on the same center line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The simple labels Benefits, Build and rollout, Running costs and Net benefit read in the same order as the visible arithmetic."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The central estimates above the columns and the range text below them are all level, including the line under the navy result."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no very long category name. Its four captions are compact, including Build and rollout beneath the taller cost bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The pale-background chart is made of upright bars, with the leftmost Benefits category caption centered beneath its column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black expense labels and deep-blue result label are printed on pale blue-grey below the bar fills."
+      }
+    }
+  }
+}

@@ -1,43 +1,432 @@
 {
   "block": "cost-benefit",
-  "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+  "definition": "sha256:ce7ae81730093ebff6dc7d28cbc7823158e1d844dcb988ba62eab66bd98355c7",
   "checklist": "sha256:4c1afd1760f7ab53f09feb6acc8da4085c78fbcf88a3ee71425d9795b25c14f5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
-    "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
-    "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66"
+    "clinical": "sha256:e3e50ddca742a4273df5da2a58095e4881f300835e34bd9441ac75c184aaf392",
+    "consulting": "sha256:37419cf48a9d146d8e7c327a8f5cd3bb8be67ffb1cb5c272f3db54a94d7899bf",
+    "editorial": "sha256:a8f9235d69042483aabffdadceaf8f716ea94eb18ef69100ea4f4cafc186c9ba",
+    "midnight": "sha256:d10268a49a49c854486c9c34a8503eeb6b3e01cb19295417e5db64af9897d864",
+    "neutral": "sha256:12d8a338d216601af6d3ebd682e20710042fb73b30c823c8021bce5fbc96b265",
+    "technical": "sha256:a354a761c5b7322ef09759d4487f7e3daaca2f95f636d10e1ca79cfacc336354"
   },
   "answers": {
     "clinical": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "All four bars are pound-million present values on one shared baseline, per the grey footnote: ten years, 2025 prices, 3.5% discount."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "Net benefit sits in its own blue column after an = sign, its £4.1m value set in bold while the parts are regular weight."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "£12.4m minus £5.9m minus £2.4m gives the printed £4.1m; the low and high cases also work (10.1-6.8-2.6=0.7, 14.6-5.4-2.2=7.0); no ratio is shown."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Dark grey minus signs sit between Benefits and Build and rollout and between the two red cost columns, so costs read as subtracted without the red."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The footnote says the figures cover ten years, and the cost split separates Build and rollout from Running costs."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Footnote under the axis: present value over ten years, 2025 prices, 3.5% a year discount, central estimates."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Each column has a range under its name, e.g. Benefits £10.1m to £14.6m, and the footnote calls the headline figures central estimates."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "Last line of the slide reads 'Not valued in money: Staff wellbeing'."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values like £12.4m are near-black on white; the blue Net benefit heading is a deep enough blue to read clearly on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold names Benefits, Build and rollout, Running costs and Net benefit sit centred directly under their own columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Column names use everyday words (Benefits, Running costs, Net benefit) that match the footnote's 'central estimates' framing without jargon."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every column name and £ value above the clinical bars is set level, none rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: the longest name is 'Build and rollout', three short words fitting under its 300px-wide red column."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: vertical columns in deep green and bright red rise from a shared baseline toward a dark-grey Net benefit column, with the blue 'Net benefit' label and ranges like '£0.7m to £7.0m' centred under it."
+        "evidence": "No horizontal bars: four vertical columns stand on a baseline with names centred below them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Column names are bold dark slate on pure white; the range lines in mid grey remain clearly legible."
+      }
+    },
+    "consulting": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "Benefit, cost and net columns are all in £m and rise from the same grey baseline; the note fixes one basis of 2025 prices discounted at 3.5%."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "The bright blue fourth column is labelled Net benefit in blue, its £4.1m figure printed heavier than the other values, after an equals sign."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "Checking the consulting slide: 12.4 - 5.9 - 2.4 = 4.1 matches the net, and the range ends give 0.7 and 7.0 as printed; no ratio appears."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Thin grey dash operators between columns mark Build and rollout and Running costs as subtractions, independent of their crimson fill."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "'Present value over ten years' states the period, and Build and rollout is kept apart from ongoing Running costs."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "The grey caption states ten-year period, 2025 price year, a 3.5% discount rate and that these are central estimates."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Ranges such as £5.4m to £6.8m and £0.7m to £7.0m are printed under each column name."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "A separate grey line names Staff wellbeing as not valued in money."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black value labels on white; the vivid blue Net benefit name is dark enough on white to pass for this bold size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each of the four names is centred below its column, so Running costs clearly names the short crimson bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names like 'Net benefit' and 'Running costs' are plain and consistent with the caption's wording about estimates."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All names, ranges and £ values read left to right on level baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long names; categories are at most three words, such as Running costs under the second crimson column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Bars here are vertical columns, not horizontal bars with labels beside them; names sit beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-navy names on white and mid-grey range text both read with strong contrast."
       }
     },
     "editorial": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "Olive benefit, crimson cost and rust net columns all use £m and share one baseline on the cream page; one discounted 2025-price basis is stated."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "Net benefit gets its own rust-coloured column and rust heading, with the £4.1m above it in bold after an = sign."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "The editorial figures reconcile: £12.4m less £5.9m and £2.4m leaves £4.1m, and the low/high cases give £0.7m and £7.0m; no ratio is printed."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Brown-grey minus marks precede both cost columns and an equals mark precedes the net, so the arithmetic reads without the colours."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The caption sets a ten-year period, and Build and rollout is split from Running costs as up-front versus ongoing."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Caption on cream: present value over ten years, 2025 prices, 3.5% a year, central estimates with low and high cases."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Below the names: £10.1m to £14.6m, £5.4m to £6.8m, £2.2m to £2.6m and £0.7m to £7.0m."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "'Not valued in money: Staff wellbeing' sits as the final line below the caption."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values are near-black on cream; the rust Net benefit heading is a dark burnt orange that holds up on the light cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names in a wide-tracked sans sit centred under the olive, crimson and rust columns they belong to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use plain terms (Benefits, Build and rollout, Net benefit) matching the caption's language."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The letter-spaced names and their ranges are all set horizontally."
+      },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the four labels are short, 'Benefits', 'Build and rollout', 'Running costs' and 'Net benefit' (in rust), each with a range line beneath it."
+        "evidence": "No long category names: 'Build and rollout' is the longest and fits easily under the crimson column."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: four vertical columns (dark green £12.4m, crimson £5.9m and £2.4m, grey £4.1m) are joined by minus and equals signs, with labels centred below each column."
+        "evidence": "No side labels: the editorial chart uses upright columns with names centred below each."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black names on cream are strong; the grey-brown ranges remain readable."
       }
     },
     "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: on dark navy, a mint Benefits column, coral cost columns and a light-grey net column stand vertically. White labels sit centred beneath each column, and the 'Net benefit' label is periwinkle."
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "On the navy slide the mint, coral and periwinkle columns all rise from one thin grey baseline in £m, on the single discounted basis the caption states."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "Net benefit is the last periwinkle column with a periwinkle heading and a bold white £4.1m, placed after an equals sign."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "White values 12.4, 5.9 and 2.4 net to the printed 4.1; the ranges also net to £0.7m and £7.0m; there is no ratio."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Light grey minus bars float between the mint benefit and each coral cost column, marking costs as deductions."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The light grey caption gives a ten-year window, and costs are split into Build and rollout and Running costs."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Caption: ten years, 2025 prices, 3.5% a year discount, central estimates with low and high cases beneath."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Under each white name a grey range is shown, e.g. £2.2m to £2.6m for Running costs."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "Grey text at the bottom left names Staff wellbeing as not valued in money."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White £ values on near-black navy contrast very strongly; periwinkle Net benefit is light enough on the dark ground."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold names are centred under each coloured column, e.g. Benefits under the tall mint bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words Benefits, Running costs, Net benefit agree with the caption's wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All white names and grey ranges on the dark slide are horizontal."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the four bar labels are short ('Benefits', 'Build and rollout', 'Running costs', 'Net benefit') and each sits on one line with its range beneath, e.g. '£5.4m to £6.8m'."
+        "evidence": "No very long category: four short names, the longest 'Build and rollout' beneath the first coral column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; mint, coral and periwinkle columns are vertical with names centred under them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White names and light grey ranges against the dark navy background read with ample contrast."
+      }
+    },
+    "neutral": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "Neutral-style columns (deep teal, red, royal blue) are all £m present values sharing one baseline and one stated 3.5%-discount basis."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "After a heavy = sign, the royal blue Net benefit column carries a bold £4.1m and a blue heading, distinct from the cost parts."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "Sum checks out on this slide: 12.4 − 5.9 − 2.4 = 4.1, low case 0.7, high case 7.0; no benefit-cost ratio is shown."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Thick grey minus operators are drawn before each red cost column, so costs are distinguishable without the red."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "'over ten years' in the footnote sets the period; Build and rollout versus Running costs separates up-front from ongoing spend."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "The grey footnote lists ten years, 2025 prices, 3.5% discount and central estimates."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Low-to-high cases are printed under every column, with Net benefit spanning £0.7m to £7.0m."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "The bottom line 'Not valued in money: Staff wellbeing' names the unvalued benefit."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values are black on white; the royal blue Net benefit heading is dark enough against white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold black column names in a geometric sans sit directly under the teal, red and blue columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain names that match the footnote: Benefits, Build and rollout, Running costs, Net benefit."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Names, ranges and top values on the neutral slide are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the neutral columns carry short spelled-out names such as Running costs and Build and rollout."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This is a vertical column chart; there are no category labels beside horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black names on white and mid-grey ranges are clearly legible."
+      }
+    },
+    "technical": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white page all columns are £m in present value from one baseline, matching the caption's single basis."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "Navy-blue Net benefit column stands apart after a slate = sign with a bold dark £4.1m label above it."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "Technical slide figures: 12.4 less 5.9 less 2.4 equals the 4.1 shown; ranges reconcile to 0.7 and 7.0; no ratio."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Slate minus signs between columns make Build and rollout and Running costs read as deductions regardless of fill."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "The slate caption says ten years, and costs are divided into build/rollout and running."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Slate caption: present value over ten years, 2025 prices, discounted at 3.5% a year, central estimates."
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Ranges in slate type sit under every name, e.g. £10.1m to £14.6m for Benefits."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "'Not valued in money: Staff wellbeing' appears beneath the basis caption."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black values on the very pale background contrast strongly; Net benefit in navy blue also passes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Wide sans names sit centred under the dark teal, red and navy columns they describe."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The names are everyday terms consistent with the caption wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All label text in the technical style runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long name; the longest category 'Build and rollout' spans less than its column width."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four upright columns with labels centred beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black names and slate ranges on the pale blue-white page are clearly readable."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+      "checklist": "sha256:4c1afd1760f7ab53f09feb6acc8da4085c78fbcf88a3ee71425d9795b25c14f5",
+      "images": {
+        "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+        "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+        "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: vertical columns in deep green and bright red rise from a shared baseline toward a dark-grey Net benefit column, with the blue 'Net benefit' label and ranges like '£0.7m to £7.0m' centred under it."
+          }
+        },
+        "editorial": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the four labels are short, 'Benefits', 'Build and rollout', 'Running costs' and 'Net benefit' (in rust), each with a range line beneath it."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four vertical columns (dark green £12.4m, crimson £5.9m and £2.4m, grey £4.1m) are joined by minus and equals signs, with labels centred below each column."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: on dark navy, a mint Benefits column, coral cost columns and a light-grey net column stand vertically. White labels sit centred beneath each column, and the 'Net benefit' label is periwinkle."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the four bar labels are short ('Benefits', 'Build and rollout', 'Running costs', 'Net benefit') and each sits on one line with its range beneath, e.g. '£5.4m to £6.8m'."
+          }
+        }
+      }
+    }
+  ]
 }

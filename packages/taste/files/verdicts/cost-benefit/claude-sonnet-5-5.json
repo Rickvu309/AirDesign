@@ -1,394 +1,14 @@
 {
   "block": "cost-benefit",
-  "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+  "definition": "sha256:ce7ae81730093ebff6dc7d28cbc7823158e1d844dcb988ba62eab66bd98355c7",
   "checklist": "sha256:4c1afd1760f7ab53f09feb6acc8da4085c78fbcf88a3ee71425d9795b25c14f5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
-    "consulting": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
-    "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
-    "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
-    "neutral": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
-    "technical": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c"
-  },
-  "answers": {
-    "clinical": {
-      "cb-one-basis": {
-        "answer": "yes",
-        "evidence": "All four columns are in £m, share one baseline and one scale (12.4 is about 320px, 5.9 about 153px, 2.4 about 63px, 4.1 about 106px), and the note gives one present-value basis."
-      },
-      "cb-net-shown": {
-        "answer": "yes",
-        "evidence": "Net benefit £4.1m is a bold figure over a separate grey column after an equals sign, with an accent-blue heading."
-      },
-      "cb-adds-up": {
-        "answer": "yes",
-        "evidence": "12.4 minus 5.9 minus 2.4 is 4.1, and the low and high cases also work (10.1 minus 6.8 minus 2.6 is 0.7, 14.6 minus 5.4 minus 2.2 is 7.0); no ratio is shown."
-      },
-      "cb-sides-apart": {
-        "answer": "yes",
-        "evidence": "Minus signs sit between Benefits and each cost column, an equals sign precedes the net, and one heading reads Running costs, so the sides read without colour."
-      },
-      "cb-timing": {
-        "answer": "yes",
-        "evidence": "The note states present value over ten years, and Build and rollout against Running costs separates one-off from recurring."
-      },
-      "cb-basis-stated": {
-        "answer": "yes",
-        "evidence": "Note reads in 2025 prices, discounted at 3.5% a year, central estimates with low and high cases."
-      },
-      "cb-range-shown": {
-        "answer": "yes",
-        "evidence": "Each column has a range beneath it, such as £10.1m to £14.6m and £0.7m to £7.0m for net."
-      },
-      "cb-unvalued-named": {
-        "answer": "yes",
-        "evidence": "A line reads Not valued in money: Staff wellbeing."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value labels are near-black on white (about 14:1); range text and note are about 6.4:1; the blue heading about 6.4:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Benefits, Build and rollout, Running costs and Net benefit each name one column."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The same plain terms (benefit, costs, estimates, 2025 prices) are used in the labels and the note."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Longest name Build and rollout fits on one line in full."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Column names are near-black on white and the grey text is about 6.4:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Four vertical columns (Benefits, Build and rollout, Running costs, Net benefit) with centred captions underneath; no horizontal bars."
-      }
-    },
-    "consulting": {
-      "cb-one-basis": {
-        "answer": "yes",
-        "evidence": "Every column is in £m on one baseline and one scale (about 26px per £m across all four), under a single present-value, 2025-price basis."
-      },
-      "cb-net-shown": {
-        "answer": "yes",
-        "evidence": "£4.1m is printed in bold above the grey net column after an equals sign, with a bright-blue Net benefit heading."
-      },
-      "cb-adds-up": {
-        "answer": "yes",
-        "evidence": "12.4 minus 5.9 minus 2.4 is 4.1; low case 10.1 minus 6.8 minus 2.6 is 0.7 and high case 14.6 minus 5.4 minus 2.2 is 7.0."
-      },
-      "cb-sides-apart": {
-        "answer": "yes",
-        "evidence": "Grey minus signs between Benefits and the two cost columns, an equals sign before the net, and the heading Running costs mark the sides without colour."
-      },
-      "cb-timing": {
-        "answer": "yes",
-        "evidence": "The note says present value over ten years, and Build and rollout versus Running costs separates one-off from recurring."
-      },
-      "cb-basis-stated": {
-        "answer": "yes",
-        "evidence": "The note gives 2025 prices, 3.5% a year discount, and central estimates."
-      },
-      "cb-range-shown": {
-        "answer": "yes",
-        "evidence": "Low-to-high ranges sit under every column heading, net included."
-      },
-      "cb-unvalued-named": {
-        "answer": "yes",
-        "evidence": "Not valued in money: Staff wellbeing is stated."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Value labels near-black on white (about 17:1), ranges and note grey at about 5.8:1, blue Net benefit about 5.7:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each heading plainly names its column."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headings and note use the same plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Build and rollout is short enough to show in full."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Headings near-black on white and the grey labels about 5.8:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Four vertical columns (Benefits £12.4m, Build and rollout £5.9m, Running costs £2.4m, Net benefit £4.1m) with centred labels beneath; no horizontal bars."
-      }
-    },
-    "editorial": {
-      "cb-one-basis": {
-        "answer": "yes",
-        "evidence": "All columns are in £m on one baseline and one scale, with one present-value, 2025-price, discounted basis stated."
-      },
-      "cb-net-shown": {
-        "answer": "yes",
-        "evidence": "£4.1m is bold above a separate warm-grey column after an equals sign, with a rust Net benefit heading."
-      },
-      "cb-adds-up": {
-        "answer": "yes",
-        "evidence": "12.4 minus 5.9 minus 2.4 gives 4.1, and the ranges tie (0.7 and 7.0)."
-      },
-      "cb-sides-apart": {
-        "answer": "yes",
-        "evidence": "Minus signs between the columns, an equals sign before the net and the Running costs heading separate costs from benefits without colour."
-      },
-      "cb-timing": {
-        "answer": "yes",
-        "evidence": "The note states present value over ten years; Build and rollout and Running costs distinguish one-off from recurring."
-      },
-      "cb-basis-stated": {
-        "answer": "yes",
-        "evidence": "2025 prices, 3.5% a year, central estimates are all in the note."
-      },
-      "cb-range-shown": {
-        "answer": "yes",
-        "evidence": "Every column shows a range such as £5.4m to £6.8m under its name."
-      },
-      "cb-unvalued-named": {
-        "answer": "yes",
-        "evidence": "The line Not valued in money: Staff wellbeing is present."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black value labels on cream (about 15:1), warm-grey ranges and note about 6.0:1, rust heading about 5.3:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each heading names one column."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms in the headings and note."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark headings on cream and warm-grey text at about 6.0:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical green, crimson and grey columns on a cream page with labels centred below; no horizontal bars."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the four bar labels are Benefits, Build and rollout, Running costs and Net benefit, each short enough to sit on one line under its bar."
-      }
-    },
-    "midnight": {
-      "cb-one-basis": {
-        "answer": "yes",
-        "evidence": "All columns are in £m on one baseline and scale under one stated basis."
-      },
-      "cb-net-shown": {
-        "answer": "yes",
-        "evidence": "£4.1m is bold white above a separate light-grey net column after an equals sign, with a blue Net benefit heading."
-      },
-      "cb-adds-up": {
-        "answer": "yes",
-        "evidence": "12.4 minus 5.9 minus 2.4 is 4.1; low 0.7 and high 7.0 follow from the component ranges."
-      },
-      "cb-sides-apart": {
-        "answer": "yes",
-        "evidence": "Grey minus signs between columns, an equals sign before the net and the Running costs heading carry the sides without colour."
-      },
-      "cb-timing": {
-        "answer": "yes",
-        "evidence": "Present value over ten years is stated and Build and rollout against Running costs marks one-off and recurring."
-      },
-      "cb-basis-stated": {
-        "answer": "yes",
-        "evidence": "The note gives 2025 prices, 3.5% a year and central estimates."
-      },
-      "cb-range-shown": {
-        "answer": "yes",
-        "evidence": "Each column carries a low-to-high range."
-      },
-      "cb-unvalued-named": {
-        "answer": "yes",
-        "evidence": "Not valued in money: Staff wellbeing is named."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white value labels on navy (about 16.7:1); grey ranges and note about 7.4:1; blue heading about 6.7:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings name their columns clearly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Build and rollout fits in full."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White headings and light-grey text on navy are well above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Mint, coral and grey vertical columns on a dark page with centred labels; no horizontal bars."
-      }
-    },
-    "neutral": {
-      "cb-one-basis": {
-        "answer": "yes",
-        "evidence": "All values are in £m on one baseline and scale, with one stated present-value basis."
-      },
-      "cb-net-shown": {
-        "answer": "yes",
-        "evidence": "£4.1m is bold above its own slate column following an equals sign, with a blue Net benefit heading."
-      },
-      "cb-adds-up": {
-        "answer": "yes",
-        "evidence": "12.4 minus 5.9 minus 2.4 is 4.1; 10.1 minus 6.8 minus 2.6 is 0.7 and 14.6 minus 5.4 minus 2.2 is 7.0."
-      },
-      "cb-sides-apart": {
-        "answer": "yes",
-        "evidence": "Minus signs between the columns, an equals sign before the net, and the Running costs heading separate the sides without colour."
-      },
-      "cb-timing": {
-        "answer": "yes",
-        "evidence": "Note states ten years present value; Build and rollout versus Running costs indicates one-off and recurring."
-      },
-      "cb-basis-stated": {
-        "answer": "yes",
-        "evidence": "Note: 2025 prices, discounted at 3.5% a year, central estimates."
-      },
-      "cb-range-shown": {
-        "answer": "yes",
-        "evidence": "Low-to-high ranges shown beneath every heading."
-      },
-      "cb-unvalued-named": {
-        "answer": "yes",
-        "evidence": "Not valued in money: Staff wellbeing."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black value labels on white (about 17.6:1), grey ranges and note about 6.0:1, blue heading about 5.9:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each heading names one column."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain, consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Names fit in full."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark headings and grey text on white, all above 5.9:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical columns with minus and equals signs between them and category labels centred below each column; no horizontal bars."
-      }
-    },
-    "technical": {
-      "cb-one-basis": {
-        "answer": "yes",
-        "evidence": "All columns in £m share one baseline and scale, with one stated present-value basis."
-      },
-      "cb-net-shown": {
-        "answer": "yes",
-        "evidence": "£4.1m is bold above a separate slate net column after an equals sign, with a deep-blue Net benefit heading."
-      },
-      "cb-adds-up": {
-        "answer": "yes",
-        "evidence": "12.4 minus 5.9 minus 2.4 is 4.1, and the low and high cases tie to 0.7 and 7.0."
-      },
-      "cb-sides-apart": {
-        "answer": "yes",
-        "evidence": "Minus signs between columns, an equals sign before the net and the Running costs heading tell costs from benefits without colour."
-      },
-      "cb-timing": {
-        "answer": "yes",
-        "evidence": "Ten-year present value is stated; Build and rollout against Running costs marks one-off and recurring."
-      },
-      "cb-basis-stated": {
-        "answer": "yes",
-        "evidence": "2025 prices, 3.5% a year, central estimates are written in the note."
-      },
-      "cb-range-shown": {
-        "answer": "yes",
-        "evidence": "Every column has a low-to-high range under its heading."
-      },
-      "cb-unvalued-named": {
-        "answer": "yes",
-        "evidence": "Not valued in money: Staff wellbeing is named."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black value labels on near-white (about 15.9:1), slate ranges and note about 7.2:1, blue heading about 7.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings name each column clearly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain, consistent terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Build and rollout is complete on one line."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark headings and slate text on near-white, 7:1 or better."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical green, red and grey columns with labels centred under each; no horizontal bars with side labels."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
@@ -687,50 +307,979 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:bc44ef65d14dd734d3565b14b41a62ad868b51afe0da45518c27b6741063879b",
+      "checklist": "sha256:4c1afd1760f7ab53f09feb6acc8da4085c78fbcf88a3ee71425d9795b25c14f5",
+      "images": {
+        "clinical": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+        "consulting": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+        "editorial": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+        "midnight": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
+        "neutral": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+        "technical": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+          "freshHash": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+          "freshHash": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+          "freshHash": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:97b90e67f2dad9372743da02822ce5358aee0054930dd6bcb1dfbd76f8f55145",
+          "freshHash": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "neutral": {
+          "judgedHash": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+          "freshHash": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c",
+          "freshHash": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "cb-one-basis": {
+            "answer": "yes",
+            "evidence": "All four columns are in £m, share one baseline and one scale (12.4 is about 320px, 5.9 about 153px, 2.4 about 63px, 4.1 about 106px), and the note gives one present-value basis."
+          },
+          "cb-net-shown": {
+            "answer": "yes",
+            "evidence": "Net benefit £4.1m is a bold figure over a separate grey column after an equals sign, with an accent-blue heading."
+          },
+          "cb-adds-up": {
+            "answer": "yes",
+            "evidence": "12.4 minus 5.9 minus 2.4 is 4.1, and the low and high cases also work (10.1 minus 6.8 minus 2.6 is 0.7, 14.6 minus 5.4 minus 2.2 is 7.0); no ratio is shown."
+          },
+          "cb-sides-apart": {
+            "answer": "yes",
+            "evidence": "Minus signs sit between Benefits and each cost column, an equals sign precedes the net, and one heading reads Running costs, so the sides read without colour."
+          },
+          "cb-timing": {
+            "answer": "yes",
+            "evidence": "The note states present value over ten years, and Build and rollout against Running costs separates one-off from recurring."
+          },
+          "cb-basis-stated": {
+            "answer": "yes",
+            "evidence": "Note reads in 2025 prices, discounted at 3.5% a year, central estimates with low and high cases."
+          },
+          "cb-range-shown": {
+            "answer": "yes",
+            "evidence": "Each column has a range beneath it, such as £10.1m to £14.6m and £0.7m to £7.0m for net."
+          },
+          "cb-unvalued-named": {
+            "answer": "yes",
+            "evidence": "A line reads Not valued in money: Staff wellbeing."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value labels are near-black on white (about 14:1); range text and note are about 6.4:1; the blue heading about 6.4:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Benefits, Build and rollout, Running costs and Net benefit each name one column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The same plain terms (benefit, costs, estimates, 2025 prices) are used in the labels and the note."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Longest name Build and rollout fits on one line in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Column names are near-black on white and the grey text is about 6.4:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four vertical columns (Benefits, Build and rollout, Running costs, Net benefit) with centred captions underneath; no horizontal bars."
+          }
+        },
+        "consulting": {
+          "cb-one-basis": {
+            "answer": "yes",
+            "evidence": "Every column is in £m on one baseline and one scale (about 26px per £m across all four), under a single present-value, 2025-price basis."
+          },
+          "cb-net-shown": {
+            "answer": "yes",
+            "evidence": "£4.1m is printed in bold above the grey net column after an equals sign, with a bright-blue Net benefit heading."
+          },
+          "cb-adds-up": {
+            "answer": "yes",
+            "evidence": "12.4 minus 5.9 minus 2.4 is 4.1; low case 10.1 minus 6.8 minus 2.6 is 0.7 and high case 14.6 minus 5.4 minus 2.2 is 7.0."
+          },
+          "cb-sides-apart": {
+            "answer": "yes",
+            "evidence": "Grey minus signs between Benefits and the two cost columns, an equals sign before the net, and the heading Running costs mark the sides without colour."
+          },
+          "cb-timing": {
+            "answer": "yes",
+            "evidence": "The note says present value over ten years, and Build and rollout versus Running costs separates one-off from recurring."
+          },
+          "cb-basis-stated": {
+            "answer": "yes",
+            "evidence": "The note gives 2025 prices, 3.5% a year discount, and central estimates."
+          },
+          "cb-range-shown": {
+            "answer": "yes",
+            "evidence": "Low-to-high ranges sit under every column heading, net included."
+          },
+          "cb-unvalued-named": {
+            "answer": "yes",
+            "evidence": "Not valued in money: Staff wellbeing is stated."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Value labels near-black on white (about 17:1), ranges and note grey at about 5.8:1, blue Net benefit about 5.7:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each heading plainly names its column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headings and note use the same plain terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Build and rollout is short enough to show in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Headings near-black on white and the grey labels about 5.8:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four vertical columns (Benefits £12.4m, Build and rollout £5.9m, Running costs £2.4m, Net benefit £4.1m) with centred labels beneath; no horizontal bars."
+          }
+        },
+        "editorial": {
+          "cb-one-basis": {
+            "answer": "yes",
+            "evidence": "All columns are in £m on one baseline and one scale, with one present-value, 2025-price, discounted basis stated."
+          },
+          "cb-net-shown": {
+            "answer": "yes",
+            "evidence": "£4.1m is bold above a separate warm-grey column after an equals sign, with a rust Net benefit heading."
+          },
+          "cb-adds-up": {
+            "answer": "yes",
+            "evidence": "12.4 minus 5.9 minus 2.4 gives 4.1, and the ranges tie (0.7 and 7.0)."
+          },
+          "cb-sides-apart": {
+            "answer": "yes",
+            "evidence": "Minus signs between the columns, an equals sign before the net and the Running costs heading separate costs from benefits without colour."
+          },
+          "cb-timing": {
+            "answer": "yes",
+            "evidence": "The note states present value over ten years; Build and rollout and Running costs distinguish one-off from recurring."
+          },
+          "cb-basis-stated": {
+            "answer": "yes",
+            "evidence": "2025 prices, 3.5% a year, central estimates are all in the note."
+          },
+          "cb-range-shown": {
+            "answer": "yes",
+            "evidence": "Every column shows a range such as £5.4m to £6.8m under its name."
+          },
+          "cb-unvalued-named": {
+            "answer": "yes",
+            "evidence": "The line Not valued in money: Staff wellbeing is present."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black value labels on cream (about 15:1), warm-grey ranges and note about 6.0:1, rust heading about 5.3:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each heading names one column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms in the headings and note."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark headings on cream and warm-grey text at about 6.0:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical green, crimson and grey columns on a cream page with labels centred below; no horizontal bars."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the four bar labels are Benefits, Build and rollout, Running costs and Net benefit, each short enough to sit on one line under its bar."
+          }
+        },
+        "midnight": {
+          "cb-one-basis": {
+            "answer": "yes",
+            "evidence": "All columns are in £m on one baseline and scale under one stated basis."
+          },
+          "cb-net-shown": {
+            "answer": "yes",
+            "evidence": "£4.1m is bold white above a separate light-grey net column after an equals sign, with a blue Net benefit heading."
+          },
+          "cb-adds-up": {
+            "answer": "yes",
+            "evidence": "12.4 minus 5.9 minus 2.4 is 4.1; low 0.7 and high 7.0 follow from the component ranges."
+          },
+          "cb-sides-apart": {
+            "answer": "yes",
+            "evidence": "Grey minus signs between columns, an equals sign before the net and the Running costs heading carry the sides without colour."
+          },
+          "cb-timing": {
+            "answer": "yes",
+            "evidence": "Present value over ten years is stated and Build and rollout against Running costs marks one-off and recurring."
+          },
+          "cb-basis-stated": {
+            "answer": "yes",
+            "evidence": "The note gives 2025 prices, 3.5% a year and central estimates."
+          },
+          "cb-range-shown": {
+            "answer": "yes",
+            "evidence": "Each column carries a low-to-high range."
+          },
+          "cb-unvalued-named": {
+            "answer": "yes",
+            "evidence": "Not valued in money: Staff wellbeing is named."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white value labels on navy (about 16.7:1); grey ranges and note about 7.4:1; blue heading about 6.7:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings name their columns clearly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Build and rollout fits in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White headings and light-grey text on navy are well above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Mint, coral and grey vertical columns on a dark page with centred labels; no horizontal bars."
+          }
+        },
+        "neutral": {
+          "cb-one-basis": {
+            "answer": "yes",
+            "evidence": "All values are in £m on one baseline and scale, with one stated present-value basis."
+          },
+          "cb-net-shown": {
+            "answer": "yes",
+            "evidence": "£4.1m is bold above its own slate column following an equals sign, with a blue Net benefit heading."
+          },
+          "cb-adds-up": {
+            "answer": "yes",
+            "evidence": "12.4 minus 5.9 minus 2.4 is 4.1; 10.1 minus 6.8 minus 2.6 is 0.7 and 14.6 minus 5.4 minus 2.2 is 7.0."
+          },
+          "cb-sides-apart": {
+            "answer": "yes",
+            "evidence": "Minus signs between the columns, an equals sign before the net, and the Running costs heading separate the sides without colour."
+          },
+          "cb-timing": {
+            "answer": "yes",
+            "evidence": "Note states ten years present value; Build and rollout versus Running costs indicates one-off and recurring."
+          },
+          "cb-basis-stated": {
+            "answer": "yes",
+            "evidence": "Note: 2025 prices, discounted at 3.5% a year, central estimates."
+          },
+          "cb-range-shown": {
+            "answer": "yes",
+            "evidence": "Low-to-high ranges shown beneath every heading."
+          },
+          "cb-unvalued-named": {
+            "answer": "yes",
+            "evidence": "Not valued in money: Staff wellbeing."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black value labels on white (about 17.6:1), grey ranges and note about 6.0:1, blue heading about 5.9:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each heading names one column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain, consistent terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Names fit in full."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark headings and grey text on white, all above 5.9:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical columns with minus and equals signs between them and category labels centred below each column; no horizontal bars."
+          }
+        },
+        "technical": {
+          "cb-one-basis": {
+            "answer": "yes",
+            "evidence": "All columns in £m share one baseline and scale, with one stated present-value basis."
+          },
+          "cb-net-shown": {
+            "answer": "yes",
+            "evidence": "£4.1m is bold above a separate slate net column after an equals sign, with a deep-blue Net benefit heading."
+          },
+          "cb-adds-up": {
+            "answer": "yes",
+            "evidence": "12.4 minus 5.9 minus 2.4 is 4.1, and the low and high cases tie to 0.7 and 7.0."
+          },
+          "cb-sides-apart": {
+            "answer": "yes",
+            "evidence": "Minus signs between columns, an equals sign before the net and the Running costs heading tell costs from benefits without colour."
+          },
+          "cb-timing": {
+            "answer": "yes",
+            "evidence": "Ten-year present value is stated; Build and rollout against Running costs marks one-off and recurring."
+          },
+          "cb-basis-stated": {
+            "answer": "yes",
+            "evidence": "2025 prices, 3.5% a year, central estimates are written in the note."
+          },
+          "cb-range-shown": {
+            "answer": "yes",
+            "evidence": "Every column has a low-to-high range under its heading."
+          },
+          "cb-unvalued-named": {
+            "answer": "yes",
+            "evidence": "Not valued in money: Staff wellbeing is named."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black value labels on near-white (about 15.9:1), slate ranges and note about 7.2:1, blue heading about 7.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings name each column clearly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain, consistent terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Build and rollout is complete on one line."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark headings and slate text on near-white, 7:1 or better."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical green, red and grey columns with labels centred under each; no horizontal bars with side labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "cb-one-basis",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cb-net-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cb-adds-up",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cb-sides-apart",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cb-timing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cb-basis-stated",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cb-range-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cb-unvalued-named",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cb-one-basis",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cb-net-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cb-adds-up",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cb-sides-apart",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cb-timing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cb-basis-stated",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cb-range-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cb-unvalued-named",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cb-one-basis",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cb-net-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cb-adds-up",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cb-sides-apart",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cb-timing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cb-basis-stated",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cb-range-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cb-unvalued-named",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cb-one-basis",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cb-net-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cb-adds-up",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cb-sides-apart",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cb-timing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cb-basis-stated",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cb-range-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cb-unvalued-named",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cb-one-basis",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cb-net-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cb-adds-up",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cb-sides-apart",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cb-timing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cb-basis-stated",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cb-range-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cb-unvalued-named",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cb-one-basis",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cb-net-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cb-adds-up",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cb-sides-apart",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cb-timing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cb-basis-stated",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cb-range-shown",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cb-unvalued-named",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
-      "freshHash": "sha256:57bc82761d815d6829e42eac1281e00a9061aa6507e87359975be66bccaee201",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
-      "freshHash": "sha256:7a5d9d578348b0fbe292fe631b936838e553b2f8f5aa675ea5682d319e451a0b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
-      "freshHash": "sha256:44d9a09bd1bec2de599d03e73a8accd725483fc675e63ee99ef2ca4df3573301",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:97b90e67f2dad9372743da02822ce5358aee0054930dd6bcb1dfbd76f8f55145",
-      "freshHash": "sha256:de2940eadc6418537137ea725caffed20b0147e2113886bb97639a53fdaf9d66",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
-      "freshHash": "sha256:7d4771789ca431469fd0231fe90897e22e4366ac57959e57a1009dc972428d6e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c",
-      "freshHash": "sha256:b0dd62d92570f3a641af7ccbb542eb05d9b6d22e733584d7a68e3ca5791f1b5c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

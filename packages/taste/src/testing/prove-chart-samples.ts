@@ -233,7 +233,7 @@ export const proveChartSamples = {
   },
   butterfly: {
     title: "Females were spread across passenger classes, while males clustered in crew and third class",
-    subtitle: "People aboard the Titanic by sex and ticket class or crew status, share of each sex",
+    subtitle: "People aboard the Titanic, April 1912, by sex and ticket class or crew status, share of each sex",
     groups: ["Female", "Male"],
     rows: [
       ["First class", [31, 10]],

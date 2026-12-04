@@ -21,12 +21,12 @@ describe("the histogram block", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("leaves a gap between columns a third of a column wide, so the outline reads as one shape", () => {
+  it("leaves a narrow gap between columns, so the bins read as one continuous scale", () => {
     const chart = drawn("histogram", {})
     for (let i = 1; i < bins.length; i += 1) {
       const [before, after] = [chart.at(`Column: ${bins[i - 1]!}`), chart.at(`Column: ${bins[i]!}`)]
       expect(after.w).toBeCloseTo(before.w)
-      expect((after.x - right(before)) / before.w).toBeCloseTo(1 / 3)
+      expect((after.x - right(before)) / before.w).toBeCloseTo((1 - 0.88) / 0.88)
     }
   })
 

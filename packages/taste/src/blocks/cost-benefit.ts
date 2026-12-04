@@ -52,7 +52,7 @@ function plotted(kit: Kit, { key, value, said, tone }: Slot, left: number): read
       : [
           kit.part(
             "bar",
-            { name: `Bar: ${key}`, orientation: "vertical", tone },
+            { name: `Bar: ${key}`, orientation: "vertical", tone: tone === "total" ? "accent" : tone },
             { plot: { x: [left, left + 1], y: [0, value] } },
           ),
         ]),

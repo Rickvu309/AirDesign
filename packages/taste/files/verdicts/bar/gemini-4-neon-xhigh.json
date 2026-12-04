@@ -1,113 +1,244 @@
 {
   "block": "bar",
   "variant": "single",
-  "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+  "definition": "sha256:8470ae3c15282b8bfd5db94b0b3716b98a11beeb2fd0a5a01717b778172530e1",
   "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
-    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
-    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
-    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
-    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
-  },
-  "answers": {
-    "clinical": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: six horizontal bars on white show 1973 state assault arrest rates, with North Carolina in bright blue (337) and five light gray bars down to South Carolina (279)."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Every positive assault-rate label sits directly past the right edge of its horizontal bar, starting with bold 337 beside North Carolina's highlighted bar and continuing through 335, 300, 294, 285, and 279."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: six horizontal bars on white show 1973 state assault arrest rates, with North Carolina in bright blue (337) and five light gray bars down to South Carolina (279)."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Every positive assault-rate label sits directly past the right edge of its horizontal bar, starting with bold 337 beside North Carolina's highlighted bar and continuing through 335, 300, 294, 285, and 279."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: six undivided horizontal strips display 1973 state assault arrest rates from a shared left axis, led by North Carolina (337) above five muted bars down to South Carolina (279)."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all six per-100,000 arrest counts placed outside the bar ends are positive integers descending from 337 for North Carolina to 279 for South Carolina."
+          }
+        },
+        "consulting": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: consulting-style horizontal bar chart displays one vivid royal-blue bar for North Carolina (337) above five silver-gray bars for Florida (335) through South Carolina (279)."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Outside numbers appear flush to the right of all six horizontal state bars extending from the vertical axis, from North Carolina at 337 and Florida at 335 down to South Carolina at 279, with zero bars running leftward."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: this ranked USArrests chart draws a single solid horizontal rectangle per state—royal blue for North Carolina (337), then Florida (335), Maryland (300), Arizona (294), New Mexico (285), and South Carolina (279)."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every bar extends rightward from the vertical zero rule and ends in a positive three-digit callout (337, 335, 300, 294, 285, 279)."
+          }
+        },
+        "editorial": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All six positive USArrests values are placed outside the right-hand ends of their horizontal bars—bold 337 clearing the top rust bar for North Carolina and regular-weight figures (335 through 279) trailing the five shorter bars beneath it."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: on the warm ivory sheet, each of the six states carries one unsegmented horizontal bar—burnt sienna on North Carolina and pale warm gray across Florida through South Carolina—with no sub-part breakdown."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: on a dark midnight-navy canvas, one light periwinkle bar for North Carolina (337) and five muted slate-gray bars plot absolute state arrest rates."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "High-contrast white numeric callouts stand immediately outside the right tip of each rightward bar on the dark canvas, pairing bold 337 with North Carolina and lighter 335, 300, 294, 285, and 279 with Florida through South Carolina."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: the dark navy slide compares one total metric per row using six plain bars (bright periwinkle for North Carolina and dark slate for the remaining five states) rather than multi-segment stacks."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: only positive 1973 arrest rates appear in crisp white digits to the right of the bars, spanning from 279 at South Carolina up to 337 at North Carolina."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: neutral sans-serif horizontal bars on white pair one medium-blue North Carolina bar (337) with five neutral light-gray state bars from 335 down to 279."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Six horizontal bars grow rightward from a thin category spine—a blue North Carolina bar above five light-gray state bars—displaying all six positive arrest rates (bold 337, 335, 300, 294, 285, 279) outside their right ends."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all six state assault arrest rates from the 1973 USArrests dataset are positive whole numbers between 279 (South Carolina) and 337 (North Carolina)."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: six single-piece horizontal bars extend right from the vertical axis on a white slide—medium blue for North Carolina (337) and light gray for Florida (335), Maryland (300), Arizona (294), New Mexico (285), and South Carolina (279)."
+          }
+        },
+        "technical": {
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Each of the six horizontal bars terminates just left of its outside numeric label—North Carolina marked 337 in bold, followed by Florida (335), Maryland (300), Arizona (294), New Mexico (285), and South Carolina (279) all aligned past their right tips."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: anchored to a thin vertical rule on the cool light-gray page, every state receives one uniform bar encoding overall arrest rate (337 down to 279) instead of stacked components."
+          }
+        }
       },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: six undivided horizontal strips display 1973 state assault arrest rates from a shared left axis, led by North Carolina (337) above five muted bars down to South Carolina (279)."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all six per-100,000 arrest counts placed outside the bar ends are positive integers descending from 337 for North Carolina to 279 for South Carolina."
-      }
-    },
-    "consulting": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: consulting-style horizontal bar chart displays one vivid royal-blue bar for North Carolina (337) above five silver-gray bars for Florida (335) through South Carolina (279)."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Outside numbers appear flush to the right of all six horizontal state bars extending from the vertical axis, from North Carolina at 337 and Florida at 335 down to South Carolina at 279, with zero bars running leftward."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: this ranked USArrests chart draws a single solid horizontal rectangle per state—royal blue for North Carolina (337), then Florida (335), Maryland (300), Arizona (294), New Mexico (285), and South Carolina (279)."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: every bar extends rightward from the vertical zero rule and ends in a positive three-digit callout (337, 335, 300, 294, 285, 279)."
-      }
-    },
-    "editorial": {
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All six positive USArrests values are placed outside the right-hand ends of their horizontal bars—bold 337 clearing the top rust bar for North Carolina and regular-weight figures (335 through 279) trailing the five shorter bars beneath it."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: on the warm ivory sheet, each of the six states carries one unsegmented horizontal bar—burnt sienna on North Carolina and pale warm gray across Florida through South Carolina—with no sub-part breakdown."
-      }
-    },
-    "midnight": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: on a dark midnight-navy canvas, one light periwinkle bar for North Carolina (337) and five muted slate-gray bars plot absolute state arrest rates."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "High-contrast white numeric callouts stand immediately outside the right tip of each rightward bar on the dark canvas, pairing bold 337 with North Carolina and lighter 335, 300, 294, 285, and 279 with Florida through South Carolina."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: the dark navy slide compares one total metric per row using six plain bars (bright periwinkle for North Carolina and dark slate for the remaining five states) rather than multi-segment stacks."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: only positive 1973 arrest rates appear in crisp white digits to the right of the bars, spanning from 279 at South Carolina up to 337 at North Carolina."
-      }
-    },
-    "neutral": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: neutral sans-serif horizontal bars on white pair one medium-blue North Carolina bar (337) with five neutral light-gray state bars from 335 down to 279."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Six horizontal bars grow rightward from a thin category spine—a blue North Carolina bar above five light-gray state bars—displaying all six positive arrest rates (bold 337, 335, 300, 294, 285, 279) outside their right ends."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all six state assault arrest rates from the 1973 USArrests dataset are positive whole numbers between 279 (South Carolina) and 337 (North Carolina)."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: six single-piece horizontal bars extend right from the vertical axis on a white slide—medium blue for North Carolina (337) and light gray for Florida (335), Maryland (300), Arizona (294), New Mexico (285), and South Carolina (279)."
-      }
-    },
-    "technical": {
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Each of the six horizontal bars terminates just left of its outside numeric label—North Carolina marked 337 in bold, followed by Florida (335), Maryland (300), Arizona (294), New Mexico (285), and South Carolina (279) all aligned past their right tips."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: anchored to a thin vertical rule on the cool light-gray page, every state receives one uniform bar encoding overall arrest rate (337 down to 279) instead of stacked components."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

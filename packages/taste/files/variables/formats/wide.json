@@ -11,5 +11,6 @@
   "layout.region.body.h": 680,
   "layout.region.source.y": 990,
   "layout.grid.columns": 12,
-  "layout.grid.gutter": "{space.300}"
+  "layout.grid.gutter": "{space.300}",
+  "chart.binShare": 0.88
 }

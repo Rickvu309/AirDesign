@@ -1,6 +1,6 @@
 {
   "block": "histogram",
-  "definition": "sha256:7687fb34b1dccf1ff72ab06ae040e75e760006d9155caabcd20dda1c23d3db96",
+  "definition": "sha256:21c14681c017f8eb7309cac42233ee817cf9d327664375837ca48eaeb75b3844",
   "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
   "judge": {
     "vendor": "openai",
@@ -8,504 +8,504 @@
   },
   "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:4589abd6958264b5d03b1e1e34ba4a5bfb895cddbd0b28ab71667490a36375f1",
-    "consulting": "sha256:b032f4d8d849f214b3b4cf19051d185c7789d4505b76ffc9b946cefb4744e947",
-    "editorial": "sha256:0a939c8edccfc839bc8fecd54c1c097ea2db215a442885316b84a9ee54f664c4",
-    "midnight": "sha256:91c388d582fbbefdb94690344b1e10e2a447e860a7488e7d1fd52c7c36c2ea78",
-    "neutral": "sha256:4ad27f204d5266900cac1c653f9f8ec87b7829e075df3d884a9324199be96b99",
-    "technical": "sha256:90d6db271cf37e396f876423e16eccb187fabcce556bbf87d011590d473ddc05"
+    "clinical": "sha256:31aa0a797357621742a52c40041d739a32f605e319d7871ac4e939fbcf81bc93",
+    "consulting": "sha256:e8c48dd0af84b037d752b6c778a01e41d437f0671061bcd142832f83d6d8e67d",
+    "editorial": "sha256:a883d719799d07668470549b523722a636851a714d6b33bbce07dd9445fae2a7",
+    "midnight": "sha256:d8e43d54e8a7c0e3036246706a5c9bc1f32816db74934e928d72b805890c045a",
+    "neutral": "sha256:91d71b786cf958858d93681fd0943ab5d8b4da5084175316990750f8c83efd5e",
+    "technical": "sha256:d2d30da99b8b9ef8d554ce9dd713bd135c27f603b1a17df8a269e16e3d98db7b"
   },
   "answers": {
     "clinical": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "The 9% opening column occupies the same two-week span as the 24% column beside it, and the only open bin is marked 16+."
+        "evidence": "The week ticks increase by two from 0 through 14, with the last bin explicitly starting at 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "The white slot under the 4 tick is about a third as wide as either of the two high bars it divides."
+        "evidence": "The white slit between the 24% and 21% columns is much thinner than either column, and the same spacing runs through the blue tail."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "A tick at 0 marks the left edge of the first interval, the subsequent edges carry even week numbers through 16+, and the centered caption names weeks from first notice to payment."
+        "evidence": "Boundary ticks mark 0, 2, 4 and on through 16+, and the centered axis label says weeks from first notice to payment."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "The 9% opening bar and the 24% peak meet the same bottom rule, with each share printed immediately above its top."
+        "evidence": "The 9% column and the 24% column rise from the same base as the short 4% columns, with the share printed above every top."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "There is one filled rectangle in each interval, including one blue 6% rectangle between the 12 and 14 ticks."
+        "evidence": "One set of columns spans the claim payment times from 0–2 through 16+, with a single percentage for each bin."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "The gray 8% column immediately before the 12 tick marks the end of the neutral run. The three bars from 12 weeks onward are blue."
+        "evidence": "Only the last three columns from 12 weeks onward are blue, while the first six bins share one gray fill."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The column heights rise from 9% to a 24% early peak, then fall toward the highlighted late-payment tail named in the headline."
+        "evidence": "The headline quantifies the distribution's slow-payment tail, which starts at the 12-week boundary to the right of the main peak."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The slim dark 9% sits entirely in white space above its gray bar, and the heavier 6% is similarly sharp above the first blue bar."
+        "evidence": "The regular dark 24% above the peak and bold 6% above the first blue bar both have clear contrast on white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 9% is centered over the bar bracketed by the 0 and 2 ticks, and the other percentages follow that same placement."
+        "evidence": "The 6% is centered above the column between the 12 and 14 ticks, and the boundary labels sit directly beneath the baseline."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The horizontal caption spells out weeks from first notice to payment, matching the headline's description of how many weeks claims take to pay."
+        "evidence": "The axis names the weeks from first notice to payment, using the same payment-time concept as the headline's 12 weeks to pay."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The 0 and 2 labels sit upright below their ticks, and the payment-time caption reads straight across beneath them."
+        "evidence": "The week ticks, axis phrase and figures above each column all read horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "The chart has no long category names. Its first two intervals are defined by the short edge labels 0, 2 and 4."
+        "evidence": "There are no very long category names. Compact boundary ticks such as 12, 14 and 16+ describe the bins."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with labels beside them. The opening gray column stands upright between ticks 0 and 2 with 9% above it."
+        "evidence": "There are no category labels beside horizontal bars. The vertical columns have week labels below them, such as 2 and 4 around the tallest bin."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray axis caption and small even-numbered ticks stand clearly against the white area beneath the baseline."
+        "evidence": "The blue-gray axis text and small tick labels retain good visual separation on white, including the plus sign at 16+."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold top line opens with 14% and sits above a smaller line giving the FY26 measure."
+        "evidence": "The bold sentence starting with 14% sits at the top of the white exhibit directly above the share subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's 12-week threshold matches the point where the bars turn blue, and their labels of 6%, 4% and 4% add up to its 14%."
+        "evidence": "The headline's 14% at 12 weeks or more is the sum of the highlighted 6%, 4% and 4% bins."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle beneath the opening claim specifies a percentage share of home insurance claims paid in FY26. The exhibit source describes the data as illustrative."
+        "evidence": "The subtitle names the population as home insurance claims paid in FY26 and defines the measure as a percentage share."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The heavy dark 14% headline has a crisp edge on white, and the smaller blue-gray FY26 line remains distinct below it."
+        "evidence": "The dark heading and slate FY26 subtitle both show clearly against the white background."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The bottom-left credit names AirDesign and identifies home insurance claim payment times for FY26 as the illustrative analysis."
+        "evidence": "The source identifies AirDesign's illustrative FY26 home insurance claim payment times."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The compact blue-gray credit is easy to read down to the illustrative qualifier against the unobstructed white footer."
+        "evidence": "The blue-gray footer is clear on white through the final FY26 and illustrative designation."
       }
     },
     "consulting": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "The boundaries at 8, 10, 12 and 14 advance in equal two-week steps, and 16+ explicitly names the unbounded final interval."
+        "evidence": "The columns before the last are set between ticks advancing by two weeks. The far-right column is labeled open-ended at 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "The white gap separating the 10% and 8% blocks is much slimmer than either block, preserving the step down toward the tail."
+        "evidence": "Around the 4-week tick the gap is a narrow strip next to the wide 24% and 21% blocks, so the taller part reads as one peak."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "The axis marks the blue tail's boundaries with 12, 14 and 16+ and the earlier boundaries in steps of two. Its single caption defines the elapsed time in weeks."
+        "evidence": "The 6%, 4% and 4% tail is delineated by 12, 14 and 16+, along the same weeks-from-first-notice axis as the earlier bins."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "The flat baseline directly under the two equal 4% columns continues under the 24% peak, and the share for each bin is printed on top."
+        "evidence": "The tall 24% bar and the short 6% and 4% bars stand flush on the common base, and each height is labeled as a share."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "The gray-to-blue transition occurs between the single 8% and 6% blocks in the same row of bins. Every interval contains one undivided block."
+        "evidence": "The first six gray columns and last three cobalt columns form one row of bins for the same FY26 claims, with no extra series layered on a bin."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "The vivid blue begins at 12 weeks and carries through the two equal 4% bars. The lead-up from 0 to 12 weeks uses one cool gray."
+        "evidence": "Cobalt begins immediately to the right of the 12-week tick and colors only the three bins covered by the headline, with the others gray."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The highest columns fall in the adjacent 2–4 and 4–6 week intervals, while the headline calls out the much shorter columns at 12 weeks and beyond."
+        "evidence": "The wording calls out the share taking at least 12 weeks, a cumulative tail across the right-hand bins of the payment-time axis."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark 24% and 21% figures sit on open white space above the tall gray pair, and the bold tail figures are equally legible above the blue fills."
+        "evidence": "The white area above the bars makes both the normal-weight 21% and bold tail 4% easy to pick out."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The horizontal midpoint between ticks 4 and 6 runs through the 21% label and the center of its column."
+        "evidence": "The 24% sits directly above the gray strip between 2 and 4, and its horizontal position singles out that bin."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The axis uses the familiar words first notice and payment to explain the same weeks-to-pay measure introduced in the bold headline."
+        "evidence": "The headline says claims take weeks to pay, and the axis spells out weeks from first notice to payment without switching to a coded measure name."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The bold 6%, 4% and 4% labels read left to right above the bars, with the matching edge labels laid flat underneath."
+        "evidence": "The percent labels remain horizontal from the prominent 24% down to the two short-bin 4% labels, and the time axis reads left to right."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "There is no long category name. At the right of the scale, the bins are identified by compact boundaries 12, 14 and 16+."
+        "evidence": "There are no very long categories. The scale uses short week boundaries such as 0 and 2 at the left."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit lacks category labels beside horizontal bars. A 21% label instead sits atop a vertical bar between the 4 and 6 ticks."
+        "evidence": "There are no category labels beside horizontal bars. The 12 and 14 ticks lie underneath the upright first cobalt column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The compact 12, 14 and 16+ tick labels remain clear in dark gray on white immediately below the saturated blue tail."
+        "evidence": "The gray x-axis caption and numerals contrast clearly with white in the space beneath the plot."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A prominent dark headline about claims taking 12 weeks or more spans the upper-left area above a smaller subtitle."
+        "evidence": "The bold 14% claim is set in the largest type above the gray line defining the home insurance cohort."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The three blue bars under the 12-weeks-or-more finding carry a combined 14%, including two equal 4% bins at the far right."
+        "evidence": "The headline gives the combined cobalt tail share, and the end labels above those three bars show 6% plus two 4% bins."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The smaller text under the heavy headline defines the plotted share as home insurance claims paid in FY26 and gives the percent unit."
+        "evidence": "The smaller gray line gives the share unit as % and the observation period as FY26 for paid home insurance claims."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The large nearly black headline is strong on white, and the smaller gray subtitle stays legible through its trailing comma and percent sign."
+        "evidence": "The near-black title is high contrast on white, while the smaller gray paid-claims description is also distinct."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Below the axis caption, the source credit pairs AirDesign with the topic of claim payment times, the FY26 period and an illustrative qualifier."
+        "evidence": "The attribution identifies the AirDesign example by subject, home insurance claim payment times, and by fiscal year, FY26."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The line beginning Source has dark gray lettering on white, with the darker word forms carrying through the long home insurance phrase."
+        "evidence": "The gray letters in the AirDesign citation are sufficiently distinct from the white margin to read its full subject."
       }
     },
     "editorial": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "The middle 6–8 and 8–10 week bins have matching spans and bar widths. The last tick uses the plus sign to mark the open interval."
+        "evidence": "Each closed interval is two weeks wide, as the 10, 12 and 14 marks show near the end. The final interval is explicitly 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "The cream band around the 8 boundary is visibly narrower than both the 14% block on its left and the 10% block on its right."
+        "evidence": "The thin cream slits between rust columns are visibly narrower than those columns, matching the spacing through the gray peak."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "Brown tick labels give even-numbered boundaries from 0 to 14 and the open edge 16+, with a single centered caption specifying weeks from first notice to payment."
+        "evidence": "The gray 10% bin is bracketed by the 8 and 10 ticks, with all other edges on the same axis captioned “Weeks from first notice to payment.”"
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "The gray 14% bar and the rust 6% bar rise from the same thin baseline, with their percentages printed above the rectangles."
+        "evidence": "The base rule touches every column from the first 9% to the last rust 4%, and the share is printed separately above each."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "The rust columns are a continuation of the gray series along the week axis, with a single solid block at 12–14 and at each neighboring interval."
+        "evidence": "There is one column for every payment-time interval. The switch to rust begins at 12 weeks within that single sequence."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "The first six fills share one warm gray. The rust accent begins with the 6% column and stays on the two shorter bars to its right."
+        "evidence": "Rust picks out the three columns from 12 onward and the earlier intervals all have one muted gray fill."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The distribution steps down from a 24% peak to two small 4% end bins, and the headline picks out the late portion of that sequence."
+        "evidence": "The title discusses the long-payment tail of the distribution and the shaded bars trace that tail from 12 weeks to 16+."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark 14% is clear on cream above the middle gray block, and the bold 4% figures sit on the cream just above the rust blocks."
+        "evidence": "The black 9% at the start and bold 4% at the end are both set in cream space above their columns."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The two bold 4% labels are individually centered over their own rust rectangles, one between 14 and 16+ and one to the right of 16+."
+        "evidence": "The 8% is centered above the gray column immediately left of the 12-week tick, visibly apart from the adjacent bold 6%."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The caption's phrase from first notice to payment spells out the wait described in the headline as weeks to pay, using the same unit."
+        "evidence": "The week axis uses the same time-to-payment idea as the headline, specifying that weeks run from first notice to payment."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The 10, 12, 14 and 16+ labels follow a horizontal row under the baseline, and the dark percentages above the bars use the same reading direction."
+        "evidence": "The caption and ticks beneath the baseline are horizontal, as are the value labels above the rust and gray fills."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "The chart has no long category names. Even the open rust bin at the far right has the short numeric label 16+."
+        "evidence": "There are no long category names. The last open interval is represented by the compact 16+ tick."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars. The rust tail consists of three upright columns, with week boundaries marked beneath them."
+        "evidence": "There are no category labels alongside horizontal bars. The warm-toned 8 and 10 labels sit below the vertical 10% column's edges."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The warm brown 16+ and the sentence naming elapsed weeks are both distinctly darker than the cream beneath the plot."
+        "evidence": "The brown-gray lettering for the week ticks, including the closely set 16+, stands out against cream."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The large bold sentence about 14% of claims is the first line above the plot, with a lighter-weight FY26 line directly underneath."
+        "evidence": "A bold black line about the 12-week threshold heads the warm-background exhibit, above a quieter statistical subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline gives the share taking at least 12 weeks, and the rust run to the right of the 12 tick supplies its 6% plus 4% plus 4%."
+        "evidence": "The statement about 14% is supported by the three rust end shares, labeled 6%, 4% and 4%, starting at 12."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The warm-toned subtitle supplies the underlying population of home insurance claims paid, the fiscal year FY26 and the percentage measure."
+        "evidence": "Directly under the headline, the subtitle gives paid home insurance claims, the FY26 time period and the percentage unit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The nearly black headline and the smaller brown line ending in FY26, % are both easy to distinguish from the warm cream field."
+        "evidence": "The thick black title and dark warm-gray subtitle are readily distinguishable from the cream field."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The line under the chart identifies the FY26 home insurance claim payment time analysis and marks it as illustrative work from AirDesign."
+        "evidence": "The cream footer specifies AirDesign, the home insurance claim payment times, FY26 and the illustrative status."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Brown text at the lower left remains legible all the way through FY26 and the parenthetical on the plain cream background."
+        "evidence": "The dark brown-gray attribution remains readable through the small word “illustrative” against cream."
       }
     },
     "midnight": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "The slate 10–12 bin and the blue 12–14 bin take up matching two-week spans, and the blue final bin is explicitly open at 16+."
+        "evidence": "On the dark axis the boundaries advance in evenly spaced two-week steps, ending with the open label 16+."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "The dark band between the two identical 4% columns is about a third of a bar wide, and the same rhythm continues back through the taller columns."
+        "evidence": "The navy separation between the gray 8% and blue 6% columns is much narrower than either column, as are the other gaps."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "Pale ticks and numerals mark successive two-week edges below the charcoal baseline, ending at 16+. The caption names the time measure and the week unit."
+        "evidence": "The dark plot shows boundary numerals from 0 through 14 and the open 16+ tick, with the week measure spelled out beneath them."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "The bottom of the tall slate 24% bar and the bottoms of both short blue 4% bars touch the same thin line, with their shares marked above them in white."
+        "evidence": "All rectangles rise from the same thin base on navy. Their tops are labeled with the shares including 24% and the two 4% values."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "One set of nine rectangles occupies a single baseline, and the bright blue portion begins in the slot following the slate 8% bar."
+        "evidence": "The chart has one continuous sequence of paid-claim columns, with one height per time interval even as gray changes to blue in the tail."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "The bright blue stands out only in the low run to the right of the 12 tick. All six earlier bins recede in the same slate shade."
+        "evidence": "The short 6%, 4% and 4% columns alone use light blue. All earlier bins are a single gray against the navy background."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "After the early slate peak, the plot descends to three short blue bars that mark how much of the wait-time distribution extends beyond 12 weeks."
+        "evidence": "The finding concerns the size of the late-payment tail. The low blue bars on the right follow the higher gray peak."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The white 24% stands on the dark navy field above the slate peak, and the white bold 6% is separated from the light-blue fill below it."
+        "evidence": "White 21% above the second tall gray bar and white 6% above the first blue bar both stand out on navy."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The bold white 6% aligns with the center of the first bright bar, whose bounds are given by the ticks at 12 and 14."
+        "evidence": "The leftmost white 9% sits above the 0-to-2-week column, and the centered axis caption identifies what the tick numbers measure."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The pale axis caption gives the endpoints of the wait as first notice and payment, in the weeks described by the white headline."
+        "evidence": "The white title and the muted time axis both describe weeks to payment. The caption adds the starting event as first notice."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The white 24% and 21% above the tall slate bars are upright, as is the blue-gray caption along the foot of the plot."
+        "evidence": "The white percentages, the 16+ tick and the slate caption all read left to right without rotated text."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No category name is long. The labels beneath the slate block sequence are short numeric week boundaries such as 6 and 8."
+        "evidence": "No very long category names appear. The lower axis uses concise week boundaries such as 6, 8 and 10."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The plot has no horizontal bars with category labels at their sides. The white 24% is placed centrally above an upright slate column."
+        "evidence": "The exhibit has no category labels beside horizontal bars. Its week ticks sit below vertical columns on the navy plot."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Pale blue-gray numerals and the axis caption remain legible in the navy strip under the baseline, including the plus sign on the final tick."
+        "evidence": "Light blue-gray tick labels and the centered axis caption remain clearly readable on deep navy."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The white bold sentence about the 12-week tail stands at upper left, above the smaller blue-gray FY26 subtitle."
+        "evidence": "The prominent white 14% sentence at upper left is clearly distinguishable as the title above the gray-blue subtitle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline's 14% is accounted for by the first bright bin at 6% and the two shorter bright bins at 4% each, all from the 12-week marker onward."
+        "evidence": "The finding's twelve-week threshold lines up with the color transition, and the three blue percentages add to the 14% in white above."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The light subtitle under the white headline specifies the share of home insurance claims paid in FY26 and ends with the percent unit."
+        "evidence": "The muted subtitle specifies the percentage share of home insurance claims paid in FY26."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The white headline and its softer blue-gray subtitle each stand clearly against the solid navy above the plot."
+        "evidence": "The heavy white title and the light slate context line both remain clear on the dark background."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The light line in the lower-left corner credits AirDesign for illustrative FY26 home insurance claim payment times."
+        "evidence": "The bottom line credits AirDesign and describes the particular illustrative data as FY26 home insurance claim payment times."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray footer credit is clearly readable on the navy, including the smaller-looking strokes in the word illustrative."
+        "evidence": "The lower blue-gray source text has clear separation from navy, including the opening AirDesign name and closing designation."
       }
     },
     "neutral": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "Ticks 0, 2, 4 and 6 enclose equal intervals at the left, and the spacing continues to the explicitly open 16+ bin."
+        "evidence": "The 0-to-2, 2-to-4 and subsequent closed bins use the same two-week spacing through the start of the open 16+ bin."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "At week 12 the gap from the last gray column to the first blue column is narrow enough to preserve the step from 8% down to 6%."
+        "evidence": "The two 4% blue blocks are separated by a slim white gap compared with their width, and the earlier bins follow that arrangement."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "The even-numbered edge labels include 6 and 8 on either side of the 14% bar and continue to 16+ at the right. The caption below gives the elapsed measure in weeks."
+        "evidence": "The baseline marks every two-week boundary up to 16+, and the centered label under it defines the unit and the start and end of the duration."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "The 10% and 8% gray bars rise from the same baseline as the cobalt tail, with their shares shown directly over the respective heights."
+        "evidence": "Even the low 8% and 6% columns share the same base as the high 24% column, with all shares printed over their bars."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "One row of bins runs from the single 9% opening bar through to the single 4% bar at 16+, with each bin drawn as an uninterrupted rectangle."
+        "evidence": "The nine single rectangles belong to the one home insurance claims cohort named under the title. Each week range is drawn once."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "Only the short end sequence labeled 6%, 4% and 4% has a blue fill. The 24% peak is left in the same gray as the five other earlier bars."
+        "evidence": "The blue fill starts with the 6% bin after 12 and continues through both 4% bins, while the earlier six are light gray."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The bars show a concentration at 2–6 weeks, with 24% and 21% in those neighboring bins, and a separately emphasized low tail from 12 weeks."
+        "evidence": "The chart makes a tail claim about how long payment takes, supported by a sequence of week bins with an early peak and dwindling right side."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The black 8% immediately before the blue transition and the bold black 6% after it each have clear white space behind the numerals."
+        "evidence": "Dark 14% and bold 6% sit above their columns on white, with clear digit shapes and percent signs."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 14% value is centered over the gray block between 6 and 8, while the separate 14 on the baseline denotes a week boundary in the tail."
+        "evidence": "The two bold 4% labels are separately centered above the 14-to-16 and 16+ bins, with tick marks beneath their boundaries."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The bottom caption calls the measure weeks from first notice to payment, and the headline describes the same payment wait in weeks."
+        "evidence": "The caption describes ordinary weeks from notice to payment, corresponding to the headline's weeks to pay and clarifying when timing starts."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The regular-weight 14% and 10% values sit flat above the middle blocks, and the tick labels below are upright too."
+        "evidence": "The week caption, the run of tick labels and the peak's 24% all share horizontal text orientation."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "The exhibit has no long category name. The middle columns are bracketed by short week numerals such as 6, 8 and 10."
+        "evidence": "No very long category names are present. The 12 and 14 boundary labels are simply short numbers."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no labels beside horizontal bars. The 10% and 8% labels are centered above adjacent vertical blocks of different heights."
+        "evidence": "There are no category labels beside horizontal bars. Weeks are marked along the bottom of the upright gray and blue columns."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The gray 6, 8 and 10 ticks and the longer caption below them are distinctly readable against the white ground."
+        "evidence": "The gray week numerals and the longer duration caption are clear against the white area below the plot."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold black sentence in the upper-left corner starts with the finding, 14%, and is visually set apart from the next line."
+        "evidence": "The top left contains a bold black headline about claims taking at least 12 weeks before the smaller description of the cohort."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline points to the wait of 12 weeks or more, and the blue tail it describes starts with a slightly taller 6% bin followed by two 4% bins."
+        "evidence": "The headline's 14% appears across the blue tail as a 6% bar plus two 4% bars starting at the 12-week mark."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The line below the headline gives the context as home insurance claims paid in fiscal year FY26, with the share expressed in percent."
+        "evidence": "The descriptive line gives the period FY26, the population of paid home insurance claims and a percentage unit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The heavy black title and the smaller slate-colored line beneath it are both clearly legible on the white canvas."
+        "evidence": "The heavy near-black title and gray subtitle are both easily visible on white."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source under the elapsed-time caption names AirDesign, the specific claim-payment-time analysis, and its illustrative FY26 scope."
+        "evidence": "The citation at the lower content margin identifies the example as AirDesign's illustrative FY26 home insurance payment times."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The dark gray lower-left line has uninterrupted white behind it, so the source name and the FY26 qualifier are easy to read."
+        "evidence": "The white area behind the gray footer leaves the small fiscal year and illustrative note plainly readable."
       }
     },
     "technical": {
       "histogram-equal-bins": {
         "answer": "yes",
-        "evidence": "The 12–14 and 14–16 bars have the same drawn width and each spans two weeks, with the final bar marked 16+ at its opening edge."
+        "evidence": "The pale plot has equally spaced week ticks at 0, 2 and successive twos to 14, then an open 16+ final bin."
       },
       "histogram-small-gaps": {
         "answer": "yes",
-        "evidence": "The pale slot between the tall 24% and 21% columns is much slimmer than their tops, leaving the early peak visually grouped."
+        "evidence": "The gap between the broad 14% and 10% gray columns is a thin slice of pale background, and that spacing persists across the plot."
       },
       "histogram-bin-labels": {
         "answer": "yes",
-        "evidence": "The tick labels on the low baseline show 0 through 14 at two-week intervals, with 16+ opening the last bin. The caption says what each week measures."
+        "evidence": "The ticks bracket closed bins, such as 4 and 6 for the 21% bar, and 16+ labels the open end of the axis for weeks from first notice to payment."
       },
       "histogram-zero": {
         "answer": "yes",
-        "evidence": "The navy 6% and 4% bars rest directly on the rule that also anchors the gray 24% peak. Each height has its percentage displayed overhead."
+        "evidence": "The 24% column, the middling 10% and the two final 4% columns all have their feet on the same baseline, with shares called out above."
       },
       "histogram-one-distribution": {
         "answer": "yes",
-        "evidence": "Each two-week span has a single bar body, including the 14% gray rectangle and the navy 6% rectangle further along the same axis."
+        "evidence": "One percent value appears above each time bin for the FY26 claim cohort, including one value for each of the dark-blue bins."
       },
       "histogram-focus": {
         "answer": "yes",
-        "evidence": "The 24% maximum and the 21% neighbor share the same subdued fill as the rest of the lead-up. Navy is reserved for the three bins from 12 onward."
+        "evidence": "The dark-blue fill applies to the 12-to-14, 14-to-16 and 16+ bins only, after six columns in uniform gray."
       },
       "histogram-distribution-message": {
         "answer": "yes",
-        "evidence": "The ordered week intervals show a left-side peak near 2–4 weeks and taper to a low tail, which the heading identifies as the claims taking 12 weeks or longer."
+        "evidence": "The result describes the tail of payment times. The histogram shows the tallest columns well before 12 weeks and the shorter emphasized bins on the right."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The near-black 21% above the second-highest bar and the bold 4% over the far-right bar both read clearly on the pale cool background."
+        "evidence": "The dark 8% and bold 6% sit in pale blue-gray space above their respective bars and both are legible."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The 8% label sits immediately over the middle of the final gray bar, bounded by the 10 and 12 marks below."
+        "evidence": "The 14% label sits squarely above the column bracketed by 6 and 8, while the 10% is centered over the next column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The axis title explains exactly what the headline's weeks to pay count, starting at first notice and ending at payment."
+        "evidence": "The axis describes weeks to payment using the same unit and endpoint as the headline, and adds first notice as the starting point."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The labels for the 16+ boundary and the last 4% column both read straight across, as does the axis caption centered beneath them."
+        "evidence": "The dark 24% and 21% are horizontal, as are the ticks and the centered blue-gray caption."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "The plot has no long category names. The highlighted part of the scale uses the short week-edge numbers 12, 14 and 16+."
+        "evidence": "There are no very long categories. At the right, 14 and 16+ identify boundaries with only a few characters."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with labels beside them. The navy tail uses upright rectangles and horizontal percentage labels set above their tops."
+        "evidence": "There are no labels alongside horizontal bars. On this image, the 0 and 2 week labels appear beneath the first vertical column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray week caption and the small 16+ at the last tick stand out against the pale blue-gray area below the line."
+        "evidence": "Slate lettering under the baseline has good visible contrast over the pale blue-gray plot, from the first 0 tick to the axis caption."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The largest dark text above the 24% peak is a full sentence describing the share taking 12 weeks or more."
+        "evidence": "The enlarged navy words ending “weeks or more to pay” are visibly set apart as the title above the FY26 context."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The bold headline gives 14% for waits of at least 12 weeks. On the plot, the navy bins beginning at 12 show 6% and two matching 4% values."
+        "evidence": "The 14% in the headline ties to the combined dark-blue bins labeled 6%, 4% and 4% after the 12 tick."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The blue-gray subtitle beneath the bold result specifies the share of home insurance claims paid during FY26 and labels it as a percentage."
+        "evidence": "The slate blue subtitle describes the share of home insurance claims paid during FY26 and explicitly includes the % unit."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy headline and the smaller slate subtitle have plainly visible letterforms against the pale cool canvas."
+        "evidence": "The navy title and slate subtitle both retain strong contrast over the very pale background."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source at lower left identifies the underlying exhibit as AirDesign's FY26 illustrative home insurance claim payment times."
+        "evidence": "The bottom citation records both who supplied the illustration, AirDesign, and what it covers, FY26 home insurance claim payment times."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The dark slate credit reads clearly against the pale background from its Source prefix to the final illustrative parenthetical."
+        "evidence": "The slate source type is well defined against the pale background through the closing parenthetical."
       }
     }
   },
@@ -1536,6 +1536,513 @@
           "source-line-contrast": {
             "answer": "yes",
             "evidence": "The dark slate footer contrasts with pale blue-grey."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7687fb34b1dccf1ff72ab06ae040e75e760006d9155caabcd20dda1c23d3db96",
+      "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
+      "images": {
+        "clinical": "sha256:4589abd6958264b5d03b1e1e34ba4a5bfb895cddbd0b28ab71667490a36375f1",
+        "consulting": "sha256:b032f4d8d849f214b3b4cf19051d185c7789d4505b76ffc9b946cefb4744e947",
+        "editorial": "sha256:0a939c8edccfc839bc8fecd54c1c097ea2db215a442885316b84a9ee54f664c4",
+        "midnight": "sha256:91c388d582fbbefdb94690344b1e10e2a447e860a7488e7d1fd52c7c36c2ea78",
+        "neutral": "sha256:4ad27f204d5266900cac1c653f9f8ec87b7829e075df3d884a9324199be96b99",
+        "technical": "sha256:90d6db271cf37e396f876423e16eccb187fabcce556bbf87d011590d473ddc05"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "The 9% opening column occupies the same two-week span as the 24% column beside it, and the only open bin is marked 16+."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "The white slot under the 4 tick is about a third as wide as either of the two high bars it divides."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "A tick at 0 marks the left edge of the first interval, the subsequent edges carry even week numbers through 16+, and the centered caption names weeks from first notice to payment."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "The 9% opening bar and the 24% peak meet the same bottom rule, with each share printed immediately above its top."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "There is one filled rectangle in each interval, including one blue 6% rectangle between the 12 and 14 ticks."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "The gray 8% column immediately before the 12 tick marks the end of the neutral run. The three bars from 12 weeks onward are blue."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "The column heights rise from 9% to a 24% early peak, then fall toward the highlighted late-payment tail named in the headline."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The slim dark 9% sits entirely in white space above its gray bar, and the heavier 6% is similarly sharp above the first blue bar."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 9% is centered over the bar bracketed by the 0 and 2 ticks, and the other percentages follow that same placement."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The horizontal caption spells out weeks from first notice to payment, matching the headline's description of how many weeks claims take to pay."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The 0 and 2 labels sit upright below their ticks, and the payment-time caption reads straight across beneath them."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The chart has no long category names. Its first two intervals are defined by the short edge labels 0, 2 and 4."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with labels beside them. The opening gray column stands upright between ticks 0 and 2 with 9% above it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray axis caption and small even-numbered ticks stand clearly against the white area beneath the baseline."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold top line opens with 14% and sits above a smaller line giving the FY26 measure."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's 12-week threshold matches the point where the bars turn blue, and their labels of 6%, 4% and 4% add up to its 14%."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle beneath the opening claim specifies a percentage share of home insurance claims paid in FY26. The exhibit source describes the data as illustrative."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy dark 14% headline has a crisp edge on white, and the smaller blue-gray FY26 line remains distinct below it."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom-left credit names AirDesign and identifies home insurance claim payment times for FY26 as the illustrative analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The compact blue-gray credit is easy to read down to the illustrative qualifier against the unobstructed white footer."
+          }
+        },
+        "consulting": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "The boundaries at 8, 10, 12 and 14 advance in equal two-week steps, and 16+ explicitly names the unbounded final interval."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "The white gap separating the 10% and 8% blocks is much slimmer than either block, preserving the step down toward the tail."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "The axis marks the blue tail's boundaries with 12, 14 and 16+ and the earlier boundaries in steps of two. Its single caption defines the elapsed time in weeks."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "The flat baseline directly under the two equal 4% columns continues under the 24% peak, and the share for each bin is printed on top."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "The gray-to-blue transition occurs between the single 8% and 6% blocks in the same row of bins. Every interval contains one undivided block."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "The vivid blue begins at 12 weeks and carries through the two equal 4% bars. The lead-up from 0 to 12 weeks uses one cool gray."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "The highest columns fall in the adjacent 2–4 and 4–6 week intervals, while the headline calls out the much shorter columns at 12 weeks and beyond."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 24% and 21% figures sit on open white space above the tall gray pair, and the bold tail figures are equally legible above the blue fills."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The horizontal midpoint between ticks 4 and 6 runs through the 21% label and the center of its column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The axis uses the familiar words first notice and payment to explain the same weeks-to-pay measure introduced in the bold headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The bold 6%, 4% and 4% labels read left to right above the bars, with the matching edge labels laid flat underneath."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There is no long category name. At the right of the scale, the bins are identified by compact boundaries 12, 14 and 16+."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit lacks category labels beside horizontal bars. A 21% label instead sits atop a vertical bar between the 4 and 6 ticks."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The compact 12, 14 and 16+ tick labels remain clear in dark gray on white immediately below the saturated blue tail."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A prominent dark headline about claims taking 12 weeks or more spans the upper-left area above a smaller subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The three blue bars under the 12-weeks-or-more finding carry a combined 14%, including two equal 4% bins at the far right."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The smaller text under the heavy headline defines the plotted share as home insurance claims paid in FY26 and gives the percent unit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large nearly black headline is strong on white, and the smaller gray subtitle stays legible through its trailing comma and percent sign."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Below the axis caption, the source credit pairs AirDesign with the topic of claim payment times, the FY26 period and an illustrative qualifier."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The line beginning Source has dark gray lettering on white, with the darker word forms carrying through the long home insurance phrase."
+          }
+        },
+        "editorial": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "The middle 6–8 and 8–10 week bins have matching spans and bar widths. The last tick uses the plus sign to mark the open interval."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "The cream band around the 8 boundary is visibly narrower than both the 14% block on its left and the 10% block on its right."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "Brown tick labels give even-numbered boundaries from 0 to 14 and the open edge 16+, with a single centered caption specifying weeks from first notice to payment."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "The gray 14% bar and the rust 6% bar rise from the same thin baseline, with their percentages printed above the rectangles."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "The rust columns are a continuation of the gray series along the week axis, with a single solid block at 12–14 and at each neighboring interval."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "The first six fills share one warm gray. The rust accent begins with the 6% column and stays on the two shorter bars to its right."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "The distribution steps down from a 24% peak to two small 4% end bins, and the headline picks out the late portion of that sequence."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 14% is clear on cream above the middle gray block, and the bold 4% figures sit on the cream just above the rust blocks."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The two bold 4% labels are individually centered over their own rust rectangles, one between 14 and 16+ and one to the right of 16+."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The caption's phrase from first notice to payment spells out the wait described in the headline as weeks to pay, using the same unit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The 10, 12, 14 and 16+ labels follow a horizontal row under the baseline, and the dark percentages above the bars use the same reading direction."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The chart has no long category names. Even the open rust bin at the far right has the short numeric label 16+."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. The rust tail consists of three upright columns, with week boundaries marked beneath them."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The warm brown 16+ and the sentence naming elapsed weeks are both distinctly darker than the cream beneath the plot."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large bold sentence about 14% of claims is the first line above the plot, with a lighter-weight FY26 line directly underneath."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline gives the share taking at least 12 weeks, and the rust run to the right of the 12 tick supplies its 6% plus 4% plus 4%."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The warm-toned subtitle supplies the underlying population of home insurance claims paid, the fiscal year FY26 and the percentage measure."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The nearly black headline and the smaller brown line ending in FY26, % are both easy to distinguish from the warm cream field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line under the chart identifies the FY26 home insurance claim payment time analysis and marks it as illustrative work from AirDesign."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Brown text at the lower left remains legible all the way through FY26 and the parenthetical on the plain cream background."
+          }
+        },
+        "midnight": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "The slate 10–12 bin and the blue 12–14 bin take up matching two-week spans, and the blue final bin is explicitly open at 16+."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "The dark band between the two identical 4% columns is about a third of a bar wide, and the same rhythm continues back through the taller columns."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "Pale ticks and numerals mark successive two-week edges below the charcoal baseline, ending at 16+. The caption names the time measure and the week unit."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "The bottom of the tall slate 24% bar and the bottoms of both short blue 4% bars touch the same thin line, with their shares marked above them in white."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "One set of nine rectangles occupies a single baseline, and the bright blue portion begins in the slot following the slate 8% bar."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "The bright blue stands out only in the low run to the right of the 12 tick. All six earlier bins recede in the same slate shade."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "After the early slate peak, the plot descends to three short blue bars that mark how much of the wait-time distribution extends beyond 12 weeks."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white 24% stands on the dark navy field above the slate peak, and the white bold 6% is separated from the light-blue fill below it."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold white 6% aligns with the center of the first bright bar, whose bounds are given by the ticks at 12 and 14."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The pale axis caption gives the endpoints of the wait as first notice and payment, in the weeks described by the white headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The white 24% and 21% above the tall slate bars are upright, as is the blue-gray caption along the foot of the plot."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category name is long. The labels beneath the slate block sequence are short numeric week boundaries such as 6 and 8."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The plot has no horizontal bars with category labels at their sides. The white 24% is placed centrally above an upright slate column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Pale blue-gray numerals and the axis caption remain legible in the navy strip under the baseline, including the plus sign on the final tick."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The white bold sentence about the 12-week tail stands at upper left, above the smaller blue-gray FY26 subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's 14% is accounted for by the first bright bin at 6% and the two shorter bright bins at 4% each, all from the 12-week marker onward."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The light subtitle under the white headline specifies the share of home insurance claims paid in FY26 and ends with the percent unit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The white headline and its softer blue-gray subtitle each stand clearly against the solid navy above the plot."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The light line in the lower-left corner credits AirDesign for illustrative FY26 home insurance claim payment times."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray footer credit is clearly readable on the navy, including the smaller-looking strokes in the word illustrative."
+          }
+        },
+        "neutral": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "Ticks 0, 2, 4 and 6 enclose equal intervals at the left, and the spacing continues to the explicitly open 16+ bin."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "At week 12 the gap from the last gray column to the first blue column is narrow enough to preserve the step from 8% down to 6%."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "The even-numbered edge labels include 6 and 8 on either side of the 14% bar and continue to 16+ at the right. The caption below gives the elapsed measure in weeks."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "The 10% and 8% gray bars rise from the same baseline as the cobalt tail, with their shares shown directly over the respective heights."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "One row of bins runs from the single 9% opening bar through to the single 4% bar at 16+, with each bin drawn as an uninterrupted rectangle."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "Only the short end sequence labeled 6%, 4% and 4% has a blue fill. The 24% peak is left in the same gray as the five other earlier bars."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "The bars show a concentration at 2–6 weeks, with 24% and 21% in those neighboring bins, and a separately emphasized low tail from 12 weeks."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The black 8% immediately before the blue transition and the bold black 6% after it each have clear white space behind the numerals."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 14% value is centered over the gray block between 6 and 8, while the separate 14 on the baseline denotes a week boundary in the tail."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The bottom caption calls the measure weeks from first notice to payment, and the headline describes the same payment wait in weeks."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The regular-weight 14% and 10% values sit flat above the middle blocks, and the tick labels below are upright too."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no long category name. The middle columns are bracketed by short week numerals such as 6, 8 and 10."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no labels beside horizontal bars. The 10% and 8% labels are centered above adjacent vertical blocks of different heights."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The gray 6, 8 and 10 ticks and the longer caption below them are distinctly readable against the white ground."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold black sentence in the upper-left corner starts with the finding, 14%, and is visually set apart from the next line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline points to the wait of 12 weeks or more, and the blue tail it describes starts with a slightly taller 6% bin followed by two 4% bins."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line below the headline gives the context as home insurance claims paid in fiscal year FY26, with the share expressed in percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy black title and the smaller slate-colored line beneath it are both clearly legible on the white canvas."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source under the elapsed-time caption names AirDesign, the specific claim-payment-time analysis, and its illustrative FY26 scope."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark gray lower-left line has uninterrupted white behind it, so the source name and the FY26 qualifier are easy to read."
+          }
+        },
+        "technical": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "The 12–14 and 14–16 bars have the same drawn width and each spans two weeks, with the final bar marked 16+ at its opening edge."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "The pale slot between the tall 24% and 21% columns is much slimmer than their tops, leaving the early peak visually grouped."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "The tick labels on the low baseline show 0 through 14 at two-week intervals, with 16+ opening the last bin. The caption says what each week measures."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "The navy 6% and 4% bars rest directly on the rule that also anchors the gray 24% peak. Each height has its percentage displayed overhead."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "Each two-week span has a single bar body, including the 14% gray rectangle and the navy 6% rectangle further along the same axis."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "The 24% maximum and the 21% neighbor share the same subdued fill as the rest of the lead-up. Navy is reserved for the three bins from 12 onward."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "The ordered week intervals show a left-side peak near 2–4 weeks and taper to a low tail, which the heading identifies as the claims taking 12 weeks or longer."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black 21% above the second-highest bar and the bold 4% over the far-right bar both read clearly on the pale cool background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 8% label sits immediately over the middle of the final gray bar, bounded by the 10 and 12 marks below."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The axis title explains exactly what the headline's weeks to pay count, starting at first notice and ending at payment."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The labels for the 16+ boundary and the last 4% column both read straight across, as does the axis caption centered beneath them."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The plot has no long category names. The highlighted part of the scale uses the short week-edge numbers 12, 14 and 16+."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with labels beside them. The navy tail uses upright rectangles and horizontal percentage labels set above their tops."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray week caption and the small 16+ at the last tick stand out against the pale blue-gray area below the line."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The largest dark text above the 24% peak is a full sentence describing the share taking 12 weeks or more."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The bold headline gives 14% for waits of at least 12 weeks. On the plot, the navy bins beginning at 12 show 6% and two matching 4% values."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The blue-gray subtitle beneath the bold result specifies the share of home insurance claims paid during FY26 and labels it as a percentage."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headline and the smaller slate subtitle have plainly visible letterforms against the pale cool canvas."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source at lower left identifies the underlying exhibit as AirDesign's FY26 illustrative home insurance claim payment times."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark slate credit reads clearly against the pale background from its Source prefix to the final illustrative parenthetical."
           }
         }
       }

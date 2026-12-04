@@ -1,342 +1,14 @@
 {
   "block": "head-to-head",
-  "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
+  "definition": "sha256:ad2ad699ad44c951eeb8e862327853d05a6c787ef4868f2cf987e9f4dd28a875",
   "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
-  "answers": {
-    "clinical": {
-      "head-to-head-01": {
-        "answer": "yes",
-        "evidence": "Per row bars share a scale: 6 vs 6 both 327px, 97 vs 91 gives 327 vs 307px; both grow outward from the centre band."
-      },
-      "head-to-head-02": {
-        "answer": "yes",
-        "evidence": "Only Cedar Parcel (blue, left) and Moorland Freight (green, right); left bars extend left and right bars extend right."
-      },
-      "head-to-head-03": {
-        "answer": "yes",
-        "evidence": "Column headings Cedar Parcel over the left and Moorland Freight over the right, same blue and green in every row."
-      },
-      "head-to-head-04": {
-        "answer": "yes",
-        "evidence": "Each measure carries its unit in the centre label: (%, higher), days, Claims per 1,000 parcels; comparison stays within the row."
-      },
-      "head-to-head-05": {
-        "answer": "yes",
-        "evidence": "Centre labels state '(%, higher)', '(lower)' and '(lower)', so direction of better is explicit where the headline names a winner."
-      },
-      "head-to-head-06": {
-        "answer": "yes",
-        "evidence": "Measure names sit in the central band; 97, 2.1, 92, 6 sit left of the left bars' outer ends and 91, 3.4, 81, 6 right of the right bars' ends."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title and mid slate-blue subtitle on white both read clearly at large size."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Centre labels such as 'On-time deliveries' and 'Renewals' name each row's measure unambiguously."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use 'Renewals' and 'Transit days', matching the headline's renewal and subtitle wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark bold labels on white background have high contrast."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark value numbers on white are easily legible."
-      }
-    },
-    "consulting": {
-      "head-to-head-01": {
-        "answer": "yes",
-        "evidence": "Bars grow outward from the centre; 6 vs 6 draw equal lengths and 2.1 vs 3.4 draws about 0.6 of the right bar, so one scale per row."
-      },
-      "head-to-head-02": {
-        "answer": "yes",
-        "evidence": "Exactly two rivals, bright blue Cedar Parcel on the left and navy Moorland Freight on the right, bars pointing away from the centre."
-      },
-      "head-to-head-03": {
-        "answer": "yes",
-        "evidence": "Headings Cedar Parcel and Moorland Freight sit over fixed left and right columns with constant bar colours."
-      },
-      "head-to-head-04": {
-        "answer": "yes",
-        "evidence": "Units appear in each centre label: (%, higher), Transit days, Claims per 1,000 parcels."
-      },
-      "head-to-head-05": {
-        "answer": "yes",
-        "evidence": "'(higher)' and '(lower)' in the centre labels give the better direction per row."
-      },
-      "head-to-head-06": {
-        "answer": "yes",
-        "evidence": "Measure names are centred between the bars; value numbers sit just outside each bar's outer end."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and mid-grey subtitle on white, subtitle about 5:1 at large size."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each centre label names its measure, for example 'Renewals (%, higher)'."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Renewals' and 'Transit days' match the headline and subtitle wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black value numbers on white."
-      }
-    },
-    "editorial": {
-      "head-to-head-01": {
-        "answer": "yes",
-        "evidence": "Rust and green bars grow outward from the centre; 6 vs 6 are equal and 92 vs 81 differ in proportion, so equal values draw equal lengths per row."
-      },
-      "head-to-head-02": {
-        "answer": "yes",
-        "evidence": "Two rivals only, rust Cedar Parcel on the left and green Moorland Freight on the right, bars pointing away from each other."
-      },
-      "head-to-head-03": {
-        "answer": "yes",
-        "evidence": "Headings Cedar Parcel and Moorland Freight stay over their own side with constant rust and green colours."
-      },
-      "head-to-head-04": {
-        "answer": "yes",
-        "evidence": "Units in centre labels: %, days, per 1,000 parcels, and each comparison sits in its own row."
-      },
-      "head-to-head-05": {
-        "answer": "yes",
-        "evidence": "Centre labels carry '(higher)' or '(lower)' for each measure."
-      },
-      "head-to-head-06": {
-        "answer": "yes",
-        "evidence": "Measure names are centred; numbers 97, 2.1, 92, 6 sit outside the left bar ends and 91, 3.4, 81, 6 outside the right bar ends."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and mid-grey subtitle on cream, subtitle roughly 5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Centre labels name each measure plainly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Renewals' and 'Transit days' echo the headline and subtitle terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on cream background."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark numbers on cream."
-      }
-    },
-    "midnight": {
-      "head-to-head-01": {
-        "answer": "yes",
-        "evidence": "Light blue and teal bars grow outward from the centre; 6 vs 6 equal, 97 vs 91 proportionate within the row."
-      },
-      "head-to-head-02": {
-        "answer": "yes",
-        "evidence": "Just two rivals, blue Cedar Parcel left and teal Moorland Freight right, pointing away from the centre."
-      },
-      "head-to-head-03": {
-        "answer": "yes",
-        "evidence": "Headings Cedar Parcel and Moorland Freight fixed over left and right columns, same colours in all rows."
-      },
-      "head-to-head-04": {
-        "answer": "yes",
-        "evidence": "Centre labels carry units (%, days, per 1,000 parcels) and comparison is across each row."
-      },
-      "head-to-head-05": {
-        "answer": "yes",
-        "evidence": "'(higher)' and '(lower)' state the better direction in the centre labels."
-      },
-      "head-to-head-06": {
-        "answer": "yes",
-        "evidence": "Measure names centred; value labels 97, 2.1, 92, 6 to the left of left bars and 91, 3.4, 81, 6 to the right of right bars."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on very dark navy, well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Centre labels name each measure clearly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Renewals' and 'Transit days' align with the headline and subtitle."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on dark navy."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White numbers on dark navy."
-      }
-    },
-    "neutral": {
-      "head-to-head-01": {
-        "answer": "yes",
-        "evidence": "Blue and teal bars grow outward from the centre; 6 vs 6 identical and 2.1 vs 3.4 proportionate, one scale per row."
-      },
-      "head-to-head-02": {
-        "answer": "yes",
-        "evidence": "Two rivals only, Cedar Parcel left in blue and Moorland Freight right in teal, bars pointing away from each other."
-      },
-      "head-to-head-03": {
-        "answer": "yes",
-        "evidence": "Headings Cedar Parcel and Moorland Freight stay fixed above left and right columns."
-      },
-      "head-to-head-04": {
-        "answer": "yes",
-        "evidence": "Units in centre labels (%, days, per 1,000 parcels); comparison is within each row."
-      },
-      "head-to-head-05": {
-        "answer": "yes",
-        "evidence": "'(higher)' and '(lower)' accompany every measure name."
-      },
-      "head-to-head-06": {
-        "answer": "yes",
-        "evidence": "Measure names centred; value numbers sit at the outer ends of each bar."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white, about 5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each row has a clear measure label."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels reuse 'Renewals' and 'Transit days' consistent with the headline."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark numbers on white."
-      }
-    },
-    "technical": {
-      "head-to-head-01": {
-        "answer": "yes",
-        "evidence": "Navy and dark teal bars grow outward from the centre; 6 vs 6 same length, 92 vs 81 proportionate in the row."
-      },
-      "head-to-head-02": {
-        "answer": "yes",
-        "evidence": "Two rivals only, navy Cedar Parcel left and teal Moorland Freight right, pointing away from the centre."
-      },
-      "head-to-head-03": {
-        "answer": "yes",
-        "evidence": "Headings Cedar Parcel and Moorland Freight fixed above each side across all four rows."
-      },
-      "head-to-head-04": {
-        "answer": "yes",
-        "evidence": "Units given in centre labels (%, days, per 1,000 parcels); each comparison within its row."
-      },
-      "head-to-head-05": {
-        "answer": "yes",
-        "evidence": "Every measure label carries '(higher)' or '(lower)'."
-      },
-      "head-to-head-06": {
-        "answer": "yes",
-        "evidence": "Measure names in the centre; numbers at the outward bar ends, left on left bars and right on right bars."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on off-white, subtitle around 7:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Centre labels name each measure plainly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Renewals' and 'Transit days' consistent with headline and subtitle."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on off-white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark numbers on off-white."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:8767593bfb1e3e2308cbc29f95bc170333b9e17ce149904afc50b20cd0bd7991",
-    "consulting": "sha256:bb9b8d601edbb65e5b6130a3dba37231498faea004f72fcf5ada5f76c79eb51b",
-    "editorial": "sha256:fec0fc157297165274af0e3b53732faa1f30c90876d2f0bbb40027d27484ab80",
-    "midnight": "sha256:6d73444b80d67680c2f6d1c9c74971b57dd93a5e23b2dc744783fbd41dc05412",
-    "neutral": "sha256:ef0c7db8a6bc17999e4475eff2ae332087b0236466c78c8511053d552aca9626",
-    "technical": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a227deb9729fd74f69011cf9264274ab05a786e6096843c80c5a0d469a151672",
-      "freshHash": "sha256:8767593bfb1e3e2308cbc29f95bc170333b9e17ce149904afc50b20cd0bd7991",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 14
-    },
-    "consulting": {
-      "judgedHash": "sha256:0141a92c71bc11bf48d993b12dace0ce766be78d0d1938226ac685a7e73a0644",
-      "freshHash": "sha256:bb9b8d601edbb65e5b6130a3dba37231498faea004f72fcf5ada5f76c79eb51b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 16
-    },
-    "editorial": {
-      "judgedHash": "sha256:a13fa2352e33b506a0c40896378a9881e313e6606bc9957621af6542e019104b",
-      "freshHash": "sha256:fec0fc157297165274af0e3b53732faa1f30c90876d2f0bbb40027d27484ab80",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "midnight": {
-      "judgedHash": "sha256:189111c89a21e4a6102b6c2e1669590c29ba6fee9cc009c0bf95ac900f710780",
-      "freshHash": "sha256:6d73444b80d67680c2f6d1c9c74971b57dd93a5e23b2dc744783fbd41dc05412",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 26
-    },
-    "neutral": {
-      "judgedHash": "sha256:3c41336e04b07c4cdc69b933016c9e5911a03119a4171ac035e45c69e65557d7",
-      "freshHash": "sha256:ef0c7db8a6bc17999e4475eff2ae332087b0236466c78c8511053d552aca9626",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 22
-    },
-    "technical": {
-      "judgedHash": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f",
-      "freshHash": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
@@ -740,6 +412,739 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1528a63a3a5ebf7685d16987f4f22d056d6ca8795134285e8d309b4eab0da29c",
+      "checklist": "sha256:6a99d751393bff461e4dd7028367e8a9d23beb8519f6123d3edad864b7d692eb",
+      "images": {
+        "clinical": "sha256:8767593bfb1e3e2308cbc29f95bc170333b9e17ce149904afc50b20cd0bd7991",
+        "consulting": "sha256:bb9b8d601edbb65e5b6130a3dba37231498faea004f72fcf5ada5f76c79eb51b",
+        "editorial": "sha256:fec0fc157297165274af0e3b53732faa1f30c90876d2f0bbb40027d27484ab80",
+        "midnight": "sha256:6d73444b80d67680c2f6d1c9c74971b57dd93a5e23b2dc744783fbd41dc05412",
+        "neutral": "sha256:ef0c7db8a6bc17999e4475eff2ae332087b0236466c78c8511053d552aca9626",
+        "technical": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:a227deb9729fd74f69011cf9264274ab05a786e6096843c80c5a0d469a151672",
+          "freshHash": "sha256:8767593bfb1e3e2308cbc29f95bc170333b9e17ce149904afc50b20cd0bd7991",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 14
+        },
+        "consulting": {
+          "judgedHash": "sha256:0141a92c71bc11bf48d993b12dace0ce766be78d0d1938226ac685a7e73a0644",
+          "freshHash": "sha256:bb9b8d601edbb65e5b6130a3dba37231498faea004f72fcf5ada5f76c79eb51b",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 16
+        },
+        "editorial": {
+          "judgedHash": "sha256:a13fa2352e33b506a0c40896378a9881e313e6606bc9957621af6542e019104b",
+          "freshHash": "sha256:fec0fc157297165274af0e3b53732faa1f30c90876d2f0bbb40027d27484ab80",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 21
+        },
+        "midnight": {
+          "judgedHash": "sha256:189111c89a21e4a6102b6c2e1669590c29ba6fee9cc009c0bf95ac900f710780",
+          "freshHash": "sha256:6d73444b80d67680c2f6d1c9c74971b57dd93a5e23b2dc744783fbd41dc05412",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00014467592592592592,
+          "maxChannelDelta": 26
+        },
+        "neutral": {
+          "judgedHash": "sha256:3c41336e04b07c4cdc69b933016c9e5911a03119a4171ac035e45c69e65557d7",
+          "freshHash": "sha256:ef0c7db8a6bc17999e4475eff2ae332087b0236466c78c8511053d552aca9626",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 22
+        },
+        "technical": {
+          "judgedHash": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f",
+          "freshHash": "sha256:a0a667870142f2258e9702aa9f63924f0e7eae20f753e73166b4e6c048bfa68f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "Per row bars share a scale: 6 vs 6 both 327px, 97 vs 91 gives 327 vs 307px; both grow outward from the centre band."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "Only Cedar Parcel (blue, left) and Moorland Freight (green, right); left bars extend left and right bars extend right."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Column headings Cedar Parcel over the left and Moorland Freight over the right, same blue and green in every row."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "Each measure carries its unit in the centre label: (%, higher), days, Claims per 1,000 parcels; comparison stays within the row."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "Centre labels state '(%, higher)', '(lower)' and '(lower)', so direction of better is explicit where the headline names a winner."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Measure names sit in the central band; 97, 2.1, 92, 6 sit left of the left bars' outer ends and 91, 3.4, 81, 6 right of the right bars' ends."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and mid slate-blue subtitle on white both read clearly at large size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Centre labels such as 'On-time deliveries' and 'Renewals' name each row's measure unambiguously."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use 'Renewals' and 'Transit days', matching the headline's renewal and subtitle wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold labels on white background have high contrast."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark value numbers on white are easily legible."
+          }
+        },
+        "consulting": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "Bars grow outward from the centre; 6 vs 6 draw equal lengths and 2.1 vs 3.4 draws about 0.6 of the right bar, so one scale per row."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "Exactly two rivals, bright blue Cedar Parcel on the left and navy Moorland Freight on the right, bars pointing away from the centre."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Headings Cedar Parcel and Moorland Freight sit over fixed left and right columns with constant bar colours."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "Units appear in each centre label: (%, higher), Transit days, Claims per 1,000 parcels."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "'(higher)' and '(lower)' in the centre labels give the better direction per row."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Measure names are centred between the bars; value numbers sit just outside each bar's outer end."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and mid-grey subtitle on white, subtitle about 5:1 at large size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each centre label names its measure, for example 'Renewals (%, higher)'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Renewals' and 'Transit days' match the headline and subtitle wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black value numbers on white."
+          }
+        },
+        "editorial": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "Rust and green bars grow outward from the centre; 6 vs 6 are equal and 92 vs 81 differ in proportion, so equal values draw equal lengths per row."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "Two rivals only, rust Cedar Parcel on the left and green Moorland Freight on the right, bars pointing away from each other."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Headings Cedar Parcel and Moorland Freight stay over their own side with constant rust and green colours."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "Units in centre labels: %, days, per 1,000 parcels, and each comparison sits in its own row."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "Centre labels carry '(higher)' or '(lower)' for each measure."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Measure names are centred; numbers 97, 2.1, 92, 6 sit outside the left bar ends and 91, 3.4, 81, 6 outside the right bar ends."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and mid-grey subtitle on cream, subtitle roughly 5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Centre labels name each measure plainly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Renewals' and 'Transit days' echo the headline and subtitle terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on cream background."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark numbers on cream."
+          }
+        },
+        "midnight": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "Light blue and teal bars grow outward from the centre; 6 vs 6 equal, 97 vs 91 proportionate within the row."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "Just two rivals, blue Cedar Parcel left and teal Moorland Freight right, pointing away from the centre."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Headings Cedar Parcel and Moorland Freight fixed over left and right columns, same colours in all rows."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "Centre labels carry units (%, days, per 1,000 parcels) and comparison is across each row."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "'(higher)' and '(lower)' state the better direction in the centre labels."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Measure names centred; value labels 97, 2.1, 92, 6 to the left of left bars and 91, 3.4, 81, 6 to the right of right bars."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey-blue subtitle on very dark navy, well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Centre labels name each measure clearly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Renewals' and 'Transit days' align with the headline and subtitle."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on dark navy."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White numbers on dark navy."
+          }
+        },
+        "neutral": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "Blue and teal bars grow outward from the centre; 6 vs 6 identical and 2.1 vs 3.4 proportionate, one scale per row."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "Two rivals only, Cedar Parcel left in blue and Moorland Freight right in teal, bars pointing away from each other."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Headings Cedar Parcel and Moorland Freight stay fixed above left and right columns."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "Units in centre labels (%, days, per 1,000 parcels); comparison is within each row."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "'(higher)' and '(lower)' accompany every measure name."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Measure names centred; value numbers sit at the outer ends of each bar."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white, about 5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each row has a clear measure label."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels reuse 'Renewals' and 'Transit days' consistent with the headline."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark numbers on white."
+          }
+        },
+        "technical": {
+          "head-to-head-01": {
+            "answer": "yes",
+            "evidence": "Navy and dark teal bars grow outward from the centre; 6 vs 6 same length, 92 vs 81 proportionate in the row."
+          },
+          "head-to-head-02": {
+            "answer": "yes",
+            "evidence": "Two rivals only, navy Cedar Parcel left and teal Moorland Freight right, pointing away from the centre."
+          },
+          "head-to-head-03": {
+            "answer": "yes",
+            "evidence": "Headings Cedar Parcel and Moorland Freight fixed above each side across all four rows."
+          },
+          "head-to-head-04": {
+            "answer": "yes",
+            "evidence": "Units given in centre labels (%, days, per 1,000 parcels); each comparison within its row."
+          },
+          "head-to-head-05": {
+            "answer": "yes",
+            "evidence": "Every measure label carries '(higher)' or '(lower)'."
+          },
+          "head-to-head-06": {
+            "answer": "yes",
+            "evidence": "Measure names in the centre; numbers at the outward bar ends, left on left bars and right on right bars."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and slate subtitle on off-white, subtitle around 7:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Centre labels name each measure plainly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Renewals' and 'Transit days' consistent with headline and subtitle."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on off-white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark numbers on off-white."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "head-to-head-01",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "head-to-head-02",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "head-to-head-03",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "head-to-head-04",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "head-to-head-05",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "head-to-head-06",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "head-to-head-01",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "head-to-head-02",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "head-to-head-03",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "head-to-head-04",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "head-to-head-05",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "head-to-head-06",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "head-to-head-01",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "head-to-head-02",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "head-to-head-03",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "head-to-head-04",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "head-to-head-05",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "head-to-head-06",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "head-to-head-01",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "head-to-head-02",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "head-to-head-03",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "head-to-head-04",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "head-to-head-05",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "head-to-head-06",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "head-to-head-01",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "head-to-head-02",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "head-to-head-03",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "head-to-head-04",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "head-to-head-05",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "head-to-head-06",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "head-to-head-01",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "head-to-head-02",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "head-to-head-03",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "head-to-head-04",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "head-to-head-05",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "head-to-head-06",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

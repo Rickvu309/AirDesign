@@ -1,80 +1,163 @@
 {
   "block": "butterfly",
-  "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
+  "definition": "sha256:a0d57e28f2148392bcafffc8ca8a45200ca73ad982e97d12b763f213087aa19b",
   "checklist": "sha256:2af8d130f71968652343d8ef6a045b8e635074e67ae2f6f52303cf0c0178cec6",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
-    "consulting": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
-    "editorial": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
-    "midnight": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
-    "neutral": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
-    "technical": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5"
-  },
-  "answers": {
-    "clinical": {
-      "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Clinical blue-and-green butterfly chart uses categorical Titanic classes (First, Second, Third, Crew) rather than numeric bands, all with uniform row height."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:a2a7391cad150d9edeb5cf6a626ba613fda6ac89f2a9189d846c879c1e796b06",
+      "checklist": "sha256:2af8d130f71968652343d8ef6a045b8e635074e67ae2f6f52303cf0c0178cec6",
+      "images": {
+        "clinical": "sha256:5069d2ef11917d8dfeae68cf1529150e5301936428be7ad8c7936134712f1b1e",
+        "consulting": "sha256:4a9b4ab54dd21fb535a28c51d6923c2e6e96e5f6622fb7b5b5ac3ba1f7a3a58c",
+        "editorial": "sha256:9a4ead90a10ba6b5afd1b330128e70797748a9dce04eb62aabef37f3d09e43a0",
+        "midnight": "sha256:241f088ae830ec3feae741005acfa76562795980629bd2734f34f9bf88b8a262",
+        "neutral": "sha256:82eee5b539e31b5c1a80d200ab5423c45a6b422b0547e809b476d7b5d9c0a91c",
+        "technical": "sha256:e6be131c3d2d1e6ed91cee1c4471676e60cbf7c343569415ec9e80400c1227b5"
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Clinical slide displays full row names First class, Second class, Third class, and Crew cleanly on the left."
-      }
-    },
-    "consulting": {
-      "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Consulting bright-blue and deep-navy butterfly chart plots categorical ticket/crew rows with equal bar heights rather than uneven numeric bands."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "bfly-even-bands": {
+            "answer": "yes",
+            "evidence": "Clinical blue-and-green butterfly chart uses categorical Titanic classes (First, Second, Third, Crew) rather than numeric bands, all with uniform row height."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Clinical slide displays full row names First class, Second class, Third class, and Crew cleanly on the left."
+          }
+        },
+        "consulting": {
+          "bfly-even-bands": {
+            "answer": "yes",
+            "evidence": "Consulting bright-blue and deep-navy butterfly chart plots categorical ticket/crew rows with equal bar heights rather than uneven numeric bands."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Consulting slide keeps all four Titanic category labels unclipped on single lines left of the percentage bars."
+          }
+        },
+        "editorial": {
+          "bfly-even-bands": {
+            "answer": "yes",
+            "evidence": "Editorial terracotta-and-olive butterfly chart on cream plots four categorical Titanic groups of uniform bar thickness, not uneven numeric bins."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Editorial slide renders First class, Second class, Third class, and Crew cleanly without truncation."
+          }
+        },
+        "midnight": {
+          "bfly-even-bands": {
+            "answer": "yes",
+            "evidence": "Midnight periwinkle-and-mint butterfly chart on dark navy uses evenly spaced categorical Titanic rows rather than uneven numeric bands."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Midnight white text shows First class through Crew on single lines with no clipping."
+          }
+        },
+        "neutral": {
+          "bfly-even-bands": {
+            "answer": "yes",
+            "evidence": "Neutral cobalt-and-teal butterfly chart displays four categorical Titanic classes at equal bar width and vertical spacing."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Neutral slide formats First class, Second class, Third class, and Crew cleanly on the left without shortening."
+          }
+        },
+        "technical": {
+          "bfly-even-bands": {
+            "answer": "yes",
+            "evidence": "Technical steel-blue and forest-teal butterfly chart plots four categorical Titanic rows with uniform bar heights rather than numeric intervals."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Technical slide shows full labels First class, Second class, Third class, and Crew on single lines."
+          }
+        }
       },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Consulting slide keeps all four Titanic category labels unclipped on single lines left of the percentage bars."
-      }
-    },
-    "editorial": {
-      "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Editorial terracotta-and-olive butterfly chart on cream plots four categorical Titanic groups of uniform bar thickness, not uneven numeric bins."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Editorial slide renders First class, Second class, Third class, and Crew cleanly without truncation."
-      }
-    },
-    "midnight": {
-      "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Midnight periwinkle-and-mint butterfly chart on dark navy uses evenly spaced categorical Titanic rows rather than uneven numeric bands."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Midnight white text shows First class through Crew on single lines with no clipping."
-      }
-    },
-    "neutral": {
-      "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Neutral cobalt-and-teal butterfly chart displays four categorical Titanic classes at equal bar width and vertical spacing."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Neutral slide formats First class, Second class, Third class, and Crew cleanly on the left without shortening."
-      }
-    },
-    "technical": {
-      "bfly-even-bands": {
-        "answer": "yes",
-        "evidence": "Technical steel-blue and forest-teal butterfly chart plots four categorical Titanic rows with uniform bar heights rather than numeric intervals."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Technical slide shows full labels First class, Second class, Third class, and Crew on single lines."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bfly-even-bands",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bfly-even-bands",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bfly-even-bands",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bfly-even-bands",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bfly-even-bands",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bfly-even-bands",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

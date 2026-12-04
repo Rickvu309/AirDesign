@@ -37,7 +37,7 @@ export const baseVariables: VariableLayer = Object.assign(
   ...blockVariables.map(({ base }) => base),
 )
 
-const format = (name: FormatName, variables: typeof wide): Format => ({
+const format = (name: FormatName, variables: typeof wide | typeof standard): Format => ({
   name,
   size: { w: variables["layout.slide.w"], h: variables["layout.slide.h"] },
   variables: Object.assign({}, variables, ...blockVariables.map((layers) => layers[name])),
