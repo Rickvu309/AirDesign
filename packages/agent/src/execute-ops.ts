@@ -286,7 +286,7 @@ async function insert(plan: Plan, op: number, fields: Readonly<Record<string, un
     const given = pasteBox(rawBox)
     if ("fields" in given) stop(plan, op, "insert", given)
     const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
-      expanded(plan, op, "insert", ({ theme, size }) =>
+      expanded(plan, op, "insert", String(name), ({ theme, size }) =>
         block(name, props, { theme, size, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
       )
     const into = nodeOf(plan, op, "insert", parent, "parent")
@@ -311,15 +311,26 @@ const roomOf = ({ w, h }: Partial<doom.Props["box"]> = {}) => ({
   ...(h === undefined ? {} : { h }),
 })
 
+const undrawable =
+  "these values cannot be drawn. If a figure or running total passes ±1e15, use a larger unit, such as trillions. Give each series at least one value, and parts that add to more than zero."
+
 function expanded<T>(
   plan: Plan,
   op: number,
   verb: "insert" | "update",
+  block: string,
   expand: (deck: ReturnType<typeof doom.deckOf>) => T,
 ): T {
   try {
     return expand(doom.deckOf(plan.view))
   } catch (error) {
+    if (error instanceof doom.TreeRefused)
+      return stop(
+        plan,
+        op,
+        verb,
+        refused("field", { field: verb === "insert" ? "block" : "props", note: `${block}: ${undrawable}` }),
+      )
     if (!(error instanceof BlockPropertyError)) throw error
     return stop(plan, op, verb, refused("field", { field: error.field, note: error.message }))
   }
@@ -339,7 +350,7 @@ async function update(plan: Plan, op: number, fields: Readonly<Record<string, un
   if (origin === undefined)
     stop(plan, op, "update", refused("field", { field: "target", note: "Choose a linked block to update its props." }))
   const given = await blockPictures(plan, op, "update", origin.block, props)
-  const { base, next } = expanded(plan, op, "update", ({ theme, size }) =>
+  const { base, next } = expanded(plan, op, "update", origin.block, ({ theme, size }) =>
     rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
   )
   const unknownIcon = blockIconRefusal(next, props, ["props"])

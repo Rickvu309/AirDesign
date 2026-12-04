@@ -1,4 +1,5 @@
 import core from "../files/variables/core.json" with { type: "json" }
+import { decimalPlaces } from "./decimal-places.js"
 import { fixedFacts } from "./fixed-facts.js"
 
 const niceSteps = [
@@ -10,7 +11,6 @@ const niceSteps = [
 ]
 const intervals = core["chart.axis.tickIntervals"]
 const decimal = fixedFacts.decimalBase
-const precision = fixedFacts.axisTickSignificantDigits
 
 export type Ticks = {
   readonly low: number
@@ -29,6 +29,6 @@ export function niceTicks(values: readonly number[], includeZero = true): Ticks 
   const low = Math.floor(least / step) * step
   const high = Math.max(Math.ceil(most / step) * step, low + step)
   const at = Array.from({ length: Math.round((high - low) / step) + 1 }, (_, i) => low + i * step)
-  const places = (String(Number(step.toPrecision(precision))).split(".")[1] ?? "").length
+  const places = decimalPlaces(step)
   return { low, high, at, printed: at.map((tick) => (tick < 0 ? "−" : "") + Math.abs(tick).toFixed(places)) }
 }

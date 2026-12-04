@@ -1,4 +1,4 @@
-import { bytesOf, limits } from "@airdesign/doom"
+import { bytesOf, limits, TreeRefused } from "@airdesign/doom"
 import { block, BlockPropertyError, blocks, formats, newDeckTheme, variablesOf } from "@airdesign/taste"
 
 type Props = Readonly<Record<string, unknown>>
@@ -185,9 +185,8 @@ export function blockUndoInputs(entry: Entry): readonly Request[] {
       block(entry.name, props, { theme, size, room: box })
       return props
     } catch (error) {
-      if (error instanceof BlockPropertyError) return undefined
-      if (error instanceof Error && /^(?:doom tree refused |.*: give each child a unique name$)/.test(error.message))
-        return undefined
+      if (error instanceof BlockPropertyError || error instanceof TreeRefused) return undefined
+      if (error instanceof Error && /: give each child a unique name$/.test(error.message)) return undefined
       throw error
     }
   }

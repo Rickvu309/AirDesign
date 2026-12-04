@@ -211,6 +211,12 @@ export const radar = defineBlock({
         "profiles",
         `radar: give one score per criterion on the common scale from zero to its stated maximum. ${advice}`,
       )
+    const unscored = profiles.find(([, scores]) => scores.every((score) => score === null))
+    if (unscored !== undefined)
+      throw new BlockPropertyError(
+        "profiles",
+        `radar: give ${JSON.stringify(unscored[0])} a score for at least one criterion, or leave it out`,
+      )
 
     const angles = criteria.map((_, at) => (2 * Math.PI * at) / criteria.length)
     const diameter = kit.number("{sizing.radar.dialDiameter}")

@@ -40,6 +40,11 @@ function readParts(given: readonly Row[], note: string, smallestShare: number): 
       "treemap: say in the note which part has no value; it is left out of the boxes.",
     )
   const total = drawn.reduce((sum, [, value]) => sum + value, 0)
+  if (total === 0)
+    throw new BlockPropertyError(
+      "rows",
+      "treemap: the parts add to zero, so there is no whole to divide. Give each part its value.",
+    )
   const small = drawn.find(([, value]) => value / total < smallestShare)
   if (small !== undefined) {
     const threshold = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 }).format(smallestShare)

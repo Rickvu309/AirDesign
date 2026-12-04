@@ -2,13 +2,22 @@ import { type OrderKey, orderKeyBetween } from "./order-key.js"
 import { applyEdit } from "./apply-edit.js"
 import { type NodeId, nodeId, rev } from "./ids.js"
 import type { Props } from "./props.js"
-import { isRefusal } from "./refusal.js"
+import { isRefusal, type Refusal } from "./refusal.js"
 import { type Doom, type Edit, type Write, emptyDoom } from "./doom.js"
 import type { Theme } from "./theme.js"
 
 type Settable = Partial<Omit<Props, "type" | "parent" | "theme" | "size" | "name">>
 type Ids = Readonly<Record<string, NodeId>>
 type Made<T> = T | ((earlier: Ids) => T)
+
+export class TreeRefused extends Error {
+  readonly refusal: Refusal
+
+  constructor(refusal: Refusal) {
+    super(`doom tree refused ${JSON.stringify(refusal)}`)
+    this.refusal = refusal
+  }
+}
 
 export type TreeNode = {
   readonly type: "frame" | "shape"
@@ -84,6 +93,6 @@ export function doomFromTree(tree: Tree): Grown {
   }
   const edit: Edit = { once: "tree", author: { kind: "person", id: "tree" }, writes }
   const grown = applyEdit(emptyDoom, { ...edit, rev: rev(1) })
-  if (isRefusal(grown)) throw new Error(`doom tree refused ${JSON.stringify(grown)}`)
+  if (isRefusal(grown)) throw new TreeRefused(grown)
   return { doom: grown, slides, ids, edit }
 }
