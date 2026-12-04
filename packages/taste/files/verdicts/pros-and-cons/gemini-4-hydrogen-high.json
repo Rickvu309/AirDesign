@@ -1,56 +1,103 @@
 {
   "block": "pros-and-cons",
-  "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+  "definition": "sha256:09260f0ba540848f3b1c8dabbfb95adb33e5d9b76e71f07cefe47a0ee64cb4f2",
   "checklist": "sha256:1bb6744cac845ccc7a2d34ffbce32e8b17efd6649591e9e524534fa0f2671f99",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
-    "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
-    "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
-    "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
-    "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
-    "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
-  },
-  "answers": {
-    "clinical": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No items in a sequence or rank order; 'Advantages' lists four parallel benefits and 'Disadvantages' lists three parallel drawbacks."
-      }
-    },
-    "consulting": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No items in a sequence or rank order; the consulting pros-and-cons cards present unranked bullet points under 'Advantages' and 'Disadvantages'."
-      }
-    },
-    "editorial": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No items in a sequence or rank order; the editorial cream cards list four unranked 'Advantages' bullets and three unranked 'Disadvantages' bullets."
-      }
-    },
-    "midnight": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No items in a sequence or rank order; on the dark navy cards, 'Advantages' and 'Disadvantages' contain unordered pros and cons bullets."
-      }
-    },
-    "neutral": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No items in a sequence or rank order; 'Advantages' lists four unranked benefit bullets and 'Disadvantages' lists three unranked drawback bullets."
-      }
-    },
-    "technical": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No items in a sequence or rank order; the technical cards list unranked cloud-consolidation advantages and disadvantages."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+      "checklist": "sha256:1bb6744cac845ccc7a2d34ffbce32e8b17efd6649591e9e524534fa0f2671f99",
+      "images": {
+        "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b",
+        "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+        "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+        "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+        "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+        "technical": "sha256:499328ee5bedf721245ca5fe471b68894e2168e7c2850eabca895870d4da2729"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No items in a sequence or rank order; 'Advantages' lists four parallel benefits and 'Disadvantages' lists three parallel drawbacks."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No items in a sequence or rank order; the consulting pros-and-cons cards present unranked bullet points under 'Advantages' and 'Disadvantages'."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No items in a sequence or rank order; the editorial cream cards list four unranked 'Advantages' bullets and three unranked 'Disadvantages' bullets."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No items in a sequence or rank order; on the dark navy cards, 'Advantages' and 'Disadvantages' contain unordered pros and cons bullets."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No items in a sequence or rank order; 'Advantages' lists four unranked benefit bullets and 'Disadvantages' lists three unranked drawback bullets."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No items in a sequence or rank order; the technical cards list unranked cloud-consolidation advantages and disadvantages."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

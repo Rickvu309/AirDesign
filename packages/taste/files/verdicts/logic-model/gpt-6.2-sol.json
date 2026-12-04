@@ -1,6 +1,6 @@
 {
   "block": "logic-model",
-  "definition": "sha256:9f0cca0efec50901fda9e9aaf15d98913c4fe53a33a072b0831d0528b9e22c1a",
+  "definition": "sha256:f3dcfa36096804ae72e4623080bdf46d9914e02d8e3af1ee823d630efaa6e79d",
   "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
   "judge": {
     "vendor": "openai",
@@ -8,456 +8,456 @@
   },
   "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:6ac2033526e06adfbe884e26b360036ad1343537aacd7caf28cb05a05ca99be7",
-    "consulting": "sha256:3bb58c026f31460c1fde5116fbc1a4cabe3f4aaa8caa0585c445e02ab0e8a581",
-    "editorial": "sha256:ab00123c7ba924415934f3582ea6ae3a76b074e1b7a1f25da6524156c9289c8d",
-    "midnight": "sha256:8e06b082b0d54428629ace2f0097bd506361abe1c46a3625faf37db7d7132579",
-    "neutral": "sha256:875037a41243fcdd6a548e19ca315795889505a6759971019e5215f15b4a9e32",
-    "technical": "sha256:828e3e299f6daf2c8bc43b4b43a79436ca49c03c304b8f11df022a2ce5826964"
+    "clinical": "sha256:8db186c0b462be458aa4f7e3ce56fea6528d16f2e69fcec4705cda87bb498a80",
+    "consulting": "sha256:5be51970dda0df4fb2165bc2ab5a0581c225f5e6496643ac570ab9bf7784c88d",
+    "editorial": "sha256:fcdd43931398b008ca1554620efc5cf1c5d954f03f5c4a505a1956bb7aca583b",
+    "midnight": "sha256:38d2457b5cf617e8e2933d18adc0b50b81af8ca7f3b71f74b9fcdd44dc23bf2e",
+    "neutral": "sha256:a017c2f5ebde8380109c3b51422b75057e61cc11ad235e3959ee10100517d0c9",
+    "technical": "sha256:f71a118ad6c764625a53faaee33860de72b9e3e429c1e7cd957cfb1c355e92cf"
   },
   "answers": {
     "clinical": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "The single row starts with Inputs and Activities in gray before passing through Outputs and Outcomes in blue to the last box, Impact."
+        "evidence": "The row starts at Inputs with energy advisers and retrofit grants, proceeds through Activities, Outputs and Outcomes, and ends at Impact with less fuel poverty."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "Planned work sits above the two pale headers containing resources and actions. Intended results starts over the first of three blue headers, where the deliverables begin."
+        "evidence": "The first two headers sit under Planned work. A new group begins at the blue Outputs header beneath Intended results and continues through Impact."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Outputs lists home energy plans and insulated homes. The neighboring Outcomes box describes the change for those homes as less heat loss and lower heating bills."
+        "evidence": "Home energy plans and insulated homes are delivered under Outputs. Less heat loss and lower heating bills are the changes listed in the next card, Outcomes."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Right-pointing arrows link every gap, letting the reader trace grant-funded activity through insulation and lower heating bills to less fuel poverty."
+        "evidence": "Four slate arrows pass through the narrow gaps at header height. Reading through them, funding insulation produces insulated homes, which lose less heat and reduce fuel poverty."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "A full-width bordered Assumptions box below the arrows holds the landlord agreement and upfront funding sentence apart from the five stages."
+        "evidence": "The statement about landlord consent and upfront costs is in the separately bordered Assumptions panel below the five cards, with white space above the panel."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "The first four cards each show two short lines and the last has one. Labels and aligned arrows keep the single path readable across the row."
+        "evidence": "The first four cards each use two one-line entries and the last has a single line. Equal-width headers and arrows give each group a clear place in the chain."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark title has a white background. White Outputs text stands out on deep blue, and the dark Activities title stands out on pale gray."
+        "evidence": "The dark sans-serif slide title stands out on white, white Outputs lettering is clear on deep blue, and the dark Assumptions header is clear on pale gray."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Energy advisers and Retrofit grants are both noun phrases under Inputs, while Advise owners and Fund insulation both begin with action verbs under Activities."
+        "evidence": "Inputs pairs two resource noun phrases, Energy advisers and Retrofit grants. Activities pairs two verb phrases, Advise owners and Fund insulation."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "There is no ordered list within a stage. Home energy plans and Insulated homes are peer deliverables beneath Outputs, with arrows connecting whole stages."
+        "evidence": "No ordered list within a card. Energy advisers and Retrofit grants are resources shown side by side in role as two unranked bullet entries, while arrows order the cards."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Less heat loss and Lower heating bills each have a small dot along the left border of Outcomes, matching the unordered bullets in the other stage bodies."
+        "evidence": "Inputs shows a dot before each of Energy advisers and Retrofit grants, two resources that can be read in either order."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The blue Outputs header sits directly over Home energy plans and Insulated homes, and the rest of the stage lists also start below a visible header band."
+        "evidence": "The Outcomes tab directly introduces the two lines Less heat loss and Lower heating bills inside its bordered body."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The activity bullets end on owners and insulation without trailing punctuation, as do the other stage bullets."
+        "evidence": "The two Activities bullets stop at owners and insulation, with no trailing punctuation or connective."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No individual item carries an icon. The two inputs use simple dots, and the arrows are between stage headers."
+        "evidence": "No icons lead the list items. The Outcomes pair uses small round bullets, and arrowheads appear only in the gaps between cards."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The dark regular text for Home energy plans and Insulated homes reads against the white body under the blue bar."
+        "evidence": "The Energy advisers and Retrofit grants lines use dark glyphs and dark bullet dots against the white Inputs body."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Planned work aligns over the leftmost pale stage, Intended results aligns over the first blue stage, and each stage name occupies the header of its own box."
+        "evidence": "The left edges of Planned work and Intended results line up with Inputs and Outputs respectively, where each labeled group begins."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The Impact box uses Less fuel poverty for the same fuel poverty named in the headline, and the Inputs list uses the headline's term Retrofit grants."
+        "evidence": "The headline calls the resource Retrofit grants, which is repeated verbatim in Inputs. Less fuel poverty under Impact uses the same term for the problem as the title."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars. Outputs and Outcomes are above the text in successive stage cards."
+        "evidence": "No categories sit beside horizontal bars. Outputs and Outcomes are headings inside adjacent boxes with a rightward arrow between them."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark gray Planned work and deep blue Intended results labels both stand out on the white space above the cards."
+        "evidence": "Planned work is slate and Intended results a saturated deep blue against white, and the label Outcomes reverses to white lettering on its deep blue band."
       }
     },
     "consulting": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "Under the serif headline, five adjacent cards read Inputs, Activities, Outputs, Outcomes and Impact from left to right."
+        "evidence": "Under the serif headline, Inputs and Activities come first, followed by the three blue stages Outputs, Outcomes and Impact, with the fuel-poverty change at the far right."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "The gray Planned work label starts where advisers and grants are listed. The blue Intended results label begins above Outputs, and its color carries across all three result headers."
+        "evidence": "Resources and actions are grouped in the gray-topped pair under Planned work. The first blue-framed card, Outputs, marks where Intended results takes over."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "The first vivid blue band heads the concrete products, energy plans and insulated homes. The next heads changes in heat loss and bills."
+        "evidence": "The list of things the programme delivers includes Insulated homes in Outputs. The household change Lower heating bills appears one card to the right, under Outcomes."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Small gray arrows point from the grants and advisers to work like funding insulation, then to insulated homes, household savings and less fuel poverty."
+        "evidence": "The arrows point into each next header, including directly from Activities into Outputs. Advising owners can therefore be read as leading to home energy plans before the benefits and impact."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "The light-gray Assumptions strip has its own wide frame and one sentence about landlord approval and upfront costs beneath the entire chain."
+        "evidence": "A gap below the card bottoms separates a full-width gray-headed Assumptions box that contains the sentence about consent and financing."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "Each card fits its one or two brief bullets on single lines. The consistent header bands and gray arrows link the stages without adding branches."
+        "evidence": "Advise owners and Fund insulation fit on their own short lines, as do both entries in each of the other paired stages. Impact closes the row with just Less fuel poverty."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The serif title is nearly black on white. Inputs is dark on a faint gray strip, while Impact is white on a saturated blue strip."
+        "evidence": "The black serif headline has a white surround, Inputs has near-black type on light gray, and the bright blue result headers carry bold white type."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Home energy plans and Insulated homes are both noun phrases in Outputs. Less heat loss and Lower heating bills share that grammatical form within Outcomes."
+        "evidence": "The two Outputs entries are both noun phrases naming deliverables. The Outcomes pair likewise names changes with the comparative noun phrases Less heat loss and Lower heating bills."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "There is no ordered list. Energy advisers and Retrofit grants are two unordered dot bullets in the first gray card, and arrows show the sequence between cards."
+        "evidence": "No ordered list within Outcomes. Below its cobalt header, Less heat loss and Lower heating bills have equally indented round markers."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Advise owners and Fund insulation start with matching dots in the second card, and the same marker is present on the resource and result entries."
+        "evidence": "Both deliverables, Home energy plans and Insulated homes, have round bullet markers at the same indent beneath Outputs."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The white Outcomes heading in its blue bar immediately introduces the heat-loss and heating-bill bullets. All five stages position their headers over their items."
+        "evidence": "Inputs is printed in the gray header immediately before the Energy advisers and Retrofit grants bullets."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The two Outputs items end in plans and homes without commas, semicolons or conjunctions, with the same clean endings in the other cards."
+        "evidence": "The two Outcomes entries end cleanly at loss and bills, and the single Impact bullet ends at poverty."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons appear on the list items. The one Impact entry has a plain dot and the arrow sits outside its box."
+        "evidence": "No list-item icons are shown. Home energy plans and Insulated homes are preceded by identical small dots in the first blue-framed card."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The body of Inputs is white, giving the dark Energy advisers and Retrofit grants lines strong contrast."
+        "evidence": "Black text for Home energy plans and Insulated homes sits on the white interior below the bright blue header."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The shift from gray to vivid blue starts at Outputs, directly below Intended results. The impact label then sits in the far-right card with its one consequence."
+        "evidence": "The word Impact is inside the rightmost blue header, directly above and within the same outline as the one line Less fuel poverty."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The graphic uses Retrofit grants under Inputs just as the serif headline does, and the last card repeats fuel poverty in plain language."
+        "evidence": "The rightmost result uses Less fuel poverty, echoing the headline's cut fuel poverty, while the assented work and funding are spelled out below Assumptions in ordinary words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside horizontal bars. The vivid blue strips are headings across the tops of three narrative cards."
+        "evidence": "No labels are placed beside horizontal bars. The labels sit at the tops of equal-width cards, whose interiors contain text about the retrofit programme."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The medium-dark Planned work label is on white, and the bold blue Intended results label has the same white backdrop with clear separation."
+        "evidence": "The cobalt Intended results group label reads clearly against the white canvas. The white Impact label has the solid cobalt rectangle as its immediate background."
       }
     },
     "editorial": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "The square-cornered sequence runs from Inputs and Activities through Outputs and Outcomes, with less fuel poverty in Impact at the far right."
+        "evidence": "Across the five square-cornered boxes, Energy advisers and Retrofit grants anchor the Inputs end, Activities, Outputs and Outcomes fill the middle, and Less fuel poverty closes the sequence under Impact."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "The first two steps have beige tops under Planned work. The three right-hand steps share rust headers and sit under the rust Intended results label."
+        "evidence": "An ochre-beige pair gives the resources and actions a distinct start under Planned work. Intended results lines up over the first of the three rust-header cards."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Insulated homes and home energy plans occupy the first rust-framed box as work products. The next box holds less heat loss and lower heating bills as effects."
+        "evidence": "Outputs contains the plans and completed insulated homes. Outcomes gives the benefits those deliverables produce for households, reduced heat loss and bills."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Brown arrows between the five headers trace a continuous path from advisers and grants through advice and insulation to warmer, cheaper-to-heat homes and reduced fuel poverty."
+        "evidence": "Brown-gray arrowheads in all four gutters keep the reading direction across the switch from beige to rust, then lead from the lower-bills Outcomes box into Impact."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "The landlord and grant conditions occupy one low, wide box with a beige Assumptions header below the row of rust and beige stages."
+        "evidence": "Below the row of square-edged cards is one independent outlined panel labeled Assumptions. Its text deals with landlords agreeing and the grant covering upfront costs."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "Four stage bodies have two compact entries and Impact has only one, with the aligned title bands and gap arrows tracking the single route."
+        "evidence": "Even the relatively long Home energy plans and Lower heating bills each fit on one line. Every stage has either one or two entries below a matched header height."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark serif headline and black Assumptions header stand out on their cream and beige backgrounds. The white stage headings also stand apart from the deep rust fill."
+        "evidence": "The dark serif headline sits against ivory. The cream lettering on the rust Outputs band and dark lettering on beige Activities both give clearly distinct foregrounds."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The two Activities items use verb phrases, Advise owners and Fund insulation. The paired items in the resource and result lists use noun phrases within their stages."
+        "evidence": "Advise owners and Fund insulation have the same verb-plus-object form. Home energy plans and Insulated homes then use matching noun-phrase structure within Outputs."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "The cards contain no ordered list. Under a rust heading, Less heat loss and Lower heating bills appear as parallel effects."
+        "evidence": "No ordered items inside Inputs. The square cream card places Energy advisers and Retrofit grants on separate dot-marked lines of equal weight."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Black round dots in the cream bodies precede the two resources, two activities, two outputs, two outcomes and one impact."
+        "evidence": "Under Outcomes, Less heat loss and Lower heating bills each start with a filled round dot on the ivory card body."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The beige Inputs header leads directly into the advisers and grants bullets. The later results likewise have local titles in their own header strips."
+        "evidence": "The rust strip titled Outputs is immediately above the home-energy-plan and insulated-home pair and shares that card's edges."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Less heat loss, Lower heating bills and the separate Less fuel poverty bullet all stop cleanly at the end of their phrases, matching the earlier stages."
+        "evidence": "Home energy plans and Insulated homes both end on the noun, without a trailing comma, semicolon or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "There are no icons on individual items. The two black circles in Outputs match each other, with the arrow placed in the gap between cards."
+        "evidence": "No pictograms mark list items. The first two boxes both use typical solid round bullets next to the resource and action phrases."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The regular black lines in Activities stand out on the light cream body below its tan header."
+        "evidence": "Less heat loss and Lower heating bills use almost-black text against the light ivory Outcomes body below its rust header."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The rust Intended results text is directly aligned to the first rust card, and the label Assumptions is inside the separate full-width box it names."
+        "evidence": "The standalone Assumptions label spans the same outlined box as the landlord-and-funding sentence, below every stage rather than above any single column."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The far-right item calls the result Less fuel poverty, carrying the headline's phrase fuel poverty through to the exhibit."
+        "evidence": "Planned work covers plain action phrases such as Advise owners and Fund insulation, and the Impact card names the headline's fuel-poverty aim in the same words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no bar-chart category labels. The rust strips are top headers above the outputs, outcomes and impact text."
+        "evidence": "No horizontal bars have category labels. The rust strips are equal-width stage headers above content lists, with arrows in the open gutters."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Planned work has dark taupe lettering against cream, and Intended results has deep rust lettering against the same light field."
+        "evidence": "The warm dark Planned work label contrasts with the cream canvas, and Intended results is rendered in dark rust on that same pale surround."
       }
     },
     "midnight": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "The dark row begins with Inputs, then Activities, and the three light-blue bands progress through Outputs, Outcomes and Impact."
+        "evidence": "The dark Inputs and Activities cards start the programme at the left, with the three light-blue-topped cards in Outputs, Outcomes and Impact order, finishing at Less fuel poverty."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "The first pair use navy header fills below Planned work. The lighter blue results begin where the actual deliverables start, immediately beneath Intended results."
+        "evidence": "Planned work sits over the slate-topped pair containing the advisers, grants and activities. The results group gets light blue bands and a matching Intended results heading."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "Under the first light-blue header, energy plans and insulated houses are deliverables. Under the second, heat loss and heating bills are stated as reductions."
+        "evidence": "The first light-blue-topped box lists made or delivered items, plans and insulated homes. The second shows the resulting reductions in heat loss and bills."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "The pale arrows point right in each gap. Read through them, advisers and grants enable owner advice and insulation, which yield home upgrades, less heat loss and fuel-poverty relief."
+        "evidence": "The pale arrowheads bridge the rounded cards from left to right. They let the reader carry the insulation work through to insulated homes, lower heat loss, and finally less fuel poverty."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "The landlord consent and cost-coverage conditions sit in a separate full-width rounded frame underneath the outcome path."
+        "evidence": "A separate long rounded outline below the bright result cards contains the landlord-consent and funding condition beneath a slate Assumptions strip."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "The chart gives two brief bullets per stage until the final single Impact bullet. Its aligned blue and navy top bands each name one stage along the connected route."
+        "evidence": "Each of the first four dark card bodies shows two compact lines clustered at its top, and the fifth just one. The card connectors identify the order without adding entries."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The main headline and Assumptions heading are white against dark navy. Dark lettering provides contrast in the lighter blue Outputs, Outcomes and Impact headers."
+        "evidence": "The headline is white on midnight navy. The stage bands use white on dark slate for Activities and almost-black on light blue for Outcomes."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Less heat loss and Lower heating bills are parallel comparative noun phrases, while the action pair in Activities uses verbs consistently."
+        "evidence": "Energy advisers and Retrofit grants are both short noun phrases in Inputs, and the two outcome lines follow the same comparative phrase pattern with Less and Lower."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "There is no ordered list inside any card. Advise owners and Fund insulation are peer actions, and the connector to Outputs belongs to the whole card."
+        "evidence": "No ordered list appears inside Outputs. The text presents plans and insulated homes as two unnumbered deliverables with white dots, separate from the arrow-linked card order."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The two Outputs entries have bright dot bullets on the dark card body, with similar dots repeated across the other four stages."
+        "evidence": "The activity lines Advise owners and Fund insulation are each set off by a white circular bullet against the card body."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Impact is named in the rightmost blue band above its single Less fuel poverty bullet, while the neighboring Outcomes band introduces both outcome items."
+        "evidence": "The Impact heading in the far-right light-blue band directly introduces its one bullet about fuel poverty."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Energy advisers and Retrofit grants both end without punctuation or continuation words. The other stage lists have the same bare ends."
+        "evidence": "The first card's resource bullets stop at advisers and grants respectively, without punctuation or a final connective."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons sit beside the list words. The outcome items have white circular markers and the gray arrowheads stay in the gaps."
+        "evidence": "No list-item icons appear. The dark card under Impact has a single small white dot before Less fuel poverty."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The white body text for Less heat loss and Lower heating bills stands out on the near-black Outcome card interior."
+        "evidence": "The two activity phrases and their dot markers are white on a very dark navy card body, distinct from the colored heading strip."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each light-blue label caps its own outlined card, so Outcomes clearly targets the heat-loss and bill entries and Impact the fuel-poverty entry."
+        "evidence": "Intended results appears above the bright three-card group and aligns with the left boundary of Outputs, where those results start."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Retrofit grants appears in the white headline and again under Inputs, and the wording of the last result keeps the headline's plain term fuel poverty."
+        "evidence": "The last card repeats the deck title's term fuel poverty in its impact line. Assumptions is paired with a plain sentence about landlord agreement and upfront costs."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No labels name horizontal bars. The rounded blue areas are stage header bands above text, linked across gaps by arrows."
+        "evidence": "No category labels appear beside horizontal bars. The blue strips top rounded narrative cards, and the dark lower panel carries a sentence about assumptions."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The blue Intended results and light slate Planned work labels are readily legible against the dark navy canvas above the cards."
+        "evidence": "The blue Intended results text and light gray Planned work text both have the near-black canvas immediately behind them, while the dark Outputs label has a light blue fill behind it."
       }
     },
     "neutral": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "The five rounded cards put the resource and work stages at the left, the output and outcome stages next, and the impact at the right edge."
+        "evidence": "Five rounded panels carry Inputs, Activities, Outputs, Outcomes and Impact in that order, moving from resources at the left to the fuel-poverty target at the right."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "A gray label identifies the first two light-topped cards, which list people, grants and tasks. The blue results label begins with the cards that describe what changes or is delivered."
+        "evidence": "Light gray header bands keep Inputs and Activities together visually. The Intended results caption starts above the change to blue bands at Outputs."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "The blue Outputs card names the products Home energy plans and Insulated homes. The matching Outcomes card holds the effects on heat loss and bills."
+        "evidence": "Home energy plans and Insulated homes occupy the blue-topped Outputs card. Less heat loss and Lower heating bills are stated as changes in the neighboring Outcomes card."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "Every rounded card except Impact sends an arrow into the next. Following the labels links resources to retrofit work, its deliverables, lower bills and ultimately the impact named at the right."
+        "evidence": "A slate connector runs out of each of the first four rounded boxes into the next. The final connector takes the household outcomes to Less fuel poverty at the right."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "Assumptions has a pale cap and its own rounded border below the five equally sized boxes, containing just the conditions about landlords and grant coverage."
+        "evidence": "The wide, rounded Assumptions panel sits on a second row beneath the card gaps and puts the conditions in a sentence under its own light-gray header."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "The two short body lines under Inputs, Activities, Outputs and Outcomes and the one under Impact fit easily within the equal-width cards. Arrows follow the top line from one to the next."
+        "evidence": "The cards leave clear space below their one or two short bullets, including beneath the single line in Impact. Matching title bands and gutter arrows make the stages scannable."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline is set on white. The gray Inputs strip carries a black heading and the intense blue Outcomes strip carries white lettering."
+        "evidence": "The black headline and pale canvas contrast strongly. Dark Activities type on the light-gray strip and white Impact type on the medium-dark blue strip are also clearly legible."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The two output bullets are compact noun phrases, and the two activity bullets are parallel verb phrases beginning with Advise and Fund."
+        "evidence": "The two action entries begin with verbs, Advise and Fund. The two household outcomes instead use comparative noun phrases within their own list."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No ordered list appears under the stage headers. Home energy plans and Insulated homes share a rounded card and have equal-weight dots."
+        "evidence": "No ordered items appear in Activities. The gray-topped rounded card presents Advise owners and Fund insulation as two equally weighted bullets."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The black dots before Energy advisers and Retrofit grants are the same unordered markers used in the other stage lists."
+        "evidence": "The rightmost panel marks Less fuel poverty with a solid dot, matching the markers on the paired outcome lines to its left."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Activities is printed above Advise owners and Fund insulation in its own light-gray cap. Matching stage names sit above each other list."
+        "evidence": "The pale Activities title band is attached to the card that contains Advise owners and Fund insulation, giving both lines a shared heading."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullets under Outcomes finish at loss and bills without extra punctuation or conjunctions, the same treatment as the input and output bullets."
+        "evidence": "Less heat loss and Lower heating bills sit on their own under Outcomes, neither with punctuation nor a conjunction at the end."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "The stage items have no icons. The black dot for Less fuel poverty is inside the rightmost card, with its connector outside."
+        "evidence": "No icons appear beside the entries. The solid black dots in Inputs recur unchanged through the single Impact line."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Less fuel poverty is dark on the white body of the Impact card, as are the items in the four preceding cards."
+        "evidence": "The impact line Less fuel poverty has dark text on a white body, with the same dark-on-white treatment continuing across the other bodies."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Planned work starts over the first light-gray card, while Intended results starts where the blue header sequence begins. Each individual card carries its name at the top."
+        "evidence": "The blue Outcomes label is in the band attached to the household-change lines, and the following card has its own Impact band above Less fuel poverty."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The far-right card and title both say fuel poverty, while the input item uses the same wording Retrofit grants as the title."
+        "evidence": "The Inputs text uses Retrofit grants just as the title does. The impact language also carries through the title's term fuel poverty, with no added jargon."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit has no horizontal bars with category labels. It is a row of rounded stage cards whose names appear inside the top bands."
+        "evidence": "No category labels accompany horizontal bars. The headers cap five rounded containers with lists inside, over a separate rounded assumptions panel."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The group labels use dark gray and strong blue on white, and the white wording on the blue card tops is clearly differentiated from the fill."
+        "evidence": "The Planned work caption is dark gray on white, the Intended results caption is blue on white, and the individual result labels are white on blue."
       }
     },
     "technical": {
       "logic-model-chain": {
         "answer": "yes",
-        "evidence": "Inputs and Activities are the two pale-topped stages on the left. The three navy tops progress from Outputs to Outcomes and then Impact."
+        "evidence": "The compact row puts Inputs and Activities to the left of Outputs and Outcomes, then places the navy Impact card with Less fuel poverty after all four earlier stages."
       },
       "logic-model-planned-results": {
         "answer": "yes",
-        "evidence": "Advisers and grants and the two activities land under Planned work. Intended results is positioned above the dark blue series that begins with energy plans and insulated homes."
+        "evidence": "Planned work heads the pair of pale blue-gray cards for resources and activity. The deeper blue Outputs band starts the distinctly headed results group."
       },
       "logic-model-output-outcome": {
         "answer": "yes",
-        "evidence": "The home energy plans and insulated homes are in the dark-blue-topped Outputs card, before the separate changes in heat loss and bills in Outcomes."
+        "evidence": "The boxed Outputs list groups generated plans and physically insulated homes. The labeled Outcomes box reports what changes afterward for households, heat loss and heating bills."
       },
       "logic-model-connections": {
         "answer": "yes",
-        "evidence": "The slate arrows align with all five headers, linking advisers and grants to actions and new insulation, then to lower heat loss and bills and the final poverty effect."
+        "evidence": "The slate connectors line up in one horizontal run through the headers. The arrow out of Outputs points straight to the reductions in Outcomes, which then points to Impact."
       },
       "logic-model-assumptions": {
         "answer": "yes",
-        "evidence": "A pale blue-gray Assumptions band and thin border enclose the statement about landlord permission and funding below the chain of stage columns."
+        "evidence": "The landlord and grant-funding statement is held in its own wide gray-blue box underneath the shorter row, with the Assumptions header above the sentence."
       },
       "logic-model-capacity": {
         "answer": "yes",
-        "evidence": "No column exceeds two short lines, and the single impact phrase follows the two outcome phrases along a row of matched headings and connectors."
+        "evidence": "Each stage uses at most two entries, including the two short action lines under Activities. The one-line labels remain aligned across the full row."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The top title is dark navy on a pale field, and the strongly saturated dark blue result strips contrast with their white heading text."
+        "evidence": "Near-black text on pale blue-gray identifies the title and the work stages, and the strong navy result bands carry white headings."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The two planned-work actions both use verb plus object, Advise owners and Fund insulation. The paired outcome items both name reductions as noun phrases."
+        "evidence": "The resource lines name things, the action lines start with matched imperative verbs, and both Outputs lines are noun phrases for delivered items."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "There are no ranked or sequential items within the cards. The two resource bullets name people and funding, while the arrows give the order of stages."
+        "evidence": "No list items are marked as ordered. The Inputs body uses equal bullet treatment for grants and advisers, while arrows between the headers carry the progression."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Two small dark dots lead the Outcomes phrases, and the same pinpoint bullet introduces each unordered line of the other stage bodies."
+        "evidence": "Small filled dots stand to the left of both Outputs phrases, Home energy plans and Insulated homes, and neither deliverable is visually ranked."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The dark blue Outputs heading introduces the plan and home bullets directly below it, with one such heading above each remaining stage's items."
+        "evidence": "Activities is attached to the pale header of the second card and precedes the one-line Advise owners and Fund insulation entries."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The activity lines finish cleanly on owners and insulation, the outputs on plans and homes, and the final blue card's bullet on poverty."
+        "evidence": "In the first navy-headed result card the two standalone bullets end exactly at plans and homes."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "Individual items have no icons. The Resource-related lines Energy advisers and Retrofit grants are marked with two plain dots."
+        "evidence": "No special icons appear on list entries. Lower heating bills has the same tiny solid dot as Less heat loss immediately above it."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The stage bodies are very pale blue-gray and the dark body type makes short entries such as Insulated homes and Less heat loss clear."
+        "evidence": "The near-black Home energy plans and Insulated homes type is set directly against the very pale blue-gray Outputs body."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The label Intended results starts at the left edge of Outputs, and each stage label is attached to its own bordered body containing the corresponding entries."
+        "evidence": "Planned work aligns over the leftmost card, while Intended results aligns above the left edge of Outputs, exactly where the navy title bands begin."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline's Retrofit grants and fuel poverty recur in the first and last stages respectively, using the same terms in both places."
+        "evidence": "The exhibit names Retrofit grants under Inputs and repeats that exact term in the slide title. Impact uses the headline's fuel-poverty language for the end change."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category names beside horizontal chart bars. The diagram centers on a row of five labeled boxes joined by short arrows."
+        "evidence": "No horizontal bar categories are shown. The equal-size deep-blue rectangles label stages such as Outcomes and Impact above their text bodies."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Planned work is dark slate and Intended results is dark blue against the very light blue-gray page, with both labels clearly distinguished from it."
+        "evidence": "The deep blue Intended results and dark slate Planned work labels both sit on a very light blue-gray canvas. White Outputs type contrasts with its dark navy band."
       }
     }
   },
@@ -1124,6 +1124,465 @@
           "list-item-icon-consistency": {
             "answer": "yes",
             "evidence": "The tiny navy dot before Less fuel poverty matches the bullets before Advise owners and Fund insulation in the pale Activities card."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9f0cca0efec50901fda9e9aaf15d98913c4fe53a33a072b0831d0528b9e22c1a",
+      "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
+      "images": {
+        "clinical": "sha256:6ac2033526e06adfbe884e26b360036ad1343537aacd7caf28cb05a05ca99be7",
+        "consulting": "sha256:3bb58c026f31460c1fde5116fbc1a4cabe3f4aaa8caa0585c445e02ab0e8a581",
+        "editorial": "sha256:ab00123c7ba924415934f3582ea6ae3a76b074e1b7a1f25da6524156c9289c8d",
+        "midnight": "sha256:8e06b082b0d54428629ace2f0097bd506361abe1c46a3625faf37db7d7132579",
+        "neutral": "sha256:875037a41243fcdd6a548e19ca315795889505a6759971019e5215f15b4a9e32",
+        "technical": "sha256:828e3e299f6daf2c8bc43b4b43a79436ca49c03c304b8f11df022a2ce5826964"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "logic-model-chain": {
+            "answer": "yes",
+            "evidence": "The single row starts with Inputs and Activities in gray before passing through Outputs and Outcomes in blue to the last box, Impact."
+          },
+          "logic-model-planned-results": {
+            "answer": "yes",
+            "evidence": "Planned work sits above the two pale headers containing resources and actions. Intended results starts over the first of three blue headers, where the deliverables begin."
+          },
+          "logic-model-output-outcome": {
+            "answer": "yes",
+            "evidence": "Outputs lists home energy plans and insulated homes. The neighboring Outcomes box describes the change for those homes as less heat loss and lower heating bills."
+          },
+          "logic-model-connections": {
+            "answer": "yes",
+            "evidence": "Right-pointing arrows link every gap, letting the reader trace grant-funded activity through insulation and lower heating bills to less fuel poverty."
+          },
+          "logic-model-assumptions": {
+            "answer": "yes",
+            "evidence": "A full-width bordered Assumptions box below the arrows holds the landlord agreement and upfront funding sentence apart from the five stages."
+          },
+          "logic-model-capacity": {
+            "answer": "yes",
+            "evidence": "The first four cards each show two short lines and the last has one. Labels and aligned arrows keep the single path readable across the row."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark title has a white background. White Outputs text stands out on deep blue, and the dark Activities title stands out on pale gray."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Energy advisers and Retrofit grants are both noun phrases under Inputs, while Advise owners and Fund insulation both begin with action verbs under Activities."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There is no ordered list within a stage. Home energy plans and Insulated homes are peer deliverables beneath Outputs, with arrows connecting whole stages."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Less heat loss and Lower heating bills each have a small dot along the left border of Outcomes, matching the unordered bullets in the other stage bodies."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The blue Outputs header sits directly over Home energy plans and Insulated homes, and the rest of the stage lists also start below a visible header band."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The activity bullets end on owners and insulation without trailing punctuation, as do the other stage bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No individual item carries an icon. The two inputs use simple dots, and the arrows are between stage headers."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The dark regular text for Home energy plans and Insulated homes reads against the white body under the blue bar."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Planned work aligns over the leftmost pale stage, Intended results aligns over the first blue stage, and each stage name occupies the header of its own box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Impact box uses Less fuel poverty for the same fuel poverty named in the headline, and the Inputs list uses the headline's term Retrofit grants."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. Outputs and Outcomes are above the text in successive stage cards."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark gray Planned work and deep blue Intended results labels both stand out on the white space above the cards."
+          }
+        },
+        "consulting": {
+          "logic-model-chain": {
+            "answer": "yes",
+            "evidence": "Under the serif headline, five adjacent cards read Inputs, Activities, Outputs, Outcomes and Impact from left to right."
+          },
+          "logic-model-planned-results": {
+            "answer": "yes",
+            "evidence": "The gray Planned work label starts where advisers and grants are listed. The blue Intended results label begins above Outputs, and its color carries across all three result headers."
+          },
+          "logic-model-output-outcome": {
+            "answer": "yes",
+            "evidence": "The first vivid blue band heads the concrete products, energy plans and insulated homes. The next heads changes in heat loss and bills."
+          },
+          "logic-model-connections": {
+            "answer": "yes",
+            "evidence": "Small gray arrows point from the grants and advisers to work like funding insulation, then to insulated homes, household savings and less fuel poverty."
+          },
+          "logic-model-assumptions": {
+            "answer": "yes",
+            "evidence": "The light-gray Assumptions strip has its own wide frame and one sentence about landlord approval and upfront costs beneath the entire chain."
+          },
+          "logic-model-capacity": {
+            "answer": "yes",
+            "evidence": "Each card fits its one or two brief bullets on single lines. The consistent header bands and gray arrows link the stages without adding branches."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The serif title is nearly black on white. Inputs is dark on a faint gray strip, while Impact is white on a saturated blue strip."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Home energy plans and Insulated homes are both noun phrases in Outputs. Less heat loss and Lower heating bills share that grammatical form within Outcomes."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There is no ordered list. Energy advisers and Retrofit grants are two unordered dot bullets in the first gray card, and arrows show the sequence between cards."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Advise owners and Fund insulation start with matching dots in the second card, and the same marker is present on the resource and result entries."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The white Outcomes heading in its blue bar immediately introduces the heat-loss and heating-bill bullets. All five stages position their headers over their items."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The two Outputs items end in plans and homes without commas, semicolons or conjunctions, with the same clean endings in the other cards."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons appear on the list items. The one Impact entry has a plain dot and the arrow sits outside its box."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The body of Inputs is white, giving the dark Energy advisers and Retrofit grants lines strong contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The shift from gray to vivid blue starts at Outputs, directly below Intended results. The impact label then sits in the far-right card with its one consequence."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The graphic uses Retrofit grants under Inputs just as the serif headline does, and the last card repeats fuel poverty in plain language."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. The vivid blue strips are headings across the tops of three narrative cards."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The medium-dark Planned work label is on white, and the bold blue Intended results label has the same white backdrop with clear separation."
+          }
+        },
+        "editorial": {
+          "logic-model-chain": {
+            "answer": "yes",
+            "evidence": "The square-cornered sequence runs from Inputs and Activities through Outputs and Outcomes, with less fuel poverty in Impact at the far right."
+          },
+          "logic-model-planned-results": {
+            "answer": "yes",
+            "evidence": "The first two steps have beige tops under Planned work. The three right-hand steps share rust headers and sit under the rust Intended results label."
+          },
+          "logic-model-output-outcome": {
+            "answer": "yes",
+            "evidence": "Insulated homes and home energy plans occupy the first rust-framed box as work products. The next box holds less heat loss and lower heating bills as effects."
+          },
+          "logic-model-connections": {
+            "answer": "yes",
+            "evidence": "Brown arrows between the five headers trace a continuous path from advisers and grants through advice and insulation to warmer, cheaper-to-heat homes and reduced fuel poverty."
+          },
+          "logic-model-assumptions": {
+            "answer": "yes",
+            "evidence": "The landlord and grant conditions occupy one low, wide box with a beige Assumptions header below the row of rust and beige stages."
+          },
+          "logic-model-capacity": {
+            "answer": "yes",
+            "evidence": "Four stage bodies have two compact entries and Impact has only one, with the aligned title bands and gap arrows tracking the single route."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark serif headline and black Assumptions header stand out on their cream and beige backgrounds. The white stage headings also stand apart from the deep rust fill."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The two Activities items use verb phrases, Advise owners and Fund insulation. The paired items in the resource and result lists use noun phrases within their stages."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The cards contain no ordered list. Under a rust heading, Less heat loss and Lower heating bills appear as parallel effects."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Black round dots in the cream bodies precede the two resources, two activities, two outputs, two outcomes and one impact."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The beige Inputs header leads directly into the advisers and grants bullets. The later results likewise have local titles in their own header strips."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Less heat loss, Lower heating bills and the separate Less fuel poverty bullet all stop cleanly at the end of their phrases, matching the earlier stages."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "There are no icons on individual items. The two black circles in Outputs match each other, with the arrow placed in the gap between cards."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The regular black lines in Activities stand out on the light cream body below its tan header."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The rust Intended results text is directly aligned to the first rust card, and the label Assumptions is inside the separate full-width box it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The far-right item calls the result Less fuel poverty, carrying the headline's phrase fuel poverty through to the exhibit."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no bar-chart category labels. The rust strips are top headers above the outputs, outcomes and impact text."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Planned work has dark taupe lettering against cream, and Intended results has deep rust lettering against the same light field."
+          }
+        },
+        "midnight": {
+          "logic-model-chain": {
+            "answer": "yes",
+            "evidence": "The dark row begins with Inputs, then Activities, and the three light-blue bands progress through Outputs, Outcomes and Impact."
+          },
+          "logic-model-planned-results": {
+            "answer": "yes",
+            "evidence": "The first pair use navy header fills below Planned work. The lighter blue results begin where the actual deliverables start, immediately beneath Intended results."
+          },
+          "logic-model-output-outcome": {
+            "answer": "yes",
+            "evidence": "Under the first light-blue header, energy plans and insulated houses are deliverables. Under the second, heat loss and heating bills are stated as reductions."
+          },
+          "logic-model-connections": {
+            "answer": "yes",
+            "evidence": "The pale arrows point right in each gap. Read through them, advisers and grants enable owner advice and insulation, which yield home upgrades, less heat loss and fuel-poverty relief."
+          },
+          "logic-model-assumptions": {
+            "answer": "yes",
+            "evidence": "The landlord consent and cost-coverage conditions sit in a separate full-width rounded frame underneath the outcome path."
+          },
+          "logic-model-capacity": {
+            "answer": "yes",
+            "evidence": "The chart gives two brief bullets per stage until the final single Impact bullet. Its aligned blue and navy top bands each name one stage along the connected route."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The main headline and Assumptions heading are white against dark navy. Dark lettering provides contrast in the lighter blue Outputs, Outcomes and Impact headers."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Less heat loss and Lower heating bills are parallel comparative noun phrases, while the action pair in Activities uses verbs consistently."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There is no ordered list inside any card. Advise owners and Fund insulation are peer actions, and the connector to Outputs belongs to the whole card."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The two Outputs entries have bright dot bullets on the dark card body, with similar dots repeated across the other four stages."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Impact is named in the rightmost blue band above its single Less fuel poverty bullet, while the neighboring Outcomes band introduces both outcome items."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Energy advisers and Retrofit grants both end without punctuation or continuation words. The other stage lists have the same bare ends."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons sit beside the list words. The outcome items have white circular markers and the gray arrowheads stay in the gaps."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The white body text for Less heat loss and Lower heating bills stands out on the near-black Outcome card interior."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each light-blue label caps its own outlined card, so Outcomes clearly targets the heat-loss and bill entries and Impact the fuel-poverty entry."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Retrofit grants appears in the white headline and again under Inputs, and the wording of the last result keeps the headline's plain term fuel poverty."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No labels name horizontal bars. The rounded blue areas are stage header bands above text, linked across gaps by arrows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue Intended results and light slate Planned work labels are readily legible against the dark navy canvas above the cards."
+          }
+        },
+        "neutral": {
+          "logic-model-chain": {
+            "answer": "yes",
+            "evidence": "The five rounded cards put the resource and work stages at the left, the output and outcome stages next, and the impact at the right edge."
+          },
+          "logic-model-planned-results": {
+            "answer": "yes",
+            "evidence": "A gray label identifies the first two light-topped cards, which list people, grants and tasks. The blue results label begins with the cards that describe what changes or is delivered."
+          },
+          "logic-model-output-outcome": {
+            "answer": "yes",
+            "evidence": "The blue Outputs card names the products Home energy plans and Insulated homes. The matching Outcomes card holds the effects on heat loss and bills."
+          },
+          "logic-model-connections": {
+            "answer": "yes",
+            "evidence": "Every rounded card except Impact sends an arrow into the next. Following the labels links resources to retrofit work, its deliverables, lower bills and ultimately the impact named at the right."
+          },
+          "logic-model-assumptions": {
+            "answer": "yes",
+            "evidence": "Assumptions has a pale cap and its own rounded border below the five equally sized boxes, containing just the conditions about landlords and grant coverage."
+          },
+          "logic-model-capacity": {
+            "answer": "yes",
+            "evidence": "The two short body lines under Inputs, Activities, Outputs and Outcomes and the one under Impact fit easily within the equal-width cards. Arrows follow the top line from one to the next."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black headline is set on white. The gray Inputs strip carries a black heading and the intense blue Outcomes strip carries white lettering."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The two output bullets are compact noun phrases, and the two activity bullets are parallel verb phrases beginning with Advise and Fund."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list appears under the stage headers. Home energy plans and Insulated homes share a rounded card and have equal-weight dots."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The black dots before Energy advisers and Retrofit grants are the same unordered markers used in the other stage lists."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Activities is printed above Advise owners and Fund insulation in its own light-gray cap. Matching stage names sit above each other list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The bullets under Outcomes finish at loss and bills without extra punctuation or conjunctions, the same treatment as the input and output bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The stage items have no icons. The black dot for Less fuel poverty is inside the rightmost card, with its connector outside."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Less fuel poverty is dark on the white body of the Impact card, as are the items in the four preceding cards."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Planned work starts over the first light-gray card, while Intended results starts where the blue header sequence begins. Each individual card carries its name at the top."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The far-right card and title both say fuel poverty, while the input item uses the same wording Retrofit grants as the title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no horizontal bars with category labels. It is a row of rounded stage cards whose names appear inside the top bands."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The group labels use dark gray and strong blue on white, and the white wording on the blue card tops is clearly differentiated from the fill."
+          }
+        },
+        "technical": {
+          "logic-model-chain": {
+            "answer": "yes",
+            "evidence": "Inputs and Activities are the two pale-topped stages on the left. The three navy tops progress from Outputs to Outcomes and then Impact."
+          },
+          "logic-model-planned-results": {
+            "answer": "yes",
+            "evidence": "Advisers and grants and the two activities land under Planned work. Intended results is positioned above the dark blue series that begins with energy plans and insulated homes."
+          },
+          "logic-model-output-outcome": {
+            "answer": "yes",
+            "evidence": "The home energy plans and insulated homes are in the dark-blue-topped Outputs card, before the separate changes in heat loss and bills in Outcomes."
+          },
+          "logic-model-connections": {
+            "answer": "yes",
+            "evidence": "The slate arrows align with all five headers, linking advisers and grants to actions and new insulation, then to lower heat loss and bills and the final poverty effect."
+          },
+          "logic-model-assumptions": {
+            "answer": "yes",
+            "evidence": "A pale blue-gray Assumptions band and thin border enclose the statement about landlord permission and funding below the chain of stage columns."
+          },
+          "logic-model-capacity": {
+            "answer": "yes",
+            "evidence": "No column exceeds two short lines, and the single impact phrase follows the two outcome phrases along a row of matched headings and connectors."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The top title is dark navy on a pale field, and the strongly saturated dark blue result strips contrast with their white heading text."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The two planned-work actions both use verb plus object, Advise owners and Fund insulation. The paired outcome items both name reductions as noun phrases."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "There are no ranked or sequential items within the cards. The two resource bullets name people and funding, while the arrows give the order of stages."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Two small dark dots lead the Outcomes phrases, and the same pinpoint bullet introduces each unordered line of the other stage bodies."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The dark blue Outputs heading introduces the plan and home bullets directly below it, with one such heading above each remaining stage's items."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The activity lines finish cleanly on owners and insulation, the outputs on plans and homes, and the final blue card's bullet on poverty."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Individual items have no icons. The Resource-related lines Energy advisers and Retrofit grants are marked with two plain dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The stage bodies are very pale blue-gray and the dark body type makes short entries such as Insulated homes and Less heat loss clear."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label Intended results starts at the left edge of Outputs, and each stage label is attached to its own bordered body containing the corresponding entries."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline's Retrofit grants and fuel poverty recur in the first and last stages respectively, using the same terms in both places."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category names beside horizontal chart bars. The diagram centers on a row of five labeled boxes joined by short arrows."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Planned work is dark slate and Intended results is dark blue against the very light blue-gray page, with both labels clearly distinguished from it."
           }
         }
       }

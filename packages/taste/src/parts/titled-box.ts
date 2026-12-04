@@ -127,7 +127,12 @@ export const titledBox = definePart({
           name: `${name} content`,
           props: {
             sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap, padding: { t: inset, r: inset, b: inset, l: inset }, align: "top-left" },
+            layout: {
+              mode: "column",
+              gap,
+              padding: { t: titleInset, r: inset, b: inset, l: inset },
+              align: "top-left",
+            },
           },
           children: content,
         },

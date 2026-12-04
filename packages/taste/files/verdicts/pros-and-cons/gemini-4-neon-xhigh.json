@@ -1,53 +1,100 @@
 {
   "block": "pros-and-cons",
-  "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+  "definition": "sha256:09260f0ba540848f3b1c8dabbfb95adb33e5d9b76e71f07cefe47a0ee64cb4f2",
   "checklist": "sha256:1bb6744cac845ccc7a2d34ffbce32e8b17efd6649591e9e524534fa0f2671f99",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
-    "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
-    "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
-    "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
-    "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b"
-  },
-  "answers": {
-    "clinical": {
-      "pros-and-cons-mark-pair": {
-        "answer": "n/a",
-        "evidence": "No marks carrying the sides: two side-by-side panels under 'Moving every service to one cloud provider' rely on explicit text headings ('Advantages' and 'Disadvantages') inside shaded top strips, while every item beneath uses an identical plain dot."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:5a41ce1f8d04619885c69b2dbe4ba391e2180a7d87a1b3d49a858e4d2b0af067",
+      "checklist": "sha256:1bb6744cac845ccc7a2d34ffbce32e8b17efd6649591e9e524534fa0f2671f99",
+      "images": {
+        "clinical": "sha256:3b57d9fc7739a7e056bd40fe4d82019cc60d163efcac9f3cffc01b407487aed7",
+        "consulting": "sha256:0507e75fc77adc3bc04329cdb928f5d21d65ad02119d1aa459c894e285629f97",
+        "editorial": "sha256:f1d3c9ea38f11f4c108223eb9f71a77e13da16f56f55007c570af33985955059",
+        "midnight": "sha256:6fcbe8762ae84ea09652da447088bc86e0eed6ffddb8240bec493fc398662d63",
+        "neutral": "sha256:588418750542ddc3b124ea266889a826bce7e1e8c99aa2813a58878a2814472b"
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: both the four-item Advantages list ('$1.4M cut in yearly hosting cost' through 'Fewer platform skills to hire') and three-item Disadvantages list use ordinary round black bullet dots rather than pictorial icons."
-      }
-    },
-    "consulting": {
-      "pros-and-cons-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Sides are distinguished by headings rather than marks: square-cornered left and right boxes display bold navy labels 'Advantages' and 'Disadvantages', with standard circular bullets preceding items like 'One security model to audit, not three' and 'No rival bid to hold prices down'."
-      }
-    },
-    "editorial": {
-      "pros-and-cons-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Absent side-carrying marks: warm tan header bands spell out 'Advantages' and 'Disadvantages' above the two bordered columns, and all seven cloud-migration points—including 'An 18% volume discount from year two'—share neutral black dot bullets."
-      }
-    },
-    "midnight": {
-      "pros-and-cons-mark-pair": {
-        "answer": "n/a",
-        "evidence": "Headings carry the two sides instead of opposing symbols: dark rounded cards present bold white 'Advantages' and 'Disadvantages' titles over uniform white dot-bulleted lines such as 'Nine months of migration and two release freezes'."
-      }
-    },
-    "neutral": {
-      "pros-and-cons-mark-pair": {
-        "answer": "n/a",
-        "evidence": "No opposite marks separating the lists: two rounded light-outlined cards sort four benefits and three drawbacks (ending in 'Two legacy systems to rework first') solely through their 'Advantages' and 'Disadvantages' header bars, using plain dots on every line."
-      }
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "pros-and-cons-mark-pair": {
+            "answer": "n/a",
+            "evidence": "No marks carrying the sides: two side-by-side panels under 'Moving every service to one cloud provider' rely on explicit text headings ('Advantages' and 'Disadvantages') inside shaded top strips, while every item beneath uses an identical plain dot."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: both the four-item Advantages list ('$1.4M cut in yearly hosting cost' through 'Fewer platform skills to hire') and three-item Disadvantages list use ordinary round black bullet dots rather than pictorial icons."
+          }
+        },
+        "consulting": {
+          "pros-and-cons-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Sides are distinguished by headings rather than marks: square-cornered left and right boxes display bold navy labels 'Advantages' and 'Disadvantages', with standard circular bullets preceding items like 'One security model to audit, not three' and 'No rival bid to hold prices down'."
+          }
+        },
+        "editorial": {
+          "pros-and-cons-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Absent side-carrying marks: warm tan header bands spell out 'Advantages' and 'Disadvantages' above the two bordered columns, and all seven cloud-migration points—including 'An 18% volume discount from year two'—share neutral black dot bullets."
+          }
+        },
+        "midnight": {
+          "pros-and-cons-mark-pair": {
+            "answer": "n/a",
+            "evidence": "Headings carry the two sides instead of opposing symbols: dark rounded cards present bold white 'Advantages' and 'Disadvantages' titles over uniform white dot-bulleted lines such as 'Nine months of migration and two release freezes'."
+          }
+        },
+        "neutral": {
+          "pros-and-cons-mark-pair": {
+            "answer": "n/a",
+            "evidence": "No opposite marks separating the lists: two rounded light-outlined cards sort four benefits and three drawbacks (ending in 'Two legacy systems to rework first') solely through their 'Advantages' and 'Disadvantages' header bars, using plain dots on every line."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "pros-and-cons-mark-pair",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pros-and-cons-mark-pair",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pros-and-cons-mark-pair",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pros-and-cons-mark-pair",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pros-and-cons-mark-pair",
+          "reasons": ["titled-box polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

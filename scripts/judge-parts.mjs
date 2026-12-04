@@ -304,7 +304,7 @@ const treatmentFor = ({ name, props }, samples, base, column) => {
       ? [["compact"], ["regular"], ["body"]][column]
       : name === "node"
         ? [["detail"], ["small"], ["regular"]][column]
-        : name === "list-item"
+        : name === "list-item" || name === "titled-box"
           ? [["caption"], ["small"], ["regular"]][column]
           : name === "note"
             ? [["small"], ["regular"], ["regular"]][column]
@@ -336,7 +336,7 @@ export function partPage(catalog, name) {
   const title = titleOf(name)
   const cases = partCases(part, specimens.get(name) ?? [])
   const pageSizes =
-    name === "list-item"
+    name === "list-item" || name === "titled-box"
       ? ["Caption", "Small", "Regular"]
       : name === "note"
         ? ["Small", "Regular", "Regular (wide)"]
