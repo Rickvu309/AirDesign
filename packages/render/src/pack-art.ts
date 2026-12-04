@@ -1,8 +1,4 @@
-import type * as doom from "@airdesign/doom"
-import { useId, type CSSProperties, type ReactNode } from "react"
 import type { IconNode } from "./icon-nodes.js"
-
-const corner: CSSProperties = { position: "absolute", left: 0, top: 0 }
 
 const knockout = 0xe0
 const neutral = 0x14
@@ -40,44 +36,15 @@ function packAttributes(
   return out
 }
 
-export function PackArt({
-  node,
-  viewBox,
-  nodes,
-}: {
-  readonly node: doom.Resolved
-  readonly viewBox: string
-  readonly nodes: readonly IconNode[]
-}) {
-  const { w, h } = node.box
-  const scope = `${useId().replace(/[^\w-]/g, "")}-`
-  const paint = node.strokes[0]
-  const tint = paint?.kind === "solid" ? paint : undefined
-  const element = ([tag, attributes, children]: IconNode, key: number, shielded: boolean): ReactNode => {
+export function packPaint(nodes: readonly IconNode[], scope: string, tint: string | undefined): readonly IconNode[] {
+  const element = ([tag, attributes, children]: IconNode, shielded: boolean): IconNode => {
     const inside = shielded || shields.has(tag)
     const unfilled = tint !== undefined && shields.has(tag) && attributes["fill"] === undefined
-    const Tag = tag as "path"
-    return (
-      <Tag
-        key={key}
-        {...(packAttributes(attributes, scope, inside ? undefined : tint?.color) as object)}
-        {...(unfilled ? { fill: "#000" } : {})}
-      >
-        {children?.map((child, at) => element(child, at, inside))}
-      </Tag>
-    )
+    const painted = {
+      ...packAttributes(attributes, scope, inside ? undefined : tint),
+      ...(unfilled ? { fill: "#000" } : {}),
+    }
+    return children === undefined ? [tag, painted] : [tag, painted, children.map((child) => element(child, inside))]
   }
-  return (
-    <svg
-      width={w}
-      height={h}
-      viewBox={viewBox}
-      preserveAspectRatio="xMidYMid meet"
-      fill={tint?.color}
-      opacity={tint === undefined || tint.opacity === 1 ? undefined : tint.opacity}
-      style={corner}
-    >
-      {nodes.map((child, at) => element(child, at, false))}
-    </svg>
-  )
+  return nodes.map((node) => element(node, false))
 }
