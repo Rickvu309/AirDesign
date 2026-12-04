@@ -2,6 +2,7 @@ import { propOf, readNodeId } from "@airdesign/doom"
 import { BlockPropertyError, filled, keysOf, rows, text, level, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
 import type { LayoutFrame } from "../block-tree.js"
+import { niceTickStep } from "../nice-ticks.js"
 import { chartFrame, ordered, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
@@ -14,6 +15,10 @@ const widerMinimums = [
 ] as const
 const half = 1 / 2
 const padding = { t: 0, r: 0, b: 0, l: 0 } as const
+const countLabel = new Intl.NumberFormat("en", {
+  notation: "compact",
+  maximumSignificantDigits: fixedFacts.axisTickSignificantDigits,
+})
 
 export const pareto = defineBlock({
   name: "pareto",
@@ -73,6 +78,7 @@ export const pareto = defineBlock({
     const cumulative = ranked.map(({ value }) => (running += value))
     const at = cumulative[vital - 1]!
     const share = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 }).format(at / total)
+    const countStep = niceTickStep(total)
     const plot: LayoutFrame = {
       type: "frame",
       name: "Plot",
@@ -87,15 +93,14 @@ export const pareto = defineBlock({
       },
       children: [
         kit.part("value-axis", {
-          ticks: Array.from({ length: limits.ticks + 1 }, (_, i) => {
-            const at = (i / limits.ticks) * total
-            return {
+          ticks: Array.from({ length: limits.ticks + 1 }, (_, i) => i * countStep)
+            .filter((at) => at <= total)
+            .map((at, i) => ({
               at,
-              text: new Intl.NumberFormat("en").format(at),
+              text: countLabel.format(at),
               name: `Count tick ${String(i)}`,
               gridlineName: `Gridline ${String(i)}`,
-            }
-          }),
+            })),
           gridlines: "all",
         }),
         kit.part("value-axis", {

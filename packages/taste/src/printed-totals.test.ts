@@ -202,7 +202,11 @@ const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
       if (!Array.isArray(span) || typeof span[1] !== "number") throw new Error("Expected a Pareto bar height")
       return exact(span[1])
     })
-    expectSum(value(groups(tree, "Count tick ").at(-1)!), bars)
+    const fullShare = groups(tree, "Share tick ").at(-1)!
+    const total = props(fullShare)?.plot?.y
+    expect(words(fullShare)).toBe("100%")
+    if (typeof total !== "number") throw new Error("Expected 100% to sit at the Pareto total")
+    expectSum(exact(total), bars)
   },
   "lesson-plan"(tree) {
     const durations = groups(tree, "Lesson: ").map((row) => value(child(row, "Duration")))

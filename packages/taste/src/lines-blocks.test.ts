@@ -15,6 +15,28 @@ function drawn(name: string, props: unknown = {}) {
 }
 
 describe("charts for ranked causes, process limits and uncertainty", () => {
+  it.each([
+    [1, ["0", "500", "1K", "1.5K"]],
+    [1_000_000, ["0", "500M", "1B", "1.5B"]],
+    [0.67, ["0", "500", "1K"]],
+  ])("uses round Pareto count ticks at scale %s and keeps the cumulative endpoint at 100%%", (scale, expected) => {
+    const layers = drawn("pareto", {
+      causes: [
+        ["Stock shortage", 840 * scale],
+        ["Label reprint", 460 * scale],
+        ["Carrier handoff", 200 * scale],
+      ],
+    })
+    const textOf = (layer: doom.Resolved | undefined) =>
+      layer?.text?.lines.flatMap(({ runs }) => runs.map(({ text }) => text)).join("")
+    const countTicks = [...layers].filter(([name]) => name?.startsWith("Count tick ")).map(([, layer]) => layer)
+    expect(countTicks.map(textOf)).toEqual(expected)
+    expect(layers.get("Gridline 0")?.box.h).toBe(2)
+    const topShare = layers.get("Share tick 4")!
+    expect(textOf(topShare)).toBe("100%")
+    expect(topShare.box.y + topShare.box.h / 2).toBeCloseTo(layers.get("Cumulative share")!.box.y)
+  })
+
   it("ranks Pareto causes with Other last and computes the vital share of known cases", () => {
     const layers = drawn("pareto", {
       causes: [
