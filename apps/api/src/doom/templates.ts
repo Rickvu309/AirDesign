@@ -48,11 +48,15 @@ const scopes: Readonly<Record<TemplateScope, string>> = {
     and exists (select 1 from deck.template_share s where s.template_id = t.id and s.email = viewer.email)`,
   community: canListInCommunity("t"),
 }
-const listSql = (scope: TemplateScope) => `
+const cursorOf = (scope: TemplateScope) => `
 with viewer as (select $1::text as email)
-select ${columns} from deck.template t, viewer
+select ${at} as at, t.id from deck.template t, viewer where t.id = $2 and ${scopes[scope]}`
+
+const listSql = (scope: TemplateScope) => `
+with cursor as (${cursorOf(scope)})
+select ${columns} from deck.template t, (select $1::text as email) viewer
 where ${scopes[scope]}
-  and ($2::text is null or (${at}, t.id) < (select coalesce(published_at, 'infinity'::timestamptz), id from deck.template where id = $2))
+  and ($2::text is null or (${at}, t.id) < (select at, id from cursor))
 order by ${order}
 limit $3`
 
@@ -112,6 +116,10 @@ export async function listTemplates(
   email: string,
 ) {
   const limit = parsed.limit ?? templateLimits.page
+  if (parsed.after !== undefined) {
+    const cursor = await db.query(cursorOf(parsed.scope), [email, parsed.after])
+    if (cursor.rows.length === 0) return refused("field")
+  }
   const { rows } = await db.query<TemplateRow>(listSql(parsed.scope), [email, parsed.after ?? null, limit])
   const last = rows.at(-1)
   return {
@@ -171,6 +179,7 @@ export async function shareTemplate(
   const placed = await db.query(
     `insert into deck.template_share (template_id, email)
     select $1, $2 where (select count(*) from deck.template_share where template_id = $1) < $3
+      or exists (select 1 from deck.template_share where template_id = $1 and email = $2)
     on conflict (template_id, email) do update set email = excluded.email
     returning email`,
     [parsed.template, parsed.email, templateLimits.people],

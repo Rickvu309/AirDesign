@@ -16,6 +16,7 @@ const sharesSql = "select email, role, invited_at from deck.deck_share where dec
 const shareSql = `
 insert into deck.deck_share (deck_id, email, role)
 select $1, $2, $3 where (select count(*) from deck.deck_share where deck_id = $1) < $4
+  or exists (select 1 from deck.deck_share where deck_id = $1 and email = $2)
 on conflict (deck_id, email) do update set role = excluded.role
 returning email`
 const linkSql = "update deck.doom set link_access = $3, link_role = $4 where id = $1 and owner = $2 returning id"

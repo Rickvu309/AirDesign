@@ -41,12 +41,12 @@ async function sharedDeck(): Promise<string> {
 }
 
 describe("a deck shared by email", () => {
-  it("opens, follows and shows images to a viewer but refuses the viewer's edits and uploads", async () => {
+  it("opens, follows and shows images to a viewer but refuses the viewer's edits, uploads and screenshots", async () => {
     const deck = await sharedDeck()
     expect(await open(viewer, deck)).toMatchObject({ ok: true, deck, rev: 1, role: "can-view" })
     expect(await since(viewer, deck)).toMatchObject({ ok: true, rev: 1 })
     expect(await media(viewer, deck)).toMatchObject({ ok: true, sha256: imageSha })
-    expect(await screenshots(viewer, deck)).toMatchObject({ ok: true })
+    expect(await screenshots(viewer, deck)).toEqual({ ok: false, refusal: "owner" })
     expect(await stack.retitle(viewer, deck, "Viewer wrote this")).toEqual({ ok: false, refusal: "owner" })
     expect(await upload(viewer, deck)).toEqual({ ok: false, refusal: "owner" })
     expect((await open(owner, deck)).rev).toBe(1)

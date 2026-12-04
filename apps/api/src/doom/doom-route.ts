@@ -7,6 +7,7 @@ import type { DeckListen } from "../platform/listen.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { createDoom, editDoom, openDoom, runDoom, doomRev, sinceDoom } from "./doom-deck.js"
+import { canEditDeck } from "./deck-access.js"
 import { mediaBytes } from "./media.js"
 import type { Track } from "../signals/signals.js"
 
@@ -35,16 +36,12 @@ type Route<Visit> = {
   readonly serve: (visit: Visit) => Promise<void>
 }
 
-const owed = (
-  options: DoomVisit["options"],
-  parsed: { readonly deck: string; readonly screenshots?: boolean | undefined },
-) => parsed.screenshots !== true && options.screenshots.wanted(parsed.deck as never)
+type Painting = { readonly deck: string; readonly screenshots?: boolean | undefined; readonly paints: boolean }
 
-function withScreenshots<Caught extends object>(
-  options: DoomVisit["options"],
-  parsed: { readonly deck: string; readonly screenshots?: boolean | undefined },
-  caught: Caught,
-) {
+const owed = (options: DoomVisit["options"], parsed: Painting) =>
+  parsed.paints && parsed.screenshots !== true && options.screenshots.wanted(parsed.deck as never)
+
+function withScreenshots<Caught extends object>(options: DoomVisit["options"], parsed: Painting, caught: Caught) {
   return owed(options, parsed) ? { ...caught, screenshots: true as const } : caught
 }
 
@@ -55,6 +52,7 @@ async function heldSince(
     readonly rev: number
     readonly screenshots?: boolean | undefined
     readonly selection?: TabSelection | undefined
+    readonly paints: boolean
   },
   email: string,
   signal: AbortSignal,
@@ -63,7 +61,7 @@ async function heldSince(
     const answered = new AbortController()
     const hold = AbortSignal.any([signal, answered.signal])
     const woken = options.listen.wait(hold, { deck: parsed.deck }).then(() => false)
-    const jobs = options.screenshots.lease(parsed.deck, hold)
+    const jobs = parsed.paints ? options.screenshots.lease(parsed.deck, hold) : woken
     try {
       await options.listen.ready()
       if (signal.aborted) return undefined
@@ -84,7 +82,13 @@ type DoomOptions = DoomVisit["options"]
 type Read<Parsed> = (raw: unknown) => Parsed
 type Parsed<R extends Read<{ readonly ok: boolean }>> = Extract<ReturnType<R>, { readonly ok: true }>
 
-async function unheldSince(options: DoomOptions, parsed: Parsed<typeof doomRoutes.since.read>, email: string) {
+type Since = Parsed<typeof doomRoutes.since.read> & { readonly paints: boolean }
+
+async function painting(options: DoomOptions, parsed: Parsed<typeof doomRoutes.since.read>, email: string) {
+  return { ...parsed, paints: await canEditDeck(options.deck, email, parsed.deck) }
+}
+
+async function unheldSince(options: DoomOptions, parsed: Since, email: string) {
   const caught = await sinceDoom(options.deck, parsed, email)
   return caught.ok ? withScreenshots(options, parsed, caught) : caught
 }
@@ -97,6 +101,7 @@ async function keptScreenshots(
   const known = await doomRev(options.deck, parsed.deck, email)
   if (!known.ok) return known
   if (parsed.rev > known.rev) return { ok: false, refusal: "stale" }
+  if (!(await canEditDeck(options.deck, email, parsed.deck))) return { ok: false, refusal: "owner" }
   const missing = options.screenshots.keep(parsed.deck, parsed.rev, parsed.screenshots)
   return { ok: true, deck: parsed.deck, missing: options.screenshots.wantedAmong(parsed.deck, missing) }
 }
@@ -124,8 +129,9 @@ export function doomViewHost(
         return openDoom(options.deck, parsed, email)
       }),
     since: (raw: unknown, signal: AbortSignal) =>
-      answerRead(doomRoutes.since.read, raw, async (parsed) => {
+      answerRead(doomRoutes.since.read, raw, async (read) => {
         options.screenshots.sawView(email)
+        const parsed = await painting(options, read, email)
         const held =
           parsed.wait === true
             ? await heldSince(options, parsed, email, AbortSignal.any([signal, AbortSignal.timeout(hold)]))
@@ -184,7 +190,8 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     route(doomRoutes.run.path, doomRoutes.run.read, (visit, parsed, email) =>
       runDoom(visit.options.deck, parsed, email),
     ),
-    route(doomRoutes.since.path, doomRoutes.since.read, async (visit, parsed, email) => {
+    route(doomRoutes.since.path, doomRoutes.since.read, async (visit, read, email) => {
+      const parsed = await painting(visit.options, read, email)
       if (parsed.wait !== true) return unheldSince(visit.options, parsed, email)
       const signal = http.gone(visit.res)
       const caught = await heldSince(visit.options, parsed, email, signal)

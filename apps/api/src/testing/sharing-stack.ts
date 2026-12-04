@@ -50,6 +50,7 @@ export async function sharingStack() {
   const emailOf = (label: string) => `${label}${randomBytes(4).toString("hex")}@example.com`
 
   return {
+    deck,
     admin,
     store,
     base,
