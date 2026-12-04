@@ -3,7 +3,15 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
-import { blindBatches, compareResult, freezeOrder, majorityGrade, plantedPass, readOrder } from "./judge-grade.mjs"
+import {
+  blindBatches,
+  compareResult,
+  countedJudges,
+  freezeOrder,
+  majorityGrade,
+  plantedPass,
+  readOrder,
+} from "./judge-grade.mjs"
 
 const subjects = Array.from({ length: 61 }, (_, index) => ({ name: `secret-${index}`, images: 1 }))
 const blind = blindBatches(subjects, { seed: "a", anchors: 4 })
@@ -33,6 +41,27 @@ assert.equal(new Set(blind.flat().map(({ id }) => id)).size, blind.flat().length
 assert.equal(majorityGrade(["Ready", "Close", "Weak"]), "Close")
 assert.equal(majorityGrade(["Ready", "Weak", "Ready"]), "Ready")
 assert.equal(majorityGrade(["Ready", "Weak"]), undefined)
+assert.deepEqual(
+  countedJudges(
+    new Map([
+      ["anthropic", "claude"],
+      ["openai", "codex"],
+      ["xai", "grok"],
+      ["google", "neon"],
+    ]),
+  ),
+  ["claude", "codex", "grok"],
+)
+assert.deepEqual(
+  countedJudges(
+    new Map([
+      ["anthropic", "claude"],
+      ["openai", "codex"],
+      ["google", "neon"],
+    ]),
+  ),
+  ["claude", "codex", "neon"],
+)
 assert.equal(plantedPass(1, 10), true)
 assert.equal(plantedPass(1, 9), false)
 assert.equal(plantedPass(0, 1), true)

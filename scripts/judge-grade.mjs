@@ -8,7 +8,8 @@ import { assertJudgeVendor } from "./judge-models.mjs"
 import { pngHash, readJson, replaceJson, writeJson } from "./judge-record.mjs"
 
 const grades = ["Weak", "Close", "Ready"]
-const vendors = ["anthropic", "openai", "google"]
+const vendors = ["anthropic", "openai", "xai", "google"]
+const fallbackFor = { google: "xai" }
 const sides = ["left", "right"]
 const maxImages = 30
 const plantCount = 4
@@ -52,6 +53,9 @@ export function majorityGrade(votes) {
     (votes.length === 3 && new Set(votes).size === 3 ? "Close" : undefined)
   )
 }
+
+export const countedJudges = (passed) =>
+  [...passed].filter(([vendor]) => !passed.has(fallbackFor[vendor])).map(([, answers]) => answers)
 
 export const plantedPass = (wrong, total) => total > 0 && wrong * 10 <= total
 
@@ -201,7 +205,7 @@ const verdictFile = (folder, batch, vendor) => path.join(folder, "grades", batch
 export function recordGrades(folder, answersFile, { vendor, model, templatedEvidence }) {
   assertJudgeVendor({ vendor, model }, { recording: true })
   if (!vendors.includes(vendor) || (vendor === "google" && model !== "gemini-4-neon-xhigh"))
-    throw new Error("Use Claude (anthropic), Codex (openai) or Neon (google).")
+    throw new Error("Use Claude (anthropic), Codex (openai), Grok (xai) or Neon (google) in place of Grok.")
   const manifest = openBlind(folder)
   const source = realpathSync(answersFile)
   const batch = manifest.batches.find(({ name }) => path.dirname(source) === path.join(manifest.folder, name))
@@ -246,16 +250,17 @@ export function tally(folder) {
   const dropped = []
   for (const batch of manifest.batches) {
     const controls = batch.rows.filter(({ correct }) => correct)
-    const accepted = vendors.flatMap((vendor) => {
+    const passed = new Map()
+    for (const vendor of vendors) {
       const file = verdictFile(folder, batch.name, vendor)
-      if (!existsSync(file)) return []
+      if (!existsSync(file)) continue
       const { answers, binding } = readJson(file)
       if (binding !== hash(JSON.stringify(batch))) throw new Error(`${file}: answers belong to another batch.`)
       const wrong = controls.filter(({ id, correct }) => answers[id].prefer !== correct).length
-      if (plantedPass(wrong, controls.length)) return [answers]
-      dropped.push(`${batch.name} ${vendor} (${wrong}/${controls.length} planted pairs wrong)`)
-      return []
-    })
+      if (plantedPass(wrong, controls.length)) passed.set(vendor, answers)
+      else dropped.push(`${batch.name} ${vendor} (${wrong}/${controls.length} planted pairs wrong)`)
+    }
+    const accepted = countedJudges(passed)
     for (const { id, kind, name, after, correct } of batch.rows) {
       if (correct) continue
       const votes = accepted.map((answers) => answers[id])
