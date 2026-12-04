@@ -1,120 +1,263 @@
 {
   "block": "themes",
-  "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+  "definition": "sha256:50b145aa3acc7972d6b2e19c10c0ea7cc789378cf3f310760cf7d6c29d6fa22e",
   "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
-    "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
-    "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
-    "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
-    "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
-    "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
-  },
-  "answers": {
-    "clinical": {
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No status tags: each row pairs a plain respondent count (12, 9, or 7 of 18 managers) with a vertical accent bar and quoted feedback."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
       },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags: clinical white layout sets bold charcoal theme titles and unboxed slate-blue manager counts beside vertical slate rules and store-manager quotes."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags: each row pairs a plain respondent count (12, 9, or 7 of 18 managers) with a vertical accent bar and quoted feedback."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags: clinical white layout sets bold charcoal theme titles and unboxed slate-blue manager counts beside vertical slate rules and store-manager quotes."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags: the respondent counts ('12 of 18 managers', '9 of 18 managers', '7 of 18 managers') are set as plain unboxed slate text flush-left under each bold theme heading, with no pills, borders or badge fills anywhere on the white slide."
+          }
+        },
+        "consulting": {
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags: consulting slide uses deep-navy theme titles and unframed warm-gray manager counts beside thin vertical bars and store-manager quotes."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag: three rows pair distinct plain-text interview counts (12, 9, and 7 of 18) with vertical rules and navy interview quotes."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags: all consulting text—navy theme headings, gray counts, and quotes—sits directly on the plain white background without tag containers."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags: instead of status badges, three rows combine bold dark-navy interview findings and unboxed grey count lines ('12 of 18 managers' down to '7 of 18 managers') with grey-ruled quotes about rota timing, WhatsApp shift swaps and holiday staffing."
+          }
+        },
+        "editorial": {
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags: editorial cream slide places charcoal theme headings, warm-taupe manager counts, vertical dividers, and quotes straight on the cream canvas."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags: the warm cream layout displays three qualitative research themes with plain taupe manager-count captions (12, 9 and 7 of 18 managers) beside vertical-ruled pull quotes from Lyon, Lille and Nantes store managers, with no status indicators or tag pills."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags: there are no filled or colour-coded tag containers anywhere on the warm cream canvas; frequency lines ('12 of 18 managers', '9 of 18 managers', '7 of 18 managers') and city attributions render as plain unboxed taupe text."
+          }
+        },
+        "midnight": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags: midnight slide pairs three bold white theme headings and plain gray manager counts (12, 9, 7 of 18) with vertical rules and quotes."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags: dark navy canvas shows unboxed theme summaries, respondent fractions, and store-manager quotes from Lyon, Lille, and Nantes without pill badges."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag: slide contains three plain text themes with distinct manager counts (12, 9, and 7 of 18) and vertical quote dividers."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags: midnight slide renders white theme titles, muted gray counts, and attributed quotes directly on the dark navy background with no tag fills."
+          }
+        },
+        "neutral": {
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags: neutral white canvas displays black geometric-sans theme titles, plain gray respondent counts, vertical quote rules, and store-manager quotes."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag: three rows show unboxed text counts (12, 9, and 7 of 18 managers) separated by vertical rules from Lyon, Lille, and Nantes quotes."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags: neutral slide sets black headings, quotes, and gray sub-captions directly on pure white with no tinted tag backgrounds."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags: on a plain white geometric-sans layout, each row pairs a bold finding and bare grey frequency text ('12 of 18 managers', '9 of 18 managers', '7 of 18 managers') with a vertical-bar quote block rather than any status tag or pill."
+          }
+        },
+        "technical": {
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags: technical ice-gray slide uses bold dark-slate headings and plain steel-gray manager fractions beside vertical rules and interview quotes."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags: the slide contains no pills, chips or badges—only three stacked rows pairing two-line bold findings (including 'Managers trust their own / forecast over the system's') and plain count text ('12 of 18 managers', '9 of 18 managers', '7 of 18 managers') with left-ruled quotes."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags: the pale cool-grey layout has neither tag chrome nor status labels; the left column lists plain sample counts out of 18 managers beneath each interview theme, and the right column shows verbatim quotes attributed to store managers in Lyon, Lille and Nantes."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags: all text sits directly on the uniform pale cool-grey slide canvas without tag backgrounds or pill containers—bold dark headings, muted slate manager counts, and three vertical-bar-accented quotes."
+          }
+        }
       },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tags: the respondent counts ('12 of 18 managers', '9 of 18 managers', '7 of 18 managers') are set as plain unboxed slate text flush-left under each bold theme heading, with no pills, borders or badge fills anywhere on the white slide."
-      }
-    },
-    "consulting": {
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags: consulting slide uses deep-navy theme titles and unframed warm-gray manager counts beside thin vertical bars and store-manager quotes."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No repeated status tag: three rows pair distinct plain-text interview counts (12, 9, and 7 of 18) with vertical rules and navy interview quotes."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags: all consulting text—navy theme headings, gray counts, and quotes—sits directly on the plain white background without tag containers."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No status tags: instead of status badges, three rows combine bold dark-navy interview findings and unboxed grey count lines ('12 of 18 managers' down to '7 of 18 managers') with grey-ruled quotes about rota timing, WhatsApp shift swaps and holiday staffing."
-      }
-    },
-    "editorial": {
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags: editorial cream slide places charcoal theme headings, warm-taupe manager counts, vertical dividers, and quotes straight on the cream canvas."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No status tags: the warm cream layout displays three qualitative research themes with plain taupe manager-count captions (12, 9 and 7 of 18 managers) beside vertical-ruled pull quotes from Lyon, Lille and Nantes store managers, with no status indicators or tag pills."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags: there are no filled or colour-coded tag containers anywhere on the warm cream canvas; frequency lines ('12 of 18 managers', '9 of 18 managers', '7 of 18 managers') and city attributions render as plain unboxed taupe text."
-      }
-    },
-    "midnight": {
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "No tags: midnight slide pairs three bold white theme headings and plain gray manager counts (12, 9, 7 of 18) with vertical rules and quotes."
-      },
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags: dark navy canvas shows unboxed theme summaries, respondent fractions, and store-manager quotes from Lyon, Lille, and Nantes without pill badges."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No repeated status tag: slide contains three plain text themes with distinct manager counts (12, 9, and 7 of 18) and vertical quote dividers."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags: midnight slide renders white theme titles, muted gray counts, and attributed quotes directly on the dark navy background with no tag fills."
-      }
-    },
-    "neutral": {
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags: neutral white canvas displays black geometric-sans theme titles, plain gray respondent counts, vertical quote rules, and store-manager quotes."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No repeated status tag: three rows show unboxed text counts (12, 9, and 7 of 18 managers) separated by vertical rules from Lyon, Lille, and Nantes quotes."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags: neutral slide sets black headings, quotes, and gray sub-captions directly on pure white with no tinted tag backgrounds."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No status tags: on a plain white geometric-sans layout, each row pairs a bold finding and bare grey frequency text ('12 of 18 managers', '9 of 18 managers', '7 of 18 managers') with a vertical-bar quote block rather than any status tag or pill."
-      }
-    },
-    "technical": {
-      "tag-visible-meaning": {
-        "answer": "n/a",
-        "evidence": "No tags: technical ice-gray slide uses bold dark-slate headings and plain steel-gray manager fractions beside vertical rules and interview quotes."
-      },
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "No tags: the slide contains no pills, chips or badges—only three stacked rows pairing two-line bold findings (including 'Managers trust their own / forecast over the system's') and plain count text ('12 of 18 managers', '9 of 18 managers', '7 of 18 managers') with left-ruled quotes."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "No status tags: the pale cool-grey layout has neither tag chrome nor status labels; the left column lists plain sample counts out of 18 managers beneath each interview theme, and the right column shows verbatim quotes attributed to store managers in Lyon, Lille and Nantes."
-      },
-      "tag-contrast": {
-        "answer": "n/a",
-        "evidence": "No tags: all text sits directly on the uniform pale cool-grey slide canvas without tag backgrounds or pill containers—bold dark headings, muted slate manager counts, and three vertical-bar-accented quotes."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

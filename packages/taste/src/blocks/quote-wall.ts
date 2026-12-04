@@ -43,14 +43,24 @@ function voicesOf(quotes: readonly Entry[]): readonly Voice[] {
 
 function card(kit: Kit, voice: Voice, key: string, at: number, columns: number): Child {
   const name = `Quote: ${key}`
-  const quote = kit.part("quote", {
-    name: `${name} quote`,
-    words: voice.words,
-    person: voice.person,
-    role: voice.role,
-    size: "small",
-    attribution: "label",
-  })
+  const quote = kit.part(
+    "quote",
+    {
+      name: `${name} quote`,
+      words: voice.words,
+      person: voice.person,
+      role: voice.role,
+      size: "small",
+      attribution: "label",
+    },
+    { sizing: { w: "fill", h: "fill" } },
+  )
+  const alignedQuote = {
+    ...quote,
+    children: (quote.children ?? []).map((child, index) =>
+      index === 0 ? { ...child, props: { ...child.props, sizing: { w: "fill", h: "fill" } } } : child,
+    ),
+  } satisfies Child
   return kit.part(
     "card",
     { name, corners: "round" },
@@ -65,10 +75,10 @@ function card(kit: Kit, voice: Voice, key: string, at: number, columns: number):
       },
       children:
         voice.picture === ""
-          ? [quote]
+          ? [alignedQuote]
           : [
               kit.part("avatar", { name: `${name} face`, person: voice.person, picture: voice.picture, size: "small" }),
-              quote,
+              alignedQuote,
             ],
     },
   )

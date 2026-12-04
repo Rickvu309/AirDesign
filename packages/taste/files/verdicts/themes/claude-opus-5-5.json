@@ -1,0 +1,368 @@
+{
+  "block": "themes",
+  "definition": "sha256:50b145aa3acc7972d6b2e19c10c0ea7cc789378cf3f310760cf7d6c29d6fa22e",
+  "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:be30c837bb009ee7a61418938225001d039a5468150e7519f304bf4b196e9007",
+    "consulting": "sha256:0f8b7f1bb11e3f2d28e73db7fccc008de79f85a0907b4b7ef748a2e3fc8587a2",
+    "editorial": "sha256:e7c2cacd583b9aedc94f249f8f15a0e357d35fd6a16ee1fd0feb446e0c1018ee",
+    "midnight": "sha256:db62abe7120edaec5e194129f873d37972bba3b391680fdff5b8cfef477107b0",
+    "neutral": "sha256:887b0ee4bfc8dcfdac85c5f7b79efc1e9a3d04a1d1af4aea5844e3e1df7c07f9",
+    "technical": "sha256:22dc34dab1925d94b3be565b7b8cd80d03bc78763394bdc1b8ae10087d991017"
+  },
+  "answers": {
+    "clinical": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Bold slate headings state findings as sentences, e.g. 'Staff swap shifts by text, outside the app' and 'Managers need the rota two weeks ahead', not topic labels."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each of the three rows has a curly-quoted manager quote in the right column, e.g. the WhatsApp swap quote beside the second theme."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Quotes are signed by role and city only ('Store manager, Lyon', 'Store manager, Lille', 'Store manager, Nantes') and each theme gives 'n of 18 managers'."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "The longest quote, about cutting two people before Christmas, runs about 24 words over two lines; the others are near 20 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotes sit in their own right column behind a thin dark slate vertical bar and open with curly quotation marks, apart from the bold headings on the left."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "All three rows repeat heading plus count on the left and bar, quote, attribution on the right at equal column widths; only the third heading wraps to two lines."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Grey counts under each heading read 12 of 18, 9 of 18 and 7 of 18 managers, so each theme was raised by several people."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on this white slide: the counts are plain grey text lines under bold headings, with no pill or chip shape."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags present; the only small text is unboxed grey attribution like 'Store manager, Lyon' beneath each quote."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: themes carry a '12 of 18 managers' style count in grey text instead of any status label."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags exist; meaning is carried by bold heading sentences and quotes on a plain white ground with no fills."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the repeated element is the slate-grey 'Store manager' attribution line, which has no fill."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags to test; text sits directly on the white page in near-black headings and slate-grey secondary lines."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headings and dark quotes on white are strong; the slate-grey counts and attributions are mid-dark and still clearly readable at body size."
+      }
+    },
+    "consulting": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Headings in dark navy bold assert findings such as 'Managers trust their own forecast over the system's', describing what managers do rather than a topic word."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Every row pairs its finding with a direct quote, e.g. the Lyon manager saying the rota 'lands on Thursday for Monday'."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Neutral grey lines under quotes name role and site ('Store manager, Nantes' etc.), no personal names, and counts out of 18 managers say who was asked."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Quotes are trimmed to one or two sentences across two lines each; the Thursday rota quote is about 20 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "A medium grey vertical rule fronts each quote block in the right-hand column, and every quote is wrapped in curly double quotes."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Three identical rows: left heading then grey count, right rule then two-line quote then attribution, with the right column the same width for each."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Each heading carries a count beneath it (12, 9 and 7 of 18 managers), showing multiple people raised it."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on this consulting slide; the theme support appears as a neutral grey text line reading '9 of 18 managers' under each navy heading."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tag shapes appear; the layout is only headings, counts, a grey rule and quotes on white."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags; prevalence is given as a numeric count line instead of a status word like 'High'."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags present; the slide carries navy bold finding headings, grey count lines and quotes beside thin grey vertical rules."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "There is no repeated status tag; the repeated items are three grey vertical rules and three 'Store manager' captions."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags to measure; the text sits directly on the white background, with navy headings and charcoal quotes in two columns."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings and charcoal quotes are high contrast on white; the neutral grey counts and attributions are lighter but remain comfortably legible."
+      }
+    },
+    "editorial": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "On the cream page each bold heading is a full claim, like 'Staff swap shifts by text, outside the app', not a one-word category."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Three quotes appear, one per theme, e.g. 'Nobody uses the app to swap...' opposite the shift-swapping finding."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Warm taupe captions give role and city ('Store manager, Lille'), never a private name, and counts like '7 of 18 managers' show the sample."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Here the first quote breaks after 'already' and finishes on line two; all three quotes stay within two lines and roughly 20-24 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotes are in a separate right column marked by a brown vertical bar and enclosed in curly quotes, distinct from the bold left headings."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Rows share one pattern of heading, count, brown bar, quote, caption in the same order and equal widths; the third heading simply takes two lines."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Taupe count lines read 12 of 18, 9 of 18 and 7 of 18 managers, so no theme rests on a single voice."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on this cream editorial slide; counts and captions are unboxed taupe text."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags render here; the only accents are the three thin brown vertical bars beside the quotes."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: each theme's weight is shown by a 'n of 18 managers' line in taupe rather than a status chip."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "There are no tags; text is dark brown-black and taupe on the flat cream ground with no coloured fills."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No status tag repeats; what repeats is the taupe 'Store manager, city' caption, which has no fill."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags present to test; all text sits directly on the cream background."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings and quotes read strongly on cream; the warm taupe counts and captions are softer but still dark enough to read easily."
+      }
+    },
+    "midnight": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "White bold headings on the dark navy page state findings, e.g. 'Managers need the rota two weeks ahead', a need rather than a topic."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each theme has a light-grey quoted statement to its right, e.g. the Nantes manager on ignoring the Christmas staffing cut."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Blue-grey captions attribute by role and city ('Store manager, Lyon'), and grey counts out of 18 managers state who was asked."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Quotes occupy two lines each in this dark layout; the longest, ending 'ran out of hands by eleven', is about 24 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "A pale grey vertical bar on navy marks each quote column, and every quote opens and closes with curly quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "The three dark rows repeat white heading, grey count, then bar, quote and caption in the same order at matching column widths."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Under each white heading a muted count reads 12, 9 or 7 of 18 managers, showing several people raised each theme."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on the navy slide; each theme count is set as muted grey text such as '12 of 18 managers' beneath a white heading."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tag elements exist; the page shows only white headings, grey text and pale vertical bars."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags; the slide uses '12 of 18 managers' style counts in grey instead."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags appear; white headings, light grey quotes and blue-grey captions sit on the uniform dark navy background."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the repeated parts are three pale bars and three blue-grey 'Store manager' captions."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags to test; all text is set directly on the dark navy page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headings and light quotes are very bright on dark navy; the blue-grey counts and captions are dimmer but still clearly legible against the dark ground."
+      }
+    },
+    "neutral": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Black bold headings phrase findings about behaviour, such as 'Managers trust their own forecast over the system's', split over two lines."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "All three themes carry a quoted remark, e.g. 'When the rota lands on Thursday for Monday...' next to the rota finding."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Mid-grey captions read 'Store manager, Lyon/Lille/Nantes', role-based with no names, alongside 'n of 18 managers' counts."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Each quote is cut to a two-line excerpt; the WhatsApp quote breaks after 'find out when' and is about 21 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotes occupy the right column behind a dark grey vertical rule and are framed with curly quotes, separate from left headings."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "On this plain white neutral slide every row uses heading, count, rule, quote, caption in that order with equal left and right column widths."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Counts of 12, 9 and 7 of 18 managers sit in grey under each heading, indicating multiple people per theme."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags in the neutral slide; secondary info is plain grey text such as '7 of 18 managers'."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags drawn; the only shapes are three dark grey vertical rules beside the quotes."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags; prevalence appears as a grey count line rather than any status chip."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags exist; black headings and grey counts sit left of dark grey rules with quotes on the white page."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; repetition is limited to grey captions and rules with no filled shapes."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags to check; text sits directly on the white page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headings and near-black quotes are crisp on white; the mid-grey counts and 'Store manager' captions stay readably dark."
+      }
+    },
+    "technical": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Wide-set dark slate headings state findings, e.g. 'Staff swap shifts by text, outside the app', a behaviour not a label."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each row holds a quote in the right column, e.g. the Lille manager on learning swaps 'when the wrong person turns up'."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Slate-blue captions give 'Store manager' plus city with no personal names, and each theme shows a count out of 18 managers."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Quotes are set in tight two-line blocks; the Christmas quote breaks after 'Christmas. I' and runs about 24 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "A dark slate vertical rule precedes each quote in its own column, and the quotes use curly double quotation marks."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Rows are more tightly spaced here but identical in structure: heading and count left, rule, quote and caption right, columns of equal width."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Slate counts beneath headings give 12, 9 and 7 of 18 managers, so each theme is backed by several respondents."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags on this technical slide; counts are set as plain slate text lines like '7 of 18 managers' under the headings."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags render; the slide has only text and three dark slate vertical rules."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags; each theme shows a numeric '9 of 18 managers' style line instead."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags exist; dark slate headings, black quotes and slate-blue captions are set straight on the pale blue-white background."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the recurring elements are slate-blue 'Store manager' captions and three dark slate vertical rules."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags to assess; all text is placed straight on the pale page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate headings and black quotes are strong on the pale blue-white ground; the slate-blue counts and captions are lighter but plainly legible."
+      }
+    }
+  }
+}

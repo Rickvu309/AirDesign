@@ -71,6 +71,15 @@ describe("the quote wall", () => {
     expect(six.get("Quote: Driver 4")!.box.y).toBeGreaterThan(firstRow[0]!.y)
   })
 
+  it("aligns the attribution and the rule ends when quotes in a row wrap differently", () => {
+    const { layers, problems } = drawn({ quotes: voices(4) }, { w: least })
+    expect(problems).toEqual([])
+    const short = layers.get("Quote: Driver 1 quote")!
+    const long = layers.get("Quote: Driver 2 quote")!
+    expect(short.box.y + short.box.h).toBe(long.box.y + long.box.h)
+    expect(layers.get("Quote: Driver 1 quote by")!.box.y).toBe(layers.get("Quote: Driver 2 quote by")!.box.y)
+  })
+
   it("prints each quote in quotation marks with who said it beneath, and names the interviews", () => {
     const { layers } = drawn({})
     expect(chars(layers.get("Quote: Dispatcher, haulage firm quote words"))).toMatch(/^“We plan three trips.*gate\.”$/)

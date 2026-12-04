@@ -191,6 +191,13 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
   if (name === "source-line")
     return { width, height, layout: { ...columnLayout, padding: padding(0) }, children: [node] }
   if (name === "cell") return { width, height, layout: { ...columnLayout, padding: padding(0, 32) }, children: [node] }
+  if (name === "rule" && root === undefined)
+    return {
+      width,
+      height,
+      layout: { ...columnLayout, padding: padding(28, 12), align: "top-left" },
+      children: [node],
+    }
   if (root === undefined) return { width, height, layout: columnLayout, children: [node] }
   const boxes = roomFor(sample, (checkFit && catalog.fit) || catalog.measure, column)
   if (!boxes) return undefined
