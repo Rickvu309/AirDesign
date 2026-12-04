@@ -1,8 +1,5 @@
-import { choice } from "../block-props.js"
-
 export const sides = ["left", "right", "above", "below", "inside"] as const
 export type Side = (typeof sides)[number]
-export const side = (fallback: Side) => choice(sides, fallback)
 
 const placements = {
   left: { align: "right", anchor: "center-right", padded: "r" },
