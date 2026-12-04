@@ -145,8 +145,8 @@ export default async function drive(kit) {
     ? (await packageBuild(repo, "@airdesign/taste", "testing/sample-pictures.js")).addressed
     : undefined
   for (const style of styles) {
-    const { cookie } = await signIn()
-    const call = await connectOutsideAgent(kit, cookie, "Claude Code")
+    let cookie
+    let call
     const requested = [
       ...blocks.filter((block) => block.images[style] !== undefined),
       ...parts.map(({ name, image }) => ({ part: name, images: { [style]: image } })),
@@ -154,6 +154,8 @@ export default async function drive(kit) {
     const deckSize = parts.length ? 8 : Math.floor(doom.limits.slides / 2)
     const partBatch = parts.length ? deckSize * Math.ceil(requested.length / (deckSize * 4)) : deckSize
     const makeDeck = async () => {
+      ;({ cookie } = await signIn())
+      call = await connectOutsideAgent(kit, cookie, "Claude Code")
       const made = await call("execute", {
         script: `createDeck({ name: "Judge ${style}", style: "${style}", format: "${format}" })`,
       })
