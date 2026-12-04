@@ -27,24 +27,26 @@ export async function keepMedia(deck: string, bytes: Uint8Array): Promise<string
   return sha256
 }
 
-async function sendMedia(deck: string, sha256: string): Promise<boolean> {
+const lastingRefusals: ReadonlySet<string> = new Set(["limit", "present", "owner"])
+
+async function sendMedia(deck: string, sha256: string): Promise<"sent" | "refused" | "failed"> {
   const bytes = await getPart(sha256)
   const signed = deckRoutes.mediaUpload.result(
     await post(deckRoutes.mediaUpload.path, { deck, bytes: bytes.byteLength, sha256 }),
   )
-  if (!signed.ok) return false
+  if (!signed.ok) return lastingRefusals.has(signed.refusal) ? "refused" : "failed"
   const headers = Object.fromEntries(
     Object.entries(signed.headers).filter(([name]) => name.toLowerCase() !== "content-length"),
   )
   const put = await fetch(signed.url, { method: "PUT", headers, body: owned(bytes) })
-  return put.ok || put.status === 412
+  return put.ok || put.status === 412 ? "sent" : "failed"
 }
 
 export async function flushMedia(deck: string): Promise<{ readonly ok: boolean }> {
   try {
     const waiting = await queued(deck)
     for (const sha256 of waiting) {
-      if (!(await sendMedia(deck, sha256))) return { ok: false }
+      if ((await sendMedia(deck, sha256)) === "failed") return { ok: false }
       await changeSlot(queueKey(deck), (stored) => hashList(stored).filter((each) => each !== sha256))
     }
     return { ok: true }
@@ -70,20 +72,40 @@ async function fetchMedia(deck: string, sha256: string): Promise<Uint8Array | un
   }
 }
 
-async function deviceMedia(deck: string, sha256: string): Promise<Uint8Array | undefined> {
+async function heldMedia(deck: string): Promise<ReadonlySet<string>> {
   try {
-    if (!(await hashes(heldKey(deck))).includes(sha256)) return undefined
-    return await getPart(sha256)
+    return new Set(await hashes(heldKey(deck)))
+  } catch {
+    return new Set()
+  }
+}
+
+async function deviceMedia(held: ReadonlySet<string>, sha256: string): Promise<Uint8Array | undefined> {
+  try {
+    return held.has(sha256) ? await getPart(sha256) : undefined
   } catch {
     return undefined
   }
 }
 
-export async function readMedia(deck: string, hashes: readonly string[]): Promise<ReadonlyMap<string, Uint8Array>> {
+const readsAtOnce = 4
+
+export async function readMedia(
+  deck: string,
+  hashes: readonly string[],
+  arrived: (sha256: string, bytes: Uint8Array) => void = () => {},
+): Promise<ReadonlyMap<string, Uint8Array>> {
+  const held = await heldMedia(deck)
   const found = new Map<string, Uint8Array>()
-  for (const sha256 of hashes) {
-    const bytes = (await deviceMedia(deck, sha256)) ?? (await fetchMedia(deck, sha256))
-    if (bytes !== undefined) found.set(sha256, bytes)
+  const waiting = [...hashes]
+  const reader = async () => {
+    for (let sha256 = waiting.shift(); sha256 !== undefined; sha256 = waiting.shift()) {
+      const bytes = (await deviceMedia(held, sha256)) ?? (await fetchMedia(deck, sha256))
+      if (bytes === undefined) continue
+      found.set(sha256, bytes)
+      arrived(sha256, bytes)
+    }
   }
-  return found
+  await Promise.all(Array.from({ length: Math.min(readsAtOnce, waiting.length) }, reader))
+  return new Map(hashes.flatMap((sha256) => (found.has(sha256) ? [[sha256, found.get(sha256)!] as const] : [])))
 }
