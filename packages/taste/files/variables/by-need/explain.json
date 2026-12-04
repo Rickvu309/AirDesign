@@ -52,7 +52,7 @@
     "layout.region.pyramid.noteShare": 2,
     "layout.region.pyramid.pyramidShare": 3,
     "layout.region.sequenceDiagram.h": 468,
-    "layout.region.sequenceDiagram.w": 1240,
+    "layout.region.sequenceDiagram.w": 1460,
     "layout.region.swimlaneFlow.endShare": 1,
     "layout.region.swimlaneFlow.stepShare": 1,
     "layout.region.systemContext.h": 520,
@@ -206,6 +206,7 @@
   },
   "standard": {
     "layout.region.cycle.w": 960,
+    "layout.region.sequenceDiagram.w": 1240,
     "sizing.business-model-canvas.customer-share": 1.11
   }
 }

@@ -1,466 +1,14 @@
 {
   "block": "sequence-diagram",
-  "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+  "definition": "sha256:90edb564b4371054aefcb340228d7b0c7676fe63fd8224a166f887e6de950be3",
   "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
-    "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
-    "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
-    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
-    "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
-    "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
-  },
-  "answers": {
-    "clinical": {
-      "sequence-diagram-lifelines": {
-        "answer": "yes",
-        "evidence": "Resident, Portal and Card service each have a head box with one dashed lifeline running below it."
-      },
-      "sequence-diagram-time-order": {
-        "answer": "yes",
-        "evidence": "Four messages read top to bottom; no durations are implied by gaps."
-      },
-      "sequence-diagram-message-ends": {
-        "answer": "yes",
-        "evidence": "Each message is a horizontal line between the sender and receiver lifelines."
-      },
-      "sequence-diagram-message-types": {
-        "answer": "yes",
-        "evidence": "Filled heads on Pay permit fee and Charge card, open head on Email receipt, dashed line for Payment cleared, matching the key."
-      },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "No alt, opt or loop frames are drawn."
-      },
-      "sequence-diagram-scope": {
-        "answer": "yes",
-        "evidence": "Title and 'Online permit payment' subtitle name one interaction with 3 participants and 4 messages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each message label sits on its arrow and each participant name sits in its own head."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Terms such as 'receipt' and 'payment cleared' match the title wording."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate text on white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark bold text on light grey heads."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Key explains arrow notation that direct labels cannot name; it is one short row."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key row sits free with no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Entries are told apart by arrowhead shape, line dashing and text, not colour."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text and slate sample arrows on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Blue-grey sequence diagram of three participants and arrows; no horizontal bars with labels."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The key under the diagram lists arrow notation, not stack segments."
-      }
-    },
-    "consulting": {
-      "sequence-diagram-lifelines": {
-        "answer": "yes",
-        "evidence": "Three grey head boxes each with one dashed lifeline below."
-      },
-      "sequence-diagram-time-order": {
-        "answer": "yes",
-        "evidence": "Messages run in order down the page with no implied durations."
-      },
-      "sequence-diagram-message-ends": {
-        "answer": "yes",
-        "evidence": "Every arrow is horizontal and connects the right pair of lifelines."
-      },
-      "sequence-diagram-message-types": {
-        "answer": "yes",
-        "evidence": "Filled head for sync calls, open head for Email receipt, dashed for the reply, as the key says."
-      },
-      "sequence-diagram-scope": {
-        "answer": "yes",
-        "evidence": "One permit payment interaction with 3 participants and 4 messages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit on their arrows and in their heads."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Wording matches the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold text on light grey."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Key is needed to decode arrowheads and dashing; compact single row."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around the key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Arrowhead and dash patterns differ, so colour is not the only cue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text and grey arrows on white."
-      },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "The grey-header sequence shows four plain messages between Resident, Portal and Card service; no alt, opt or loop frame is drawn."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: three grey lifeline header boxes (Resident, Portal, Card service) sit across the top with thin horizontal message arrows between lifelines."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the bottom key lists arrow styles (Synchronous call, Asynchronous message, Reply) for the four message arrows, not stacked segments."
-      }
-    },
-    "editorial": {
-      "sequence-diagram-lifelines": {
-        "answer": "yes",
-        "evidence": "Beige heads Resident, Portal, Card service each with a dashed lifeline."
-      },
-      "sequence-diagram-time-order": {
-        "answer": "yes",
-        "evidence": "Events run top to bottom; no durations implied."
-      },
-      "sequence-diagram-message-ends": {
-        "answer": "yes",
-        "evidence": "All four messages are horizontal between lifelines."
-      },
-      "sequence-diagram-message-types": {
-        "answer": "yes",
-        "evidence": "Filled, open and dashed arrows follow the key."
-      },
-      "sequence-diagram-scope": {
-        "answer": "yes",
-        "evidence": "Single interaction, 3 participants, 4 messages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit on the arrows or in heads they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and brown-grey subtitle on cream read clearly."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige heads."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Key decodes arrow styles that labels do not."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Arrowheads and dashes differ in shape."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream."
-      },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "Cream sequence of Resident, Portal and Card service with four plain messages (Pay permit fee, Charge card, Payment cleared, Email receipt); no alt, opt or loop frame is drawn."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Participant header boxes sit on dashed lifelines with message arrows between them; there are no horizontal bars with category labels."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The key beneath lists arrow styles (Synchronous call, Asynchronous message, Reply), not the segments of a stack, so no stack with a separate key exists."
-      }
-    },
-    "midnight": {
-      "sequence-diagram-lifelines": {
-        "answer": "yes",
-        "evidence": "Rounded navy heads with one dashed lifeline each."
-      },
-      "sequence-diagram-time-order": {
-        "answer": "yes",
-        "evidence": "Top-to-bottom order, no duration implied."
-      },
-      "sequence-diagram-message-ends": {
-        "answer": "yes",
-        "evidence": "Horizontal arrows between the correct lifelines."
-      },
-      "sequence-diagram-message-types": {
-        "answer": "yes",
-        "evidence": "Filled, open and dashed heads match the key."
-      },
-      "sequence-diagram-scope": {
-        "answer": "yes",
-        "evidence": "One interaction with 3 participants and 4 messages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit on their arrows and heads."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording consistent with the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on dark navy."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White bold text on dark navy heads."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Key explains arrow notation that cannot be labelled directly."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No frame around key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Shape and dash differences carry the meaning."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Light text and arrows on dark navy."
-      },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "The dark rounded-header sequence shows four plain messages between Resident, Portal and Card service; no alt, opt or loop frame is drawn."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: rounded dark-slate participant pills (Resident, Portal, Card service) head three dashed lifelines crossed by four thin message arrows."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: the strip under the lifelines explains line styles (solid arrow, open arrow, dashed Reply arrow) rather than segments of any stacked bar."
-      }
-    },
-    "neutral": {
-      "sequence-diagram-lifelines": {
-        "answer": "yes",
-        "evidence": "Three rounded grey heads, each with one dashed lifeline."
-      },
-      "sequence-diagram-time-order": {
-        "answer": "yes",
-        "evidence": "Messages ordered downward, no implied durations."
-      },
-      "sequence-diagram-message-ends": {
-        "answer": "yes",
-        "evidence": "Horizontal arrows join the right lifelines."
-      },
-      "sequence-diagram-message-types": {
-        "answer": "yes",
-        "evidence": "Filled sync, open async, dashed reply as keyed."
-      },
-      "sequence-diagram-scope": {
-        "answer": "yes",
-        "evidence": "One interaction, 3 participants, 4 messages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit on arrows and in heads."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms match the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and grey subtitle on white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Black on light grey."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Key is needed to read arrow styles."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Arrowhead shape and dash pattern distinguish entries."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "Rounded-header sequence with four straight messages and no alt, opt or loop interaction frame."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The bottom key explains three arrow types only; nothing is a stacked bar with segments."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "White slide with rounded participant headers and message arrows; no bars with labels."
-      }
-    },
-    "technical": {
-      "sequence-diagram-lifelines": {
-        "answer": "yes",
-        "evidence": "Heads with a dashed lifeline each, heads above all events."
-      },
-      "sequence-diagram-time-order": {
-        "answer": "yes",
-        "evidence": "Events read downward without implied durations."
-      },
-      "sequence-diagram-message-ends": {
-        "answer": "yes",
-        "evidence": "Four horizontal messages between the correct lifelines."
-      },
-      "sequence-diagram-message-types": {
-        "answer": "yes",
-        "evidence": "Filled, open and dashed heads match the key."
-      },
-      "sequence-diagram-scope": {
-        "answer": "yes",
-        "evidence": "One permit payment interaction, 3 participants, 4 messages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit on their own arrows and heads."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms consistent with the title."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on near-white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title and slate subtitle on near-white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale blue-grey heads."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Key decodes arrow notation."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Shapes and dashes, not colour, distinguish entries."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text and arrows on near-white."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Pale slide with the same arrow-style key (Synchronous call, Asynchronous message, Reply); no stack segments."
-      },
-      "sequence-diagram-fragments": {
-        "answer": "n/a",
-        "evidence": "No alt, opt or loop frames: the diagram has only four message arrows between Resident, Portal and Card service, with a legend row for call, message and reply arrow styles."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the slide shows Resident, Portal and Card service boxes over dashed lifelines, with message labels centred above horizontal arrows."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
@@ -1101,50 +649,1159 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
+      "images": {
+        "clinical": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "editorial": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+          "freshHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+          "freshHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:5739f18e02e02fb160bee279e394548e637edfe28ed8bfcaeeda80df566ab96e",
+          "freshHash": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 34
+        },
+        "midnight": {
+          "judgedHash": "sha256:ff879d36c81168c8805ea1df454d0e0a453e2570a1bc20aed572e9f6cd609cbc",
+          "freshHash": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 39
+        },
+        "neutral": {
+          "judgedHash": "sha256:234cb58c18d6a11cf33bcdcdd76e62d590b98e80f2ea5af9ad984ea7e3bfc00c",
+          "freshHash": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 36
+        },
+        "technical": {
+          "judgedHash": "sha256:c02abaf07e1a04b322282fa9f9285297324ad43eb2d3b3926916f3448cf6eade",
+          "freshHash": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 7
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "sequence-diagram-lifelines": {
+            "answer": "yes",
+            "evidence": "Resident, Portal and Card service each have a head box with one dashed lifeline running below it."
+          },
+          "sequence-diagram-time-order": {
+            "answer": "yes",
+            "evidence": "Four messages read top to bottom; no durations are implied by gaps."
+          },
+          "sequence-diagram-message-ends": {
+            "answer": "yes",
+            "evidence": "Each message is a horizontal line between the sender and receiver lifelines."
+          },
+          "sequence-diagram-message-types": {
+            "answer": "yes",
+            "evidence": "Filled heads on Pay permit fee and Charge card, open head on Email receipt, dashed line for Payment cleared, matching the key."
+          },
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No alt, opt or loop frames are drawn."
+          },
+          "sequence-diagram-scope": {
+            "answer": "yes",
+            "evidence": "Title and 'Online permit payment' subtitle name one interaction with 3 participants and 4 messages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each message label sits on its arrow and each participant name sits in its own head."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terms such as 'receipt' and 'payment cleared' match the title wording."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate text on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold text on light grey heads."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Key explains arrow notation that direct labels cannot name; it is one short row."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key row sits free with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries are told apart by arrowhead shape, line dashing and text, not colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text and slate sample arrows on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Blue-grey sequence diagram of three participants and arrows; no horizontal bars with labels."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The key under the diagram lists arrow notation, not stack segments."
+          }
+        },
+        "consulting": {
+          "sequence-diagram-lifelines": {
+            "answer": "yes",
+            "evidence": "Three grey head boxes each with one dashed lifeline below."
+          },
+          "sequence-diagram-time-order": {
+            "answer": "yes",
+            "evidence": "Messages run in order down the page with no implied durations."
+          },
+          "sequence-diagram-message-ends": {
+            "answer": "yes",
+            "evidence": "Every arrow is horizontal and connects the right pair of lifelines."
+          },
+          "sequence-diagram-message-types": {
+            "answer": "yes",
+            "evidence": "Filled head for sync calls, open head for Email receipt, dashed for the reply, as the key says."
+          },
+          "sequence-diagram-scope": {
+            "answer": "yes",
+            "evidence": "One permit payment interaction with 3 participants and 4 messages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit on their arrows and in their heads."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Wording matches the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold text on light grey."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Key is needed to decode arrowheads and dashing; compact single row."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around the key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Arrowhead and dash patterns differ, so colour is not the only cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text and grey arrows on white."
+          },
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "The grey-header sequence shows four plain messages between Resident, Portal and Card service; no alt, opt or loop frame is drawn."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: three grey lifeline header boxes (Resident, Portal, Card service) sit across the top with thin horizontal message arrows between lifelines."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the bottom key lists arrow styles (Synchronous call, Asynchronous message, Reply) for the four message arrows, not stacked segments."
+          }
+        },
+        "editorial": {
+          "sequence-diagram-lifelines": {
+            "answer": "yes",
+            "evidence": "Beige heads Resident, Portal, Card service each with a dashed lifeline."
+          },
+          "sequence-diagram-time-order": {
+            "answer": "yes",
+            "evidence": "Events run top to bottom; no durations implied."
+          },
+          "sequence-diagram-message-ends": {
+            "answer": "yes",
+            "evidence": "All four messages are horizontal between lifelines."
+          },
+          "sequence-diagram-message-types": {
+            "answer": "yes",
+            "evidence": "Filled, open and dashed arrows follow the key."
+          },
+          "sequence-diagram-scope": {
+            "answer": "yes",
+            "evidence": "Single interaction, 3 participants, 4 messages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit on the arrows or in heads they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and brown-grey subtitle on cream read clearly."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on beige heads."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Key decodes arrow styles that labels do not."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Arrowheads and dashes differ in shape."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream."
+          },
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "Cream sequence of Resident, Portal and Card service with four plain messages (Pay permit fee, Charge card, Payment cleared, Email receipt); no alt, opt or loop frame is drawn."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Participant header boxes sit on dashed lifelines with message arrows between them; there are no horizontal bars with category labels."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The key beneath lists arrow styles (Synchronous call, Asynchronous message, Reply), not the segments of a stack, so no stack with a separate key exists."
+          }
+        },
+        "midnight": {
+          "sequence-diagram-lifelines": {
+            "answer": "yes",
+            "evidence": "Rounded navy heads with one dashed lifeline each."
+          },
+          "sequence-diagram-time-order": {
+            "answer": "yes",
+            "evidence": "Top-to-bottom order, no duration implied."
+          },
+          "sequence-diagram-message-ends": {
+            "answer": "yes",
+            "evidence": "Horizontal arrows between the correct lifelines."
+          },
+          "sequence-diagram-message-types": {
+            "answer": "yes",
+            "evidence": "Filled, open and dashed heads match the key."
+          },
+          "sequence-diagram-scope": {
+            "answer": "yes",
+            "evidence": "One interaction with 3 participants and 4 messages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit on their arrows and heads."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording consistent with the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey-blue subtitle on dark navy."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White bold text on dark navy heads."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Key explains arrow notation that cannot be labelled directly."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No frame around key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Shape and dash differences carry the meaning."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Light text and arrows on dark navy."
+          },
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "The dark rounded-header sequence shows four plain messages between Resident, Portal and Card service; no alt, opt or loop frame is drawn."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: rounded dark-slate participant pills (Resident, Portal, Card service) head three dashed lifelines crossed by four thin message arrows."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the strip under the lifelines explains line styles (solid arrow, open arrow, dashed Reply arrow) rather than segments of any stacked bar."
+          }
+        },
+        "neutral": {
+          "sequence-diagram-lifelines": {
+            "answer": "yes",
+            "evidence": "Three rounded grey heads, each with one dashed lifeline."
+          },
+          "sequence-diagram-time-order": {
+            "answer": "yes",
+            "evidence": "Messages ordered downward, no implied durations."
+          },
+          "sequence-diagram-message-ends": {
+            "answer": "yes",
+            "evidence": "Horizontal arrows join the right lifelines."
+          },
+          "sequence-diagram-message-types": {
+            "answer": "yes",
+            "evidence": "Filled sync, open async, dashed reply as keyed."
+          },
+          "sequence-diagram-scope": {
+            "answer": "yes",
+            "evidence": "One interaction, 3 participants, 4 messages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit on arrows and in heads."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms match the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and grey subtitle on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black on light grey."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Key is needed to read arrow styles."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Arrowhead shape and dash pattern distinguish entries."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          },
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "Rounded-header sequence with four straight messages and no alt, opt or loop interaction frame."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The bottom key explains three arrow types only; nothing is a stacked bar with segments."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "White slide with rounded participant headers and message arrows; no bars with labels."
+          }
+        },
+        "technical": {
+          "sequence-diagram-lifelines": {
+            "answer": "yes",
+            "evidence": "Heads with a dashed lifeline each, heads above all events."
+          },
+          "sequence-diagram-time-order": {
+            "answer": "yes",
+            "evidence": "Events read downward without implied durations."
+          },
+          "sequence-diagram-message-ends": {
+            "answer": "yes",
+            "evidence": "Four horizontal messages between the correct lifelines."
+          },
+          "sequence-diagram-message-types": {
+            "answer": "yes",
+            "evidence": "Filled, open and dashed heads match the key."
+          },
+          "sequence-diagram-scope": {
+            "answer": "yes",
+            "evidence": "One permit payment interaction, 3 participants, 4 messages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit on their own arrows and heads."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms consistent with the title."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on near-white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title and slate subtitle on near-white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale blue-grey heads."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Key decodes arrow notation."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Shapes and dashes, not colour, distinguish entries."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text and arrows on near-white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Pale slide with the same arrow-style key (Synchronous call, Asynchronous message, Reply); no stack segments."
+          },
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No alt, opt or loop frames: the diagram has only four message arrows between Resident, Portal and Card service, with a legend row for call, message and reply arrow styles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the slide shows Resident, Portal and Card service boxes over dashed lifelines, with message labels centred above horizontal arrows."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "sequence-diagram-lifelines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sequence-diagram-time-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sequence-diagram-message-ends",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sequence-diagram-message-types",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sequence-diagram-scope",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sequence-diagram-lifelines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sequence-diagram-time-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sequence-diagram-message-ends",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sequence-diagram-message-types",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sequence-diagram-scope",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sequence-diagram-lifelines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sequence-diagram-time-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sequence-diagram-message-ends",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sequence-diagram-message-types",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sequence-diagram-scope",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sequence-diagram-lifelines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sequence-diagram-time-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sequence-diagram-message-ends",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sequence-diagram-message-types",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sequence-diagram-scope",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sequence-diagram-lifelines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sequence-diagram-time-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sequence-diagram-message-ends",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sequence-diagram-message-types",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sequence-diagram-scope",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sequence-diagram-lifelines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sequence-diagram-time-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sequence-diagram-message-ends",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sequence-diagram-message-types",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sequence-diagram-scope",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sequence-diagram-fragments",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
-      "freshHash": "sha256:c5203c40d1a8e98e2f82043b89544bd85614f387abd14827873580a894ca1862",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
-      "freshHash": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:5739f18e02e02fb160bee279e394548e637edfe28ed8bfcaeeda80df566ab96e",
-      "freshHash": "sha256:5a5b87696f01d9bd041f8962764f18cd1fb20cc3745fbf3f44ba494b5ae1b96c",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 34
-    },
-    "midnight": {
-      "judgedHash": "sha256:ff879d36c81168c8805ea1df454d0e0a453e2570a1bc20aed572e9f6cd609cbc",
-      "freshHash": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:234cb58c18d6a11cf33bcdcdd76e62d590b98e80f2ea5af9ad984ea7e3bfc00c",
-      "freshHash": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 36
-    },
-    "technical": {
-      "judgedHash": "sha256:c02abaf07e1a04b322282fa9f9285297324ad43eb2d3b3926916f3448cf6eade",
-      "freshHash": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    }
-  }
+  ]
 }

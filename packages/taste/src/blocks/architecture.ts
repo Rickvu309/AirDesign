@@ -67,7 +67,7 @@ function checkPath(path: readonly string[], links: readonly Link[]): void {
 function keyOf(kit: Kit, path: boolean): Child {
   const entries = [
     { part: "arrow", words: "Call or data flow: what [how]" },
-    ...(path ? [{ part: "swatch", props: { mark: "path" }, words: "Part on the path the title follows" }] : []),
+    ...(path ? [{ part: "swatch", props: { mark: "path" }, words: "Highlighted path" }] : []),
     { part: "swatch", props: { mark: "group" }, words: "Layer" },
   ]
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })

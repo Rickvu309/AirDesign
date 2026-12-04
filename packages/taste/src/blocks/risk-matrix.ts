@@ -226,24 +226,34 @@ export const riskMatrix = defineBlock({
               ...(method === "none"
                 ? []
                 : [
-                    kit.part("label", {
-                      name: "Priority heading",
-                      text: "**Priority by likelihood × impact**",
-                      size: "caption",
-                    }),
-                    kit.part(
-                      "legend",
-                      {
-                        name: "Priority key",
-                        flow: "column",
-                        entries: zones.map((zone) => ({
-                          part: "heat-cell",
-                          words: zone === "Monitor" ? "Monitor <8" : zone === "Review" ? "Review 8–14" : "Act ≥15",
-                          props: { fill: rampFill("sequential", zoneSteps[zone]) },
-                        })),
+                    {
+                      type: "frame",
+                      name: "Priority",
+                      props: {
+                        sizing: { w: "fill", h: "hug" },
+                        layout: { mode: "column", gap: 0, padding: { ...flat, t: "{gap.related}" }, align: "top-left" },
                       },
-                      { sizing: { w: "fill", h: "hug" } },
-                    ),
+                      children: [
+                        kit.part("label", {
+                          name: "Priority heading",
+                          text: "**Priority by likelihood × impact**",
+                          size: "caption",
+                        }),
+                        kit.part(
+                          "legend",
+                          {
+                            name: "Priority key",
+                            flow: "column",
+                            entries: zones.map((zone) => ({
+                              part: "heat-cell",
+                              words: zone === "Monitor" ? "Monitor <8" : zone === "Review" ? "Review 8–14" : "Act ≥15",
+                              props: { fill: rampFill("sequential", zoneSteps[zone]) },
+                            })),
+                          },
+                          { sizing: { w: "fill", h: "hug" } },
+                        ),
+                      ],
+                    } satisfies LayoutFrame,
                   ]),
             ],
           },
