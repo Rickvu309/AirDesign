@@ -146,7 +146,7 @@ it("makes a new deck from the published template in one click and opens it", asy
   const use = [...host.querySelectorAll("button")].find((button) => button.textContent === templateCopy.useTemplate)
   await act(async () => use?.click())
   expect(asked.filter((each) => each.path === templateApi.use.path).map((each) => each.body)).toEqual([
-    { template: "c1" },
+    { template: "c1", name: "Template c1" },
   ])
   expect(opened).toEqual(["/s/new-deck"])
 })
