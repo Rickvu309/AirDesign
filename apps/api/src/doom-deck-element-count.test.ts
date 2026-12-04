@@ -72,3 +72,40 @@ it("keeps the stored count equal to a recount when a frame of layers leaves the 
   const back = await lands([{ node: outer, prop: "parent", value: at(startIds.slide), base: removed.rev }])
   expect(back.elements).toBe(308)
 })
+
+it("writes no row for layers an edit made and removed, and refuses a create on a stored layer", async () => {
+  const deck = `count${randomBytes(6).toString("hex")}`
+  await createDoom(pool, { deck: deck as never }, email)
+  const rows = async () =>
+    Number(
+      ((await admin.query("select count(*) from deck.doom_node where deck = $1", [deck])).rows[0] as { count: string })
+        .count,
+    )
+  const before = await rows()
+  const edit = (once: string, writes: readonly unknown[]) => ({
+    once,
+    author: { kind: "person", id: "tab-1" },
+    writes,
+  })
+  const [frame, inner] = [doom.nodeId("g:0"), doom.nodeId("g:1")]
+  const gone = await editDoom(
+    pool,
+    {
+      deck: deck as never,
+      edit: edit(`gone-${deck}`, [
+        ...placed(frame, "frame", startIds.slide),
+        ...placed(inner, "shape", frame),
+        { node: frame, prop: "parent", value: null },
+      ]),
+    },
+    email,
+  )
+  expect(gone.ok).toBe(true)
+  expect(await rows()).toBe(before)
+  const again = await editDoom(
+    pool,
+    { deck: deck as never, edit: edit(`again-${deck}`, placed(startIds.slide, "slide", startIds.row)) },
+    email,
+  )
+  expect(again).toMatchObject({ ok: false, refusal: "edit", refused: "shape", node: startIds.slide, prop: "type" })
+})

@@ -114,7 +114,8 @@ export const readText: Reader<Text> = (raw) => {
   if (text.paras.length !== text.chars.split("\n").length) return reject()
   let at = 0
   for (const span of text.spans) {
-    if (span.end <= at || span.end > text.chars.length) return reject()
+    if (span.end <= at || span.end > text.chars.length || text.chars.codePointAt(span.end - 1)! > 0xffff)
+      return reject()
     at = span.end
   }
   if (text.spans.length > 0 && at !== text.chars.length) return reject()

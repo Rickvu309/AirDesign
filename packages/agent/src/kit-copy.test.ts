@@ -237,7 +237,6 @@ describe("insert and update a block", () => {
         update({ target: placed, box: { w: wide.w } })
         update({ target: placed, props: {} })
         const { problems } = get({ target: placed })
-        remove({ target: placed })
         const fresh = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: wide })
         ;[narrow, placed, fresh, problems]
       `,

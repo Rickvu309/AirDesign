@@ -13,6 +13,7 @@ import { freedInFold } from "./lost-ends.js"
 import { type Theme, themeKeys, withThemeValue } from "./theme.js"
 import { layeredOver } from "./layered-map.js"
 import { insertedBlock } from "./inserted-roots.js"
+import { dropUnshownCreated } from "./unshown-created.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
 type Working = {
@@ -197,7 +198,7 @@ function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Kno
   if (isRefusal(read)) return read
   const { node: id, prop: key, value } = read
   if (key === "type") {
-    if (work.nodes.has(id)) return undefined
+    if (work.nodes.has(id)) return refuse("shape", id, key)
     if (value === "deck" && (known.deck() || [...work.created].some((made) => work.nodes.get(made)?.type === "deck")))
       return refuse("limit", id, key)
     work.nodes.set(id, { id, rev: landed.rev, type: value as NodeType } as Node)
@@ -414,6 +415,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     const node = work.nodes.get(id)!
     if (node.type !== "deck" && parentOf(node) === undefined) return refuse("shape", id)
   }
+  dropUnshownCreated(work, landed.writes)
   const delta = countDelta(work, doom, landed)
   const crowded = overLimit(delta, known)
   if (crowded !== undefined) return crowded
@@ -446,7 +448,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
       ...(landed.phase === "stop" ? { phase: "stopped" as const } : {}),
     })
   }
-  protect(work, landed, new Set(landed.writes.map((each) => each.node)))
+  protect(work, landed, new Set(landed.writes.flatMap((each) => (work.nodes.has(each.node) ? [each.node] : []))))
   const discarded = discardInsertedBlocks(work, doom, landed.writes)
   if (discarded !== undefined) return discarded
   const landedDoom: Doom = {
