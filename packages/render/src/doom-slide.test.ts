@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { act, createElement } from "react"
 import { createRoot } from "react-dom/client"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { deckLocale, DoomSlide, SlidePaint } from "./index.js"
+import { deckLocale, DoomSlide, SlidePaint, useDoomSlide } from "./index.js"
 import { testTheme } from "@airdesign/doom/testing"
 
 const roots: ReturnType<typeof createRoot>[] = []
@@ -99,4 +99,43 @@ it("keeps the deck locale while typing and rechecks it when a draft changes the 
   if (words === undefined || title === undefined) throw new Error("Missing text layers")
   expect(deckLocale(draft(title, "営業報告"), { before: base.doom, layer: title })).toBe("ja")
   expect(deckLocale(draft(words, "Summary"), { before: base.doom, layer: words })).toBe("und")
+})
+
+describe("useDoomSlide", () => {
+  const fill = [{ kind: "solid", color: { var: "accent1" } }] as const
+  const grown = () =>
+    doom.doomFromTree({
+      theme: testTheme,
+      slides: [
+        { children: [{ type: "shape", name: "a", props: { box: spot(0, 0, 10, 10), fills: fill } }] },
+        { children: [{ type: "shape", name: "b", props: { box: spot(0, 0, 10, 10), fills: fill } }] },
+      ],
+    })
+  const edited = (view: doom.Doom, node: doom.NodeId, prop: doom.Write["prop"], value: unknown) =>
+    doom.viewOf(view, [{ once: "edit", author: { kind: "person", id: "t" }, writes: [{ node, prop, value }] }])
+
+  async function solved(views: readonly doom.Doom[], slide: doom.NodeId) {
+    const seen: (readonly doom.Resolved[] | null)[] = []
+    function Probe(props: { readonly view: doom.Doom }) {
+      seen.push(useDoomSlide(props.view, slide).nodes)
+      return null
+    }
+    const root = createRoot(document.body.appendChild(document.createElement("div")))
+    roots.push(root)
+    for (const view of views) await act(async () => root.render(createElement(Probe, { view })))
+    return new Set(seen).size
+  }
+
+  it("keeps a slide's solved layers when an edit lands on another slide", async () => {
+    const { doom: view, slides, ids } = grown()
+    expect(await solved([view, edited(view, ids.a!, "box", spot(5, 5, 10, 10))], slides[1]!)).toBe(1)
+    expect(await solved([view, edited(view, ids.a!, "box", spot(5, 5, 10, 10))], slides[0]!)).toBe(2)
+  })
+
+  it("solves again when a layer leaves the slide or the deck's size changes", async () => {
+    const { doom: view, slides, ids } = grown()
+    const deck = [...view.nodes.values()].find((node) => node.type === "deck")!.id
+    expect(await solved([view, edited(view, ids.b!, "parent", null)], slides[1]!)).toBe(2)
+    expect(await solved([view, edited(view, deck, "size", { w: 1280, h: 720 })], slides[1]!)).toBe(2)
+  })
 })
