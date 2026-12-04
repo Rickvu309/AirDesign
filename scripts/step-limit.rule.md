@@ -1,3 +1,3 @@
 # A hung step cannot hold a check slot
 
-`stepRunner` in `scripts/check.mjs` limits a local step (720 s for step `unit-tests`, 480 s otherwise), kills its group and fails it naming the command; `runCheck` runs the rest. `scripts/check-hung.test.mjs` checks the slot is free. ci sets none
+`stepRunner` in `scripts/check.mjs` stops a step past its limit (`stepLimit` in `scripts/check-steps.mjs`, locally and on CI), kills its group and fails it naming the command. `scripts/check-hung.test.mjs` checks the slot is free.
