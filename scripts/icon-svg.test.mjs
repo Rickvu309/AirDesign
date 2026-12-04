@@ -29,7 +29,7 @@ test("refuses active and external content instead of cleaning it", () => {
     ['<a href="https://example.com"><path d="M0 0h1v1z"/></a>', "link"],
     ['<a href="#p"><path id="p" d="M0 0h1v1z"/></a>', "link"],
     [
-      '<defs><filter id="f"><feFlood flood-color="#fff"/></filter></defs><path d="M0 0h1v1z" filter="url(#f)"/>',
+      '<defs><filter id="f"><feFlood flood-color="white"/></filter></defs><path d="M0 0h1v1z" filter="url(#f)"/>',
       "filter",
     ],
     ['<text x="1" y="1">api</text>', "text"],
@@ -46,19 +46,19 @@ test("refuses entity declarations", () => {
 test("drops what an editor leaves behind and keeps the drawing", () => {
   const { nodes } = compiledIcon(
     svg(
-      '<title>Lambda</title><desc>made</desc><metadata><x/></metadata><sodipodi:namedview xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"/><g id="layer1" class="cls" data-name="Layer 1"><path id="p" d="M1 1h10v10H1z" fill="#FF9900"/></g>',
+      '<title>Lambda</title><desc>made</desc><metadata><x/></metadata><sodipodi:namedview xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"/><g id="layer1" class="cls" data-name="Layer 1"><path id="p" d="M1 1h10v10H1z" fill="tan"/></g>',
     ),
   )
   assert.equal(JSON.stringify(nodes).includes("title"), false)
   assert.equal(JSON.stringify(nodes).includes("Layer 1"), false)
   assert.equal(JSON.stringify(nodes).includes('"id"'), false)
-  assert.equal(JSON.stringify(nodes).toLowerCase().includes("#f90"), true)
+  assert.equal(JSON.stringify(nodes).toLowerCase().includes("tan"), true)
 })
 
 test("renames internal ids per icon and rewrites every reference to match", () => {
   const { nodes } = compiledIcon(
     svg(
-      '<defs><linearGradient id="vendor-long-gradient-name" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0078d4"/><stop offset="1" stop-color="#5ea0ef"/></linearGradient><clipPath id="clip0_123"><rect width="30" height="30"/></clipPath></defs><g clip-path="url(#clip0_123)"><path d="M0 0h40v40H0z" fill="url(#vendor-long-gradient-name)"/><circle cx="50" cy="50" r="5" fill="url(#vendor-long-gradient-name)"/></g>',
+      '<defs><linearGradient id="vendor-long-gradient-name" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="navy"/><stop offset="1" stop-color="teal"/></linearGradient><clipPath id="clip0_123"><rect width="30" height="30"/></clipPath></defs><g clip-path="url(#clip0_123)"><path d="M0 0h40v40H0z" fill="url(#vendor-long-gradient-name)"/><circle cx="50" cy="50" r="5" fill="url(#vendor-long-gradient-name)"/></g>',
     ),
   )
   const text = JSON.stringify(nodes)
@@ -74,14 +74,14 @@ test("renames internal ids per icon and rewrites every reference to match", () =
 test("inlines class colours from a style sheet into attributes", () => {
   const { nodes } = compiledIcon(
     svg(
-      '<defs><style>.cls-1{fill:#4285f4;}.cls-2{fill:#ea4335;}</style></defs><path class="cls-1" d="M0 0h10v10H0z"/><path class="cls-2" d="M20 0h10v10H20z"/><path class="cls-1" d="M40 0h10v10H40z"/>',
+      '<defs><style>.cls-1{fill:tan;}.cls-2{fill:red;}</style></defs><path class="cls-1" d="M0 0h10v10H0z"/><path class="cls-2" d="M20 0h10v10H20z"/><path class="cls-1" d="M40 0h10v10H40z"/>',
     ),
   )
   const text = JSON.stringify(nodes)
   assert.equal(text.includes("style"), false)
   assert.equal(text.includes("class"), false)
-  assert.match(text, /#4285f4/)
-  assert.match(text, /#ea4335/)
+  assert.match(text, /"tan"/)
+  assert.match(text, /"red"/)
 })
 
 test("moves a viewBox to start at 0 0 and rounds it", () => {
@@ -93,13 +93,13 @@ test("moves a viewBox to start at 0 0 and rounds it", () => {
 })
 
 test("keeps a root fill the drawing relies on", () => {
-  const { nodes } = compiledIcon(svg('<path d="M0 0h5v5H0z"/>', 'viewBox="0 0 8 8" fill="none" stroke="#000"'))
+  const { nodes } = compiledIcon(svg('<path d="M0 0h5v5H0z"/>', 'viewBox="0 0 8 8" fill="none" stroke="black"'))
   assert.match(JSON.stringify(nodes), /"fill":"none"/)
 })
 
 test("draws a link with no address as a group, and drops a filter nothing uses", () => {
   const { nodes } = compiledIcon(
-    svg('<defs><filter id="f"><feFlood flood-color="#fff"/></filter></defs><a id="a1"><path d="M0 0h1v1z"/></a>'),
+    svg('<defs><filter id="f"><feFlood flood-color="white"/></filter></defs><a id="a1"><path d="M0 0h1v1z"/></a>'),
   )
   assert.equal(JSON.stringify(nodes).includes("filter"), false)
   assert.equal(JSON.stringify(nodes).includes('["a"'), false)
