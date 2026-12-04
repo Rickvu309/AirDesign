@@ -186,7 +186,7 @@ export function blockUndoInputs(entry: Entry): readonly Request[] {
       return props
     } catch (error) {
       if (error instanceof BlockPropertyError || error instanceof TreeRefused) return undefined
-      if (error instanceof Error && /: give each child a unique name$/.test(error.message)) return undefined
+      if (error instanceof Error && error.message.endsWith(": give each child a unique name")) return undefined
       throw error
     }
   }
