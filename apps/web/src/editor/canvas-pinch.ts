@@ -24,12 +24,12 @@ export function useCanvasPinch({
   slideBox,
   scale,
   zoomTo,
-  cancelDrag,
+  onStart,
 }: {
   readonly slideBox: RefObject<HTMLElement | null>
   readonly scale: number
   readonly zoomTo: (scale: number, about: About, point: Point) => void
-  readonly cancelDrag: () => void
+  readonly onStart: () => void
 }) {
   const touches = useRef(new Map<number, Point>())
   const pinching = useRef(new Set<number>())
@@ -48,7 +48,7 @@ export function useCanvasPinch({
       touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
       const now = pair()
       if (now === null) return false
-      cancelDrag()
+      onStart()
       for (const id of touches.current.keys()) pinching.current.add(id)
       const middle = middleOf(now)
       const box = slideBox.current?.getBoundingClientRect()
