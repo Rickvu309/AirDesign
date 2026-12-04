@@ -143,14 +143,14 @@ export function SidebarHead({
 }) {
   return (
     <div className="flex shrink-0 flex-col pt-2 pr-2 pb-1 pl-3 max-xl:pr-1.5 max-xl:pl-2">
-      <div className="relative flex h-8 items-center gap-1 max-xl:gap-0.5">
+      <div className="relative flex h-8 items-center gap-1 max-xl:gap-0">
         {homeHref === undefined ? (
           <AirdesignMark size={20} />
         ) : (
           <a
             href={homeHref}
             aria-label={productCopy.goToDecks}
-            className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4 max-xl:w-6"
+            className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4 max-xl:w-5"
           >
             <AirdesignMark size={20} />
           </a>
@@ -170,7 +170,7 @@ export function SidebarHead({
             aria-label={slideListCopy.gridView}
             aria-pressed={false}
             data-view-toggle
-            className="max-xl:w-7"
+            className="max-xl:w-6"
             onClick={onGrid}
           >
             <EditorIcon name="grid" size={16} />
