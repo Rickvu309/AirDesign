@@ -7,7 +7,7 @@ export function carryOver(
   cards: readonly GridCard[],
   home: string,
   at: Point,
-  geometries: ReadonlyMap<doom.NodeId, SlideGeometry>,
+  geometry: (slide: doom.NodeId) => SlideGeometry | null,
 ): CarryOver {
   const from = cards.find((card) => card.id === home)
   if (from === undefined) return { kind: "none" }
@@ -25,6 +25,6 @@ export function carryOver(
     kind: "slide",
     slide: under.id,
     offset: { x: under.left - from.left, y: under.top - from.top },
-    geometry: geometries.get(under.id) ?? null,
+    geometry: geometry(under.id),
   }
 }

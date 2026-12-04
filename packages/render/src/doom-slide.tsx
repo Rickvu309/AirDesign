@@ -1,10 +1,10 @@
 import * as doom from "@airdesign/doom"
-import { useMemo } from "react"
+import { useMemo, useRef } from "react"
 import { useIcons } from "./icon-nodes.js"
 import { type AssetUrl, PaintLayers } from "./node-fills.js"
 import { MaskedChildren } from "./mask-layers.js"
 import { NodeArt, holds, type NodeHost } from "./node-art.js"
-import { hasPendingText, useDoomMeasure } from "./doom-layout.js"
+import { deckLocale, hasPendingText, useDoomMeasure } from "./doom-layout.js"
 
 type Resolved = doom.Resolved
 
@@ -70,8 +70,39 @@ export function SlidePaint(props: {
   )
 }
 
+function gather(value: doom.Doom, id: doom.NodeId, into: unknown[]): void {
+  into.push(value.nodes.get(id))
+  const children = value.children.get(id)
+  into.push(children)
+  for (const child of children ?? []) gather(value, child, into)
+}
+
+function slideSignature(value: doom.Doom, slide: doom.NodeId): readonly unknown[] {
+  const signature: unknown[] = [deckLocale(value)]
+  for (const node of value.nodes.values())
+    if (node.type === "deck") {
+      signature.push(node)
+      break
+    }
+  gather(value, slide, signature)
+  return signature
+}
+
+function useSlideView(value: doom.Doom, slide: doom.NodeId): doom.Doom {
+  const held = useRef<{ view: doom.Doom; slide: doom.NodeId; signature: readonly unknown[] } | null>(null)
+  const signature = slideSignature(value, slide)
+  if (
+    held.current === null ||
+    held.current.slide !== slide ||
+    held.current.signature.length !== signature.length ||
+    held.current.signature.some((each, at) => each !== signature[at])
+  )
+    held.current = { view: value, slide, signature }
+  return held.current.view
+}
+
 export function useDoomSlide(
-  value: doom.Doom,
+  live: doom.Doom,
   slide: doom.NodeId,
   priority = 0,
 ): {
@@ -81,6 +112,7 @@ export function useDoomSlide(
   readonly fontsReady: boolean
   readonly measure: doom.Measure | null
 } {
+  const value = useSlideView(live, slide)
   const measure = useDoomMeasure(value, slide, priority)
   const nodes = useMemo(() => doom.resolveSlide(value, slide, measure), [value, slide, measure])
   const iconsReady = useIcons(nodes === null ? [] : iconNames(nodes))
@@ -98,17 +130,20 @@ export function DoomSlide(props: {
 }) {
   const { nodes, background, ready, fontsReady } = useDoomSlide(props.doom, props.slide)
   const { size } = doom.deckOf(props.doom)
-  return (
-    <div data-fonts-pending={ready && fontsReady ? undefined : ""}>
+  const { width, assetUrl, waiting } = props
+  const paint = useMemo(
+    () => (
       <SlidePaint
         nodes={nodes ?? []}
         background={background}
         size={size}
-        width={props.width}
-        {...(props.assetUrl === undefined ? {} : { assetUrl: props.assetUrl })}
-        {...(props.waiting === undefined ? {} : { waiting: props.waiting })}
+        width={width}
+        {...(assetUrl === undefined ? {} : { assetUrl })}
+        {...(waiting === undefined ? {} : { waiting })}
         iconsReady={ready}
       />
-    </div>
+    ),
+    [nodes, background, size, width, assetUrl, waiting, ready],
   )
+  return <div data-fonts-pending={ready && fontsReady ? undefined : ""}>{paint}</div>
 }

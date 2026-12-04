@@ -1,5 +1,14 @@
 import * as doom from "@airdesign/doom"
-import { useCallback, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from "react"
+import { useDoomMeasure } from "@airdesign/render"
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type RefObject,
+} from "react"
 import { flushSync } from "react-dom"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { editorOwnsKey } from "@/editor/editor-key-ownership"
@@ -8,7 +17,7 @@ import { gridEditing, gridStep, type GridInteraction, type GridStep } from "@/ed
 import type { GridLayout, GridRect } from "@/editing/grid-layout"
 import { gridElementPresses } from "@/editor/grid-number"
 import { noSelection, type Selection } from "@/editor/selection"
-import { aroundPlaced, type SlideGeometry } from "@/editing/slide-geometry"
+import { aroundPlaced, geometryOf, type SlideGeometry } from "@/editing/slide-geometry"
 import { gestureFor } from "@/lib/gestures"
 import type { CanvasHandoff } from "./canvas"
 import { typing } from "./use-canvas-keys"
@@ -41,7 +50,6 @@ export function useGridEditing({
   readonly announce: (text: string) => void
 }) {
   const handoff = useRef<CanvasHandoff | null>(null)
-  const geometries = useRef(new Map<doom.NodeId, SlideGeometry>())
   const swallow = useRef(false)
   const scaleNow = useRef<() => number>(() => 1)
   const handNow = useRef(false)
@@ -52,10 +60,12 @@ export function useGridEditing({
       client: { readonly x: number; readonly y: number },
     ) => { readonly x: number; readonly y: number } | null
   >(() => null)
-  const onGeometry = useCallback((slide: doom.NodeId, geometry: SlideGeometry | null) => {
-    if (geometry === null) geometries.current.delete(slide)
-    else geometries.current.set(slide, geometry)
-  }, [])
+  const measure = useDoomMeasure(view)
+  const slideGeometry = useCallback(
+    (slide: doom.NodeId): SlideGeometry | null =>
+      view.nodes.has(slide) ? geometryOf(doom.resolveSlide(view, slide, measure)) : null,
+    [view, measure],
+  )
   const editing = gridEditing(state)
 
   function step(next: GridStep) {
@@ -68,9 +78,9 @@ export function useGridEditing({
   }
 
   function layerAt(index: number, id: doom.NodeId, scale: number, event: PointerEvent<HTMLDivElement>): boolean {
-    const geometry = geometries.current.get(id)
+    const geometry = slideGeometry(id)
     const at = slideAt.current(index, { x: event.clientX, y: event.clientY })
-    if (geometry === undefined || at === null) return false
+    if (geometry === null || at === null) return false
     return elementAt(geometry, at, 4.5 / scale, (node) => doom.lockedIn(view, node)) !== null
   }
 
@@ -219,8 +229,9 @@ export function useGridEditing({
 
   const liveId = state.kind === "elements" || state.kind === "text" ? state.slide : undefined
   const card = liveId === undefined ? layout.cards[current] : layout.cards.find((item) => item.id === liveId)
-  const geometry = card === undefined || !editing ? undefined : geometries.current.get(card.id)
-  const bounds = geometry === undefined ? null : aroundPlaced(selected.flatMap((id) => geometry.byId.get(id) ?? []))
+  const framed = card === undefined || !editing || selected.length === 0 ? null : card.id
+  const geometry = useMemo(() => (framed === null ? null : slideGeometry(framed)), [framed, slideGeometry])
+  const bounds = geometry === null ? null : aroundPlaced(selected.flatMap((id) => geometry.byId.get(id) ?? []))
   const frame: GridElementFrame | null =
     bounds === null || bounds.right <= bounds.left || bounds.bottom <= bounds.top
       ? null
@@ -238,13 +249,12 @@ export function useGridEditing({
     editing,
     frame,
     handoff,
-    geometries,
+    slideGeometry,
     land,
     scaleNow,
     handNow,
     spaceNow,
     slideAt,
-    onGeometry,
     step,
     press,
     open,

@@ -124,24 +124,18 @@ export function EditorGrid({
 }) {
   const { current } = strip
   const { size } = doom.deckOf(view)
+  const slideGroups = doom.slideGroups(view)
+  const shape = slideGroups.map((group) => `${group.group}:${group.slides.join(",")}`).join("|")
   const layout = useMemo(
     () =>
       gridLayout(
-        doom.slideGroups(view).map((group) => group.slides),
+        slideGroups.map((group) => group.slides),
         { width: size.w, height: size.h },
       ),
-    [view, size.w, size.h],
+    [shape, size.w, size.h],
   )
   const count = layout.cards.length
   const order = useMemo(() => layout.cards.map((card) => card.id), [layout])
-  const shape = useMemo(
-    () =>
-      doom
-        .slideGroups(view)
-        .map((group) => `${group.group}:${group.slides.join(",")}`)
-        .join("|"),
-    [view],
-  )
   const groups = useMemo(() => gridRanges(layout), [layout])
   const bands = useMemo(() => gridBands(layout), [layout])
   const [state, dispatch] = useReducer(gridStep, start, (begin) => opened(begin, order, current))
@@ -418,7 +412,7 @@ export function EditorGrid({
   const { carried, carry } = useGridCarry({
     layout,
     live: liveSlide,
-    geometries: edit.geometries,
+    geometry: edit.slideGeometry,
     camera,
     land: edit.land,
   })
@@ -537,7 +531,6 @@ export function EditorGrid({
             handoff={edit.handoff}
             onBlank={edit.blank}
             onMode={edit.mode}
-            onGeometry={edit.onGeometry}
             onRun={onRun}
             slidePoint={camera.slidePoint}
             grips={grips}

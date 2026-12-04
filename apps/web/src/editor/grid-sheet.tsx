@@ -9,8 +9,6 @@ import { GridGroupAdd } from "@/editor/grid-group-add"
 import { GridGroupFrame, type GridGroupHover } from "@/editor/grid-group-frame"
 import type { GridCard as Card, GridLayout } from "@/editing/grid-layout"
 import type { GridNumberPlacement } from "@/editor/grid-number"
-import { GridTargets } from "@/editor/grid-targets"
-import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { GridDropBar as DropBar } from "@/editor/use-grid-drag"
 
 type Point = { readonly x: number; readonly y: number }
@@ -57,7 +55,6 @@ export function GridSheet({
   handoff,
   onBlank,
   onMode,
-  onGeometry,
   onRun,
   slidePoint,
   grips,
@@ -98,7 +95,6 @@ export function GridSheet({
   readonly handoff: CanvasCard["handoff"]
   readonly onBlank: CanvasCard["onBlank"]
   readonly onMode: CanvasCard["onMode"]
-  readonly onGeometry: (slide: doom.NodeId, geometry: SlideGeometry | null) => void
   readonly onRun: CanvasCard["onRun"]
   readonly slidePoint: (card: Card, client: Point) => Point
   readonly grips: boolean
@@ -201,11 +197,6 @@ export function GridSheet({
           ),
         ]
       })}
-      {cards.map((card) =>
-        painted.has(card.index) || card.id === liveSlide ? (
-          <GridTargets key={`targets:${card.id}`} view={view} slide={card.id} onGeometry={onGeometry} />
-        ) : null,
-      )}
       {dropBar === null ? null : <GridDropBar bar={dropBar} scale={scale} />}
       {marquee === null ? null : (
         <div

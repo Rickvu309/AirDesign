@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { useLayoutEffect, useState, type RefObject } from "react"
+import { useLayoutEffect, useState } from "react"
 import type { GridCarry } from "@/editor/canvas-carry"
 import { carryOver } from "@/editor/grid-carry"
 import type { GridLayout } from "@/editing/grid-layout"
@@ -12,13 +12,13 @@ export type GridCarried = { readonly over: doom.NodeId | null }
 export function useGridCarry({
   layout,
   live,
-  geometries,
+  geometry,
   camera,
   land,
 }: {
   readonly layout: GridLayout
   readonly live: string | null
-  readonly geometries: RefObject<ReadonlyMap<doom.NodeId, SlideGeometry>>
+  readonly geometry: (slide: doom.NodeId) => SlideGeometry | null
   readonly camera: Pick<ReturnType<typeof useGridCamera>, "handlers" | "panBy">
   readonly land: (slide: doom.NodeId, ids: readonly doom.NodeId[]) => void
 }) {
@@ -27,7 +27,7 @@ export function useGridCarry({
     if (live === null) setCarried(null)
   }, [live])
   const carry: GridCarry = {
-    over: (at) => (live === null ? { kind: "none" } : carryOver(layout.cards, live, at, geometries.current)),
+    over: (at) => (live === null ? { kind: "none" } : carryOver(layout.cards, live, at, geometry)),
     onCarry: (over) => setCarried(over === undefined ? null : { over }),
     edge: (client) => {
       const host = camera.handlers.ref.current

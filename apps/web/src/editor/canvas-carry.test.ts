@@ -59,18 +59,18 @@ describe("carrying layers across Grid slides", () => {
     })
     const [one, two, three] = layout.cards
     const home = one!.id
-    expect(carryOver(layout.cards, home, { x: 500, y: 500 }, new Map())).toEqual({ kind: "home" })
-    expect(carryOver(layout.cards, home, { x: two!.left - one!.left + 10, y: 10 }, new Map())).toEqual({
+    expect(carryOver(layout.cards, home, { x: 500, y: 500 }, () => null)).toEqual({ kind: "home" })
+    expect(carryOver(layout.cards, home, { x: two!.left - one!.left + 10, y: 10 }, () => null)).toEqual({
       kind: "slide",
       slide: two!.id,
       offset: { x: two!.left - one!.left, y: 0 },
       geometry: null,
     })
     expect(
-      carryOver(layout.cards, home, { x: three!.left - one!.left + 5, y: three!.top - one!.top + 5 }, new Map()),
+      carryOver(layout.cards, home, { x: three!.left - one!.left + 5, y: three!.top - one!.top + 5 }, () => null),
     ).toMatchObject({ kind: "slide", slide: three!.id })
-    expect(carryOver(layout.cards, home, { x: 1920 + 4, y: 500 }, new Map())).toEqual({ kind: "none" })
-    expect(carryOver(layout.cards, doom.nodeId("s:9"), { x: 5, y: 5 }, new Map())).toEqual({ kind: "none" })
+    expect(carryOver(layout.cards, home, { x: 1920 + 4, y: 500 }, () => null)).toEqual({ kind: "none" })
+    expect(carryOver(layout.cards, doom.nodeId("s:9"), { x: 5, y: 5 }, () => null)).toEqual({ kind: "none" })
   })
 
   it("lifts the layers and the connector both of their ends hold, and refuses a locked layer", () => {
