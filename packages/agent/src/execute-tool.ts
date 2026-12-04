@@ -305,7 +305,10 @@ export async function executeTool(
     if (input.runId !== undefined) return refused("field", { note: "Send a deck id with runId." })
     return createFromScript(input.script, once, host)
   }
-  const again = await landedBefore(opened, once, host, input.runId)
+  const landedRev = await host.landedAt(opened.deck, once).catch(() => null)
+  if (landedRev === null) return refused("store")
+  const again =
+    landedRev === undefined ? undefined : await landedBefore(opened, { once, rev: landedRev }, host, input.runId)
   if (again !== undefined)
     return answered(`This call landed before, at rev ${String(again.rev)}.`, {
       ok: true,

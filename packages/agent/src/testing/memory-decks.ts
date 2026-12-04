@@ -72,6 +72,7 @@ export function memoryDecks(
     sendFeedback: async () => ({ ok: true }),
     admit: async () => ({ ok: true }),
     decks,
+    landedAt: async (deck, once) => decks.get(deck)?.onces.get(once),
     agentReads: {
       last: async (deck, agent) => reads.get(`${deck}:${agent}`),
       remember: async (deck, agent, rev) => {
@@ -161,7 +162,9 @@ export function memoryDecks(
     },
     open: async (deck) => {
       const fold = decks.get(deck)
-      return fold === undefined ? refusal("deck") : { ok: true, deck, rev: fold.rev, fold }
+      return fold === undefined
+        ? refusal("deck")
+        : { ok: true, deck, rev: fold.rev, fold: { ...fold, onces: new Map() } }
     },
     edit,
     run: async (deck, run) => {

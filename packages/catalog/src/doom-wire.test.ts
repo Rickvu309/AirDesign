@@ -31,6 +31,12 @@ it("reads a deck, an edit for a deck, and a catch-up cursor, and nothing else", 
     expect(route.read({ deck, extra: 1 })).toEqual(field)
     expect(route.read({ deck: "bad id" })).toEqual({ ok: false, refusal: "deck" })
   }
+  expect(doomRoutes.open.read({ deck, onces: ["o"], after: 4 })).toEqual({ ok: true, deck, onces: ["o"], after: 4 })
+  expect(doomRoutes.open.read({ deck, onces: [""] })).toEqual(field)
+  expect(doomRoutes.open.read({ deck, onces: Array.from({ length: 10_001 }, (_, at) => `o${String(at)}`) })).toEqual(
+    field,
+  )
+  expect(doomRoutes.open.read({ deck, after: -1 })).toEqual(field)
   const edit = { once: "o", author: { kind: "person", id: "me" }, writes: [] }
   expect(doomRoutes.edit.read({ deck, edit })).toEqual({ ok: true, deck, edit })
   expect(doomRoutes.edit.read({ deck })).toEqual(field)

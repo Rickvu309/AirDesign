@@ -29,12 +29,11 @@ export type LandedBefore = { readonly rev: number; readonly problems: Problems }
 
 export async function landedBefore(
   opened: Opened,
-  once: string,
+  landed: { readonly once: string; readonly rev: doom.Rev },
   host: DeckHost,
   runId?: string,
-): Promise<LandedBefore | undefined> {
-  const rev = opened.fold.onces.get(once)
-  if (rev === undefined) return undefined
+): Promise<LandedBefore> {
+  const { once, rev } = landed
   const roots = rootsInFold(opened.fold, onceIds(once).client)
   const touched = () =>
     doom.touchedSlides(

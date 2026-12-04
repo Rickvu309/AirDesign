@@ -69,6 +69,7 @@ export type DeckHost = {
   readonly account: string
   readonly sendFeedback: (text: string, once: string) => Promise<FeedbackResult>
   readonly admit: (kind: "tool" | "deck") => Promise<Admitted>
+  readonly landedAt: (deck: DeckId, once: string) => Promise<doom.Rev | undefined>
   readonly agentReads: {
     readonly last: (deck: DeckId, agent: string) => Promise<doom.Rev | undefined>
     readonly remember: (deck: DeckId, agent: string, rev: doom.Rev) => Promise<void>

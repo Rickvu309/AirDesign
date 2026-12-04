@@ -74,6 +74,7 @@ function hosted(world: World) {
     account: "replay-account",
     sendFeedback: async () => ({ ok: true }),
     admit: async () => ({ ok: true }),
+    landedAt: async (_deck, once) => fold.onces.get(once),
     agentReads: {
       last: async (_deck, agent) => reads.get(agent),
       remember: async (_deck, agent, rev) => {

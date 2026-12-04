@@ -25,10 +25,12 @@ from deck.doom s where s.id = $1`
 
 const allOnces =
   "coalesce((select jsonb_object_agg(e.once, e.rev) from deck.doom_edit e where e.deck = s.id), '{}'::jsonb)"
+const askedOnces = `coalesce((select jsonb_object_agg(e.once, e.rev) from deck.doom_edit e
+  where e.deck = s.id and (e.once = any($3::text[]) or e.rev > $4::integer)), '{}'::jsonb)`
 const callerRole = "deck.deck_role(s.id, $2)"
-export const openSql = openWith(allOnces, "null")
+export const openSql = openWith("'{}'::jsonb", "null")
 const readSql = openWith(allOnces, callerRole)
-const undoOpenSql = openWith("'{}'::jsonb", callerRole)
+const askedSql = openWith(askedOnces, callerRole)
 
 const insertSql = `
 with inserted as (
@@ -103,7 +105,7 @@ function* changedNodes(part: doom.Doom, next: doom.Doom): Iterable<doom.NodeId> 
 
 export async function createDoom(
   db: Sql,
-  parsed: { readonly deck: DeckId },
+  parsed: { readonly deck: DeckId; readonly onces?: readonly string[] },
   email: string,
   start: DeckStart = {},
   created?: () => void,
@@ -149,11 +151,21 @@ export async function pickFormat(db: Sql, email: string, format: SlideFormat): P
 
 export async function openDoom(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly trashed?: true | undefined; readonly forUndo?: boolean },
+  parsed: {
+    readonly deck: DeckId
+    readonly trashed?: true | undefined
+    readonly onces?: readonly string[] | undefined
+    readonly after?: number | undefined
+  },
   email: string,
 ) {
+  const { deck, onces, after } = parsed
+  const asked = onces !== undefined || after !== undefined
   const found = (
-    await db.query<Stored & { readonly fold: unknown }>(parsed.forUndo ? undoOpenSql : readSql, [parsed.deck, email])
+    await db.query<Stored & { readonly fold: unknown }>(
+      asked ? askedSql : readSql,
+      asked ? [deck, email, onces ?? [], after ?? null] : [deck, email],
+    )
   ).rows[0]
   if (found === undefined) return refusal("deck")
   if (found.role === null) return refusal("owner")
@@ -347,6 +359,15 @@ export async function rememberAgentRead(db: Sql, deck: DeckId, agent: string, re
     on conflict (deck, agent) do update set rev = excluded.rev where seen.rev < excluded.rev`,
     [deck, agent, rev],
   )
+}
+
+export async function landedAt(db: Sql, deck: DeckId, once: string): Promise<doom.Rev | undefined> {
+  const { rows } = await db.query<{ rev: number }>("select rev from deck.doom_edit where deck = $1 and once = $2", [
+    deck,
+    once,
+  ])
+  const rev = rows[0]?.rev
+  return rev === undefined ? undefined : doom.rev(rev)
 }
 
 export async function personRevs(db: Sql, deck: DeckId, revs: readonly doom.Rev[]) {
