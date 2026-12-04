@@ -77,7 +77,7 @@ const refuse = (why) => {
   throw new Error(why)
 }
 
-const urls = (value) => [...String(value).matchAll(/url\(\s*['"]?([^'")]*)['"]?\s*\)/g)].map((match) => match[1])
+const urls = (value) => [...String(value).matchAll(/url\(\s*['"]?([^'")]*)['"]?\s*\)/gi)].map((match) => match[1])
 
 const unread = (element) => element.name.includes(":") || editorLeftovers.has(element.name)
 
@@ -102,6 +102,7 @@ function refuseActive(root) {
       refuse(`element ${name} is refused`)
     if (name === "style") {
       const css = element.children.map((child) => child.value ?? "").join("")
+      if (css.includes("\\")) refuse("style holds an escape")
       if (/@import/i.test(css) || urls(css).some((url) => !url.startsWith("#")))
         refuse("style holds an import or an external url")
     }
@@ -109,6 +110,7 @@ function refuseActive(root) {
       if (/^on/i.test(attribute)) refuse(`attribute ${attribute} is refused`)
       if (/(^|:)href$/.test(attribute) && !String(value).startsWith("#"))
         refuse(`href ${value} points outside the icon`)
+      if (String(value).includes("\\")) refuse(`attribute ${attribute} holds an escape`)
       if (/javascript:/i.test(String(value))) refuse(`attribute ${attribute} holds a script url`)
       if (urls(value).some((url) => !url.startsWith("#"))) refuse(`url ${value} points outside the icon`)
     }
@@ -230,7 +232,10 @@ export function compiledIcon(source) {
   const rename = referencedIds(svg)
   const nodes = svg.children.filter((child) => child.type === "element").flatMap((child) => rebuilt(child, rename))
   if (nodes.length === 0) refuse("nothing is left to draw")
-  return { viewBox: `0 0 ${rounded(box[2], decimals)} ${rounded(box[3], decimals)}`, nodes }
+  const icon = { viewBox: `0 0 ${rounded(box[2], decimals)} ${rounded(box[3], decimals)}`, nodes }
+  const [problem] = iconProblems(icon)
+  if (problem !== undefined) refuse(problem)
+  return icon
 }
 
 function walk(nodes, visit) {
@@ -261,6 +266,7 @@ export function iconProblems({ viewBox, nodes }) {
       if (name === "href" && (!referring.has(tag) || !String(value).startsWith("#")))
         problems.push(`href ${value} on ${tag} is not a reference inside this icon`)
       else if (name === "href") named.push({ id: String(value).slice(1), as: `href ${value}` })
+      if (String(value).includes("\\")) problems.push(`${name} on ${tag} holds an escape`)
       for (const url of urls(value))
         if (url.startsWith("#")) named.push({ id: url.slice(1), as: `url(${url})` })
         else problems.push(`url(${url}) on ${tag} points outside the icon`)

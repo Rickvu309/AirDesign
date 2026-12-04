@@ -25,6 +25,9 @@ test("refuses active and external content instead of cleaning it", () => {
     ['<use xlink:href="other.svg#a" xmlns:xlink="http://www.w3.org/1999/xlink"/>', "href"],
     ['<path d="M0 0h1v1z" fill="url(https://example.com/a.svg#g)"/>', "url"],
     ['<path d="M0 0h1v1z" style="fill:url(https://example.com/a.svg#g)"/>', "url"],
+    ['<path d="M0 0h1v1z" fill="URL(https://example.com/a.svg#g)"/>', "url"],
+    ['<path d="M0 0h1v1z" fill="\\75rl(https://example.com/a.svg#g)"/>', "escape"],
+    ['<style>.a{fill:\\75rl(https://example.com/a.svg#g)}</style><path class="a" d="M0 0h1v1z"/>', "escape"],
     ['<style>@import url("https://example.com/a.css");</style><path d="M0 0h1v1z"/>', "style"],
     ['<a href="https://example.com"><path d="M0 0h1v1z"/></a>', "link"],
     ['<a href="#p"><path id="p" d="M0 0h1v1z"/></a>', "link"],
@@ -122,6 +125,8 @@ test("names every problem in a compiled icon it is handed", () => {
         ["path", { d: "M0 0", onClick: "x", fill: "url(#nowhere)" }],
         ["use", { href: "https://example.com/a.svg#b" }],
         ["g", { id: "a" }, [["g", { id: "a" }]]],
+        ["path", { d: "M0 0", fill: "URL(https://example.com/a.svg#g)" }],
+        ["path", { d: "M0 0", fill: "\\75rl(https://example.com/a.svg#g)" }],
       ],
     }),
     [
@@ -130,6 +135,8 @@ test("names every problem in a compiled icon it is handed", () => {
       "attribute onClick on path is not allowed",
       "href https://example.com/a.svg#b on use is not a reference inside this icon",
       "id a is used twice",
+      "url(https://example.com/a.svg#g) on path points outside the icon",
+      "fill on path holds an escape",
       "url(#nowhere) names no element in this icon",
     ],
   )
