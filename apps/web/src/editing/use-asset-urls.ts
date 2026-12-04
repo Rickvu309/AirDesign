@@ -30,6 +30,8 @@ function shownUrl(source: AssetSource, bytes: Uint8Array): string | null {
 
 export const mediaUrl = (bytes: Uint8Array): string | null => shownUrl(deviceAssets, bytes)
 
+const missingRetry = 30_000
+
 export type AssetUrls = {
   readonly assetUrl: (asset: string) => string | undefined
   readonly keepUrl: (asset: string, bytes: Uint8Array) => void
@@ -38,7 +40,9 @@ export type AssetUrls = {
 export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAssets): AssetUrls {
   const urls = useRef(new Map<string, string>())
   const asked = useRef(new Set<string>())
+  const missing = useRef(new Set<string>())
   const [version, setVersion] = useState(0)
+  const [retries, setRetries] = useState(0)
 
   const keepUrl = useCallback(
     (asset: string, bytes: Uint8Array) => {
@@ -60,14 +64,29 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
   }, [])
 
   useEffect(() => {
+    const again = () => {
+      if (missing.current.size === 0) return
+      for (const asset of missing.current) asked.current.delete(asset)
+      missing.current.clear()
+      setRetries((was) => was + 1)
+    }
+    const timer = setInterval(again, missingRetry)
+    window.addEventListener("online", again)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener("online", again)
+    }
+  }, [])
+
+  useEffect(() => {
     const wanted = assetsIn(view).filter((asset) => !asked.current.has(asset))
     if (wanted.length === 0) return
     for (const asset of wanted) asked.current.add(asset)
-    void source.read(deck, wanted).then((found) => {
+    void source.read(deck, wanted, keepUrl).then((found) => {
       for (const [asset, bytes] of found) keepUrl(asset, bytes)
-      for (const asset of wanted) if (!found.has(asset)) asked.current.delete(asset)
+      for (const asset of wanted) if (!found.has(asset)) missing.current.add(asset)
     })
-  }, [deck, view, source, keepUrl])
+  }, [deck, view, source, keepUrl, retries])
 
   const assetUrl = useMemo(() => (asset: string) => urls.current.get(asset), [version])
   return { assetUrl, keepUrl }

@@ -137,3 +137,48 @@ it("keeps every picture queued by concurrent adds", async () => {
     expect.arrayContaining(added.map((sha256) => expect.objectContaining({ sha256 }))),
   )
 })
+
+it("drops a picture the server refuses and still uploads the pictures queued after it", async () => {
+  installParts()
+  const refused = await keepMedia("refused-first", new Uint8Array([9, 8, 7]))
+  const later = await keepMedia("refused-first", bytes)
+  const calls = server((call) => {
+    if (call.path !== deckRoutes.mediaUpload.path) return new Response(null, { status: 200 })
+    const { sha256 } = call.body as { readonly sha256: string }
+    return sha256 === refused ? Response.json({ ok: false, refusal: "limit" }) : Response.json(signed)
+  })
+  expect(await flushMedia("refused-first")).toEqual({ ok: true })
+  const uploads = calls.filter((call) => call.path === deckRoutes.mediaUpload.path)
+  expect(uploads.map((call) => (call.body as { readonly sha256: string }).sha256)).toEqual([refused, later])
+  expect(calls.filter((call) => call.path === signed.url)).toHaveLength(1)
+  expect(await flushMedia("refused-first")).toEqual({ ok: true })
+  expect(calls).toHaveLength(3)
+})
+
+it("reads pictures a few at a time and hands each over as it arrives", async () => {
+  installParts()
+  const pictures = [1, 2, 3, 4, 5, 6].map((each) => new Uint8Array([each, each]))
+  const named = new Map(await Promise.all(pictures.map(async (each) => [await hashOf(each), each] as const)))
+  const hashes = [...named.keys()]
+  const held = new Map<string, () => void>()
+  let open = false
+  vi.stubGlobal("fetch", async (path: string, init?: RequestInit) => {
+    if (path === deckRoutes.media.path) {
+      const { sha256 } = JSON.parse(String(init?.body)) as { readonly sha256: string }
+      return Response.json({ ok: true, url: `https://bucket.test/${sha256}`, expires: "x", bytes: 2, sha256 })
+    }
+    const sha256 = path.slice(path.lastIndexOf("/") + 1)
+    if (!open) await new Promise<void>((resolve) => held.set(sha256, resolve))
+    return new Response(named.get(sha256))
+  })
+  const arrived: string[] = []
+  const reading = readMedia("a-few-at-a-time", hashes, (sha256) => arrived.push(sha256))
+  await vi.waitFor(() => expect(held.size).toBe(4))
+  held.get(hashes[2]!)!()
+  await vi.waitFor(() => expect(arrived).toEqual([hashes[2]]))
+  await vi.waitFor(() => expect(held.size).toBe(5))
+  open = true
+  for (const release of held.values()) release()
+  expect([...(await reading).keys()]).toEqual(hashes)
+  expect(arrived).toHaveLength(6)
+})

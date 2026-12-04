@@ -17,10 +17,18 @@ export function chatDoomRemote(chat: Pick<ChatHost, "callTool">): DoomRemote {
 
 const bytesOf = (data: string) => Uint8Array.from(atob(data), (char) => char.charCodeAt(0))
 
-async function chatImage(chat: Pick<ChatHost, "callTool">, deck: string, sha256: string) {
+async function chatImage(
+  chat: Pick<ChatHost, "callTool">,
+  deck: string,
+  sha256: string,
+  arrived: (sha256: string, bytes: Uint8Array) => void = () => {},
+) {
   try {
     const read = viewMedia.result(await chat.callTool(viewTools.media, { deck, sha256 }))
-    return read.ok && read.sha256 === sha256 ? [[sha256, bytesOf(read.data)] as const] : []
+    if (!read.ok || read.sha256 !== sha256) return []
+    const bytes = bytesOf(read.data)
+    arrived(sha256, bytes)
+    return [[sha256, bytes] as const]
   } catch {
     return []
   }
@@ -34,8 +42,8 @@ function dataUrl(bytes: Uint8Array, type: string): string {
 
 export function chatAssets(chat: Pick<ChatHost, "callTool">): AssetSource {
   return {
-    read: async (deck, hashes) =>
-      new Map((await Promise.all(hashes.map((sha256) => chatImage(chat, deck, sha256)))).flat()),
+    read: async (deck, hashes, arrived) =>
+      new Map((await Promise.all(hashes.map((sha256) => chatImage(chat, deck, sha256, arrived)))).flat()),
     url: dataUrl,
   }
 }
