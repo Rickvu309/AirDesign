@@ -2,7 +2,6 @@ import path from "node:path"
 
 export const localMaxWorkers = 4
 export const localUnitFileLimit = 6
-export const allowFullUnitVariable = "AIRDESIGN_ALLOW_FULL_UNIT"
 
 const vitestCliPattern = /^vitest(?:\.[cm]?js)?$/
 const subcommands = new Set(["run", "watch", "dev", "related", "list", "bench", "typecheck", "init"])
@@ -46,11 +45,9 @@ const valueFlags = new Set([
   "--uiBase",
 ])
 
-const onCi = (env) => env.CI === "true" || env.CI === "1"
+const onGitHubCi = (env) => env.GITHUB_ACTIONS === "true" && (env.CI === "true" || env.CI === "1")
 
-const allowedBroad = (env) => onCi(env) || env[allowFullUnitVariable] === "1"
-
-export const localVitestMaxWorkers = (env = process.env) => (allowedBroad(env) ? undefined : localMaxWorkers)
+export const localVitestMaxWorkers = (env = process.env) => (onGitHubCi(env) ? undefined : localMaxWorkers)
 
 const toPosix = (value) => value.split(path.sep).join("/")
 
@@ -124,10 +121,10 @@ const safeRegex = (pattern) => {
 const matchesFilter = (file, filter, regex) =>
   filter === "" || file.toLowerCase().includes(filter.toLowerCase()) || Boolean(regex?.test(file))
 
-const guidance = `GitHub CI runs the full unit suite on PRs and main. Locally, run specific test files (pnpm exec vitest run <file.test.ts>), pnpm gate, or pnpm land. Set ${allowFullUnitVariable}=1 only for an intentional full local run.`
+const guidance = `GitHub CI runs the full unit suite on PRs and main. Locally, run up to ${String(localUnitFileLimit)} explicit test files (pnpm exec vitest run <file.test.ts>), run pnpm gate, or open the PR with pnpm land.`
 
 export const localVitestRefusal = ({ root, files, argv = process.argv, env = process.env, cwd = process.cwd() }) => {
-  if (allowedBroad(env) || !isVitestCli(argv)) return undefined
+  if (onGitHubCi(env) || !isVitestCli(argv)) return undefined
   const { subcommand, requestedWorkers, filters } = parseVitestArgs(argv.slice(2))
   if (subcommand !== undefined && allowedSubcommands.has(subcommand)) return undefined
   if (requestedWorkers !== undefined) {

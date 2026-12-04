@@ -2,7 +2,6 @@ import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import {
-  allowFullUnitVariable,
   localMaxWorkers,
   localUnitFileLimit,
   localVitestMaxWorkers,
@@ -44,9 +43,26 @@ const check = (args, { env = {}, cwd = root, entry = path.join(root, "node_modul
   })
 
 same("local maxWorkers defaults to 4 off CI", localVitestMaxWorkers({}), localMaxWorkers)
-same("CI leaves maxWorkers unbounded", localVitestMaxWorkers({ CI: "true" }), undefined)
-same("CI=1 leaves maxWorkers unbounded", localVitestMaxWorkers({ CI: "1" }), undefined)
-same("explicit opt-in leaves maxWorkers unbounded", localVitestMaxWorkers({ [allowFullUnitVariable]: "1" }), undefined)
+same(
+  "bare CI=true without GITHUB_ACTIONS keeps maxWorkers capped",
+  localVitestMaxWorkers({ CI: "true" }),
+  localMaxWorkers,
+)
+same(
+  "old AIRDESIGN_ALLOW_FULL_UNIT env var keeps maxWorkers capped",
+  localVitestMaxWorkers({ AIRDESIGN_ALLOW_FULL_UNIT: "1" }),
+  localMaxWorkers,
+)
+same(
+  "GitHub Actions CI leaves maxWorkers unbounded",
+  localVitestMaxWorkers({ CI: "true", GITHUB_ACTIONS: "true" }),
+  undefined,
+)
+same(
+  "GitHub Actions CI=1 leaves maxWorkers unbounded",
+  localVitestMaxWorkers({ CI: "1", GITHUB_ACTIONS: "true" }),
+  undefined,
+)
 
 for (const [label, args, kind] of [
   ["bare pnpm test:unit (text-audit eval 2026-12-04)", ["run"], "full"],
@@ -76,6 +92,29 @@ for (const [label, args, kind] of [
   const refusal = check(args)
   same(`refuses ${label}`, refusal?.kind, kind)
   same(`refusal names pnpm gate or pnpm land for ${label}`, /pnpm gate|pnpm land/.test(refusal?.message ?? ""), true)
+  same(
+    `refusal never prints an env bypass for ${label}`,
+    /AIRDESIGN_ALLOW_FULL_UNIT|GITHUB_ACTIONS|\bCI=/i.test(refusal?.message ?? ""),
+    false,
+  )
+}
+
+for (const [label, args, env, kind] of [
+  [
+    "removed AIRDESIGN_ALLOW_FULL_UNIT bypass (templates-make 2026-12-04)",
+    ["run", "packages/doom", "packages/taste"],
+    { AIRDESIGN_ALLOW_FULL_UNIT: "1" },
+    "folder",
+  ],
+  [
+    "removed AIRDESIGN_ALLOW_FULL_UNIT bypass with --maxWorkers=10 (final2 2026-12-04)",
+    ["run", "--maxWorkers=10"],
+    { AIRDESIGN_ALLOW_FULL_UNIT: "1" },
+    "workers",
+  ],
+  ["spoofed CI=true without GITHUB_ACTIONS", ["run"], { CI: "true" }, "full"],
+]) {
+  same(`refuses ${label}`, check(args, { env })?.kind, kind)
 }
 
 for (const [label, args, options] of [
@@ -99,8 +138,12 @@ for (const [label, args, options] of [
     [],
     { entry: path.join(root, "scripts/selected-unit-tests.mjs") },
   ],
-  ["full run on CI=true", ["run"], { env: { CI: "true" } }],
-  ["full run with explicit opt-in env", ["run", "--maxWorkers=10"], { env: { [allowFullUnitVariable]: "1" } }],
+  ["full run on GitHub Actions CI", ["run"], { env: { CI: "true", GITHUB_ACTIONS: "true" } }],
+  [
+    "full run on GitHub Actions CI with --maxWorkers=10",
+    ["run", "--maxWorkers=10"],
+    { env: { CI: "true", GITHUB_ACTIONS: "true" } },
+  ],
 ]) {
   same(`allows ${label}`, check(args, options), undefined)
 }
@@ -108,7 +151,8 @@ for (const [label, args, options] of [
 const vitestBin = path.join(root, "node_modules/vitest/vitest.mjs")
 const cleanEnv = { ...process.env }
 delete cleanEnv.CI
-delete cleanEnv[allowFullUnitVariable]
+delete cleanEnv.GITHUB_ACTIONS
+delete cleanEnv.AIRDESIGN_ALLOW_FULL_UNIT
 
 const fullRun = spawnSync(process.execPath, [vitestBin, "run"], {
   cwd: root,
@@ -123,18 +167,30 @@ same(
   true,
 )
 
-const folderRun = spawnSync(process.execPath, [vitestBin, "run", "packages/agent", "packages/taste"], {
+const bypassRun = spawnSync(process.execPath, [vitestBin, "run", "packages/agent", "packages/taste"], {
   cwd: root,
-  env: cleanEnv,
+  env: { ...cleanEnv, AIRDESIGN_ALLOW_FULL_UNIT: "1" },
   encoding: "utf8",
   timeout: 15_000,
 })
-same("real multi-package vitest run exits non-zero locally", folderRun.status !== 0, true)
 same(
-  "real multi-package refusal names the folder",
-  `${folderRun.stdout}${folderRun.stderr}`.includes("packages/agent"),
+  "real multi-package run with old AIRDESIGN_ALLOW_FULL_UNIT=1 still exits non-zero locally",
+  bypassRun.status !== 0,
   true,
 )
+same(
+  "real multi-package refusal names the folder",
+  `${bypassRun.stdout}${bypassRun.stderr}`.includes("packages/agent"),
+  true,
+)
+
+const spoofedCiRun = spawnSync(process.execPath, [vitestBin, "run"], {
+  cwd: root,
+  env: { ...cleanEnv, CI: "true" },
+  encoding: "utf8",
+  timeout: 15_000,
+})
+same("real vitest run with spoofed CI=true still exits non-zero locally", spoofedCiRun.status !== 0, true)
 
 const listRun = spawnSync(
   process.execPath,
