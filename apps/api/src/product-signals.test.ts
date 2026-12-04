@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto"
 import { once } from "node:events"
+import { gunzipSync } from "node:zlib"
 import { limits } from "@airdesign/doom"
 import { allowance } from "@airdesign/usage"
 import {
@@ -36,6 +37,7 @@ let clock = wednesday
 let model = "test-sonnet"
 let admin = new Client()
 let close = async () => {}
+const signals = createSignals({ key: "phc_example", secret, internalEmails: owner })
 
 function serveWithSignals(session: Sql, deck: Sql, listen: DeckListen, now = () => clock) {
   return serve({
@@ -48,7 +50,8 @@ function serveWithSignals(session: Sql, deck: Sql, listen: DeckListen, now = () 
       mails.push(mail)
     },
     now,
-    track: createSignals({ key: "phc_example", secret, internalEmails: owner }),
+    track: signals,
+    instrumentMcp: signals.mcp,
     aira: {
       on: true,
       key: "test-key-not-real",
@@ -106,12 +109,25 @@ function post(
   return ask(base, "POST", route.path, body, cookie, headers)
 }
 
+function mcpAnalyticsEvents(): Record<string, any>[] {
+  return fetch.mock.calls
+    .filter(([url]) => !String(url).endsWith("/i/v0/e/"))
+    .flatMap(([, options]) => {
+      const body = options?.body
+      const parsed = JSON.parse(
+        typeof body === "string" ? body : gunzipSync(Buffer.from(body as Uint8Array)).toString(),
+      )
+      return Array.isArray(parsed.batch) ? parsed.batch : [parsed]
+    })
+}
+
 function events(
   event: string,
   email: string,
   properties: (Record<string, unknown> & { readonly timestamp?: string })[],
 ) {
   const sent = fetch.mock.calls
+    .filter(([url]) => String(url).endsWith("/i/v0/e/"))
     .map(([, options]) => JSON.parse(String(options?.body)))
     .filter((one) => one.event === event)
   expect(sent).toEqual(
@@ -402,7 +418,11 @@ it("reports the registered client when an OAuth grant is approved", async () => 
 it("counts MCP-created decks and MCP tool results, including errors inside HTTP 200", async () => {
   const email = "mcp@example.com"
   const authorization = await bearer(await sign(email))
-  const called = await tool("airdesign_execute", { script: 'createDeck({name: "Private title"})' }, { authorization })
+  const called = await tool(
+    "airdesign_execute",
+    { script: 'createDeck({name: "Private title"})' },
+    { authorization, "user-agent": "PrivateAgent/1.0" },
+  )
   expect(called.status).toBe(200)
   expect(called.text).toContain("Private title")
   const failed = await tool("airdesign_execute", {}, { authorization })
@@ -431,7 +451,28 @@ it("counts MCP-created decks and MCP tool results, including errors inside HTTP 
     { tool: "airdesign_execute", ok: false, client: registeredName, refusal: "field" },
     { tool: "airdesign_execute", ok: false, client: registeredName, refusal: "script" },
   ])
+  await signals.drain()
+  const calls = mcpAnalyticsEvents().filter((one) => one.event === "$mcp_tool_call")
+  expect(
+    calls.map((one) => [
+      one.distinct_id,
+      one.properties.$mcp_tool_name,
+      one.properties.$mcp_client_name,
+      one.properties.$mcp_is_error,
+    ]),
+  ).toEqual(
+    [true, false, false, false].map((ok) => [
+      createHmac("sha256", secret).update(email).digest("hex"),
+      "airdesign_execute",
+      registeredName,
+      !ok,
+    ]),
+  )
+  for (const call of calls) expect(call.properties).not.toHaveProperty("$mcp_client_user_agent")
   expect(JSON.stringify(fetch.mock.calls)).not.toMatch(/Private title|private@example.com|Private note/)
+  expect(JSON.stringify(mcpAnalyticsEvents())).not.toMatch(
+    /Private title|private@example.com|Private note|mcp@example.com|PrivateAgent/,
+  )
 })
 
 it("excludes MCP App view calls from agent tool events", async () => {
@@ -446,6 +487,9 @@ it("excludes MCP App view calls from agent tool events", async () => {
     if (name === viewTools.open) expect(reply.text).toContain('"ok":true')
   }
   events("mcp_tool_called", email, [])
+  await signals.drain()
+  const views = new Set<string>(Object.values(viewTools))
+  expect(mcpAnalyticsEvents().filter((one) => views.has(one.properties.$mcp_tool_name))).toEqual([])
 })
 
 it("counts a deck created through Aira's session tool call", async () => {

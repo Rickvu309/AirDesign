@@ -11,6 +11,7 @@ export type McpMount = {
   readonly bodyCap: number
   readonly fail: (error: unknown) => void
   readonly toolCalled?: (tool: string, ok: boolean, refusal: string | undefined) => void
+  readonly instrument?: (server: unknown) => void
 }
 
 function mcpRequest(req: IncomingMessage, body: Buffer) {
@@ -54,6 +55,7 @@ export async function serveMcp(
     mount.origins,
     responseView,
     mount.toolCalled,
+    mount.instrument,
   )
   let failed = false
   const onerror = (error: Error): void => {

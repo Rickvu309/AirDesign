@@ -71,6 +71,7 @@ export function createServer(
   origins: Origins,
   view?: ViewHost,
   called?: ToolCalled,
+  instrument?: (server: McpServer) => void,
 ): McpServer {
   const info = serverInfo(origins)
   const tools = listedTools()
@@ -109,5 +110,6 @@ export function createServer(
   }
   for (const extension of view === undefined ? [skills] : [skills, deckView(view, origins.app)])
     extension.attach(server)
+  instrument?.(server)
   return server
 }

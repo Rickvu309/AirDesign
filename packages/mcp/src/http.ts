@@ -2,6 +2,7 @@ import {
   CLIENT_CAPABILITIES_META_KEY,
   createMcpHandler,
   type CreateMcpHandlerOptions,
+  type McpServer,
 } from "@modelcontextprotocol/server"
 import { z } from "zod"
 
@@ -37,10 +38,18 @@ export function createServerHandler(
   origins: Origins,
   view?: ViewHost,
   called?: ToolCalled,
+  instrument?: (server: McpServer) => void,
 ) {
   return createMcpHandler(
     ({ era }) =>
-      createServer(session, host, origins, era === "legacy" || supportsDeckView(body) ? view : undefined, called),
+      createServer(
+        session,
+        host,
+        origins,
+        era === "legacy" || supportsDeckView(body) ? view : undefined,
+        called,
+        instrument,
+      ),
     options,
   )
 }

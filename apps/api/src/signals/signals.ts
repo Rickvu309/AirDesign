@@ -1,5 +1,7 @@
 import { createHmac } from "node:crypto"
 import { inspect } from "node:util"
+import { viewTools } from "@airdesign/catalog"
+import { instrument, PostHog } from "@posthog/mcp"
 import * as Sentry from "@sentry/node"
 import { crashProperties, type Crash } from "./crash.js"
 
@@ -50,8 +52,25 @@ type Settings = {
 }
 
 export type ReportCrash = (crash: Crash) => void
-type Signals = Track & { readonly drain: () => Promise<void>; readonly crash: ReportCrash }
-const noSignals: Signals = Object.assign(() => undefined, { drain: async () => {}, crash: () => undefined })
+export type InstrumentMcp = (server: unknown, email: string, client: string) => void
+type Signals = Track & {
+  readonly drain: () => Promise<void>
+  readonly crash: ReportCrash
+  readonly mcp: InstrumentMcp
+}
+const noSignals: Signals = Object.assign(() => undefined, {
+  drain: async () => {},
+  crash: () => undefined,
+  mcp: () => undefined,
+})
+const withheldMcpProperties = [
+  "$mcp_parameters",
+  "$mcp_response",
+  "$mcp_intent",
+  "$mcp_error_message",
+  "$mcp_client_user_agent",
+]
+const viewToolNames = new Set<unknown>(Object.values(viewTools))
 const sendBound = 2_000
 const apiDistinctId = "airdesign-api"
 
@@ -79,7 +98,9 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
     process.stderr.write("signals require AIRA_USER_SECRET\n")
     return noSignals
   }
-  const endpoint = `${(host || "https://us.i.posthog.com").replace(/\/+$/, "")}/i/v0/e/`
+  const ingestion = (host || "https://us.i.posthog.com").replace(/\/+$/, "")
+  const endpoint = `${ingestion}/i/v0/e/`
+  const mcpClient = new PostHog(key, { host: ingestion, disableGeoip: true })
   const internal = new Set((internalEmails ?? "").split(",").map((email) => email.trim().toLowerCase()))
   const pending = new Set<Promise<void>>()
 
@@ -140,17 +161,39 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
     )
   }
 
+  const mcp: InstrumentMcp = (server, email, client) => {
+    instrument(server, mcpClient, {
+      context: false,
+      captureModel: false,
+      enableConversationId: false,
+      enableExceptionAutocapture: false,
+      identify: { distinctId: accountId(secret, email) },
+      clientInfo: () => ({ name: client }),
+      eventProperties: async () => ({ internal: isInternal(email), $geoip_disable: true }),
+      eventOptions: async () => ({ process_person_profile: false }),
+      beforeSend: (event) => {
+        const properties = event.properties ?? {}
+        if (viewToolNames.has(properties.$mcp_tool_name)) return null
+        for (const property of withheldMcpProperties) delete properties[property]
+        if (event.event === "$mcp_unknown_tool") {
+          properties.$mcp_tool_name = "unknown"
+          properties.$mcp_resource_name = "unknown"
+        }
+        return event
+      },
+    })
+  }
+
   async function drain(): Promise<void> {
-    if (pending.size === 0) return
     let timer: NodeJS.Timeout | undefined
     const deadline = new Promise<void>((resolve) => {
       timer = setTimeout(resolve, sendBound)
     })
-    await Promise.race([Promise.allSettled(pending), deadline])
+    await Promise.race([Promise.allSettled([...pending, mcpClient.flush()]), deadline])
     clearTimeout(timer)
   }
 
-  return Object.assign(track, { drain, crash })
+  return Object.assign(track, { drain, crash, mcp })
 }
 
 export function exitOnCrash(signals: Signals, exit: (code: number) => void = process.exit): (error: unknown) => void {

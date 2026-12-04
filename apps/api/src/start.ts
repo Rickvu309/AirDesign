@@ -69,6 +69,7 @@ const server = createApi({
   aira: { ...aira, transport: anthropicTransport() },
   track,
   crash: track.crash,
+  instrumentMcp: track.mcp,
   ...(intercom && { intercom }),
   ...(compareFontLayout
     ? {
