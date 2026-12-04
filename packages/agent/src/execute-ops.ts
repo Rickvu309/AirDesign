@@ -34,21 +34,7 @@ import {
 } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
 import { styleChoice } from "./style-choice.js"
-
-export const verbs = [
-  "insert",
-  "copy",
-  "update",
-  "replace",
-  "move",
-  "remove",
-  "group",
-  "ungroup",
-  "variables",
-  "get",
-  "screenshot",
-] as const
-export type Verb = (typeof verbs)[number]
+import { kindWords, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
 export type Plan = {
   readonly opened: Opened
@@ -125,57 +111,6 @@ export function newPlan(
   }
 }
 
-const looks = doom.lookNames
-const lookSet: ReadonlySet<string> = new Set(looks)
-
-export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
-  insert: ["parent", "kind", "block", "after", "group", ...looks],
-  update: ["target", "props", ...looks],
-  replace: ["target", "kind", ...looks],
-  copy: ["target", "targets", "from", "parent", "box"],
-  move: ["target", "targets", "parent", "after", "before", "group", "box"],
-  remove: ["target", "targets"],
-  group: ["target", "targets", ...looks],
-  ungroup: ["target"],
-  variables: ["style", "variant", "colors", "fonts", "name", "nameFollows", "language", "size"],
-  get: ["target", "find", "cursor"],
-  screenshot: ["target"],
-}
-
-const kindWords = (node: doom.Node) => (node.type === "slide" ? "slide" : doom.layerKind(node))
-const isKind = (kind: unknown): kind is doom.NodeKind => doom.nodeKinds.includes(kind as doom.NodeKind)
-const framed = new Set(doom.lookFieldsOf("update", "frame"))
-const wordsInside: ReadonlySet<string> = new Set(
-  doom.lookFieldsOf("update", "text").filter((field) => !framed.has(field)),
-)
-
-function kindFieldsOf(verb: Verb, kind: doom.NodeKind): readonly string[] {
-  const place =
-    verb === "insert"
-      ? kind === "slide"
-        ? ["kind", "after", "group"]
-        : ["parent", "kind"]
-      : verbFields[verb].filter((field) => !lookSet.has(field))
-  return [...place, ...doom.lookFieldsOf(verb === "insert" || verb === "replace" ? "insert" : "update", kind)]
-}
-
-function unknownNote(plan: Plan, verb: Verb, fields: Readonly<Record<string, unknown>>, asked: unknown) {
-  const field = fields.field
-  if (fields.fault !== "unknown" || typeof field !== "string") return undefined
-  const node = typeof fields.node === "string" ? plan.view.nodes.get(fields.node as doom.NodeId) : undefined
-  const kind = isKind(fields.kind) ? fields.kind : isKind(asked) ? asked : undefined
-  if (node !== undefined) {
-    const named = kind ?? kindWords(node)
-    const inside =
-      named === "frame" && wordsInside.has(field)
-        ? " Set it on the text layers inside: get({ target }).children lists them."
-        : ""
-    return `${node.id} is a ${named}, which takes no ${field}.${inside}`
-  }
-  if (kind !== undefined) return `A ${kind} takes no ${field}. Its fields: ${kindFieldsOf(verb, kind).join(", ")}.`
-  return `${verb} takes no ${field}. Its fields: ${verbFields[verb].join(", ")}.`
-}
-
 export function opRefusal(
   plan: Plan,
   op: number,
@@ -184,7 +119,7 @@ export function opRefusal(
   asked?: unknown,
 ): OpAnswer {
   const { note, form, ...rest } = answer
-  const listed = unknownNote(plan, verb, answer, asked)
+  const listed = unknownNote(plan.view.nodes, verb, answer, asked)
   const said = listed ?? String(note)
   return {
     said,
@@ -285,11 +220,9 @@ async function compile(plan: Plan, op: number, verb: Verb, raw: Readonly<Record<
   if ("refused" in read) stopDoom(plan, op, verb, read, raw.kind)
   const short = resizedBelowMinimum(plan.view, read)
   if (short !== undefined) stop(plan, op, verb, short)
-  const fonts = withCatalogFonts(read)
-  if ("fields" in fonts) stop(plan, op, verb, fonts)
-  const icons = withKnownIcons(fonts)
-  if ("fields" in icons) stop(plan, op, verb, icons)
-  return step(plan, op, verb, await withImages(plan, op, verb, icons), raw.kind)
+  const named = withKnownIcons(withCatalogFonts(read))
+  if ("fields" in named) stop(plan, op, verb, named)
+  return step(plan, op, verb, await withImages(plan, op, verb, named), raw.kind)
 }
 
 function roots(plan: Plan, added: readonly doom.NodeId[]): readonly doom.NodeId[] {

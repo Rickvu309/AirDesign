@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import ts from "typescript-api"
 import { expect, it } from "vitest"
 
-import { verbFields } from "./execute-ops.js"
+import { verbFields } from "./verb-fields.js"
 import { guide, guides } from "./guides.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
