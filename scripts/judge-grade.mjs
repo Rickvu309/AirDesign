@@ -68,8 +68,11 @@ export function compareResult(subjects) {
   let incomplete = false
   for (const { kind, votes } of subjects) {
     const preferred = votes.filter(({ prefer }) => prefer === "after").length
-    if (preferred + (3 - votes.length) < 2) return "fail"
-    if (preferred < 2) incomplete = true
+    const unseen = kind === "block" && votes.length > 0 && votes.every(({ prefer }) => prefer === "same")
+    if (!unseen) {
+      if (preferred + (3 - votes.length) < 2) return "fail"
+      if (preferred < 2) incomplete = true
+    } else if (votes.length < 2) incomplete = true
     if (kind !== "block") continue
     const before = majorityGrade(votes.map((vote) => vote.before))
     const after = majorityGrade(votes.map((vote) => vote.after))
@@ -126,7 +129,7 @@ Read this file and open the images it lists. Write one line of concrete visual e
 
 ${anchors.length ? "Read sheet-ready.png, sheet-close.png, and sheet-weak.png first as examples of the three grades. If present, sheet-pendev.png is another Ready anchor.\n\n" : ""}Use Ready for clear hierarchy, controlled spacing and alignment, and a polished drawing at the size shown. Use Close for a readable drawing that needs a specific visual fix. Use Weak for a drawing with a serious legibility, hierarchy or composition problem.
 
-For a single image, give a grade of Ready, Close or Weak. For each side-by-side image, choose the stronger side (left or right) and grade both sides independently, even if their grades agree. Describe the visible difference in one line of evidence.
+For a single image, give a grade of Ready, Close or Weak. For each side-by-side image, choose the stronger side (left or right) and grade both sides independently, even if their grades agree. Describe the visible difference in one line of evidence.${mode === "compare" ? ' If you see no difference between the two sides, answer "same" for prefer and say so in the evidence; never guess a side.' : ""}
 
 ${entries.map(({ id }) => `- [${id}](images/${id}.png)`).join("\n")}
 
@@ -238,8 +241,9 @@ export function recordGrades(folder, answersFile, { vendor, model, templatedEvid
     )
       throw new Error(`${id}: give one line of concrete evidence.`)
     if (correct || after) {
-      if (!sides.includes(answer.prefer) || !grades.includes(answer.left) || !grades.includes(answer.right))
-        throw new Error(`${id}: choose left or right and grade both sides.`)
+      const choices = after ? [...sides, "same"] : sides
+      if (!choices.includes(answer.prefer) || !grades.includes(answer.left) || !grades.includes(answer.right))
+        throw new Error(`${id}: choose ${after ? "left, right or same" : "left or right"} and grade both sides.`)
     } else if (!grades.includes(answer.grade)) throw new Error(`${id}: grade Ready, Close or Weak.`)
     evidence[id] = { grade: { evidence: line } }
   }
@@ -278,7 +282,7 @@ export function tally(folder) {
           kind,
           name,
           votes: votes.map((vote) => ({
-            prefer: vote.prefer === after ? "after" : "before",
+            prefer: vote.prefer === "same" ? "same" : vote.prefer === after ? "after" : "before",
             before: vote[sides.find((side) => side !== after)],
             after: vote[after],
           })),
