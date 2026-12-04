@@ -1,4 +1,4 @@
-import { readDeckId, runUndoStays, type DeckId } from "@airdesign/catalog"
+import { askedOncesLimit, readDeckId, runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { startRules, variablesOf } from "@airdesign/taste"
 import {
@@ -49,6 +49,17 @@ export async function openDoomDeck(remote: DoomRemote, deck: string, options: Do
   return start(remote, deck, "open", options)
 }
 
+function askedOnces(
+  queue: readonly Queued[],
+  after?: doom.Rev,
+): { readonly onces?: string[]; readonly after?: number } {
+  const names = new Set<string>()
+  for (const { edit, after: bases, afterRead } of queue)
+    for (const once of [edit.once, ...bases, ...(afterRead ?? [])]) if (once !== null) names.add(once)
+  if (names.size > askedOncesLimit) return {}
+  return { onces: [...names], ...(after === undefined ? {} : { after }) }
+}
+
 async function start(remote: DoomRemote, raw: string, how: "create" | "open", options: DoomOptions): Promise<Opened> {
   const id = readDeckId(raw)
   if (!id.ok) return { ok: false, refusal: "deck" }
@@ -68,9 +79,9 @@ async function start(remote: DoomRemote, raw: string, how: "create" | "open", op
       ),
     }
   const answer =
-    how === "create" && options.source !== undefined
-      ? await remote.create({ deck: id.deck, source: options.source })
-      : await remote[how]({ deck: id.deck })
+    how === "open"
+      ? await remote.open({ deck: id.deck, ...askedOnces(kept?.queue ?? []) })
+      : await remote.create({ deck: id.deck, ...(options.source === undefined ? {} : { source: options.source }) })
   if (!answer.ok && answer.refusal === "deck") await storage.drop().catch(() => undefined)
   if (!answer.ok) return answer.refusal === "edit" ? { ok: false, refusal: "payload" } : answer
   const queue = kept?.queue ?? []
@@ -163,7 +174,7 @@ function connected(
 
   async function resync(): Promise<boolean> {
     const asked = server
-    const answer = await remote.open({ deck })
+    const answer = await remote.open({ deck, ...askedOnces(queue, first.rev) })
     if (!answer.ok) return false
     if (server !== asked && answer.fold.rev < server.rev) return true
     watched.clear()

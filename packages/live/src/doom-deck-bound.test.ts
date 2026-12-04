@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { foldToJson } from "@airdesign/doom/testing"
+import { sharedFoldJson } from "@airdesign/doom/testing"
 import { style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
 import { deckNode, frame, nudge, start, tabs } from "./testing/offline-tabs.js"
@@ -39,7 +39,7 @@ it("replays a style switch made offline over another tab's edit, and both tabs h
   expect(await mine.sync()).toEqual({ ok: true })
   await theirs.catchUp()
   expect(mine.notices()).toEqual([])
-  expect(foldToJson(theirs.view())).toEqual(foldToJson(mine.view()))
+  expect(sharedFoldJson(theirs.view())).toEqual(sharedFoldJson(mine.view()))
   expect(radiusOf(theirs.view())).toBe(radiusIn(consulting))
   expect(stale(theirs.view())).toEqual([])
 })

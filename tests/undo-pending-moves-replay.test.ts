@@ -162,9 +162,11 @@ async function played(route: readonly { readonly action: string; readonly from: 
   }
   await theirs.catchUp()
   const now = theirs.server()
+  const stored = await remote.open({ deck: "pending-moves" })
+  if (!stored.ok) throw new Error(JSON.stringify(stored))
   const writerOf = (node: doom.NodeId) => {
     const writer = now.revs.get(node)?.get("parent")
-    const once = [...now.onces].find(([, rev]) => rev === writer)?.[0]
+    const once = [...stored.fold.onces].find(([, rev]) => rev === writer)?.[0]
     return once === undefined ? -1 : (edits.get(once) ?? -1)
   }
   const pending =
@@ -174,7 +176,7 @@ async function played(route: readonly { readonly action: string; readonly from: 
         ? queuedInverse
           ? "inverse"
           : "queued"
-        : now.onces.has(pendingOnce)
+        : stored.fold.onces.has(pendingOnce)
           ? "landed"
           : mine.notices().some((notice) => notice.once === pendingOnce && notice.refused === "missing")
             ? "refused"
