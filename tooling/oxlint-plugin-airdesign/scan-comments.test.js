@@ -1,3 +1,4 @@
+import { parseSync } from "oxc-parser"
 import { lintSource } from "./harness.js"
 import { scanSource } from "./scan-comments.js"
 
@@ -14,6 +15,20 @@ const assertHit = (name, hits, line, message) => {
 const assertClean = (name, hits) => {
   if (hits.length !== 0) throw new Error(`${name}\n${hits.join("\n")}`)
 }
+
+let parses = 0
+const counted = (...args) => {
+  parses += 1
+  return parseSync(...args)
+}
+assertClean("a script with no directive", await scanSource("plain.ts", "export const saved = 1\n", counted))
+assertHit(
+  "a directive is still found",
+  await scanSource("marked.ts", "// eslint-disable-next-line\nexport const saved = 1\n", counted),
+  1,
+  suppression,
+)
+if (parses !== 1) throw new Error(`two scripts, one with a directive, took ${String(parses)} parses, not 1`)
 
 const fileDisable = "/* oxlint-disable airdesign/no-comments */\nexport const saved = 1\n"
 const fileHits = await scanSource("oxlint-file.ts", fileDisable)

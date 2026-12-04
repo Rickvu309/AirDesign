@@ -9,12 +9,18 @@ const git = (root, args, env = process.env) =>
 const stampFolder = (root) =>
   path.join(path.resolve(root, git(root, ["rev-parse", "--git-common-dir"])), "airdesign-checked")
 
+export const seedIndex = (root, index, env) => {
+  const own = path.resolve(root, git(root, ["rev-parse", "--git-path", "index"]))
+  if (fs.existsSync(own)) fs.copyFileSync(own, index)
+  else git(root, ["read-tree", "HEAD"], env)
+}
+
 export const workingTree = (root) => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "checked-index-"))
   try {
     const index = path.join(folder, "index")
     const env = { ...process.env, GIT_INDEX_FILE: index }
-    git(root, ["read-tree", "HEAD"], env)
+    seedIndex(root, index, env)
     git(root, ["add", "-A"], env)
     return git(root, ["write-tree"], env)
   } finally {

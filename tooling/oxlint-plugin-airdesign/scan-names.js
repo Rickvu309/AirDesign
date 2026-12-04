@@ -13,10 +13,17 @@ const banned = Object.entries(glossary.words)
     pattern: new RegExp(`(?<![a-z0-9])${word.split(" ").join("[\\s_-]*")}s?(?![a-z0-9])`, "gu"),
   }))
 
-const bannedIn = (text) => {
-  let rest = text.replace(/([a-z0-9])([A-Z])/gu, "$1 $2").toLowerCase()
+const spaced = (text) => text.replace(/([a-z0-9])([A-Z])/gu, "$1 $2").toLowerCase()
+
+export const wordsIn = (source) => {
+  const text = spaced(source)
+  return banned.filter((entry) => text.search(entry.pattern) !== -1)
+}
+
+const bannedIn = (text, entries = banned) => {
+  let rest = spaced(text)
   const found = []
-  for (const entry of banned) {
+  for (const entry of entries) {
     rest = rest.replace(entry.pattern, (match) => {
       found.push(entry)
       return " ".repeat(match.length)
@@ -40,10 +47,14 @@ export const glossaryFindings = (allowed = glossary.allowed) =>
 
 export const wordFindings = (relative, source) => {
   if (relative === glossaryFile) return []
+  const entries = wordsIn(source)
+  if (entries.length === 0) return []
   const allowed = new Set(glossary.allowed.filter((one) => one.file === relative).map((one) => one.text))
   return source
     .split("\n")
     .flatMap((line, index) =>
-      allowed.has(line.trim()) ? [] : bannedIn(line).map((entry) => `${relative}:${index + 1}: ${said(entry)}`),
+      allowed.has(line.trim())
+        ? []
+        : bannedIn(line, entries).map((entry) => `${relative}:${index + 1}: ${said(entry)}`),
     )
 }

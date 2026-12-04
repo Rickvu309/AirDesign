@@ -13,9 +13,9 @@ export const scannedExtensions = new Set([...scripts, ".css", ".yml", ".yaml", "
 const lineAt = (source, offset) => source.slice(0, offset).split("\n").length
 const hit = (filename, line, message) => `${filename}:${line}: ${message}`
 
-const codeHits = (filename, source, base, outer, suppressOnly) => {
-  const parsed =
-    outer === source && base === 0 ? parseSync(filename, source) : parseSync("slice.ts", source, { lang: "ts" })
+const codeHits = (filename, source, base, outer, suppressOnly, parse = parseSync) => {
+  if (suppressOnly && !suppression.test(source)) return []
+  const parsed = outer === source && base === 0 ? parse(filename, source) : parse("slice.ts", source, { lang: "ts" })
   const hits = []
   for (const comment of parsed.comments) {
     const directive = suppression.test(comment.value)
@@ -72,9 +72,9 @@ const astroHits = async (filename, source) => {
   return hits
 }
 
-export const scanSource = async (filename, source) => {
+export const scanSource = async (filename, source, parse = parseSync) => {
   const extension = path.extname(filename).toLowerCase()
-  if (scripts.has(extension)) return codeHits(filename, source, 0, source, true)
+  if (scripts.has(extension)) return codeHits(filename, source, 0, source, true, parse)
   if (extension === ".css") return cssHits(filename, source, 1)
   if (extension === ".yml" || extension === ".yaml") return yamlHits(filename, source)
   if (extension === ".astro") return astroHits(filename, source)

@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process"
+import { spawn } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -12,18 +12,21 @@ const lintPaths = ["apps", "packages", "scripts", "tests", "tooling", "playwrigh
 const wordPaths = ["AGENTS.md", "CHECKS.md", "COMMANDS.md", ".github", "specs", "metrics.json", "package.json"]
 const skipDirectories = new Set(["node_modules", "dist"])
 
-const oxlint = spawnSync(
-  "pnpm",
-  ["exec", "oxlint", "--config", "tooling/oxlint-plugin-airdesign/oxlintrc.json", ...lintPaths],
-  { cwd: root, encoding: "utf8", env: process.env },
-)
+const pnpm = (args) =>
+  new Promise((resolve) => {
+    const child = spawn("pnpm", args, { cwd: root, env: process.env })
+    let stdout = ""
+    let stderr = ""
+    child.stdout.on("data", (chunk) => (stdout += chunk))
+    child.stderr.on("data", (chunk) => (stderr += chunk))
+    child.on("error", (error) => resolve({ status: 1, stdout, stderr: `${stderr}${error.message}\n` }))
+    child.on("close", (status) => resolve({ status: status ?? 1, stdout, stderr }))
+  })
 
-if (oxlint.stdout) process.stdout.write(oxlint.stdout)
-if (oxlint.stderr) process.stderr.write(oxlint.stderr)
-if (oxlint.error) {
-  console.error(oxlint.error.message)
-  process.exit(1)
-}
+const passes = [
+  ...(fs.existsSync(path.join(root, "pnpm-workspace.yaml")) ? [pnpm(["-r", "--if-present", "run", "lint"])] : []),
+  pnpm(["exec", "oxlint", "--config", "tooling/oxlint-plugin-airdesign/oxlintrc.json", ...lintPaths]),
+]
 
 const hits = glossaryFindings()
 const warnings = []
@@ -46,7 +49,13 @@ for (const relative of worktreeFiles(root, [...lintPaths, ...wordPaths])) {
   }
 }
 
+const linted = await Promise.all(passes)
+for (const pass of linted) {
+  process.stdout.write(pass.stdout)
+  process.stderr.write(pass.stderr)
+}
 for (const item of warnings) console.error(`warning ${item}`)
 for (const item of hits) console.error(item)
-if ((oxlint.status ?? 1) !== 0) process.exit(oxlint.status ?? 1)
+const failed = linted.find((pass) => pass.status !== 0)
+if (failed) process.exit(failed.status)
 if (hits.length > 0) process.exit(1)

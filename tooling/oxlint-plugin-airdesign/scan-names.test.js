@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { nameFindings } from "./scan-names.js"
-import { glossary, glossaryFindings, wordFindings } from "./scan-names.js"
+import { glossary, glossaryFindings, wordFindings, wordsIn } from "./scan-names.js"
 
 const expectHits = (relative, count) => {
   const hits = nameFindings(relative)
@@ -60,6 +60,12 @@ expectWords("tooling/oxlint-plugin-airdesign/glossary.json", `"${oldMetric}": "m
 const pastPath = expectHits(`scripts/${oldMetric}s.mjs`, 1)
 if (pastPath[0] !== `scripts/${oldMetric}s.mjs: Write "metric" instead of "${oldMetric}".`) throw new Error(pastPath[0])
 expectHits(`.github/workflows/owner-${oldCi}.yml`, 1)
+
+const clean = Array.from({ length: 200 }, (_, line) => `const value${line} = ${line}`).join("\n")
+if (wordsIn(clean).length !== 0) throw new Error("a file with no old word still checks words line by line")
+const seeded = `${clean}\nconst ${oldMetric} = 1\n`
+if (wordsIn(seeded).length !== 1) throw new Error("only the old word the file holds is checked line by line")
+expectWords("scripts/seeded.mjs", seeded, [instead("scripts/seeded.mjs", 201, "metric", oldMetric)])
 
 const sameHits = (name, hits, said) => {
   if (hits.join("\n") !== said.join("\n")) throw new Error(`${name} gave\n${hits.join("\n")}`)

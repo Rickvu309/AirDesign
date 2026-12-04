@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { isChecked, knowsMain, stampChecked, uncheckedPushes, workingTree } from "./checked.mjs"
+import { isChecked, knowsMain, seedIndex, stampChecked, uncheckedPushes, workingTree } from "./checked.mjs"
 import { runGate } from "./gate.mjs"
 import { installHooks } from "./install-hooks.mjs"
 
@@ -55,6 +55,22 @@ same(
   1,
 )
 same("a deleted branch is not checked", uncheckedPushes(root, `(delete) ${zero} refs/heads/old ${head()}\n`), [])
+
+const toHash = () => {
+  const index = path.join(folder, "seed-index")
+  const env = { ...process.env, GIT_INDEX_FILE: index }
+  seedIndex(root, index, env)
+  const dirty = execFileSync("git", ["diff-files", "--name-only"], { cwd: root, encoding: "utf8", env }).trim()
+  fs.rmSync(index)
+  return dirty === "" ? [] : dirty.split("\n")
+}
+for (let file = 0; file < 50; file += 1) fs.writeFileSync(path.join(root, `kept-${file}.txt`), String(file))
+git(root, "add", "-A")
+git(root, "commit", "-q", "-m", "kept")
+workingTree(root)
+fs.writeFileSync(path.join(root, "kept-7.txt"), "changed")
+same("a second tree read hashes only the changed file, not all 52", toHash(), ["kept-7.txt"])
+git(root, "commit", "-q", "-am", "kept changed")
 
 fs.writeFileSync(path.join(root, "a.txt"), "two")
 fs.writeFileSync(path.join(root, "new.txt"), "new")
