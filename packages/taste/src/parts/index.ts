@@ -42,7 +42,6 @@ import { directNameWidth, legend, legendNames, seriesKeyEntryWidth } from "./leg
 import { line } from "./line.js"
 import { listItem } from "./list-item.js"
 import { logo } from "./logo.js"
-import { logoTile } from "./logo-tile.js"
 import { mapPin } from "./map-pin.js"
 import { markerNumber } from "./marker-number.js"
 import { milestone } from "./milestone.js"
@@ -126,7 +125,6 @@ export const parts: readonly Part[] = [
   line,
   listItem,
   logo,
-  logoTile,
   mapPin,
   markerNumber,
   milestone,

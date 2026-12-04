@@ -56,11 +56,16 @@ function rowsOf(kit: Kit, marks: readonly Mark[], keys: readonly string[], most:
       sizing: { w: "hug", h: "hug" },
       layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-center" },
     },
-    children: marks
-      .slice(row * perRow, (row + 1) * perRow)
-      .map(({ company, picture, ratio }, at): Child =>
-        kit.part("logo-tile", { name: `Logo: ${keys[row * perRow + at]!}`, company, picture, ratio, size: "large" }),
-      ),
+    children: marks.slice(row * perRow, (row + 1) * perRow).map(({ company, picture, ratio }, at): Child =>
+      kit.part("logo", {
+        name: `Logo: ${keys[row * perRow + at]!}`,
+        company,
+        picture,
+        ratio,
+        size: "large",
+        padding: "regular",
+      }),
+    ),
   }))
 }
 

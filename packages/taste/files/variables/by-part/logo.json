@@ -7,5 +7,8 @@
   "part.logo.plate.inkMuted": "{color.text.muted}",
   "part.logo.plate.fill": "{color.surface.default}",
   "part.logo.plate.radius": "{radius.card}",
-  "part.logo.plate.inset": "{space.100}"
+  "part.logo.plate.inset": "{space.100}",
+  "part.logo.padding.x": "{space.200}",
+  "part.logo.padding.y": "{space.250}",
+  "part.logo.padding.tight": "{space.100}"
 }
