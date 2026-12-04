@@ -97,7 +97,7 @@ export function SlideSidebar({
 }: {
   title: string
   strip: SlideStrip
-  onMakeTemplate?: () => void
+  onMakeTemplate?: (() => void) | undefined
   onTrash?: () => void
   onRename?: (name: string) => void
   save?: SaveStatus | null
