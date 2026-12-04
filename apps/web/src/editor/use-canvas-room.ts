@@ -2,6 +2,15 @@ import { flushSync } from "react-dom"
 import { useLayoutEffect, useState } from "react"
 import { canvasRoom, fitWidth, notesWidth as widthOfNotes, slideTop, type SlideSize } from "@/editing/canvas-zoom"
 
+type Measured = {
+  readonly room: SlideSize | null
+  readonly width: number
+  readonly height: number
+  readonly overlay: number
+}
+
+const unmeasured: Measured = { room: null, width: 0, height: 0, overlay: 0 }
+
 export function useCanvasRoom(): {
   readonly room: SlideSize | null
   readonly width: number
@@ -12,10 +21,7 @@ export function useCanvasRoom(): {
 } {
   const [canvas, setCanvas] = useState<HTMLElement | null>(null)
   const [overlay, setOverlay] = useState<HTMLElement | null>(null)
-  const [canvasWidth, setCanvasWidth] = useState(0)
-  const [height, setHeight] = useState(0)
-  const [overlayHeight, setOverlayHeight] = useState(0)
-  const [room, setRoom] = useState<SlideSize | null>(null)
+  const [measured, setMeasured] = useState<Measured>(unmeasured)
   useLayoutEffect(() => {
     if (canvas === null) return
     const measure = () => {
@@ -37,10 +43,15 @@ export function useCanvasRoom(): {
         return
       }
       if (wrapper) wrapper.style.transform = ""
-      setCanvasWidth(canvas.clientWidth)
-      setHeight(canvas.clientHeight)
-      setOverlayHeight(bottom)
-      setRoom((last) => (last?.width === next.width && last.height === next.height ? last : next))
+      const shown = { width: canvas.clientWidth, height: canvas.clientHeight, overlay: bottom }
+      setMeasured((last) =>
+        last.room !== null &&
+        last.width === shown.width &&
+        last.height === shown.height &&
+        last.overlay === shown.overlay
+          ? last
+          : { ...shown, room: last.room?.width === next.width && last.room.height === next.height ? last.room : next },
+      )
     }
     const rest = () => flushSync(measure)
     canvas.addEventListener("notes-rest", rest)
@@ -53,5 +64,5 @@ export function useCanvasRoom(): {
       canvas.removeEventListener("notes-rest", rest)
     }
   }, [canvas, overlay])
-  return { room, width: canvasWidth, height, overlay: overlayHeight, onCanvas: setCanvas, onOverlay: setOverlay }
+  return { ...measured, onCanvas: setCanvas, onOverlay: setOverlay }
 }

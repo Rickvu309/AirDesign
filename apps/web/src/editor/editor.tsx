@@ -1,5 +1,4 @@
 import * as doom from "@airdesign/doom"
-import { flushMedia } from "@airdesign/live"
 import { useDoomMeasure } from "@airdesign/render"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
 import { peekFirstRequest } from "@/lib/first-request"
@@ -46,6 +45,9 @@ import { useCurrentSlide } from "./use-current-slide"
 import { useAssetUrls } from "@/editing/use-asset-urls"
 import { useSlideStepKeys } from "./use-slide-step-keys"
 import { useAgentSlide } from "./use-agent-slide"
+import { useLatestCallback } from "./use-latest-callback"
+import { useSlideIds } from "./use-slide-ids"
+import { useMediaFlush } from "./use-media-flush"
 import { useGridHistoryKeys } from "./use-grid-history-keys"
 import { addAfterKey, useSlideStrip } from "./use-slide-strip"
 import type { Tool } from "./use-canvas-pointer"
@@ -75,7 +77,7 @@ function Editing({
   const { viewOnly, viewer } = useViewOnly(client, start.viewOnly)
   const saved = useSaveShown(client, start.save)
   const editingRuns = useEditingNow(view, Date.now, client.caught)
-  const slides = useMemo(() => doom.slidesOf(view).map((each) => each.id), [view])
+  const slides = useSlideIds(view)
   const [slide, showSlide] = useCurrentSlide(slides)
   const measure = useDoomMeasure(view)
   useLayoutEffect(() => {
@@ -189,6 +191,11 @@ function Editing({
     aira.pickSlide(id)
   }
   useSlideStepKeys({ slides, current: slide, paused: grid || selection.ids.length > 0, onCurrent: chooseTarget })
+  const onAiraSlide = useLatestCallback((next: doom.NodeId) => {
+    choose(next)
+    if (grid) closeGrid()
+  })
+  const onLinkWords = useCallback((link: string | null) => commands.current.linkWords(link), [])
   const title = deckName(view)
   const finishAiraAway = useAiraTabTitle(title)
   const exporting = useExport(
@@ -204,12 +211,7 @@ function Editing({
   )
   usePrintKeyHeld()
   const mode = useTemplateMode(id, start)
-  useEffect(() => {
-    void flushMedia(id)
-    const again = () => void flushMedia(id)
-    window.addEventListener("online", again)
-    return () => window.removeEventListener("online", again)
-  }, [id])
+  useMediaFlush(id)
   const rebuild = useRebuildNotice(client)
   const notice = noticeShown(saved.notice, exporting.failed) ?? rebuild.notice
   const tryAgain = (failed: ThinNotice) => {
@@ -446,10 +448,7 @@ function Editing({
                 hasSlides={aira.hasSlides}
                 assetUrl={assets.assetUrl}
                 slides={slides}
-                onSlide={(next) => {
-                  choose(next)
-                  if (grid) closeGrid()
-                }}
+                onSlide={onAiraSlide}
                 onWorking={setAiraWorking}
                 onFinishedAway={finishAiraAway}
                 {...(start.aira === undefined ? {} : { start: start.aira })}
@@ -466,7 +465,7 @@ function Editing({
                 onSelection={setSelection}
                 words={words}
                 onCrop={setCropping}
-                onLinkWords={(link) => commands.current.linkWords(link)}
+                onLinkWords={onLinkWords}
               />
             ) : null}
           </ResizablePanel>

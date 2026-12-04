@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { tabTitleOf } from "@/copy/product-copy"
 import { airaCopy } from "@/copy/aira-copy"
 
@@ -20,5 +20,5 @@ export function useAiraTabTitle(title: string): () => void {
     document.addEventListener("visibilitychange", seen)
     return () => document.removeEventListener("visibilitychange", seen)
   }, [])
-  return () => setAiraFinishedAway(true)
+  return useCallback(() => setAiraFinishedAway(true), [])
 }

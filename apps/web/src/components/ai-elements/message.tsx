@@ -1,4 +1,4 @@
-import { useId, useMemo, type HTMLAttributes } from "react"
+import { memo, useId, useMemo, type HTMLAttributes } from "react"
 import Markdown, { type Components } from "react-markdown"
 import remarkBreaks from "remark-breaks"
 import remarkGfm from "remark-gfm"
@@ -99,7 +99,7 @@ function inkWords({ nib }: { readonly nib: boolean }) {
 const opensAway = { target: "_blank", rel: "noopener noreferrer" }
 const footnoteLabel = "footnote-label"
 
-export function MessageResponse({
+export const MessageResponse = memo(function MessageResponse({
   children,
   inking = false,
   nib = false,
@@ -153,4 +153,4 @@ export function MessageResponse({
       </Markdown>
     </div>
   )
-}
+})

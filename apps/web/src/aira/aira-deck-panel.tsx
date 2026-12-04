@@ -1,13 +1,14 @@
 import * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
 import { pendingDoomFonts } from "@airdesign/render"
-import { useMemo, type ComponentType } from "react"
+import { memo, useMemo, type ComponentType } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel, type AiraStart } from "@/aira/aira-panel"
+import type { RunSlides } from "@/aira/aira-run-views"
 import type { WelcomePlace } from "@/aira/aira-welcome"
 import { captureReviewSlides } from "@/editing/slide-capture"
 import { undoAgentRun } from "./agent-undo"
-import { slidesChangedByRuns, viewAtRev } from "./changed-slides"
+import { slideIdsChangedByRuns, slidesChangedByRuns, viewAtRev } from "./changed-slides"
 
 export type SlidePicture = ComponentType<{
   readonly view: doom.Doom
@@ -16,7 +17,7 @@ export type SlidePicture = ComponentType<{
   readonly assetUrl: (asset: string) => string | undefined
 }>
 
-export function AiraDeckPanel({
+export const AiraDeckPanel = memo(function AiraDeckPanel({
   deck,
   view,
   assetUrl,
@@ -44,7 +45,36 @@ export function AiraDeckPanel({
   readonly onSlide?: (slide: doom.NodeId) => void
 }) {
   const undo = useMemo(() => undoAgentRun(deck), [deck])
-  const byId = new Map(slides.map((slide, at) => [String(slide), { slide, number: at + 1 }]))
+  const runSlides = useMemo((): RunSlides => {
+    const byId = new Map(slides.map((slide, at) => [String(slide), { slide, number: at + 1 }]))
+    return {
+      numberOf: (slide) => byId.get(slide)?.number,
+      lineEnd: (node) => {
+        const id = doom.readNodeId(node)
+        if (id === undefined) return {}
+        const slide = byId.get(doom.slideOf(view, id) ?? "")?.number
+        const text = doom.propOf(view.nodes.get(id), "text")
+        if (text === undefined) return slide === undefined ? {} : { slide }
+        const { theme } = doom.deckOf(view)
+        const span = text.spans.at(-1)
+        const { family, weight } = doom.paintedFace(
+          span?.font ?? doom.textFont(text, theme),
+          theme.textStyles[text.style].weight,
+          span?.bold,
+        )
+        return { ...(slide === undefined ? {} : { slide }), text: text.chars, face: { family, weight } }
+      },
+      paint: (id, width) => {
+        const slide = byId.get(id)?.slide
+        return slide === undefined ? null : <Slide view={view} slide={slide} width={width} assetUrl={assetUrl} />
+      },
+      select: (id) => {
+        const slide = byId.get(id)?.slide
+        if (slide !== undefined) onSlide?.(slide)
+      },
+      changed: (runs) => slideIdsChangedByRuns(view, runs),
+    }
+  }, [view, slides, Slide, assetUrl, onSlide])
   return (
     <AiraPanel
       key={deck.deck}
@@ -56,33 +86,7 @@ export function AiraDeckPanel({
       pendingFonts={() => pendingDoomFonts(document)}
       captureReview={(options) => captureReviewSlides(deck.server(), assetUrl, options)}
       undoneRun={(run) => view.runs.get(run)?.undone}
-      runSlides={{
-        numberOf: (slide) => byId.get(slide)?.number,
-        lineEnd: (node) => {
-          const id = doom.readNodeId(node)
-          if (id === undefined) return {}
-          const slide = byId.get(doom.slideOf(view, id) ?? "")?.number
-          const text = doom.propOf(view.nodes.get(id), "text")
-          if (text === undefined) return slide === undefined ? {} : { slide }
-          const { theme } = doom.deckOf(view)
-          const span = text.spans.at(-1)
-          const { family, weight } = doom.paintedFace(
-            span?.font ?? doom.textFont(text, theme),
-            theme.textStyles[text.style].weight,
-            span?.bold,
-          )
-          return { ...(slide === undefined ? {} : { slide }), text: text.chars, face: { family, weight } }
-        },
-        paint: (id, width) => {
-          const slide = byId.get(id)?.slide
-          return slide === undefined ? null : <Slide view={view} slide={slide} width={width} assetUrl={assetUrl} />
-        },
-        select: (id) => {
-          const slide = byId.get(id)?.slide
-          if (slide !== undefined) onSlide?.(slide)
-        },
-        changed: (runs) => [...slidesChangedByRuns(view, runs).keys()],
-      }}
+      runSlides={runSlides}
       changedSlides={async (runs, rev, signal) => slidesChangedByRuns(await viewAtRev(deck, rev, signal), runs)}
       {...(welcome === undefined ? {} : { welcome })}
       {...(start === undefined ? {} : { start })}
@@ -90,4 +94,4 @@ export function AiraDeckPanel({
       {...(onFinishedAway === undefined ? {} : { onFinishedAway })}
     />
   )
-}
+})

@@ -21,8 +21,11 @@ import { cropModeWrites, croppedPaint } from "./crop-drag"
 import { usePictureNatural } from "./use-picture-natural"
 import { anchorOffset, type ZoomAnchor } from "./canvas-anchor"
 import { useCanvasPinch } from "./canvas-pinch"
+import { useLatestCallback } from "./use-latest-callback"
+import { useCanvasWheel } from "./use-canvas-wheel"
+import { useSlideIds } from "./use-slide-ids"
 import { useTextAboveKeyboard } from "./keyboard-lift"
-import { scaleOf, scaleToFill, steppedScale, wheelScale, type Size, type Zoom } from "./canvas-view"
+import { scaleOf, scaleToFill, steppedScale, type Size, type Zoom } from "./canvas-view"
 import { kept, type Rect, type Selection } from "./selection"
 import { aroundPlaced, apply, geometryOf, invert, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 import { linkedWords, type LinkedWords } from "./text-edit"
@@ -213,34 +216,10 @@ export function DoomCanvas(props: CanvasProps) {
     pan.moveTo(anchorOffset(element, paper, held, scale, pan.position()))
   }, [scale])
 
-  useEffect(() => {
-    if (viewport === null) return
-    const element = stage.current
-    if (element === null) return
-    const wheel = (event: WheelEvent) => {
-      if (event.ctrlKey || event.metaKey) {
-        event.preventDefault()
-        zoomTo(wheelScale(scale, event.deltaY), event)
-        return
-      }
-      event.preventDefault()
-      const mode = event.deltaMode
-      const horizontal = event.shiftKey && event.deltaX === 0
-      const dx = horizontal ? event.deltaY : event.deltaX
-      const dy = horizontal ? 0 : event.deltaY
-      const line = 40
-      const { x, y } = pan.position()
-      pan.moveTo({
-        x: x - dx * (mode === WheelEvent.DOM_DELTA_PAGE ? viewport.w : mode === WheelEvent.DOM_DELTA_LINE ? line : 1),
-        y: y - dy * (mode === WheelEvent.DOM_DELTA_PAGE ? viewport.h : mode === WheelEvent.DOM_DELTA_LINE ? line : 1),
-      })
-    }
-    element.addEventListener("wheel", wheel, { passive: false })
-    return () => element.removeEventListener("wheel", wheel)
-  })
+  useCanvasWheel({ stage, viewport, scale, pan, zoomTo })
 
   const theme = doom.deckOf(shown).theme
-  const slides = useMemo(() => doom.slidesOf(view).map((each) => each.id), [view])
+  const slides = useSlideIds(view)
 
   function leaveText() {
     const id = text.session?.node
@@ -464,14 +443,19 @@ export function DoomCanvas(props: CanvasProps) {
     onCropEnd: () => onCropping(null),
   })
 
+  const zoomCommand = useLatestCallback((next: Zoom) => zoomTo(next))
+  const zoomSelectionCommand = useLatestCallback(() => onZoomKey("selection"))
+  const linkCommand = useLatestCallback((link: string | null) => text.link(link))
+  const selected = current.ids.length > 0
+  const { onCommands } = props
   useLayoutEffect(() => {
-    props.onCommands({
-      zoomTo: (next) => zoomTo(next),
-      zoomSelection: current.ids.length === 0 ? null : () => onZoomKey("selection"),
-      linkWords: (link) => text.link(link),
+    onCommands({
+      zoomTo: zoomCommand,
+      zoomSelection: selected ? zoomSelectionCommand : null,
+      linkWords: linkCommand,
     })
-    return () => props.onCommands(null)
-  })
+    return () => onCommands(null)
+  }, [onCommands, selected, zoomCommand, zoomSelectionCommand, linkCommand])
 
   return (
     <CanvasStage

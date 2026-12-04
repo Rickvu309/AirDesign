@@ -1,7 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { gestureFor } from "@/lib/gestures"
 import { slideNumber } from "@/lib/slide-numbering"
-import { useRef, type KeyboardEvent } from "react"
+import { useSlideViews } from "@airdesign/render"
+import { useCallback, useMemo, useRef, type KeyboardEvent } from "react"
 import { toast } from "@/components/ui/toast"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
@@ -36,6 +37,14 @@ export function useSlideStrip(props: {
   const layoutPictures = useLayoutPictures(view, current)
   const say = useRef<(text: string) => void>(() => undefined)
   const { size } = doom.deckOf(view)
+  const slideViews = useSlideViews(view, slides)
+  const thumb = useCallback(
+    (slide: doom.NodeId, shown: doom.Doom, width: number) => (
+      <TypedThumb typing={typing} view={shown} slide={slide} width={width} assetUrl={assetUrl} />
+    ),
+    [typing, assetUrl],
+  )
+  const skipped = useMemo(() => slides.map((id) => doom.propOf(view.nodes.get(id), "skipped") === true), [view, slides])
   const index = current === undefined ? 0 : Math.max(0, slides.indexOf(current))
   const mint = () => client.mint()
   const pick = (held: readonly number[]) => held.flatMap((at) => slides[at] ?? [])
@@ -65,12 +74,8 @@ export function useSlideStrip(props: {
     layoutPictures,
     say,
     thumbHeight: Math.round((slideThumbWidth * size.h) / size.w),
-    thumb: (at, width) => {
-      const slide = slides[at]
-      return slide === undefined ? null : (
-        <TypedThumb typing={typing} view={view} slide={slide} width={width} assetUrl={assetUrl} />
-      )
-    },
+    slideViews,
+    thumb,
     onSelect: (at) => {
       const slide = slides[at]
       if (slide !== undefined) onCurrent(slide)
@@ -124,7 +129,7 @@ export function useSlideStrip(props: {
       if (side !== "keep" && first !== undefined) onCurrent(first)
       return true
     },
-    skipped: slides.map((id) => doom.propOf(view.nodes.get(id), "skipped") === true),
+    skipped,
     onSkip: (indices, skipping) => {
       const writes = skipWrites(client.view(), slides, indices, skipping)
       if (writes.length === 0) return

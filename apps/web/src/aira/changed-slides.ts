@@ -3,7 +3,10 @@ import type { DoomView } from "@airdesign/live"
 
 const syncWaitMs = 10_000
 
-export function slidesChangedByRuns(view: doom.Doom, runs: readonly string[]): ReadonlyMap<doom.NodeId, string> {
+function changedSlidesOf(
+  view: doom.Doom,
+  runs: readonly string[],
+): { readonly slides: readonly doom.Node[]; readonly appearanceAt: number } {
   const changed = new Set<doom.NodeId>()
   let appearanceAt = 0
   for (const id of runs) {
@@ -15,6 +18,15 @@ export function slidesChangedByRuns(view: doom.Doom, runs: readonly string[]): R
   const slides = doom
     .slidesOf(view)
     .filter(({ id }) => changed.has(id) || (view.revs.get(id)?.get("type") ?? Infinity) <= appearanceAt)
+  return { slides, appearanceAt }
+}
+
+export function slideIdsChangedByRuns(view: doom.Doom, runs: readonly string[]): readonly doom.NodeId[] {
+  return changedSlidesOf(view, runs).slides.map((slide) => slide.id)
+}
+
+export function slidesChangedByRuns(view: doom.Doom, runs: readonly string[]): ReadonlyMap<doom.NodeId, string> {
+  const { slides, appearanceAt } = changedSlidesOf(view, runs)
   return new Map(slides.map((slide) => [slide.id, slideMark(view, slide, appearanceAt)]))
 }
 
