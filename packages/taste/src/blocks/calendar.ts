@@ -169,7 +169,7 @@ export const calendar = defineBlock({
                 kit.part("label", {
                   name: `${key}: ${event}`,
                   text: `${spans ? "↔ " : ""}${featured ? `**${display}**` : display}${when === "" ? "" : `\n${when}`}`,
-                  emphasis: spans || featured ? "emphasised" : "default",
+                  emphasis: featured ? "emphasised" : "default",
                   size: "caption",
                 }),
               ),

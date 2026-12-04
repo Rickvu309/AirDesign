@@ -120,6 +120,7 @@ export const progressBars = defineBlock({
             kit.part("label", {
               name: `Name: ${key}`,
               text: each.goal,
+              size: "body2",
               align: "right",
               emphasis: faded ? "muted" : "default",
             }),

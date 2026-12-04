@@ -147,7 +147,7 @@ export const gapAnalysis = defineBlock({
                 : gap === 0
                   ? `Met · ${printed(0)}`
                   : `${ahead ? "Ahead" : "Shortfall"} · ${printed(Math.abs(gap))}`,
-            emphasis: gap === null ? "muted" : "emphasised",
+            emphasis: gap === null ? "muted" : "default",
             side: gap !== null && gap < 0 ? "left" : "right",
             size: "caption",
             fit: "hug",

@@ -127,6 +127,7 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
           kit.part("label", {
             name: "Letters",
             text: `**${letters.join("/")}**`,
+            size: "body2",
             align: "center",
             emphasis: letters.includes("A") ? "emphasised" : "default",
           }),
