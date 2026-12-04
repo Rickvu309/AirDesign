@@ -63,15 +63,6 @@ export function icon(fallback: string): Property<string> {
   }
 }
 
-export function iconOrNone(fallback: string): Property<string> {
-  const named = icon(fallback)
-  return {
-    type: "a Lucide icon name, such as users or trending-up, or empty for none",
-    default: fallback,
-    accepts: (value): value is string => value === "" || named.accepts(value),
-  }
-}
-
 export function address(): Property<string> {
   return {
     type: `an https address of at most ${String(limits.address)} bytes, or empty for none`,

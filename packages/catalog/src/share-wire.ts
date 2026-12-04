@@ -13,7 +13,6 @@ export const inviteMails = ["sent", "held"] as const
 export const templateScopes = ["mine", "shared", "community"] as const
 export const templateLimits = { name: 100, description: 500, tags: 8, tag: 24, page: 60, people: 100 } as const
 
-export type DeckRole = "owner" | (typeof deckRoles)[number]
 export type TemplateVisibility = (typeof templateVisibilities)[number]
 export type TemplateScope = (typeof templateScopes)[number]
 
@@ -167,11 +166,7 @@ const creatorProfile = z.object({
   templates: z.array(templateSummary),
 })
 
-export type DeckPeople = z.infer<typeof deckPeople>
-export type SharedDecks = z.infer<typeof sharedDecks>
 export type TemplateSummary = z.infer<typeof templateSummary>
-export type TemplatePeople = z.infer<typeof templatePeople>
-export type CreatorProfile = z.infer<typeof creatorProfile>
 
 export const shareRoutes = {
   people: { path: "/decks/share/people", read: readDeck, result: decodeAnswer(deckPeople) },

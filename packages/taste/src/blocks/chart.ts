@@ -138,53 +138,6 @@ export function lit(block: string, rows: readonly Row[], focus: string) {
   }
 }
 
-const swatchBox = {
-  x: 0,
-  y: 0,
-  w: "{sizing.marker.small}",
-  h: "{sizing.marker.small}",
-  rotation: 0,
-  flipH: false,
-  flipV: false,
-} as const
-
-export type KeyEntry = {
-  readonly key: string
-  readonly words: string
-  readonly name: string
-  readonly swatch: Readonly<Record<string, unknown>>
-  readonly mark?: "segment" | "heat-cell" | "bar"
-}
-
-export function swatchKey(entries: readonly KeyEntry[], kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "row",
-        gap: "{gap.group}",
-        padding: { t: 0, r: 0, b: 0, l: 0 },
-        align: "center-left",
-        wrap: true,
-      },
-    },
-    children: entries.map(({ key, words, name, swatch, mark = "segment" }) => ({
-      type: "frame",
-      name: `Key: ${key}`,
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        layout: { mode: "row", gap: "{space.100}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
-      },
-      children: [
-        kit.part(mark, { ...swatch, name: `Swatch: ${key}` }, { box: swatchBox, sizing: { w: "fixed", h: "fixed" } }),
-        kit.part("label", { name, text: words, size: "caption" }, { sizing: { w: "hug", h: "hug" } }),
-      ],
-    })),
-  }
-}
-
 export function chartHeader(header: { readonly title: string; readonly subtitle: string }, kit: Kit): LayoutFrame {
   return {
     type: "frame",
