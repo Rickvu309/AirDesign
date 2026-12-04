@@ -93,10 +93,7 @@ export function SlideSidebar({
   strip,
   onRename,
   onMakeTemplate,
-  onTrash,
   save = null,
-  layers = null,
-  onSlideSelection,
   arrived = false,
   arrival,
   onGrid,
@@ -104,11 +101,8 @@ export function SlideSidebar({
   title: string
   strip: SlideStrip
   onMakeTemplate?: (() => void) | undefined
-  onTrash?: () => void
   onRename?: (name: string) => void
   save?: SaveStatus | null
-  layers?: ReactNode
-  onSlideSelection?: (count: number) => void
   arrived?: boolean
   arrival?: StripArrival
   onGrid?: () => void
@@ -122,10 +116,8 @@ export function SlideSidebar({
         {...(onGrid === undefined ? {} : { onGrid })}
         {...(onRename === undefined ? {} : { onRename })}
         {...(onMakeTemplate === undefined ? {} : { onMakeTemplate })}
-        {...(onTrash === undefined ? {} : { onTrash })}
       />
-      <DeckStrip strip={strip} onSlideSelection={onSlideSelection} arrived={arrived} arrival={arrival} />
-      {layers}
+      <DeckStrip strip={strip} arrived={arrived} arrival={arrival} />
     </aside>
   )
 }
@@ -164,12 +156,10 @@ function onListKey(event: KeyboardEvent<HTMLDivElement>, strip: SlideStrip, drop
 
 function DeckStrip({
   strip,
-  onSlideSelection,
   arrived,
   arrival,
 }: {
   strip: SlideStrip
-  onSlideSelection: ((count: number) => void) | undefined
   arrived: boolean
   arrival: StripArrival | undefined
 }) {
@@ -206,7 +196,6 @@ function DeckStrip({
     following,
     list,
     announce,
-    onSlideSelection,
   })
   const { onPointerDown, onClickCapture } = useSlideListDrag(
     list,

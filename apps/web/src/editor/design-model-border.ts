@@ -5,7 +5,7 @@ import type { PanelKind } from "@/design/panel-order"
 import { arrange } from "@/design/panel-arrangement"
 import { choiceDesc } from "@/design/control-desc"
 import { doomControl } from "./design-controls"
-import { shownStroke } from "./design-paint-values"
+import { shownStroke } from "./design-values"
 import type { ModelInput } from "./design-model"
 import { lineArrowheads, propOf } from "@airdesign/doom"
 

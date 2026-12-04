@@ -14,5 +14,5 @@ export function panelTitle({ kind, nodes, sections, frame }: PanelModel): string
   }
   if (kind === "text" || kind === "picture" || kind === "icon") return designCopy.titles[kind]
   if (kind === "many") return designCopy.selected(nodes.length)
-  return kind === null ? designCopy.panels.kept : designCopy.panels[kind]
+  return designCopy.panels[kind]
 }

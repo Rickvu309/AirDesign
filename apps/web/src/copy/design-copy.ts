@@ -20,7 +20,6 @@ export const designCopy = {
     connector: "Line",
     group: "Group",
     frame: frameCopy.frame,
-    kept: "Layer",
   },
   selected: (count: number) => `${String(count)} selected`,
   selectMatching: "Select matching layers",

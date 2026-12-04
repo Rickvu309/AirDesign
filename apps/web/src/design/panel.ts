@@ -92,9 +92,9 @@ export type PanelSection = {
 export type PanelModel = {
   readonly node: NodeId
   readonly nodes: readonly NodeId[]
-  readonly kind: PanelKind | null
+  readonly kind: PanelKind
   readonly frame?: "auto" | "free"
-  readonly selectionKinds?: readonly (PanelKind | null)[]
+  readonly selectionKinds?: readonly PanelKind[]
   readonly sections: readonly PanelSection[]
 }
 

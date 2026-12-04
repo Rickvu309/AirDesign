@@ -247,14 +247,11 @@ export function ElementDesign({
     .find((section) => section.trait === "fills")
     ?.strips.flat()
     .find((control) => control.kind === "union")
-  const sections =
-    kind === null
-      ? model.sections
-      : panelSections(kind, model.selectionKinds).flatMap<PanelSection | "selectionColors">((section) => {
-          if (section === "selectionColors") return selectionColors === null ? [] : [section]
-          const modelSection = model.sections.find(({ trait }) => trait === section)
-          return modelSection === undefined ? [] : [modelSection]
-        })
+  const sections = panelSections(kind, model.selectionKinds).flatMap<PanelSection | "selectionColors">((section) => {
+    if (section === "selectionColors") return selectionColors === null ? [] : [section]
+    const modelSection = model.sections.find(({ trait }) => trait === section)
+    return modelSection === undefined ? [] : [modelSection]
+  })
   const last = sections.length - 1
   const title =
     layerName !== undefined && onLayerName !== undefined ? (
@@ -329,7 +326,7 @@ export function ElementDesign({
               ) : null
             }
             fold={
-              kind === null || openChrome.includes(section.trait)
+              openChrome.includes(section.trait)
                 ? null
                 : {
                     open: foldOpen(folds, kind, section.trait),

@@ -9,7 +9,7 @@ import type { GridMoveSide } from "@/editor/grid-move"
 import { pickedSlides, type GridPick } from "@/editor/grid-selection"
 import type { SlideMenuAnchor, SlideMenuSet } from "@/editor/slide-menu"
 import { setMoveAt, slideSetAction } from "@/editor/slide-set-actions"
-import type { SlideStrip } from "@/editor/slide-sidebar"
+import type { EditorStrip } from "@/editor/use-slide-strip"
 
 export type GridMenu = { readonly index: number; readonly anchor: SlideMenuAnchor; readonly pointer: boolean }
 
@@ -49,7 +49,7 @@ export function useGridSlideActions({
   onOpen,
   onAdding,
 }: {
-  readonly strip: SlideStrip
+  readonly strip: EditorStrip
   readonly layout: GridLayout
   readonly groups: readonly GridRange[]
   readonly picked: GridPick
@@ -103,7 +103,7 @@ export function useGridSlideActions({
 
   function moveSlides(moved: readonly number[], at: number, side: GridMoveSide) {
     const first = gridDrop(groups, moved, at, side)
-    if (first === null || strip.onMoveGroups === undefined) return
+    if (first === null) return
     const keep = side === "keep"
     const head = ids[moved[0] ?? -1]
     const movedIds = moved.flatMap((index) => ids[index] ?? [])
@@ -117,7 +117,7 @@ export function useGridSlideActions({
   }
 
   function add(index: number, side: "same" | "new") {
-    if (strip.onAdd === undefined || count >= limits.slides) return
+    if (count >= limits.slides) return
     follow.current = "current"
     dispatch({ kind: "pick", pick: null })
     onAdding()
@@ -150,8 +150,8 @@ export function useGridSlideActions({
     }
     follow.current = "current"
     dispatch({ kind: "pick", pick: null })
-    if (command === "clone") strip.onClone?.(index)
-    else strip.onRemove?.(index)
+    if (command === "clone") strip.onClone(index)
+    else strip.onRemove(index)
   }
 
   const menuHeld = menu === null ? [] : held.includes(menu.index) ? held : [menu.index]
@@ -161,7 +161,7 @@ export function useGridSlideActions({
       ? undefined
       : {
           size: menuHeld.length,
-          skipped: menuHeld.every((index) => strip.skipped?.[index] === true),
+          skipped: menuHeld.every((index) => strip.skipped[index] === true),
           allowed: (change) => {
             if (change === "up" || change === "down") return setMoveAt(menuHeld, count, change) !== null
             return change === "remove" ? menuHeld.length < count : menuHeld.length + count <= limits.slides

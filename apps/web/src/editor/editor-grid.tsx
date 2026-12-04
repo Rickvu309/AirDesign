@@ -44,7 +44,8 @@ import { pickAll, pickRange, pickToggle, prunedPick, toggledCurrent } from "@/ed
 import { GridSheet } from "@/editor/grid-sheet"
 import { gridGripsShown, gridPaintMargin, gridShown, type GridView } from "@/editing/grid-camera"
 import { GridSlideMenu } from "@/editor/grid-slide-menu"
-import { useSlideSay, type SlideStrip } from "@/editor/slide-sidebar"
+import { useSlideSay } from "@/editor/slide-sidebar"
+import type { EditorStrip } from "@/editor/use-slide-strip"
 import { useGridCamera } from "@/editor/use-grid-camera"
 import { useGridCarry } from "@/editor/use-grid-carry"
 import { useGridDrag } from "@/editor/use-grid-drag"
@@ -103,7 +104,7 @@ export function EditorGrid({
 }: {
   readonly deck: string
   readonly view: doom.Doom
-  readonly strip: SlideStrip
+  readonly strip: EditorStrip
   readonly onOpen: (index: number) => void
   readonly hand: boolean
   readonly onHand: (hand: boolean) => void
@@ -418,7 +419,7 @@ export function EditorGrid({
   })
   const lifting = preview !== null || carried !== null
   const gripBlocked = hand || camera.space || lifting || marquee.box !== null
-  const grips = strip.onMoveGroups !== undefined && gridGripsShown(size.h, scale)
+  const grips = gridGripsShown(size.h, scale)
 
   const grouped = useGroupHover({ host: camera.handlers.ref, bands, scale, world: camera.world, blocked: gripBlocked })
   const hover = grouped.hover
@@ -428,7 +429,6 @@ export function EditorGrid({
   const reachable = stop < count ? stop : current
   const menu = actions.menu
   const addBlocked =
-    strip.onAdd === undefined ||
     actions.full ||
     camera.space ||
     hand ||

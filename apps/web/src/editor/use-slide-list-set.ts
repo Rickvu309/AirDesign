@@ -23,12 +23,10 @@ export function useSlideListSet(
     following,
     list,
     announce,
-    onSlideSelection,
   }: {
     following: RefObject<boolean>
     list: RefObject<HTMLElement | null>
     announce: (text: string) => void
-    onSlideSelection: ((count: number) => void) | undefined
   },
 ) {
   const [picked, setPicked] = useState<GridPick>(null)
@@ -38,10 +36,8 @@ export function useSlideListSet(
   const heldKey = held.join(",")
   const onSelection = strip.onSelection
   useLayoutEffect(() => {
-    const slides = heldKey.split(",").map(Number)
-    onSelection?.(slides)
-    onSlideSelection?.(slides.length)
-  }, [onSelection, onSlideSelection, heldKey])
+    onSelection?.(heldKey.split(",").map(Number))
+  }, [onSelection, heldKey])
   const step = useRef<SetStep | null>(null)
   useLayoutEffect(() => {
     if (step.current === null) return

@@ -204,7 +204,7 @@ function Editing({
       view,
       slides,
       current: strip.current,
-      skipped: strip.skipped ?? [],
+      skipped: strip.skipped,
       assetUrl: assets.assetUrl,
     },
     start.export,
@@ -299,7 +299,7 @@ function Editing({
               title,
               save: saved.save,
               canAdd: slides.length > 0,
-              onAdd: () => strip.onAdd?.(),
+              onAdd: () => strip.onAdd(),
               onSlides: closeGrid,
               onRename: rename,
             }}

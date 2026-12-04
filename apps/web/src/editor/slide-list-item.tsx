@@ -41,7 +41,7 @@ export function SlideItem({
   skipped?: boolean
   markWidth?: number
   onSkip?: ((skipped: boolean) => void) | undefined
-  onSelect?: (press: SlidePress) => void
+  onSelect: (press: SlidePress) => void
   onChoose?: (change: SlideKey) => void
   onKeyDown?: (event: KeyboardEvent<HTMLButtonElement>) => void
   onPointerDown?: ((event: PointerEvent<HTMLButtonElement>) => void) | undefined
@@ -57,12 +57,12 @@ export function SlideItem({
   const onMenuSkip = useCallback((skipped: boolean) => latest.current.onSkip?.(skipped), [])
   const onMenuOpenChange = useCallback((next: boolean) => {
     setMenuOpen(next)
-    if (next) latest.current.onSelect?.("menu")
+    if (next) latest.current.onSelect("menu")
     else if (entry.current?.isConnected) entry.current.focus()
   }, [])
   const look = cn(
     "flex w-fit items-start gap-2 rounded-[var(--shape-card)] py-1.5 pr-1.5 pl-2 select-none",
-    active || picked ? "bg-[var(--row)]" : onSelect !== undefined && "hover:bg-black/4",
+    active || picked ? "bg-[var(--row)]" : "hover:bg-black/4",
   )
   const number = (
     <span aria-hidden className="flex w-4 flex-col items-center gap-1.5 pt-0.5">
@@ -71,16 +71,8 @@ export function SlideItem({
       </span>
     </span>
   )
-  if (onSelect === undefined) {
-    return (
-      <div className={look} data-slide-item>
-        {number}
-        {children}
-      </div>
-    )
-  }
   const openMenu = () => {
-    onSelect?.("menu")
+    onSelect("menu")
     setMenuOpen(true)
   }
   return (

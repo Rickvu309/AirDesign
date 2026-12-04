@@ -9,6 +9,7 @@ import { editorCopy } from "@/copy/editor-copy"
 import { panelOfMany, type PanelModel, type PanelPaint } from "@/design/panel"
 import { panelSections } from "@/design/panel-order"
 import { useServedFaces } from "@/design/served-faces"
+import { shownName } from "@/design/color-choices"
 import { DesignHead, ElementDesign } from "@/editor/design-sections"
 import { ElementTitleActions } from "@/editor/element-title-actions"
 import { SlideBackground } from "@/editor/slide-background"
@@ -21,11 +22,10 @@ import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
 import { intentWrites } from "./editor-intents"
 import { paletteOf } from "./design-palette"
-import { fillWrite, shownFill } from "./design-paint-values"
-import { DoomSelectionColors } from "./design-selection-section"
+import { fillWrite, shownFill } from "./design-values"
+import { SelectionColors } from "./selection-colors-section"
 import { panelTitle } from "./panel-title"
 import { ThemePicker } from "./design-theme-picker"
-import { resolveColorOf } from "./design-slide-color"
 import type { Selection } from "./selection"
 import { HiddenLockedLayers } from "./hidden-locked"
 import { geometryOf } from "@/editing/slide-geometry"
@@ -121,7 +121,11 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
                 key={section}
                 paint={paintDesc}
                 shown={{
-                  background: resolveColorOf(shownColor, theme, palette),
+                  background: {
+                    css: doom.resolveColor(shownColor, theme),
+                    name: shownName(shownColor, palette.templateColors),
+                    value: shownColor,
+                  },
                   fill: backgroundFill(solid),
                   templateColors: palette.templateColors,
                 }}
@@ -135,7 +139,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
             )
           if (section === "selectionColors")
             return (
-              <DoomSelectionColors
+              <SelectionColors
                 key={section}
                 client={client}
                 view={view}
@@ -197,7 +201,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
         ) : null
       }
       selectionColors={
-        <DoomSelectionColors
+        <SelectionColors
           client={client}
           view={view}
           slide={slide}

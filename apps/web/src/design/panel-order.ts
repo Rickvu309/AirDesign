@@ -18,8 +18,8 @@ export const panelOrder: Readonly<Record<PanelKind | "slide", readonly PanelSect
 
 export function panelSections(
   kind: PanelKind | "slide",
-  selection: readonly (PanelKind | null)[] = [],
+  selection: readonly PanelKind[] = [],
 ): readonly PanelSectionName[] {
-  const offered = selection.map((each) => (each === null ? [] : panelOrder[each]))
+  const offered = selection.map((each) => panelOrder[each])
   return panelOrder[kind].filter((section) => offered.every((kinds) => kinds.includes(section)))
 }
