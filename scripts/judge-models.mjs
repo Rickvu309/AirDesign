@@ -4,6 +4,7 @@ const judgeModels = new Map([
   ["gemini-4-hydrogen-high", { vendor: "google" }],
   ["gemini-4-neon-xhigh", { vendor: "google" }],
   ["gpt-6.2-sol", { vendor: "openai" }],
+  ["grok-4.7", { vendor: "xai" }],
   ["hy4-flash-free", { vendor: "tencent" }],
   ["claude-sonnet", { vendor: "anthropic", legacy: "Version unknown." }],
   ["gemini-4-hydrogen", { vendor: "google", legacy: "Variant unknown." }],
