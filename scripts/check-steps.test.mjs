@@ -68,7 +68,7 @@ for (const [change, fix] of [
   [{ kind: ["rule", "tests"] }, "set kind to rule, tests, build, or report"],
   [{ command: undefined }, "set command to an executable"],
   [{ part: [] }, "name one or more distinct parts, or use all"],
-  [{ where: "remote" }, "set where to everywhere, local, or ci"],
+  [{ where: "local" }, "set where to everywhere or ci"],
   [{ verdict: "ignore" }, "set verdict to block, warn, or warn-after-pr"],
   [{ kind: "report", verdict: "block" }, "remove verdict from the report"],
   [{ where: "ci", gate: { order: 1 } }, "remove gate or allow this step locally"],

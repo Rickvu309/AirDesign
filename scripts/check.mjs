@@ -4,7 +4,6 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changesFrom, checkSteps, onCi, partOf, shardOf } from "./check-steps.mjs"
-import { stampChecked, workingTree } from "./checked.mjs"
 import { failedTests } from "./failed-tests.mjs"
 import { takeMachineLock } from "./machine-lock.mjs"
 import { timeMetric } from "./metrics.mjs"
@@ -24,7 +23,7 @@ export const keepSteps = (chosen, keep) =>
     )
     .filter((stage) => stage.length > 0)
 
-export const runCheck = async ({ chosen, lock, run, all = false, eventName = "", tree, failedFiles = new Set() }) => {
+export const runCheck = async ({ chosen, lock, run, all = false, eventName = "", failedFiles = new Set() }) => {
   const failed = []
   let hung = false
   const runStep = async (step) => {
@@ -60,7 +59,6 @@ export const runCheck = async ({ chosen, lock, run, all = false, eventName = "",
   } finally {
     await release?.({
       status: failed.length === 0 ? "passed" : `failed ${failed.join(" ")}`,
-      tree,
       files: failed.length === 0 || failedFiles.size === 0 ? undefined : [...failedFiles].join(" "),
     })
   }
@@ -171,7 +169,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const ci = onCi(process.env)
   const eventName = process.env.GITHUB_EVENT_NAME
   const part = partOf(process.argv)
-  const checkedTree = part === "all" && !onCi(process.env) ? workingTree(root) : undefined
   const ownTemp = fs.mkdtempSync(path.join(os.tmpdir(), "check-"))
   const previousTemp = process.env.TMPDIR
   process.env.TMPDIR = ownTemp
@@ -183,7 +180,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       eventName,
       chosen: checkSteps.stagesFor(part, ci, shardOf(process.argv), changesFrom(process.env)),
       all: process.argv.includes("--all"),
-      tree: checkedTree,
       failedFiles,
       run: stepRunner({ limitOf: (name) => checkSteps.stepLimit(name, ci), eventName, failedFiles, live: ci }),
       lock: async () => {
@@ -197,7 +193,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (previousTemp === undefined) delete process.env.TMPDIR
     else process.env.TMPDIR = previousTemp
   }
-  const { failed, ranSteps, early } = result
+  const { failed, early } = result
   if (early)
     console.error(
       `failed before the line: ${failed.join(", ")}. Nothing waited for the machine; fix it and run pnpm check again.`,
@@ -206,16 +202,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const checkSeconds = timeMetric(root, "check-duration", checkStarted)
     console.log(checkSeconds.line)
     if (checkSeconds.over !== undefined) console.error(checkSeconds.over)
-  }
-
-  if (checkedTree !== undefined && checkSteps.stampable(failed, ranSteps)) {
-    stampChecked(root, checkedTree)
-    console.log(`checked ${checkedTree.slice(0, 8)}: a commit with exactly these files may be pushed`)
-    if (failed.length > 0) console.error("Only the browser tests failed here, so ci judges them on GitHub.")
-  } else if (checkedTree !== undefined && checkSteps.mayPush(failed, ranSteps)) {
-    console.error(
-      `NOT checked: the ${failed.find(checkSteps.rerunsAlone) ?? failed[0]} step failed, so this commit is not stamped and the push guard will refuse it. Run pnpm land --check: it reruns each failed test file alone. A file that fails alone too is a fault. A file that passes alone has a race: inside your diff it stops the push, and outside it the race is recorded as a GitHub issue before the commit is stamped.`,
-    )
   }
   if (failed.length > 0) {
     console.error(`failed: ${failed.join(", ")}`)

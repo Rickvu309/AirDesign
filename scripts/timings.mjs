@@ -1,11 +1,13 @@
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf, journeySecondsName } from "../tests/journeys/journey-shards.mjs"
 import { knowsMain } from "./checked.mjs"
-import { foldedSeconds, measuredName, specFolder, specSecondsName } from "./spec-seconds.mjs"
+import { foldedSeconds, keepMeasured, measuredName, specFolder, specSecondsName } from "./spec-seconds.mjs"
 import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "./unit-test-files.mjs"
+import { unitSecondsResult } from "./vitest-metrics.mjs"
 
 export const timingsCommand = "pnpm timings"
 
@@ -55,6 +57,38 @@ export const foldTimings = (root) =>
     return [{ record, changed: after !== before }]
   })
 
+export const keepCiUnitSeconds = (root, downloaded) => {
+  const files = fs
+    .readdirSync(downloaded, { recursive: true })
+    .filter((file) => path.basename(file) === path.basename(unitSecondsResult))
+  const seconds = Object.assign(
+    {},
+    ...files.map((file) => JSON.parse(fs.readFileSync(path.join(downloaded, file), "utf8")).seconds),
+  )
+  if (files.length > 0) keepMeasured(path.join(root, measuredName(unitSecondsFile)), { seconds })
+  return files.length
+}
+
+const github = (args) => execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
+
+const downloadCiUnitSeconds = (root) => {
+  const run = github([
+    ..."run list --workflow ci.yml --branch main --event push --status success --limit 1 --json databaseId".split(" "),
+    "--jq",
+    ".[0].databaseId // empty",
+  ])
+  if (run === "") return "no passing ci run on main"
+  const downloaded = fs.mkdtempSync(path.join(os.tmpdir(), "unit-seconds-"))
+  try {
+    github(["run", "download", run, "--pattern", "unit-seconds-*", "--dir", downloaded])
+    return `ci run ${run}: unit seconds from ${keepCiUnitSeconds(root, downloaded)} shards`
+  } catch (error) {
+    return `ci run ${run} gave no unit seconds: ${error.stderr?.trim() || error.message}`
+  } finally {
+    fs.rmSync(downloaded, { recursive: true, force: true })
+  }
+}
+
 export const timingRefusals = (paths, first = {}) => {
   const records = paths.filter((file) => recordFiles.includes(file))
   if (records.length === paths.length) return []
@@ -103,10 +137,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (refused.length > 0) process.exit(1)
     console.log("timings: existing timings changed only on a timing-only branch")
   } else {
+    console.log(downloadCiUnitSeconds(root))
     const folded = foldTimings(root)
     if (folded.length === 0)
       console.log(
-        `Nothing measured yet. A whole passing local run of pnpm test:browser, pnpm test:unit or pnpm test:journeys measures into ${recordFiles.map(measuredName).join(", ")}.`,
+        `Nothing measured yet. Unit seconds come from the newest passing ci run on main, and a whole passing local run of pnpm test:browser or pnpm test:journeys measures into ${recordFiles
+          .filter((record) => record !== unitSecondsFile)
+          .map(measuredName)
+          .join(", ")}.`,
       )
     for (const { record, changed } of folded)
       console.log(`${record}: ${changed ? "rewritten" : "unchanged, every measure is within half and double"}`)

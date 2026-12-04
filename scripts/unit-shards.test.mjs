@@ -3,8 +3,9 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { foldTimings } from "./timings.mjs"
-import { measureUnitSeconds, moduleSeconds } from "./vitest-metrics.mjs"
+import { parse } from "yaml"
+import { foldTimings, keepCiUnitSeconds } from "./timings.mjs"
+import VitestMetrics, { moduleSeconds, unitSecondsResult } from "./vitest-metrics.mjs"
 import LongestFirst from "./vitest-longest-first.mjs"
 import { readUnitSeconds, testFilesByProject, unitSecondsFile } from "./unit-test-files.mjs"
 
@@ -41,6 +42,19 @@ assert.deepEqual(
   "the order the files arrive in does not change a shard",
 )
 
+const ciSteps = parse(fs.readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf8")).jobs.check.steps
+const timingsSource = fs.readFileSync(path.join(root, "scripts/timings.mjs"), "utf8")
+const unitUpload = ciSteps.find((step) => (step.with?.name ?? "").startsWith("unit-seconds-"))
+assert.deepEqual(
+  [
+    unitUpload?.if.includes("matrix.part == 'source'"),
+    unitUpload?.with.path,
+    timingsSource.includes('"unit-seconds-*"'),
+  ],
+  [true, unitSecondsResult, true],
+  "each source shard on ci uploads its unit seconds under the name pnpm timings downloads",
+)
+
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "unit-seconds-"))
 try {
   const modules = (entries) =>
@@ -48,32 +62,45 @@ try {
       moduleId: path.join(folder, file),
       state: () => state,
       diagnostic: () => ({ collectDuration: seconds * 800, duration: seconds * 200 }),
+      children: { allTests: () => [] },
     }))
   assert.equal(moduleSeconds(modules([["a.test.ts", 2]])[0]), 2000, "a module weighs its imports, setup and tests")
   fs.mkdirSync(path.join(folder, "tests"))
-  for (const file of ["kept.test.ts", "drifted.test.ts", "added.test.ts", "failed.test.ts"])
+  for (const file of ["kept.test.ts", "drifted.test.ts", "added.test.ts", "failed.test.ts", "other.test.ts"])
     fs.writeFileSync(path.join(folder, file), "")
   const before = JSON.stringify({ "kept.test.ts": 10, "drifted.test.ts": 10, "gone.test.ts": 5, "failed.test.ts": 1 })
   fs.writeFileSync(path.join(folder, unitSecondsFile), before)
-  measureUnitSeconds(
-    folder,
-    modules([
+  const shardRun = (entries) => {
+    const reporter = new VitestMetrics()
+    reporter.onInit({ config: { root: folder, shard: { index: 1, count: 6 } } })
+    reporter.onTestRunEnd(modules(entries), [], "failed")
+    return JSON.parse(fs.readFileSync(path.join(folder, unitSecondsResult), "utf8"))
+  }
+  const downloaded = path.join(folder, "downloaded")
+  const upload = (name, measured) => {
+    fs.mkdirSync(path.join(downloaded, name), { recursive: true })
+    fs.writeFileSync(path.join(downloaded, name, path.basename(unitSecondsResult)), JSON.stringify(measured))
+  }
+  upload(
+    "unit-seconds-1",
+    shardRun([
       ["kept.test.ts", 12],
       ["drifted.test.ts", 25],
-      ["added.test.ts", 3],
       ["failed.test.ts", 40, "failed"],
     ]),
   )
+  upload("unit-seconds-2", shardRun([["added.test.ts", 3]]))
   assert.equal(
     fs.readFileSync(path.join(folder, unitSecondsFile), "utf8"),
     before,
-    "a local run leaves the tracked record alone",
+    "a shard run on ci writes its passing files' seconds for upload and leaves the tracked record alone",
   )
+  assert.equal(keepCiUnitSeconds(folder, downloaded), 2, "pnpm timings reads the seconds of every ci shard")
   foldTimings(folder)
   assert.deepEqual(
     JSON.parse(fs.readFileSync(path.join(folder, unitSecondsFile), "utf8")),
     { "added.test.ts": 3, "drifted.test.ts": 25, "failed.test.ts": 1, "kept.test.ts": 10 },
-    "pnpm timings records a new file, refreshes one that moved past double, and drops one that is gone",
+    "pnpm timings records a new file from ci, refreshes one that moved past double, and drops one that is gone",
   )
   assert.equal(
     fs.readFileSync(path.join(folder, unitSecondsFile), "utf8").endsWith("}\n"),

@@ -294,10 +294,17 @@ const sourceShards = [1, 2, 3].map((n) => ({
   ...(n === 1 ? { specCache: true } : {}),
 }))
 const scripts = { part: "scripts" }
-same("a run of every unit test keeps the source shards", checkJobsFor(map(null), [...sourceShards, scripts]), [
-  ...sourceShards,
-  scripts,
-])
+const everyUnitTest = checkJobsFor(map(null), [...sourceShards, scripts])
+const counted = everyUnitTest.length - 2
+same(
+  "a run of every unit test counts its source shards as a selection does, beside one source job with no unit test",
+  everyUnitTest,
+  [
+    { part: "source", specCache: true, unitTests: "[]" },
+    ...Array.from({ length: counted }, (_, index) => ({ part: "source", shard: `${index + 1}/${counted}` })),
+    scripts,
+  ],
+)
 same(
   "a small unit test selection runs one source job with every step and no shard",
   checkJobsFor(map(["packages/oauth/src/grant.ts"]), [...sourceShards, scripts]),
@@ -424,11 +431,22 @@ for (const [name, argv] of [
   ["a list that cannot be read", ["--paths", "/nowhere/paths"]],
 ]) {
   const out = said(argv)
+  const shards = JSON.parse(out.check).filter((job) => job.shard?.endsWith(`/${counted}`) && job.part === "source")
   same(
-    `${name} runs every part, every job and every unit test`,
+    `${name} runs every part, every job and every unit test, in the counted source shards`,
     [ciParts.every((part) => out[part] === "true"), out.check, out["unit-tests"]],
-    [true, jobs, "all"],
+    [
+      true,
+      JSON.stringify([
+        { part: "source", unitTests: "[]" },
+        ...shards,
+        { part: "browser", shard: "1/2" },
+        { part: "browser", shard: "2/2" },
+      ]),
+      "all",
+    ],
   )
+  same(`${name} counts every source shard`, shards.length, counted)
 }
 same(
   "the reason for running everything is printed for the log",

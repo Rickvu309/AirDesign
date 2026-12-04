@@ -105,6 +105,15 @@ jobs:
           AIRDESIGN_UNIT_TESTS: ${{ matrix.unitTests || needs.changes.outputs.unit-tests }}
           AIRDESIGN_MODEL_CHECK: ${{ needs.changes.outputs.model-check }}
           AIRDESIGN_BROWSER_SPECS: ${{ toJSON(matrix.browserSpecs) }}
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'source'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        continue-on-error: true
+        timeout-minutes: 2
+        with:
+          name: unit-seconds-${{ strategy.job-index }}
+          path: test-results/unit-seconds.json
+          retention-days: 7
+          if-no-files-found: ignore
       - if: always() && steps.work.outputs.needed == 'true' && (matrix.part == 'source' || matrix.part == 'browser' || matrix.part == 'design')
         continue-on-error: true
         uses: ./.github/actions/affected-report

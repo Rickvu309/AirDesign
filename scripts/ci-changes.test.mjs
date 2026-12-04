@@ -88,7 +88,22 @@ const pullRequest = (files) => {
 
 const partsOn = (said) => ciParts.filter((part) => said[part] === "true")
 const jobsOf = (said) => JSON.parse(said.check).map((job) => [job.part, job.shard ?? ""].join(" ").trim())
-const everyJob = checkJobs.map((job) => [job.part, job.shard ?? ""].join(" ").trim())
+const withoutSourceShards = (jobs) => jobs.filter((job) => !/^source \d/.test(job))
+const everyJob = withoutSourceShards(checkJobs.map((job) => [job.part, job.shard ?? ""].join(" ").trim()))
+const unitShardBound = 900
+const sourceShardsFit = (said, name) => {
+  const selected = unitTestsIn(said["unit-tests"] === "all" ? "all" : JSON.parse(said["unit-tests"]))
+  const shards = JSON.parse(said.check).filter((job) => job.part === "source" && job.shard !== undefined)
+  const { loads } = weightedShares({ keys: selected, seconds: readUnitSeconds(root), total: shards.length })
+  assert.ok(
+    shards.length > 1 && loads.every((load) => load <= unitShardBound),
+    `${name}: every source shard fits in ${unitShardBound} estimated seconds: ${loads}`,
+  )
+}
+const everyPartAndJob = (said, name) => {
+  sourceShardsFit(said, name)
+  return [partsOn(said), withoutSourceShards(jobsOf(said))]
+}
 
 try {
   const docs = pullRequestStep(["COMMANDS.md"])
@@ -101,7 +116,7 @@ try {
   const reopened = step("pull_request", "reopened")
   same(
     "reopening that docs pull request runs every part so the fresh run can test the original failure",
-    [partsOn(reopened), jobsOf(reopened)],
+    everyPartAndJob(reopened, "reopened"),
     [ciParts, everyJob],
   )
 
@@ -110,8 +125,7 @@ try {
   const source = JSON.parse(taste.check).filter((job) => job.part === "source")
   const shards = source.length - 1
   const seconds = readUnitSeconds(root)
-  const bound = 900
-  assert.ok(weightedShares({ keys: selected, seconds, total: 1 }).loads[0] > bound)
+  assert.ok(weightedShares({ keys: selected, seconds, total: 1 }).loads[0] > unitShardBound)
   assert.ok(shards > 1, "a taste-wide pull request splits the selected unit tests into source shards")
   same("the source job runs the other source checks once", source[0], {
     part: "source",
@@ -125,8 +139,8 @@ try {
   )
   const { loads } = weightedShares({ keys: selected, seconds, total: shards })
   assert.ok(
-    loads.every((load) => load <= bound),
-    `every source shard fits in ${bound} estimated seconds: ${loads}`,
+    loads.every((load) => load <= unitShardBound),
+    `every source shard fits in ${unitShardBound} estimated seconds: ${loads}`,
   )
 
   const small = pullRequest(["packages/oauth/src/index.test.ts"])
@@ -205,7 +219,7 @@ try {
   ])
   same(
     "e9fddbc20, a CI change, runs every part, every check job and every unit test",
-    [partsOn(ci), jobsOf(ci), ci["unit-tests"]],
+    [...everyPartAndJob(ci, "a CI change"), ci["unit-tests"]],
     [ciParts, everyJob, "all"],
   )
 
@@ -225,7 +239,11 @@ try {
     git(repo, "checkout", "-q", "--detach", start)
     touch(["COMMANDS.md"])
     const full = step(event)
-    same(`a ${event} run passes --full and runs every part and job`, [partsOn(full), jobsOf(full)], [ciParts, everyJob])
+    same(
+      `a ${event} run passes --full and runs every part and job, with source shards counted like a selection's`,
+      everyPartAndJob(full, event),
+      [ciParts, everyJob],
+    )
   }
 
   git(repo, "checkout", "-q", "--orphan", "lonely")

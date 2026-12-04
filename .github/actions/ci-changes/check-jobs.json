@@ -1,16 +1,7 @@
 [
   {
     "part": "source",
-    "specCache": true,
-    "unitTests": "[]"
-  },
-  {
-    "part": "source",
-    "shard": "1/2"
-  },
-  {
-    "part": "source",
-    "shard": "2/2"
+    "specCache": true
   },
   {
     "part": "scripts"

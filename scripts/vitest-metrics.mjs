@@ -1,7 +1,8 @@
 import fs from "node:fs"
 import path from "node:path"
-import { keepMeasured, measuredName, measuredSeconds } from "./spec-seconds.mjs"
-import { testFilesByProject, unitSecondsFile } from "./unit-test-files.mjs"
+import { measuredSeconds } from "./spec-seconds.mjs"
+
+export const unitSecondsResult = "test-results/unit-seconds.json"
 
 export const resultFile = (root) => path.join(root, "node_modules/.cache/vitest-metrics.json")
 
@@ -53,7 +54,7 @@ export const moduleSeconds = (mod) => {
   return environmentSetupDuration + prepareDuration + collectDuration + setupDuration + duration
 }
 
-export const measureUnitSeconds = (root, modules) => {
+const writeUnitSeconds = (root, modules) => {
   const tests = modules.map((mod) => ({
     file: path.relative(root, mod.moduleId),
     status: mod.state(),
@@ -61,25 +62,19 @@ export const measureUnitSeconds = (root, modules) => {
     duration: moduleSeconds(mod),
   }))
   const scheduled = new Map(tests.map(({ file }) => [file, 1]))
-  keepMeasured(path.join(root, measuredName(unitSecondsFile)), measuredSeconds({ scheduled, tests }))
+  fs.mkdirSync(path.join(root, path.dirname(unitSecondsResult)), { recursive: true })
+  fs.writeFileSync(path.join(root, unitSecondsResult), `${JSON.stringify(measuredSeconds({ scheduled, tests }))}\n`)
 }
-
-const wholeLocalRun = (config, modules, reason) =>
-  reason === "passed" &&
-  !process.env.CI &&
-  config.shard === undefined &&
-  modules.length === Object.values(testFilesByProject(config.root)).flat().length
 
 export default class VitestMetrics {
   onInit(ctx) {
     this.root = ctx.config.root
-    this.config = ctx.config
   }
 
   onTestRunEnd(modules, errors = [], reason) {
     writeRun(this.root, countRun(modules))
     try {
-      if (wholeLocalRun(this.config, modules, reason)) measureUnitSeconds(this.root, modules)
+      writeUnitSeconds(this.root, modules)
     } catch (error) {
       console.error(`unit seconds not measured: ${error.message}`)
     }
