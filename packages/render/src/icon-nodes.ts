@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react"
-import type { PackArt } from "./pack-art.js"
+import type { packPaint } from "./pack-art.js"
 
 export type IconNode = readonly [string, Readonly<Record<string, unknown>>, (readonly IconNode[])?]
 
-export type IconArtwork =
-  | { readonly kind: "line"; readonly nodes: readonly IconNode[] }
-  | {
-      readonly kind: "pack"
-      readonly viewBox: string
-      readonly nodes: readonly IconNode[]
-      readonly Art: typeof PackArt
-    }
+export type PackArtwork = {
+  readonly kind: "pack"
+  readonly viewBox: string
+  readonly nodes: readonly IconNode[]
+  readonly paint: typeof packPaint
+}
+
+export type IconArtwork = { readonly kind: "line"; readonly nodes: readonly IconNode[] } | PackArtwork
 
 type LucideModule = { readonly __iconData?: { readonly node: readonly IconNode[] } }
 
@@ -73,9 +73,9 @@ async function artworkOf(pack: string, slug: string): Promise<IconArtwork | null
     return nodes === undefined ? null : { kind: "line", nodes }
   }
   if (!Object.hasOwn(packs, pack)) return null
-  const [icons, { PackArt }] = await Promise.all([packIcons(pack), import("./pack-art.js")])
+  const [icons, { packPaint }] = await Promise.all([packIcons(pack), import("./pack-art.js")])
   const icon = Object.hasOwn(icons, slug) ? icons[slug] : undefined
-  return icon === undefined ? null : { kind: "pack", viewBox: icon.viewBox, nodes: icon.nodes, Art: PackArt }
+  return icon === undefined ? null : { kind: "pack", viewBox: icon.viewBox, nodes: icon.nodes, paint: packPaint }
 }
 
 export function iconNodes(name: string): IconArtwork | null | undefined {
