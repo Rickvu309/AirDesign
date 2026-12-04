@@ -16,6 +16,12 @@ export type ActionRun = {
   readonly exportPdf: () => void
 }
 
+export const idleRun: ActionRun = {
+  icon: () => undefined,
+  picture: () => undefined,
+  exportPdf: () => undefined,
+}
+
 type Action = {
   readonly key: string
   readonly label: string

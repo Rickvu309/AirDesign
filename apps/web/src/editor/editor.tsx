@@ -19,7 +19,7 @@ import { SlideSidebar } from "@/editor/slide-sidebar"
 import { useCanvasRoom } from "@/editor/use-canvas-room"
 import { useCompactEditor, useFingerPointer } from "@/editor/screen-fit"
 import { ZoomMenu } from "@/editor/zoom-menu"
-import type { ActionRun } from "./actions-popover"
+import { idleRun, type ActionRun } from "./actions-popover"
 import { EditorToolbar } from "./editor-toolbar"
 import { EditorToaster } from "./editor-toast"
 import { ThinNoticeView, type ThinNotice } from "./thin-notice"
@@ -57,17 +57,7 @@ import { noticeShown, useSaveShown, type Saving } from "./use-save-shown"
 import { useRebuildNotice } from "./use-rebuild-notice"
 import { useEditingNow } from "./use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
-
-const noActions: ActionRun = {
-  icon: () => undefined,
-  picture: () => undefined,
-  exportPdf: () => undefined,
-}
-
-function deckName(view: doom.Doom): string {
-  const deck = [...view.nodes.values()].find((node) => node.type === "deck")
-  return deck?.type === "deck" ? (deck.name ?? "") : ""
-}
+import { deckName } from "./deck-name-edit"
 
 export type EditorStart = {
   readonly panel?: ShownPanel
@@ -120,7 +110,7 @@ function Editing({
   const liveGrid = useRef(false)
   const returnLive = useRef(false)
   const gridBegin = useRef<(() => void) | null>(null)
-  const [gridRun, setGridRun] = useState<ActionRun>(noActions)
+  const [gridRun, setGridRun] = useState<ActionRun>(idleRun)
   const onGridShown = useCallback(
     (next: GridShownZoom) =>
       setGridShown((held) =>
