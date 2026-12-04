@@ -80,9 +80,25 @@ class LayeredMap<K, V> implements Map<K, V> {
   forEach(each: (value: V, key: K, map: Map<K, V>) => void, self?: unknown): void {
     for (const [key, value] of this.entries()) each.call(self, value, key, this)
   }
+
+  flattened(): Map<K, V> {
+    const layers: Map<K, Held<V>>[] = []
+    let at: ReadonlyMap<K, V> = this
+    while (at instanceof LayeredMap) {
+      layers.push(at.#own)
+      at = at.#below
+    }
+    const flat = new Map(at)
+    for (const own of layers.reverse())
+      for (const [key, held] of own) {
+        if (held === gone) flat.delete(key)
+        else flat.set(key, held)
+      }
+    return flat
+  }
 }
 
 export function layeredOver<K, V>(below: ReadonlyMap<K, V>): Map<K, V> {
-  const depth = below instanceof LayeredMap ? below.depth : 0
-  return depth >= flattenAt ? new LayeredMap(new Map(below), 1) : new LayeredMap(below, depth + 1)
+  if (!(below instanceof LayeredMap)) return new LayeredMap(below, 1)
+  return below.depth >= flattenAt ? new LayeredMap(below.flattened(), 1) : new LayeredMap(below, below.depth + 1)
 }

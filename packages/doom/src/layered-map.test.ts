@@ -47,6 +47,10 @@ describe("a map layered over another", () => {
         next.set(step - 3, -step)
         copy.set(step - 3, -step)
       }
+      if (step % 5 === 4) {
+        next.delete(step - 2)
+        copy.delete(step - 2)
+      }
       layered = next
       copied = copy
       expect([...layered]).toEqual([...copied])

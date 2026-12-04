@@ -451,7 +451,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     revs: work.revs,
     children: work.children,
     rev: rev(Math.max(doom.rev, landed.rev)),
-    onces: (known.layered === true ? layeredOver(doom.onces) : new Map(doom.onces)).set(landed.once, landed.rev),
+    onces: layeredOver(doom.onces).set(landed.once, landed.rev),
     runs: work.runs,
   }
   const was = counted.get(doom)

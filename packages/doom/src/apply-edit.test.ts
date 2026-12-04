@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { orderKeyBetween } from "./order-key.js"
-import { applyEdit, isRefusal, nodeId, rev, type Doom } from "./index.js"
+import { applyEdit, isRefusal, nodeId, rev, type Doom, type Rev } from "./index.js"
 import { box, create, ids, land, once, person, place, revOf, sampleDeck, textOf, tryLand } from "./sample-deck.js"
 
 const refusedWith = (result: unknown, refused: string, node?: string, prop?: string) => {
@@ -290,6 +290,33 @@ describe("idempotence per once", () => {
     expect(applyEdit(first, edit)).toBe(first)
     expect(applyEdit(first, { ...edit, rev: rev(first.rev + 1) })).toBe(first)
     expect(first.onces.get(edit.once)).toBe(edit.rev)
+  })
+
+  it("lands an edit without copying the onces the deck has already landed", () => {
+    class CountedOnces extends Map<string, Rev> {
+      read = 0;
+      override *[Symbol.iterator](): MapIterator<[string, Rev]> {
+        for (const entry of super.entries()) {
+          this.read += 1
+          yield entry
+        }
+      }
+    }
+    const doom = sampleDeck()
+    const onces = new CountedOnces(doom.onces)
+    for (let at = 0; at < 5000; at += 1) onces.set(`earlier-${at}`, rev(1))
+    const edit = {
+      once: once(),
+      author: person,
+      writes: [{ node: ids.card, prop: "name" as const, value: "Card" }],
+      rev: rev(doom.rev + 1),
+    }
+    const landed = applyEdit({ ...doom, onces }, edit) as Doom
+    expect(onces.read).toBe(0)
+    expect(landed.onces.get(edit.once)).toBe(edit.rev)
+    expect(landed.onces.get("earlier-4999")).toBe(rev(1))
+    expect(landed.onces.size).toBe(onces.size + 1)
+    expect(onces.has(edit.once)).toBe(false)
   })
 
   it("does not remember a refused edit", () => {
