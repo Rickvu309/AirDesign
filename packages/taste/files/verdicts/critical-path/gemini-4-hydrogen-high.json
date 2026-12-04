@@ -1,64 +1,123 @@
 {
   "block": "critical-path",
-  "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+  "definition": "sha256:198597fe045c2aae5f324b3330cbac85b2382b051c25ffb07c01c4017118654c",
   "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
-    "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
-    "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
-    "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
-    "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
-    "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
-  },
-  "answers": {
-    "clinical": {
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The slide shows a precedence network diagram (A1 through F1 to Finish) with one blue-bordered Critical path swatch, with no stacked chart."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+      "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
+      "images": {
+        "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+        "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
+        "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+        "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+        "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+        "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Task durations sit inside arrow-linked rectangular network boxes on white rather than beside horizontal bars."
-      }
-    },
-    "consulting": {
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "A network flowchart with serif headline uses bright-blue critical nodes and one bottom-left Critical path legend box, with no stack."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The slide shows a precedence network diagram (A1 through F1 to Finish) with one blue-bordered Critical path swatch, with no stacked chart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Task durations sit inside arrow-linked rectangular network boxes on white rather than beside horizontal bars."
+          }
+        },
+        "consulting": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "A network flowchart with serif headline uses bright-blue critical nodes and one bottom-left Critical path legend box, with no stack."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Nodes A1–F1 and Finish are arranged as connected flow boxes on white, with no category labels beside horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On warm cream, terracotta critical-path boxes and beige parallel boxes form an arrow-connected flow diagram, with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On dark navy, bright-blue critical boxes and dark-slate parallel boxes are linked by orthogonal arrows, with no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The monochrome white slide shows a left-to-right precedence diagram with periwinkle critical-path rectangles and no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On cool off-white, steel-blue critical task cards connect via arrows to a Finish card, with no horizontal bars."
+          }
+        }
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Nodes A1–F1 and Finish are arranged as connected flow boxes on white, with no category labels beside horizontal bars."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On warm cream, terracotta critical-path boxes and beige parallel boxes form an arrow-connected flow diagram, with no horizontal bars."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On dark navy, bright-blue critical boxes and dark-slate parallel boxes are linked by orthogonal arrows, with no horizontal bars."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The monochrome white slide shows a left-to-right precedence diagram with periwinkle critical-path rectangles and no horizontal bars."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On cool off-white, steel-blue critical task cards connect via arrows to a Finish card, with no horizontal bars."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

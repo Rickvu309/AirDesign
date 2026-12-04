@@ -6,5 +6,5 @@
   "part.highlight.nodeWeight": "{part.node.weight}",
   "part.highlight.point.size": "{sizing.peerFocus}",
   "part.highlight.point.edge": "{part.point.edge}",
-  "part.highlight.nodeInset": "{part.value-label.compactNodeInset}"
+  "part.highlight.nodeInset": "{part.node.inset.detail}"
 }

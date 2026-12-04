@@ -62,9 +62,10 @@ export const processFlow = defineBlock({
                 emphasis: at === current ? "emphasised" : "default",
               }
               if (chevrons) return kit.part("chevron", { ...step, tail: at === 0 ? "flat" : "notched" })
+              const tone = at < current ? "soft" : step.tone
               return kit.part(
                 "node",
-                { ...step, textPart: "label", size: roomy ? "regular" : "small" },
+                { ...step, tone, textPart: "label", size: roomy ? "regular" : "small" },
                 { sizing: { w: "fill", h: "fill", minH: roomy ? "{sizing.step}" : "{sizing.step.small}" } },
               )
             }),

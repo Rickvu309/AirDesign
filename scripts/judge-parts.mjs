@@ -239,9 +239,11 @@ const treatmentFor = ({ name, props }, samples, base, column) => {
   const treatments =
     name === "caption"
       ? [["compact"], ["regular"], ["body"]][column]
-      : name === "value-label" && size.options.includes("headline")
-        ? [["regular"], ["large"], ["headline"]][column]
-        : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
+      : name === "node"
+        ? [["detail"], ["small"], ["regular"]][column]
+        : name === "value-label" && size.options.includes("headline")
+          ? [["regular"], ["large"], ["headline"]][column]
+          : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
   const available = samples.filter((sample) => sample.pictures === base.pictures && sample.emphasis === base.emphasis)
   for (const treatment of treatments) {
     if (!size.options.includes(treatment)) continue

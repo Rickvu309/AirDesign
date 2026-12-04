@@ -215,6 +215,9 @@ export async function partCatalog(repo, wanted = []) {
   if (specimens.has("tick")) {
     specimens.set("tick", tickSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
+  if (specimens.has("node")) {
+    specimens.set("node", nodeSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
   return {
     usage,
     blocks: [...blockDefinitions.keys()],
@@ -228,6 +231,27 @@ export async function partCatalog(repo, wanted = []) {
     measure,
     fit,
   }
+}
+
+function nodeSpecimens(kit) {
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Take the order" })),
+    ...textCases.map(([hard, text]) => ({ hard, text })),
+  ]
+  const sizes = [
+    { size: "detail", w: 224, longW: 352 },
+    { size: "small", w: 264, longW: 448 },
+    { size: "regular", w: 336, longW: 620 },
+  ]
+  return cases.flatMap(({ hard, ...sample }) =>
+    sizes.map(({ size, w, longW }) => {
+      const long = hard === "Long text"
+      const props = { ...sample, size, tone: long || sample.emphasis === "emphasised" ? "soft" : "quiet" }
+      const box = { x: 0, y: 0, w: long ? longW : w, h: 0, rotation: 0, flipH: false, flipV: false }
+      const node = kit.part("node", props, { box, sizing: { w: "fixed", h: "hug" } })
+      return { props, hard, node }
+    }),
+  )
 }
 
 function tickSpecimens(kit) {

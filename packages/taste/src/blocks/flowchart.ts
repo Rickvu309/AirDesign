@@ -157,7 +157,7 @@ export const flowchart = defineBlock({
           mode: "grid",
           columns: kinds.map((kind) => ({ fr: shares[kind] })),
           rows: [...(above ? ["hug" as const] : []), "hug", ...(below ? ["hug" as const] : [])],
-          gap: "{space.900}",
+          gap: kit.number("{layout.region.flowchart.gap}"),
           padding: flat,
         },
       },

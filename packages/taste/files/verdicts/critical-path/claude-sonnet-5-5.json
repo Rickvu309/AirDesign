@@ -1,442 +1,14 @@
 {
   "block": "critical-path",
-  "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+  "definition": "sha256:198597fe045c2aae5f324b3330cbac85b2382b051c25ffb07c01c4017118654c",
   "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
-    "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
-    "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
-    "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
-    "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
-    "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
-  },
-  "answers": {
-    "clinical": {
-      "critical-path-continuous": {
-        "answer": "yes",
-        "evidence": "Blue arrows run unbroken A1 Survey site to B1 to D1 to F1 Commission plant to the grey Finish box on the white slide."
-      },
-      "critical-path-durations": {
-        "answer": "yes",
-        "evidence": "Each box carries an ID (A1, B1, C1, D1, E1, F1), a bold name and 'N days'; the footer reads 'Working days (Mon-Fri)'."
-      },
-      "critical-path-drivers": {
-        "answer": "yes",
-        "evidence": "Blue path 4+8+7+5 = 24 days matches the 24-day Finish; the grey C1/E1 branch sums to 4+7+4+5 = 20, so it is not driving."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "n/a",
-        "evidence": "No lags or mixed calendars: every task is plain finish-to-start in days; the footer states one basis 'Working days (Mon-Fri)'."
-      },
-      "critical-path-visible-focus": {
-        "answer": "yes",
-        "evidence": "Critical boxes are mid-blue fill with a heavy blue outline and bold blue arrows; C1 and E1 are pale grey with thin grey arrows; key says 'Critical path'."
-      },
-      "critical-path-scope": {
-        "answer": "yes",
-        "evidence": "Five tasks (A1, B1, C1, D1, E1) plus F1 make six task boxes, under twelve, all routes ending at the one Finish box."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Large near-black title 'Switchgear sets the 24-day finish' on a white background, well above 3:1."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on light blue critical boxes and on pale grey C1/E1/Finish boxes reads clearly, well above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "One small 'Critical path' key at bottom left is kept because the blue tier is a colour/weight class that no single box label can name."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is a lone swatch and text sitting on the white slide with no surrounding frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The swatch's heavy blue outline matches the thick outlines and bold arrows of the critical boxes, and the word 'Critical path' is written beside it."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey 'Critical path' text on white at bottom left is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each box labels itself with ID and name such as 'D1 Fit switchgear 7 days', and the end box reads 'Finish Plant ready for service'."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title 'Switchgear' and 24-day finish match the box text 'Order/Fit switchgear' and '24 days'; the key and footer use 'Critical path' and 'Working days'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Box text, footer 'From start - Working days (Mon-Fri)' and title are dark on white or pale fills with strong contrast."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The only key is a single Critical path swatch for highlighted blue activity boxes; there is no stacked bar with several segments."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Network diagram of activity boxes (A1, B1, D1, F1, C1, E1) joined by arrows; the labels sit inside boxes, not beside horizontal bars."
-      }
-    },
-    "consulting": {
-      "critical-path-continuous": {
-        "answer": "yes",
-        "evidence": "Bright blue arrows link A1, B1, D1, F1 without a gap and end at the grey Finish box 'Plant ready for service'."
-      },
-      "critical-path-durations": {
-        "answer": "yes",
-        "evidence": "All six boxes show an ID and 'N days' (4, 8, 7, 5, 7, 4) and the footer names 'Working days (Mon-Fri)'."
-      },
-      "critical-path-drivers": {
-        "answer": "yes",
-        "evidence": "Marked A1-B1-D1-F1 adds to 4+8+7+5 = 24 matching the Finish; the unmarked C1-E1 route totals 20."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "n/a",
-        "evidence": "No lags or differing calendars appear; tasks follow one another directly and the footer gives a single working-day basis."
-      },
-      "critical-path-visible-focus": {
-        "answer": "yes",
-        "evidence": "Critical boxes are periwinkle with a thick saturated blue outline and bold blue arrows; C1 and E1 are plain light grey with thin grey arrows."
-      },
-      "critical-path-scope": {
-        "answer": "yes",
-        "evidence": "Six task boxes in two branches, below twelve, both branches converging on F1 and the single Finish."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Large dark navy serif title on a white background, strong contrast."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on periwinkle critical boxes and on light grey boxes is clearly legible, above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "A single 'Critical path' swatch key bottom left explains the periwinkle highlight, which labels on boxes cannot name."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Swatch and text float on the white slide with no enclosing panel or border."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The key swatch carries the same heavy blue outline as the critical boxes and the label is spelled out as 'Critical path'."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey 'Critical path' text on white background reads at high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Boxes read like 'B1 Order switchgear 8 days' and the last one 'Finish Plant ready for service 24 days'."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title says Switchgear and 24-day finish; boxes repeat 'switchgear' and '24 days' in the same words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Footer text 'From start - Working days (Mon-Fri)' and in-box labels are dark on light fills."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Single Critical path swatch in indigo-blue explains highlighted boxes; no stack of segments with a multi-entry key."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Activity boxes with arrow connectors on a node diagram; no horizontal bars beside category labels."
-      }
-    },
-    "editorial": {
-      "critical-path-continuous": {
-        "answer": "yes",
-        "evidence": "Rust-coloured arrows chain A1, B1, D1, F1 and reach the beige Finish box on the cream background with no break."
-      },
-      "critical-path-durations": {
-        "answer": "yes",
-        "evidence": "Each box has ID, name and 'N days' (e.g. 'C1 Train operators 7 days'); footer reads 'Working days (Mon-Fri)'."
-      },
-      "critical-path-drivers": {
-        "answer": "yes",
-        "evidence": "Rust path A1 4 + B1 8 + D1 7 + F1 5 = 24, equal to the Finish; C1/E1 route only reaches 20."
-      },
-      "critical-path-visible-focus": {
-        "answer": "yes",
-        "evidence": "Critical boxes are salmon-terracotta with a thick rust outline and heavy rust arrows; C1 and E1 are pale beige with thin brown-grey arrows."
-      },
-      "critical-path-scope": {
-        "answer": "yes",
-        "evidence": "Six boxes in total across two branches, under twelve, and every branch feeds F1 then the one Finish milestone."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Large dark serif title on cream background, far above 3:1."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-black text on terracotta fill and on beige fills stays well above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "One 'Critical path' swatch at bottom left is the only key and is needed to name the rust-tinted tier."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key sits directly on the cream background with no decorative frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The swatch repeats the thick rust outline of the critical boxes and the text 'Critical path' is printed alongside."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text 'Critical path' on cream is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label pairs ID and name, such as 'E1 Run safety drills 4 days', and 'Finish Plant ready for service' names the end."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title's 'Switchgear' and '24-day' repeat in 'Fit switchgear' and the Finish box '24 days'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "All in-box text and the footer line are dark on cream or beige, high contrast."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "yes",
-        "evidence": "Rust-coloured critical boxes are backed by a footer 'From start · Working days (Mon–Fri)', so the 24-day finish has a stated basis."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Terracotta-highlighted node boxes joined by arrows; labels are inside the boxes and no horizontal bars appear."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Terracotta Critical path swatch is the sole key entry for highlighted nodes; there is no stack."
-      }
-    },
-    "midnight": {
-      "critical-path-continuous": {
-        "answer": "yes",
-        "evidence": "Light blue arrows connect A1, B1, D1, F1 on the navy slide through to the dark Finish box without a gap."
-      },
-      "critical-path-durations": {
-        "answer": "yes",
-        "evidence": "Every box shows an ID, a name and 'N days'; footer 'From start - Working days (Mon-Fri)' gives the common basis."
-      },
-      "critical-path-drivers": {
-        "answer": "yes",
-        "evidence": "A1 4 + B1 8 + D1 7 + F1 5 = 24, matching the Finish value; the alternate C1/E1 branch adds only 20."
-      },
-      "critical-path-visible-focus": {
-        "answer": "yes",
-        "evidence": "Critical boxes are lighter steel-blue with a bright blue outline and bold blue arrows; C1 and E1 are near-background dark navy with thin grey arrows."
-      },
-      "critical-path-scope": {
-        "answer": "yes",
-        "evidence": "Six task boxes only, two branches both converging on F1 and the single Finish box."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Large white title on near-black navy background gives very high contrast."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White text on steel-blue critical boxes is above 4.5:1, and white text on dark navy C1/E1/Finish boxes is very high."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "A single 'Critical path' swatch key at bottom left names the highlighted tier, which box labels do not."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The swatch and label rest directly on the dark slide with no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The swatch has the same bright blue outline as the critical boxes, and 'Critical path' is written out beside it."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Light 'Critical path' text on the dark navy background is high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels such as 'F1 Commission plant 5 days' and 'Finish Plant ready for service 24 days' make each target clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Switchgear' and '24-day finish' in the title reappear in 'Order switchgear' and '24 days' in the boxes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Footer and box labels are white or light on dark fills, comfortably above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark navy node diagram with blue outlined activity boxes; no horizontal bars beside labels."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "n/a",
-        "evidence": "Dark diagram has a single Mon-Fri working-day calendar noted in the footer and no lags between activities, so no lag or differing calendars are in play."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The only key is one Critical path swatch beside blue-outlined activity boxes; there is no stack of segments."
-      }
-    },
-    "neutral": {
-      "critical-path-continuous": {
-        "answer": "yes",
-        "evidence": "Royal blue arrows run A1 to B1 to D1 to F1 and on to the Finish box with no break."
-      },
-      "critical-path-durations": {
-        "answer": "yes",
-        "evidence": "Each of the six boxes has ID plus 'N days'; the footer 'Working days (Mon-Fri)' is the common basis."
-      },
-      "critical-path-drivers": {
-        "answer": "yes",
-        "evidence": "Highlighted tasks 4+8+7+5 sum to the 24 days of the Finish; C1 and E1 (7 and 4) form a shorter 20-day route."
-      },
-      "critical-path-visible-focus": {
-        "answer": "yes",
-        "evidence": "Critical boxes are lavender-blue with thick blue outlines and bold blue arrows; C1 and E1 are pale grey-lavender with thin grey arrows."
-      },
-      "critical-path-scope": {
-        "answer": "yes",
-        "evidence": "Six boxes in total, below twelve, with both branches meeting at F1 and one Finish."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Large near-black sans title on white, high contrast."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on lavender-blue critical fills and on pale grey fills is easily above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "The only key is the 'Critical path' swatch at bottom left, needed to name the blue tier."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The swatch and label are free on the white slide, with no decorative frame around them."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Swatch carries the thick blue outline seen on critical boxes and the text 'Critical path' sits beside it."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white at bottom left, high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Box labels like 'A1 Survey site 4 days' and 'Finish Plant ready for service' make clear what each names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title 'Switchgear sets the 24-day finish' uses the same words as 'Fit switchgear' and the Finish '24 days'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Footer line and box text are dark on white or pale fills, high contrast."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "yes",
-        "evidence": "Footer reads 'From start · Working days (Mon–Fri)' beside the 'Critical path' legend; the 4+8+7+5 critical chain totals the 24 days shown in the Finish box."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Neutral node-and-arrow diagram with periwinkle critical boxes; no labelled horizontal bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "A single periwinkle Critical path swatch is the only legend item; no segmented stack."
-      }
-    },
-    "technical": {
-      "critical-path-continuous": {
-        "answer": "yes",
-        "evidence": "Navy arrows connect A1, B1, D1, F1 in sequence and end at the pale Finish box without interruption."
-      },
-      "critical-path-durations": {
-        "answer": "yes",
-        "evidence": "Boxes show ID, bold name and 'N days'; the footer 'From start - Working days (Mon-Fri)' gives the shared unit."
-      },
-      "critical-path-drivers": {
-        "answer": "yes",
-        "evidence": "4+8+7+5 = 24 along A1-B1-D1-F1, equal to the Finish; the unmarked C1-E1 route reaches only 20."
-      },
-      "critical-path-visible-focus": {
-        "answer": "yes",
-        "evidence": "Critical boxes are steel-blue with thick navy outlines and heavy navy arrows; C1 and E1 are very pale blue-grey with thin grey arrows."
-      },
-      "critical-path-scope": {
-        "answer": "yes",
-        "evidence": "Six task boxes only across two branches, both reaching F1 and the one Finish milestone."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Large dark navy title on an off-white background, high contrast."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on steel-blue critical fills and on pale grey-blue fills is above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "One 'Critical path' swatch key at bottom left is the sole key, needed to explain the blue-filled tier."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Swatch and label sit directly on the off-white slide with no container."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The swatch has the same thick navy outline as the critical boxes and the phrase 'Critical path' is printed next to it."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on off-white at bottom left is easily legible."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'D1 Fit switchgear 7 days' and 'Finish Plant ready for service 24 days' name their tasks directly."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title terms 'Switchgear' and '24-day finish' match box wording 'switchgear' and '24 days'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Footer and in-box labels are dark on off-white or pale fills, strong contrast."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Technical node diagram of boxes and arrows with the Critical path key; no horizontal bars with category labels."
-      },
-      "critical-path-schedule-basis": {
-        "answer": "n/a",
-        "evidence": "Technical diagram states From start and Working days (Mon-Fri) once; it shows no lags and only one work calendar."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Key is a single Critical path swatch for highlighted boxes; no stacked bar or multi-entry stack key."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
@@ -570,50 +142,1099 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+      "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
+      "images": {
+        "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+        "consulting": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
+        "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+        "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+        "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+        "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+          "freshHash": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
+          "freshHash": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+          "freshHash": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+          "freshHash": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+          "freshHash": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:2bb1e497c1bb4d9fa9721708356e687534520492abaaf07e6a814c28538462cf",
+          "freshHash": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "critical-path-continuous": {
+            "answer": "yes",
+            "evidence": "Blue arrows run unbroken A1 Survey site to B1 to D1 to F1 Commission plant to the grey Finish box on the white slide."
+          },
+          "critical-path-durations": {
+            "answer": "yes",
+            "evidence": "Each box carries an ID (A1, B1, C1, D1, E1, F1), a bold name and 'N days'; the footer reads 'Working days (Mon-Fri)'."
+          },
+          "critical-path-drivers": {
+            "answer": "yes",
+            "evidence": "Blue path 4+8+7+5 = 24 days matches the 24-day Finish; the grey C1/E1 branch sums to 4+7+4+5 = 20, so it is not driving."
+          },
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "No lags or mixed calendars: every task is plain finish-to-start in days; the footer states one basis 'Working days (Mon-Fri)'."
+          },
+          "critical-path-visible-focus": {
+            "answer": "yes",
+            "evidence": "Critical boxes are mid-blue fill with a heavy blue outline and bold blue arrows; C1 and E1 are pale grey with thin grey arrows; key says 'Critical path'."
+          },
+          "critical-path-scope": {
+            "answer": "yes",
+            "evidence": "Five tasks (A1, B1, C1, D1, E1) plus F1 make six task boxes, under twelve, all routes ending at the one Finish box."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large near-black title 'Switchgear sets the 24-day finish' on a white background, well above 3:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light blue critical boxes and on pale grey C1/E1/Finish boxes reads clearly, well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "One small 'Critical path' key at bottom left is kept because the blue tier is a colour/weight class that no single box label can name."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a lone swatch and text sitting on the white slide with no surrounding frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The swatch's heavy blue outline matches the thick outlines and bold arrows of the critical boxes, and the word 'Critical path' is written beside it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey 'Critical path' text on white at bottom left is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each box labels itself with ID and name such as 'D1 Fit switchgear 7 days', and the end box reads 'Finish Plant ready for service'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'Switchgear' and 24-day finish match the box text 'Order/Fit switchgear' and '24 days'; the key and footer use 'Critical path' and 'Working days'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Box text, footer 'From start - Working days (Mon-Fri)' and title are dark on white or pale fills with strong contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The only key is a single Critical path swatch for highlighted blue activity boxes; there is no stacked bar with several segments."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Network diagram of activity boxes (A1, B1, D1, F1, C1, E1) joined by arrows; the labels sit inside boxes, not beside horizontal bars."
+          }
+        },
+        "consulting": {
+          "critical-path-continuous": {
+            "answer": "yes",
+            "evidence": "Bright blue arrows link A1, B1, D1, F1 without a gap and end at the grey Finish box 'Plant ready for service'."
+          },
+          "critical-path-durations": {
+            "answer": "yes",
+            "evidence": "All six boxes show an ID and 'N days' (4, 8, 7, 5, 7, 4) and the footer names 'Working days (Mon-Fri)'."
+          },
+          "critical-path-drivers": {
+            "answer": "yes",
+            "evidence": "Marked A1-B1-D1-F1 adds to 4+8+7+5 = 24 matching the Finish; the unmarked C1-E1 route totals 20."
+          },
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "No lags or differing calendars appear; tasks follow one another directly and the footer gives a single working-day basis."
+          },
+          "critical-path-visible-focus": {
+            "answer": "yes",
+            "evidence": "Critical boxes are periwinkle with a thick saturated blue outline and bold blue arrows; C1 and E1 are plain light grey with thin grey arrows."
+          },
+          "critical-path-scope": {
+            "answer": "yes",
+            "evidence": "Six task boxes in two branches, below twelve, both branches converging on F1 and the single Finish."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large dark navy serif title on a white background, strong contrast."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on periwinkle critical boxes and on light grey boxes is clearly legible, above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "A single 'Critical path' swatch key bottom left explains the periwinkle highlight, which labels on boxes cannot name."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Swatch and text float on the white slide with no enclosing panel or border."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key swatch carries the same heavy blue outline as the critical boxes and the label is spelled out as 'Critical path'."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey 'Critical path' text on white background reads at high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Boxes read like 'B1 Order switchgear 8 days' and the last one 'Finish Plant ready for service 24 days'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says Switchgear and 24-day finish; boxes repeat 'switchgear' and '24 days' in the same words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Footer text 'From start - Working days (Mon-Fri)' and in-box labels are dark on light fills."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Single Critical path swatch in indigo-blue explains highlighted boxes; no stack of segments with a multi-entry key."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Activity boxes with arrow connectors on a node diagram; no horizontal bars beside category labels."
+          }
+        },
+        "editorial": {
+          "critical-path-continuous": {
+            "answer": "yes",
+            "evidence": "Rust-coloured arrows chain A1, B1, D1, F1 and reach the beige Finish box on the cream background with no break."
+          },
+          "critical-path-durations": {
+            "answer": "yes",
+            "evidence": "Each box has ID, name and 'N days' (e.g. 'C1 Train operators 7 days'); footer reads 'Working days (Mon-Fri)'."
+          },
+          "critical-path-drivers": {
+            "answer": "yes",
+            "evidence": "Rust path A1 4 + B1 8 + D1 7 + F1 5 = 24, equal to the Finish; C1/E1 route only reaches 20."
+          },
+          "critical-path-visible-focus": {
+            "answer": "yes",
+            "evidence": "Critical boxes are salmon-terracotta with a thick rust outline and heavy rust arrows; C1 and E1 are pale beige with thin brown-grey arrows."
+          },
+          "critical-path-scope": {
+            "answer": "yes",
+            "evidence": "Six boxes in total across two branches, under twelve, and every branch feeds F1 then the one Finish milestone."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large dark serif title on cream background, far above 3:1."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black text on terracotta fill and on beige fills stays well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "One 'Critical path' swatch at bottom left is the only key and is needed to name the rust-tinted tier."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits directly on the cream background with no decorative frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The swatch repeats the thick rust outline of the critical boxes and the text 'Critical path' is printed alongside."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text 'Critical path' on cream is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label pairs ID and name, such as 'E1 Run safety drills 4 days', and 'Finish Plant ready for service' names the end."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'Switchgear' and '24-day' repeat in 'Fit switchgear' and the Finish box '24 days'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "All in-box text and the footer line are dark on cream or beige, high contrast."
+          },
+          "critical-path-schedule-basis": {
+            "answer": "yes",
+            "evidence": "Rust-coloured critical boxes are backed by a footer 'From start · Working days (Mon–Fri)', so the 24-day finish has a stated basis."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Terracotta-highlighted node boxes joined by arrows; labels are inside the boxes and no horizontal bars appear."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Terracotta Critical path swatch is the sole key entry for highlighted nodes; there is no stack."
+          }
+        },
+        "midnight": {
+          "critical-path-continuous": {
+            "answer": "yes",
+            "evidence": "Light blue arrows connect A1, B1, D1, F1 on the navy slide through to the dark Finish box without a gap."
+          },
+          "critical-path-durations": {
+            "answer": "yes",
+            "evidence": "Every box shows an ID, a name and 'N days'; footer 'From start - Working days (Mon-Fri)' gives the common basis."
+          },
+          "critical-path-drivers": {
+            "answer": "yes",
+            "evidence": "A1 4 + B1 8 + D1 7 + F1 5 = 24, matching the Finish value; the alternate C1/E1 branch adds only 20."
+          },
+          "critical-path-visible-focus": {
+            "answer": "yes",
+            "evidence": "Critical boxes are lighter steel-blue with a bright blue outline and bold blue arrows; C1 and E1 are near-background dark navy with thin grey arrows."
+          },
+          "critical-path-scope": {
+            "answer": "yes",
+            "evidence": "Six task boxes only, two branches both converging on F1 and the single Finish box."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large white title on near-black navy background gives very high contrast."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White text on steel-blue critical boxes is above 4.5:1, and white text on dark navy C1/E1/Finish boxes is very high."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "A single 'Critical path' swatch key at bottom left names the highlighted tier, which box labels do not."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The swatch and label rest directly on the dark slide with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The swatch has the same bright blue outline as the critical boxes, and 'Critical path' is written out beside it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Light 'Critical path' text on the dark navy background is high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels such as 'F1 Commission plant 5 days' and 'Finish Plant ready for service 24 days' make each target clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Switchgear' and '24-day finish' in the title reappear in 'Order switchgear' and '24 days' in the boxes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Footer and box labels are white or light on dark fills, comfortably above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark navy node diagram with blue outlined activity boxes; no horizontal bars beside labels."
+          },
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "Dark diagram has a single Mon-Fri working-day calendar noted in the footer and no lags between activities, so no lag or differing calendars are in play."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The only key is one Critical path swatch beside blue-outlined activity boxes; there is no stack of segments."
+          }
+        },
+        "neutral": {
+          "critical-path-continuous": {
+            "answer": "yes",
+            "evidence": "Royal blue arrows run A1 to B1 to D1 to F1 and on to the Finish box with no break."
+          },
+          "critical-path-durations": {
+            "answer": "yes",
+            "evidence": "Each of the six boxes has ID plus 'N days'; the footer 'Working days (Mon-Fri)' is the common basis."
+          },
+          "critical-path-drivers": {
+            "answer": "yes",
+            "evidence": "Highlighted tasks 4+8+7+5 sum to the 24 days of the Finish; C1 and E1 (7 and 4) form a shorter 20-day route."
+          },
+          "critical-path-visible-focus": {
+            "answer": "yes",
+            "evidence": "Critical boxes are lavender-blue with thick blue outlines and bold blue arrows; C1 and E1 are pale grey-lavender with thin grey arrows."
+          },
+          "critical-path-scope": {
+            "answer": "yes",
+            "evidence": "Six boxes in total, below twelve, with both branches meeting at F1 and one Finish."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large near-black sans title on white, high contrast."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on lavender-blue critical fills and on pale grey fills is easily above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The only key is the 'Critical path' swatch at bottom left, needed to name the blue tier."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The swatch and label are free on the white slide, with no decorative frame around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Swatch carries the thick blue outline seen on critical boxes and the text 'Critical path' sits beside it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white at bottom left, high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Box labels like 'A1 Survey site 4 days' and 'Finish Plant ready for service' make clear what each names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title 'Switchgear sets the 24-day finish' uses the same words as 'Fit switchgear' and the Finish '24 days'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Footer line and box text are dark on white or pale fills, high contrast."
+          },
+          "critical-path-schedule-basis": {
+            "answer": "yes",
+            "evidence": "Footer reads 'From start · Working days (Mon–Fri)' beside the 'Critical path' legend; the 4+8+7+5 critical chain totals the 24 days shown in the Finish box."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Neutral node-and-arrow diagram with periwinkle critical boxes; no labelled horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "A single periwinkle Critical path swatch is the only legend item; no segmented stack."
+          }
+        },
+        "technical": {
+          "critical-path-continuous": {
+            "answer": "yes",
+            "evidence": "Navy arrows connect A1, B1, D1, F1 in sequence and end at the pale Finish box without interruption."
+          },
+          "critical-path-durations": {
+            "answer": "yes",
+            "evidence": "Boxes show ID, bold name and 'N days'; the footer 'From start - Working days (Mon-Fri)' gives the shared unit."
+          },
+          "critical-path-drivers": {
+            "answer": "yes",
+            "evidence": "4+8+7+5 = 24 along A1-B1-D1-F1, equal to the Finish; the unmarked C1-E1 route reaches only 20."
+          },
+          "critical-path-visible-focus": {
+            "answer": "yes",
+            "evidence": "Critical boxes are steel-blue with thick navy outlines and heavy navy arrows; C1 and E1 are very pale blue-grey with thin grey arrows."
+          },
+          "critical-path-scope": {
+            "answer": "yes",
+            "evidence": "Six task boxes only across two branches, both reaching F1 and the one Finish milestone."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Large dark navy title on an off-white background, high contrast."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on steel-blue critical fills and on pale grey-blue fills is above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "One 'Critical path' swatch key at bottom left is the sole key, needed to explain the blue-filled tier."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Swatch and label sit directly on the off-white slide with no container."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The swatch has the same thick navy outline as the critical boxes and the phrase 'Critical path' is printed next to it."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on off-white at bottom left is easily legible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'D1 Fit switchgear 7 days' and 'Finish Plant ready for service 24 days' name their tasks directly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title terms 'Switchgear' and '24-day finish' match box wording 'switchgear' and '24 days'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Footer and in-box labels are dark on off-white or pale fills, strong contrast."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Technical node diagram of boxes and arrows with the Critical path key; no horizontal bars with category labels."
+          },
+          "critical-path-schedule-basis": {
+            "answer": "n/a",
+            "evidence": "Technical diagram states From start and Working days (Mon-Fri) once; it shows no lags and only one work calendar."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Key is a single Critical path swatch for highlighted boxes; no stacked bar or multi-entry stack key."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "critical-path-continuous",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "critical-path-durations",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "critical-path-drivers",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "critical-path-schedule-basis",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "critical-path-visible-focus",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "critical-path-scope",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "critical-path-continuous",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "critical-path-durations",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "critical-path-drivers",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "critical-path-schedule-basis",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "critical-path-visible-focus",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "critical-path-scope",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "critical-path-continuous",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "critical-path-durations",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "critical-path-drivers",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "critical-path-visible-focus",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "critical-path-scope",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "critical-path-schedule-basis",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "critical-path-continuous",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "critical-path-durations",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "critical-path-drivers",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "critical-path-visible-focus",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "critical-path-scope",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "critical-path-schedule-basis",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "critical-path-continuous",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "critical-path-durations",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "critical-path-drivers",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "critical-path-visible-focus",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "critical-path-scope",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "critical-path-schedule-basis",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "critical-path-continuous",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "critical-path-durations",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "critical-path-drivers",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "critical-path-visible-focus",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "critical-path-scope",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "critical-path-schedule-basis",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the node polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
-      "freshHash": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
-      "freshHash": "sha256:d9170c2f184e5d8a18ed476fdff7250cddbab3776c7efb0b8a9f5e48376d6855",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
-      "freshHash": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
-      "freshHash": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
-      "freshHash": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:2bb1e497c1bb4d9fa9721708356e687534520492abaaf07e6a814c28538462cf",
-      "freshHash": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    }
-  }
+  ]
 }
