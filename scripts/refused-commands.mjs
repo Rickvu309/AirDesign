@@ -1,6 +1,5 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { broadKills } from "./broad-kill.mjs"
 
 const separators = new Set([";", "&", "|", "(", ")", "`", "\n"])
 const wordEnds = new Set([" ", "\t", "<", ">"])
@@ -33,6 +32,7 @@ const skipHeredocs = (line, at, heredocs) => {
 
 const parse = (line, start, nested) => {
   const commands = []
+  let pipeline = 0
   let words = []
   let word
   let heredocs = []
@@ -43,12 +43,12 @@ const parse = (line, start, nested) => {
   }
   const endCommand = () => {
     endWord()
-    if (words.length > 0) commands.push(words)
+    if (words.length > 0) commands.push(Object.assign(words, { pipeline }))
     words = []
   }
   const substitution = (at) => {
     const inner = parse(line, at + 2, true)
-    commands.push(...inner.commands)
+    commands.push(...inner.commands.map((each) => Object.assign(each, { pipeline })))
     return inner.end + 1
   }
   let index = start
@@ -87,6 +87,7 @@ const parse = (line, start, nested) => {
       index = heredoc.next
     } else if (char === "\n") {
       endCommand()
+      pipeline += 1
       index = skipHeredocs(line, index + 1, heredocs)
       heredocs = []
     } else if (char === ")" && depth === 0 && nested) {
@@ -96,6 +97,8 @@ const parse = (line, start, nested) => {
       if (char === "(") depth += 1
       if (char === ")") depth = Math.max(0, depth - 1)
       endCommand()
+      const piped = (char === "|" && line[index + 1] !== "|" && line[index - 1] !== "|") || char === "`"
+      if (!piped) pipeline += 1
       index += 1
     } else if (wordEnds.has(char)) {
       endWord()
@@ -186,7 +189,6 @@ const gitRefusal = (args) => {
 const killsByName = new Set(["pkill", "killall"])
 const searchers = new Set(["ps", "pgrep", "pidof", "lsof", "fuser"])
 const bodyFlags = new Set(["--body", "--body-file", "-b", "-F"])
-const fieldFlags = ["--raw-field", "--field", "-f", "-F"]
 const bodyField = /^body=/
 
 const green = /^(?:refs\/heads\/)?green$/
@@ -194,22 +196,52 @@ const deletesGreen = (args) =>
   args.some((arg) => /^:(?:refs\/heads\/)?green$/.test(arg)) ||
   (args.some((arg) => arg === "--delete" || arg === "-d") && args.some((arg) => green.test(arg)))
 
-const valuesOf = (args, flags) =>
-  args.flatMap((arg, at) => {
-    const flag = flags.find((each) => arg === each || arg.startsWith(each.startsWith("--") ? `${each}=` : each))
-    if (flag === undefined) return []
-    if (arg === flag) return [args[at + 1] ?? ""]
-    return [arg.slice(flag.length).replace(/^=/, "")]
-  })
+const ghValueFlags = new Set([
+  "-X",
+  "--method",
+  "-f",
+  "--raw-field",
+  "-F",
+  "--field",
+  "-H",
+  "--header",
+  "-q",
+  "--jq",
+  "-t",
+  "--template",
+  "--input",
+  "-p",
+  "--preview",
+  "--hostname",
+  "--cache",
+])
+const ghOptions = (args) => {
+  const options = []
+  const paths = []
+  for (let at = 0; at < args.length; at += 1) {
+    const arg = args[at]
+    const equals = arg.indexOf("=")
+    if (arg.startsWith("--") && equals !== -1) options.push([arg.slice(0, equals), arg.slice(equals + 1)])
+    else if (ghValueFlags.has(arg)) {
+      options.push([arg, args[at + 1] ?? ""])
+      at += 1
+    } else if (/^-[A-Za-z]./.test(arg) && ghValueFlags.has(arg.slice(0, 2)))
+      options.push([arg.slice(0, 2), arg.slice(2)])
+    else if (!arg.startsWith("-")) paths.push(arg)
+  }
+  return { options, paths }
+}
+const fieldFlags = new Set(["-f", "--raw-field", "-F", "--field"])
 
 const ghRefusal = (args) => {
   const [group, action] = args
   if (group === "pr" && action === "edit" && args.some((arg) => bodyFlags.has(arg.split("=")[0]))) return refusals.body
   if (group !== "api") return undefined
-  const method = valuesOf(args, ["--method", "-X"]).at(-1)?.toUpperCase()
-  if (method === "DELETE" && args.some((arg) => /\/git\/refs\/heads\/green$/.test(arg))) return refusals.green
-  const pull = args.some((arg) => /\/pulls\/\d+$/.test(arg))
-  const body = valuesOf(args, fieldFlags).some((value) => bodyField.test(value))
+  const { options, paths } = ghOptions(args.slice(1))
+  const method = options.findLast(([flag]) => flag === "-X" || flag === "--method")?.[1].toUpperCase()
+  if (method === "DELETE" && paths.some((each) => /\/git\/refs\/heads\/green$/.test(each))) return refusals.green
+  const pull = paths.some((each) => /\/pulls\/\d+$/.test(each))
+  const body = options.some(([flag, value]) => fieldFlags.has(flag) && bodyField.test(value))
   return pull && body && method !== "GET" ? refusals.body : undefined
 }
 
@@ -247,12 +279,15 @@ const refusals = {
 }
 
 export const refusedCommand = (line) => {
-  let searches = false
+  const kills = new Set()
+  const searches = new Set()
   for (const words of simpleCommands(line)) {
     const [program, ...args] = withoutWrappers(words)
     if (program === undefined) continue
     const name = path.basename(program)
-    if (searchers.has(name)) searches = true
+    if (searchers.has(name)) searches.add(words.pipeline)
+    if (name === "kill" || (name === "xargs" && args.some((arg) => path.basename(arg) === "kill")))
+      kills.add(words.pipeline)
     if (killsByName.has(name)) return refusals.kill
     if (name === "gh") {
       const refusal = ghRefusal(args)
@@ -266,7 +301,7 @@ export const refusedCommand = (line) => {
       if (refusal) return refusal
     }
   }
-  return searches && broadKills([{ file: "", text: line }]).length > 0 ? refusals.kill : undefined
+  return [...kills].some((pipeline) => searches.has(pipeline)) ? refusals.kill : undefined
 }
 
 const readStdin = async () => {
