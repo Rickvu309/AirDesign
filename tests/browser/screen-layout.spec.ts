@@ -181,8 +181,12 @@ test("the keyboard rising and hiding around slide text on a sideways tablet neve
 
     await tab.setViewportSize({ width: 1024, height: 440 })
     await tab.keyboard.type("Q3")
-    await tab.locator("[data-editor-canvas]").click({ position: { x: 5, y: 5 } })
+    const canvas = await tab.locator("[data-editor-canvas]").boundingBox()
+    if (canvas === null) throw new Error("no canvas")
+    await tab.touchscreen.tap(canvas.x + 8, canvas.y + 8)
     await expect(tab.locator("[data-text-editor]")).toHaveCount(0)
+    await tab.waitForFunction(() => document.activeElement?.closest("[contenteditable]") == null)
+    await tab.evaluate(() => new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled))))
     await expect(painted).not.toHaveText(before ?? "")
     await tab.setViewportSize({ width: 1024, height: 768 })
 
@@ -206,8 +210,19 @@ test("a full-page capture of an open deck keeps the editor and the deck's addres
   await page.setViewportSize({ width: 2700, height: 1340 })
   const opened = await openEditor(page, context, stack)
   const airaSeen = await watchForAira(page)
+  const slide = await page.locator("[data-slide-box]").boundingBox()
+  if (slide === null) throw new Error("no slide")
   const session = await context.newCDPSession(page)
-  await session.send("Page.captureScreenshot", { captureBeyondViewport: true })
+  for (const deviceScaleFactor of [1, 2]) {
+    await session.send("Emulation.setDeviceMetricsOverride", {
+      width: 2700,
+      height: 1340,
+      deviceScaleFactor,
+      mobile: false,
+    })
+    await session.send("Page.captureScreenshot", { captureBeyondViewport: true, clip: { ...slide, scale: 1 } })
+  }
+  await session.send("Emulation.clearDeviceMetricsOverride")
   await page.setViewportSize({ width: 2700, height: 1340 })
   await expect(page.locator(shown.editor)).toBeVisible()
   expect(await airaSeen()).toBe(false)
