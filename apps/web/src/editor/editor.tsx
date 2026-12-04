@@ -278,6 +278,7 @@ function Editing({
   return (
     <div className="window-frame flex" data-editor-frame={id} inert={present.show !== null}>
       <EditorToaster />
+      <SlideScreenshots client={client} assetUrl={assets.assetUrl} />
       {grid ? (
         <>
           <EditorGrid
@@ -342,7 +343,6 @@ function Editing({
             )}
             start={{ ...(start.grid ?? {}), editing: returnLive.current }}
           />
-          <SlideScreenshots client={client} assetUrl={assets.assetUrl} />
           <ThinNoticeView notice={notice} onTryAgain={tryAgain} />
         </>
       ) : (

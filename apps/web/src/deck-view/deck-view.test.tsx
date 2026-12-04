@@ -118,13 +118,50 @@ const key = async (name: string, isComposing = false) =>
 async function open({ slide: named, ...shell }: Shell & { readonly slide?: string } = {}) {
   const remote = memoryDoomRemote(grown.edit)
   expect((await remote.create({ deck: id })).ok).toBe(true)
+  const shown = named === undefined ? { deck: id } : { deck: id, slide: named }
   const show = async (next: Shell) =>
-    act(async () => root.render(<DeckView id={id} slide={named} remote={remote} shell={next} />))
+    act(async () => root.render(<DeckView shown={shown} remote={remote} shell={next} />))
   await show(shell)
   return show
 }
 
 const card: Shell = { fitHeight: () => undefined }
+
+it("offers a retry when the deck cannot be reached, and opens the deck on retry", async () => {
+  const remote = memoryDoomRemote(grown.edit)
+  expect((await remote.create({ deck: id })).ok).toBe(true)
+  let reachable = false
+  const flaky: typeof remote = {
+    ...remote,
+    open: async (body) => {
+      if (!reachable) throw new TypeError("AirDesign did not answer: 503")
+      return remote.open(body)
+    },
+  }
+  await act(async () => root.render(<DeckView shown={{ deck: id }} remote={flaky} shell={card} />))
+  expect(find("h1").textContent).toBe("Unable to open this deck")
+  expect(host.querySelector('[aria-busy="true"]')).toBeNull()
+  reachable = true
+  const retry = [...host.querySelectorAll("button")].find((each) => each.textContent === "Try again")
+  if (retry === undefined) throw new Error("Missing button Try again")
+  await click(retry)
+  expect(current()).toBe(grown.slides[0])
+})
+
+it("shows the named slide again each time it is shown, after the person moved away", async () => {
+  const remote = memoryDoomRemote(grown.edit)
+  expect((await remote.create({ deck: id })).ok).toBe(true)
+  const showSecond = async () =>
+    act(async () =>
+      root.render(<DeckView shown={{ deck: id, slide: grown.slides[1]! }} remote={remote} shell={card} />),
+    )
+  await showSecond()
+  expect(current()).toBe(grown.slides[1])
+  await click(button("Next slide"))
+  expect(current()).toBe(grown.slides[2])
+  await showSecond()
+  expect(current()).toBe(grown.slides[1])
+})
 
 it("steps forward and back with the card's controls at 300 pixels", async () => {
   await open(card)

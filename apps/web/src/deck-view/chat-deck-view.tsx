@@ -83,5 +83,5 @@ export function ChatDeckView() {
 
   if (remote === null || shown === undefined) return <OpeningDeck insets={fullscreen ? safeAreaInsets : undefined} />
   if (shown === null) return <NoDeck />
-  return <DeckView key={shown.deck} id={shown.deck} slide={shown.slide} remote={remote} shell={shell} source={source} />
+  return <DeckView key={shown.deck} shown={shown} remote={remote} shell={shell} source={source} />
 }

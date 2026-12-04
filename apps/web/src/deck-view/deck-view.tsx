@@ -1,6 +1,14 @@
 import * as doom from "@airdesign/doom"
 import { openDoomView, type DoomRemote, type DoomView } from "@airdesign/live"
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -12,7 +20,7 @@ import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { composing } from "@/lib/composing"
 import { slideNumber } from "@/lib/slide-numbering"
 import { appUrl } from "./app-url"
-import type { ChatHost, HostContext, Viewed } from "./chat-host"
+import type { ChatHost, HostContext, Shown, Viewed } from "./chat-host"
 import { DeckStage } from "./deck-stage"
 import { OpenLink, opener } from "./open-link"
 import { useViewDeck } from "./use-view-deck"
@@ -81,13 +89,13 @@ function Selection({
 function ShownDeck({
   id,
   client,
-  slide: named,
+  shown,
   shell,
   source,
 }: {
   readonly id: string
   readonly client: DoomView
-  readonly slide: string | undefined
+  readonly shown: Shown
   readonly shell: Shell
   readonly source: AssetSource | undefined
 }) {
@@ -98,8 +106,8 @@ function ShownDeck({
   const [chosen, setChosen] = useState<doom.NodeId | undefined>(undefined)
   const [picked, setPicked] = useState<Picked | null>(null)
   useEffect(() => {
-    if (named !== undefined) setChosen(named as doom.NodeId)
-  }, [named])
+    if (shown.slide !== undefined) setChosen(shown.slide as doom.NodeId)
+  }, [shown])
   const at = Math.max(0, chosen === undefined ? 0 : slides.indexOf(chosen))
   const slide = slides[at]
   const { tellModel, fitHeight, requestDisplayMode } = shell
@@ -317,15 +325,29 @@ function DeckCard({
   )
 }
 
+function Closed({
+  title,
+  body,
+  children,
+}: {
+  readonly title: string
+  readonly body: string
+  readonly children: ReactNode
+}) {
+  return (
+    <div className="deck-view flex h-dvh flex-col items-center justify-center px-6 text-center" data-deck-view-closed>
+      <h1 className="text-[length:var(--type-title)] leading-8 font-medium tracking-page-title">{title}</h1>
+      <p className="mt-2 max-w-sm text-[length:var(--type-body)] leading-[var(--leading-body)] text-(--deck-view-quiet)">
+        {body}
+      </p>
+      {children}
+    </div>
+  )
+}
+
 function Missing({ shell }: { readonly shell: Shell }) {
   return (
-    <div className="deck-view flex h-dvh flex-col items-center justify-center px-6 text-center" data-deck-view-missing>
-      <h1 className="text-[length:var(--type-title)] leading-8 font-medium tracking-page-title">
-        {productCopy.deckNotFoundTitle}
-      </h1>
-      <p className="mt-2 max-w-sm text-[length:var(--type-body)] leading-[var(--leading-body)] text-(--deck-view-quiet)">
-        {productCopy.deckNotFoundBody}
-      </p>
+    <Closed title={productCopy.deckNotFoundTitle} body={productCopy.deckNotFoundBody}>
       <a
         href={appUrl("/")}
         target="_blank"
@@ -335,7 +357,17 @@ function Missing({ shell }: { readonly shell: Shell }) {
       >
         {productCopy.goToDecks}
       </a>
-    </div>
+    </Closed>
+  )
+}
+
+function Unavailable({ retried, onRetry }: { readonly retried: boolean; readonly onRetry: () => void }) {
+  return (
+    <Closed title={productCopy.deckOpenFailed} body={productCopy.decksFailedBody}>
+      <Button type="button" size="lg" className="mt-6" autoFocus={retried} onClick={onRetry}>
+        {productCopy.payTryAgain}
+      </Button>
+    </Closed>
   )
 }
 
@@ -353,23 +385,51 @@ export function OpeningDeck({ insets }: { readonly insets: HostContext["safeArea
   )
 }
 
+function OpenDeck({
+  shown,
+  remote,
+  shell,
+  source,
+  retried,
+  onRetry,
+}: {
+  readonly shown: Shown
+  readonly remote: DoomRemote
+  readonly shell: Shell
+  readonly source: AssetSource | undefined
+  readonly retried: boolean
+  readonly onRetry: () => void
+}) {
+  const opening = useViewDeck(shown.deck, remote, openDoomView, shell.closed)
+  if (opening.status === "ready")
+    return <ShownDeck id={shown.deck} client={opening.deck} shown={shown} shell={shell} source={source} />
+  if (opening.status === "loading")
+    return <OpeningDeck insets={shell.displayMode === "fullscreen" ? shell.safeAreaInsets : undefined} />
+  if (opening.status === "unavailable") return <Unavailable retried={retried} onRetry={onRetry} />
+  return <Missing shell={shell} />
+}
+
 export function DeckView({
-  id,
-  slide,
+  shown,
   remote,
   shell = {},
   source,
 }: {
-  readonly id: string
-  readonly slide?: string | undefined
+  readonly shown: Shown
   readonly remote: DoomRemote
   readonly shell?: Shell
   readonly source?: AssetSource
 }) {
-  const opening = useViewDeck(id, remote, openDoomView, { closed: shell.closed })
-  if (opening.status === "ready")
-    return <ShownDeck id={id} client={opening.deck} slide={slide} shell={shell} source={source} />
-  if (opening.status === "loading")
-    return <OpeningDeck insets={shell.displayMode === "fullscreen" ? shell.safeAreaInsets : undefined} />
-  return <Missing shell={shell} />
+  const [attempt, setAttempt] = useState(0)
+  return (
+    <OpenDeck
+      key={attempt}
+      shown={shown}
+      remote={remote}
+      shell={shell}
+      source={source}
+      retried={attempt > 0}
+      onRetry={() => setAttempt((current) => current + 1)}
+    />
+  )
 }

@@ -301,7 +301,7 @@ function OpenDeck({
   readonly onSignIn: () => void
   readonly retried: boolean
 }) {
-  const opening = useViewDeck(id, remote, openEditable, { recover: true })
+  const opening = useViewDeck(id, remote, openEditable)
   const retry = useRef<HTMLButtonElement>(null)
   const missing = useRef<HTMLHeadingElement>(null)
   useEffect(() => {

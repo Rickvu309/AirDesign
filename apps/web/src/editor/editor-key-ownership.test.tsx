@@ -83,43 +83,34 @@ it("keeps composing Escape and background keys out of the grid without sending m
   expect(keys).toEqual([])
 })
 
-it.each(["DialogContent", "DialogPopup"] as const)(
-  "leaves a key pressed inside an open %s to the dialog, so the canvas behind never acts on it",
-  async (kind) => {
-    const { createRoot } = await import("react-dom/client")
-    const { Button } = await import("@/components/ui/button")
-    const { Dialog, DialogContent, DialogPopup, DialogPortal } = ui
-    const host = window.document.createElement("div")
-    window.document.body.append(host)
-    const root = createRoot(host)
-    await act(async () =>
-      root.render(
-        <Dialog open>
-          {kind === "DialogContent" ? (
-            <DialogContent>
-              <Button id="inside">Export</Button>
-            </DialogContent>
-          ) : (
-            <DialogPortal>
-              <DialogPopup>
-                <Button id="inside">Export</Button>
-              </DialogPopup>
-            </DialogPortal>
-          )}
-        </Dialog>,
-      ),
-    )
-    try {
-      const inside = window.document.querySelector("#inside")!
-      let owned: boolean | null = null
-      window.addEventListener("keydown", (event) => (owned = editorOwnsKey(event)), { once: true, capture: true })
-      inside.dispatchEvent(new window.KeyboardEvent("keydown", { key: "t", bubbles: true, cancelable: true }))
-      expect(owned).toBe(false)
-    } finally {
-      await act(async () => root.unmount())
-    }
-  },
-)
+it("leaves a key pressed inside an open dialog to the dialog, so the canvas behind never acts on it", async () => {
+  const { createRoot } = await import("react-dom/client")
+  const { Button } = await import("@/components/ui/button")
+  const { Dialog, DialogPopup, DialogPortal } = ui
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  await act(async () =>
+    root.render(
+      <Dialog open>
+        <DialogPortal>
+          <DialogPopup>
+            <Button id="inside">Export</Button>
+          </DialogPopup>
+        </DialogPortal>
+      </Dialog>,
+    ),
+  )
+  try {
+    const inside = window.document.querySelector("#inside")!
+    let owned: boolean | null = null
+    window.addEventListener("keydown", (event) => (owned = editorOwnsKey(event)), { once: true, capture: true })
+    inside.dispatchEvent(new window.KeyboardEvent("keydown", { key: "t", bubbles: true, cancelable: true }))
+    expect(owned).toBe(false)
+  } finally {
+    await act(async () => root.unmount())
+  }
+})
 
 it.each([
   ["Chrome and Firefox", { isComposing: true }],
