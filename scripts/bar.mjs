@@ -351,17 +351,7 @@ export const readLocal = (root) => {
 const areasLine = (files) => `Areas: ${areasOf(files).join(", ") || "none"}.`
 
 const self = fileURLToPath(import.meta.url)
-if (process.argv[1] && path.resolve(process.argv[1]) === self && process.argv[2] === "local") {
-  try {
-    const read = readLocal(path.resolve(process.argv[3] ?? "."))
-    if (read.why !== undefined) console.log(read.why)
-    for (const line of read.why === undefined ? verdict(read).lines : []) console.log(line)
-    if (read.why === undefined && beforeAfterLine(read.shown)) console.log(beforeAfterLine(read.shown))
-  } catch (error) {
-    console.error(error.message)
-    process.exit(1)
-  }
-} else if (process.argv[1] && path.resolve(process.argv[1]) === self) {
+if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const [repository, number] = process.argv.slice(2)
   try {
     const read = readPull(repository, number)

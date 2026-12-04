@@ -100,6 +100,8 @@ const gateBuild = ({ packages }, [name, command]) =>
         [
           "--workspace-concurrency=1",
           ...packages.flatMap((folder) => ["--filter", `...{./${folder}}`]),
+          "--filter",
+          "!@airdesign/site",
           "-r",
           "--if-present",
           "run",
@@ -350,14 +352,6 @@ const rows = [
     stampOnFailure: true,
   },
   {
-    name: "bar",
-    kind: "report",
-    command: "node",
-    args: ["scripts/bar.mjs", "local"],
-    where: "local",
-    showOnSuccess: true,
-  },
-  {
     name: "metrics",
     kind: "rule",
     command: "node",
@@ -440,7 +434,7 @@ const validate = (rows) => {
       (parts.includes("all") && row.part !== "all")
     )
       refuse("name one or more distinct parts, or use all")
-    if (!["everywhere", "local", "ci"].includes(where)) refuse("set where to everywhere, local, or ci")
+    if (!["everywhere", "ci"].includes(where)) refuse("set where to everywhere or ci")
     if (kind === "report" && verdict !== undefined) refuse("remove verdict from the report")
     if (verdict !== undefined && !["block", "warn", "warn-after-pr"].includes(verdict))
       refuse("set verdict to block, warn, or warn-after-pr")
@@ -474,7 +468,7 @@ export const defineCheckSteps = (rows) => {
   const byName = new Map(rows.map((row) => [row.name, row]))
   const parts = [...new Set(rows.flatMap(partsOf).filter((part) => part !== "all"))]
   const gate = rows.filter((row) => row.gate !== undefined).toSorted((a, b) => a.gate.order - b.gate.order)
-  const runsOn = (name, ci) => byName.get(name)?.where !== (ci ? "local" : "ci")
+  const runsOn = (name, ci) => ci || byName.get(name)?.where !== "ci"
   return {
     parts: () => [...parts],
     stagesFor: (part, ci = onCi(process.env), shard, changes = everyChange) => {

@@ -373,12 +373,10 @@ const unitShardCount = (keys, seconds) => {
 }
 
 const narrowedSourceJobs = (active, unitTests, root) => {
-  if (unitTests === "all") return active
   const firstSource = active.findIndex((job) => job.part === "source")
   if (firstSource === -1) return active
   const source = wholeSourceJob(active[firstSource])
-  const total =
-    unitTests.length === 0 ? 1 : unitShardCount(unitTestsIn(unitTests, unitTestFiles(root)), readUnitSeconds(root))
+  const total = unitShardCount(unitTestsIn(unitTests, unitTestFiles(root)), readUnitSeconds(root))
   const narrowed =
     total === 1
       ? [source]

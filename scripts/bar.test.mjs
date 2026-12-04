@@ -401,23 +401,6 @@ same("the local verdict says what ci says", localVerdict.lines, [
   "Lowers the bar: checked-contracts went from 2 to 1, away from its goal of 20.",
   "Listed for the owner: scripts/new-check.mjs decides what ci checks.",
 ])
-const localStep = () => {
-  try {
-    return {
-      status: 0,
-      output: execFileSync(process.execPath, ["scripts/bar.mjs", "local", localRepo], {
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "pipe"],
-      }),
-    }
-  } catch (error) {
-    return { status: error.status, output: `${error.stdout}${error.stderr}` }
-  }
-}
-same("locally a lowered bar prints what ci says and passes", localStep(), {
-  status: 0,
-  output: [...localVerdict.lines, ""].join("\n"),
-})
 same("reading the working tree leaves the index alone", localGit(["diff", "--cached", "--name-only"]), "")
 same("the working tree is read with what is not staged", workingTree(localRepo) === localGit(["write-tree"]), false)
 

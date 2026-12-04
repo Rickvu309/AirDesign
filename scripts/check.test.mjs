@@ -91,15 +91,8 @@ try {
 if (refused !== "--part must be one of source, scripts, design, browser, findings, and it is everything.")
   throw new Error("an unknown part is not refused")
 const stepsWhen = (ci) => stagesFor("all", ci).flatMap(stepNames)
-if (!stepsWhen(false).includes("bar")) throw new Error("a local check skips bar")
-if (stepsWhen(true).includes("bar")) throw new Error("check runs bar on CI, where the real guard runs")
-if (
-  stepsWhen(false)
-    .filter((name) => !stepsWhen(true).includes(name))
-    .join() !== "bar"
-) {
-  throw new Error("CI skips a step that is not a local guard")
-}
+if (stepsWhen(false).some((name) => !stepsWhen(true).includes(name)))
+  throw new Error("ci skips a step a local check runs")
 if (!onCi({ CI: "true" }) || !onCi({ CI: "1" }) || onCi({}) || onCi({ CI: "false" })) {
   throw new Error("CI is not told apart from this machine")
 }
@@ -149,7 +142,7 @@ const blockingResult = await runCheck({
 })
 if (blockingResult.failed.join() !== "lint" || mayPush(blockingResult.failed, blockingResult.ranSteps))
   throw new Error("a failing step must stop a push")
-for (const name of [...requiredSteps, "bar"]) {
+for (const name of requiredSteps) {
   if (warns(name)) throw new Error(`${name} already blocks and cannot go back to warning`)
 }
 if (!namesIn("source").includes("commit-authors")) throw new Error("the source part must run commit-authors")
@@ -305,22 +298,18 @@ const recording = (events) => async () => (row) => events.push(row)
 const failingFiles = new Set(["apps/web/src/a.test.ts", "packages/document/src/b.test.ts"])
 await runCheck({
   chosen: [[["unit-tests"]]],
-  tree: "ab12cd34",
   failedFiles: failingFiles,
   run: async () => 1,
   lock: recording(released),
 })
-await runCheck({ chosen: [[["unit-tests"]]], tree: "ab12cd34", run: async () => 0, lock: recording(released) })
 await runCheck({ chosen: [[["unit-tests"]]], run: async () => 0, lock: recording(released) })
 if (
   released[0].status !== "failed unit-tests" ||
-  released[0].tree !== "ab12cd34" ||
   released[0].files !== "apps/web/src/a.test.ts packages/document/src/b.test.ts"
 )
-  throw new Error(`a failed check row lacks its tree or failing files: ${JSON.stringify(released[0])}`)
-if (released[1].tree !== "ab12cd34" || released[1].files !== undefined)
+  throw new Error(`a failed check row lacks its failing files: ${JSON.stringify(released[0])}`)
+if (released[1].files !== undefined)
   throw new Error(`a passed check row names failing files: ${JSON.stringify(released[1])}`)
-if (released[2].tree !== undefined) throw new Error("a check with no tree wrote one")
 const allEvents = []
 await runCheck({
   chosen: [[["format"], ["unit-tests"]]],

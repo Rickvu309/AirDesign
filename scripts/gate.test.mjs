@@ -388,12 +388,35 @@ same(
       "...{./apps/web}",
       "--filter",
       "...{./packages/render}",
+      "--filter",
+      "!@airdesign/site",
       "-r",
       "--if-present",
       "run",
       "build",
     ],
   ],
+)
+const builtBy = (args) =>
+  execFileSync(
+    "pnpm",
+    [
+      ...args.slice(0, args.indexOf("--if-present")),
+      "exec",
+      "node",
+      "-e",
+      "console.log(process.env.PNPM_PACKAGE_NAME)",
+    ],
+    { cwd: fileURLToPath(new URL("..", import.meta.url)), encoding: "utf8" },
+  )
+    .split("\n")
+    .filter(Boolean)
+    .sort()
+const doomBuild = builtBy(ofName(checkSteps.affectedGateStages({ packages: ["packages/doom"] }), "build")[2])
+same(
+  "a Doom change builds Doom and what depends on it but not the site, as ci's build step leaves the site to the scripts part",
+  [doomBuild.includes("@airdesign/doom"), doomBuild.includes("web"), doomBuild.includes("@airdesign/site")],
+  [true, true, false],
 )
 const testStep = ofName(checkSteps.stagesFor("all", false), "unit-tests")
 same(
