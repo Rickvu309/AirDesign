@@ -231,6 +231,29 @@ describe("a change that only adds", () => {
   })
 })
 
+describe("a shape made, drawn to and removed in one edit", () => {
+  it("keeps the line's end where it was and keeps nothing of the shape", () => {
+    const grown = deck()
+    const made = "m:1" as NodeId
+    const line = grown.ids.l!
+    const drawn = { ...lineOf(grown.doom, line), start: { node: made, site: "l" as const } }
+    const writes = freeLineEnds(
+      grown.doom,
+      [
+        { node: made, prop: "type", value: "shape" },
+        { node: made, prop: "parent", value: { id: grown.slides[0]!, at: orderKeyBetween(null, null) } },
+        { node: made, prop: "box", value: spot(600, 300, 100, 50) },
+        { node: line, prop: "geometry", value: drawn },
+        { node: made, prop: "parent", value: null },
+      ],
+      measure,
+    )
+    const { after } = step(grown.doom, "made-and-gone", writes)
+    expect(after.nodes.has(made)).toBe(false)
+    expect(lineOf(after, line).start).toEqual(lineOf(grown.doom, line).start)
+  })
+})
+
 describe("a line whose own frame moves or turns while its shape leaves", () => {
   it("keeps the freed end where it painted when deleting the shape moves the line's frame along a row", () => {
     const grown = doomFromTree({

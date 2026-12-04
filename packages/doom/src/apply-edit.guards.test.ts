@@ -2,15 +2,19 @@ import { describe, expect, it } from "vitest"
 import { limits } from "./limits.js"
 import { orderKeyBetween } from "./order-key.js"
 import { applyEdit, countsOf, emptyDoom, isRefusal, nodeId, rev, type Doom, type Write } from "./index.js"
+import { invert } from "./invert.js"
 import { elementsOnDeck } from "./testing/elements-on-deck.js"
+import { step } from "./testing/invert-edit.js"
 import {
   agent,
+  box,
   create,
   hex,
   ids,
   land,
   once,
   person,
+  place,
   revOf,
   sampleDeck,
   textOf,
@@ -276,6 +280,49 @@ describe("deck limits", () => {
     expect(isRefusal(tryLand(doom, frame(20)))).toBe(false)
   })
 
+  it("keeps no layer an edit made and left off the deck, so off-deck layers cannot grow past the limit", () => {
+    const doom = sampleDeck()
+    const offDeck = Array.from({ length: limits.elements + 100 }, (_, at) =>
+      create(nodeId(`o:${at}`), "shape", null, { node: nodeId(`o:${at}`), prop: "parent", value: null }),
+    ).flat()
+    const landed = land(doom, offDeck)
+    expect(landed.nodes.size).toBe(doom.nodes.size)
+    expect(landed.revs.size).toBe(doom.revs.size)
+    expect(countsOf(landed)).toEqual(countsOf(doom))
+  })
+
+  it("drops a frame and its layers made and removed in one edit, and leaves undo nothing to restore", () => {
+    const made = nodeId("o:1")
+    const { before, after, edit } = step(sampleDeck(), [
+      ...create(made, "frame", ids.slide),
+      ...create(nodeId("o:2"), "shape", made),
+      { node: ids.card, prop: "name", value: "Card" },
+      { node: made, prop: "parent", value: null },
+    ])
+    expect(after.nodes.has(made)).toBe(false)
+    expect(after.nodes.has(nodeId("o:2"))).toBe(false)
+    expect(after.children.get(ids.slide)).toEqual(before.children.get(ids.slide))
+    expect(invert(before, after, edit)).toEqual([{ node: ids.card, prop: "name", value: null, base: edit.rev }])
+  })
+
+  it("keeps a removed frame the edit made while a layer it moved still sits in it", () => {
+    const made = nodeId("o:1")
+    const after = land(sampleDeck(), [
+      ...create(made, "frame", ids.slide),
+      { node: ids.card, prop: "parent", value: place(made) },
+      { node: made, prop: "parent", value: null },
+    ])
+    expect(after.nodes.get(made)).toMatchObject({ parent: null })
+  })
+
+  it("refuses a create on a layer that already exists, live or deleted", () => {
+    const doom = sampleDeck()
+    const moved = create(ids.title, "shape", ids.slide, { node: ids.title, prop: "box", value: box(999) })
+    refusedWith(tryLand(doom, moved), "shape", ids.title, "type")
+    const gone = land(doom, [{ node: ids.title, prop: "parent", value: null }])
+    refusedWith(tryLand(gone, moved), "shape", ids.title, "type")
+  })
+
   it("refuses one slide more than the limit and lands an edit at the limit", () => {
     const slides = (count: number): Write[] =>
       Array.from({ length: count }, (_, index) => create(nodeId(`s:${index}`), "slide", ids.row)).flat()
@@ -323,5 +370,14 @@ describe("deck limits", () => {
       ids.title,
       "text",
     )
+  })
+})
+
+describe("text spans", () => {
+  it("refuses a span that ends inside a character made of two code units", () => {
+    const base = revOf(sampleDeck(), ids.title, "text")!
+    const spanned = (end: number) => ({ ...textOf("😀a"), spans: [{ end, bold: true }, { end: 3 }] })
+    refusedWith(tryLand(sampleDeck(), [{ node: ids.title, prop: "text", value: spanned(1), base }]), "shape", ids.title)
+    expect(isRefusal(tryLand(sampleDeck(), [{ node: ids.title, prop: "text", value: spanned(2), base }]))).toBe(false)
   })
 })

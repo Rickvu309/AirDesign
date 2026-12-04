@@ -275,8 +275,12 @@ it("reads a layer's rotation and ancestors as of the start of its run, for the o
           once,
           author: person,
           writes: [
-            { node: group, prop: "type", value: "frame" },
-            { node: group, prop: "parent", value: at(startIds.slide) },
+            ...(once === "group"
+              ? [
+                  { node: group, prop: "type", value: "frame" },
+                  { node: group, prop: "parent", value: at(startIds.slide) },
+                ]
+              : []),
             { node: group, prop: "box", value: { ...box(0), rotation } },
             { node, prop: "parent", value: at(parent) },
           ],
