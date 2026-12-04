@@ -7,6 +7,7 @@ import { limits } from "@airdesign/doom"
 import { ask, signInByCode, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type OriginalUpload } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
+import { drainOriginals } from "./doom/original.js"
 
 const bytes = Buffer.from("added picture bytes")
 const sha256 = createHash("sha256").update(bytes).digest("hex")
@@ -160,7 +161,7 @@ it("queues an added picture's object for removal when its deck is deleted for go
   expect(await keys(id)).toEqual([])
   expect((await admin.query("select key from deck.original_delete where key = $1", [key])).rows).toEqual([{ key }])
   await admin.query("update deck.original_delete set expires = now() - interval '1 second' where key = $1", [key])
-  await post("/decks/list", {})
+  await drainOriginals(admin, store, { batch: 1000 })
   expect(await store.size(key ?? "")).toBeUndefined()
 })
 

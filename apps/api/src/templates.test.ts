@@ -13,6 +13,7 @@ import { createHash } from "node:crypto"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { startIds } from "./doom/doom-start.js"
+import { drainOriginals } from "./doom/original.js"
 import { type Answer, type Person, type SharingStack, image, imageSha, sharingStack } from "./testing/sharing-stack.js"
 
 let stack: SharingStack
@@ -267,7 +268,7 @@ describe("what a template hands out", () => {
     await stack.post(deckRoutes.trash.path, { deck }, author)
     await stack.post(deckRoutes.delete.path, { decks: [deck] }, author)
     await stack.admin.query("update deck.original_delete set expires = now() - interval '1 second'")
-    await stack.post(deckRoutes.list.path, {}, author)
+    await drainOriginals(stack.admin, stack.store, { batch: 1000 })
     expect(await use(template, invited)).toMatchObject({ ok: true })
     const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: imageSha }, stranger)
     expect(read).toMatchObject({ ok: true })
@@ -293,8 +294,9 @@ describe("what a template hands out", () => {
 
   it("names a new deck after the name it is asked for", async () => {
     const { template } = await published("everyone")
-    const made = await call(templateRoutes.use, { template, name: "Board update" }, stranger)
-    const decks = await stack.post(deckRoutes.list.path, {}, stranger)
+    const namer = await stack.person("namer")
+    const made = await call(templateRoutes.use, { template, name: "Board update" }, namer)
+    const decks = await stack.post(deckRoutes.list.path, {}, namer)
     expect(decks.decks).toContainEqual(expect.objectContaining({ deck: made.deck, name: "Board update" }))
   })
 })
@@ -310,7 +312,8 @@ it("removes a leaving account's templates and shares but keeps the decks others 
   await stack.post(shareRoutes.share.path, { deck, email: invited.email, role: "can-edit" }, leaving)
   const theirs = await stack.deckOf(author)
   await stack.post(shareRoutes.share.path, { deck: theirs, email: leaving.email, role: "can-view" }, author)
-  const made = await use(template, stranger)
+  const user = await stack.person("user")
+  const made = await use(template, user)
   await stack.post(accountRoutes.delete.path, { email: leaving.email }, leaving)
   for (const [table, where] of [
     ["deck.template", "owner = $1"],
@@ -324,8 +327,8 @@ it("removes a leaving account's templates and shares but keeps the decks others 
   }
   const shared = await stack.admin.query("select count(*)::int as rows from deck.deck_share where deck_id = $1", [deck])
   expect(shared.rows).toEqual([{ rows: 0 }])
-  expect(await call(doomRoutes.open, { deck: made.deck }, stranger)).toMatchObject({ ok: true })
-  const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: imageSha }, stranger)
+  expect(await call(doomRoutes.open, { deck: made.deck }, user)).toMatchObject({ ok: true })
+  const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: imageSha }, user)
   expect(Buffer.from(stack.store.get(read.url))).toEqual(image)
   expect(await call(templateRoutes.get, { template }, invited)).toEqual({ ok: false, refusal: "missing" })
 })

@@ -67,7 +67,7 @@ it("retries a failed picture deletion after storage recovers without another acc
   const logged = vi.spyOn(process.stderr, "write").mockImplementation(() => true)
   try {
     expect((await post("/decks/delete", { decks: [id] })).json).toEqual({ ok: true, deleted: [id] })
-    await post("/decks/list", {})
+    await drainOriginals(admin, store, { batch: 1000 })
   } finally {
     failing.mockRestore()
     logged.mockRestore()
@@ -103,4 +103,55 @@ it("keeps draining the rows behind a row that always fails", async () => {
     logged.mockRestore()
     await admin.query("delete from deck.original_delete where key like 'stuck/%'")
   }
+})
+
+it("answers the deck list without deleting a queued picture", async () => {
+  const id = `listed${String(++sequence)}${String(Date.now())}`
+  await post("/doom/create", { deck: id })
+  const object = `media/listed/${id}/picture`
+  await admin.query("insert into deck.media (key, deck, sha256, bytes) values ($1, $2, 'abc', $3)", [
+    object,
+    id,
+    bytes.length,
+  ])
+  store.objects.set(object, bytes)
+  await post("/decks/trash", { deck: id })
+  await post("/decks/delete", { decks: [id] })
+  const deleting = vi.spyOn(store, "delete")
+  try {
+    expect((await post("/decks/list", {})).json).toMatchObject({ ok: true })
+    expect(deleting).not.toHaveBeenCalled()
+  } finally {
+    deleting.mockRestore()
+  }
+  expect(await store.size(object)).toBe(bytes.length)
+})
+
+it("deletes queued pictures several at a time", async () => {
+  const keys = Array.from({ length: 6 }, (_, index) => `together/${String(index)}`)
+  for (const key of keys) {
+    store.objects.set(key, bytes)
+    await admin.query(
+      "insert into deck.original_delete (key, owner, expires) values ($1, 'nobody@example.com', now() - interval '1 second')",
+      [key],
+    )
+  }
+  const real = store.delete.bind(store)
+  let running = 0
+  let most = 0
+  const deleting = vi.spyOn(store, "delete").mockImplementation(async (object) => {
+    running += 1
+    most = Math.max(most, running)
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    running -= 1
+    return real(object)
+  })
+  try {
+    await drainOriginals(admin, store, { batch: 1000 })
+  } finally {
+    deleting.mockRestore()
+  }
+  expect(most).toBeGreaterThan(1)
+  for (const key of keys) expect(await store.size(key)).toBeUndefined()
+  expect((await admin.query("select key from deck.original_delete where key like 'together/%'")).rows).toEqual([])
 })

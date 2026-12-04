@@ -3,6 +3,8 @@ import type { Sql } from "../platform/pool.js"
 
 type Queued = { readonly key: string; readonly expired: boolean }
 
+const together = 8
+
 async function attempt(db: Sql, store: OriginalStore, row: Queued): Promise<void> {
   await db.query("update deck.original_delete set attempted = now() where key = $1", [row.key])
   try {
@@ -26,7 +28,11 @@ export async function drainOriginals(
        where $1::text is null or owner = $1 order by attempted, key limit $2`,
       [options.owner ?? null, options.batch ?? 100],
     )
-    for (const row of result.rows) await attempt(db, store, row)
+    const queue = [...result.rows]
+    const worker = async () => {
+      for (let row = queue.shift(); row !== undefined; row = queue.shift()) await attempt(db, store, row)
+    }
+    await Promise.all(Array.from({ length: together }, worker))
   } catch {
     process.stderr.write("api original drain failed\n")
   }

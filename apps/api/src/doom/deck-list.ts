@@ -2,8 +2,6 @@ import type { DeckAnswers } from "../platform/deck-answer.js"
 import type { DeckId } from "@airdesign/catalog"
 
 import type { Sql } from "../platform/pool.js"
-import { drainOriginals } from "./original.js"
-import type { OriginalStore } from "../platform/original-store.js"
 
 type Listed = {
   readonly deck: DeckId
@@ -85,7 +83,6 @@ function listed(row: ListRow): Listed {
 export async function listDecks(
   db: Sql,
   email: string,
-  store?: OriginalStore,
 ): Promise<{
   readonly ok: true
   readonly account: { readonly email: string }
@@ -93,7 +90,6 @@ export async function listDecks(
   readonly trash: ListedTrash[]
 }> {
   await db.query(expireSql, [email])
-  await drainOriginals(db, store, { owner: email })
   const result = await db.query<ListRow>(listSql, [email])
   const decks: Listed[] = []
   const trash: ListedTrash[] = []
@@ -147,7 +143,7 @@ export async function deleteDecks(
 }
 
 export const deckListAnswers = {
-  list: (db, _, email, store) => listDecks(db, email, store),
+  list: (db, _, email) => listDecks(db, email),
   star: starDeck,
   trash: trashDeck,
   restore: restoreDeck,

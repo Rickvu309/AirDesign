@@ -86,7 +86,7 @@ server.on("connection", (socket) => {
 })
 
 function drain(): void {
-  void drainOriginals(deck, originals)
+  void drainOriginals(deck, originals, { batch: 1000 })
 }
 
 drain()
