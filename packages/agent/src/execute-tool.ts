@@ -1,4 +1,4 @@
-import { readCreateDeck, readExecute, readNamedDeck, type SlideFormat } from "@airdesign/catalog"
+import { readCreateDeck, readExecute, readNamedDeck, shareVerbs, type SlideFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { style, styles } from "@airdesign/taste"
 
@@ -14,6 +14,7 @@ import { problemsNote, listed } from "./problems-answer.js"
 import { onceIds } from "./once-ids.js"
 import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer, type ScriptEnd } from "./script-pool.js"
+import { isShareVerb, runShareOp } from "./share-ops.js"
 import {
   isTemplateVerb,
   runTemplateOp,
@@ -23,7 +24,8 @@ import {
   templateVerbs,
 } from "./template-ops.js"
 
-const scripts = scriptPool([...verbs, ...templateVerbs, "createDeck"])
+const scripts = scriptPool([...verbs, ...templateVerbs, ...shareVerbs, "createDeck"])
+const sharingChanged = "Sharing changed as each call ran."
 
 function opSaid(op: number, verb: string, answer: Answer): { said: string; fields: Readonly<Record<string, unknown>> } {
   const said = String(answer.fields.note)
@@ -37,6 +39,13 @@ async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAn
       const found = await runTemplateOp(plan.host, verb, fields)
       if (found.ok) return found
       throw new OpRefused(opSaid(plan.ops, verb, found.answer))
+    }
+    if (isShareVerb(verb)) {
+      plan.ops += 1
+      const done = await runShareOp(plan.host, verb, fields, plan.opened.deck)
+      if (!done.ok) throw new OpRefused(opSaid(plan.ops, verb, done.answer))
+      if (verb !== "people") plan.shared = true
+      return done
     }
     if (verb === "createDeck") {
       plan.ops += 1
@@ -157,7 +166,8 @@ function resultOf(end: Extract<ScriptEnd, { ok: true }>): { readonly result?: un
   }
 }
 
-function leadOf(landed: Landed | undefined): string {
+function leadOf(landed: Landed | undefined, shared: boolean): string {
+  if (landed === undefined && shared) return `${sharingChanged} The deck did not.`
   if (landed === undefined) return "Nothing changed: the script only read the deck."
   if (landed.unchanged === true) return "Nothing changed: the deck already holds every value the script set."
   return "Landed as one undo step."
@@ -210,9 +220,17 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   let creation: Creation | undefined
   let failure: Answer | undefined
   let ops = 0
+  let shared = false
   const operation = async (verb: string, fields: unknown): Promise<OpAnswer> => {
     ops += 1
-    if (isTemplateVerb(verb)) {
+    if (isShareVerb(verb)) {
+      const done = await runShareOp(host, verb, fields, undefined)
+      if (done.ok) {
+        if (verb !== "people") shared = true
+        return done
+      }
+      failure = told(false, opSaid(ops, verb, done.answer).fields)
+    } else if (isTemplateVerb(verb)) {
       const found = await runTemplateOp(host, verb, fields)
       if (found.ok) return found
       failure = told(false, opSaid(ops, verb, found.answer).fields)
@@ -245,7 +263,8 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
         note: "Use createDeck({ name, style }) or createDeck({ template }), or send a deck id.",
       })
     const cut = kept.cut === undefined ? "" : ` ${kept.cut}`
-    return answered(`Nothing changed: the script only read templates.${cut}`, {
+    const lead = shared ? sharingChanged : "Nothing changed: the script only read templates."
+    return answered(`${lead}${cut}`, {
       ok: true,
       ...(kept.result === undefined ? {} : { result: kept.result }),
       ...logs,
@@ -325,7 +344,7 @@ export async function executeTool(
   const runId = landed === undefined || landed.unchanged === true ? input.runId : plan.run
   const kept = resultOf(end)
   const note = [
-    leadOf(landed),
+    leadOf(landed, plan.shared === true),
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
     ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
     ...shots.notes,

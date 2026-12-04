@@ -23,6 +23,10 @@ A template is a deck someone published for reuse. These calls work with or witho
 
 One script can find and use a template: `const [found] = templates({ query: "pitch", scope: "community" }); createDeck({ template: found.id, name: "Acme seed pitch" })`. Then change the copy's words to the person's content. The template's layout stays yours to keep.
 
+## Share
+
+Owner only; each call applies as it runs, and `deck` defaults to the open deck: `people({ deck? })`, `share({ deck?, email, role })` with `role` `"can-view"` or `"can-edit"`, `shareLink({ deck?, access, role })` with `access` `"restricted"` or `"everyone"`, `unshare({ deck?, email })`. For a template: `people({ template })`, `share({ template, email })`, `unshare({ template, email })`, `templateAccess({ template, visibility })`, `publishTemplate({ template, name?, description?, tags?, visibility? })`; `makeTemplate({ deck?, keepImages? })` copies the deck as a private template with placeholder words. Edits stay private until the next publish.
+
 ## The script
 
 - Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide, fill it, measure it and fix it.

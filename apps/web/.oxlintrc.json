@@ -75,7 +75,6 @@
           "src/editor/shape-tool.tsx": 3,
           "src/editor/slide-sidebar.tsx": 1,
           "src/editor/zoom-menu.tsx": 1,
-          "src/export/export-dialog.tsx": 6,
           "src/settings/account-card.tsx": 1
         }
       }
@@ -96,8 +95,7 @@
           "src/components/ui/switch.tsx": 1,
           "src/decks/agent-promo.tsx": 4,
           "src/decks/connect-agent.tsx": 1,
-          "src/decks/screens/trash-list.tsx": 1,
-          "src/export/export-dialog.tsx": 1
+          "src/decks/screens/trash-list.tsx": 1
         }
       }
     ],
@@ -132,7 +130,6 @@
           "src/editor/notes-bar.tsx": 1,
           "src/editor/slide-list-item.tsx": 1,
           "src/editor/zoom-menu.tsx": 1,
-          "src/export/export-dialog.tsx": 1,
           "src/present/present-show.tsx": 1,
           "src/present/presenter-view.tsx": 1
         }

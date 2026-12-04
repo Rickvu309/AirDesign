@@ -160,6 +160,7 @@ describe("database migrations", () => {
       ["doom_agent_read", noDelete],
       ["doom_edit", "INSERT SELECT"],
       ["doom_node", noDelete],
+      ["invite_mail", "DELETE INSERT SELECT"],
       ["media", "DELETE INSERT SELECT"],
       ["original_delete", full],
       ["template", full],

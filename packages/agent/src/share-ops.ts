@@ -1,0 +1,67 @@
+import {
+  readShareAsk,
+  shareVerbs,
+  templateLimits,
+  type DeckId,
+  type ShareAsk,
+  type ShareVerb,
+} from "@airdesign/catalog"
+
+import { refused } from "./answer.js"
+import type { DeckHost, Shared } from "./deck-host.js"
+import { templateMissing, type TemplateOpAnswer } from "./template-ops.js"
+
+export const isShareVerb = (verb: string): verb is ShareVerb => (shareVerbs as readonly string[]).includes(verb)
+
+export const shareOwnerOnly =
+  "Only the owner can change who has access, change a template's access, or publish it. Ask the owner to do it."
+
+const whichOne = "Send either deck or template, not both. Leave both out to mean the deck this call opened."
+const needsDeck = "Send deck, or call this with a deck open."
+const needsRole = 'A deck share needs role: "can-view" or "can-edit".'
+const noRole = "A template has one role, can use, so send no role."
+const notYou = "Share with someone other than the owner."
+const full = `This has reached the most people it can be shared with: ${String(templateLimits.people)}.`
+
+function aimed(ask: ShareAsk, open: DeckId | undefined): ShareAsk | string {
+  if (ask.verb === "templateAccess" || ask.verb === "publishTemplate") return ask
+  if (ask.verb === "makeTemplate") {
+    const deck = ask.deck ?? open
+    return deck === undefined ? needsDeck : { ...ask, deck }
+  }
+  const template = "template" in ask ? ask.template : undefined
+  if (template !== undefined && ask.deck !== undefined) return whichOne
+  if (ask.verb === "share" && template !== undefined && ask.role !== undefined) return noRole
+  if (template !== undefined) return ask
+  const deck = ask.deck ?? open
+  if (deck === undefined) return needsDeck
+  if (ask.verb === "share" && ask.role === undefined) return needsRole
+  return { ...ask, deck }
+}
+
+function refusedShare(failed: Extract<Shared, { ok: false }>) {
+  if (failed.refusal === "owner") return refused("owner", { note: shareOwnerOnly })
+  if (failed.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
+  if (failed.refusal === "limit") return refused("limit", { note: full })
+  if (failed.refusal === "field") return refused("field", { field: "email", note: notYou })
+  if (failed.refusal === "deck") return refused("deck")
+  return refused("store")
+}
+
+export async function runShareOp(
+  host: DeckHost,
+  verb: ShareVerb,
+  fields: unknown,
+  open: DeckId | undefined,
+): Promise<TemplateOpAnswer> {
+  const read = readShareAsk(verb, fields === undefined ? {} : fields)
+  if (!read.ok) {
+    const { ok: _ok, refusal, ...detail } = read
+    return { ok: false, answer: refused(refusal, detail) }
+  }
+  const ask = aimed(read.ask, open)
+  if (typeof ask === "string") return { ok: false, answer: refused("field", { note: ask }) }
+  if (host.sharing === undefined) return { ok: false, answer: refused("store") }
+  const done = await host.sharing(ask)
+  return done.ok ? { ok: true, value: done.value } : { ok: false, answer: refusedShare(done) }
+}

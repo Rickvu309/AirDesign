@@ -5,11 +5,19 @@ import { accountKey, finished, scoped, storeName, transaction } from "./device.j
 import { readFoldRows, writeFoldRows, type Written } from "./fold-rows.js"
 import { readRange, signedIn } from "./store.js"
 
-export type Saved = { readonly fold?: doom.Doom; readonly queue: readonly Queued[] }
+type KeptRole = "owner" | "can-edit" | "can-view"
+
+const keptRoles: readonly unknown[] = ["owner", "can-edit", "can-view"]
+
+export type Saved = { readonly fold?: doom.Doom; readonly queue: readonly Queued[]; readonly role?: KeptRole }
 
 export type DoomStorage = {
   read(): Promise<Saved | undefined>
-  write(changed: { readonly fold?: doom.Doom; readonly queue?: readonly Queued[] }): Promise<void>
+  write(changed: {
+    readonly fold?: doom.Doom
+    readonly queue?: readonly Queued[]
+    readonly role?: KeptRole
+  }): Promise<void>
   drop(): Promise<void>
 }
 
@@ -36,6 +44,8 @@ export function keepDoom(storage: DoomStorage, keep: (kept: boolean) => void) {
 }
 
 export const doomQueuePrefix = (deck: string): string => `${deck}\u0004queue\u0004`
+
+const doomRoleKey = (deck: string): string => `${deck}\u0004role`
 
 const stampLength = 11
 
@@ -81,7 +91,12 @@ export function deviceStorage(deck: string): DoomStorage {
     async read() {
       const account = accountKey()
       if (account === undefined) return undefined
-      const [copy, kept] = await Promise.all([readFoldRows(account, deck), readRange(prefix)])
+      const [copy, kept, roles] = await Promise.all([
+        readFoldRows(account, deck),
+        readRange(prefix),
+        readRange(doomRoleKey(deck)),
+      ])
+      const role = roles.find(({ key }) => key === doomRoleKey(deck))?.value
       written = copy
       const fold = copy?.fold
       const queue: Queued[] = []
@@ -93,9 +108,13 @@ export function deviceStorage(deck: string): DoomStorage {
         queue.push(queued)
       }
       if (fold === undefined && queue.length === 0) return undefined
-      return { ...(fold === undefined ? {} : { fold }), queue }
+      return {
+        ...(fold === undefined ? {} : { fold }),
+        queue,
+        ...(keptRoles.includes(role) ? { role: role as KeptRole } : {}),
+      }
     },
-    async write({ fold, queue }) {
+    async write({ fold, queue, role }) {
       const puts: { readonly key: string; readonly value: unknown }[] = []
       const drops: string[] = []
       const next = new Map(rows)
@@ -114,6 +133,7 @@ export function deviceStorage(deck: string): DoomStorage {
           puts.push({ key, value: queued })
         }
       }
+      if (role !== undefined) puts.push({ key: doomRoleKey(deck), value: role })
       if (fold === undefined && puts.length === 0 && drops.length === 0) return
       const account = signedIn()
       const writing = await transaction("readwrite")
@@ -141,9 +161,14 @@ export function memoryStorage(): DoomStorage & { readonly saved: () => Saved | u
     async read() {
       return saved
     },
-    async write({ fold, queue }) {
+    async write({ fold, queue, role }) {
       const next = fold ?? saved?.fold
-      saved = { ...(next === undefined ? {} : { fold: next }), queue: queue ?? saved?.queue ?? [] }
+      const kept = role ?? saved?.role
+      saved = {
+        ...(next === undefined ? {} : { fold: next }),
+        queue: queue ?? saved?.queue ?? [],
+        ...(kept === undefined ? {} : { role: kept }),
+      }
     },
     async drop() {
       saved = undefined

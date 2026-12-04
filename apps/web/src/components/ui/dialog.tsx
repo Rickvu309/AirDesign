@@ -22,13 +22,17 @@ function DialogOverlay({
   className,
   variant = "default",
   ...props
-}: DialogPrimitive.Backdrop.Props & { variant?: "default" | "dimmed" }) {
+}: DialogPrimitive.Backdrop.Props & { variant?: "default" | "dimmed" | "sheet" }) {
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
         "fixed inset-0 isolate z-50 transition-opacity duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0",
-        variant === "dimmed" ? "bg-black/25 motion-reduce:transition-none" : "bg-black/10",
+        variant === "dimmed"
+          ? "bg-black/25 motion-reduce:transition-none"
+          : variant === "sheet"
+            ? "bg-black/28"
+            : "bg-black/10",
         className,
       )}
       {...props}
@@ -40,7 +44,7 @@ function DialogPopup({
   className,
   variant = "default",
   ...props
-}: DialogPrimitive.Popup.Props & { variant?: "default" | "form" }) {
+}: DialogPrimitive.Popup.Props & { variant?: "default" | "form" | "sheet" }) {
   return (
     <DialogPrimitive.Popup
       data-slot="dialog-popup"
@@ -48,6 +52,8 @@ function DialogPopup({
         "transition-[opacity,scale] duration-200 ease-out data-starting-style:opacity-0 data-starting-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150",
         variant === "form" &&
           "fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-100 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-2xl bg-background p-6 text-foreground shadow-[var(--shadow-confirmation)] outline-none motion-reduce:transition-none",
+        variant === "sheet" &&
+          "fixed top-1/2 left-1/2 z-50 w-124 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-transparent bg-white shadow-[var(--shadow-sheet)] outline-none",
         className,
       )}
       {...props}

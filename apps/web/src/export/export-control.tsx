@@ -1,33 +1,64 @@
 import { useRef, type Ref } from "react"
 import { Button } from "@/components/ui/button"
-import { productCopy } from "@/copy/product-copy"
-import { ExportDialog } from "@/export/export-dialog"
+import { templateCopy } from "@/copy/template-copy"
 import type { ExportFlow } from "@/export/export-flow"
 import { PrintSheet } from "@/export/print-sheet"
+import { ShareDialog } from "@/export/share-dialog"
+import type { ShareState } from "@/export/share-state"
+import { useShare } from "@/export/use-share"
 
-function ExportButton({ onClick, ref }: { readonly onClick: () => void; readonly ref: Ref<HTMLButtonElement> }) {
+function ShareButton({ onClick, ref }: { readonly onClick: () => void; readonly ref: Ref<HTMLButtonElement> }) {
   return (
-    <Button ref={ref} type="button" variant="default" size="dense" onClick={onClick}>
-      {productCopy.exportDeck}
+    <Button ref={ref} type="button" variant="signature" size="dense-press" onClick={onClick}>
+      {templateCopy.share}
     </Button>
   )
 }
 
-export function ExportControl({ flow }: { readonly flow: ExportFlow }) {
+export function ExportControl({
+  flow,
+  deck,
+  live,
+  start,
+  onMakeTemplate,
+}: {
+  readonly flow: ExportFlow
+  readonly deck: string
+  readonly live: boolean
+  readonly start: { readonly share?: ShareState }
+  readonly onMakeTemplate?: ((options: { keepImages: boolean }) => void) | undefined
+}) {
   const button = useRef<HTMLButtonElement>(null)
-  const { target, open, choice, printing } = flow.control
+  const { target, open, tab, choice, printing } = flow.control
+  const shared = useShare(deck, target.view.rev, live, start)
   return (
     <>
-      <ExportButton ref={button} onClick={flow.control.openDialog} />
-      <ExportDialog
+      <ShareButton
+        ref={button}
+        onClick={() => {
+          shared.reload()
+          flow.control.openDialog("share")
+        }}
+      />
+      <ShareDialog
+        deckName={target.name}
+        view={target.view}
+        {...(target.slides[0] === undefined ? {} : { firstSlide: target.slides[0] })}
+        tab={tab}
+        onTab={flow.control.setTab}
+        share={shared.share}
+        failed={shared.failed}
+        onRetry={shared.reload}
+        actions={shared.actions}
         open={open}
         choice={choice}
         count={target.slides.length}
         skipped={target.skipped}
-        exporting={open && printing !== null}
+        exporting={open && tab === "export" && printing !== null}
         finalFocus={button}
         onChoice={flow.control.setChoice}
         onExport={() => flow.control.print(choice)}
+        {...(onMakeTemplate === undefined ? {} : { onMakeTemplate })}
         onClose={flow.control.close}
       />
       {printing === null ? null : (

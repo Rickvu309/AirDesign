@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
 import { productCopy, tabTitleOf, zoomCopy, zoomToOf } from "../../apps/web/src/copy/product-copy"
+import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { test } from "./api-stack"
@@ -45,7 +46,7 @@ test("the Doom editor is the old editor's page: its columns, the slide number, n
   const right = page.locator("[data-editor-panel]")
   await expect(right.locator("[data-zoom-readout]")).toBeVisible()
   await expect(right.getByRole("button", { name: presentCopy.present })).toBeVisible()
-  await expect(right.getByRole("button", { name: productCopy.exportDeck, exact: true })).toBeEnabled()
+  await expect(right.getByRole("button", { name: templateCopy.share, exact: true })).toBeEnabled()
   await expect(right.locator("[data-aira-panel]")).toBeVisible()
   await expect(page.locator("[data-zoom-percent]")).toHaveCount(0)
 })

@@ -1,9 +1,6 @@
 export const exportCopy = {
-  title: "Export",
   close: "Close",
   slides: "Slides",
-  allSlides: "All slides",
-  currentSlide: "Current slide",
   range: "Range",
   from: "First slide",
   to: "Last slide",

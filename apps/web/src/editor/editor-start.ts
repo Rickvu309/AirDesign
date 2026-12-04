@@ -5,6 +5,7 @@ import type { Saving } from "@/editing/save-shown"
 import type { ShownPanel } from "@/editor/kept-panel"
 import type { ShapesShown } from "@/editor/shape-tool"
 import type { ExportStart } from "@/export/export-flow"
+import type { ShareState } from "@/export/share-state"
 import type { GridStart } from "./editor-grid"
 import type { Tool } from "./use-canvas-pointer"
 
@@ -19,6 +20,8 @@ export type EditorStart = {
   readonly templateAccess?: GeneralAccess
   readonly canMakeTemplate?: boolean
   readonly postExport?: boolean
+  readonly share?: ShareState
+  readonly viewOnly?: boolean
   readonly grid?: GridStart
   readonly fromAira?: boolean
 }

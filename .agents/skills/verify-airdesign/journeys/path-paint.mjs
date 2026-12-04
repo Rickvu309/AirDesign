@@ -3,7 +3,7 @@ import { dirname, join } from "node:path"
 import { PNG } from "pngjs"
 import paths from "../../../../tests/browser/fixtures/paint-paths.json" with { type: "json" }
 import { runPoppler } from "../bin/browser.mjs"
-import { exportCopy, productCopy } from "../bin/product-copy.mjs"
+import { exportCopy, productCopy, templateCopy } from "../bin/product-copy.mjs"
 import { clickSlide, landNodes, openDoomDeck, readDoom, spot } from "../look/doom-deck.mjs"
 
 const colors = ["#d7263d", "#2e933c", "#1b98e0", "#f2c14e", "#8338ec"]
@@ -231,11 +231,9 @@ async function drivePaths(kit, cases, grid, checkVector = false) {
   if (canvas2x !== undefined) await writeFile(join(out, "canvas-2x.png"), canvas2x)
   if (thumb !== undefined) await writeFile(join(out, "filmstrip.png"), thumb)
 
-  await page.getByRole("button", { name: productCopy.exportDeck, exact: true }).click()
-  await page
-    .getByRole("dialog", { name: exportCopy.title })
-    .getByRole("button", { name: exportCopy.action, exact: true })
-    .click()
+  await page.getByRole("button", { name: templateCopy.share, exact: true }).click()
+  await page.getByRole("tab", { name: templateCopy.exportTab }).click()
+  await page.getByRole("dialog").getByRole("button", { name: exportCopy.action, exact: true }).click()
   await expect(page.locator("[data-print-page]")).toHaveCount(1)
   const pdfPath = join(out, "slide.pdf")
   const raster = join(out, "pdf")

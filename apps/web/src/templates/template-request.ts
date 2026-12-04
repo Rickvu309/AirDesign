@@ -1,3 +1,4 @@
+import type { TemplatePage } from "./template-pages"
 import { creatorRoutes, templateRoutes as templateApi, type TemplateScope } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { loadFontLayout } from "@airdesign/fonts"
@@ -20,14 +21,13 @@ const scopes: Readonly<Record<CommunityTab, TemplateScope>> = { explore: "commun
 
 export const templatePage = 24
 
-export type TemplatePage = { readonly templates: readonly ListedTemplate[]; readonly next: string | undefined }
-
-export async function listTemplates(tab: CommunityTab, after?: string): Promise<TemplatePage | undefined> {
+export async function listTemplates(tab: CommunityTab, after?: string): Promise<TemplatePage | "restart" | undefined> {
   const answer = await ask(templateApi.list, {
     scope: scopes[tab],
     limit: templatePage,
     ...(after === undefined ? {} : { after }),
   })
+  if (answer?.ok === false && answer.refusal === "field" && after !== undefined) return "restart"
   return answer?.ok === true
     ? { templates: answer.templates.map((summary) => listedOf(summary, tab)), next: answer.next }
     : undefined

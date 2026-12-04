@@ -52,11 +52,13 @@ async function heldSince(
     readonly rev: number
     readonly screenshots?: boolean | undefined
     readonly selection?: TabSelection | undefined
+    readonly role?: string | undefined
     readonly paints: boolean
   },
   email: string,
   signal: AbortSignal,
 ) {
+  let first: string | undefined | null = parsed.role ?? null
   for (;;) {
     const answered = new AbortController()
     const hold = AbortSignal.any([signal, answered.signal])
@@ -67,7 +69,9 @@ async function heldSince(
       if (signal.aborted) return undefined
       const caught = await sinceDoom(options.deck, parsed, email)
       if (!caught.ok) return caught
-      if (caught.edits.length > 0 || owed(options, parsed)) return withScreenshots(options, parsed, caught)
+      first = first === null ? caught.role : first
+      if (caught.edits.length > 0 || caught.role !== first || owed(options, parsed))
+        return withScreenshots(options, parsed, caught)
       options.screenshots.watchTab(email, { deck: parsed.deck, selection: parsed.selection }, hold)
       const wanted = await Promise.race([woken, jobs])
       if (signal.aborted) return undefined

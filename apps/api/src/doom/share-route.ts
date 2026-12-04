@@ -3,9 +3,11 @@ import type { ServerResponse } from "node:http"
 import { shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
+import type { Sender } from "../platform/mail.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
-import { type PeopleOf, deckPeople, linkDeck, shareDeck, sharedDecks, unshareDeck } from "./deck-share.js"
+import { type PeopleOf, type Tell, deckPeople, linkDeck, shareDeck, sharedDecks, unshareDeck } from "./deck-share.js"
+import { mailTeller } from "./share-mail.js"
 import {
   getTemplate,
   listTemplates,
@@ -24,7 +26,12 @@ import {
 } from "./templates.js"
 
 type ShareVisit = {
-  readonly options: { readonly deck: Sql; readonly originals?: OriginalStore | undefined }
+  readonly options: {
+    readonly deck: Sql
+    readonly originals?: OriginalStore | undefined
+    readonly send: Sender
+    readonly publicOrigin: string
+  }
   readonly mint: () => string
   readonly query: URLSearchParams
   readonly res: ServerResponse
@@ -79,9 +86,12 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
     }
   }
   const db = (visit: Visit) => visit.options.deck
+  const tell = (visit: Visit): Tell => mailTeller(visit.options.send, visit.options.publicOrigin)
   return [
     route(shareRoutes.people, (visit, parsed, email) => deckPeople(db(visit), parsed, email, http.people(visit))),
-    route(shareRoutes.share, (visit, parsed, email) => shareDeck(db(visit), parsed, email, http.people(visit))),
+    route(shareRoutes.share, (visit, parsed, email) =>
+      shareDeck(db(visit), parsed, email, http.people(visit), tell(visit)),
+    ),
     route(shareRoutes.unshare, (visit, parsed, email) => unshareDeck(db(visit), parsed, email, http.people(visit))),
     route(shareRoutes.link, (visit, parsed, email) => linkDeck(db(visit), parsed, email, http.people(visit))),
     route(shareRoutes.shared, (visit, _parsed, email) => sharedDecks(db(visit), email)),
@@ -100,7 +110,9 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
     route(templateRoutes.people, (visit, parsed, email) =>
       templatePeople(db(visit), parsed, email, http.people(visit)),
     ),
-    route(templateRoutes.share, (visit, parsed, email) => shareTemplate(db(visit), parsed, email, http.people(visit))),
+    route(templateRoutes.share, (visit, parsed, email) =>
+      shareTemplate(db(visit), parsed, email, http.people(visit), tell(visit)),
+    ),
     route(templateRoutes.unshare, (visit, parsed, email) =>
       unshareTemplate(db(visit), parsed, email, http.people(visit)),
     ),

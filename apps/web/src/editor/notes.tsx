@@ -8,7 +8,7 @@ const idle = 600
 
 let sessions = 0
 
-function notesOf(view: doom.Doom, slide: doom.NodeId): string {
+export function notesOf(view: doom.Doom, slide: doom.NodeId): string {
   return doom.propOf(view.nodes.get(slide), "notes")?.chars ?? ""
 }
 
@@ -18,6 +18,7 @@ export function DoomNotes(props: {
   readonly client: EditorClient
   readonly view: doom.Doom
   readonly slide: doom.NodeId
+  readonly readOnly?: boolean
 }) {
   const { client, view, slide } = props
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -60,7 +61,29 @@ export function DoomNotes(props: {
 
   return (
     <div onBlur={leave}>
-      <NotesBar text={draft !== null && draft.slide === slide ? draft.text : notesOf(view, slide)} onEdit={edit} />
+      <NotesBar
+        text={draft !== null && draft.slide === slide ? draft.text : notesOf(view, slide)}
+        {...(props.readOnly === true ? {} : { onEdit: edit })}
+      />
     </div>
+  )
+}
+
+export function SlideNotes(props: {
+  readonly client: EditorClient
+  readonly view: doom.Doom
+  readonly slide: doom.NodeId
+  readonly readOnly: boolean
+  readonly width: number
+}) {
+  const { client, view, slide, readOnly, width } = props
+  if (readOnly && notesOf(view, slide).trim() === "") return null
+  return (
+    <>
+      <div data-notes-width style={{ width }}>
+        <DoomNotes client={client} view={view} slide={slide} readOnly={readOnly} />
+      </div>
+      <span className="block h-3" />
+    </>
   )
 }

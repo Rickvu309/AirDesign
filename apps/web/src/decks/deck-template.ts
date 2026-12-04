@@ -4,9 +4,9 @@ import { toast } from "@/components/ui/toast"
 import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
 import { post } from "@/decks/deck-request"
 
-async function madeTemplateDeck(deck: string): Promise<string | undefined> {
+async function madeTemplateDeck(deck: string, keepImages: boolean): Promise<string | undefined> {
   try {
-    const made = templateRoutes.make.result(await post(templateRoutes.make.path, { deck, keepImages: false }))
+    const made = templateRoutes.make.result(await post(templateRoutes.make.path, { deck, keepImages }))
     return made.ok ? made.template.deck : undefined
   } catch {
     return undefined
@@ -15,10 +15,10 @@ async function madeTemplateDeck(deck: string): Promise<string | undefined> {
 
 export function useMakeTemplate(open: (deck: string) => void = (deck) => window.location.assign(`/s/${deck}`)) {
   const [making, setMaking] = useState(false)
-  async function make(deck: string) {
+  async function make(deck: string, keepImages = false) {
     if (making) return
     setMaking(true)
-    const made = await madeTemplateDeck(deck)
+    const made = await madeTemplateDeck(deck, keepImages)
     if (made === undefined) {
       setMaking(false)
       toast.refusal(templateCopy.makeTemplateFailed)

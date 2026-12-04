@@ -129,6 +129,38 @@ describe("who reads and uses a template", () => {
     expect(await listed("mine", author)).toContain(template)
   })
 
+  it("emails an invited person once with the template's link", async () => {
+    const { template } = await published()
+    const invitee = stack.emailOf("invitee")
+    expect(await call(templateRoutes.share, { template, email: invitee }, author)).toMatchObject({ ok: true })
+    expect(await call(templateRoutes.share, { template, email: invitee }, author)).toMatchObject({ ok: true })
+    const mails = stack.mailsTo(invitee)
+    expect(mails).toHaveLength(1)
+    expect(mails[0]?.subject).toContain("Ada Lovelace")
+    expect(mails[0]?.text).toContain(`https://app.example/t/${template}`)
+    expect(JSON.stringify(mails[0])).not.toContain(author.email)
+  })
+
+  it("publishes and lists in Community in one call, or does neither", async () => {
+    const deck = await templateDeck()
+    const template = await stack.seedTemplate(deck, author)
+    const listedNow = async () => (await listed("community", stranger)).includes(template)
+    await stack.admin.query("update deck.doom set trashed = now() where id = $1", [deck])
+    expect(await call(templateRoutes.publish, { template, visibility: "community" }, author)).toMatchObject({
+      ok: false,
+    })
+    expect(await listedNow()).toBe(false)
+    expect((await stack.admin.query("select visibility from deck.template where id = $1", [template])).rows).toEqual([
+      { visibility: "restricted" },
+    ])
+    await stack.admin.query("update deck.doom set trashed = null where id = $1", [deck])
+    expect(await call(templateRoutes.publish, { template, visibility: "community" }, author)).toMatchObject({
+      ok: true,
+      template: { visibility: "community" },
+    })
+    expect(await listedNow()).toBe(true)
+  })
+
   it("keeps publishing, visibility and invites with the owner", async () => {
     const { template } = await published("everyone")
     for (const [route, body] of [

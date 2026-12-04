@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test"
 import { writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
-import { airaCopy, exportCopy, productCopy, slideListCopy } from "../bin/product-copy.mjs"
+import { airaCopy, exportCopy, productCopy, slideListCopy, templateCopy } from "../bin/product-copy.mjs"
 import { runPoppler } from "../bin/browser.mjs"
 import { openDoomDeck, readDoom, slowPaint } from "../look/doom-deck.mjs"
 import { connectOutsideAgent } from "./aira-panel.mjs"
@@ -83,8 +83,9 @@ export default async function drive(kit) {
   expect(view).toMatchObject({ ok: true })
   expect(Object.keys(view.fold.nodes).sort()).toEqual(Object.keys(before).sort())
 
-  await page.getByRole("button", { name: productCopy.exportDeck, exact: true }).click()
-  await page.getByRole("dialog", { name: exportCopy.title }).getByRole("button", { name: exportCopy.action }).click()
+  await page.getByRole("button", { name: templateCopy.share, exact: true }).click()
+  await page.getByRole("tab", { name: templateCopy.exportTab }).click()
+  await page.getByRole("dialog").getByRole("button", { name: exportCopy.action }).click()
   const print = page.locator("[data-print-page]")
   await expect(print).toHaveCount(2, slowPaint)
   await expect(print.locator(inCalendar)).toHaveCount(0)

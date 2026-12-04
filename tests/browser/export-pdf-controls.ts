@@ -1,9 +1,14 @@
-import type { Page } from "@playwright/test"
-import { exportCopy } from "../../apps/web/src/copy/export-copy"
-import { productCopy } from "../../apps/web/src/copy/product-copy"
+import { expect, type Page } from "@playwright/test"
+import { templateCopy } from "../../apps/web/src/copy/template-copy"
 
-export const dialog = (page: Page) => page.getByRole("dialog", { name: exportCopy.title })
-export const exportButton = (page: Page) => page.getByRole("button", { name: productCopy.exportDeck, exact: true })
+export const dialog = (page: Page) => page.getByRole("dialog")
+export const shareButton = (page: Page) => page.getByRole("button", { name: templateCopy.share, exact: true })
+
+export async function openExport(page: Page): Promise<void> {
+  await shareButton(page).click()
+  await dialog(page).getByRole("tab", { name: templateCopy.exportTab }).click()
+  await expect(dialog(page)).toHaveAttribute("data-share-dialog", "export")
+}
 
 export async function recordPrints(page: Page): Promise<void> {
   await page.addInitScript(() => {

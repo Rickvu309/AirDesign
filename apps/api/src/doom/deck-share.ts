@@ -1,24 +1,51 @@
 import { templateLimits, type DeckId } from "@airdesign/catalog"
 
-import type { Sql } from "../platform/pool.js"
+import { type Sql, withLock } from "../platform/pool.js"
 import { type DeckRole, deckRole } from "./deck-access.js"
 
 export type Person = { readonly name: string; readonly handle: string }
 export type PeopleOf = (emails: readonly string[]) => Promise<ReadonlyMap<string, Person>>
+export type Tell = (
+  to: string,
+  invite: { readonly kind: "deck" | "template"; readonly id: string; readonly by: string; readonly name: string },
+) => Promise<void>
 
 type Invitee = "can-view" | "can-edit"
+type Invite = Parameters<Tell>[1]
+
+const inviteLimits = { perOwner: 50 } as const
+
+const inviteMailSql = `
+insert into deck.invite_mail (owner, target, email)
+select $1, $2, $3
+where not exists (
+    select 1 from deck.invite_mail where target = $2 and email = $3 and sent_at > now() - interval '24 hours'
+  )
+  and (select count(*) from deck.invite_mail where owner = $1 and sent_at > now() - interval '24 hours') < $4
+returning email`
+
+export async function inviteOnce(db: Sql, owner: string, to: string, invite: Invite, tell: Tell) {
+  const target = `${invite.kind}:${invite.id}`
+  const logged = await withLock(db, `invite:${owner}`, (client) =>
+    client.query(inviteMailSql, [owner, target, to, inviteLimits.perOwner]),
+  )
+  if (logged.rows.length === 0) return { invite: "held" } as const
+  await tell(to, invite)
+  return { invite: "sent" } as const
+}
 type Refused = { readonly ok: false; readonly refusal: "deck" | "owner" | "field" | "limit" }
 
 const refused = (refusal: Refused["refusal"]): Refused => ({ ok: false, refusal })
 
-const headSql = "select owner, link_access, link_role from deck.doom where id = $1"
+const headSql = "select owner, name, link_access, link_role from deck.doom where id = $1"
 const sharesSql = "select email, role, invited_at from deck.deck_share where deck_id = $1 order by invited_at, email"
 const shareSql = `
 insert into deck.deck_share (deck_id, email, role)
 select $1, $2, $3 where (select count(*) from deck.deck_share where deck_id = $1) < $4
   or exists (select 1 from deck.deck_share where deck_id = $1 and email = $2)
 on conflict (deck_id, email) do update set role = excluded.role
-returning email`
+returning email, xmax = 0 as fresh`
+const wakeSql = "select pg_notify('deck', id || ':' || rev::text) from deck.doom where id = $1"
 const linkSql = "update deck.doom set link_access = $3, link_role = $4 where id = $1 and owner = $2 returning id"
 const sharedSql = `
 select d.id, d.name, d.edited, deck.deck_role(d.id, $1) as role
@@ -27,7 +54,12 @@ where s.email = $1 and d.owner <> $1 and d.trashed is null
 order by d.edited desc, d.id desc
 limit 200`
 
-type Head = { readonly owner: string; readonly link_access: "restricted" | "everyone"; readonly link_role: Invitee }
+type Head = {
+  readonly owner: string
+  readonly name: string
+  readonly link_access: "restricted" | "everyone"
+  readonly link_role: Invitee
+}
 type Share = { readonly email: string; readonly role: Invitee; readonly invited_at: Date }
 
 async function headOf(db: Sql, deck: DeckId): Promise<Head | undefined> {
@@ -69,13 +101,25 @@ export async function shareDeck(
   parsed: { readonly deck: DeckId; readonly email: string; readonly role: Invitee },
   email: string,
   people: PeopleOf,
+  tell: Tell,
 ) {
   const head = await ownedHead(db, parsed.deck, email)
   if ("ok" in head) return head
   if (parsed.email === email) return refused("field")
-  const placed = await db.query(shareSql, [parsed.deck, parsed.email, parsed.role, templateLimits.people])
-  if (placed.rows.length === 0) return refused("limit")
-  return deckPeople(db, parsed, email, people)
+  const placed = await db.query<{ fresh: boolean }>(shareSql, [
+    parsed.deck,
+    parsed.email,
+    parsed.role,
+    templateLimits.people,
+  ])
+  const row = placed.rows[0]
+  if (row === undefined) return refused("limit")
+  await db.query(wakeSql, [parsed.deck])
+  const answer = await deckPeople(db, parsed, email, people)
+  if (!row.fresh || !answer.ok) return answer
+  const by = (await people([email])).get(email)?.name ?? ""
+  const sent = await inviteOnce(db, email, parsed.email, { kind: "deck", id: parsed.deck, by, name: head.name }, tell)
+  return { ...answer, ...sent }
 }
 
 export async function unshareDeck(
@@ -87,6 +131,7 @@ export async function unshareDeck(
   const head = await ownedHead(db, parsed.deck, email)
   if ("ok" in head) return head
   await db.query("delete from deck.deck_share where deck_id = $1 and email = $2", [parsed.deck, parsed.email])
+  await db.query(wakeSql, [parsed.deck])
   return deckPeople(db, parsed, email, people)
 }
 
@@ -99,6 +144,7 @@ export async function linkDeck(
   const head = await ownedHead(db, parsed.deck, email)
   if ("ok" in head) return head
   await db.query(linkSql, [parsed.deck, email, parsed.access, parsed.role])
+  await db.query(wakeSql, [parsed.deck])
   return deckPeople(db, parsed, email, people)
 }
 

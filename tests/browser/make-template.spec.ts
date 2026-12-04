@@ -3,15 +3,14 @@ import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { signInBrowser, test, type Stack } from "./api-stack"
 import { openEditor, type Opened } from "./editor-deck"
-import { dialog, exportButton, printTitles, recordPrints } from "./export-pdf-controls"
+import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 
 const notice = (page: Page) => page.locator("[data-post-export-nudge]")
 
 async function exportPdf(page: Page): Promise<void> {
   const prints = (await printTitles(page)).length + 1
-  await exportButton(page).click()
-  await expect(dialog(page).getByRole("button", { name: exportCopy.action })).toBeFocused()
-  await page.keyboard.press("Enter")
+  await openExport(page)
+  await dialog(page).getByRole("button", { name: exportCopy.action }).press("Enter")
   await expect.poll(async () => (await printTitles(page)).length).toBe(prints)
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
 }

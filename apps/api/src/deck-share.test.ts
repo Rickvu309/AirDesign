@@ -29,6 +29,9 @@ const upload = (who: Person, deck: string) =>
   stack.post(deckRoutes.mediaUpload.path, { deck, bytes: 10, sha256: "b".repeat(64) }, who)
 const screenshots = (who: Person, deck: string) =>
   stack.post(doomRoutes.screenshots.path, { deck, rev: 1, screenshots: { keys: [], images: [] } }, who)
+const sharedWith = async (email: string, deck: string) =>
+  (await stack.admin.query("select 1 from deck.deck_share where deck_id = $1 and email = $2", [deck, email])).rows
+    .length === 1
 const share = (deck: string, email: string, role: "can-view" | "can-edit", by = owner) =>
   stack.post(shareRoutes.share.path, { deck, email, role }, by)
 
@@ -125,6 +128,89 @@ describe("a deck shared by email", () => {
       expect(await stack.post(path, body, editor)).toEqual({ ok: false, refusal: "owner" })
     expect(await stack.post(deckRoutes.trash.path, { deck }, editor)).toEqual({ ok: false, refusal: "owner" })
     expect(await share(deck, owner.email, "can-view")).toEqual({ ok: false, refusal: "field" })
+  })
+
+  it("emails a person once when a deck is first shared with them, with the deck's link", async () => {
+    const deck = await stack.deckOf(owner)
+    const invitee = stack.emailOf("invitee")
+    expect((await share(deck, invitee, "can-view")).ok).toBe(true)
+    expect((await share(deck, invitee, "can-edit")).ok).toBe(true)
+    const mails = stack.mailsTo(invitee)
+    expect(mails).toHaveLength(1)
+    expect(mails[0]?.text).toContain(`https://app.example/s/${deck}`)
+    expect(mails[0]?.html).toContain(`https://app.example/s/${deck}`)
+    expect(JSON.stringify(mails[0])).not.toContain(owner.email)
+  })
+
+  it("emails a person about a deck at most once a day, and says when it held the email back", async () => {
+    const deck = await stack.deckOf(owner)
+    const invitee = stack.emailOf("again")
+    expect(await share(deck, invitee, "can-view")).toMatchObject({ ok: true, invite: "sent" })
+    await stack.post(shareRoutes.unshare.path, { deck, email: invitee }, owner)
+    expect(await share(deck, invitee, "can-view")).toMatchObject({ ok: true, invite: "held" })
+    expect(stack.mailsTo(invitee)).toHaveLength(1)
+    expect(await share(deck, invitee, "can-edit")).not.toHaveProperty("invite")
+  })
+
+  it("holds invite emails back once an owner sent fifty in a day, and still shares", async () => {
+    const busy = await stack.person("busy")
+    const deck = await stack.deckOf(busy)
+    await stack.admin.query(
+      `insert into deck.invite_mail (owner, target, email, sent_at)
+      select $1, 'elsewhere', 'filler' || n || '@example.com', now() from generate_series(1, 50) n`,
+      [busy.email],
+    )
+    const invitee = stack.emailOf("late")
+    expect(await share(deck, invitee, "can-view", busy)).toMatchObject({ ok: true, invite: "held" })
+    expect(stack.mailsTo(invitee)).toHaveLength(0)
+    expect(await sharedWith(invitee, deck)).toBe(true)
+  })
+
+  it("answers a held follow at once when the person's role changes or their access ends", async () => {
+    const deck = await sharedDeck()
+    const rev = (await open(viewer, deck)).rev as number
+    const held = stack.post(doomRoutes.since.path, { deck, rev, wait: true }, viewer)
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect((await share(deck, viewer.email, "can-edit")).ok).toBe(true)
+    expect(await held).toMatchObject({ ok: true, role: "can-edit", edits: [] })
+    const revoked = stack.post(doomRoutes.since.path, { deck, rev, wait: true }, viewer)
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    await stack.post(shareRoutes.unshare.path, { deck, email: viewer.email }, owner)
+    expect(await revoked).toEqual({ ok: false, refusal: "owner" })
+  })
+
+  it("answers a held follow at once when the tab still holds an older role", async () => {
+    const deck = await sharedDeck()
+    const rev = (await open(viewer, deck)).rev as number
+    const answer = await stack.post(doomRoutes.since.path, { deck, rev, wait: true, role: "can-edit" }, viewer)
+    expect(answer).toMatchObject({ ok: true, role: "can-view", edits: [] })
+  })
+
+  it("never sends more than fifty invite emails a day, even when shares arrive at once", async () => {
+    const busy = await stack.person("racer")
+    const deck = await stack.deckOf(busy)
+    await stack.admin.query(
+      `insert into deck.invite_mail (owner, target, email, sent_at)
+      select $1, 'elsewhere', 'filler' || n || '@example.com', now() from generate_series(1, 40) n`,
+      [busy.email],
+    )
+    const answers = await Promise.all(
+      Array.from({ length: 30 }, (_, n) => share(deck, stack.emailOf(`burst${String(n)}`), "can-view", busy)),
+    )
+    expect(answers.filter((answer) => answer.invite === "sent")).toHaveLength(10)
+    const logged = await stack.admin.query("select count(*)::int as n from deck.invite_mail where owner = $1", [
+      busy.email,
+    ])
+    expect(logged.rows[0].n).toBe(50)
+  })
+
+  it("tells each caller its role on every catch-up, and follows a role change", async () => {
+    const deck = await sharedDeck()
+    expect(await since(viewer, deck)).toMatchObject({ ok: true, role: "can-view" })
+    expect(await since(editor, deck)).toMatchObject({ ok: true, role: "can-edit" })
+    expect(await since(owner, deck)).toMatchObject({ ok: true, role: "owner" })
+    expect((await share(deck, viewer.email, "can-edit")).ok).toBe(true)
+    expect(await since(viewer, deck)).toMatchObject({ ok: true, role: "can-edit" })
   })
 
   it("names people to everyone with access but shows their emails only to the owner", async () => {

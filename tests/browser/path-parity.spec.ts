@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
 import { PNG } from "pngjs"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
-import { productCopy } from "../../apps/web/src/copy/product-copy"
+import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test, type Stack } from "./api-stack"
 import { landNodes, openEditor, type Opened } from "./editor-deck"
@@ -64,8 +64,9 @@ test("the path scene exports as a PDF beside its canvas for the poppler check @p
   await page.evaluate(() => {
     window.print = () => {}
   })
-  await page.getByRole("button", { name: productCopy.exportDeck, exact: true }).click()
-  await page.getByRole("dialog", { name: exportCopy.title }).getByRole("button", { name: exportCopy.action }).click()
+  await page.getByRole("button", { name: templateCopy.share, exact: true }).click()
+  await page.getByRole("tab", { name: templateCopy.exportTab }).click()
+  await page.getByRole("dialog").getByRole("button", { name: exportCopy.action }).click()
   await expect(page.locator("[data-print-page]")).toHaveCount(1)
   const pdf = await page.pdf({ preferCSSPageSize: true })
   expect(pdfPages(pdf).map(({ box }) => box)).toEqual([[0, 0, 960, 540]])

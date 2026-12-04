@@ -18,7 +18,7 @@ import {
   spot,
   type Opened,
 } from "./editor-deck"
-import { dialog, exportButton, printTitles, recordPrints } from "./export-pdf-controls"
+import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 import {
   corpusBoxes,
   distance,
@@ -209,7 +209,7 @@ test("the 30 corpus icons export as PDF pages on a light and a dark style for th
   const pages: IconPage[] = []
   for (const [at, style] of styles.entries()) {
     pages.push(await placeCorpus(stack, opened, themes[at]!, at > 0))
-    await exportButton(page).click()
+    await openExport(page)
     await dialog(page).getByRole("button", { name: exportCopy.action }).click()
     await expect.poll(async () => (await printTitles(page)).length).toBe(at + 1)
     expect(await sharedIds(page)).toEqual([])

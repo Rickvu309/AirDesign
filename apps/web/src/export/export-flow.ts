@@ -13,7 +13,7 @@ export type ExportTarget = {
   readonly assetUrl: (asset: string) => string | undefined
 }
 
-export type ExportStart = "choosing" | "failed"
+export type ExportStart = "choosing" | "failed" | "share"
 
 type Printing = { readonly view: doom.Doom; readonly slides: readonly doom.NodeId[]; readonly run: number }
 
@@ -26,7 +26,8 @@ export type ExportFlow = {
 }
 
 function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
-  const [open, setOpen] = useState(start === "choosing")
+  const [open, setOpen] = useState(start === "choosing" || start === "share")
+  const [tab, setTab] = useState<"share" | "export">(start === "choosing" ? "export" : "share")
   const [choice, setChoice] = useState<ExportChoice>(() => firstChoice(target.slides.length))
   const [printing, setPrinting] = useState<Printing | null>(null)
   const [failed, setFailed] = useState<ExportFlow["failed"]>(start === "failed" ? "paint" : false)
@@ -50,14 +51,17 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
   return {
     target,
     open,
+    tab,
     choice,
     printing,
     failed,
     exported,
+    setTab,
     setChoice,
     print,
     dismissExported: () => setExported(false),
-    openDialog: () => {
+    openDialog: (nextTab: "share" | "export" = "share") => {
+      setTab(nextTab)
       if (open) return
       setFailed(false)
       setChoice(firstChoice(target.slides.length))

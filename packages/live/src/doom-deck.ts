@@ -17,6 +17,7 @@ import {
 } from "./doom-queue.js"
 import type { DoomRemote } from "./doom-remote.js"
 import type {
+  DeckRole,
   DoomDeck,
   DoomOptions,
   Notice,
@@ -54,7 +55,18 @@ async function start(remote: DoomRemote, raw: string, how: "create" | "open", op
   const storage = options.storage ?? deviceStorage(id.deck)
   const kept = await storage.read().catch(() => undefined)
   if (how === "open" && kept?.fold !== undefined)
-    return { ok: true, deck: connected(remote, id.deck, kept.fold, kept.queue, storage, options) }
+    return {
+      ok: true,
+      deck: connected(
+        remote,
+        id.deck,
+        kept.fold,
+        kept.queue,
+        storage,
+        options,
+        kept.role ?? (kept.queue.length > 0 ? "can-edit" : undefined),
+      ),
+    }
   const answer =
     how === "create" && options.source !== undefined
       ? await remote.create({ deck: id.deck, source: options.source })
@@ -62,8 +74,9 @@ async function start(remote: DoomRemote, raw: string, how: "create" | "open", op
   if (!answer.ok && answer.refusal === "deck") await storage.drop().catch(() => undefined)
   if (!answer.ok) return answer.refusal === "edit" ? { ok: false, refusal: "payload" } : answer
   const queue = kept?.queue ?? []
-  await storage.write({ fold: answer.fold, queue }).catch(() => undefined)
-  return { ok: true, deck: connected(remote, id.deck, answer.fold, queue, storage, options) }
+  const role = answer.role ?? (how === "create" ? "owner" : undefined)
+  await storage.write({ fold: answer.fold, queue, ...(role === undefined ? {} : { role }) }).catch(() => undefined)
+  return { ok: true, deck: connected(remote, id.deck, answer.fold, queue, storage, options, role) }
 }
 
 function connected(
@@ -73,6 +86,7 @@ function connected(
   firstQueue: readonly Queued[],
   storage: DoomStorage,
   options: DoomOptions,
+  firstRole: DeckRole | undefined,
 ): DoomDeck {
   const measure = () => options.measure?.() ?? estimate
   const nextOnce = (options.once ?? crypto.randomUUID).bind(crypto)
@@ -95,6 +109,11 @@ function connected(
   let running: Promise<Synced> | undefined
   let wanted = false
   const listeners = new Set<() => void>()
+  let role = firstRole
+  let lost = 0
+  let asked = 0
+  let applied = 0
+  const edits = () => role === "owner" || role === "can-edit"
 
   const view = () => projection.read(server, queue).view
 
@@ -161,8 +180,36 @@ function connected(
     return true
   }
 
-  const catchUp = () =>
-    catchDoom({ deck, since: (body) => remote.since(body), revision: () => server.rev, apply, resync })
+  function learn(next: DeckRole | undefined) {
+    if (next === undefined || next === role) return
+    role = next
+    void save({ role: next })
+    tell()
+  }
+
+  const since: DoomRemote["since"] = async (body, signal) => {
+    const sent = (asked += 1)
+    const answer = await remote.since(body, signal)
+    if (answer.ok && sent > applied) {
+      applied = sent
+      learn(answer.role)
+    }
+    return answer
+  }
+
+  function demote() {
+    const dropped = queue.map((each) => each.edit.once)
+    queue = []
+    forget(dropped)
+    undoSteps = []
+    redoSteps = []
+    role = "can-view"
+    if (dropped.length > 0) lost += 1
+    void save({ fold: server, queue, role })
+    tell()
+  }
+
+  const catchUp = () => catchDoom({ deck, since: (body) => since(body), revision: () => server.rev, apply, resync })
 
   async function reach(rev: number): Promise<boolean> {
     while (server.rev < rev) {
@@ -262,7 +309,17 @@ function connected(
       } else if (refusal === "size" || refusal === "field") {
         drop(once, { refused: refusal === "size" ? "limit" : "shape" })
       } else if (refusal === "stale") return offline
-      else return { ok: false, reason: "blocked", refusal }
+      else if (refusal === "owner") {
+        const access = await since({ deck, rev: server.rev }).catch(() => undefined)
+        if (access?.ok === false && (access.refusal === "owner" || access.refusal === "deck")) {
+          queue = []
+          await leave()
+          tell()
+          return { ok: false, reason: "blocked", refusal: "deck" }
+        }
+        demote()
+        return { ok: true }
+      } else return { ok: false, reason: "blocked", refusal }
       await save({ queue })
       tell()
       await catchUp().catch(() => undefined)
@@ -405,6 +462,7 @@ function connected(
   }
 
   function push(asked: readonly doom.Write[], pushing?: Parameters<DoomDeck["push"]>[1]): ReturnType<DoomDeck["push"]> {
+    if (!edits()) return { ok: true, unchanged: true }
     const now = view()
     const read = pushing?.read ?? (asked.some((write) => write.rebuildDrop !== undefined) ? now : undefined)
     if (read !== undefined && read !== now) return { ok: false, refused: { refused: "stale" } }
@@ -451,13 +509,14 @@ function connected(
 
   const following = followDoom({
     deck,
-    remote,
+    remote: { ...remote, since },
     revision: () => server.rev,
     leave,
     resync,
     apply,
     tell,
     pause: options.pause,
+    role: () => role,
     send: () => {
       if (queue.length > 0) void sync()
     },
@@ -477,9 +536,11 @@ function connected(
     status: () => (shownStatus = statusOf({ unsent: queue.length, reach: link, kept, aside: notices }, shownStatus)),
     mint,
     push,
-    undo: () => turn(undoSteps, redoSteps),
-    redo: () => turn(redoSteps, undoSteps),
-    undoRun,
+    role: () => role,
+    lost: () => lost,
+    undo: () => (edits() ? turn(undoSteps, redoSteps) : { ok: false, reason: "nothing" }),
+    redo: () => (edits() ? turn(redoSteps, undoSteps) : { ok: false, reason: "nothing" }),
+    undoRun: (run) => (edits() ? undoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
     sync,
     catchUp,
     ...following.shown,

@@ -25,10 +25,6 @@ import { ThinNoticeView, type ThinNotice } from "./thin-notice"
 import { SlideScreenshots } from "@/editing/use-slide-screenshots"
 import { PresentButton } from "@/present/present-button"
 import { usePresentKeys } from "@/present/present-keys"
-import { PresentLayer } from "@/present/present-layer"
-import { morphPairs } from "@/present/morph-pairs"
-import { showsOf } from "@/present/slide-arrival"
-import { usePresent } from "@/present/use-present"
 import { cn } from "@/lib/class-names"
 import { percentOf, scaleOf, type Zoom } from "./canvas-view"
 import { intentWrites } from "./editor-intents"
@@ -37,12 +33,14 @@ import { useAiraTarget } from "./use-aira-target"
 import { AiraDeckPanel } from "@/aira/aira-deck-panel"
 import { DesignPanel } from "./design-panel"
 import { DoomCanvas, type CanvasCommands, type CaretWords } from "./canvas"
-import { EditorGrid, type GridCommands, type GridShownZoom } from "./editor-grid"
+import { EditorGrid, type GridCommands } from "./editor-grid"
 import { GridLiveCanvas } from "./grid-live-canvas"
-import { DoomNotes } from "./notes"
+import { SlideNotes } from "./notes"
+import { useGridShown } from "./grid-shown"
+import { useViewOnly, ViewedSidebar, ViewedSlide, ViewOnlyMark } from "./view-only"
+import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 import { Thumb } from "./thumb"
 import { typingPreview } from "./typing-preview"
-import { followLink, linkAt } from "./present-links"
 import { noSelection, type Selection } from "./selection"
 import { useCurrentSlide } from "./use-current-slide"
 import { useAssetUrls } from "@/editing/use-asset-urls"
@@ -65,13 +63,16 @@ function Editing({
   id,
   start,
   measuring,
+  shareLive,
 }: {
   readonly client: EditorClient
   readonly id: string
   readonly start: EditorStart
   readonly measuring: RefObject<doom.Measure | null>
+  readonly shareLive: boolean
 }) {
   const view = useDoomView(client)
+  const { viewOnly, viewer } = useViewOnly(client, start.viewOnly)
   const saved = useSaveShown(client, start.save)
   const editingRuns = useEditingNow(view, Date.now, client.caught)
   const slides = useMemo(() => doom.slidesOf(view).map((each) => each.id), [view])
@@ -89,25 +90,19 @@ function Editing({
   const [tool, setTool] = useState<Tool>(start.tool ?? "move")
   const [panel, setPanel] = useKeptPanel(id, start.panel ?? (start.fromAira === true ? "agent" : undefined))
   const [zoom, setZoom] = useState<Zoom>("fit")
-  const [grid, setGrid] = useState(start.grid !== undefined)
+  const [gridAsked, setGrid] = useState(start.grid !== undefined)
+  const grid = gridAsked && !viewOnly
   const aira = useAiraTarget({ view, slides, slide, grid, layers: selection.ids })
   useEffect(() => {
     client.reportSelection(grid || slide === undefined ? undefined : { slide, ids: selection.ids })
   }, [client, grid, slide, selection.ids])
   const [leftGrid, setLeftGrid] = useState(false)
-  const [gridShown, setGridShown] = useState<GridShownZoom>({ percent: 25, fit: true, selection: false })
+  const [gridShown, onGridShown] = useGridShown()
   const gridCommands = useRef<GridCommands | null>(null)
   const liveGrid = useRef(false)
   const returnLive = useRef(false)
   const gridBegin = useRef<(() => void) | null>(null)
   const [gridRun, setGridRun] = useState<ActionRun>(idleRun)
-  const onGridShown = useCallback(
-    (next: GridShownZoom) =>
-      setGridShown((held) =>
-        held.percent === next.percent && held.fit === next.fit && held.selection === next.selection ? held : next,
-      ),
-    [],
-  )
   const onGridCommands = useCallback((next: GridCommands | null) => {
     gridCommands.current = next
   }, [])
@@ -182,16 +177,10 @@ function Editing({
     onCurrent: choose,
     assetUrl: assets.assetUrl,
   })
-  const present = usePresent({
-    count: slides.length,
-    current: strip.current,
-    shows: () => showsOf(view, slides),
-    morphOf: (from, to) => morphPairs(view, slides[from], slides[to]),
-    onLand: (at) => {
-      const landed = slides[at]
-      if (landed !== undefined) choose(landed)
-      setTimeout(() => presentButton.current?.focus({ preventScroll: true }))
-    },
+  const present = useDeckPresent(view, slides, strip.current, (at) => {
+    const landed = slides[at]
+    if (landed !== undefined) choose(landed)
+    setTimeout(() => presentButton.current?.focus({ preventScroll: true }))
   })
   usePresentKeys(present.show === null, (from) => present.start(from === "first" ? 0 : strip.current))
   useGridHistoryKeys(grid, client)
@@ -225,10 +214,10 @@ function Editing({
   const notice = noticeShown(saved.notice, exporting.failed) ?? rebuild.notice
   const tryAgain = (failed: ThinNotice) => {
     if (failed === "block-edits-dropped") rebuild.dismiss()
-    if (failed === "export-capacity") exporting.control.openDialog()
+    if (failed === "export-capacity") exporting.control.openDialog("export")
     if (failed === "export-failed" || failed === "export-fonts") exporting.tryAgain()
   }
-  const panelHidden = !open
+  const panelHidden = !open || viewOnly
   const pickPanel = (next: ShownPanel) => {
     setPanel(next)
     if (!open) setOpen(true)
@@ -243,9 +232,13 @@ function Editing({
   )
   const headActions = (
     <span className="flex items-center gap-1">
-      <PanelToggle open={open} working={airaWorking} onOpen={openPanel} />
+      {viewOnly ? (
+        <ViewOnlyMark shown={viewer} />
+      ) : (
+        <PanelToggle open={open} working={airaWorking} onOpen={openPanel} />
+      )}
       <PresentButton ref={presentButton} onClick={() => present.start(strip.current)} />
-      <ExportControl flow={exporting} />
+      <ExportControl flow={exporting} deck={id} live={shareLive} start={start} onMakeTemplate={mode.fromShare} />
     </span>
   )
   const headRule = <span aria-hidden="true" className="mx-0.5 block h-5 w-px bg-[var(--field-edge)]" />
@@ -274,7 +267,7 @@ function Editing({
     onCommands: onCanvasCommands,
     actionsOpen,
     onActionsOpen: setActionsOpen,
-    onExport: exporting.control.openDialog,
+    onExport: () => exporting.control.openDialog("export"),
     onTryAgain: tryAgain,
     onTyping,
     onWords: setWords,
@@ -354,41 +347,54 @@ function Editing({
         </>
       ) : (
         <>
-          <div className="contents" onKeyDownCapture={(event) => addAfterKey(event, strip)}>
-            <SlideSidebar
-              title={title}
-              strip={{
-                ...strip,
-                onSelect: (index) => {
-                  const id = slides[index]
-                  if (id !== undefined) chooseTarget(id)
-                },
-                onSelection: aira.onStripPicks,
-              }}
-              save={saved.save}
-              onRename={rename}
-              onMakeTemplate={mode.offer}
-              arrived={leftGrid}
-              arrival={{ view, caught: client.caught, still: `${slide ?? ""} ${String(scale)}` }}
-              onGrid={() => {
-                if (!returnLive.current) setSelection(noSelection)
-                setGrid(true)
-              }}
-            />
+          <div className="contents" onKeyDownCapture={viewOnly ? undefined : (event) => addAfterKey(event, strip)}>
+            {viewOnly ? (
+              <ViewedSidebar title={title} strip={strip} slides={slides} onSlide={choose} />
+            ) : (
+              <SlideSidebar
+                title={title}
+                strip={{
+                  ...strip,
+                  onSelect: (index) => {
+                    const id = slides[index]
+                    if (id !== undefined) chooseTarget(id)
+                  },
+                  onSelection: aira.onStripPicks,
+                }}
+                save={saved.save}
+                onRename={rename}
+                onMakeTemplate={mode.offer}
+                arrived={leftGrid}
+                arrival={{ view, caught: client.caught, still: `${slide ?? ""} ${String(scale)}` }}
+                onGrid={() => {
+                  if (!returnLive.current) setSelection(noSelection)
+                  setGrid(true)
+                }}
+              />
+            )}
           </div>
           <div className="flex min-w-0 flex-1 flex-col bg-canvas">
             {panelHidden ? (
               <div className="flex h-14 shrink-0 items-center justify-end pr-2" data-keeps-selection>
                 <Island>
-                  {slidesZoomMenu}
-                  {headRule}
+                  {viewOnly ? null : slidesZoomMenu}
+                  {viewOnly ? null : headRule}
                   {headActions}
                 </Island>
               </div>
             ) : null}
             <div ref={canvas.onCanvas} className="@container relative min-h-0 min-w-0 flex-1" data-editor-canvas>
               <TemplateOverlays mode={mode} exporting={exporting} />
-              {slide === undefined ? null : (
+              {slide === undefined ? null : viewOnly ? (
+                <ViewedSlide
+                  view={view}
+                  slide={slide}
+                  slideNumber={slideNumber(strip.current)}
+                  room={room}
+                  canvas={canvas}
+                  assetUrl={assets.assetUrl}
+                />
+              ) : (
                 <DoomCanvas
                   {...canvasProps}
                   slide={slide}
@@ -410,15 +416,13 @@ function Editing({
                 className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center pb-4"
               >
                 {slide === undefined ? null : (
-                  <>
-                    <div
-                      data-notes-width
-                      style={{ width: notesWidth(room, { width: size.w * scale, height: size.h * scale }) }}
-                    >
-                      <DoomNotes client={client} view={view} slide={slide} />
-                    </div>
-                    <span className="block h-3" />
-                  </>
+                  <SlideNotes
+                    client={client}
+                    view={view}
+                    slide={slide}
+                    readOnly={viewOnly}
+                    width={notesWidth(room, { width: size.w * scale, height: size.h * scale })}
+                  />
                 )}
                 <div ref={setToolbarHost} className="flex w-full justify-center px-4" />
               </div>
@@ -426,62 +430,55 @@ function Editing({
           </div>
         </>
       )}
-      <div className={panelHidden ? "hidden" : "contents"}>
-        <ResizablePanel panel={panel} compact={compact}>
-          <PanelHead>
-            {panelHidden ? null : grid ? gridZoomMenu : slidesZoomMenu}
-            {panelHidden ? null : headActions}
-          </PanelHead>
-          <div className={cn("flex min-h-0 flex-1 flex-col", panel === "agent" ? null : "hidden")}>
-            <AiraDeckPanel
-              deck={client}
-              view={view}
-              Slide={Thumb}
-              target={aira.target}
-              hasSlides={aira.hasSlides}
-              assetUrl={assets.assetUrl}
-              slides={slides}
-              onSlide={(next) => {
-                choose(next)
-                if (grid) closeGrid()
-              }}
-              onWorking={setAiraWorking}
-              onFinishedAway={finishAiraAway}
-              {...(start.aira === undefined ? {} : { start: start.aira })}
-            />
-          </div>
-          {panel === "design" && slide !== undefined ? (
-            <DesignPanel
-              deck={id}
-              client={client}
-              view={view}
-              slide={slide}
-              slideNumber={slideNumber(strip.current)}
-              selection={selection}
-              onSelection={setSelection}
-              words={words}
-              onCrop={setCropping}
-              onLinkWords={(link) => commands.current.linkWords(link)}
-            />
-          ) : null}
-        </ResizablePanel>
-      </div>
-      <PresentLayer
+      {viewOnly ? null : (
+        <div className={panelHidden ? "hidden" : "contents"}>
+          <ResizablePanel panel={panel} compact={compact}>
+            <PanelHead>
+              {panelHidden ? null : grid ? gridZoomMenu : slidesZoomMenu}
+              {panelHidden ? null : headActions}
+            </PanelHead>
+            <div className={cn("flex min-h-0 flex-1 flex-col", panel === "agent" ? null : "hidden")}>
+              <AiraDeckPanel
+                deck={client}
+                view={view}
+                Slide={Thumb}
+                target={aira.target}
+                hasSlides={aira.hasSlides}
+                assetUrl={assets.assetUrl}
+                slides={slides}
+                onSlide={(next) => {
+                  choose(next)
+                  if (grid) closeGrid()
+                }}
+                onWorking={setAiraWorking}
+                onFinishedAway={finishAiraAway}
+                {...(start.aira === undefined ? {} : { start: start.aira })}
+              />
+            </div>
+            {panel === "design" && slide !== undefined ? (
+              <DesignPanel
+                deck={id}
+                client={client}
+                view={view}
+                slide={slide}
+                slideNumber={slideNumber(strip.current)}
+                selection={selection}
+                onSelection={setSelection}
+                words={words}
+                onCrop={setCropping}
+                onLinkWords={(link) => commands.current.linkWords(link)}
+              />
+            ) : null}
+          </ResizablePanel>
+        </div>
+      )}
+      <DeckPresentLayer
         present={present}
         title={title}
-        count={slides.length}
-        size={{ width: size.w, height: size.h }}
-        paint={(index, width) => {
-          const shown = slides[index]
-          return shown === undefined ? null : (
-            <Thumb view={view} slide={shown} width={width} assetUrl={assets.assetUrl} />
-          )
-        }}
-        onFollow={(point) => {
-          const link = linkAt(view, point)
-          return link !== undefined && followLink(link, slides, present.go)
-        }}
-        notesOf={(index) => doom.propOf(view.nodes.get(slides[index] ?? ("" as doom.NodeId)), "notes")?.chars ?? ""}
+        view={view}
+        slides={slides}
+        size={size}
+        assetUrl={assets.assetUrl}
       />
     </div>
   )
@@ -512,5 +509,13 @@ export function Editor({
         <div className="h-full bg-canvas" />
       </div>
     )
-  return <Editing client={opening.deck} id={opening.id} start={started} measuring={measuring} />
+  return (
+    <Editing
+      client={opening.deck}
+      id={opening.id}
+      start={started}
+      measuring={measuring}
+      shareLive={open.remote === undefined}
+    />
+  )
 }

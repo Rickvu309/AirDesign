@@ -4,6 +4,7 @@ import {
   readCreateDeck,
   readTemplateAsk,
   readTemplatesAsk,
+  shareAskFields,
   toolInputSchema,
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
@@ -20,6 +21,7 @@ const operations = new Map(Object.entries(verbFields))
 operations.set("createDeck", Object.keys(readCreateDeck.input.shape))
 operations.set("templates", Object.keys(readTemplatesAsk.input.shape))
 operations.set("template", Object.keys(readTemplateAsk.input.shape))
+for (const [verb, fields] of Object.entries(shareAskFields)) operations.set(verb, fields)
 const tools = new Map(projectTools(catalog).map(({ name, op }) => [name, toolInputSchema(op)]))
 
 const codeSpans = (text: string) => [...text.matchAll(/`([^`\n]+)`/g)].map(([, code]) => code!)

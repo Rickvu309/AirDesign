@@ -10,8 +10,9 @@ export type TemplateMode = {
   readonly access: GeneralAccess | undefined
   readonly canMake: boolean
   readonly making: boolean
-  readonly make: () => void
+  readonly make: (keepImages?: boolean) => void
   readonly offer: (() => void) | undefined
+  readonly fromShare: ((options: { readonly keepImages: boolean }) => void) | undefined
   readonly postExport: boolean
 }
 
@@ -21,13 +22,14 @@ export function useTemplateMode(
 ): TemplateMode {
   const template = useMakeTemplate()
   const canMake = start.templateAccess === undefined && start.canMakeTemplate !== false
-  const make = () => void template.make(deck)
+  const make = (keepImages = false) => void template.make(deck, keepImages)
   return {
     access: start.templateAccess,
     canMake,
     making: template.making,
     make,
-    offer: canMake ? make : undefined,
+    offer: canMake ? () => make() : undefined,
+    fromShare: canMake ? ({ keepImages }) => make(keepImages) : undefined,
     postExport: start.postExport === true,
   }
 }
@@ -48,7 +50,7 @@ export function TemplateOverlays({ mode, exporting }: { readonly mode: TemplateM
       view={view}
       slides={slides}
       making={mode.making}
-      onMakeTemplate={mode.make}
+      onMakeTemplate={() => mode.make()}
       onDismiss={() => {
         setShown(false)
         exporting.dismissExported()

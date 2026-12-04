@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { exportRoutes } from "@/export/export-routes"
+import { shareSamples } from "@/export/share-samples"
 import { editorRoutes } from "./editor-routes"
 import { airaSamples, EditorSample, groupedSample, sampleText, saveSamples } from "./editor-sample"
 import { gridLayout } from "@/editing/grid-layout"
@@ -77,6 +78,32 @@ export const screens = {
   [editorRoutes.gridPicked]: () => <EditorSample start={{ grid: { picked: [0, 2, 3] } }} />,
   [editorRoutes.gridZoomed]: () => <EditorSample start={{ grid: zoomed === undefined ? {} : { camera: zoomed } }} />,
   [editorRoutes.gridMenu]: () => <EditorSample start={{ grid: { menu: 3 } }} />,
-  [exportRoutes.pdf]: () => <EditorSample start={{ panel: "agent", export: "choosing" }} />,
-  [exportRoutes.failed]: () => <EditorSample start={{ panel: "agent", export: "failed" }} />,
+  [exportRoutes.pdf]: () => <EditorSample start={{ panel: "agent", export: "choosing", share: shareSamples.deck }} />,
+  [exportRoutes.shareDeck]: () => (
+    <EditorSample start={{ panel: "design", aira: airaSamples.done, export: "share", share: shareSamples.deck }} />
+  ),
+  [exportRoutes.shareMakeTemplate]: () => (
+    <EditorSample
+      start={{ panel: "design", aira: airaSamples.done, export: "share", share: shareSamples.makingTemplate }}
+    />
+  ),
+  [exportRoutes.shareViewOnly]: () => (
+    <EditorSample start={{ viewOnly: true, export: "share", share: shareSamples.viewer }} />
+  ),
+  [exportRoutes.shareTemplateCommunity]: () => (
+    <EditorSample
+      start={{ panel: "design", aira: airaSamples.done, export: "share", share: shareSamples.templateCommunity }}
+    />
+  ),
+  [exportRoutes.shareTemplateEveryone]: () => (
+    <EditorSample
+      start={{ panel: "design", aira: airaSamples.done, export: "share", share: shareSamples.templateEveryone }}
+    />
+  ),
+  [exportRoutes.shareTemplateUnpublished]: () => (
+    <EditorSample
+      start={{ panel: "design", aira: airaSamples.done, export: "share", share: shareSamples.templateUnpublished }}
+    />
+  ),
+  [exportRoutes.failed]: () => <EditorSample start={{ panel: "agent", export: "failed", share: shareSamples.deck }} />,
 }

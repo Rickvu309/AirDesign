@@ -31,6 +31,8 @@ export type EditorClient = Pick<
   | "notices"
   | "rebuildNotice"
   | "clearNotices"
+  | "role"
+  | "lost"
 >
 
 export type Opening =

@@ -15,7 +15,7 @@ const buttonVariants = cva(
         default:
           "bg-primary-strong text-primary-foreground hover:bg-strong-hover active:bg-strong-hover active:translate-y-0",
         signature:
-          "border-0 bg-[image:var(--fill-signature)] text-primary-foreground shadow-[inset_0_1px_0_var(--white-35),0_2px_6px_var(--strong-20)] transition-[filter,transform] hover:brightness-[1.06] active:brightness-[0.94]",
+          "border-0 bg-[image:var(--fill-signature)] text-primary-foreground shadow-[inset_0_1px_0_var(--white-35),0_2px_6px_var(--strong-20)] transition-[filter,transform] hover:brightness-[1.06] active:brightness-[0.94] data-invalid:opacity-50",
         outline: cn("border-border", outline),
         "outline-field": cn("border-field-edge", outline),
         "panel-outline": cn("border-border font-normal aria-disabled:opacity-50", outline),
@@ -28,6 +28,8 @@ const buttonVariants = cva(
         "picker-icon": "border-0 p-0 text-quiet active:translate-y-0",
         "picker-swatch":
           "aspect-square w-full rounded-md border-0 p-0 active:translate-y-0 data-edged:shadow-[0px_0px_0px_1px_var(--field-edge)] aria-pressed:shadow-[0_0_0_2px_var(--background),0_0_0_4px_var(--ring)]",
+        dismiss:
+          "text-muted-foreground transition-colors duration-150 hover:bg-canvas hover:text-foreground active:translate-y-0",
         "ghost-line":
           "text-muted-foreground hover:bg-line hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         ghost,
@@ -56,6 +58,13 @@ const buttonVariants = cva(
           "pointer-events-auto gap-2 rounded-full bg-white bg-clip-border text-[length:var(--type-dense)] font-normal text-foreground shadow-[var(--shadow-pill)] hover:shadow-[var(--shadow-pill-hover)] active:translate-y-0 active:scale-[0.97] motion-safe:duration-150 motion-safe:ease-out motion-reduce:transition-none",
         "notice-dismiss":
           "rounded-full border-0 bg-white/90 text-muted-foreground shadow-[var(--shadow-notice-chip)] backdrop-blur-xs hover:bg-white hover:text-foreground active:translate-y-0 active:scale-[0.94] motion-reduce:transition-none",
+        choice:
+          "rounded-[var(--shape-control)] bg-clip-border font-normal tabular-nums text-quiet transition-[background-color,color,box-shadow,opacity] duration-150 ease-out hover:text-foreground active:not-aria-[haspopup]:translate-y-0 aria-checked:bg-white aria-checked:font-medium aria-checked:text-foreground aria-checked:shadow-[var(--shadow-choice)] data-coming-soon:cursor-pointer data-coming-soon:text-faint data-coming-soon:opacity-65 data-coming-soon:hover:text-faint data-coming-soon:hover:opacity-85",
+        tab: "relative rounded-none border-0 font-normal text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground active:not-aria-[haspopup]:translate-y-0 aria-selected:font-medium aria-selected:text-foreground",
+        quiet: "border-0 text-quiet hover:bg-canvas hover:text-foreground",
+        muted: "border-0 text-muted-foreground hover:bg-canvas hover:text-foreground",
+        "tag-remove":
+          "rounded-full border-0 font-normal text-faint transition-colors duration-150 hover:bg-line hover:text-foreground active:translate-y-0",
         "editable-label":
           "block truncate rounded-md border-0 text-left text-[length:inherit] text-foreground hover:bg-black/4 active:not-aria-[haspopup]:translate-y-0",
       },
@@ -91,6 +100,22 @@ const buttonVariants = cva(
         chip: "h-7 px-3 text-[length:var(--type-caption)]",
         "dense-copy":
           "h-8 gap-1.5 ps-2.5 pe-3 text-[length:var(--type-dense)] active:translate-y-0 motion-safe:enabled:active:scale-[0.96]",
+        choice: "h-8 gap-1.5 px-2 text-[length:var(--type-dense)]",
+        "choice-wide": "h-8 gap-1.5 px-2.5 text-[length:var(--type-dense)]",
+        tab: "h-full px-0 text-[length:var(--type-body)] leading-none",
+        back: "h-8 gap-1.5 ps-1.5 pe-2.5 text-[length:var(--type-dense)] active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
+        entry:
+          "h-9 gap-2 ps-2.5 pe-3 text-[length:var(--type-dense)] active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
+        tag: "h-5 gap-1 rounded-full px-2 text-[length:var(--type-caption)] font-normal active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
+        "tag-remove": "size-3.5 p-0 text-[length:var(--type-caption)]",
+        "dense-press":
+          "h-8 gap-1.5 px-3 text-[length:var(--type-dense)] active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
+        "dialog-press":
+          "h-9 gap-1.5 px-3 text-[length:var(--type-dense)] leading-ui-tight active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
+        "dialog-link":
+          "h-9 gap-1.5 ps-3 pe-3.5 text-[length:var(--type-dense)] leading-ui-tight active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
+        "sm-press":
+          "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[length:var(--type-dense)] active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
         bare: "h-auto p-0",
         "template-pill": "h-8 ps-2.5 pe-3",
         "notice-cta":
