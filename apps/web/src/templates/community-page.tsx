@@ -16,9 +16,8 @@ import {
   templatesMatching,
   type CommunityTab,
   type ListedTemplate,
-  type SlidePreview,
 } from "@/templates/listed-template"
-import { listTemplates, useSlidePreviews } from "@/templates/template-request"
+import { listTemplates, usePaintStart, type TemplatePage } from "@/templates/template-request"
 import { templatePaths } from "@/templates/template-routes"
 import { TemplateSlideFrame } from "@/templates/template-slide-frame"
 
@@ -42,15 +41,8 @@ function AccessBadge({ access }: { readonly access: GeneralAccess }) {
   )
 }
 
-export function TemplateCard({
-  template,
-  tab,
-  preview,
-}: {
-  readonly template: ListedTemplate
-  readonly tab: CommunityTab
-  readonly preview: SlidePreview | undefined
-}) {
+export function TemplateCard({ template, tab }: { readonly template: ListedTemplate; readonly tab: CommunityTab }) {
+  const preview = template.preview
   const person = authorName(template.author)
   return (
     <article
@@ -90,7 +82,9 @@ export function TemplateCard({
         )}
       </div>
       <div className="pointer-events-none flex h-37.5 items-center justify-center overflow-hidden rounded-[var(--shape-card)] bg-line/75 px-4 py-3 transition-colors duration-150 ease-out group-hover:bg-canvas">
-        {preview === undefined ? null : <TemplateSlideFrame view={preview.doom} slide={preview.slide} />}
+        {preview === undefined ? null : (
+          <TemplateSlideFrame view={preview.doom} slide={preview.slide} assetUrl={preview.assetUrl} />
+        )}
       </div>
     </article>
   )
@@ -120,32 +114,35 @@ export function TemplateGridSkeleton({ className }: { readonly className?: strin
   )
 }
 
-export type CommunityPools = Readonly<Partial<Record<CommunityTab, readonly ListedTemplate[]>>>
+export type CommunityPools = Readonly<Partial<Record<CommunityTab, TemplatePage>>>
 
 export function CommunityView({
   initialTab = "explore",
   onTab,
   pools,
   failed = false,
-  previews,
   tabHref,
   shell,
   onRetry,
+  onMore,
+  loadingMore = false,
 }: {
   readonly initialTab?: CommunityTab
   readonly onTab?: (tab: CommunityTab) => void
   readonly pools: CommunityPools
   readonly failed?: boolean
-  readonly previews: ReadonlyMap<string, SlidePreview>
   readonly tabHref: (tab: CommunityTab) => string
   readonly shell?: { readonly account: ShellAccount; readonly onNavigate: (path: string) => void }
   readonly onRetry?: () => void
+  readonly onMore?: (tab: CommunityTab) => void
+  readonly loadingMore?: boolean
 }) {
   const [tab, setTab] = useState(initialTab)
   const [category, setCategory] = useState<string>(templateCopy.allCategories)
   const [query, setQuery] = useState("")
 
-  const pool = pools[tab] ?? []
+  const pool = pools[tab]?.templates ?? []
+  const more = pools[tab]?.next !== undefined
   const loading = pools[tab] === undefined && !failed
   const categories = categoriesIn(pool)
   const visible = templatesMatching(pool, category, query)
@@ -155,11 +152,11 @@ export function CommunityView({
     readonly id: CommunityTab
     readonly label: string
     readonly href: string
-    readonly count?: number
+    readonly count?: string
   }[] = [
     { id: "explore", label: templateCopy.explore, href: tabHref("explore") },
-    { id: "shared", label: templateCopy.sharedWithYou, href: tabHref("shared"), count: pools.shared?.length },
-    { id: "mine", label: templateCopy.yourTemplates, href: tabHref("mine"), count: pools.mine?.length },
+    { id: "shared", label: templateCopy.sharedWithYou, href: tabHref("shared"), count: countOf(pools.shared) },
+    { id: "mine", label: templateCopy.yourTemplates, href: tabHref("mine"), count: countOf(pools.mine) },
   ]
 
   const shellProps =
@@ -183,7 +180,10 @@ export function CommunityView({
           </header>
 
           <div className="mt-5 flex items-end justify-between gap-4 border-b border-line">
-            <nav aria-label={templateCopy.community} className="flex h-[var(--space-32)] items-start gap-7">
+            <nav
+              aria-label={templateCopy.community}
+              className="flex h-[var(--space-32)] min-w-0 items-start gap-7 overflow-x-auto overscroll-x-contain [scrollbar-width:none] max-md:gap-5"
+            >
               {tabItems.map((item) => {
                 const active = item.id === tab
                 return (
@@ -199,7 +199,7 @@ export function CommunityView({
                       setCategory(templateCopy.allCategories)
                     }}
                     className={cn(
-                      "relative flex h-full items-start gap-1.5 text-[length:var(--type-body)] leading-[1.43] transition-colors duration-150 ease-out",
+                      "relative flex h-full shrink-0 items-start gap-1.5 whitespace-nowrap text-[length:var(--type-body)] leading-[1.43] transition-colors duration-150 ease-out",
                       active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -281,10 +281,25 @@ export function CommunityView({
               />
             </div>
           ) : (
-            <div className={cn("mt-6 pb-10", templateGrid)}>
-              {visible.map((template) => (
-                <TemplateCard key={template.id} template={template} tab={tab} preview={previews.get(template.id)} />
-              ))}
+            <div className="mt-6 pb-10">
+              <div className={templateGrid}>
+                {visible.map((template) => (
+                  <TemplateCard key={template.id} template={template} tab={tab} />
+                ))}
+              </div>
+              {more && onMore !== undefined ? (
+                <div className="mt-6 flex justify-center">
+                  <Button
+                    variant="outline-field"
+                    size="sm"
+                    disabled={loadingMore}
+                    aria-busy={loadingMore}
+                    onClick={() => onMore(tab)}
+                  >
+                    {loadingMore ? templateCopy.loadingMore : templateCopy.loadMore}
+                  </Button>
+                </div>
+              ) : null}
             </div>
           )}
         </div>
@@ -293,7 +308,10 @@ export function CommunityView({
   )
 }
 
-const emptyPool: readonly ListedTemplate[] = []
+function countOf(page: TemplatePage | undefined): string | undefined {
+  if (page === undefined) return undefined
+  return page.next === undefined ? String(page.templates.length) : `${String(page.templates.length)}+`
+}
 
 const communityTabs: readonly CommunityTab[] = ["explore", "shared", "mine"]
 
@@ -311,15 +329,16 @@ export function CommunityPage({ navigate }: { readonly navigate: (path: string) 
   const [tab, setTab] = useState(() => communityTabAt(window.location.search))
   const [pools, setPools] = useState<CommunityPools>({})
   const [failed, setFailed] = useState(false)
+  const [loadingMore, setLoadingMore] = useState(false)
   const load = () => {
     for (const each of communityTabs)
-      void listTemplates(each).then((listed) => {
-        if (listed === undefined) setFailed(true)
-        else setPools((was) => ({ ...was, [each]: listed }))
+      void listTemplates(each).then((page) => {
+        if (page === undefined) setFailed(true)
+        else setPools((was) => ({ ...was, [each]: page }))
       })
   }
   useEffect(load, [])
-  const previews = useSlidePreviews(pools[tab] ?? emptyPool)
+  usePaintStart(pools[tab]?.templates ?? noTemplates)
   return (
     <CommunityView
       initialTab={tab}
@@ -330,12 +349,27 @@ export function CommunityPage({ navigate }: { readonly navigate: (path: string) 
       tabHref={communityTabPath}
       pools={pools}
       failed={failed}
-      previews={previews}
       shell={{ account, onNavigate: navigate }}
       onRetry={() => {
         setFailed(false)
         load()
       }}
+      loadingMore={loadingMore}
+      onMore={(each) => {
+        const after = pools[each]?.next
+        if (after === undefined) return
+        setLoadingMore(true)
+        void listTemplates(each, after).then((page) => {
+          setLoadingMore(false)
+          if (page === undefined) return
+          setPools((was) => ({
+            ...was,
+            [each]: { templates: [...(was[each]?.templates ?? []), ...page.templates], next: page.next },
+          }))
+        })
+      }}
     />
   )
 }
+
+const noTemplates: readonly ListedTemplate[] = []

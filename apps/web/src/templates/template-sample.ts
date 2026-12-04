@@ -81,13 +81,18 @@ const slideValues = Object.values(sampleSlides)
 const foldFor = (index: number, styleId: string) =>
   themedFold(slideValues[index % slideValues.length]?.doom ?? sampleDeck.doom, styleId)
 
+function firstSlideOf(fold: doom.Doom): SlidePreview | undefined {
+  const slide = doom.slidesOf(fold)[0]
+  return slide === undefined ? undefined : { doom: fold, slide: slide.id }
+}
+
 const sample = (
-  fields: Omit<SampleTemplate, "href" | "publishedRev" | "access" | "slideCount" | "fonts"> &
+  fields: Omit<SampleTemplate, "href" | "preview" | "access" | "slideCount" | "fonts"> &
     Partial<Pick<SampleTemplate, "access" | "slideCount">>,
 ): SampleTemplate => ({
   access: "community",
   slideCount: doom.slidesOf(fields.doom).length,
-  publishedRev: 1,
+  preview: firstSlideOf(fields.doom),
   fonts: [],
   href: templateRoutes.templatePreview,
   ...fields,
@@ -206,14 +211,11 @@ const mineSamples: readonly SampleTemplate[] = [
   },
 ]
 
-export const samplePools = { explore: communitySamples, shared: sharedSamples, mine: mineSamples } as const
-
-export const samplePreviews: ReadonlyMap<string, SlidePreview> = new Map(
-  [...communitySamples, ...sharedSamples, ...mineSamples].flatMap((template) => {
-    const slide = doom.slidesOf(template.doom)[0]
-    return slide === undefined ? [] : [[template.id, { doom: template.doom, slide: slide.id }] as const]
-  }),
-)
+export const samplePools = {
+  explore: { templates: communitySamples, next: undefined },
+  shared: { templates: sharedSamples, next: undefined },
+  mine: { templates: mineSamples, next: undefined },
+} as const
 
 export const samplePublished: readonly ListedTemplate[] = communitySamples.filter(
   (template) => template.author.handle === sampleCreator.handle,

@@ -2,16 +2,9 @@ import { creatorRoutes, templateRoutes as templateApi, type TemplateScope } from
 import * as doom from "@airdesign/doom"
 import { loadFontLayout } from "@airdesign/fonts"
 import { fontsFor } from "@airdesign/render"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { post } from "@/decks/deck-request"
-import {
-  listedOf,
-  slidePreviewOf,
-  type CommunityTab,
-  type ListedTemplate,
-  type SlidePreview,
-  type TemplateSummary,
-} from "@/templates/listed-template"
+import { listedOf, type CommunityTab, type ListedTemplate, type TemplateSummary } from "@/templates/listed-template"
 
 type Ask<Answer> = { readonly path: string; readonly result: (raw: unknown) => Answer }
 
@@ -25,9 +18,19 @@ async function ask<Answer>(route: Ask<Answer>, body: object): Promise<Answer | u
 
 const scopes: Readonly<Record<CommunityTab, TemplateScope>> = { explore: "community", shared: "shared", mine: "mine" }
 
-export async function listTemplates(tab: CommunityTab): Promise<readonly ListedTemplate[] | undefined> {
-  const answer = await ask(templateApi.list, { scope: scopes[tab] })
-  return answer?.ok === true ? answer.templates.map((summary) => listedOf(summary, tab)) : undefined
+export const templatePage = 24
+
+export type TemplatePage = { readonly templates: readonly ListedTemplate[]; readonly next: string | undefined }
+
+export async function listTemplates(tab: CommunityTab, after?: string): Promise<TemplatePage | undefined> {
+  const answer = await ask(templateApi.list, {
+    scope: scopes[tab],
+    limit: templatePage,
+    ...(after === undefined ? {} : { after }),
+  })
+  return answer?.ok === true
+    ? { templates: answer.templates.map((summary) => listedOf(summary, tab)), next: answer.next }
+    : undefined
 }
 
 export async function readTemplate(template: string): Promise<TemplateSummary | undefined> {
@@ -43,41 +46,14 @@ export async function readPublished(template: string): Promise<doom.Doom | undef
   return foldOf(await ask(templateApi.published, { template }))
 }
 
-const previews = new Map<string, Promise<SlidePreview | undefined>>()
-
-export function readPreview(template: string, publishedRev: number | null): Promise<SlidePreview | undefined> {
-  if (publishedRev === null) return Promise.resolve(undefined)
-  const key = `${template}@${String(publishedRev)}`
-  const known = previews.get(key)
-  if (known !== undefined) return known
-  const asked = ask(templateApi.preview, { template }).then((answer) => {
-    const fold = foldOf(answer)
-    if (fold === undefined) previews.delete(key)
-    return fold === undefined ? undefined : slidePreviewOf(fold)
-  })
-  previews.set(key, asked)
-  return asked
-}
-
-export function useSlidePreviews(templates: readonly ListedTemplate[]): ReadonlyMap<string, SlidePreview> {
-  const [shown, setShown] = useState<ReadonlyMap<string, SlidePreview>>(new Map())
+export function usePaintStart(templates: readonly ListedTemplate[]): void {
   useEffect(() => {
     void loadFontLayout().catch(() => undefined)
   }, [])
   useEffect(() => {
-    let live = true
     const loader = fontsFor(document)
     for (const font of new Set(templates.flatMap((template) => template.fonts))) void loader?.load(font)
-    for (const template of templates)
-      void readPreview(template.id, template.publishedRev).then((preview) => {
-        if (!live || preview === undefined) return
-        setShown((was) => (was.get(template.id) === preview ? was : new Map(was).set(template.id, preview)))
-      })
-    return () => {
-      live = false
-    }
   }, [templates])
-  return shown
 }
 
 export async function readCreator(handle: string) {

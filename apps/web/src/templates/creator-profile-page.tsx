@@ -9,15 +9,8 @@ import { NotFoundPage } from "@/decks/not-found-page"
 import { useShellAccount, type ShellAccount } from "@/decks/shell-account"
 import { cn } from "@/lib/class-names"
 import { TemplateCard, templateGrid } from "@/templates/community-page"
-import {
-  authorName,
-  avatarTone,
-  initialOf,
-  listedOf,
-  type ListedTemplate,
-  type SlidePreview,
-} from "@/templates/listed-template"
-import { readCreator, useSlidePreviews } from "@/templates/template-request"
+import { authorName, avatarTone, initialOf, listedOf, type ListedTemplate } from "@/templates/listed-template"
+import { readCreator, usePaintStart } from "@/templates/template-request"
 import { templatePaths } from "@/templates/template-routes"
 import { useCopiedLink } from "@/templates/use-copied-link"
 
@@ -32,14 +25,12 @@ export type TemplateCreator = {
 export function CreatorProfile({
   creator,
   published,
-  previews,
   backHref,
   link,
   shell,
 }: {
   readonly creator: TemplateCreator
   readonly published: readonly ListedTemplate[]
-  readonly previews: ReadonlyMap<string, SlidePreview>
   readonly backHref: string
   readonly link: string
   readonly shell?: { readonly account: ShellAccount; readonly onNavigate: (path: string) => void }
@@ -127,12 +118,7 @@ export function CreatorProfile({
             ) : (
               <div className={cn("mt-4", templateGrid)}>
                 {published.map((template) => (
-                  <TemplateCard
-                    key={template.id}
-                    template={template}
-                    tab="explore"
-                    preview={previews.get(template.id)}
-                  />
+                  <TemplateCard key={template.id} template={template} tab="explore" />
                 ))}
               </div>
             )}
@@ -173,14 +159,13 @@ export function CreatorProfilePage({
       live = false
     }
   }, [handle])
-  const previews = useSlidePreviews(typeof loaded === "object" ? loaded.published : nothingPublished)
+  usePaintStart(typeof loaded === "object" ? loaded.published : nothingPublished)
   if (loaded === "missing") return <NotFoundPage kind="address" />
   if (loaded === "loading") return <div className="screen-frame reflow-frame" data-creator-profile-loading />
   return (
     <CreatorProfile
       creator={loaded.creator}
       published={loaded.published}
-      previews={previews}
       backHref={templatePaths.community}
       link={`${window.location.origin}${templatePaths.creator(handle)}`}
       shell={{ account, onNavigate: navigate }}

@@ -8,11 +8,13 @@ export function TemplateSlideFrame({
   slide,
   className,
   rounded = "rounded-[var(--shape-control)]",
+  assetUrl,
 }: {
   readonly view: doom.Doom
   readonly slide: doom.NodeId
   readonly className?: string
   readonly rounded?: string
+  readonly assetUrl?: (asset: string) => string | undefined
 }) {
   const host = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
@@ -39,7 +41,9 @@ export function TemplateSlideFrame({
         className,
       )}
     >
-      {width > 0 ? <DoomSlide doom={view} slide={slide} width={width} /> : null}
+      {width > 0 ? (
+        <DoomSlide doom={view} slide={slide} width={width} {...(assetUrl === undefined ? {} : { assetUrl })} />
+      ) : null}
     </div>
   )
 }
