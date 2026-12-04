@@ -27,7 +27,7 @@ export function AiraWelcome({
           type="button"
           variant="outline"
           size="wrap-dense"
-          className={place === "docked" ? "min-h-11 justify-between gap-2 text-sm" : "justify-between gap-2"}
+          className={place === "docked" ? "min-h-11 justify-between gap-2" : "justify-between gap-2"}
           onClick={() => onStarter(text)}
         >
           {text}
