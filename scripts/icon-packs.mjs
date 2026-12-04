@@ -155,7 +155,7 @@ export async function compilePacks(log = console.log) {
   const pinned = sources()
   const readers = new Map()
   const attribution = {}
-  const written = []
+  const files = new Map()
   for (const pack of packs) {
     const icons = allowlist(pack)
     const paint = {}
@@ -185,18 +185,14 @@ export async function compilePacks(log = console.log) {
         }
       }),
     }
-    const paintFile = path.join(paintFolder, `${pack}.json`)
-    const indexFile = path.join(indexFolder, `${pack}.ts`)
-    fs.mkdirSync(paintFolder, { recursive: true })
-    fs.mkdirSync(indexFolder, { recursive: true })
-    fs.writeFileSync(paintFile, `${JSON.stringify(paint)}\n`)
-    fs.writeFileSync(indexFile, indexModule(pack, icons))
-    written.push(paintFile, indexFile)
+    files.set(path.join(paintFolder, `${pack}.json`), `${JSON.stringify(paint)}\n`)
+    files.set(path.join(indexFolder, `${pack}.ts`), indexModule(pack, icons))
   }
-  const attributionFile = path.join(paintFolder, "attribution.json")
-  fs.writeFileSync(attributionFile, `${JSON.stringify(attribution, null, 2)}\n`)
-  written.push(attributionFile)
-  execFileSync(path.join(root, "node_modules/.bin/oxfmt"), written, { cwd: root, stdio: "ignore" })
+  files.set(path.join(paintFolder, "attribution.json"), `${JSON.stringify(attribution, null, 2)}\n`)
+  fs.mkdirSync(paintFolder, { recursive: true })
+  fs.mkdirSync(indexFolder, { recursive: true })
+  for (const [file, text] of files) fs.writeFileSync(file, text)
+  execFileSync(path.join(root, "node_modules/.bin/oxfmt"), [...files.keys()], { cwd: root, stdio: "ignore" })
   for (const pack of packs) {
     const shipped = Buffer.from(
       JSON.stringify(JSON.parse(fs.readFileSync(path.join(paintFolder, `${pack}.json`), "utf8"))),
