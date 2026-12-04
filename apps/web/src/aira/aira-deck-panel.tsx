@@ -4,6 +4,7 @@ import { pendingDoomFonts } from "@airdesign/render"
 import { useMemo, type ComponentType } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel, type AiraStart } from "@/aira/aira-panel"
+import type { WelcomePlace } from "@/aira/aira-welcome"
 import { captureReviewSlides } from "@/editing/slide-capture"
 import { undoAgentRun } from "./agent-undo"
 import { slidesChangedByRuns, viewAtRev } from "./changed-slides"
@@ -25,6 +26,7 @@ export function AiraDeckPanel({
   start,
   target,
   hasSlides,
+  welcome,
   onWorking,
   onFinishedAway,
   slides = [],
@@ -38,6 +40,7 @@ export function AiraDeckPanel({
   readonly start?: AiraStart
   readonly target?: AiraTarget | undefined
   readonly hasSlides?: boolean | undefined
+  readonly welcome?: WelcomePlace
   readonly onWorking?: (working: boolean) => void
   readonly onFinishedAway?: () => void
   readonly slides?: readonly doom.NodeId[]
@@ -84,6 +87,7 @@ export function AiraDeckPanel({
         changed: (runs) => [...slidesChangedByRuns(view, runs).keys()],
       }}
       changedSlides={async (runs, rev, signal) => slidesChangedByRuns(await viewAtRev(deck, rev, signal), runs)}
+      {...(welcome === undefined ? {} : { welcome })}
       {...(start === undefined ? {} : { start })}
       {...(onWorking === undefined ? {} : { onWorking })}
       {...(onFinishedAway === undefined ? {} : { onFinishedAway })}
