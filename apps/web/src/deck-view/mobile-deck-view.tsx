@@ -197,7 +197,7 @@ function AiraLayout({
                   onPick={undefined}
                   className="rounded-xs shadow-[0_0_0_1px_var(--black-10),0_3px_8px_var(--black-5)]"
                 />
-                <div ref={glow} aria-hidden="true" className="pointer-events-none absolute inset-0" />
+                <div ref={glow} aria-hidden="true" data-slide-glow className="pointer-events-none absolute inset-0" />
               </div>
             ) : null}
           </main>

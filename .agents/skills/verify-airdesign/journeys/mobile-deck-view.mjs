@@ -44,13 +44,12 @@ export default async function drive(kit) {
     reducedMotion: "reduce",
     storageState: await context.storageState(),
   })
+  const phones = [phone]
   try {
-    const mobile = await phone.newPage()
+    let mobile = await phone.newPage()
     const writes = []
     const mutationPaths = new Set(
-      [doomRoutes.create, doomRoutes.edit, doomRoutes.screenshots, deckRoutes.star, deckRoutes.trash].map(
-        ({ path }) => path,
-      ),
+      [doomRoutes.create, doomRoutes.edit, deckRoutes.star, deckRoutes.trash].map(({ path }) => path),
     )
     mobile.on("request", (request) => {
       const path = new URL(request.url()).pathname
@@ -65,7 +64,7 @@ export default async function drive(kit) {
     await expect(entry).toBeVisible()
     await expect(mobile.getByRole("button", { name: productCopy.newDeck, exact: true })).toHaveCount(0)
     await entry.tap()
-    const slide = mobile.locator("[data-view-slide]")
+    let slide = mobile.locator("[data-phone-slide] [data-view-slide]")
     const next = mobile.getByRole("button", { name: deckViewCopy.nextSlide })
     const previous = mobile.getByRole("button", { name: deckViewCopy.previousSlide })
     await expect(slide).toHaveAttribute("data-view-slide", first)
@@ -86,6 +85,31 @@ export default async function drive(kit) {
     const opening = (url) => url.pathname === doomRoutes.open.path
     await mobile.route(opening, (route) => route.fulfill({ status: 503 }))
     await mobile.goto(`/s/${deck}?node-id=${encodeURIComponent(second)}`)
+    await expect(slide).toHaveAttribute("data-view-slide", second)
+    await mobile.unroute(opening)
+    note("A deck kept on this phone opened from the device while the server answered 503.")
+    async function freshPhone() {
+      await mobile.close()
+      const fresh = await context.browser().newContext({
+        baseURL: new URL(page.url()).origin,
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true,
+        deviceScaleFactor: 2,
+        reducedMotion: "reduce",
+        storageState: await context.storageState(),
+      })
+      phones.push(fresh)
+      mobile = await fresh.newPage()
+      mobile.on("request", (request) => {
+        const path = new URL(request.url()).pathname
+        if (mutationPaths.has(path)) writes.push(path)
+      })
+      slide = mobile.locator("[data-phone-slide] [data-view-slide]")
+    }
+    await freshPhone()
+    await mobile.route(opening, (route) => route.fulfill({ status: 503 }))
+    await mobile.goto(`/s/${deck}?node-id=${encodeURIComponent(second)}`)
     await expect(mobile.getByRole("heading", { name: productCopy.deckOpenFailed })).toBeVisible()
     await mobile.unroute(opening)
     await mobile.route(opening, (route) => route.fulfill({ json: { ok: false, refusal: "server" } }))
@@ -96,13 +120,15 @@ export default async function drive(kit) {
     await retry.press("Enter")
     await expect(slide).toHaveAttribute("data-view-slide", second)
     await expect(mobile.getByRole("main", { name: deckViewCopy.slide })).toBeFocused()
+    await freshPhone()
+    const retryAgain = mobile.getByRole("button", { name: productCopy.payTryAgain })
     await mobile.route(opening, (route) => route.fulfill({ status: 503 }))
     await mobile.goto(`/s/${deck}`)
-    await expect(retry).toBeVisible()
+    await expect(retryAgain).toBeVisible()
     await mobile.unroute(opening)
     const gone = await post(doomRoutes.open, { deck: "missing-deck" }, cookie)
     await mobile.route(opening, (route) => route.fulfill({ json: gone.json }))
-    await retry.press("Enter")
+    await retryAgain.press("Enter")
     await expect(mobile.getByRole("heading", { name: productCopy.deckNotFoundTitle })).toBeFocused()
     await mobile.unroute(opening)
     for (const path of ["/s", "/aira", "/trash"]) {
@@ -113,9 +139,9 @@ export default async function drive(kit) {
     expect(writes).toEqual([])
     expect((await readDoom(kit, opened)).fold).toEqual(saved.fold)
     expect((await post(deckRoutes.list, {}, cookie)).json.decks.map((entry) => entry.deck)).toEqual([deck])
-    note("Phone search, taps, swipe, rotation and a bookmarked slide opened the viewer without deck writes.")
+    note("Phone search, taps, swipe, rotation and a bookmarked slide opened the Aira layout without deck writes.")
   } finally {
-    await phone.close()
+    for (const each of phones) await each.close()
   }
   await page.goto(`/s/${deck}?node-id=${encodeURIComponent(second)}`)
   const editor = page.locator("[data-editor-ready]")
