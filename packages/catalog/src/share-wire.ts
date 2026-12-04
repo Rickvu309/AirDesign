@@ -184,6 +184,7 @@ export const templateRoutes = {
   publish: { path: "/templates/publish", read: readPublish, result: decodeAnswer(templateOne) },
   use: { path: "/templates/use", read: readUse, result: decodeAnswer(templateUsed) },
   preview: { path: "/templates/preview", read: readTemplate, result: decodeAnswer(templatePreview) },
+  published: { path: "/templates/published", read: readTemplate, result: decodeAnswer(templatePreview) },
 } as const
 
 export const creatorRoutes = {

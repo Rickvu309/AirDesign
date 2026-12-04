@@ -18,6 +18,7 @@ import { feedbackCopy } from "@/copy/feedback-copy"
 import { messengerCopy } from "@/copy/messenger-copy"
 import { settingsCopy } from "@/copy/settings-copy"
 import { productCopy } from "@/copy/product-copy"
+import { templateCopy } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 
@@ -26,10 +27,18 @@ const sections: {
   label: string
   href: string
   page: string
-  glyph: "clock" | "decks" | "trash" | "gear" | "spark"
+  glyph: "clock" | "globe" | "decks" | "trash" | "gear" | "spark"
   size: number
 }[] = [
   { id: "recents", label: "Recents", href: deckRoutes.recentsGrid, page: "/", glyph: "clock", size: 15 },
+  {
+    id: "community",
+    label: templateCopy.community,
+    href: deckRoutes.community,
+    page: "/community",
+    glyph: "globe",
+    size: 15,
+  },
   { id: "all-decks", label: "All decks", href: deckRoutes.allDecksGrid, page: "/all", glyph: "decks", size: 15 },
   { id: "aira", label: productCopy.agentName, href: deckRoutes.aira, page: "/aira", glyph: "spark", size: 15 },
   { id: "trash", label: "Trash", href: deckRoutes.trash, page: "/trash", glyph: "trash", size: 14 },
@@ -132,7 +141,9 @@ export function DecksShell({
   const onConnect = () => setConnecting(true)
   const starredLabel = useId()
   const empty = realAccount ? starred?.length === 0 : firstVisit
-  const [primary, ...rest] = sections.map((section) => (realAccount ? { ...section, href: section.page } : section))
+  const mapped = sections.map((section) => (realAccount ? { ...section, href: section.page } : section))
+  const primary = mapped.slice(0, 2)
+  const rest = mapped.slice(2)
   return (
     <div className="flex size-full max-md:flex-col">
       <aside
@@ -240,19 +251,24 @@ export function DecksShell({
           />
         </form>
         <nav className="mt-3" aria-label="Decks">
-          <a
-            href={primary.href}
-            className={cn(
-              "flex h-7 items-center gap-2 rounded-md px-2 text-[length:var(--type-dense)] leading-[var(--leading-body)]",
-              active === primary.id ? "bg-line font-medium text-foreground" : "text-quiet hover:bg-black/4",
-            )}
-            aria-current={active === primary.id ? "page" : undefined}
-          >
-            <span data-sidebar-icon className={iconColumn}>
-              <SectionIcon glyph={primary.glyph} size={primary.size} />
-            </span>
-            <span data-sidebar-label>{primary.label}</span>
-          </a>
+          <div className="flex flex-col gap-0.5">
+            {primary.map((section) => (
+              <a
+                key={section.id}
+                href={section.href}
+                className={cn(
+                  "flex h-7 items-center gap-2 rounded-md px-2 text-[length:var(--type-dense)] leading-[var(--leading-body)]",
+                  active === section.id ? "bg-line font-medium text-foreground" : "text-quiet hover:bg-black/4",
+                )}
+                aria-current={active === section.id ? "page" : undefined}
+              >
+                <span data-sidebar-icon className={iconColumn}>
+                  <SectionIcon glyph={section.glyph} size={section.size} />
+                </span>
+                <span data-sidebar-label>{section.label}</span>
+              </a>
+            ))}
+          </div>
           <div className="mt-3 h-px bg-line" />
           <div className="mt-3 flex flex-col gap-0.5">
             {rest.map((section) => (

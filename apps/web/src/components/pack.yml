@@ -14,6 +14,7 @@ public:
   - ui/announcer.tsx
   - ui/button.tsx
   - ui/card.tsx
+  - ui/copy-icon-swap.tsx
   - ui/collapsible.tsx
   - ui/context-menu.tsx
   - ui/dialog.tsx

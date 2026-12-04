@@ -113,3 +113,17 @@ describe("Aira", () => {
     expect(html).toMatch(/<a href="\/screens\/s35-01-decks-aira-start"[^>]*aria-current="page"/)
   })
 })
+
+describe("Community", () => {
+  it("sits directly under Recents, above the divider, and opens the Community page", () => {
+    const html = shell("person@example.com")
+    const nav = html.slice(html.indexOf('aria-label="Decks"'))
+    const recents = nav.indexOf(">Recents</span>")
+    const community = nav.indexOf(">Community</span>")
+    const divider = nav.indexOf("h-px bg-line")
+    expect(recents).toBeGreaterThan(-1)
+    expect(community).toBeGreaterThan(recents)
+    expect(divider).toBeGreaterThan(community)
+    expect(nav).toContain('href="/community"')
+  })
+})

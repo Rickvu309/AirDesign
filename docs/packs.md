@@ -25,6 +25,7 @@ flowchart TD
     p_apps_web_src_present["apps/web/src/present"]
     p_apps_web_src_samples["apps/web/src/samples"]
     p_apps_web_src_settings["apps/web/src/settings"]
+    p_apps_web_src_templates["apps/web/src/templates"]
   end
   subgraph p_layer_shared["shared"]
     p_apps_api_src_signals["apps/api/src/signals"]
@@ -105,6 +106,7 @@ flowchart TD
   p_apps_web_src --> p_apps_web_src_present
   p_apps_web_src --> p_apps_web_src_samples
   p_apps_web_src --> p_apps_web_src_settings
+  p_apps_web_src --> p_apps_web_src_templates
   p_apps_web_src_account --> p_apps_web_src_components
   p_apps_web_src_account --> p_apps_web_src_copy
   p_apps_web_src_account --> p_apps_web_src_lib
@@ -168,6 +170,13 @@ flowchart TD
   p_apps_web_src_settings --> p_apps_web_src_credits
   p_apps_web_src_settings --> p_apps_web_src_decks
   p_apps_web_src_settings --> p_apps_web_src_lib
+  p_apps_web_src_templates --> p_packages_doom
+  p_apps_web_src_templates --> p_apps_web_src_account
+  p_apps_web_src_templates --> p_apps_web_src_components
+  p_apps_web_src_templates --> p_apps_web_src_copy
+  p_apps_web_src_templates --> p_apps_web_src_decks
+  p_apps_web_src_templates --> p_apps_web_src_lib
+  p_apps_web_src_templates --> p_apps_web_src_samples
   p_packages_agent --> p_packages_doom
   p_packages_live --> p_packages_doom
   p_packages_mcp --> p_packages_doom
@@ -187,15 +196,15 @@ flowchart TD
 | `apps/api/src/platform` | platform | runtime: apps/api/src/platform/answer.ts, apps/api/src/platform/deck-answer.ts, apps/api/src/platform/font-metrics.ts, apps/api/src/platform/font-route.ts, apps/api/src/platform/font-source.ts, apps/api/src/platform/forward-secret.ts, apps/api/src/platform/image-fetch.ts, apps/api/src/platform/listen.ts, apps/api/src/platform/local-original-store.ts, apps/api/src/platform/mail.ts, apps/api/src/platform/original-store.ts, apps/api/src/platform/pinned-net.ts, apps/api/src/platform/pool.ts, apps/api/src/platform/provision.ts, apps/api/src/platform/r2-original-store.ts, apps/api/src/platform/resource.ts, apps/api/src/platform/schema.ts, apps/api/src/platform/secrets.ts, apps/api/src/platform/start-origins.ts, apps/api/src/platform/start-settings.ts; testing: apps/api/src/platform/testing/migrations.ts | packages/doom, packages/taste | none |
 | `apps/api/src/signals` | shared | sentry.ts, signals.ts | none | none |
 | `apps/api/src/usage` | feature | aira-ledger.ts, credits-route.ts, credits.ts | apps/api/src/signals, apps/api/src/account, apps/api/src/platform | session.aira_ledger, session.credits, session.credit_history |
-| `apps/web/src` | app | none | packages/doom, apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/connect, apps/web/src/copy, apps/web/src/credits, apps/web/src/deck-view, apps/web/src/decks, apps/web/src/design, apps/web/src/editing, apps/web/src/editor, apps/web/src/export, apps/web/src/lib, apps/web/src/present, apps/web/src/samples, apps/web/src/settings | none |
+| `apps/web/src` | app | none | packages/doom, apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/connect, apps/web/src/copy, apps/web/src/credits, apps/web/src/deck-view, apps/web/src/decks, apps/web/src/design, apps/web/src/editing, apps/web/src/editor, apps/web/src/export, apps/web/src/lib, apps/web/src/present, apps/web/src/samples, apps/web/src/settings, apps/web/src/templates | none |
 | `apps/web/src/account` | shared | account-load.ts, account-name-page.tsx, account-profile.tsx, feedback-dialog.tsx, feedback-screens.tsx, messenger.ts, messenger-route.ts, name-form.tsx, sentry-person.ts, settings-paths.ts, sign-in-address.ts, sign-out.ts, use-messenger.ts | apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none |
 | `apps/web/src/aira` | feature | aira-loop.ts, aira-panel.tsx, aira-target.ts, aira-undo.ts, aira-usage.ts, usage-load.ts | apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none |
-| `apps/web/src/components` | platform | ai-elements/chain-of-thought.tsx, ai-elements/conversation-follow.ts, ai-elements/conversation.tsx, ai-elements/message.tsx, ai-elements/prompt-input.tsx, ui/action-pill.tsx, ui/aira-tile.tsx, ui/airdesign-mark.tsx, ui/announcer.tsx, ui/button.tsx, ui/card.tsx, ui/collapsible.tsx, ui/context-menu.tsx, ui/dialog.tsx, ui/dropdown-menu.tsx, ui/editor-icons.tsx, ui/gemini-art.svg, ui/input.tsx, ui/page-notice.tsx, ui/popover.tsx, ui/select.tsx, ui/shadows.ts, ui/skeleton.tsx, ui/sonner.tsx, ui/status-pill.tsx, ui/switch.tsx, ui/toast.tsx | apps/web/src/copy, apps/web/src/lib | none |
+| `apps/web/src/components` | platform | ai-elements/chain-of-thought.tsx, ai-elements/conversation-follow.ts, ai-elements/conversation.tsx, ai-elements/message.tsx, ai-elements/prompt-input.tsx, ui/action-pill.tsx, ui/aira-tile.tsx, ui/airdesign-mark.tsx, ui/announcer.tsx, ui/button.tsx, ui/card.tsx, ui/copy-icon-swap.tsx, ui/collapsible.tsx, ui/context-menu.tsx, ui/dialog.tsx, ui/dropdown-menu.tsx, ui/editor-icons.tsx, ui/gemini-art.svg, ui/input.tsx, ui/page-notice.tsx, ui/popover.tsx, ui/select.tsx, ui/shadows.ts, ui/skeleton.tsx, ui/sonner.tsx, ui/status-pill.tsx, ui/switch.tsx, ui/toast.tsx | apps/web/src/copy, apps/web/src/lib | none |
 | `apps/web/src/connect` | feature | connect-screens.tsx, oauth-authorize.tsx, oauth-consent-path.ts | apps/web/src/components, apps/web/src/copy | none |
-| `apps/web/src/copy` | platform | account-copy.ts, agent-runs-copy.ts, aira-copy.ts, border-copy.ts, box-copy.ts, color-copy.ts, color-name-copy.ts, connect-agent-copy.ts, connect-copy.ts, credits-copy.ts, deck-time-copy.ts, deck-view-copy.ts, design-copy.ts, editor-copy.ts, export-copy.ts, feedback-copy.ts, messenger-copy.ts, fill-copy.ts, format-copy.ts, geometry-copy.ts, link-copy.ts, notes-copy.ts, option-copy.ts, picture-copy.ts, present-copy.ts, product-copy.ts, selection-colors-copy.ts, settings-copy.ts, shape-copy.ts, shortcut-copy.ts, slide-list-copy.ts, story-ideas-copy.ts, text-copy.ts, undo-copy.ts, usage-copy.ts | packages/doom, apps/web/src/lib | none |
+| `apps/web/src/copy` | platform | account-copy.ts, agent-runs-copy.ts, aira-copy.ts, border-copy.ts, box-copy.ts, color-copy.ts, color-name-copy.ts, connect-agent-copy.ts, connect-copy.ts, credits-copy.ts, deck-time-copy.ts, deck-view-copy.ts, design-copy.ts, editor-copy.ts, export-copy.ts, feedback-copy.ts, messenger-copy.ts, fill-copy.ts, format-copy.ts, geometry-copy.ts, link-copy.ts, notes-copy.ts, option-copy.ts, picture-copy.ts, present-copy.ts, product-copy.ts, selection-colors-copy.ts, settings-copy.ts, shape-copy.ts, shortcut-copy.ts, slide-list-copy.ts, story-ideas-copy.ts, template-copy.ts, text-copy.ts, undo-copy.ts, usage-copy.ts | packages/doom, apps/web/src/lib | none |
 | `apps/web/src/credits` | feature | credits-cards.tsx, credits-screens.tsx, use-credits.ts | apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/editor, apps/web/src/lib | none |
 | `apps/web/src/deck-view` | feature | chat-deck-view.tsx, deck-view.tsx | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/lib | none |
-| `apps/web/src/decks` | feature | agent-logos.ts, agent-mark.tsx, aira-page.tsx, connect-agent.tsx, connected-agent.ts, danger-dialog.tsx, deck-glyph.tsx, discard-opening.ts, decks-screens.tsx, decks-shell.tsx, delete-account.tsx, home.tsx, not-found-page.tsx | apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none |
+| `apps/web/src/decks` | feature | agent-logos.ts, agent-mark.tsx, aira-page.tsx, connect-agent.tsx, connected-agent.ts, danger-dialog.tsx, deck-glyph.tsx, deck-request.ts, decks-screens.tsx, decks-shell.tsx, delete-account.tsx, discard-opening.ts, home.tsx, not-found-page.tsx, shell-account.ts | apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none |
 | `apps/web/src/design` | shared | color-choices.ts, color-names.ts, color-picker.tsx, control-desc.ts, control-views.ts, controls/color.tsx, controls/union.tsx, design-shown.ts, icon-search.tsx, panel-arrangement.ts, panel-folds.ts, panel-order.ts, panel.ts, preset-icons.ts, shape-grid.tsx, served-faces.ts, shape-marks.tsx | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/lib | none |
 | `apps/web/src/editing` | shared | agent-arrivals.ts, canvas-zoom.ts, grid-camera.ts, grid-layout.ts, hit-test.ts, painted-picture.ts, picture-file.ts, slide-capture.ts, slide-geometry.ts, slide-layout.ts, slide-screenshot-report.ts, slide-screenshots.ts, trace-spark.ts, use-asset-urls.ts, use-slide-screenshots.ts | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/lib | none |
 | `apps/web/src/editor` | feature | editor.tsx, editor-sample.tsx, editor-screens.tsx | packages/doom, apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/design, apps/web/src/editing, apps/web/src/export, apps/web/src/lib, apps/web/src/present, apps/web/src/samples | none |
@@ -204,6 +213,7 @@ flowchart TD
 | `apps/web/src/present` | feature | morph-pairs.ts, present-button.tsx, present-keys.ts, present-layer.tsx, present-screens.tsx, slide-arrival.ts, use-present.ts | packages/doom, apps/web/src/components, apps/web/src/copy, apps/web/src/editing, apps/web/src/lib | none |
 | `apps/web/src/samples` | feature | sample-screens.tsx, sample-slides.ts | none | none |
 | `apps/web/src/settings` | feature | account-page.tsx, agents-page.tsx, settings-screens.tsx, usage-page.tsx | apps/web/src/account, apps/web/src/aira, apps/web/src/components, apps/web/src/copy, apps/web/src/credits, apps/web/src/decks, apps/web/src/lib | none |
+| `apps/web/src/templates` | feature | community-page.tsx, creator-profile-page.tsx, template-preview-page.tsx, template-routes.ts, templates-screens.tsx | packages/doom, apps/web/src/account, apps/web/src/components, apps/web/src/copy, apps/web/src/decks, apps/web/src/lib, apps/web/src/samples | none |
 | `packages/agent` | service | runtime: packages/agent/src/index.ts; testing: packages/agent/src/testing/evals.ts | packages/doom | none |
 | `packages/catalog` | model | src/index.ts, src/icon-names.ts, src/icon-search.ts, src/undo-copy.ts | none | none |
 | `packages/doom` | core | runtime: packages/doom/src/index.ts; testing: packages/doom/src/testing/index.ts | none | none |

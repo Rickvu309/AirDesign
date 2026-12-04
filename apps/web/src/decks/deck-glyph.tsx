@@ -14,6 +14,7 @@ type Glyph =
   | "star"
   | "starred"
   | "more"
+  | "globe"
 
 const native: Record<Glyph, number> = {
   search: 15,
@@ -29,6 +30,7 @@ const native: Record<Glyph, number> = {
   star: 16,
   starred: 16,
   more: 16,
+  globe: 16,
 }
 
 const starPath =
@@ -36,6 +38,19 @@ const starPath =
 
 export function DeckGlyph({ name, size }: { name: Glyph; size?: number }) {
   const box = size ?? native[name]
+  if (name === "globe") {
+    return (
+      <svg width={box} height={box} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="5.65" stroke="currentColor" strokeWidth="1.2" />
+        <path
+          d="M2.5 8 H13.5 M8 2.35 C9.8 4 9.8 12 8 13.65 M8 2.35 C6.2 4 6.2 12 8 13.65"
+          stroke="currentColor"
+          strokeWidth="1.15"
+          strokeLinecap="round"
+        />
+      </svg>
+    )
+  }
   if (name === "more") {
     return (
       <svg width={box} height={box} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">

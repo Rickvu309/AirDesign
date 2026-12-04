@@ -21,6 +21,7 @@ export function shareFuzzGood(deck: string) {
     "POST /templates/publish": answered({ template, name: "Review", tags: ["Plan"] }, missing),
     "POST /templates/use": answered({ template, name: "Copy" }, missing),
     "POST /templates/preview": answered({ template }, missing),
+    "POST /templates/published": answered({ template }, missing),
     "POST /creators/profile": answered({ handle: "nobody-here" }, missing),
   }
 }

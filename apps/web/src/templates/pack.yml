@@ -1,0 +1,15 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - apps/web/src/account
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/decks
+  - apps/web/src/lib
+  - apps/web/src/samples
+public:
+  - community-page.tsx
+  - creator-profile-page.tsx
+  - template-preview-page.tsx
+  - template-routes.ts
+  - templates-screens.tsx

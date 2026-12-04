@@ -74,6 +74,7 @@ describe("who reads and uses a template", () => {
     expect(await call(templateRoutes.get, { template }, stranger)).toEqual({ ok: false, refusal: "missing" })
     expect(await use(template, stranger)).toEqual({ ok: false, refusal: "missing" })
     expect(await call(templateRoutes.preview, { template }, stranger)).toEqual({ ok: false, refusal: "missing" })
+    expect(await call(templateRoutes.published, { template }, stranger)).toEqual({ ok: false, refusal: "missing" })
     expect(await listed("community", stranger)).not.toContain(template)
     const people = await call(templateRoutes.share, { template, email: invited.email }, author)
     expect(people.people.map((each: { role: string }) => each.role)).toEqual(["owner", "can-use"])
@@ -145,6 +146,17 @@ describe("what a template hands out", () => {
     expect(JSON.stringify(opened.fold)).toContain("Published title")
     expect(JSON.stringify(opened.fold)).not.toContain("Unpublished work")
     expect(await call(templateRoutes.get, { template }, stranger)).not.toHaveProperty("template.deck")
+  })
+
+  it("shows a reader every published slide and never the draft", async () => {
+    const { deck, template } = await published("everyone")
+    expect(await stack.retitle(author, deck, "Unpublished work")).toMatchObject({ ok: true })
+    const shown = await call(templateRoutes.published, { template }, stranger)
+    expect(shown).toMatchObject({ ok: true, template, rev: 1 })
+    const fold = doom.readFold(shown.fold)
+    expect(fold === undefined ? [] : doom.slidesOf(fold).map((slide) => slide.id)).toEqual([startIds.slide])
+    expect(JSON.stringify(shown.fold)).toContain("Published title")
+    expect(JSON.stringify(shown.fold)).not.toContain("Unpublished work")
   })
 
   it("previews slide 1 alone", async () => {
