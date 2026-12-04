@@ -1,4 +1,5 @@
-import { fontsOf, infoOf, inkReach, logoFaults, pdfFaults } from "./pdf-check.mjs"
+import { fontsOf, infoOf, inkReach, logoFaults, pdfFaults, tintFaults } from "./pdf-check.mjs"
+import { tintColors } from "./pdf-tint-art.mjs"
 
 const same = (name, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -101,4 +102,31 @@ same(
     "logo 2 prints smaller than its box",
     "logo 3 prints blank",
   ],
+)
+
+function painted(width, height, background, marks) {
+  const head = Buffer.from(`P6\n${String(width)} ${String(height)}\n255\n`, "latin1")
+  const body = Buffer.alloc(width * height * 3)
+  for (let at = 0; at < width * height; at += 1) body.set(background, at * 3)
+  for (const mark of marks)
+    for (let y = mark.y; y < mark.y + mark.h; y += 1)
+      for (let x = mark.x; x < mark.x + mark.w; x += 1) body.set(mark.color, (y * width + x) * 3)
+  return Buffer.concat([head, body])
+}
+
+const midnight = { background: tintColors.slide, boxes: [{ x: 0, y: 0, w: 0.5, h: 0.5, ink: tintColors.ink }] }
+
+same(
+  "passes a recolored logo that prints in its recolor on its slide",
+  tintFaults(painted(100, 100, [14, 22, 38], [{ x: 10, y: 10, w: 20, h: 20, color: [244, 246, 250] }]), midnight),
+  [],
+)
+
+same(
+  "names a recolored logo that prints in its own colours or not at all",
+  tintFaults(painted(100, 100, [14, 22, 38], [{ x: 10, y: 10, w: 20, h: 20, color: [11, 58, 111] }]), {
+    ...midnight,
+    boxes: [...midnight.boxes, { x: 0.5, y: 0.5, w: 0.5, h: 0.5, ink: tintColors.ink }],
+  }),
+  [`logo 1 prints ${tintColors.own}, not its recolor ${tintColors.ink}`, "logo 2 prints blank"],
 )

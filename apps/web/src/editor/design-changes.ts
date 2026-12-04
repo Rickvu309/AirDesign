@@ -48,6 +48,14 @@ function setEach<K extends doom.PropName>(
   })
 }
 
+function recoloredFills(fills: readonly doom.Paint[] | undefined, recolor: doom.Color | null) {
+  const at = fills?.findLastIndex((paint) => paint.kind === "image" && paint.visible !== false) ?? -1
+  const image = fills?.[at]
+  if (fills === undefined || image?.kind !== "image") return undefined
+  const { recolor: _held, ...plain } = image
+  return fills.with(at, recolor === null ? plain : { ...plain, recolor })
+}
+
 function textChange(context: ChangeContext, control: PanelControl, value: unknown): Writes | null {
   const { field } = control
   const number = typeof value === "number" ? value : undefined
@@ -106,6 +114,12 @@ function paintChange(context: ChangeContext, control: PanelControl, value: unkno
     case "textFill.value": {
       const color = onlyColor(value)
       return color === undefined ? [] : look(context, { color })
+    }
+    case "image.recolor": {
+      const recolor = value === null ? null : doom.readColor(value)
+      return recolor === undefined
+        ? []
+        : setEach(context, "fills", (id) => recoloredFills(propOf(context.view.nodes.get(id), "fills"), recolor))
     }
     case "image.mode":
       return value === "fill" || value === "fit" || value === "crop"

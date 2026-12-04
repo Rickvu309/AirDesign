@@ -266,6 +266,16 @@ describe("readForAgent reports the saved look", () => {
     expect(read("fill")).toContain(`fill=image:${asset}/fill`)
   })
 
+  it("words a picture's recolor in the colour an agent sends back", () => {
+    const asset = "a".repeat(64)
+    const recolored = build(
+      apply(richDeck(), [{ node: ids.caption, prop: "fills", value: [{ kind: "image", asset, fit: "fit" }] }]),
+      change({ op: "update", target: ids.caption, recolor: "text2-20" }),
+    )
+    const line = lines(readForAgent(recolored, [ids.slide])).find((line) => line.includes(ids.caption))
+    expect(line).toContain(`fill=image:${asset}/recolor(text2-20)`)
+  })
+
   it("words picture crops, paint and effects", () => {
     const asset = "a".repeat(64)
     const picture = build(

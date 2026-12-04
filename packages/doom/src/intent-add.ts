@@ -17,6 +17,7 @@ import type { StartRules } from "./start-rules.js"
 import { type Area, areaFor, defaultsOf, themeOf } from "./intent-place.js"
 import { laneOf, lineEnds, spanOfEnds } from "./intent-line-ends.js"
 import { pictureFit } from "./picture-fit.js"
+import { needsCard } from "./picture-card.js"
 import type { StrokeStyle } from "./paint.js"
 import type { Box } from "./doom-walk.js"
 import type { Geometry } from "./geometry.js"
@@ -216,11 +217,19 @@ function addPicture(draft: Draft, parent: Node, intent: Add): void {
   const natural = draft.reading.pictures?.get(intent.fill.image)
   const fitted =
     intent.box !== undefined || natural === undefined ? area : { ...area, ...centred(area, pictureFit(natural, area)) }
-  create(draft, "shape", parent.id, {
-    ...surfaced(draft, intent),
-    box: givenBox(intent, fitted),
-    geometry: shapeGeometry(intent.shape ?? "rect"),
+  const box = givenBox(intent, fitted)
+  const picture = { ...surfaced(draft, intent), geometry: shapeGeometry(intent.shape ?? "rect") }
+  const { cardInset: inset, cardRadius, cardFill } = defaultsOf(draft)
+  if (!needsCard(draft.doom, parent, natural?.alpha, cardFill)) {
+    create(draft, "shape", parent.id, { ...picture, box })
+    return
+  }
+  const card = create(draft, "frame", parent.id, {
+    box: { ...box, x: box.x - inset, y: box.y - inset, w: box.w + 2 * inset, h: box.h + 2 * inset },
+    fills: [{ kind: "solid", color: cardFill }],
+    radius: cardRadius,
   })
+  create(draft, "shape", card, { ...picture, box: { ...zeroBox, x: inset, y: inset, w: box.w, h: box.h } })
 }
 
 function addIcon(draft: Draft, parent: Node, intent: Add): void {

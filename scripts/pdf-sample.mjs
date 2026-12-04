@@ -8,3 +8,6 @@ export const pathParityPdf = exported("path-parity", "pdf")
 export const pathParityCanvas = exported("path-parity", "png")
 export const logoPdf = exported("logos", "pdf")
 export const logoBoxes = exported("logos", "json")
+export const tintStyles = ["consulting", "midnight"]
+export const tintPdf = (style) => exported(`tint-${style}`, "pdf")
+export const tintSlide = (style) => exported(`tint-${style}`, "json")

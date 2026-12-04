@@ -20,6 +20,7 @@ export type ModelInput = {
   readonly theme: doom.Theme
   readonly slides: readonly doom.NodeId[]
   readonly words?: LinkedWords | null
+  readonly pictureAlpha?: boolean
 }
 
 const visible = (paint: doom.Paint) => paint.visible !== false

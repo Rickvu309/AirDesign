@@ -61,6 +61,7 @@ export type IntentLook = {
   readonly dash?: "solid" | "dash" | "dot"
   readonly fit?: "fill" | "fit" | "crop" | "tile"
   readonly crop?: CropSides
+  readonly recolor?: IntentColor | "none"
   readonly shape?: string
   readonly rotation?: number
   readonly flip?: "none" | "h" | "v" | "hv"

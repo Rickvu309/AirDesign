@@ -5,7 +5,7 @@ import { zoomKey, type ZoomKey } from "@/editing/canvas-zoom"
 import { editorOwnsKey } from "@/editor/editor-key-ownership"
 import { intentWrites, removeIntents } from "./editor-intents"
 import { moveWrites } from "./move-writes"
-import { arranged } from "./arrange-keys"
+import { arranged, markCopy, pastedLayers } from "./arrange-keys"
 import { allIn, noSelection, steppedIn, steppedOut, type Selection } from "./selection"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { Tool } from "./use-canvas-pointer"
@@ -89,7 +89,7 @@ export function useCanvasKeys(args: KeyArgs) {
       if (gesture === null) return
       const handled = () => event.preventDefault()
       if (arranged(gesture, a)) {
-        handled()
+        if (gesture !== "copy" && gesture !== "cut") handled()
         return
       }
       if (gesture === "undo" || gesture === "redo") {
@@ -150,11 +150,24 @@ export function useCanvasKeys(args: KeyArgs) {
     function up(event: KeyboardEvent) {
       if (releases(event, "pan")) latest.current.onSpace(false)
     }
+    function copied(event: ClipboardEvent) {
+      if (event.clipboardData !== null && markCopy(event.clipboardData)) event.preventDefault()
+    }
+    function pasted(event: ClipboardEvent) {
+      if (typing(event.target)) return
+      if (pastedLayers(latest.current, event.clipboardData)) event.preventDefault()
+    }
     window.addEventListener("keydown", down)
     window.addEventListener("keyup", up)
+    document.addEventListener("copy", copied)
+    document.addEventListener("cut", copied)
+    document.addEventListener("paste", pasted)
     return () => {
       window.removeEventListener("keydown", down)
       window.removeEventListener("keyup", up)
+      document.removeEventListener("copy", copied)
+      document.removeEventListener("cut", copied)
+      document.removeEventListener("paste", pasted)
     }
   }, [])
 }

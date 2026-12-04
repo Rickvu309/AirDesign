@@ -29,6 +29,7 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     ...each("color.surface", ["default", "raised"]),
     "color.emphasis",
     "color.rule",
+    "color.logo.card",
     ...each("color.status", ["positive", "negative", "total", "caution", "neutral"]),
     ...each("color.series", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, "muted"]),
     ...each("color.ramp.sequential", [1, 2, 3, 4, 5]),

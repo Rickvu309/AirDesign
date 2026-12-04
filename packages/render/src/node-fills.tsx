@@ -36,6 +36,21 @@ function imageLook(paint: Extract<Paint, { kind: "image" }>, url: string): CSSPr
   return { ...base, backgroundSize: "cover" }
 }
 
+function recolored(look: CSSProperties, recolor: string): CSSProperties {
+  const { backgroundImage, backgroundRepeat, backgroundPosition, backgroundSize } = look
+  return {
+    backgroundColor: recolor,
+    maskImage: backgroundImage,
+    maskRepeat: backgroundRepeat,
+    maskPosition: backgroundPosition,
+    maskSize: backgroundSize,
+    WebkitMaskImage: backgroundImage,
+    WebkitMaskRepeat: backgroundRepeat,
+    WebkitMaskPosition: backgroundPosition,
+    WebkitMaskSize: backgroundSize,
+  }
+}
+
 export function paintLook(paint: Paint, assetUrl: AssetUrl): CSSProperties | null {
   if (paint.kind === "solid") return { background: paint.color }
   if (paint.kind === "gradient")
@@ -46,7 +61,9 @@ export function paintLook(paint: Paint, assetUrl: AssetUrl): CSSProperties | nul
           : `linear-gradient(${String(paint.angle + 90)}deg, ${stopText(paint.stops)})`,
     }
   const url = assetUrl(paint.asset)
-  return url === undefined ? null : imageLook(paint, url)
+  if (url === undefined) return null
+  const look = imageLook(paint, url)
+  return paint.recolor === undefined ? look : recolored(look, paint.recolor)
 }
 
 export function PaintLayers(props: { readonly fills: readonly Paint[]; readonly assetUrl: AssetUrl }) {

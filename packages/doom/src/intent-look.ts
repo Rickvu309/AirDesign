@@ -59,15 +59,27 @@ export function paintsOf(fill: IntentFill): readonly Paint[] {
   return [{ kind: "gradient", shape, angle: fill.angle ?? 0, stops }]
 }
 
+type Image = Extract<Paint, { kind: "image" }>
+
+function fittedImage(paint: Image, fit: Image["fit"] | undefined, look: IntentLook): Image {
+  if (fit === undefined) return paint
+  const { crop, ...rest } = paint
+  if (fit !== "crop") return { ...rest, fit }
+  const shown = look.crop === undefined ? crop : cropWindow(look.crop)
+  return { ...rest, fit, ...(shown === undefined ? {} : { crop: shown }) }
+}
+
+function recoloredImage(paint: Image, recolor: IntentLook["recolor"]): Image {
+  if (recolor === undefined) return paint
+  const { recolor: _held, ...rest } = paint
+  return recolor === "none" ? rest : { ...rest, recolor: colorOf(recolor) }
+}
+
 function fitted(paints: readonly Paint[], look: IntentLook): readonly Paint[] {
   const fit = look.crop === undefined ? look.fit : "crop"
-  return paints.map((paint) => {
-    if (paint.kind !== "image" || fit === undefined) return paint
-    const { crop, ...rest } = paint
-    if (fit !== "crop") return { ...rest, fit }
-    const shown = look.crop === undefined ? crop : cropWindow(look.crop)
-    return { ...rest, fit, ...(shown === undefined ? {} : { crop: shown }) }
-  })
+  return paints.map((paint) =>
+    paint.kind === "image" ? recoloredImage(fittedImage(paint, fit, look), look.recolor) : paint,
+  )
 }
 
 export const iconName = (icon: string): string => (icon.includes("/") ? icon : `lucide/${icon}`)
@@ -168,7 +180,7 @@ export function surfaceOf(
     look.strokeWidth ??
     (drawn && now.stroke === undefined ? strokeWeight : look.dash === undefined ? undefined : now.stroke?.weight)
   const fills = look.fill === undefined ? now.fills : paintsOf(look.fill)
-  const fitting = look.fit !== undefined || look.crop !== undefined
+  const fitting = look.fit !== undefined || look.crop !== undefined || look.recolor !== undefined
   const painted = !fitting || fills === undefined ? fills : fitted(fills, look)
   const dash = look.dash === undefined ? {} : { dash: look.dash }
   const effects = effectsOf(look, now.effects, shadowOpacity, theme)

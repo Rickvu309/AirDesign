@@ -19,8 +19,8 @@ export function resolvePaints(paints: readonly Paint[] | undefined, theme: Theme
           opacity,
         },
       ]
-    const { visible: _visible, opacity: _opacity, ...image } = paint
-    return [{ ...image, opacity }]
+    const { visible: _visible, opacity: _opacity, recolor, ...image } = paint
+    return [{ ...image, ...(recolor === undefined ? {} : { recolor: resolveColor(recolor, theme) }), opacity }]
   })
 }
 

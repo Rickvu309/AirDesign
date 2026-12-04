@@ -1,6 +1,8 @@
 export const picturePanelCopy = {
   mode: "Fill mode",
   color: "Color",
+  recolor: "Recolor",
+  removeRecolor: "Remove recolor",
 } as const
 
 export const pictureWords = {

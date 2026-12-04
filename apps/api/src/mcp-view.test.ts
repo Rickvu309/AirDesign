@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto"
+import { readFileSync } from "node:fs"
 
 import { viewTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
@@ -11,7 +12,7 @@ import { LocalOriginalStore } from "./platform/local-original-store.js"
 
 const origins = { publicOrigin: "https://app.example", siteOrigin: "https://site.example" }
 const shot = Buffer.from("a slide painted in the chat").toString("base64")
-const image = Buffer.from("an image placed on the slide")
+const image = readFileSync(new URL("../../../tests/fixtures/logos/png-mark-1x1.png", import.meta.url))
 const imageHash = createHash("sha256").update(image).digest("hex")
 const store = new LocalOriginalStore()
 

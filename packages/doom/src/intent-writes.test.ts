@@ -18,6 +18,18 @@ function landed(doom: Doom, writes: readonly Write[]): Doom {
 }
 
 describe("intentWrites", () => {
+  it("reads each picture's size and see-through parts, so an opaque logo on the dark sample slide comes in a card", () => {
+    const logo = "c".repeat(64)
+    const made = intentWrites(
+      agentDeck(),
+      [change({ op: "insert", kind: "picture", parent: ids.slide, fill: { image: logo } })],
+      { ...by(), pictures: new Map([[logo, { width: 300, height: 100, alpha: false }]]) },
+    )
+    if (isRefusal(made)) throw new Error(made.refused)
+    const added = made.writes.filter((write) => write.prop === "type").map((write) => write.value)
+    expect(added).toEqual(["frame", "shape"])
+  })
+
   it("compiles each change on the one before and hands back plain writes", () => {
     const doom = agentDeck()
     const made = intentWrites(

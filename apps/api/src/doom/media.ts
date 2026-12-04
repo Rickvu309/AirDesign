@@ -1,7 +1,7 @@
 import type { DeckAnswers } from "../platform/deck-answer.js"
 import { createHash } from "node:crypto"
 import type { DeckId, WireRefusal } from "@airdesign/catalog"
-import { type PixelSize, limits, mediaAlpha, mediaSize } from "@airdesign/doom"
+import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -98,7 +98,8 @@ export async function storedMedia(
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
   const row = await held(db, deck, sha256)
-  return row === undefined || store === undefined ? undefined : store.read(row.key)
+  const stored = row === undefined || store === undefined ? undefined : await store.read(row.key)
+  return stored === undefined ? undefined : (cleanedMedia(stored)?.bytes ?? undefined)
 }
 
 type StoredSize = PixelSize & { readonly alpha: boolean }

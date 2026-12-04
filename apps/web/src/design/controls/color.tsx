@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { useId } from "react"
 import { Button } from "@/components/ui/button"
 import { designCopy } from "@/copy/design-copy"
+import { fillWords } from "@/copy/fill-copy"
 import { shownHex, shownName } from "@/design/color-choices"
 import { ColorPicker, lightCss } from "@/design/color-picker"
 import type { ControlProps } from "@/design/panel"
@@ -55,7 +56,14 @@ export function ColorControl({ control, palette, onChange }: ControlProps) {
   const named = useId()
   const held = control.mixed ? undefined : doom.readColor(control.value)
   const css = held === undefined ? null : `#${shownHex(held, palette.templateColors)}`
-  const name = control.mixed ? designCopy.mixed : held === undefined ? "" : shownName(held, palette.templateColors)
+  const removable = control.reset !== null
+  const name = control.mixed
+    ? designCopy.mixed
+    : held === undefined
+      ? removable
+        ? fillWords.none
+        : ""
+      : shownName(held, palette.templateColors)
   return (
     <div
       role="group"
@@ -64,9 +72,22 @@ export function ColorControl({ control, palette, onChange }: ControlProps) {
       data-control="color"
       data-inherited={control.inherited ? "" : undefined}
     >
-      <span id={label} className={control.look.name.show === "hidden" ? "sr-only" : controlLabel}>
-        {control.label}
-      </span>
+      {removable && control.look.name.show === "above" ? (
+        <div className="flex min-h-6 items-center justify-between gap-2">
+          <span id={label} className={controlLabel}>
+            {control.label}
+          </span>
+          {held === undefined ? null : (
+            <Button type="button" variant="ghost" size="panel-caption" onClick={() => onChange(null)}>
+              {control.reset}
+            </Button>
+          )}
+        </div>
+      ) : (
+        <span id={label} className={control.look.name.show === "hidden" ? "sr-only" : controlLabel}>
+          {control.label}
+        </span>
+      )}
       <ColorPicker
         title={control.label}
         value={held}

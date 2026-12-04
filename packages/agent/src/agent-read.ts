@@ -50,7 +50,8 @@ function fitWords(paint: ImagePaint): string {
 
 function oneWords(paint: Paint): string {
   if (paint.kind === "solid") return colorWords(paint.color)
-  if (paint.kind === "image") return `image:${paint.asset}${fitWords(paint)}`
+  if (paint.kind === "image")
+    return `image:${paint.asset}${fitWords(paint)}${paint.recolor === undefined ? "" : `/recolor(${colorWords(paint.recolor)})`}`
   const stops = paint.stops.map((stop) => colorWords(stop.color)).join(">")
   return paint.shape === "radial" ? `radial(${stops})` : `gradient(${stops}@${num(paint.angle)})`
 }

@@ -16,7 +16,7 @@ import { PicturePreview } from "@/editor/picture-preview"
 import { pickPicture } from "@/editor/picture-picker"
 import { RemoveAutoLayoutButton } from "@/editor/remove-auto-layout"
 import { changeWrites, linkOf, type ChangeContext } from "./design-changes"
-import { storePicture, useAssetUrl } from "./design-media"
+import { storePicture, useShownPicture } from "./design-media"
 import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
 import { intentWrites } from "./editor-intents"
@@ -84,7 +84,7 @@ export function DesignPanel(props: Props) {
     only === undefined
       ? undefined
       : doom.propOf(view.nodes.get(only), "fills")?.findLast((paint) => paint.kind === "image")
-  const url = useAssetUrl(deck, pictured?.kind === "image" ? pictured.asset : undefined)
+  const shownPicture = useShownPicture(deck, pictured?.kind === "image" ? pictured.asset : undefined)
   if (ids.length === 0) {
     const background = doom.propOf(view.nodes.get(slide), "fills")
     const solid = shownFill(background)
@@ -151,7 +151,8 @@ export function DesignPanel(props: Props) {
     )
   }
   const words = ids.length === 1 && props.words?.node === only ? props.words : null
-  const models = ids.map((id) => nodeModel({ view, id, theme, slides, words }))
+  const pictureAlpha = ids.length === 1 ? shownPicture?.alpha : undefined
+  const models = ids.map((id) => nodeModel({ view, id, theme, slides, words, pictureAlpha }))
   const [first, ...rest] = models
   if (first === undefined) return null
   const model: PanelModel = rest.length === 0 ? first : panelOfMany([first, ...rest])
@@ -169,7 +170,7 @@ export function DesignPanel(props: Props) {
           ? undefined
           : (name) => client.push([{ node: only, prop: "name", value: name }])
       }
-      picture={url === null ? null : <PicturePreview src={url} />}
+      picture={shownPicture === null ? null : <PicturePreview src={shownPicture.url} />}
       titleActions={
         <ElementTitleActions onMatch={undefined} model={model} onReplace={(_node, file) => replaceImage(ids, file)} />
       }

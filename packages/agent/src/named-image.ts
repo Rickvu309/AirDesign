@@ -55,13 +55,20 @@ export function imageName(intent: doom.Intent): string | undefined {
   return name === undefined || !usable(name) ? undefined : name
 }
 
-export function pictureSizes(
-  images: NamedImages,
-): ReadonlyMap<string, { readonly width: number; readonly height: number }> {
+export function pictureSizes(images: NamedImages): ReadonlyMap<string, doom.Natural> {
   return new Map(
     [...images.values()].flatMap((image) =>
       image.ok && image.width !== undefined && image.height !== undefined
-        ? [[image.asset, { width: image.width, height: image.height }] as const]
+        ? [
+            [
+              image.asset,
+              {
+                width: image.width,
+                height: image.height,
+                ...(image.alpha === undefined ? {} : { alpha: image.alpha }),
+              },
+            ] as const,
+          ]
         : [],
     ),
   )

@@ -6,6 +6,7 @@
   "color.surface.raised": "background2",
   "color.emphasis": "accent1",
   "color.rule": "text+85",
+  "color.logo.card": "#ffffff",
   "color.status.positive": "positive",
   "color.status.negative": "negative",
   "color.status.total": "total",

@@ -40,6 +40,7 @@ export type ImagePaint = {
   readonly fit: "fill" | "fit" | "crop" | "tile"
   readonly crop?: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
   readonly filters?: { readonly exposure?: number; readonly contrast?: number; readonly saturation?: number }
+  readonly recolor?: Color
 }
 export type Paint = (
   | { readonly kind: "solid"; readonly color: Color }
@@ -107,6 +108,7 @@ export const readPaint: Reader<Paint> = variant("kind", {
       ...onPaint,
       crop: object({ x: fraction, y: fraction, w: fraction, h: fraction }),
       filters: object({}, { exposure: filter, contrast: filter, saturation: filter }),
+      recolor: readColor,
     },
   ),
 })

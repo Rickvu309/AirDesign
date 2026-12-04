@@ -135,6 +135,16 @@ export function overPixelLimit(size: PixelSize): boolean {
   return size.width * size.height > limits.pixels
 }
 
+export type CleanedMedia = { readonly bytes: Uint8Array; readonly type: MediaType }
+
+export function cleanedMedia(stored: Uint8Array): CleanedMedia | null {
+  const type = mediaTypeOf(stored)
+  if (type === null) return null
+  if (type !== "image/svg+xml") return { bytes: stored, type }
+  const svg = cleanSvg(stored)
+  return svg.ok ? { bytes: svg.bytes, type } : null
+}
+
 export function acceptedMedia(raw: Uint8Array): AcceptedMedia | MediaRefusal {
   const type = mediaTypeOf(raw)
   if (type === null) return "type"

@@ -17,7 +17,32 @@ export type ArrangeContext = {
   readonly onSelection: (next: Selection) => void
 }
 
-let held: doom.Clipboard | null = null
+type Held = doom.Clipboard & { readonly mark: string; marked: boolean }
+
+let held: Held | null = null
+let marking = false
+
+const markOf = (copy: Held) => `<meta name="airdesign-layers" content="${copy.mark}">`
+
+export function markCopy(data: DataTransfer): boolean {
+  if (!marking || held === null) return false
+  marking = false
+  data.setData("text/html", markOf(held))
+  held.marked = true
+  return true
+}
+
+function pasteHeld(context: ArrangeContext, copy: Held): void {
+  const { client, view, selection, slide } = context
+  const copies = doom.pasteWrites(copy, view, pasteTarget(view, selection, slide), client.mint)
+  landed(context, copies.writes, copies.roots)
+}
+
+export function pastedLayers(context: ArrangeContext, data: DataTransfer | null): boolean {
+  if (held === null || !(data?.getData("text/html") ?? "").includes(markOf(held))) return false
+  pasteHeld(context, held)
+  return true
+}
 
 function pasteTarget(view: doom.Doom, selection: Selection, slide: doom.NodeId): doom.NodeId {
   const [first] = selection.ids
@@ -38,7 +63,7 @@ function compiled(context: ArrangeContext, intents: readonly doom.Intent[]) {
 }
 
 export function arranged(gesture: GestureId | null, context: ArrangeContext): boolean {
-  const { client, view, geometry, measure, selection, slide } = context
+  const { client, view, geometry, measure, selection } = context
   const ids = selection.ids
   switch (gesture) {
     case "duplicate": {
@@ -49,7 +74,13 @@ export function arranged(gesture: GestureId | null, context: ArrangeContext): bo
     case "copy":
     case "cut": {
       const roots = ids.filter((id) => view.nodes.has(id))
-      if (roots.length > 0) held = { view, roots }
+      if (roots.length > 0) {
+        held = { view, roots, mark: crypto.randomUUID(), marked: false }
+        marking = true
+        setTimeout(() => {
+          marking = false
+        }, 0)
+      }
       if (gesture === "cut") {
         compiled(context, removeIntents(view, roots))
         context.onSelection(noSelection)
@@ -57,9 +88,8 @@ export function arranged(gesture: GestureId | null, context: ArrangeContext): bo
       return true
     }
     case "paste": {
-      if (held === null) return false
-      const copies = doom.pasteWrites(held, view, pasteTarget(view, selection, slide), client.mint)
-      landed(context, copies.writes, copies.roots)
+      if (held === null || held.marked) return false
+      pasteHeld(context, held)
       return true
     }
     case "group":

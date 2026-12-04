@@ -4,6 +4,8 @@ import type { PanelControl } from "@/design/panel"
 import { pictureCopy } from "@/copy/picture-copy"
 import { nodeModel } from "./design-model"
 import { testTheme } from "@airdesign/doom/testing"
+import { changeWrites } from "./design-changes"
+import { landed } from "./testing/doom-fixtures"
 
 const photo = doom.doomFromTree({
   theme: testTheme,
@@ -43,5 +45,34 @@ describe("a picture's panel", () => {
     const mode = controls.find((control) => control.trait === "image" && control.field === "mode")
     expect(mode?.label).toBe(pictureCopy.mode)
     expect(mode?.look.name.show).toBe("above")
+  })
+})
+
+describe("a picture's recolor", () => {
+  const recolor = () => controls.find((control) => control.trait === "image" && control.field === "recolor")!
+  const after = (value: unknown) => {
+    const context = {
+      view: photo.doom,
+      ids: [photo.ids.photo!],
+      geometry: undefined as never,
+      size: { w: 1920, h: 1080 },
+      slides: photo.slides,
+    }
+    const view = landed(photo.doom, changeWrites(context, recolor(), value))
+    return doom.propOf(view.nodes.get(photo.ids.photo!), "fills")
+  }
+
+  it("sits under Fill mode as one colour field that starts at None and can be removed", () => {
+    expect(recolor().label).toBe(pictureCopy.recolor)
+    expect(recolor().desc.kind).toBe("color")
+    expect(recolor().reset).toBe(pictureCopy.removeRecolor)
+    expect(recolor().value).toBeUndefined()
+  })
+
+  it("recolors the picture in a template colour and takes the recolor off again", () => {
+    expect(after({ var: "text2" })).toEqual([
+      { kind: "image", asset: "a".repeat(64), fit: "fit", recolor: { var: "text2" } },
+    ])
+    expect(after(null)).toEqual([{ kind: "image", asset: "a".repeat(64), fit: "fit" }])
   })
 })

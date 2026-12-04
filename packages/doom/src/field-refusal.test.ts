@@ -143,7 +143,7 @@ const readRows: {
     raw: { op: "update", target: "t:3", stroke: "purple" },
     field: "stroke",
     fault: "form",
-    expect: { code: "stroke" },
+    expect: { code: "color-or-none" },
   },
   {
     raw: { op: "insert", kind: "text", parent: "t:3", text: 123 },

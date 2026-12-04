@@ -73,6 +73,7 @@ const seen: Readonly<Record<string, Seen>> = {
   dash: { person: ["panel:border.border"] },
   fit: { declined: "Tile is an agent styling choice.", partly: ["panel:image.mode"] },
   crop: { person: ["gesture:crop-drag"] },
+  recolor: { person: ["panel:image.recolor"] },
   shape: { person: ["panel:geometry.preset", "gesture:tool-ellipse"] },
   fillStroke: { declined: "Templates and agents set the path fill edge." },
   d: { declined: "Templates and agents draw raw SVG paths. The panel edits their paint and placement." },

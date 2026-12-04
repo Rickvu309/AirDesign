@@ -4,7 +4,17 @@ import os from "node:os"
 import path from "node:path"
 import { PNG } from "pngjs"
 import { cardinalityFaults, differences, measure, parityFaults } from "../tests/browser/path-parity-score.ts"
-import { logoBoxes, logoPdf, pathParityCanvas, pathParityPdf, sampleDeckLines, sampleDeckPdf } from "./pdf-sample.mjs"
+import {
+  logoBoxes,
+  logoPdf,
+  pathParityCanvas,
+  pathParityPdf,
+  sampleDeckLines,
+  sampleDeckPdf,
+  tintPdf,
+  tintSlide,
+  tintStyles,
+} from "./pdf-sample.mjs"
 
 const poppler = (name, args) => execFileSync(name, args, { encoding: "latin1" })
 
@@ -78,6 +88,54 @@ export function logoFaults(ppm, boxes) {
   })
 }
 
+const rgbOf = (hex) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16))
+const hexOf = (rgb) => `#${rgb.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`
+
+function labOf([r, g, b]) {
+  const linear = (channel) => {
+    const c = channel / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }
+  const [lr, lg, lb] = [linear(r), linear(g), linear(b)]
+  const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : (841 / 108) * t + 4 / 29)
+  const x = f((lr * 0.4124 + lg * 0.3576 + lb * 0.1805) / 0.95047)
+  const y = f(lr * 0.2126 + lg * 0.7152 + lb * 0.0722)
+  const z = f((lr * 0.0193 + lg * 0.1192 + lb * 0.9505) / 1.08883)
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)]
+}
+
+const deltaE = (one, other) => {
+  const [a, b] = [labOf(one), labOf(other)]
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+}
+
+export function tintFaults(ppm, slide) {
+  const header = /^P6\s+(\d+)\s+(\d+)\s+255\s/.exec(ppm.subarray(0, 64).toString("latin1"))
+  if (header === null) throw new Error("pdftoppm did not write a P6 picture")
+  const width = Number(header[1])
+  const height = Number(header[2])
+  const body = ppm.subarray(header[0].length)
+  const back = rgbOf(slide.background)
+  return slide.boxes.flatMap((box, index) => {
+    const name = `logo ${String(index + 1)}`
+    const ink = rgbOf(box.ink)
+    const strong = []
+    let area = 0
+    for (let y = Math.round(box.y * height); y < Math.round((box.y + box.h) * height); y += 1)
+      for (let x = Math.round(box.x * width); x < Math.round((box.x + box.w) * width); x += 1) {
+        area += 1
+        const at = (y * width + x) * 3
+        const color = [body[at], body[at + 1], body[at + 2]]
+        if (deltaE(color, back) > 10) strong.push(color)
+      }
+    if (strong.length < area * 0.02) return [`${name} prints blank`]
+    const median = [0, 1, 2].map(
+      (channel) => strong.map((color) => color[channel]).sort((a, b) => a - b)[strong.length >> 1],
+    )
+    return deltaE(median, ink) > 3 ? [`${name} prints ${hexOf(median)}, not its recolor ${box.ink}`] : []
+  })
+}
+
 export function pdfFaults({ info, fonts, text, lines, reach }) {
   const faults = []
   if (info.pages !== lines.pages) faults.push(`${String(info.pages)} pages, expected ${String(lines.pages)}`)
@@ -120,7 +178,15 @@ export function pathParityPdfFaults(canvasFile, pdfFile, scratch) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (!process.argv.includes("--no-export")) {
-    for (const stale of [sampleDeckPdf, sampleDeckLines, pathParityPdf, pathParityCanvas, logoPdf, logoBoxes])
+    for (const stale of [
+      sampleDeckPdf,
+      sampleDeckLines,
+      pathParityPdf,
+      pathParityCanvas,
+      logoPdf,
+      logoBoxes,
+      ...tintStyles.flatMap((style) => [tintPdf(style), tintSlide(style)]),
+    ])
       fs.rmSync(stale, { force: true })
     execFileSync(
       "pnpm",
@@ -129,6 +195,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         "tests/browser/export-pdf.spec.ts",
         "tests/browser/path-parity.spec.ts",
         "tests/browser/editor-logo.spec.ts",
+        "tests/browser/editor-logo-recolor.spec.ts",
         "--grep",
         "@pdf",
         "--workers=1",
@@ -150,12 +217,19 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   faults.push(
     ...logoFaults(fs.readFileSync(path.join(scratch, "logos.ppm")), JSON.parse(fs.readFileSync(logoBoxes, "utf8"))),
   )
+  for (const style of tintStyles) {
+    poppler("pdftoppm", ["-r", "72", "-f", "1", "-l", "1", "-singlefile", tintPdf(style), path.join(scratch, style)])
+    const slide = JSON.parse(fs.readFileSync(tintSlide(style), "utf8"))
+    faults.push(
+      ...tintFaults(fs.readFileSync(path.join(scratch, `${style}.ppm`)), slide).map((fault) => `${style}: ${fault}`),
+    )
+  }
   fs.rmSync(scratch, { recursive: true, force: true })
   if (faults.length > 0) {
     console.error(["The PDF export is wrong:", ...faults.map((fault) => `- ${fault}`)].join("\n"))
     process.exit(1)
   }
   console.log(
-    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, and each SVG and WebP logo prints whole in its box.",
+    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo prints whole in its box, and a recolored logo prints in its template colour on consulting and midnight.",
   )
 }

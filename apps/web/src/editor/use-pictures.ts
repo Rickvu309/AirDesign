@@ -55,16 +55,25 @@ export function useDoomPictures(args: {
       const asset = await keepMedia(latest.current.deck, picture.bytes)
       keepUrl(asset, picture.bytes)
       const now = latest.current
-      const id = now.client.mint()
+      const minted: doom.NodeId[] = []
       const view = now.client.view()
       const box = pictureBox(picture, doom.deckOf(view).size, at)
+      const { width, height, alpha } = picture
       const made = intentWrites(
         view,
         [{ op: "insert", kind: "picture", parent: now.slide, fill: { image: asset }, box }],
-        { mint: () => id },
+        {
+          mint: () => {
+            const id = now.client.mint()
+            minted.push(id)
+            return id
+          },
+          pictures: new Map([[asset, { width, height, alpha }]]),
+        },
       )
-      if (made === null || !now.client.push(made.writes).ok) return
-      now.onPlaced(id)
+      const [placed] = minted
+      if (made === null || placed === undefined || !now.client.push(made.writes).ok) return
+      now.onPlaced(placed)
       void flushMedia(now.deck)
     },
     [keepUrl],
