@@ -1,16 +1,10 @@
-import { deckRoutes } from "@airdesign/catalog"
-import { useEffect, useState } from "react"
 import { signOut } from "@/account/sign-out"
 import { AiraTile } from "@/components/ui/aira-tile"
 import { productCopy } from "@/copy/product-copy"
-import { post } from "@/decks/deck-request"
 import { DecksShell } from "@/decks/decks-shell"
 import { DescribeDeck } from "@/decks/describe-deck"
-import { discardOpening } from "@/decks/discard-opening"
-import { handFirstRequest, openingDeck, peekFirstRequest } from "@/lib/first-request"
-
-type Listed = { readonly deck: string; readonly name: string; readonly starred?: boolean }
-type Account = { readonly email: string; readonly starred?: readonly Listed[] }
+import { useShellAccount, type ShellAccount } from "@/decks/shell-account"
+import { handFirstRequest, peekFirstRequest } from "@/lib/first-request"
 
 export function AiraStart({
   account,
@@ -18,7 +12,7 @@ export function AiraStart({
   onDescribe,
   onNavigate,
 }: {
-  account?: Account
+  account?: ShellAccount
   initial?: string
   onDescribe: (text: string) => void
   onNavigate?: (path: string) => void
@@ -45,23 +39,7 @@ export function AiraStart({
 }
 
 export function AiraPage({ navigate }: { navigate: (path: string) => void }) {
-  const [account, setAccount] = useState<Account>({ email: "" })
-  useEffect(() => {
-    async function refresh() {
-      const noted = openingDeck()
-      if (noted !== undefined) await discardOpening(noted)
-      const listing = await post(deckRoutes.list.path, {}).catch(() => ({ ok: false }))
-      if (listing.ok)
-        setAccount({
-          email: listing.account.email,
-          starred: listing.decks.filter((deck: Listed) => deck.starred === true),
-        })
-    }
-    void refresh()
-    const focused = () => void refresh()
-    window.addEventListener("focus", focused)
-    return () => window.removeEventListener("focus", focused)
-  }, [])
+  const account = useShellAccount()
   return (
     <AiraStart
       account={account}

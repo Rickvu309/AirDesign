@@ -10,6 +10,7 @@ import {
   listTemplates,
   previewTemplate,
   publishTemplate,
+  publishedTemplate,
   setTemplateVisibility,
   shareTemplate,
   templatePeople,
@@ -84,5 +85,6 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
       useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint),
     ),
     route(templateRoutes.preview, (visit, parsed, email) => previewTemplate(db(visit), parsed, email)),
+    route(templateRoutes.published, (visit, parsed, email) => publishedTemplate(db(visit), parsed, email)),
   ]
 }

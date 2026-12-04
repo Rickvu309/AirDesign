@@ -12,9 +12,11 @@ public:
   - connected-agent.ts
   - danger-dialog.tsx
   - deck-glyph.tsx
-  - discard-opening.ts
+  - deck-request.ts
   - decks-screens.tsx
   - decks-shell.tsx
   - delete-account.tsx
+  - discard-opening.ts
   - home.tsx
   - not-found-page.tsx
+  - shell-account.ts

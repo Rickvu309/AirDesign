@@ -19,3 +19,4 @@ dependencies:
   - apps/web/src/present
   - apps/web/src/samples
   - apps/web/src/settings
+  - apps/web/src/templates

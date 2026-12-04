@@ -1,0 +1,159 @@
+import { creatorRoutes, deckRoutes, templateRoutes as templateApi } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { act } from "react"
+import { createRoot, type Root } from "react-dom/client"
+import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
+import { templateCopy } from "@/copy/template-copy"
+import { sampleDeck } from "@/samples/sample-slides"
+import { CommunityPage } from "@/templates/community-page"
+import type { TemplateSummary } from "@/templates/listed-template"
+import { TemplatePreviewPage } from "@/templates/template-preview-page"
+
+const summary = (template: string, fields: Partial<TemplateSummary> = {}): TemplateSummary => ({
+  template,
+  name: `Template ${template}`,
+  description: "",
+  tags: ["Sales"],
+  visibility: "community",
+  author: { name: "Ada Lovelace", handle: "ada-lovelace" },
+  slideCount: doom.slidesOf(sampleDeck.doom).length,
+  slideOutline: [],
+  themeSummary: {},
+  useCount: 2,
+  publishedAt: "2026-12-04T00:00:00.000Z",
+  publishedRev: 3,
+  mine: false,
+  ...fields,
+})
+
+const fold = doom.foldToJson(sampleDeck.doom)
+const lists: Record<string, TemplateSummary[]> = {
+  community: [summary("c1"), summary("c2", { tags: ["Strategy"] })],
+  shared: [summary("s1", { visibility: "restricted" })],
+  mine: [summary("m1", { mine: true, deck: "source-deck" as never, rev: 4, publishedRev: null })],
+}
+
+let host: HTMLDivElement
+let root: Root
+let close: () => void
+const asked: { path: string; body: Record<string, unknown> }[] = []
+const opened: string[] = []
+let useAnswer: object = { ok: true, deck: "new-deck" }
+
+function answer(path: string, body: Record<string, unknown>): object {
+  if (path === templateApi.list.path) return { ok: true, templates: lists[String(body.scope)] ?? [] }
+  if (path === templateApi.preview.path || path === templateApi.published.path)
+    return { ok: true, template: body.template, rev: 1, fold }
+  if (path === templateApi.get.path) return { ok: true, template: summary(String(body.template)) }
+  if (path === templateApi.use.path) return useAnswer
+  if (path === creatorRoutes.profile.path)
+    return {
+      ok: true,
+      creator: { name: "Ada Lovelace", handle: "ada-lovelace", bio: null, templates: 2, uses: 4 },
+      templates: [],
+    }
+  if (path === deckRoutes.list.path) return { ok: true, account: { email: "person@example.com" }, decks: [], trash: [] }
+  return { ok: false, refusal: "missing" }
+}
+
+beforeAll(async () => {
+  const name = "jsdom"
+  const { JSDOM } = (await import(name)) as {
+    JSDOM: new (html: string, options: { url: string }) => { window: Window & typeof globalThis }
+  }
+  const { window } = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/community" })
+  close = () => window.close()
+  for (const [key, value] of Object.entries({
+    window,
+    document: window.document,
+    navigator: window.navigator,
+    HTMLElement: window.HTMLElement,
+    Element: window.Element,
+    Node: window.Node,
+    Event: window.Event,
+    MouseEvent: window.MouseEvent,
+    ResizeObserver: class {
+      observe() {}
+      disconnect() {}
+    },
+    IS_REACT_ACT_ENVIRONMENT: true,
+  }))
+    vi.stubGlobal(key, value)
+  vi.stubGlobal(
+    "fetch",
+    vi.fn<typeof fetch>(async (path, init) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>
+      asked.push({ path: String(path), body })
+      return Response.json(answer(String(path), body))
+    }),
+  )
+})
+
+afterEach(async () => {
+  if (root) await act(async () => root.unmount())
+  host?.remove()
+  asked.length = 0
+  opened.length = 0
+  useAnswer = { ok: true, deck: "new-deck" }
+})
+
+afterAll(() => {
+  close()
+  vi.unstubAllGlobals()
+})
+
+async function show(page: React.ReactNode) {
+  host = document.createElement("div")
+  document.body.append(host)
+  root = createRoot(host)
+  await act(async () => root.render(page))
+  await act(async () => new Promise((settled) => setTimeout(settled, 20)))
+}
+
+const cards = () =>
+  [...host.querySelectorAll<HTMLElement>("[data-template-card]")].map((card) => card.dataset.templateCard)
+const tab = (id: string) => host.querySelector<HTMLButtonElement>(`[data-community-tab="${id}"]`)
+
+it("lists Community templates, counts the other tabs, and asks for each published card's slide 1 alone", async () => {
+  await show(<CommunityPage navigate={(path) => opened.push(path)} />)
+  expect(cards()).toEqual(["c1", "c2"])
+  expect(tab("shared")?.textContent).toBe(`${templateCopy.sharedWithYou}1`)
+  expect(tab("mine")?.textContent).toBe(`${templateCopy.yourTemplates}1`)
+  const previewed = asked.filter((each) => each.path === templateApi.preview.path).map((each) => each.body.template)
+  expect(previewed.sort()).toEqual(["c1", "c2", "s1"])
+  expect(asked.some((each) => each.path === templateApi.published.path)).toBe(false)
+  const chips = [...host.querySelectorAll('[aria-label="Categories"] button')].map((chip) => chip.textContent)
+  expect(chips).toEqual([templateCopy.allCategories, "Sales", "Strategy"])
+  expect(host.querySelector('[data-template-card="c1"] a')?.getAttribute("href")).toBe("/t/c1")
+})
+
+it("says who shared a template, and opens the owner's own templates in the editor", async () => {
+  await show(<CommunityPage navigate={(path) => opened.push(path)} />)
+  await act(async () => tab("shared")?.click())
+  expect(host.querySelector('[data-template-card="s1"]')?.textContent).toContain(templateCopy.sharedBy("Ada Lovelace"))
+  await act(async () => tab("mine")?.click())
+  expect(host.querySelector('[data-template-card="m1"] a')?.getAttribute("href")).toBe("/s/source-deck")
+  expect(host.querySelector('[data-template-card="m1"] [data-access-badge="community"]')).not.toBeNull()
+})
+
+it("makes a new deck from the published template in one click and opens it", async () => {
+  await show(<TemplatePreviewPage id="c1" navigate={(path) => opened.push(path)} />)
+  expect(host.querySelectorAll('[role="option"]')).toHaveLength(doom.slidesOf(sampleDeck.doom).length)
+  expect(host.querySelector('a[href="/u/ada-lovelace"]')?.textContent).toContain(templateCopy.templatesCount(2))
+  const use = [...host.querySelectorAll("button")].find((button) => button.textContent === templateCopy.useTemplate)
+  await act(async () => use?.click())
+  expect(asked.filter((each) => each.path === templateApi.use.path).map((each) => each.body)).toEqual([
+    { template: "c1" },
+  ])
+  expect(opened).toEqual(["/s/new-deck"])
+})
+
+it("keeps the person on the template when the new deck could not be made", async () => {
+  useAnswer = { ok: false, refusal: "missing" }
+  await show(<TemplatePreviewPage id="c1" navigate={(path) => opened.push(path)} />)
+  const use = [...host.querySelectorAll("button")].find((button) => button.textContent === templateCopy.useTemplate)
+  await act(async () => use?.click())
+  expect(opened).toEqual([])
+  expect(use?.textContent).toBe(templateCopy.useTemplate)
+  expect(use?.disabled).toBe(false)
+})

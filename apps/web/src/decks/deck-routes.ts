@@ -2,6 +2,7 @@ export const deckRoutes = {
   emptyFirstVisit: "/screens/s31-01-decks-browse-empty-first-visit",
   recentsGrid: "/screens/s31-02-decks-browse-recents-grid",
   recentsList: "/screens/s31-03-decks-browse-recents-list",
+  community: "/screens/s53-01-templates-community-explore",
   allDecksGrid: "/screens/s31-04-decks-browse-all-decks-grid",
   allDecksList: "/screens/s31-05-decks-browse-all-decks-list",
   aira: "/screens/s35-01-decks-aira-start",
@@ -14,4 +15,4 @@ export const deckRoutes = {
   connectAgent: "/screens/s71-01-agents-connect-approve-claude",
 } as const
 
-export type DeckSection = "recents" | "all-decks" | "aira" | "trash" | "settings"
+export type DeckSection = "recents" | "community" | "all-decks" | "aira" | "trash" | "settings"

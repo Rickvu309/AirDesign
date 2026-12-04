@@ -49,6 +49,9 @@ const buttonVariants = cva(
         "slide-preview":
           "overflow-hidden rounded-[var(--shape-control)] border-line bg-background hover:border-muted-foreground active:translate-y-0 aria-[current=step]:border-primary aria-[current=step]:ring-1 aria-[current=step]:ring-primary data-[slide-state=left]:opacity-70",
         "slide-card": "rounded-xs border-0 active:translate-y-0",
+        chip: "rounded-full border-line bg-white font-medium text-quiet hover:bg-canvas hover:text-foreground active:translate-y-0 motion-safe:active:scale-[0.96] aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background",
+        "film-option":
+          "rounded-lg border-0 opacity-80 hover:opacity-100 active:translate-y-0 motion-safe:active:scale-[0.97] aria-selected:opacity-100 aria-selected:ring-2 aria-selected:ring-ring",
         "editable-label":
           "block truncate rounded-md border-0 text-left text-[length:inherit] text-foreground hover:bg-black/4 active:not-aria-[haspopup]:translate-y-0",
       },
@@ -80,6 +83,10 @@ const buttonVariants = cva(
         "icon-lg": "size-9",
         "icon-pill": "size-9 rounded-full",
         thumb: "h-auto p-1",
+        film: "h-auto w-full p-0.5",
+        chip: "h-7 px-3 text-[length:var(--type-caption)]",
+        "dense-copy":
+          "h-8 gap-1.5 ps-2.5 pe-3 text-[length:var(--type-dense)] active:translate-y-0 motion-safe:enabled:active:scale-[0.96]",
         bare: "h-auto p-0",
       },
     },

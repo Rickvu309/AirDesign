@@ -351,16 +351,22 @@ export async function useTemplate(
   return cloneDeck(db, store, { fold, media }, { deck: mint() as DeckId, email, name: parsed.name }, parsed.template)
 }
 
-export async function previewTemplate(db: Sql, parsed: { readonly template: string }, email: string) {
-  const { rows } = await db.query<{ fold: unknown }>(
-    `select t.preview_fold as fold from deck.template t
-    where t.id = $1 and deck.can_read_template(t.id, $2) and t.preview_fold is not null`,
-    [parsed.template, email],
-  )
+const foldSql = (column: "preview_fold" | "published_fold") => `
+select t.${column} as fold from deck.template t
+where t.id = $1 and deck.can_read_template(t.id, $2) and t.${column} is not null`
+
+async function shownFold(db: Sql, column: "preview_fold" | "published_fold", template: string, email: string) {
+  const { rows } = await db.query<{ fold: unknown }>(foldSql(column), [template, email])
   const fold = rows[0]?.fold as { readonly rev?: unknown } | undefined
-  return fold === undefined
-    ? refused("missing")
-    : ({ ok: true, template: parsed.template, rev: Number(fold.rev), fold } as const)
+  return fold === undefined ? refused("missing") : ({ ok: true, template, rev: Number(fold.rev), fold } as const)
+}
+
+export async function previewTemplate(db: Sql, parsed: { readonly template: string }, email: string) {
+  return shownFold(db, "preview_fold", parsed.template, email)
+}
+
+export async function publishedTemplate(db: Sql, parsed: { readonly template: string }, email: string) {
+  return shownFold(db, "published_fold", parsed.template, email)
 }
 
 export async function creatorTemplates(db: Sql, owner: string, viewer: string) {
