@@ -36,31 +36,38 @@ export const blockDefinitions: ReadonlyMap<string, (typeof definitions)[number]>
 
 const defaults = resolveVariables([baseVariables]).variables
 
+function listed(definition: Definition, variables: Variables, theme: Theme) {
+  const { name, need, purpose, layout, fills, forms, props, variants, variantProps } = definition
+  const kit = kitFor(definition, { theme, variables })
+  const minimum = (form: string, raw?: unknown) => resolvedMinimum(definition.minimumOf(form, kit, raw), variables)
+  return {
+    name,
+    need,
+    jobs: jobsOf(name),
+    purpose,
+    layout,
+    ...(fills === undefined ? {} : { fills }),
+    minimum: minimum(forms.at(-1)!),
+    forms: forms.map((form) => ({ form, minimum: minimum(form) })),
+    props: Object.fromEntries(
+      Object.entries(props).map(([key, { type, default: value }]) => [key, { type, default: value }]),
+    ),
+    variants,
+    variantMinimums: variantProps.map(({ variant, props }) => ({
+      variant,
+      props,
+      minimum: minimum(forms.at(-1)!, props),
+    })),
+  }
+}
+
 export function blocks(variables: Variables = defaults, theme = newDeckTheme) {
-  return definitions.map((definition) => {
-    const { name, need, purpose, layout, fills, forms, props, variants, variantProps } = definition
-    const kit = kitFor(definition, { theme, variables })
-    const minimum = (form: string, raw?: unknown) => resolvedMinimum(definition.minimumOf(form, kit, raw), variables)
-    return {
-      name,
-      need,
-      jobs: jobsOf(name),
-      purpose,
-      layout,
-      ...(fills === undefined ? {} : { fills }),
-      minimum: minimum(forms.at(-1)!),
-      forms: forms.map((form) => ({ form, minimum: minimum(form) })),
-      props: Object.fromEntries(
-        Object.entries(props).map(([key, { type, default: value }]) => [key, { type, default: value }]),
-      ),
-      variants,
-      variantMinimums: variantProps.map(({ variant, props }) => ({
-        variant,
-        props,
-        minimum: minimum(forms.at(-1)!, props),
-      })),
-    }
-  })
+  return definitions.map((definition) => listed(definition, variables, theme))
+}
+
+export function blockOf(name: string, variables: Variables = defaults, theme = newDeckTheme) {
+  const definition = blockDefinitions.get(name)
+  return definition === undefined ? undefined : listed(definition, variables, theme)
 }
 
 export function blockGuide(name: string) {
@@ -372,7 +379,13 @@ function chooser({ forms, fills }: Definition, draw: (form: string) => TreeNode,
   }
 }
 
-function widthThatFits(choose: (room: Room) => Choice, room: Room, from: number, widest: number, step: number) {
+function widthThatFits(
+  choose: (room: Room) => Choice,
+  room: Room,
+  from: number,
+  widest: number,
+  { step, halvings }: { readonly step: number; readonly halvings: number },
+) {
   const fits = (w: number) => {
     const { laid } = choose({ ...room, w })
     return laid !== undefined && laid.fault === undefined
@@ -380,7 +393,7 @@ function widthThatFits(choose: (room: Room) => Choice, room: Room, from: number,
   if (from >= widest || !fits(widest)) return undefined
   let [short, enough] = [from, widest]
   const stopAt = Math.max(1, step)
-  while (enough - short > stopAt) {
+  for (let left = halvings; left > 0 && enough - short > stopAt; left -= 1) {
     const middle = Math.round((short + enough) / 2)
     if (fits(middle)) enough = middle
     else short = middle
@@ -412,7 +425,10 @@ function fitted(definition: Definition, draw: (form: string) => TreeNode, room: 
     )
   if (laid.fault !== undefined) {
     const at = Math.round(room.w ?? (tree.props as Settable).box?.w ?? 0)
-    const wider = widthThatFits(choose, room, at, limit.w, Number(variables["sizing.blockFit.widthStep"]))
+    const wider = widthThatFits(choose, room, at, limit.w, {
+      step: Number(variables["sizing.blockFit.widthStep"]),
+      halvings: Number(variables["sizing.blockFit.halvings"]),
+    })
     const shorter = Object.values(definition.props).some(({ default: value }) => Array.isArray(value))
       ? "Use shorter text or fewer items"
       : "Use shorter text"

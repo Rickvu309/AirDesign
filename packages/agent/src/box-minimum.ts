@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blocks, variablesOf } from "@airdesign/taste"
+import { blockOf, variablesOf } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -11,7 +11,7 @@ const sides = [
 ] as const
 
 function narrowerLayout(block: string, least: number, variables: doom.Variables): string {
-  const listed = blocks(variables).find(({ name }) => name === block)
+  const listed = blockOf(block, variables)
   const smallest = listed !== undefined && listed.forms.length > 1 ? listed.minimum.w : undefined
   return smallest === undefined || smallest >= least
     ? ""

@@ -65,6 +65,7 @@ export function variableLayersOf(theme: Theme, size: Size): readonly VariableLay
 }
 
 const resolved = new WeakMap<Theme, Map<string, Variables>>()
+const latest = new Map<string, { readonly theme: string; readonly variables: Variables }>()
 
 export function variablesOf(theme: Theme, size: Size): Variables {
   const bySize = resolved.get(theme) ?? new Map<string, Variables>()
@@ -72,7 +73,10 @@ export function variablesOf(theme: Theme, size: Size): Variables {
   const key = `${String(size.w)}x${String(size.h)}`
   const known = bySize.get(key)
   if (known !== undefined) return known
-  const { variables } = resolveVariables(variableLayersOf(theme, size))
+  const value = JSON.stringify(theme)
+  const last = latest.get(key)
+  const variables = last?.theme === value ? last.variables : resolveVariables(variableLayersOf(theme, size)).variables
+  latest.set(key, { theme: value, variables })
   bySize.set(key, variables)
   return variables
 }
