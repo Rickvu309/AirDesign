@@ -2,9 +2,15 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { createVitest } from "vitest/node"
 
-export const runSelectedUnitTests = async (files, maxWorkers) => {
+export const runSelectedUnitTests = async (files, maxWorkers, { jsonOutput } = {}) => {
   const selected = new Set(files.map((file) => path.resolve(file)))
-  const ctx = await createVitest({ run: true, watch: false, maxWorkers })
+  const options = {
+    run: true,
+    watch: false,
+    maxWorkers,
+    ...(jsonOutput === undefined ? {} : { reporters: ["default", ["json", { outputFile: jsonOutput }]] }),
+  }
+  const ctx = await createVitest(options)
   try {
     await ctx.standalone()
     const specs = (await ctx.globTestSpecifications()).filter((spec) => selected.has(spec.moduleId))
@@ -18,6 +24,8 @@ export const runSelectedUnitTests = async (files, maxWorkers) => {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [maxWorkers, ...files] = process.argv.slice(2)
-  await runSelectedUnitTests(files, Number(maxWorkers))
+  const [maxWorkers, ...rest] = process.argv.slice(2)
+  const jsonFlag = rest.find((arg) => arg.startsWith("--json="))
+  const files = rest.filter((arg) => !arg.startsWith("--json="))
+  await runSelectedUnitTests(files, Number(maxWorkers), { jsonOutput: jsonFlag?.slice("--json=".length) })
 }

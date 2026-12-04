@@ -99,7 +99,7 @@ For every change a person sees:
 
 ## Pick the proof
 
-`pnpm gate` skips the browser tests on this machine, and `ci` runs them. Before `pnpm land`, run `pnpm prove`, which runs the tests, specs, replays and look states the diff reaches, and quote its `proof.md` on the body's `**Proof:**` line, or in the tree's details block. `--plan` prints the plan and runs nothing. [prove-and-suites.md](prove-and-suites.md) has the rules and `$V suites`.
+`pnpm gate` and `ci` run the test suites; do not run `pnpm prove` just to run unit tests. When a change touches UI, state machines, or browser specs that need local visual or repeated-spec proof before `pnpm land`, run `pnpm prove` (or narrow it with `--only look,model-check,browser-tests`), which keeps `unit-tests` within `pnpm gate`'s 15-second budget and leaves the full unit suite to `ci`. `--plan` prints the plan and runs nothing. [prove-and-suites.md](prove-and-suites.md) has the rules and `$V suites`.
 
 ## Stop
 
