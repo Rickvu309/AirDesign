@@ -1,0 +1,197 @@
+import * as doom from "@airdesign/doom"
+import * as z from "zod/v4"
+
+import type { WireResult } from "./deck-routes.js"
+import { readDeckName } from "./deck-name.js"
+import { storableText } from "./storable-text.js"
+import { type DeckId, deckInput, deckPattern, emailInput, inputRefusal, readInput, recordOf } from "./wire.js"
+
+export const deckRoles = ["can-view", "can-edit"] as const
+export const linkAccesses = ["restricted", "everyone"] as const
+export const templateVisibilities = ["restricted", "everyone", "community"] as const
+export const templateScopes = ["mine", "shared", "community"] as const
+export const templateLimits = { name: 100, description: 500, tags: 8, tag: 24, page: 60, people: 100 } as const
+
+export type DeckRole = "owner" | (typeof deckRoles)[number]
+export type TemplateVisibility = (typeof templateVisibilities)[number]
+export type TemplateScope = (typeof templateScopes)[number]
+
+const templateInput = z.string().regex(deckPattern).describe("Template id.")
+const handleInput = z
+  .string()
+  .max(40)
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+const text = (most: number) =>
+  z
+    .string()
+    .refine(storableText)
+    .transform((raw) => raw.trim())
+    .refine((trimmed) => [...trimmed].length <= most)
+const tagInput = text(templateLimits.tag).refine((tag) => tag.length > 0)
+const deckNameInput = z.string().transform((raw, ctx) => {
+  const name = readDeckName(raw)
+  if (name !== undefined) return name
+  ctx.issues.push({ code: "custom", message: "deck name", input: raw })
+  return z.NEVER
+})
+
+const readDeckPeople = readInput(z.strictObject({ deck: deckInput }), inputRefusal)
+const readDeckShare = readInput(
+  z.strictObject({ deck: deckInput, email: emailInput, role: z.enum(deckRoles) }),
+  inputRefusal,
+)
+const readDeckUnshare = readInput(z.strictObject({ deck: deckInput, email: emailInput }), inputRefusal)
+const readDeckLink = readInput(
+  z.strictObject({ deck: deckInput, access: z.enum(linkAccesses), role: z.enum(deckRoles) }),
+  inputRefusal,
+)
+const readShared = readInput(z.strictObject({}), inputRefusal)
+
+const readTemplate = readInput(z.strictObject({ template: templateInput }), inputRefusal)
+const readTemplateList = readInput(
+  z.strictObject({
+    scope: z.enum(templateScopes),
+    after: templateInput.optional(),
+    limit: z.number().int().min(1).max(templateLimits.page).optional(),
+  }),
+  inputRefusal,
+)
+const readTemplateVisibility = readInput(
+  z.strictObject({ template: templateInput, visibility: z.enum(templateVisibilities) }),
+  inputRefusal,
+)
+const readTemplateEmail = readInput(z.strictObject({ template: templateInput, email: emailInput }), inputRefusal)
+const readPublish = readInput(
+  z.strictObject({
+    template: templateInput,
+    name: text(templateLimits.name).optional(),
+    description: text(templateLimits.description).optional(),
+    tags: z.array(tagInput).max(templateLimits.tags).optional(),
+  }),
+  inputRefusal,
+)
+const readUse = readInput(z.strictObject({ template: templateInput, name: deckNameInput.optional() }), inputRefusal)
+const readCreator = readInput(z.strictObject({ handle: handleInput }), inputRefusal)
+
+const refusals = z.object({ ok: z.literal(false), refusal: z.string() })
+
+function decodeAnswer<Shape extends z.ZodType>(shape: Shape): (raw: unknown) => WireResult<z.infer<Shape>> {
+  return (raw) => {
+    const refused = refusals.safeParse(raw)
+    if (refused.success) return refused.data as WireResult<z.infer<Shape>>
+    const body = recordOf(raw)
+    const read = shape.safeParse(raw)
+    if (body?.ok !== true || !read.success) return { ok: false, refusal: "payload" }
+    return { ...(read.data as object), ok: true } as WireResult<z.infer<Shape>>
+  }
+}
+
+const deckId = z
+  .string()
+  .regex(deckPattern)
+  .transform((raw) => raw as DeckId)
+const when = z.string()
+
+const deckPerson = z.object({
+  role: z.enum(["owner", ...deckRoles]),
+  name: z.string().nullable(),
+  email: z.string().optional(),
+  invitedAt: when.optional(),
+})
+const deckPeople = z.object({
+  deck: deckId,
+  role: z.enum(["owner", ...deckRoles]),
+  link: z.object({ access: z.enum(linkAccesses), role: z.enum(deckRoles) }),
+  people: z.array(deckPerson),
+})
+const sharedDecks = z.object({
+  decks: z.array(z.object({ deck: deckId, name: z.string(), edited: when, role: z.enum(deckRoles) })),
+})
+
+const themeSummary = z.object({
+  fonts: z.object({ heading: z.string(), body: z.string() }).optional(),
+  colors: z.record(z.string(), z.string()).optional(),
+  size: z.object({ w: z.number(), h: z.number() }).optional(),
+})
+const templateSummary = z.object({
+  template: z.string(),
+  name: z.string(),
+  description: z.string(),
+  tags: z.array(z.string()),
+  visibility: z.enum(templateVisibilities),
+  author: z.object({ name: z.string(), handle: z.string() }),
+  slideCount: z.number(),
+  slideOutline: z.array(z.string()),
+  themeSummary,
+  useCount: z.number(),
+  publishedAt: when.nullable(),
+  publishedRev: z.number().nullable(),
+  mine: z.boolean(),
+  deck: deckId.optional(),
+  rev: z.number().optional(),
+})
+const templateOne = z.object({ template: templateSummary })
+const templateList = z.object({ templates: z.array(templateSummary), next: z.string().optional() })
+const templatePeople = z.object({
+  template: z.string(),
+  people: z.array(
+    z.object({
+      role: z.enum(["owner", "can-use"]),
+      name: z.string().nullable(),
+      email: z.string(),
+      invitedAt: when.optional(),
+    }),
+  ),
+})
+const templateUsed = z.object({ deck: deckId })
+const templatePreview = z.object({
+  template: z.string(),
+  rev: z.number(),
+  fold: z.unknown().refine((raw) => doom.readFold(raw) !== undefined),
+})
+const creatorProfile = z.object({
+  creator: z.object({
+    name: z.string(),
+    handle: z.string(),
+    bio: z.string().nullable(),
+    templates: z.number(),
+    uses: z.number(),
+  }),
+  templates: z.array(templateSummary),
+})
+
+export type DeckPeople = z.infer<typeof deckPeople>
+export type SharedDecks = z.infer<typeof sharedDecks>
+export type TemplateSummary = z.infer<typeof templateSummary>
+export type TemplatePeople = z.infer<typeof templatePeople>
+export type CreatorProfile = z.infer<typeof creatorProfile>
+
+export const shareRoutes = {
+  people: { path: "/decks/share/people", read: readDeckPeople, result: decodeAnswer(deckPeople) },
+  share: { path: "/decks/share/set", read: readDeckShare, result: decodeAnswer(deckPeople) },
+  unshare: { path: "/decks/share/remove", read: readDeckUnshare, result: decodeAnswer(deckPeople) },
+  link: { path: "/decks/share/link", read: readDeckLink, result: decodeAnswer(deckPeople) },
+  shared: { path: "/decks/shared", read: readShared, result: decodeAnswer(sharedDecks) },
+} as const
+
+export const templateRoutes = {
+  get: { path: "/templates/get", read: readTemplate, result: decodeAnswer(templateOne) },
+  list: { path: "/templates/list", read: readTemplateList, result: decodeAnswer(templateList) },
+  visibility: { path: "/templates/visibility", read: readTemplateVisibility, result: decodeAnswer(templateOne) },
+  people: { path: "/templates/people", read: readTemplate, result: decodeAnswer(templatePeople) },
+  share: { path: "/templates/share", read: readTemplateEmail, result: decodeAnswer(templatePeople) },
+  unshare: { path: "/templates/unshare", read: readTemplateEmail, result: decodeAnswer(templatePeople) },
+  publish: { path: "/templates/publish", read: readPublish, result: decodeAnswer(templateOne) },
+  use: { path: "/templates/use", read: readUse, result: decodeAnswer(templateUsed) },
+  preview: { path: "/templates/preview", read: readTemplate, result: decodeAnswer(templatePreview) },
+} as const
+
+export const creatorRoutes = {
+  profile: { path: "/creators/profile", read: readCreator, result: decodeAnswer(creatorProfile) },
+} as const
+
+export const sharePaths: readonly string[] = [
+  ...Object.values(shareRoutes),
+  ...Object.values(templateRoutes),
+  ...Object.values(creatorRoutes),
+].map((route) => route.path)

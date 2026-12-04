@@ -9,7 +9,9 @@ import {
   doomRoutes,
   mcpRoutes,
   oauthRoutes,
+  shareRoutes,
   signInRoutes,
+  templateRoutes,
 } from "@airdesign/catalog"
 
 import { ask, askForm, cookieFrom, verifierPair } from "./harness.js"
@@ -103,6 +105,15 @@ export async function fillAccount(served: Served, sql: Sql, email: string): Prom
   await posted(served, accountRoutes.format.path, { format: "standard" }, cookie)
   await posted(served, feedbackRoute.path, { text: "Export failed" }, cookie)
   const decks = [await storedDeck(served, cookie), await storedDeck(served, cookie)]
+  const friend = `friend${randomBytes(4).toString("hex")}@example.com`
+  await posted(served, shareRoutes.share.path, { deck: decks[0], email: friend, role: "can-view" }, cookie)
+  const template = `t${randomBytes(8).toString("hex")}`
+  await sql.query(
+    `insert into deck.template (id, deck, owner, author_handle)
+    select $1, $2, email, handle from session.account where email = $3`,
+    [template, decks[0], email],
+  )
+  await posted(served, templateRoutes.share.path, { template, email: friend }, cookie)
   await posted(served, deckRoutes.trash.path, { deck: decks[1] }, cookie)
   const oauth = await connected(served, cookie)
   decks.push(await agentEdit(served, oauth.access))
@@ -135,6 +146,9 @@ export const accountTables = [
   ["session.credit_history", "email = $1", "email"],
   ["deck.account_format", "owner = $1", "email"],
   ["deck.doom", "owner = $1", "email"],
+  ["deck.deck_share", "deck_id in (select id from deck.doom where owner = $1)", "email"],
+  ["deck.template", "owner = $1", "email"],
+  ["deck.template_share", "template_id in (select id from deck.template where owner = $1)", "email"],
   ["deck.doom_agent_read", "deck = any($1::text[])", "decks"],
   ["deck.doom_edit", "deck in (select id from deck.doom where owner = $1)", "email"],
   ["deck.doom_node", "deck in (select id from deck.doom where owner = $1)", "email"],

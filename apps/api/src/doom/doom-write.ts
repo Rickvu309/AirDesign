@@ -3,6 +3,7 @@ import { rev, type Rev } from "@airdesign/doom"
 import { Pool } from "pg"
 
 import type { Sql } from "../platform/pool.js"
+import { editorSql } from "./deck-access.js"
 
 export async function withDoomWrite<T>(
   db: Sql,
@@ -19,10 +20,10 @@ export async function withDoomWrite<T>(
   owned?.on("error", noteBroken)
   try {
     await client.query("begin")
-    await client.query("select id from deck.doom where id = $1 and owner = $2 and trashed is null for update", [
-      deck,
-      email,
-    ])
+    await client.query(
+      `select id from deck.doom where id = $1 and ${editorSql("id", "$2")} and trashed is null for update`,
+      [deck, email],
+    )
     const result = await write(client)
     await client.query("commit")
     return result
@@ -38,7 +39,7 @@ export async function withDoomWrite<T>(
 export async function runUndoRevs(db: Sql, deck: DeckId, email: string, agent: string): Promise<ReadonlySet<Rev>> {
   const { rows } = await db.query<{ rev: number }>(
     `select e.rev from deck.doom_edit e join deck.doom d on e.deck = d.id
-      where d.id = $1 and d.owner = $2
+      where d.id = $1 and ${editorSql("d.id", "$2")}
         and e.edit -> 'author' ->> 'kind' = 'agent' and e.edit -> 'author' ->> 'id' = $3
         and e.edit -> 'runUndo' -> 'undone' = 'true'::jsonb`,
     [deck, email, agent],

@@ -143,7 +143,7 @@ describe("only a deck's owner acts on it", () => {
   }
 
   async function row(id: string): Promise<Stored | undefined> {
-    return (await deck.query<Stored>(openSql, [id])).rows[0]
+    return (await deck.query<Stored>(openSql, [id, ""])).rows[0]
   }
 
   function claimOf(email: string): Claim {

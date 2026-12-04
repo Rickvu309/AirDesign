@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 
 import {
   accountRoutes,
+  creatorRoutes,
   readAccountName,
   readEmail,
   readGrantId,
@@ -15,6 +16,7 @@ import { deleteAccess } from "./account.js"
 import { screenFor } from "../oauth/clients.js"
 import { advance, connectedGrants, readApproval } from "../oauth/grants.js"
 import { accountFormat, pickFormat } from "../doom/doom-deck.js"
+import { creatorTemplates, renameAuthor } from "../doom/templates.js"
 import { drainOriginals } from "../doom/original.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -108,16 +110,60 @@ async function profile<Visit extends AccountVisit>(
   }
   const result =
     "name" in parsed
-      ? await visit.options.session.query<{ email: string; name: string | null }>(
-          "update session.account set name = $2 where email = $1 returning email, name",
-          [session.email, parsed.name],
-        )
-      : await visit.options.session.query<{ email: string; name: string | null }>(
-          "select email, name from session.account where email = $1",
+      ? await visit.options.session.query<Profile>(renameSql, [session.email, parsed.name])
+      : await visit.options.session.query<Profile>(
+          "select email, name, handle, bio from session.account where email = $1",
           [session.email],
         )
+  const named = result.rows[0]
+  if ("name" in parsed && named !== undefined)
+    await renameAuthor(visit.options.deck, session.email, { name: named.name ?? "", handle: named.handle })
   const format = await accountFormat(visit.options.deck, session.email)
   http.sendJson(visit.res, 200, { ok: true, account: { ...result.rows[0], format } })
+}
+
+type Profile = { email: string; name: string | null; handle: string; bio: string | null }
+
+const placeholderHandle = "^creator-[0-9a-f]{6}(-[0-9]+)?$"
+
+const renameSql = `
+with wanted as (select session.free_handle($2) as handle)
+update session.account account set name = $2,
+  handle = case when account.handle ~ '${placeholderHandle}' and wanted.handle !~ '^creator-'
+    then wanted.handle else account.handle end
+from wanted
+where account.email = $1
+returning account.email, account.name, account.handle, account.bio`
+
+async function creatorProfile<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
+  const session = await sessionBody(http, visit)
+  if (session === undefined) return
+  const parsed = creatorRoutes.profile.read(http.parsedJson(session.body))
+  if (!parsed.ok) {
+    http.sendJson(visit.res, 200, parsed)
+    return
+  }
+  const found = await visit.options.session.query<Profile>(
+    "select email, name, handle, bio from session.account where handle = $1",
+    [parsed.handle],
+  )
+  const creator = found.rows[0]
+  if (creator === undefined) {
+    http.sendJson(visit.res, 200, { ok: false, refusal: "missing" })
+    return
+  }
+  const listed = await creatorTemplates(visit.options.deck, creator.email, session.email)
+  http.sendJson(visit.res, 200, {
+    ok: true,
+    creator: {
+      name: creator.name ?? "",
+      handle: creator.handle,
+      bio: creator.bio,
+      templates: listed.templates.length,
+      uses: listed.uses,
+    },
+    templates: listed.templates,
+  })
 }
 
 async function format<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
@@ -201,5 +247,6 @@ export function accountRouteList<Visit extends AccountVisit>(http: AccountHttp<V
     { method: "POST", path: accountRoutes.agents.path, serve: (visit) => listAgents(http, visit) },
     { method: "POST", path: accountRoutes.revokeAgent.path, serve: (visit) => revokeAgent(http, visit) },
     { method: "POST", path: signOutRoutes.session.path, serve: (visit) => signOut(http, visit) },
+    { method: "POST", path: creatorRoutes.profile.path, serve: (visit) => creatorProfile(http, visit) },
   ]
 }

@@ -4,13 +4,16 @@ import * as doom from "@airdesign/doom"
 
 import { isUniqueViolation, type Sql } from "../platform/pool.js"
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
+import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { readRunRecord } from "./doom-run-record.js"
 import { startAuthor, startEdit, type DeckStart } from "./doom-start.js"
+import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
 
-const headSql = "select id, owner, rev, trashed is not null as trashed from deck.doom where id = $1"
+const headSql =
+  "select id, rev, trashed is not null as trashed, deck.deck_role(id, $2) as role from deck.doom where id = $1"
 
 const openWith = (onces: string) => `
-select s.id, s.owner, s.rev, s.name, s.trashed is not null as trashed,
+select s.id, s.owner, s.rev, s.name, s.trashed is not null as trashed, deck.deck_role(s.id, $2) as role,
   jsonb_build_object(
     'rev', s.rev,
     'nodes', coalesce((select jsonb_object_agg(n.id, n.node) from deck.doom_node n where n.deck = s.id), '{}'::jsonb),
@@ -24,13 +27,6 @@ export const openSql = openWith(
   "coalesce((select jsonb_object_agg(e.once, e.rev) from deck.doom_edit e where e.deck = s.id), '{}'::jsonb)",
 )
 const undoOpenSql = openWith("'{}'::jsonb")
-
-const writeNodesSql = `
-insert into deck.doom_node (deck, id, type, parent, node, revs)
-select landed.id, incoming.id, incoming.type, incoming.parent, incoming.node, incoming.revs
-from landed, jsonb_to_recordset($NODES::jsonb) as incoming(id text, type text, parent text, node jsonb, revs jsonb)
-on conflict (deck, id) do update
-  set type = excluded.type, parent = excluded.parent, node = excluded.node, revs = excluded.revs`
 
 const insertSql = `
 with inserted as (
@@ -50,7 +46,7 @@ const updateSql = `
 with updated as (
   update deck.doom
   set rev = $2, runs = coalesce($3::jsonb, runs), elements = $4, slides = $5, name = coalesce($6, name), edited = now()
-  where id = $1 and rev = $7 and owner = $13 and trashed is null
+  where id = $1 and rev = $7 and ${editorSql("id", "$13")} and trashed is null
   returning id, rev
 ),
 logged as (
@@ -63,8 +59,8 @@ select rev, pg_notify('deck', deck || ':' || rev::text) as notified,
 from logged`
 
 const sinceSql = `
-select s.owner, s.rev, s.trashed is not null as trashed,
-  case when s.owner = $4 and s.trashed is null then coalesce(
+select deck.deck_role(s.id, $4) as role, s.rev, s.trashed is not null as trashed,
+  case when deck.deck_role(s.id, $4) is not null and s.trashed is null then coalesce(
     (select jsonb_agg(jsonb_build_object('rev', e.rev, 'edit', e.edit, 'bytes', octet_length(e.edit::text)) order by e.rev)
      from (select rev, edit from deck.doom_edit where deck = s.id and rev > $2 order by rev limit $3) e),
     '[]'::jsonb
@@ -74,31 +70,26 @@ from deck.doom s where s.id = $1`
 const attempts = 8
 const answerEdits = 100
 
-type Stored = { readonly id: string; readonly owner: string; readonly rev: number; readonly trashed: boolean }
+type Stored = {
+  readonly id: string
+  readonly rev: number
+  readonly trashed: boolean
+  readonly role: DeckRole | null
+}
 const refusal = (kind: Exclude<DoomRefusal, { refusal: "edit" }>["refusal"]) => ({ ok: false, refusal: kind }) as const
 
 function editRefusal(refused: doom.Refusal) {
   return { ok: false, refusal: "edit", ...refused } as const
 }
 
-async function readStored(db: Sql, deck: DeckId): Promise<Stored | undefined> {
-  return (await db.query<Stored>(headSql, [deck])).rows[0]
+async function readStored(db: Sql, deck: DeckId, email: string): Promise<Stored | undefined> {
+  return (await db.query<Stored>(headSql, [deck, email])).rows[0]
 }
 
-function nodeRows(fold: doom.Doom, ids: Iterable<doom.NodeId>) {
-  const rows: { id: string; type: string; parent: string | null; node: doom.Node; revs: unknown }[] = []
-  for (const id of ids) {
-    const node = fold.nodes.get(id)
-    if (node !== undefined)
-      rows.push({
-        id,
-        type: node.type,
-        parent: doom.parentOf(node)?.id ?? null,
-        node,
-        revs: doom.revsToJson(fold.revs.get(id)),
-      })
-  }
-  return rows
+function unreadable(stored: { readonly role: DeckRole | null; readonly trashed: boolean } | undefined) {
+  if (stored === undefined) return refusal("deck")
+  if (stored.role === null) return refusal("owner")
+  return stored.trashed ? refusal("deck") : undefined
 }
 
 function* changedNodes(part: doom.Doom, next: doom.Doom): Iterable<doom.NodeId> {
@@ -112,7 +103,7 @@ export async function createDoom(
   start: DeckStart = {},
   created?: () => void,
 ) {
-  if ((await readStored(db, parsed.deck)) === undefined) {
+  if ((await readStored(db, parsed.deck, email)) === undefined) {
     const format = start.format ?? (await accountFormat(db, email))
     const edit = { ...startEdit({ ...start, format }), rev: doom.rev(1) }
     const started = doom.applyEdit(doom.emptyDoom, edit)
@@ -157,12 +148,12 @@ export async function openDoom(
   email: string,
 ) {
   const found = (
-    await db.query<Stored & { readonly fold: unknown }>(parsed.forUndo ? undoOpenSql : openSql, [parsed.deck])
+    await db.query<Stored & { readonly fold: unknown }>(parsed.forUndo ? undoOpenSql : openSql, [parsed.deck, email])
   ).rows[0]
   if (found === undefined) return refusal("deck")
-  if (found.owner !== email) return refusal("owner")
-  if (found.trashed !== (parsed.trashed === true)) return refusal("deck")
-  return { ok: true, deck: parsed.deck, rev: found.rev, fold: found.fold } as const
+  if (found.role === null) return refusal("owner")
+  if (found.trashed !== (parsed.trashed === true) || (found.trashed && found.role !== "owner")) return refusal("deck")
+  return { ok: true, deck: parsed.deck, rev: found.rev, fold: found.fold, role: found.role } as const
 }
 
 export async function editDoom(
@@ -176,10 +167,10 @@ export async function editDoom(
   let back: string[] = []
   const once = typeof parsed.edit.once === "string" ? parsed.edit.once : ""
   for (let attempt = 0; attempt < attempts; attempt += 1) {
-    const stored = (await db.query<Part>(partSql, [parsed.deck, seeds, once, regrouped, removed, back])).rows[0]
-    if (stored === undefined) return refusal("deck")
-    if (stored.owner !== email) return refusal("owner")
-    if (stored.trashed) return refusal("deck")
+    const stored = (await db.query<Part>(partSql, [parsed.deck, seeds, once, regrouped, removed, back, email])).rows[0]
+    const refused = unreadable(stored)
+    if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
+    if (!mayEdit(stored.role)) return refusal("owner")
     if (stored.landed !== null) return { ok: true, deck: parsed.deck, rev: stored.landed } as const
     const part = partOf(stored)
     if (part === undefined) return refusal("payload")
@@ -243,9 +234,8 @@ type Caught = Omit<Stored, "id"> & {
 
 export async function sinceDoom(db: Sql, parsed: { readonly deck: DeckId; readonly rev: number }, email: string) {
   const stored = (await db.query<Caught>(sinceSql, [parsed.deck, parsed.rev, answerEdits, email])).rows[0]
-  if (stored === undefined) return refusal("deck")
-  if (stored.owner !== email) return refusal("owner")
-  if (stored.trashed) return refusal("deck")
+  const refused = unreadable(stored)
+  if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
   if (parsed.rev > stored.rev) return refusal("cursor")
   const edits: unknown[] = []
   let bytes = 0
@@ -258,10 +248,9 @@ export async function sinceDoom(db: Sql, parsed: { readonly deck: DeckId; readon
 }
 
 export async function runDoom(db: Sql, parsed: { readonly deck: DeckId; readonly run: string }, email: string) {
-  const stored = await readStored(db, parsed.deck)
-  if (stored === undefined) return refusal("deck")
-  if (stored.owner !== email) return refusal("owner")
-  if (stored.trashed) return refusal("deck")
+  const stored = await readStored(db, parsed.deck, email)
+  const refused = unreadable(stored)
+  if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
   const result = await readRunRecord(db, parsed.deck, parsed.run)
   return result.ok ? { ...result, deck: parsed.deck, rev: stored.rev } : result
 }
@@ -287,8 +276,7 @@ export async function runPositions(
   parsed: { readonly deck: DeckId; readonly rev: number; readonly nodes: readonly doom.NodeId[] },
   email: string,
 ): Promise<doom.LayerPositions | undefined> {
-  const stored = await readStored(db, parsed.deck)
-  if (stored === undefined || stored.owner !== email || stored.trashed) return undefined
+  if (unreadable(await readStored(db, parsed.deck, email)) !== undefined) return undefined
   const { rows } = await db.query<{ node: string; prop: "box" | "parent"; value: unknown }>(runPositionsSql, [
     parsed.deck,
     parsed.rev,
@@ -313,10 +301,9 @@ export async function runPositions(
 }
 
 export async function doomRev(db: Sql, deck: DeckId, email: string) {
-  const stored = await readStored(db, deck)
-  if (stored === undefined) return refusal("deck")
-  if (stored.owner !== email) return refusal("owner")
-  if (stored.trashed) return refusal("deck")
+  const stored = await readStored(db, deck, email)
+  const refused = unreadable(stored)
+  if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
   return { ok: true, rev: stored.rev } as const
 }
 
@@ -339,7 +326,7 @@ export async function listDoom(
 const onceRunSql = `
 select edit -> 'author' ->> 'run' as run from deck.doom_edit
 join deck.doom on deck.doom.id = deck.doom_edit.deck
-where deck.doom.owner = $1 and deck.doom_edit.deck = $2 and deck.doom_edit.once = $3`
+where ${editorSql("deck.doom.id", "$1")} and deck.doom_edit.deck = $2 and deck.doom_edit.once = $3`
 
 export async function spendOnce(db: Sql, email: string, deck: string, once: string): Promise<string | undefined> {
   const named = readDeckId(deck)

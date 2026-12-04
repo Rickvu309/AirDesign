@@ -196,3 +196,14 @@ export async function findAccess(db: Sql, token: string): Promise<Access | undef
 export async function deleteAccess(db: Sql, token: string): Promise<void> {
   await db.query("delete from session.access where token = $1", [digest(token)])
 }
+
+export async function accountPeople(
+  db: Sql,
+  emails: readonly string[],
+): Promise<ReadonlyMap<string, { readonly name: string; readonly handle: string }>> {
+  const { rows } = await db.query<{ email: string; name: string | null; handle: string }>(
+    "select email, name, handle from session.account where email = any($1::text[])",
+    [[...new Set(emails)]],
+  )
+  return new Map(rows.map((row) => [row.email, { name: row.name ?? "", handle: row.handle }]))
+}

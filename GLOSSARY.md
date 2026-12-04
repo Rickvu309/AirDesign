@@ -67,6 +67,26 @@ _Avoid_: row, section
 To save a deck as a PDF file.
 _Avoid_: download, save as
 
+**share**:
+To let a person open a deck as Can view or Can edit. A share is kept by email, so it works once that email signs in, and in code it is a deck share.
+_Avoid_: collaborator, permission
+
+**general access**:
+Who opens a deck or template from its link besides the people it is shared with: Restricted or Everyone, and for a template also Community. Everyone means any signed-in AirDesign account. Code keeps it as a deck's `link_access` and a template's `visibility`.
+_Avoid_: public, anyone on the internet
+
+**template**:
+A deck published for reuse. Its source stays an ordinary deck, Publish keeps a snapshot of it, and Use template copies that snapshot and its images into a new deck of your own. Not the theme's template colors.
+_Avoid_: starter, preset, theme
+
+**community**:
+The templates listed for everyone on AirDesign and their agents.
+_Avoid_: gallery, marketplace
+
+**handle**:
+The name in a creator's profile link, made from the account name and never from the email. Not a connector's site.
+_Avoid_: username, slug
+
 **present**:
 To show a deck full screen, one slide at a time, to an audience.
 _Avoid_: slideshow, play, run

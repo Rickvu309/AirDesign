@@ -1,0 +1,117 @@
+import { createHash, randomBytes } from "node:crypto"
+import { Client } from "pg"
+import { deckRoutes, doomRoutes } from "@airdesign/catalog"
+import type * as doom from "@airdesign/doom"
+
+import { ask, postgresInfo, serve, signInByCode } from "./harness.js"
+import { DeckListen, openPool, type Mail, type OriginalUpload } from "../index.js"
+import { LocalOriginalStore } from "../platform/local-original-store.js"
+import { startIds } from "../doom/doom-start.js"
+
+export type Person = { readonly email: string; readonly cookie: string }
+export type Answer = Record<string, any>
+
+export const image = Buffer.from("an image only its deck may show")
+export const imageSha = createHash("sha256").update(image).digest("hex")
+
+export function words(chars: string) {
+  return { chars, spans: [], paras: [{}], style: "title", resize: "height", alignV: "top" }
+}
+
+export async function sharingStack() {
+  const info = await postgresInfo()
+  const session = openPool(info.session, "sharing-session")
+  const deck = openPool(info.deck, "sharing-deck")
+  const listen = new DeckListen(info.listen)
+  const admin = new Client({ connectionString: info.admin })
+  await admin.connect()
+  const store = new LocalOriginalStore()
+  const mails: Mail[] = []
+  const served = await serve({
+    session,
+    deck,
+    listen,
+    originals: store,
+    publicOrigin: "https://app.example",
+    siteOrigin: "https://site.example",
+    send: async (mail) => {
+      mails.push(mail)
+    },
+  })
+  const base = served.base
+  let edits = 0
+
+  const post = async (path: string, body: unknown, who: Person): Promise<Answer> => {
+    const reply = await ask(base, "POST", path, body, who.cookie)
+    if (reply.status !== 200) throw new Error(`${path} ${String(reply.status)} ${reply.text}`)
+    return reply.json as Answer
+  }
+
+  const emailOf = (label: string) => `${label}${randomBytes(4).toString("hex")}@example.com`
+
+  return {
+    admin,
+    store,
+    base,
+    post,
+    emailOf,
+    signIn: async (email: string): Promise<Person> => ({ email, cookie: await signInByCode(base, mails, email) }),
+    person: async (label: string): Promise<Person> => {
+      const email = emailOf(label)
+      return { email, cookie: await signInByCode(base, mails, email) }
+    },
+    deckOf: async (who: Person): Promise<string> => {
+      const id = `share${randomBytes(6).toString("hex")}`
+      const created = await post(doomRoutes.create.path, { deck: id }, who)
+      if (created.ok !== true) throw new Error(JSON.stringify(created))
+      return id
+    },
+    edit: (who: Person, deck: string, writes: readonly doom.Write[]) =>
+      post(
+        doomRoutes.edit.path,
+        { deck, edit: { once: `e${String(++edits)}`, author: { kind: "person", id: "tab" }, writes } },
+        who,
+      ),
+    retitle: async (who: Person, deck: string, chars: string): Promise<Answer> => {
+      const opened = await post(doomRoutes.open.path, { deck }, who)
+      const base = (opened.fold?.revs?.[startIds.title]?.text as number | undefined) ?? 1
+      return post(
+        doomRoutes.edit.path,
+        {
+          deck,
+          edit: {
+            once: `e${String(++edits)}`,
+            author: { kind: "person", id: "tab" },
+            writes: [{ node: startIds.title, prop: "text", value: words(chars), base }],
+          },
+        },
+        who,
+      )
+    },
+    upload: async (who: Person, deck: string): Promise<void> => {
+      const signed = (await post(
+        deckRoutes.mediaUpload.path,
+        { deck, bytes: image.length, sha256: imageSha },
+        who,
+      )) as OriginalUpload & Answer
+      if (signed.ok !== true) throw new Error(JSON.stringify(signed))
+      store.put(signed.url, image, signed.headers)
+    },
+    seedTemplate: async (deckId: string, owner: Person, name = "Quarterly review"): Promise<string> => {
+      const id = `t${randomBytes(8).toString("hex")}`
+      await admin.query(
+        `insert into deck.template (id, deck, owner, author_name, author_handle, name)
+        select $1, $2, email, coalesce(name, ''), handle, $4 from session.account where email = $3`,
+        [id, deckId, owner.email, name],
+      )
+      return id
+    },
+    close: async () => {
+      await served.close()
+      await listen.close()
+      await Promise.all([session.end(), deck.end(), admin.end()])
+    },
+  }
+}
+
+export type SharingStack = Awaited<ReturnType<typeof sharingStack>>

@@ -5,16 +5,15 @@ import { type PixelSize, limits, mediaAlpha, mediaSize } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
+import { canEditDeck, canReadDeck, editorSql } from "./deck-access.js"
 
 type MediaRow = { readonly key: string; readonly bytes: number }
 
 const refused = (refusal: WireRefusal) => ({ ok: false as const, refusal })
 
-const ownedSql = "select id from deck.doom where id = $1 and owner = $2"
-
 const insertSql = `
 with live as (
-  select id from deck.doom where id = $1 and owner = $2 for share
+  select id from deck.doom where id = $1 and ${editorSql("id", "$2")} for share
 ), held as (
   select coalesce(sum(bytes), 0) as total from deck.media where deck = $1
 )
@@ -26,8 +25,15 @@ returning key, bytes`
 const heldSql = "select key, bytes from deck.media where deck = $1 and sha256 = $2"
 
 async function unowned(db: Sql, deck: DeckId, email: string) {
-  const result = await db.query(ownedSql, [deck, email])
-  return result.rows.length === 0 ? refused("owner") : undefined
+  return (await canEditDeck(db, email, deck)) ? undefined : refused("owner")
+}
+
+async function unreadable(db: Sql, deck: DeckId, email: string) {
+  return (await canReadDeck(db, email, deck)) ? undefined : refused("owner")
+}
+
+export function mediaKey(email: string, deck: DeckId, sha256: string): string {
+  return `media/${createHash("sha256").update(email).digest("hex")}/${deck}/${sha256}`
 }
 
 async function held(db: Sql, deck: DeckId, sha256: string): Promise<MediaRow | undefined> {
@@ -44,8 +50,7 @@ async function placedMedia(
   const missing = await unowned(db, parsed.deck, email)
   if (missing !== undefined) return missing
   if (parsed.bytes < 1 || parsed.bytes >= limits.media) return refused("limit")
-  const account = createHash("sha256").update(email).digest("hex")
-  const key = `media/${account}/${parsed.deck}/${parsed.sha256}`
+  const key = mediaKey(email, parsed.deck, parsed.sha256)
   const inserted = await db.query<MediaRow>(insertSql, [
     parsed.deck,
     email,
@@ -126,7 +131,7 @@ export async function downloadMedia(
   email: string,
   store: OriginalStore | undefined,
 ): Promise<unknown> {
-  const missing = await unowned(db, parsed.deck, email)
+  const missing = await unreadable(db, parsed.deck, email)
   if (missing !== undefined) return missing
   if (store === undefined) return refused("storage")
   const row = await held(db, parsed.deck, parsed.sha256)
@@ -140,7 +145,7 @@ export async function mediaBytes(
   email: string,
   store: OriginalStore | undefined,
 ): Promise<unknown> {
-  const missing = await unowned(db, parsed.deck, email)
+  const missing = await unreadable(db, parsed.deck, email)
   if (missing !== undefined) return missing
   if (store === undefined) return refused("storage")
   const bytes = await storedMedia(db, parsed.deck, parsed.sha256, store)
