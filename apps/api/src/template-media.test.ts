@@ -1,0 +1,109 @@
+import { accountRoutes, deckRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
+import { createHash } from "node:crypto"
+import { afterAll, beforeAll, expect, it } from "vitest"
+
+import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+
+let stack: SharingStack
+let author: Person
+let reader: Person
+let minted: string | undefined
+let counter = 0
+
+beforeAll(async () => {
+  stack = await sharingStack({ mint: () => minted ?? `made-${String(++counter)}-${String(Date.now())}` })
+  author = await stack.person("author")
+  reader = await stack.person("reader")
+})
+
+afterAll(async () => {
+  await stack.close()
+})
+
+async function published(owner = author, label = "kept") {
+  const deck = await stack.deckOf(owner)
+  const sha = await stack.upload(owner, deck, Buffer.from(`an image ${label} ${deck}`))
+  expect((await stack.paintImage(owner, deck, "p:1", sha)).ok).toBe(true)
+  const template = await stack.seedTemplate(deck, owner)
+  expect((await stack.post(templateRoutes.publish.path, { template }, owner)).ok).toBe(true)
+  await stack.post(templateRoutes.visibility.path, { template, visibility: "community" }, owner)
+  return { deck, sha, template, key: `templates/${template}/${sha}` }
+}
+
+const listed = async () =>
+  (
+    (await stack.post(templateRoutes.list.path, { scope: "community" }, reader)).templates as { template: string }[]
+  ).map((each) => each.template)
+const decksOf = async (who: Person) => (await stack.post(deckRoutes.list.path, {}, who)).decks.length as number
+const useCount = async (template: string) =>
+  (await stack.admin.query("select use_count from deck.template where id = $1", [template])).rows[0]?.use_count
+const queued = async (key: string) =>
+  (await stack.admin.query("select key from deck.original_delete where key = $1", [key])).rows.length > 0
+
+it("keeps its images under the template's own keys when it publishes", async () => {
+  const { template, sha, key } = await published()
+  const rows = await stack.admin.query("select sha256, key from deck.template_media where template_id = $1", [template])
+  expect(rows.rows).toEqual([{ sha256: sha, key }])
+  expect(stack.store.objects.has(key)).toBe(true)
+})
+
+it("stays listed and usable, images and all, after its source deck is trashed and deleted", async () => {
+  const { deck, template, sha } = await published()
+  await stack.post(deckRoutes.trash.path, { deck }, author)
+  expect(await listed()).toContain(template)
+  expect((await stack.post(templateRoutes.use.path, { template }, reader)).ok).toBe(true)
+  await stack.post(deckRoutes.delete.path, { decks: [deck] }, author)
+  await stack.admin.query("update deck.original_delete set expires = now() - interval '1 second'")
+  await stack.post(deckRoutes.list.path, {}, author)
+  expect(await listed()).toContain(template)
+  const made = await stack.post(templateRoutes.use.path, { template }, reader)
+  const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: sha }, reader)
+  expect(Buffer.from(stack.store.get(read.url)).toString()).toContain("an image kept")
+  const mine = await stack.post(templateRoutes.get.path, { template }, author)
+  expect(mine.template).not.toHaveProperty("deck")
+  expect(await stack.post(templateRoutes.publish.path, { template }, author)).toEqual({ ok: false, refusal: "deck" })
+})
+
+it("refuses the whole use when one of its images is gone, making no deck and counting no use", async () => {
+  const { template, key } = await published()
+  stack.store.objects.delete(key)
+  const before = await decksOf(reader)
+  expect(await stack.post(templateRoutes.use.path, { template }, reader)).toEqual({ ok: false, refusal: "missing" })
+  expect(await decksOf(reader)).toBe(before)
+  expect(await useCount(template)).toBe(0)
+})
+
+it("queues a copied image for removal when its deck row does not land, and keeps one a deck holds", async () => {
+  const first = await published(author, "first")
+  const second = await published(author, "second")
+  minted = `clash-${String(Date.now())}`
+  const account = createHash("sha256").update(reader.email).digest("hex")
+  expect((await stack.post(templateRoutes.use.path, { template: first.template }, reader)).ok).toBe(true)
+  expect(await stack.post(templateRoutes.use.path, { template: second.template }, reader)).toEqual({
+    ok: false,
+    refusal: "present",
+  })
+  const clash = minted
+  minted = undefined
+  expect(await queued(`media/${account}/${clash}/${second.sha}`)).toBe(true)
+  expect(await queued(`media/${account}/${clash}/${first.sha}`)).toBe(false)
+  expect(await useCount(second.template)).toBe(0)
+})
+
+it("publishes only a deck its owner owns", async () => {
+  const other = await stack.person("other")
+  const deck = await stack.deckOf(other)
+  await stack.post(shareRoutes.share.path, { deck, email: author.email, role: "can-edit" }, other)
+  const template = await stack.seedTemplate(deck, author)
+  expect(await stack.post(templateRoutes.publish.path, { template }, author)).toEqual({ ok: false, refusal: "owner" })
+  const rows = await stack.admin.query("select published_fold from deck.template where id = $1", [template])
+  expect(rows.rows).toEqual([{ published_fold: null }])
+})
+
+it("queues a leaving account's template images for removal", async () => {
+  const leaving = await stack.person("leaving")
+  const { key } = await published(leaving, "leaving")
+  await stack.post(accountRoutes.delete.path, { email: leaving.email }, leaving)
+  expect(await queued(key)).toBe(true)
+  expect((await stack.admin.query("select key from deck.template_media where key = $1", [key])).rows).toEqual([])
+})

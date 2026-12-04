@@ -163,6 +163,7 @@ describe("database migrations", () => {
       ["media", "DELETE INSERT SELECT"],
       ["original_delete", full],
       ["template", full],
+      ["template_media", "DELETE INSERT SELECT"],
       ["template_share", full],
     ] as const
     const tables = await admin.query<{ name: string; tableowner: string }>(

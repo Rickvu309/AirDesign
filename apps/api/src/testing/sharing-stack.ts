@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto"
 import { Client } from "pg"
 import { deckRoutes, doomRoutes } from "@airdesign/catalog"
+import { orderKeyBetween } from "@airdesign/doom"
 import type * as doom from "@airdesign/doom"
 
 import { ask, postgresInfo, serve, signInByCode } from "./harness.js"
@@ -18,7 +19,7 @@ export function words(chars: string) {
   return { chars, spans: [], paras: [{}], style: "title", resize: "height", alignV: "top" }
 }
 
-export async function sharingStack() {
+export async function sharingStack(options: { readonly mint?: () => string } = {}) {
   const info = await postgresInfo()
   const session = openPool(info.session, "sharing-session")
   const deck = openPool(info.deck, "sharing-deck")
@@ -32,6 +33,7 @@ export async function sharingStack() {
     deck,
     listen,
     originals: store,
+    ...options,
     publicOrigin: "https://app.example",
     siteOrigin: "https://site.example",
     send: async (mail) => {
@@ -89,15 +91,35 @@ export async function sharingStack() {
         who,
       )
     },
-    upload: async (who: Person, deck: string): Promise<void> => {
+    upload: async (who: Person, deck: string, bytes: Buffer = image): Promise<string> => {
+      const sha256 = createHash("sha256").update(bytes).digest("hex")
       const signed = (await post(
         deckRoutes.mediaUpload.path,
-        { deck, bytes: image.length, sha256: imageSha },
+        { deck, bytes: bytes.length, sha256 },
         who,
       )) as OriginalUpload & Answer
       if (signed.ok !== true) throw new Error(JSON.stringify(signed))
-      store.put(signed.url, image, signed.headers)
+      store.put(signed.url, bytes, signed.headers)
+      return sha256
     },
+    paintImage: (who: Person, deck: string, node: string, sha256: string) =>
+      post(
+        doomRoutes.edit.path,
+        {
+          deck,
+          edit: {
+            once: `e${String(++edits)}`,
+            author: { kind: "person", id: "tab" },
+            writes: [
+              { node, prop: "type", value: "shape" },
+              { node, prop: "parent", value: { id: startIds.slide, at: orderKeyBetween(null, null) } },
+              { node, prop: "box", value: { x: 0, y: 0, w: 100, h: 100, rotation: 0, flipH: false, flipV: false } },
+              { node, prop: "fills", value: [{ kind: "image", asset: sha256, fit: "fill" }] },
+            ],
+          },
+        },
+        who,
+      ),
     seedTemplate: async (deckId: string, owner: Person, name = "Quarterly review"): Promise<string> => {
       const id = `t${randomBytes(8).toString("hex")}`
       await admin.query(

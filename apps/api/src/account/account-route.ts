@@ -19,7 +19,7 @@ import { accountFormat, pickFormat } from "../doom/doom-deck.js"
 import { creatorTemplates, renameAuthor } from "../doom/templates.js"
 import { drainOriginals } from "../doom/original.js"
 import type { OriginalStore } from "../platform/original-store.js"
-import type { Sql } from "../platform/pool.js"
+import { isUniqueViolation, type Sql } from "../platform/pool.js"
 import { readUrl } from "../platform/resource.js"
 
 export type AccountVisit = {
@@ -110,7 +110,7 @@ async function profile<Visit extends AccountVisit>(
   }
   const result =
     "name" in parsed
-      ? await visit.options.session.query<Profile>(renameSql, [session.email, parsed.name])
+      ? await rename(visit.options.session, session.email, parsed.name)
       : await visit.options.session.query<Profile>(
           "select email, name, handle, bio from session.account where email = $1",
           [session.email],
@@ -134,6 +134,18 @@ update session.account account set name = $2,
 from wanted
 where account.email = $1
 returning account.email, account.name, account.handle, account.bio`
+
+const renameAttempts = 8
+
+async function rename(db: Sql, email: string, name: string) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await db.query<Profile>(renameSql, [email, name])
+    } catch (error) {
+      if (!isUniqueViolation(error) || attempt === renameAttempts) throw error
+    }
+  }
+}
 
 async function creatorProfile<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
   const session = await sessionBody(http, visit)

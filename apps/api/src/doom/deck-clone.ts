@@ -28,17 +28,53 @@ used as (
 )
 select id from inserted`
 
-const sourcesSql = "select sha256, key, bytes from deck.media where deck = $1 and sha256 = any($2::text[])"
 const queueSql = `
 insert into deck.original_delete (key, owner, expires)
-select key, $2, now() from unnest($1::text[]) as key
+select dropped.key, $2, now() from unnest($1::text[]) as dropped(key)
+where not exists (select 1 from deck.media held where held.key = dropped.key)
+  and not exists (select 1 from deck.template_media kept where kept.key = dropped.key)
 on conflict (key) do nothing`
 
-type Copied = { readonly key: string; readonly sha256: string; readonly bytes: number }
-type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" }
+export type Held = { readonly key: string; readonly sha256: string; readonly bytes: number }
+type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" }
 
-export type CloneFrom = { readonly deck: DeckId; readonly fold: doom.Doom }
+export type CloneFrom = {
+  readonly fold: doom.Doom
+  readonly media: (assets: readonly string[]) => Promise<readonly Held[]>
+}
 export type CloneInto = { readonly deck: DeckId; readonly email: string; readonly name?: string | undefined }
+
+export async function dropCopies(db: Sql, copies: readonly Held[], email: string): Promise<void> {
+  if (copies.length > 0) await db.query(queueSql, [copies.map((copy) => copy.key), email])
+}
+
+export async function copyObjects(
+  db: Sql,
+  store: OriginalStore | undefined,
+  sources: readonly Held[],
+  keyOf: (sha256: string) => string,
+  email: string,
+): Promise<readonly Held[] | Refused> {
+  if (sources.length === 0) return []
+  if (store === undefined) return { ok: false, refusal: "storage" }
+  const copied: Held[] = []
+  try {
+    for (const source of sources) {
+      const bytes = await store.read(source.key)
+      if (bytes === undefined) {
+        await dropCopies(db, copied, email)
+        return { ok: false, refusal: "missing" }
+      }
+      const key = keyOf(source.sha256)
+      await store.write(key, bytes)
+      copied.push({ key, sha256: source.sha256, bytes: source.bytes })
+    }
+  } catch (error) {
+    await dropCopies(db, copied, email)
+    throw error
+  }
+  return copied
+}
 
 export function cleanFold(source: doom.Doom): doom.Doom | undefined {
   const landed = doom.applyEdit(doom.emptyDoom, { ...doom.liveClone(source), rev: doom.rev(1) })
@@ -58,28 +94,6 @@ function named(edit: doom.Edit, source: doom.Doom, name: string | undefined): do
   }
 }
 
-async function copyMedia(
-  db: Sql,
-  store: OriginalStore | undefined,
-  from: DeckId,
-  into: CloneInto,
-  assets: ReadonlySet<string>,
-): Promise<readonly Copied[] | Refused> {
-  if (assets.size === 0) return []
-  const sources = (await db.query<Copied>(sourcesSql, [from, [...assets]])).rows
-  if (sources.length === 0) return []
-  if (store === undefined) return { ok: false, refusal: "storage" }
-  const copied: Copied[] = []
-  for (const source of sources) {
-    const bytes = await store.read(source.key)
-    if (bytes === undefined) continue
-    const key = mediaKey(into.email, into.deck, source.sha256)
-    await store.write(key, bytes)
-    copied.push({ key, sha256: source.sha256, bytes: source.bytes })
-  }
-  return copied
-}
-
 export async function cloneDeck(
   db: Sql,
   store: OriginalStore | undefined,
@@ -92,10 +106,10 @@ export async function cloneDeck(
   if (doom.isRefusal(read)) return { ok: false, refusal: "payload" }
   const landed = doom.applyEdit(doom.emptyDoom, { ...read, rev: doom.rev(1) })
   if (doom.isRefusal(landed)) return { ok: false, refusal: "payload" }
-  const copied = await copyMedia(db, store, from.deck, into, doom.imageAssets(landed))
+  const sources = await from.media([...doom.imageAssets(landed)])
+  const copied = await copyObjects(db, store, sources, (sha) => mediaKey(into.email, into.deck, sha), into.email)
   if (!Array.isArray(copied)) return copied as Refused
   const counts = doom.countsOf(landed)
-  const keys = copied.map((each) => each.key)
   try {
     const inserted = await db.query(cloneSql, [
       into.deck,
@@ -111,8 +125,9 @@ export async function cloneDeck(
     ])
     if (inserted.rows.length > 0) return { ok: true, deck: into.deck }
   } catch (error) {
-    if (keys.length > 0) await db.query(queueSql, [keys, into.email])
+    await dropCopies(db, copied, into.email)
     throw error
   }
+  await dropCopies(db, copied, into.email)
   return { ok: false, refusal: "present" }
 }

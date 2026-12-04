@@ -29,4 +29,5 @@ owns_tables:
   - deck.media
   - deck.original_delete
   - deck.template
+  - deck.template_media
   - deck.template_share
