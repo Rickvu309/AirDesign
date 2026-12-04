@@ -104,11 +104,16 @@ function expected(theme: doom.Theme, vendor: ReadonlyMap<string, readonly Rgb[]>
     background: rgbOf(doom.resolveColor({ var: "background" }, theme)),
     icons: boxes.map((box, at) => {
       const name = corpusIcons[at % corpusIcons.length]!
-      return {
-        name: `${name}${tinted(at) ? " in accent1" : ""}`,
-        box: fractionOf(box),
-        want: tinted(at) ? [accent] : vendor.get(name)!,
-      }
+      const own = { name, box: fractionOf(box), want: vendor.get(name)! }
+      return tinted(at)
+        ? {
+            name: `${name} in accent1`,
+            box: own.box,
+            want: [accent],
+            lighter: true,
+            original: fractionOf(boxes[at - corpusIcons.length]!),
+          }
+        : own
     }),
   }
 }
@@ -135,6 +140,11 @@ async function placeCorpus(stack: Stack, opened: Opened, theme: doom.Theme, plac
   await expect.poll(async () => backgroundOff(await shot(opened.page), page)).toBeLessThan(12)
   return page
 }
+
+const lossy = (page: IconPage): IconPage => ({
+  ...page,
+  icons: page.icons.map(({ original: _original, ...icon }) => icon),
+})
 
 const shot = async (page: Page): Promise<Picture> => PNG.sync.read(await slidePaint(page).screenshot())
 
@@ -184,7 +194,7 @@ for (const style of styles)
     await expect(page.locator("[data-slide-thumb] [data-geometry=icon] svg")).toHaveCount(boxes.length)
     expect(await sharedIds(page)).toEqual([])
     expect(iconFaults("canvas", await shot(page), want)).toEqual([])
-    expect(iconFaults("agent screenshot", await agentScreenshot(stack, opened), want)).toEqual([])
+    expect(iconFaults("agent screenshot", await agentScreenshot(stack, opened), lossy(want))).toEqual([])
   })
 
 test("the 30 corpus icons export as PDF pages on a light and a dark style for the poppler check @pdf", async ({

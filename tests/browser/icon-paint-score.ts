@@ -1,7 +1,13 @@
 export type Picture = { readonly width: number; readonly height: number; readonly data: ArrayLike<number> }
 export type Rgb = readonly [number, number, number]
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
-export type IconWant = { readonly name: string; readonly box: Box; readonly want: readonly Rgb[] }
+export type IconWant = {
+  readonly name: string
+  readonly box: Box
+  readonly want: readonly Rgb[]
+  readonly lighter?: boolean
+  readonly original?: Box
+}
 export type IconPage = { readonly background: Rgb; readonly icons: readonly IconWant[] }
 
 const slide = { w: 1920, h: 1080 }
@@ -28,12 +34,24 @@ export const rgbOf = (hex: string): Rgb => [1, 3, 5].map((at) => Number.parseInt
 export const rgbText = (rgb: Rgb): string => `rgb(${rgb.join(" ")})`
 export const distance = (a: Rgb, b: Rgb): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
+const white: Rgb = [255, 255, 255]
+
+function segmentDistance(pixel: Rgb, from: Rgb, to: Rgb): number {
+  const toward = to.map((part, at) => part - from[at]!)
+  const reach = toward.reduce((sum, part) => sum + part * part, 0)
+  const along = reach === 0 ? 0 : toward.reduce((sum, part, at) => sum + part * (pixel[at]! - from[at]!), 0) / reach
+  const share = Math.max(0, Math.min(1, along))
+  return distance(pixel, from.map((part, at) => part + toward[at]! * share) as never as Rgb)
+}
+
 const blankLine = 12
 const clearLine = 40
 const whiteLine = 230
 export const inkFloor = 0.02
 export const colorReach = 40
 const paletteShare = 0.05
+const toneShare = 0.03
+const toneReach = 32
 
 type Bins = Map<string, { count: number; sum: [number, number, number] }>
 
@@ -55,12 +73,28 @@ function ranked(bins: Bins): readonly { readonly share: number; readonly rgb: Rg
     }))
 }
 
+function merged(colors: readonly { readonly share: number; readonly rgb: Rgb }[]): readonly Rgb[] {
+  const kept: { share: number; rgb: Rgb }[] = []
+  for (const color of colors) {
+    if (color.share < toneShare) break
+    const near = kept.find((tone) => distance(tone.rgb, color.rgb) < toneReach)
+    if (near === undefined) kept.push({ ...color })
+    else near.share += color.share
+  }
+  return kept.map((tone) => tone.rgb)
+}
+
 export function iconPaint(
   picture: Picture,
   box: Box,
   background: Rgb,
   channels = 4,
-): { readonly ink: number; readonly dominant: Rgb | null; readonly palette: readonly Rgb[] } {
+): {
+  readonly ink: number
+  readonly dominant: Rgb | null
+  readonly palette: readonly Rgb[]
+  readonly tones: readonly Rgb[]
+} {
   const left = Math.round(box.x * picture.width)
   const top = Math.round(box.y * picture.height)
   const right = Math.round((box.x + box.w) * picture.width)
@@ -69,6 +103,7 @@ export function iconPaint(
   let ink = 0
   const near: Bins = new Map()
   const clear: Bins = new Map()
+  const all: Bins = new Map()
   for (let y = top; y < bottom; y += 1)
     for (let x = left; x < right; x += 1) {
       const at = (y * picture.width + x) * channels
@@ -76,6 +111,7 @@ export function iconPaint(
       const off = distance(pixel, background)
       if (off < blankLine) continue
       ink += 1
+      binned(all, pixel)
       if (pixel.every((part) => part > whiteLine)) continue
       binned(off < clearLine ? near : clear, pixel)
     }
@@ -85,19 +121,33 @@ export function iconPaint(
     ink: ink / area,
     dominant: colors[0]?.rgb ?? null,
     palette: colors.filter((bin, at) => at === 0 || bin.share >= paletteShare).map((bin) => bin.rgb),
+    tones: merged(ranked(all)),
   }
 }
 
+const shapesOf = (tones: readonly Rgb[], background: Rgb): readonly Rgb[] =>
+  tones.filter((tone, at) => tones.slice(0, at).every((main) => segmentDistance(tone, main, background) >= toneReach))
+
 export function iconFaults(where: string, picture: Picture, page: IconPage, channels = 4): readonly string[] {
   const background = page.background
-  return page.icons.flatMap(({ name, box, want }) => {
-    const { ink, dominant } = iconPaint(picture, box, background, channels)
+  return page.icons.flatMap(({ name, box, want, lighter = false, original }) => {
+    const { ink, dominant, tones } = iconPaint(picture, box, background, channels)
     if (ink < inkFloor) return [`${where}: ${name} paints blank (${(ink * 100).toFixed(1)}% ink)`]
     if (dominant === null) return [`${where}: ${name} paints only white`]
-    const off = Math.min(...want.map((color) => distance(dominant, color)))
-    return off > colorReach
-      ? [`${where}: ${name} paints ${rgbText(dominant)}, not ${want.map(rgbText).join(" or ")} (off ${off.toFixed(0)})`]
-      : []
+    const off = Math.min(
+      ...want.map((color) => (lighter ? segmentDistance(dominant, color, white) : distance(dominant, color))),
+    )
+    const wanted = `${want.map(rgbText).join(" or ")}${lighter ? " or a lighter tint" : ""}`
+    const drawn =
+      original === undefined ? 0 : shapesOf(iconPaint(picture, original, background, channels).tones, background).length
+    return [
+      ...(off > colorReach
+        ? [`${where}: ${name} paints ${rgbText(dominant)}, not ${wanted} (off ${off.toFixed(0)})`]
+        : []),
+      ...(drawn > 1 && tones.length < 2
+        ? [`${where}: ${name} paints ${String(tones.length)} tone where its own colours paint ${String(drawn)}`]
+        : []),
+    ]
   })
 }
 
