@@ -70,11 +70,13 @@ export function clearLabel(
   points: readonly Point[],
   arrowheads: readonly PlacedArrowhead[],
   boxes: readonly Rect[] = [],
+  bars: () => readonly PlacedArrowhead[] = () => [],
 ): Point {
   const kept = nearestClear(words, preferred, points, arrowheads) ?? preferred
   const plate = plateOf(words, kept)
   if (!boxes.some((box) => meets(box, plate))) return kept
-  const roomy = [...arrowheads, ...boxes.map((box) => grown(box, boxLabelClearance - arrowLabelClearance))]
-  const snug = [...arrowheads, ...boxes.map((box) => grown(box, 0))]
+  const crossed = [...arrowheads, ...bars()]
+  const roomy = [...crossed, ...boxes.map((box) => grown(box, boxLabelClearance - arrowLabelClearance))]
+  const snug = [...crossed, ...boxes.map((box) => grown(box, 0))]
   return nearestClear(words, preferred, points, roomy) ?? nearestClear(words, preferred, points, snug) ?? kept
 }

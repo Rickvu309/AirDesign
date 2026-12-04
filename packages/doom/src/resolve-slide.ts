@@ -3,6 +3,7 @@ import type { NodeId } from "./ids.js"
 import { childrenOf, parentOf } from "./doom-walk.js"
 import type { Rect } from "./layout-problems.js"
 import { placeArrowheads, type PlacedArrowhead } from "./layout-arrowheads.js"
+import { windowOn } from "./layout-line-crossing.js"
 import { apply, artMatrix, boxMatrix, contentMatrix, identity, invert, multiply, type Matrix } from "./matrix.js"
 import { lineRoute, routeSpots, type LineRoute } from "./line-ends.js"
 import type { Measure } from "./measure.js"
@@ -26,11 +27,13 @@ type Context = {
   readonly boxes: ReadonlyMap<NodeId, LayoutBox>
   readonly routes: Map<NodeId, LineRoute>
   readonly heads: (unturn: Matrix) => readonly PlacedArrowhead[]
+  readonly bars: (unturn: Matrix) => readonly Bar[]
   readonly blocks: () => readonly Block[]
   readonly plates: Block[]
 }
 
 type Block = { readonly id: string; readonly corners: readonly Point[] }
+type Bar = { readonly pair: string; readonly bar: PlacedArrowhead }
 
 const prop = <K extends PropName>(node: Node, key: K): Props[K] | undefined => (node as Partial<Props>)[key]
 const plainStroke: StrokeStyle = { weight: 1, align: "inside", dash: "solid" }
@@ -47,26 +50,36 @@ function routeOf(context: Context, node: Node, geometry: Line): LineRoute {
   return route
 }
 
-type HeadSource = {
+type StrokeSource = {
+  readonly pair: string
+  readonly curved: boolean
   readonly points: LineRoute["points"]
   readonly arrows: Line["arrows"]
   readonly weight: number
   readonly matrix: Matrix
 }
 
-function headSources(context: Context, parent: NodeId, content: Matrix): HeadSource[] {
+function strokeSources(context: Context, parent: NodeId, content: Matrix): StrokeSource[] {
   return childrenOf(context.doom, parent).flatMap((node) => {
     const box = context.boxes.get(node.id)
     if (box === undefined || prop(node, "hidden") === true || prop(node, "opacity") === 0) return []
-    const nested = headSources(context, node.id, contentMatrix(boxMatrix(content, box), box))
+    const nested = strokeSources(context, node.id, contentMatrix(boxMatrix(content, box), box))
     const geometry = prop(node, "geometry")
-    if (geometry?.kind !== "line" || geometry.arrows.every((arrow) => arrow === "none")) return nested
+    if (geometry?.kind !== "line") return nested
     const paints = resolvePaints(prop(node, "strokes"), context.theme)
     const stroke = prop(node, "stroke") ?? plainStroke
     if (paints.length === 0 || stroke.weight <= 0 || (stroke.sides !== undefined && paints[0]?.kind === "solid"))
       return nested
     const points = routeOf(context, node, geometry).points.map(({ x, y }) => ({ x: x - box.x, y: y - box.y }))
-    return [{ points, arrows: geometry.arrows, weight: stroke.weight, matrix: artMatrix(content, box) }, ...nested]
+    const source = {
+      pair: pairOf(node.id, geometry),
+      curved: geometry.route === "curve",
+      points,
+      arrows: geometry.arrows,
+      weight: stroke.weight,
+      matrix: artMatrix(content, box),
+    }
+    return [source, ...nested]
   })
 }
 
@@ -91,6 +104,16 @@ function blockSources(context: Context, parent: NodeId, content: Matrix): Block[
     ].map((corner) => apply(frame, corner))
     return [{ id: node.id, corners }, ...nested]
   })
+}
+
+function pairOf(id: NodeId, { start, end }: Line): string {
+  const ends = [start, end].map((each) => ("node" in each ? each.node : undefined))
+  return ends.every((each) => each !== undefined) ? ends.toSorted().join(" ") : id
+}
+
+function barOf(pair: string, from: Point, to: Point): Bar {
+  const box = rectAround([from, to])
+  return { pair, bar: { box, overlaps: (ink) => windowOn(from, to, ink) !== null } }
 }
 
 function rectAround(corners: readonly Point[]): Rect {
@@ -135,12 +158,15 @@ function labelSpot(
   const spots = routeSpots(route.points, geometry.route === "curve").map((point) => apply(pathFrame, local(point)))
   const blocks = blocksFor(context, node, geometry, unturn, spots)
   const heads = context.heads(unturn)
+  const pair = pairOf(node.id, geometry)
+  const bars = () => context.bars(unturn).flatMap((each) => (each.pair === pair ? [] : [each.bar]))
   const clear = clearLabel(
     words,
     preferred,
     spots,
     heads,
     blocks.map(({ box: each }) => each),
+    bars,
   )
   const plate = plateOf(words, clear)
   const turnBack = invert(unturn)
@@ -289,7 +315,8 @@ function nodesOf(context: Context, parent: NodeId, matrix: Matrix): readonly Res
 
 export function resolveSlide(doom: Doom, slide: NodeId, measure: Measure): readonly Resolved[] {
   const { theme } = deckOf(doom)
-  let sources: HeadSource[] | undefined
+  let sources: StrokeSource[] | undefined
+  const barsByAngle = new Map<string, readonly Bar[]>()
   let blocks: Block[] | undefined
   const byAngle = new Map<string, readonly PlacedArrowhead[]>()
   const context: Context = {
@@ -304,13 +331,26 @@ export function resolveSlide(doom: Doom, slide: NodeId, measure: Measure): reado
       const key = unturn.join(",")
       const previous = byAngle.get(key)
       if (previous !== undefined) return previous
-      sources ??= headSources(context, slide, identity)
+      sources ??= strokeSources(context, slide, identity)
       const heads = sources.flatMap(({ points, arrows, weight, matrix }) => {
         const inLabel = multiply(unturn, matrix)
         return placeArrowheads({ points, arrows }, weight, (point) => apply(inLabel, point))
       })
       byAngle.set(key, heads)
       return heads
+    },
+    bars: (unturn) => {
+      const key = unturn.join(",")
+      const previous = barsByAngle.get(key)
+      if (previous !== undefined) return previous
+      sources ??= strokeSources(context, slide, identity)
+      const bars = sources.flatMap(({ pair, curved, points, matrix }) => {
+        const inLabel = multiply(unturn, matrix)
+        const spots = routeSpots(points, curved).map((point) => apply(inLabel, point))
+        return spots.slice(1).map((to, at) => barOf(pair, spots[at]!, to))
+      })
+      barsByAngle.set(key, bars)
+      return bars
     },
   }
   return nodesOf(context, slide, identity)
