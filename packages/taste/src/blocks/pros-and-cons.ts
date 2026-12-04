@@ -15,7 +15,7 @@ export const pointsOf = (words: string) =>
 function side(kit: Kit, name: string, heading: string, points: readonly string[], marker: ListMarker) {
   return kit.part(
     "titled-box",
-    { name, title: heading },
+    { name, title: heading, size: "small" },
     {
       sizing: { w: "fill", h: "fill" },
       children: [
@@ -77,7 +77,7 @@ export const prosAndCons = defineBlock({
         layout: { mode: "column", gap: "{gap.related}", padding: none, align: "top-left" },
       },
       children: [
-        ...(named === "" ? [] : [kit.part("header", { name: "Subject", text: named, size: "small" })]),
+        ...(named === "" ? [] : [kit.part("header", { name: "Subject", text: named })]),
         {
           type: "frame",
           name: "Sides",

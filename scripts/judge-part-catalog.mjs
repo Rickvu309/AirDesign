@@ -9,6 +9,7 @@ import {
   tableSpecimens,
   textCases,
   tickSpecimens,
+  titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
 
 export { textCases }
@@ -305,6 +306,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("tick")) {
     specimens.set("tick", tickSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("titled-box")) {
+    specimens.set("titled-box", titledBoxSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("tag")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })

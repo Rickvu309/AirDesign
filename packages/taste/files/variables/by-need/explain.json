@@ -146,7 +146,7 @@
     "sizing.journeyMap.minimum.w": 1104,
     "sizing.keyboardShortcuts.minimum.w": 1168,
     "sizing.layers.minimum.w": 1200,
-    "sizing.logicModel.column": 232,
+    "sizing.logicModel.column": 184,
     "sizing.logicModel.h": 560,
     "sizing.logicModel.minimum.h": 560,
     "sizing.logicModel.minimum.w": 1210,
