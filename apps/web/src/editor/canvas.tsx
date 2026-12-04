@@ -21,6 +21,8 @@ import { cropModeWrites, croppedPaint } from "./crop-drag"
 import { usePictureNatural } from "./use-picture-natural"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { anchorOffset, type ZoomAnchor } from "./canvas-anchor"
+import { useCanvasPinch } from "./canvas-pinch"
+import { useTextAboveKeyboard } from "./keyboard-lift"
 import { scaleOf, scaleToFill, steppedScale, wheelScale, type Size, type Zoom } from "./canvas-view"
 import { kept, type Rect, type Selection } from "./selection"
 import { aroundPlaced, apply, geometryOf, invert, type Point, type SlideGeometry } from "@/editing/slide-geometry"
@@ -395,6 +397,15 @@ export function DoomCanvas(props: CanvasProps) {
     ...(props.card?.carry === undefined ? {} : { carry: props.card.carry }),
   })
 
+  const pinch = useCanvasPinch({
+    slideBox,
+    scale,
+    zoomTo,
+    cancelDrag: () => void pointer.cancelDrag(),
+  })
+  const pinches = props.card === undefined
+  useTextAboveKeyboard({ editing: pinches ? (text.session?.node ?? null) : null, stage, pan })
+
   const wasText = useRef(false)
   useLayoutEffect(() => {
     const card = props.card
@@ -506,10 +517,18 @@ export function DoomCanvas(props: CanvasProps) {
       marquee={marquee}
       crop={crop}
       cropUrl={cropUrl}
-      onPointerDown={pointer.down}
-      onPointerMove={pointer.move}
-      onPointerUp={pointer.up}
-      onPointerCancel={pointer.cancel}
+      onPointerDown={(event) => {
+        if (!pinches || !pinch.down(event)) pointer.down(event)
+      }}
+      onPointerMove={(event) => {
+        if (!pinches || !pinch.move(event)) pointer.move(event)
+      }}
+      onPointerUp={(event) => {
+        if (!pinches || !pinch.up(event)) pointer.up(event)
+      }}
+      onPointerCancel={(event) => {
+        if (!pinches || !pinch.up(event)) pointer.cancel()
+      }}
       onDoubleClick={pointer.double}
       onDragOver={pictures.over}
       onDrop={pictures.drop}

@@ -3,6 +3,7 @@ import type { Frame } from "./selection-frame"
 import { ScreenSized, screenLine } from "./screen-sized"
 import { sizeLabelCentre, sizeLabelHeight } from "./size-label-place"
 import type { Point } from "@/editing/slide-geometry"
+import { drawnGrip as grab, gripReach } from "./grip-reach"
 
 const corners = ["top-left", "top-right", "bottom-right", "bottom-left"] as const
 const edges = [
@@ -13,7 +14,6 @@ const edges = [
 ] as const
 
 const edge = "var(--primary-strong)"
-const grab = 8
 const reach = 12
 
 function toward(from: Point, to: Point, by: number): Point {
@@ -27,10 +27,12 @@ export function CanvasHandles({
   frame,
   scale,
   label,
+  finger,
 }: {
   readonly frame: Frame
   readonly scale: number
   readonly label: string
+  readonly finger: boolean
 }) {
   const screen = frame.corners.map((corner) => ({ x: corner.x * scale, y: corner.y * scale })) as unknown as readonly [
     Point,
@@ -42,11 +44,12 @@ export function CanvasHandles({
   const base = { x: (screen[2].x + screen[3].x) / 2, y: (screen[2].y + screen[3].y) / 2 }
   const below = sizeLabelCentre(screen, middle)
   const pill = label.length * 6.4 + 14
+  const area = gripReach(screen, finger)
   return (
     <g data-handles="">
       {corners.map((name, at) => {
         const point = screen[at]!
-        const out = toward(origin, { x: point.x - middle.x, y: point.y - middle.y }, reach)
+        const out = toward(origin, { x: point.x - middle.x, y: point.y - middle.y }, area / 2 + reach / 2 + 2)
         return (
           <ScreenSized key={name} at={point}>
             <circle
@@ -61,8 +64,8 @@ export function CanvasHandles({
         )
       })}
       {edges.map(({ grip, from, to }) => {
-        const start = toward(screen[from]!, screen[to]!, grab)
-        const end = toward(screen[to]!, screen[from]!, grab)
+        const start = toward(screen[from]!, screen[to]!, Math.max(grab, area / 2))
+        const end = toward(screen[to]!, screen[from]!, Math.max(grab, area / 2))
         return (
           <line
             key={grip}
@@ -73,7 +76,7 @@ export function CanvasHandles({
             y2={end.y}
             stroke="transparent"
             style={{
-              ...screenLine(grab),
+              ...screenLine(area),
               pointerEvents: "stroke",
               cursor: resizeCursor(grip as ResizeGrip, frame.rotation),
             }}
@@ -83,6 +86,18 @@ export function CanvasHandles({
       {corners.map((name, at) => {
         return (
           <ScreenSized key={name} at={screen[at]!} turn={frame.rotation}>
+            {area === grab ? null : (
+              <rect
+                data-grip={name}
+                data-finger-grip=""
+                x={-area / 2}
+                y={-area / 2}
+                width={area}
+                height={area}
+                fill="transparent"
+                style={{ pointerEvents: "all" }}
+              />
+            )}
             <rect
               data-grip={name}
               x={-grab / 2}

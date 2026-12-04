@@ -13,11 +13,13 @@ import { slideListCopy } from "@/copy/slide-list-copy"
 export function DeckTitle({
   title,
   className,
+  fieldClassName,
   onRename,
   onTrash,
 }: {
   title: string
   className?: string
+  fieldClassName?: string
   onTrash?: () => void
   onRename?: (name: string) => void
 }) {
@@ -28,6 +30,7 @@ export function DeckTitle({
         onRename={onRename}
         {...(onTrash === undefined ? {} : { onTrash })}
         {...(className === undefined ? {} : { className })}
+        {...(fieldClassName === undefined ? {} : { fieldClassName })}
       />
     )
   return (
@@ -139,15 +142,15 @@ export function SidebarHead({
   onGrid?: () => void
 }) {
   return (
-    <div className="flex shrink-0 flex-col pt-2 pr-2 pb-1 pl-3">
-      <div className="flex h-8 items-center gap-1">
+    <div className="flex shrink-0 flex-col pt-2 pr-2 pb-1 pl-3 max-xl:pr-1.5 max-xl:pl-2">
+      <div className="relative flex h-8 items-center gap-1 max-xl:gap-0.5">
         {homeHref === undefined ? (
           <AirdesignMark size={20} />
         ) : (
           <a
             href={homeHref}
             aria-label={productCopy.goToDecks}
-            className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4"
+            className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4 max-xl:w-6"
           >
             <AirdesignMark size={20} />
           </a>
@@ -155,6 +158,7 @@ export function SidebarHead({
         <DeckTitle
           title={title}
           className="min-w-0 flex-1"
+          fieldClassName="max-xl:absolute max-xl:inset-y-0 max-xl:left-0 max-xl:z-30 max-xl:w-72 max-xl:items-center"
           {...(onRename === undefined ? {} : { onRename })}
           {...(onTrash === undefined ? {} : { onTrash })}
         />
@@ -166,6 +170,7 @@ export function SidebarHead({
             aria-label={slideListCopy.gridView}
             aria-pressed={false}
             data-view-toggle
+            className="max-xl:w-7"
             onClick={onGrid}
           >
             <EditorIcon name="grid" size={16} />

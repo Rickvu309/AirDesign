@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { editorCopy } from "@/copy/editor-copy"
+import { undoCopy } from "@/copy/undo-copy"
 import { EditorIcon, type EditorIconName } from "@/components/ui/editor-icons"
 import { PanelSwitch } from "@/editor/panel-switch"
 import { ShapeTool, type ShapesShown } from "@/editor/shape-tool"
@@ -47,6 +48,27 @@ const moves = [
   { tool: "hand", icon: "hand", label: editorCopy.toolHand, key: editorCopy.toolHandKey },
 ] as const satisfies readonly { tool: string; icon: EditorIconName; label: string; key: string }[]
 
+function HistoryButtons({ onHistory }: { readonly onHistory: (kind: "undo" | "redo") => void }) {
+  return (
+    <>
+      <Divider />
+      {(["undo", "redo"] as const).map((kind) => (
+        <Button
+          key={kind}
+          variant="ghost"
+          size="icon"
+          aria-label={undoCopy[kind]}
+          className={toolButton}
+          onPointerDown={(event) => event.preventDefault()}
+          onClick={() => onHistory(kind)}
+        >
+          <EditorIcon name={kind} />
+        </Button>
+      ))}
+    </>
+  )
+}
+
 export const EditorToolbar = memo(function EditorToolbar(props: {
   readonly deck: string
   readonly tool: Tool
@@ -57,6 +79,7 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
   readonly panel: RightPanel
   readonly onPanel: (next: RightPanel) => void
   readonly shapes?: ShapesShown
+  readonly onHistory?: (kind: "undo" | "redo") => void
 }) {
   const { tool, onTool } = props
   const bar = useRef<HTMLDivElement>(null)
@@ -182,6 +205,7 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
           />
         </PopoverContent>
       </Popover>
+      {props.onHistory === undefined ? null : <HistoryButtons onHistory={props.onHistory} />}
       <Divider />
       <PanelSwitch active={props.panel} onPick={props.onPanel} />
     </div>

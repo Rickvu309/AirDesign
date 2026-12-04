@@ -121,6 +121,7 @@ export function CanvasOverlay(props: {
   readonly cropUrl: string | undefined
   readonly scale: number
   readonly size: { readonly w: number; readonly h: number }
+  readonly finger: boolean
 }) {
   const { view, preview, geometry, selected, hovered, marquee, scale, size } = props
   const { flight } = props
@@ -174,6 +175,7 @@ export function CanvasOverlay(props: {
         <CanvasHandles
           frame={frame}
           scale={scale}
+          finger={props.finger}
           label={preview?.label ?? `${String(Math.round(frame.w))} × ${String(Math.round(frame.h))}`}
         />
       )}

@@ -5,15 +5,24 @@ type Panel = "design" | "agent"
 type Drag = { readonly x: number; readonly width: number }
 
 const defaults: Readonly<Record<Panel, number>> = { design: 240, agent: 360 }
+const compactWidth = 276
 const minimum = 220
 const maximum = 440
 const bounded = (width: number) => Math.max(minimum, Math.min(maximum, width))
 
-export function ResizablePanel({ panel, children }: { panel: Panel; children: ReactNode }) {
-  const [widths, setWidths] = useState(defaults)
+export function ResizablePanel({
+  panel,
+  compact = false,
+  children,
+}: {
+  panel: Panel
+  compact?: boolean
+  children: ReactNode
+}) {
+  const [chosen, setChosen] = useState<Partial<Record<Panel, number>>>({})
   const drag = useRef<Drag | null>(null)
-  const width = widths[panel]
-  const resize = (value: number) => setWidths((held) => ({ ...held, [panel]: bounded(value) }))
+  const width = chosen[panel] ?? (compact ? compactWidth : defaults[panel])
+  const resize = (value: number) => setChosen((held) => ({ ...held, [panel]: bounded(value) }))
 
   function start(event: PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return
@@ -77,7 +86,7 @@ export function ResizablePanel({ panel, children }: { panel: Panel; children: Re
         onLostPointerCapture={() => {
           drag.current = null
         }}
-        onDoubleClick={() => resize(defaults[panel])}
+        onDoubleClick={() => setChosen(({ [panel]: _reset, ...rest }) => rest)}
         onKeyDown={key}
       >
         <span className="absolute top-1/2 left-0.5 h-8 w-1 -translate-y-1/2 rounded-full bg-line group-hover:bg-primary group-focus-visible:bg-primary group-active:bg-primary" />

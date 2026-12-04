@@ -17,6 +17,7 @@ import type { ShapesShown } from "@/editor/shape-tool"
 import type { AiraStart } from "@/aira/aira-panel"
 import { SlideSidebar } from "@/editor/slide-sidebar"
 import { useCanvasRoom } from "@/editor/use-canvas-room"
+import { useCompactEditor, useFingerPointer } from "@/editor/screen-fit"
 import { ZoomMenu } from "@/editor/zoom-menu"
 import type { ActionRun } from "./actions-popover"
 import { EditorToolbar } from "./editor-toolbar"
@@ -144,7 +145,9 @@ function Editing({
   const onGridBegin = useCallback((begin: (() => void) | null) => {
     gridBegin.current = begin
   }, [])
-  const [open, setOpen] = useKeptOpen(grid ? "grid" : "slides")
+  const compact = useCompactEditor()
+  const finger = useFingerPointer()
+  const [open, setOpen] = useKeptOpen(grid ? "grid" : "slides", compact && start.aira?.request === undefined)
   const [airaWorking, setAiraWorking] = useState(false)
   const toggleHeld = useRef(false)
   const openPanel = (next: boolean) => {
@@ -346,6 +349,7 @@ function Editing({
                 panel={panel}
                 onPanel={pickPanel}
                 {...(start.shapes === undefined ? {} : { shapes: start.shapes })}
+                {...(finger ? { onHistory: (kind: "undo" | "redo") => client[kind]() } : {})}
               />
             }
             assetUrl={assets.assetUrl}
@@ -437,7 +441,7 @@ function Editing({
         </>
       )}
       <div className={panelHidden ? "hidden" : "contents"}>
-        <ResizablePanel panel={panel}>
+        <ResizablePanel panel={panel} compact={compact}>
           <PanelHead>
             {panelHidden ? null : grid ? gridZoomMenu : slidesZoomMenu}
             {panelHidden ? null : headActions}

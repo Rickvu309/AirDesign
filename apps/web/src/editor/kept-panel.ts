@@ -39,7 +39,8 @@ function storedOpen(view: PanelView): string {
   return `airdesign.panel-open.${view}`
 }
 
-export function keptOpen(view: PanelView): boolean {
+export function keptOpen(view: PanelView, compact = false): boolean {
+  if (compact) return false
   try {
     const kept = localStorage.getItem(storedOpen(view))
     return kept === null ? view === "slides" : kept === "open"
@@ -48,8 +49,8 @@ export function keptOpen(view: PanelView): boolean {
   }
 }
 
-export function useKeptOpen(view: PanelView): [boolean, (open: boolean) => void] {
-  const [opens, setOpens] = useState(() => ({ slides: keptOpen("slides"), grid: keptOpen("grid") }))
+export function useKeptOpen(view: PanelView, compact: boolean): [boolean, (open: boolean) => void] {
+  const [opens, setOpens] = useState(() => ({ slides: keptOpen("slides", compact), grid: keptOpen("grid", compact) }))
   return [
     opens[view],
     (open) => {

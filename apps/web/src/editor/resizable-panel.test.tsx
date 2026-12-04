@@ -63,3 +63,39 @@ it("resizes with the keyboard, clamps widths and retains each panel's width", as
     host.remove()
   }
 })
+
+it("opens both panels at 276px on a compact screen and keeps a width a person chose", async () => {
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  const show = async (panel: "design" | "agent", compact: boolean) =>
+    act(async () =>
+      root.render(
+        <ResizablePanel panel={panel} compact={compact}>
+          Panel
+        </ResizablePanel>,
+      ),
+    )
+  const separator = () => host.querySelector('[role="separator"]')
+  const width = () => host.querySelector("aside")?.style.width
+  try {
+    await show("design", true)
+    expect(width()).toBe("276px")
+    await show("agent", true)
+    expect(width()).toBe("276px")
+    await show("agent", false)
+    expect(width()).toBe("360px")
+    await show("design", true)
+    await act(async () =>
+      separator()?.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })),
+    )
+    expect(width()).toBe("286px")
+    await show("design", false)
+    expect(width()).toBe("286px")
+    await act(async () => separator()?.dispatchEvent(new window.MouseEvent("dblclick", { bubbles: true })))
+    expect(width()).toBe("240px")
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+})
