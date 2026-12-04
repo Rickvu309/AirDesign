@@ -95,7 +95,7 @@ const card = (parent, title, spec, icon, look = {}) => {
   return made
 }
 const link = (from, to, text, stroke) =>
-  insert({ parent: s, kind: "line", from: { layer: from, side: "right" }, to: { layer: to, side: "left" }, text, ...(stroke === undefined ? {} : { stroke }) })
+  insert({ parent: s, kind: "line", from: { layer: from, side: "right" }, to: { layer: to, side: "left" }, arrow: true, text, ...(stroke === undefined ? {} : { stroke }) })
 insert({ parent: s, kind: "text", textStyle: "title", text: ${JSON.stringify(title)}, box: { x: v["layout.margin.side"], y: v["layout.region.title.y"], w: v["layout.region.body.w"], h: 120 } })
 ${body}`
 

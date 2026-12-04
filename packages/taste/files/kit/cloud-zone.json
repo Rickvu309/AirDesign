@@ -13,9 +13,7 @@
     },
     "sizing": {
       "w": "hug",
-      "h": "hug",
-      "minW": "{sizing.cloudZone.w}",
-      "minH": "{sizing.cloudZone.h}"
+      "h": "hug"
     },
     "strokes": [
       {
@@ -36,7 +34,7 @@
       "padding": {
         "t": "{space.300}",
         "r": "{space.300}",
-        "b": "{space.900}",
+        "b": "{space.300}",
         "l": "{space.300}"
       },
       "align": "top-left"

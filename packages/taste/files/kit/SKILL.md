@@ -30,8 +30,8 @@ Use `copy({ from: "kit/<template>", parent, box? })` to place editable layers. T
 - `kit/co-brand-header` (640 by 96). `Logo 1`, `Divider` and `Logo 2`, yours first, above the title.
 - `kit/partner-wall` (1680 by 576). `Logo 1` to `Logo 12` in frames `Cell 1` to `Cell 12`, four to a row; remove the cells you do not fill. Place it at `layout.region.body.y`.
 - `kit/logo-strip` (1680 by 80). `Logo 1` to `Logo 6` along a slide's foot, a `gap.section` above `layout.region.source.y`.
-- `kit/cloud-zone` (296 by 296, holds one card and grows to hold more). A dashed `Zone` with `Zone icon` and `Zone name` at its top left, for an AWS Cloud, Region, VPC, subnet or Cluster. Copy cards or smaller zones into its `Contents` with `parent`: they sit in a row, centred; give `Contents` `layout: "column"` to stack them. `get({ target }).nodes` lists `Zone`, `Heading`, `Zone icon`, `Zone name`, `Contents` in that order.
-- `kit/service-card` (248 by 152). `Icon`, `Title` and `Spec` on a `Service` card, listed in that order by `get({ target }).nodes`. Join cards with connectors from `side: "right"` to `side: "left"`, their `text` naming the protocol.
+- `kit/cloud-zone` (296 by 248 around one card; it fits what it holds). A dashed `Zone` with `Zone icon` and `Zone name` at its top left, for an AWS Cloud, Region, VPC, subnet or Cluster. Copy cards or smaller zones into its `Contents` with `parent`: they sit in a row, centred; give `Contents` `layout: "column"` to stack them. `get({ target }).nodes` lists `Zone`, `Heading`, `Zone icon`, `Zone name`, `Contents` in that order.
+- `kit/service-card` (248 by 152). `Icon`, `Title` and `Spec` on a `Service` card, listed in that order by `get({ target }).nodes`. Join cards with connectors from `side: "right"` to `side: "left"`, with `arrow: true` and `text` naming the protocol.
 
 ## Logos
 
