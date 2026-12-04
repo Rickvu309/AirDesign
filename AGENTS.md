@@ -24,30 +24,28 @@ An edit, from a person or an agent, is read by `catalog` and applied by `doom` t
 
 - `apps/web` is the product UI, with designed states at `/screens/<id>-<name>`. `apps/site` is marketing and sign-in. `apps/api` is the server, on Postgres.
 - In `packages/`, `packages/<name>/src/index.ts` is a package's whole interface: `doom` (the core, imports no package), `catalog`, `render`, `live`, `agent` (the agent tools, with no protocol), `mcp` (the MCP door to them), `taste` (agent guides, styles and the kit pieces an agent copies in), plus `theme` (tokens), `fonts`, `oauth`, `usage` (Claude spend).
-- A folder with a `pack.yml` is a pack. `packwerk.yml` ranks packs in layers, and `pnpm check:boundaries` fails an import its pack does not allow. Read `pnpm exec ts-packwerk explain <folder>` before you change a pack. Tests are checked too: a test may import its own pack's private files, and `test_exempt` names the source-reading tests that stay unchecked. A `pack_todo.yml` lists known violations: fix them, never add to them. `todo_ceiling` is that list's size, and the check fails when it grows past `origin/main`.
+- A folder with a `pack.yml` is a pack, and `pnpm check:boundaries` holds its imports. Read `pnpm exec ts-packwerk explain <folder>` before you change one.
 
 ## Land a change
 
 1. Branch from `origin/main` in your own worktree. One change is one PR.
-2. Write the failing test first, at the lowest layer that fails. Tests never retry: a failure only under load is a race.
+2. Write the failing test first, at the lowest layer that fails.
 3. For anything a person sees or the API answers, drive the real app with `verify-airdesign` and judge each touched state as a design.
-4. `pnpm gate` stamps the commit. Never `--no-verify`.
-5. `pnpm land --title "<imperative, at most 72 chars>" --body-file <file>` follows the PR to merged. Write the body with the `pr` skill. Fix a body later with `pnpm pr-body <number> <file>`, never `gh api`.
+4. `pnpm land --title "<imperative>" --body-file <file>` opens the PR and follows it to merged. Write the body with the `pr` skill.
 
-`ci` judges. `COMMANDS.md` says when to run each command, `pnpm rules` prints every checked rule, and `CHECKS.md` holds the rules review holds. Read them when a check fails.
+When a check fails, read its message, then `pnpm rules`, `COMMANDS.md` and `CHECKS.md`.
 
 ## Ways to hurt yourself
 
 1. Production is `studio.airdesign.app`, MCP at `/mcp`. `mcp.airdesign.app` does not resolve.
 2. `/screens/` pages are sample data. The deck home and the editor at `src/editor/` call the API for real.
-3. Every worktree shares one `git stash`. Keep work in progress as a commit.
-4. Never kill processes you did not start, and never by name: agents share this machine. `verify-airdesign stop` touches only your own worktree's stacks.
+3. Agents share this machine. Stop only processes you started.
 
 ## Taste
 
-- No comments: a better name explains. Name a file after what it holds.
+- Name a file after what it holds.
 - Extend what exists before building a parallel version.
-- Product copy uses the `better-writing` skill. Layout uses `packages/theme` tokens and `components/ui`. Reduced motion shows the finished state.
+- Product copy uses the `better-writing` skill. Reduced motion shows the finished state.
 - A bug or repeated mistake lands as a test, check or metric. Plans and notes stay out of commits.
 - Decide what can be undone and report it. Ask the owner only what only the owner can decide.
 - Read the MCP specification before you change a tool. Our limits win.

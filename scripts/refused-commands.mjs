@@ -177,6 +177,7 @@ const gitRefusal = (args) => {
   const [subcommand, ...rest] = args.slice(index)
   if (subcommand === "stash") return refusals.stash
   if (subcommand === "commit" && (hooksEmptied || commitSkipsHooks(rest))) return refusals.commit
+  if (subcommand === "push" && deletesGreen(rest)) return refusals.green
   if (subcommand === "push" && (hooksEmptied || rest.some(skipsHooks))) return refusals.push
   return undefined
 }
@@ -186,7 +187,14 @@ const findsByName = new Set(["pgrep", "pidof"])
 const bodyFlags = new Set(["--body", "--body-file", "-b", "-F"])
 const bodyField = /^body=/
 
+const green = /^(?:refs\/heads\/)?green$/
+const deletesGreen = (args) =>
+  args.some((arg) => /^:(?:refs\/heads\/)?green$/.test(arg)) ||
+  (args.some((arg) => arg === "--delete" || arg === "-d") && args.some((arg) => green.test(arg)))
+
 const ghRefusal = (args) => {
+  if (args[0] === "api" && args.some((arg) => /\/git\/refs\/heads\/green$/.test(arg)) && args.includes("DELETE"))
+    return refusals.green
   const [group, action] = args
   if (group === "pr" && action === "edit" && args.some((arg) => bodyFlags.has(arg.split("=")[0]))) return refusals.body
   if (group !== "api") return undefined
@@ -202,6 +210,11 @@ const refusals = {
     kind: "kill",
     message:
       "Refused: agents share this machine, so a kill by name can stop another agent's server, browser or database. Stop only what you started: `node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs stop` stops this worktree's runs, and `kill <pid>` stops a process whose pid you started.",
+  },
+  green: {
+    kind: "green",
+    message:
+      "Refused: Railway deploys the API from branch `green`, which the deploy workflow moves after `ci` passes on `main`. Never delete it.",
   },
   body: {
     kind: "body",
