@@ -16,19 +16,21 @@ const mode = (more: Partial<TemplateMode>): TemplateMode => ({
   canMake: true,
   making: false,
   make: () => undefined,
+  offer: undefined,
+  postExport: false,
   ...more,
 })
 
 it("offers Make template after an export only to the deck's owner", () => {
   const html = (canMake: boolean) =>
-    renderToStaticMarkup(<TemplateOverlays mode={mode({ canMake })} exporting={exporting} postExport={false} />)
+    renderToStaticMarkup(<TemplateOverlays mode={mode({ canMake })} exporting={exporting} />)
   expect(html(true)).toContain("data-post-export-nudge")
   expect(html(false)).toBe("")
 })
 
 it("marks a template deck with its pill and never offers to make it again", () => {
   const markup = renderToStaticMarkup(
-    <TemplateOverlays mode={mode({ access: "community", canMake: false })} exporting={exporting} postExport />,
+    <TemplateOverlays mode={mode({ access: "community", canMake: false, postExport: true })} exporting={exporting} />,
   )
   expect(markup).toContain('data-template-badge="community"')
   expect(markup).not.toContain("data-post-export-nudge")

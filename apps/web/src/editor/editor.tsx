@@ -5,8 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { peekFirstRequest } from "@/lib/first-request"
 import { replaceDeckAddress } from "@/lib/slide-address"
 import { NotFoundPage } from "@/decks/not-found-page"
-import { useDeckTemplate } from "@/decks/deck-template"
-import { TemplateOverlays, useTemplateMode } from "@/editor/template-overlays"
+import { TemplateOverlays, useTemplateMode, useTemplateStart } from "@/editor/template-overlays"
 import { editorCopy } from "@/copy/editor-copy"
 import { notesWidth, slideRoom, zoomRanges } from "@/editing/canvas-zoom"
 import { Island, PanelHead } from "@/editor/editor-chrome"
@@ -368,7 +367,7 @@ function Editing({
               }}
               save={saved.save}
               onRename={rename}
-              {...(mode.canMake ? { onMakeTemplate: mode.make } : {})}
+              onMakeTemplate={mode.offer}
               arrived={leftGrid}
               arrival={{ view, caught: client.caught, still: `${slide ?? ""} ${String(scale)}` }}
               onGrid={() => {
@@ -388,7 +387,7 @@ function Editing({
               </div>
             ) : null}
             <div ref={canvas.onCanvas} className="@container relative min-h-0 min-w-0 flex-1" data-editor-canvas>
-              <TemplateOverlays mode={mode} exporting={exporting} postExport={start.postExport} />
+              <TemplateOverlays mode={mode} exporting={exporting} />
               {slide === undefined ? null : (
                 <DoomCanvas
                   {...canvasProps}
@@ -505,7 +504,10 @@ export function Editor({
     measure: () => measuring.current,
     ...open,
   })
-  const deckTemplate = useDeckTemplate(open.remote === undefined ? id : null, start.templateAccess)
+  const started = useTemplateStart(
+    open.remote === undefined ? id : null,
+    request === undefined ? start : { ...start, aira: { ...start.aira, request } },
+  )
   if (opening.status === "missing") return <NotFoundPage kind="deck" />
   if (opening.status === "loading")
     return (
@@ -513,10 +515,5 @@ export function Editor({
         <div className="h-full bg-canvas" />
       </div>
     )
-  const started = {
-    ...start,
-    ...(request === undefined ? {} : { aira: { ...start.aira, request } }),
-    ...deckTemplate,
-  }
   return <Editing client={opening.deck} id={opening.id} start={started} measuring={measuring} />
 }
