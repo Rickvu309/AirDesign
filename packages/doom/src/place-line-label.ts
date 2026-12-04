@@ -7,6 +7,8 @@ import type { Point } from "./resolved.js"
 const boxLabelClearance = 8
 const solid = () => true
 
+export const meets = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
 const grown = ({ x, y, w, h }: Rect, by: number): PlacedArrowhead => ({
   box: { x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by },
   overlaps: solid,
@@ -69,11 +71,10 @@ export function clearLabel(
   arrowheads: readonly PlacedArrowhead[],
   boxes: readonly Rect[] = [],
 ): Point {
+  const kept = nearestClear(words, preferred, points, arrowheads) ?? preferred
+  const plate = plateOf(words, kept)
+  if (!boxes.some((box) => meets(box, plate))) return kept
   const roomy = [...arrowheads, ...boxes.map((box) => grown(box, boxLabelClearance - arrowLabelClearance))]
   const snug = [...arrowheads, ...boxes.map((box) => grown(box, 0))]
-  return (
-    nearestClear(words, preferred, points, roomy) ??
-    (boxes.length === 0 ? null : nearestClear(words, preferred, points, snug)) ??
-    preferred
-  )
+  return nearestClear(words, preferred, points, roomy) ?? nearestClear(words, preferred, points, snug) ?? kept
 }

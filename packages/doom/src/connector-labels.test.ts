@@ -6,7 +6,7 @@ import type { NodeId } from "./ids.js"
 import { type Landing, land } from "./land.js"
 import { propOf } from "./doom-walk.js"
 import { isRefusal } from "./refusal.js"
-import { card, corpus, drags, link, linkName, slideOf } from "./testing/connector-corpus.js"
+import { card, cardSize, corpus, drags, link, linkName, slideOf } from "./testing/connector-corpus.js"
 import { measureLabels } from "./testing/connector-measure.js"
 import { measure, plainTheme, spot } from "./testing/doom-fixtures-art.js"
 import { layoutProblems } from "./layout-problems.js"
@@ -144,5 +144,23 @@ describe("a connector label with no clear spot on its route", () => {
         area: expect.any(Object),
       },
     ])
+  })
+})
+
+describe("a connector label that covers nothing", () => {
+  const https = { from: "Web", to: "Queue", says: "HTTPS", route: "straight" as const }
+  const cards = [card("Web", 100, 200, "aws/ecs"), card("Queue", 800, 200, "aws/sqs")]
+  const plateOn = (children: readonly ReturnType<typeof card>[]) => {
+    const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [...children, link(https)] }] })
+    return measureLabels(grown.doom, grown.slides[0]!, measure).labels[0]!.plate
+  }
+
+  it.each([
+    ["above", -1],
+    ["below", 1],
+  ] as const)("keeps its spot when a card sits 3 px %s its plate", (_, side) => {
+    const alone = plateOn(cards)
+    const y = side < 0 ? alone.y - 3 - cardSize.h : alone.y + alone.h + 3
+    expect(plateOn([...cards, card("Audit", alone.x - 40, y, "aws/s3")])).toEqual(alone)
   })
 })
