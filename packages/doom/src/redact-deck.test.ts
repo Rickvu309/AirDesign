@@ -407,6 +407,33 @@ describe("round two leaks", () => {
     expect(made).not.toMatch(/[\u200b\u202e★Ⓐ🅰𝐀]|🇺🇸/u)
   })
 
+  it("redraws a text whose parts join back into a secret number", () => {
+    const split = doomFromTree({
+      theme: plainTheme,
+      slides: [
+        {
+          children: [
+            {
+              type: "shape" as const,
+              name: "Split",
+              props: {
+                box: spot(0, 0, 400, 80),
+                text: { ...words("1,284"), spans: [{ end: 1 }, { end: 5, bold: true }] },
+              },
+            },
+          ],
+        },
+      ],
+    })
+    const rest = seededDraw(11)
+    const replayed = [0.15, 0.15, 0.85, 0.45]
+    const draw = () => replayed.shift() ?? rest()
+    const made = redactDeck(split.doom, noPlaceholders, { ...options, draw })
+    const chars = [...made.doom.nodes.values()].flatMap((node) => propOf(node, "text")?.chars ?? [])
+    expect(chars).toHaveLength(1)
+    expect(chars[0]).not.toBe("1,284")
+  })
+
   it("keeps a text that is only a math sign or only a dropped symbol a valid text", () => {
     const signs = doomFromTree({
       theme: plainTheme,
