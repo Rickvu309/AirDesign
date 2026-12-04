@@ -15,6 +15,7 @@ import { EditorToolbar, type RightPanel } from "./editor-toolbar"
 import { LayerMenu } from "./layer-menu"
 import type { Rect, Selection } from "./selection"
 import type { ShapesShown } from "@/editor/shape-tool"
+import { useFingerPointer } from "@/editor/screen-fit"
 import { slideFrame } from "@/editor/slide-frame"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import { TextHost } from "./text-host"
@@ -145,6 +146,7 @@ export function CanvasStage({
   readonly panel: RightPanel
   readonly shapes: ShapesShown | undefined
 }) {
+  const finger = useFingerPointer()
   const carried = flight?.carried
   const flying = useMemo(
     () => (carried === undefined ? null : nodes.filter((node) => carried.has(node.id))),
@@ -278,6 +280,7 @@ export function CanvasStage({
                   cropUrl={cropUrl}
                   scale={scale}
                   size={size}
+                  finger={finger && !placed}
                 />
               </LayerMenu>
             </div>
@@ -298,6 +301,9 @@ export function CanvasStage({
               panel={panel}
               onPanel={onPanel}
               {...(shapes === undefined ? {} : { shapes })}
+              {...(finger
+                ? { onHistory: (kind: "undo" | "redo") => (session === null ? client[kind]() : text.step(kind)) }
+                : {})}
             />,
             toolbarHost,
           )}

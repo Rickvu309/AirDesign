@@ -55,3 +55,14 @@ it("opens the panel in Slides view and keeps it closed in Grid view until a pers
   vi.stubGlobal("localStorage", refusing())
   expect(keptOpen("slides")).toBe(true)
 })
+
+it("starts the panel hidden on a compact screen, whatever was kept, so the slide gets the room", async () => {
+  const { keptOpen } = await import("./kept-panel")
+  const held = shelf()
+  vi.stubGlobal("localStorage", held)
+  held.setItem("airdesign.panel-open.slides", "open")
+  held.setItem("airdesign.panel-open.grid", "open")
+  expect(keptOpen("slides", true)).toBe(false)
+  expect(keptOpen("grid", true)).toBe(false)
+  expect(keptOpen("slides", false)).toBe(true)
+})

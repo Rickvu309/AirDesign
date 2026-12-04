@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { slideChangeAllowed } from "@/editor/slide-menu"
-import { SlideSidebar, type SlideStrip } from "@/editor/slide-sidebar"
+import { SlideSidebar, thumbSize, type SlideStrip } from "@/editor/slide-sidebar"
 import { nodeId } from "@airdesign/doom"
 
 const strip: SlideStrip = {
@@ -101,5 +101,12 @@ describe("slide menu", () => {
     expect(slideChangeAllowed("remove", 0, 1)).toBe(false)
     expect(slideChangeAllowed("remove", 1, 4)).toBe(true)
     expect(slideChangeAllowed("clone", 0, 1)).toBe(true)
+  })
+})
+
+describe("compact screens", () => {
+  it("shrinks each thumbnail to fit the narrow sidebar and keeps the slide's shape", () => {
+    expect(thumbSize(false, 111)).toEqual({ width: 197, height: 111 })
+    expect(thumbSize(true, 111)).toEqual({ width: 86, height: 48 })
   })
 })

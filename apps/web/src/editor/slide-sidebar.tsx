@@ -29,10 +29,22 @@ import { cn } from "@/lib/class-names"
 import { useSlideListDrag } from "@/editor/use-slide-list-drag"
 import { useSlideListSet } from "@/editor/use-slide-list-set"
 import { useThumbArrival, type StripArrival } from "@/editor/agent-arrival"
+import { useCompactEditor } from "@/editor/screen-fit"
 
 export const slideThumbWidth = 197
+const compactThumbWidth = 86
 
-const thumbWidth = slideThumbWidth
+export function thumbSize(compact: boolean, wideHeight: number): { width: number; height: number } {
+  const width = compact ? compactThumbWidth : slideThumbWidth
+  return { width, height: Math.round((wideHeight * width) / slideThumbWidth) }
+}
+
+function keepInView(list: HTMLElement, entry: HTMLElement) {
+  const room = list.getBoundingClientRect()
+  const box = entry.getBoundingClientRect()
+  if (box.top < room.top) list.scrollTop -= room.top - box.top
+  else if (box.bottom > room.bottom) list.scrollTop += box.bottom - room.bottom
+}
 
 const thumbCard = cn("slide-thumb block shrink-0 overflow-hidden rounded-xs bg-white", hairlineShadow)
 
@@ -94,7 +106,7 @@ export function SlideSidebar({
   onGrid?: () => void
 }) {
   return (
-    <aside className="flex h-full w-62 shrink-0 flex-col border-r border-line bg-white" data-editor-sidebar>
+    <aside className="flex h-full w-62 shrink-0 flex-col border-r border-line bg-white max-xl:w-34" data-editor-sidebar>
       <SidebarHead
         title={title}
         homeHref="/"
@@ -153,6 +165,7 @@ function DeckStrip({
   arrival: StripArrival | undefined
 }) {
   const list = useRef<HTMLDivElement>(null)
+  const thumb = thumbSize(useCompactEditor(), strip.thumbHeight)
   useThumbArrival(list, arrival)
   useLayoutEffect(() => {
     if (!arrived || (document.activeElement !== null && document.activeElement !== document.body)) return
@@ -160,6 +173,11 @@ function DeckStrip({
   }, [arrived])
   const following = useRef(false)
   const { current, count } = strip
+  useLayoutEffect(() => {
+    const shown = list.current
+    const entry = shown?.querySelector<HTMLElement>(`[data-slide-entry="${current + 1}"]`)
+    if (shown !== null && shown !== undefined && entry !== null && entry !== undefined) keepInView(shown, entry)
+  }, [current])
   const canAdd = count > 0 && strip.onAdd !== undefined
   useLayoutEffect(() => {
     if (!following.current) return
@@ -201,7 +219,7 @@ function DeckStrip({
       picked={inSet(index)}
       menuSet={inSet(index) ? menuSet : undefined}
       skipped={strip.skipped?.[index] === true}
-      markWidth={thumbWidth}
+      markWidth={thumb.width}
       onSkip={
         strip.onSkip === undefined ? undefined : (skipped) => strip.onSkip?.(inSet(index) ? held : [index], skipped)
       }
@@ -219,9 +237,9 @@ function DeckStrip({
       <span className="relative block shrink-0">
         <Filmstrip
           className={thumbCard}
-          height={strip.thumbHeight}
-          paint={() => strip.thumb(index, thumbWidth)}
-          width={thumbWidth}
+          height={thumb.height}
+          paint={() => strip.thumb(index, thumb.width)}
+          width={thumb.width}
         />
         <span
           aria-hidden="true"

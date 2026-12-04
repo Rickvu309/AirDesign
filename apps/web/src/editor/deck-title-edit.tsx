@@ -19,11 +19,13 @@ export function DeckTitleEdit({
   onRename,
   onTrash,
   className,
+  fieldClassName,
 }: {
   title: string
   onTrash?: () => void
   onRename: (name: string) => void
   className?: string
+  fieldClassName?: string
 }) {
   const [draft, setDraft] = useState<string | null>(null)
   const [words, setWords] = useState<string | null>(null)
@@ -80,7 +82,7 @@ export function DeckTitleEdit({
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger
             aria-label={deckActionsOf(title)}
-            className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4"
+            className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4 max-xl:w-5"
           >
             <EditorIcon name="chev" size={14} tone="faint" />
           </DropdownMenuTrigger>
@@ -122,6 +124,7 @@ export function DeckTitleEdit({
       className={cn(
         "relative flex min-w-0 flex-1 text-[length:var(--type-dense)] [--focus-ring-offset:0px]",
         className,
+        fieldClassName,
       )}
     >
       <Input
