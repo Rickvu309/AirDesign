@@ -201,3 +201,48 @@ export function lineSpecimens(kit) {
     return { props, node: kit.part("line", props) }
   })
 }
+
+export function leaderLineSpecimens(kit) {
+  const axis = { kind: "linear", min: 0, max: 1 }
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Delivery exception" })),
+    { hard: "Long text", text: "Orders awaiting a manual address check" },
+    { hard: "Empty text", text: "" },
+    { hard: "Number text", text: "1,248.75" },
+  ]
+  return cases.map(({ hard, text, emphasis = "default" }) => {
+    const props = { from: "Anchor", to: "Annotation", toSite: "l", start: "dot", emphasis }
+    return {
+      hard,
+      props,
+      empty: text === "",
+      node: {
+        type: "frame",
+        name: "Leader and annotation",
+        props: {
+          box: { x: 0, y: 0, w: 0, h: 104, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fill", h: "fixed" },
+          layout: { mode: "plot", x: axis, y: axis, padding: { t: 0, r: 0, b: 0, l: 0 } },
+        },
+        children: [
+          {
+            type: "frame",
+            name: props.from,
+            props: {
+              box: { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false },
+              sizing: { w: "fixed", h: "fixed" },
+              plot: { x: 0.08, y: 0.5 },
+            },
+            children: [],
+          },
+          kit.part(
+            "label",
+            { name: props.to, text, emphasis, side: "right", size: "small", figures: "tabular" },
+            { plot: { x: [0.38, 0.98], y: 0.5 } },
+          ),
+          kit.part("leader-line", props),
+        ],
+      },
+    }
+  })
+}

@@ -1,6 +1,7 @@
 import { packageBuild } from "./package-build.mjs"
 import {
   cardSpecimens,
+  leaderLineSpecimens,
   lineSpecimens,
   nodeSpecimens,
   pointSpecimens,
@@ -208,6 +209,9 @@ export async function partCatalog(repo, wanted = []) {
   }
   if (specimens.has("line")) {
     specimens.set("line", lineSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("leader-line")) {
+    specimens.set("leader-line", leaderLineSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("caption")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })
