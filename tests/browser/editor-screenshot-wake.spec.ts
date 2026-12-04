@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test"
 import { test } from "./api-stack"
 import { accent, landNodes, openEditor, spot } from "./editor-deck"
+import { openGrid } from "./grid-deck"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -56,4 +57,36 @@ test("an agent's first screenshot reaches a tab that is between two catch-ups an
   reopen()
   const blocks = await reading
   expect(blocks.filter((block) => block.type === "image")).toHaveLength(1)
+})
+
+test("a live element on a Grid card captures and sends each slide's screenshot once", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  await landNodes(stack, opened, [
+    {
+      id: "w:1",
+      type: "shape",
+      parent: opened.slide,
+      props: { box: spot(160, 120, 800, 400), fills: accent, geometry: { kind: "rect" } },
+    },
+  ])
+  await openGrid(page)
+  await page.locator('[data-editor-grid] [data-node="w:1"]').click()
+  await expect(page.locator("[data-editor-grid] [data-grid-edit]")).toHaveCount(1)
+  const sent: string[] = []
+  page.on("request", (request) => {
+    if (!request.url().endsWith("/doom/screenshots")) return
+    const { screenshots } = request.postDataJSON() as { screenshots: { images: readonly unknown[] } }
+    sent.push(screenshots.images.length === 0 ? "keys" : "image")
+  })
+  const blocks = await stack.toolBlocks(
+    "airdesign_execute",
+    { deck: opened.deck, script: `screenshot({ target: "${opened.slide}" })` },
+    opened.cookie,
+  )
+  expect(blocks.filter((block) => block.type === "image")).toHaveLength(1)
+  expect(sent.slice(0, sent.indexOf("image") + 1)).toEqual(["keys", "image"])
 })

@@ -9,5 +9,5 @@ const deck = new URLSearchParams(window.location.search).get("deck") ?? ""
 const inChat = document.documentElement.hasAttribute("data-mcp-app")
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>{inChat ? <ChatDeckView /> : <DeckView id={deck} remote={httpDoomRemote()} />}</StrictMode>,
+  <StrictMode>{inChat ? <ChatDeckView /> : <DeckView shown={{ deck }} remote={httpDoomRemote()} />}</StrictMode>,
 )

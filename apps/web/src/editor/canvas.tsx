@@ -19,7 +19,6 @@ import type { AssetUrls } from "@/editing/use-asset-urls"
 import { useDoomPictures } from "./use-pictures"
 import { cropModeWrites, croppedPaint } from "./crop-drag"
 import { usePictureNatural } from "./use-picture-natural"
-import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { anchorOffset, type ZoomAnchor } from "./canvas-anchor"
 import { useCanvasPinch } from "./canvas-pinch"
 import { useTextAboveKeyboard } from "./keyboard-lift"
@@ -341,8 +340,6 @@ export function DoomCanvas(props: CanvasProps) {
     }),
     [],
   )
-
-  useSlideScreenshots(client, pictures.assetUrl)
 
   const { cropping, onCropping } = props
   const [lone] = current.ids

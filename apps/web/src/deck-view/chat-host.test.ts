@@ -240,17 +240,16 @@ describe("the deck view's line to the chat that shows it", () => {
     ).toEqual([inline, inline])
   })
 
-  it("follows the deck field in streaming input regardless of argument order", async () => {
+  it("waits for the complete input before showing a deck, never a streamed part of its id", async () => {
     const host = fakeHost(() => ({}))
     const chat = await connectChatHost(host.line)
     const shown: unknown[] = []
     chat.subscribe(() => shown.push(chat.state().shown))
     host.tell("ui/notifications/tool-input-partial", { arguments: { deck: "d1" } })
-    expect(chat.state().shown).toEqual({ deck: "d1" })
     host.tell("ui/notifications/tool-input-partial", { arguments: { script: "get(", deck: "d12" } })
-    host.tell("ui/notifications/tool-input-partial", { arguments: { deck: "d12", script: "get()" } })
-    host.tell("ui/notifications/tool-cancelled", { reason: "The person stopped the reply" })
-    expect(shown).toEqual([{ deck: "d1" }, { deck: "d12" }])
+    expect(chat.state().shown).toBeUndefined()
+    host.tell("ui/notifications/tool-input", { arguments: { deck: "d12", script: "get()" } })
+    expect(shown).toEqual([{ deck: "d12" }])
   })
 
   it("stops waiting for a deck when the call is cancelled before it names one", async () => {

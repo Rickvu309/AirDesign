@@ -224,10 +224,7 @@ export async function connectChatHost(line: HostLine, signal?: AbortSignal): Pro
     if (message.id !== undefined) return void line.post({ jsonrpc: "2.0", id: message.id, result: {} })
     const fields = recordOf(message.params)
     if (message.method === "ui/notifications/host-context-changed") contextChanged(message.params)
-    else if (message.method === "ui/notifications/tool-input-partial") {
-      const deck = recordOf(fields?.arguments)?.deck
-      if (typeof deck === "string" && deck !== "" && state.shown?.deck !== deck) show({ deck })
-    } else if (message.method === "ui/notifications/tool-input") {
+    else if (message.method === "ui/notifications/tool-input") {
       named = deckOf(fields?.arguments)
       if (named !== undefined) show({ deck: named })
     } else if (message.method === "ui/notifications/tool-result") {
