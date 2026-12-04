@@ -201,10 +201,10 @@ describe("make a template from a deck", () => {
       {
         ...sample("pie"),
         parts: [
-          ["Kestrel Ops", 47],
-          ["Halvorsen", 29],
-          ["Vantorra", 16],
-          ["Other", 8],
+          ["Kestrel Ops", 85],
+          ["Halvorsen", 8],
+          ["Vantorra", 5],
+          ["Other", 2],
         ],
         focus: "Kestrel Ops",
       },
