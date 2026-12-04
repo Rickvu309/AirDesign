@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { openDoomView, type DoomRemote, type DoomView } from "@airdesign/live"
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
+import { lazy, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -374,4 +374,4 @@ export function DeckView({
   return <Missing shell={shell} />
 }
 
-export { default as MobileDeckView } from "./mobile-deck-view"
+export const MobileDeckView = lazy(() => import("./mobile-deck-view"))
