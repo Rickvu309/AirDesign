@@ -33,7 +33,7 @@ const keysIn = (value: unknown): readonly string[] =>
 
 describe("kit pieces", () => {
   it("holds only slide templates", () => {
-    expect(files).toEqual(["cover"])
+    expect(files).toEqual(["co-brand-header", "cover", "logo-cover", "logo-strip", "partner-wall"])
   })
 
   it("resolves each concrete kit path the guides name", () => {
@@ -134,6 +134,10 @@ describe("kit pieces", () => {
 
 const placed: Readonly<Record<string, readonly Spot[]>> = {
   cover: [{ x: 120, y: 320 }],
+  "logo-cover": [{ x: 120, y: 80 }],
+  "co-brand-header": [{ x: 120, y: 80 }],
+  "partner-wall": [{ x: 120, y: 280 }],
+  "logo-strip": [{ x: 120, y: 920 }],
 }
 
 const doubled = (text: Text): Text => {
