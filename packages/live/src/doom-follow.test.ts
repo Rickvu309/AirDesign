@@ -1,7 +1,7 @@
 import { readDeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { followDoom } from "./doom-follow.js"
+import { foldCaught, followDoom } from "./doom-follow.js"
 import type { DoomRemote } from "./doom-remote.js"
 
 const read = readDeckId("follow")
@@ -96,5 +96,25 @@ describe("following a deck after errors", () => {
     expect(await client.start()).toBe("gone")
     expect(since).toHaveBeenCalledTimes(1)
     expect(client.leave).toHaveBeenCalledOnce()
+  })
+})
+
+describe("folding caught edits", () => {
+  it("watches no edit of a batch it cannot fold, so a retried batch records each run edit once", () => {
+    const first = doom.applyEdit(doom.emptyDoom, {
+      once: "start",
+      author: { kind: "person", id: "start" },
+      rev: doom.rev(1),
+      writes: [{ node: doom.nodeId("s:1"), prop: "type", value: "deck" }],
+    })
+    if (doom.isRefusal(first)) throw new Error("start")
+    const run = { once: "a1", author: { kind: "agent", id: "aira", run: "run-1" }, phase: "start", rev: 2, writes: [] }
+    const watched: string[] = []
+    const watch = (_run: string | undefined, read: doom.Landed) => watched.push(read.once)
+
+    expect(foldCaught(first, [run, { rev: 3 }], watch)).toBeUndefined()
+    expect(foldCaught(first, [run], watch)?.rev).toBe(2)
+
+    expect(watched).toEqual(["a1"])
   })
 })

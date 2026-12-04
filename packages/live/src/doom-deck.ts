@@ -162,8 +162,10 @@ function connected(
   }
 
   async function resync(): Promise<boolean> {
+    const asked = server
     const answer = await remote.open({ deck })
     if (!answer.ok) return false
+    if (server !== asked && answer.fold.rev < server.rev) return true
     watched.clear()
     adopt(answer.fold)
     return true

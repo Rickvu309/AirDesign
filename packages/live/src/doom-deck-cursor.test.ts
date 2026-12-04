@@ -2,7 +2,7 @@ import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { createDoomDeck, openDoomDeck } from "./doom-deck.js"
-import { memoryDoomRemote } from "./doom-remote.js"
+import { memoryDoomRemote, type DoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
 
 const id = doom.nodeId
@@ -77,5 +77,45 @@ describe("a device copy ahead of the server", () => {
     expect(nameOf(mine.deck.view())).toBe("Card")
     stop.abort()
     await following
+  })
+})
+
+describe("a deck copy that arrives after newer edits", () => {
+  it("keeps the newer edits and their undo step when an older copy answers a resync late", async () => {
+    const memory = memoryDoomRemote(start)
+    const refuseNext = { cursor: false }
+    let asked: () => void = () => undefined
+    let release: () => void = () => undefined
+    const askedOpen = new Promise<void>((resolve) => (asked = resolve))
+    const released = new Promise<void>((resolve) => (release = resolve))
+    const remote: DoomRemote = {
+      ...memory,
+      since: (body, signal) =>
+        refuseNext.cursor
+          ? ((refuseNext.cursor = false), Promise.resolve({ ok: false, refusal: "cursor" }))
+          : memory.since(body, signal),
+      open: (body) => {
+        const copy = memory.open(body)
+        asked()
+        return released.then(() => copy)
+      },
+    }
+    const opened = await createDoomDeck(remote, "late", { client: "mine", storage: memoryStorage() })
+    if (!opened.ok) throw new Error("create")
+    const mine = opened.deck
+    refuseNext.cursor = true
+    const resyncing = mine.catchUp()
+    await askedOpen
+
+    mine.push([{ node: card, prop: "name", value: "Newer" }])
+    expect(await mine.sync()).toEqual({ ok: true })
+    expect(mine.server().rev).toBe(2)
+    release()
+    expect(await resyncing).toEqual({ ok: true })
+
+    expect(mine.server().rev).toBe(2)
+    expect(nameOf(mine.view())).toBe("Newer")
+    expect(mine.undo().ok).toBe(true)
+    expect(nameOf(mine.view())).toBe("Card")
   })
 })
