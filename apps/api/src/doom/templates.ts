@@ -226,7 +226,7 @@ export async function publishTemplate(
 ) {
   const row = await owned(db, parsed.template, email)
   if ("ok" in row) return row
-  const opened = (await db.query<{ rev: number; trashed: boolean; fold: unknown }>(openSql, [row.deck, email])).rows[0]
+  const opened = (await db.query<{ rev: number; trashed: boolean; fold: unknown }>(openSql, [row.deck])).rows[0]
   if (opened === undefined || opened.trashed) return refused("deck")
   const source = doom.readFold(opened.fold)
   const clean = source === undefined ? undefined : cleanFold(source)

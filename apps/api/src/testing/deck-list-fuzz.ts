@@ -1,5 +1,7 @@
 import { deckExportRoute } from "@airdesign/catalog"
 
+import { shareFuzzGood } from "./share-fuzz.js"
+
 function landed(fields: Record<string, unknown>) {
   return [{ shape: "json" as const, answers: 200, says: '"ok":true', fields }]
 }
@@ -12,5 +14,6 @@ export function deckListFuzzGood(deck: string) {
     "POST /decks/trash": landed({ deck }),
     "POST /decks/restore": landed({ deck }),
     "POST /decks/delete": landed({ decks: ["fuzzmissing"] }),
+    ...shareFuzzGood(deck),
   }
 }

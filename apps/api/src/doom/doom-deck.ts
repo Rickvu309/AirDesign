@@ -12,8 +12,8 @@ import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
 const headSql =
   "select id, rev, trashed is not null as trashed, deck.deck_role(id, $2) as role from deck.doom where id = $1"
 
-const openWith = (onces: string) => `
-select s.id, s.owner, s.rev, s.name, s.trashed is not null as trashed, deck.deck_role(s.id, $2) as role,
+const openWith = (onces: string, role: string) => `
+select s.id, s.owner, s.rev, s.name, s.trashed is not null as trashed, ${role} as role,
   jsonb_build_object(
     'rev', s.rev,
     'nodes', coalesce((select jsonb_object_agg(n.id, n.node) from deck.doom_node n where n.deck = s.id), '{}'::jsonb),
@@ -23,10 +23,12 @@ select s.id, s.owner, s.rev, s.name, s.trashed is not null as trashed, deck.deck
   ) as fold
 from deck.doom s where s.id = $1`
 
-export const openSql = openWith(
-  "coalesce((select jsonb_object_agg(e.once, e.rev) from deck.doom_edit e where e.deck = s.id), '{}'::jsonb)",
-)
-const undoOpenSql = openWith("'{}'::jsonb")
+const allOnces =
+  "coalesce((select jsonb_object_agg(e.once, e.rev) from deck.doom_edit e where e.deck = s.id), '{}'::jsonb)"
+const callerRole = "deck.deck_role(s.id, $2)"
+export const openSql = openWith(allOnces, "null")
+const readSql = openWith(allOnces, callerRole)
+const undoOpenSql = openWith("'{}'::jsonb", callerRole)
 
 const insertSql = `
 with inserted as (
@@ -148,7 +150,7 @@ export async function openDoom(
   email: string,
 ) {
   const found = (
-    await db.query<Stored & { readonly fold: unknown }>(parsed.forUndo ? undoOpenSql : openSql, [parsed.deck, email])
+    await db.query<Stored & { readonly fold: unknown }>(parsed.forUndo ? undoOpenSql : readSql, [parsed.deck, email])
   ).rows[0]
   if (found === undefined) return refusal("deck")
   if (found.role === null) return refusal("owner")
