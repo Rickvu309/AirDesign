@@ -77,5 +77,5 @@ export const architectureZones = [
   "- Zone icons: `aws/cloud`, `aws/vpc-group`, `aws/public-subnet`, `aws/private-subnet`; `k8s/control-plane` for a cluster, `k8s/namespace`.",
   "- Give each part one `icon`: its service's own, in its vendor colours.",
   '- On `technical`, show one path in `accent1`, or `accent5` for a failure, and give every other icon `stroke: "text2"`.',
-  '- To compose your own, place zones with `copy({ from: "kit/cloud-zone" })` and cards with `copy({ from: "kit/service-card" })`. Keep each connector\'s ends inside the zones it crosses, and never run one behind a card it does not join.',
+  '- To compose your own, place zones with `copy({ from: "kit/cloud-zone" })` and cards with `copy({ from: "kit/service-card" })`. Keep each connector\'s ends inside the zones it crosses, never run one behind a card it does not join, and centre the drawing in the body.',
 ].join("\n")

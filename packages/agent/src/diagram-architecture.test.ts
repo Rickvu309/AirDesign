@@ -313,6 +313,36 @@ describe("the architecture block with zones", () => {
       expect(new Set(across.points.map(({ y }) => Math.round(y))).size, "cards at every depth line up").toBe(1)
     })
 
+  it("centres its drawing in the body and widens its cards and gaps into the room", async () => {
+    const centred = (drawing: Drawing) => {
+      const { ink, size } = drawing
+      expect(Math.abs(ink.x + ink.w / 2 - size.w / 2), "centred across").toBeLessThanOrEqual(2)
+      expect(Math.abs(ink.y + ink.h / 2 - size.h / 2), "centred down").toBeLessThanOrEqual(2)
+    }
+    const wide = await clean("technical", blockScript("architecture", cloud))
+    expect(wide.size).toEqual({ w: 1680, h: 680 })
+    centred(wide)
+    expect(wide.ink.w / wide.size.w, "uses the body's width").toBeGreaterThanOrEqual(0.9)
+    const small: Zoned = {
+      elements: [cloud.elements[0]!, cloud.elements[2]!],
+      links: [{ from: "Shoppers", to: "Orders", over: "HTTPS" }],
+      path: [],
+      zones: [{ name: "Private subnet", icon: "aws/private-subnet" }],
+    }
+    const narrow = await clean("technical", blockScript("architecture", small))
+    centred(narrow)
+    expect(narrow.framed("Orders").box.w, "a card grows past its least width").toBeGreaterThan(248)
+    const lead = [
+      `const slide = "<slide id>"`,
+      `const v = variables({})`,
+      `insert({ parent: slide, kind: "text", textStyle: "body", text: "Orders reach Lambda through one load balancer.", box: { x: v["layout.margin.side"], y: v["layout.region.body.y"], w: v["layout.region.body.w"], h: 120 } })`,
+      `insert({ kind: "block", block: "architecture", parent: slide, ...${JSON.stringify(small)} })`,
+    ].join("\n")
+    const under = await clean("technical", lead)
+    expect(under.size.h, "takes the free area under the lead").toBeLessThan(680)
+    centred(under)
+  })
+
   it("lays out without zones exactly as before when zones are empty", async () => {
     systemDrawn(await clean("neutral", blockScript("architecture", { ...sample, zones: [] })), sample)
   })
@@ -338,6 +368,14 @@ describe("the architecture block with zones", () => {
     expect(
       await said([...cloud.zones.slice(0, 2), { ...cloud.zones[2]!, icon: "aws/nope" }, ...cloud.zones.slice(3)]),
     ).toContain("aws/nope is not an icon AirDesign holds")
+    const stacked = {
+      ...cloud,
+      elements: [...cloud.elements, served("Refunds", "Private subnet", "aws/lambda", "Lambda")],
+      links: [...cloud.links, { from: "Load balancer", to: "Refunds", over: "HTTP" }],
+    }
+    expect(await refused(blockScript("architecture", stacked))).toMatch(
+      /need \d+ px of height and it holds 680 px\. Use shorter text or fewer items\. Let fewer links leave or reach one part, or split the system over two slides/,
+    )
     const saying = { ...cloud, links: [{ ...cloud.links[0]!, says: "Sends orders" }, ...cloud.links.slice(1)] }
     expect(await refused(blockScript("architecture", saying))).toContain(
       "with zones a link shows only how it travels: leave says out of Shoppers to Load balancer",

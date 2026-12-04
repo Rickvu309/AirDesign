@@ -9,6 +9,8 @@ import { memoryDecks } from "./memory-decks.js"
 
 export type Tool = AgentOp
 
+export const estimate = doom.measureWith({})
+
 export type Reason = "ok" | "calls" | "tool" | "touched" | "landed"
 
 export type Step = { readonly name: Tool; readonly outcome: string }
@@ -71,7 +73,11 @@ function changed(start: doom.Doom, end: doom.Doom): readonly string[] {
 
 export async function score(task: Task, attempt: Attempt): Promise<ScoreResult> {
   const start = task.deck()
-  const decks = { ...memoryDecks(() => start, new Map([[evalDeckId, start]]), evalTemplates()), images: brandImages }
+  const decks = {
+    ...memoryDecks(() => start, new Map([[evalDeckId, start]]), evalTemplates()),
+    images: brandImages,
+    measure: async () => ({ measure: estimate, missing: new Map() }),
+  }
   const answers: Answer[] = []
   const end = () => decks.decks.get(evalDeckId as never) ?? start
   const failed = (reason: Reason): ScoreResult => ({ pass: false, reason, answers, deck: end(), start })

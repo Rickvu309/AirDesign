@@ -86,6 +86,7 @@
     "layout.region.venn.trio.wide": 1.5,
     "layout.region.workedExample.h": 506,
     "layout.region.workedExample.w": 1000,
+    "sizing.architecture.growth": 1.5,
     "sizing.architecture.minimum.w": 1144,
     "sizing.business-model-canvas.customer-share": 1,
     "sizing.business-model-canvas.compact-customer-share": 1.11,

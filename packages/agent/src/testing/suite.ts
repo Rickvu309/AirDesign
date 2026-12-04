@@ -5,7 +5,7 @@ import { blank, blankDeck, evalDeck, named, slides } from "./eval-deck.js"
 import { onceIds } from "../once-ids.js"
 import { swatch } from "./suite-art.js"
 import { heldRun, noteTouched, runningWith, stoppedRun } from "./suite-changed-decks.js"
-import { type Attempt, type Reason, type Step, type Task, edit, read, run, stop } from "./score.js"
+import { type Attempt, type Reason, type Step, type Task, edit, estimate, read, run, stop } from "./score.js"
 import { architectureRows } from "./suite-architecture.js"
 import { logoRows } from "./suite-logos.js"
 import { templateRows } from "./suite-templates.js"
@@ -448,7 +448,7 @@ export const suite: readonly SuiteRow[] = [
     {
       landed: (end) => {
         const caption = [...end.nodes.values()].find((node) => textOf(end, node.id) === "Source: plan")
-        const title = doom.propOf(end.nodes.get(named.title as never), "box")
+        const title = doom.solveLayout(end, slides.opening as never, estimate).get(named.title as never)
         const box = caption === undefined ? undefined : doom.propOf(caption, "box")
         return title !== undefined && box?.y === title.y + title.h + 24
       },
