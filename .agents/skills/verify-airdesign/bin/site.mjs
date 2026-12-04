@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from "node:fs"
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
@@ -34,18 +34,29 @@ export function siteCache(key, root = path.join(os.homedir(), "tmp", "verify-air
   return path.join(root, `site-${key}`)
 }
 
-export function builtSite(repo) {
-  const cached = siteCache(siteKey(repo))
-  if (existsSync(path.join(cached, "index.html"))) return { dist: cached, built: false }
-  const partial = `${cached}.partial-${String(process.pid)}`
-  rmSync(partial, { recursive: true, force: true })
-  mkdirSync(path.dirname(cached), { recursive: true })
-  execFileSync("pnpm", ["exec", "astro", "build", "--mode", "test", "--outDir", partial], {
+function astroBuild(repo, outDir) {
+  execFileSync("pnpm", ["exec", "astro", "build", "--mode", "test", "--outDir", outDir], {
     cwd: path.join(repo, "apps/site"),
     stdio: ["ignore", "pipe", "pipe"],
     maxBuffer: 1 << 28,
     env: { ...process.env, PUBLIC_APP_ORIGIN: appPlaceholder },
   })
+}
+
+export function builtSite(repo, root, build = astroBuild) {
+  const cached = siteCache(siteKey(repo), root)
+  if (existsSync(path.join(cached, "index.html"))) return { dist: cached, built: false }
+  const partial = `${cached}.partial-${String(process.pid)}`
+  const outDir = path.join(repo, "apps/site/dist", `verify-${String(process.pid)}`)
+  rmSync(partial, { recursive: true, force: true })
+  rmSync(outDir, { recursive: true, force: true })
+  mkdirSync(path.dirname(cached), { recursive: true })
+  try {
+    build(repo, outDir)
+    cpSync(outDir, partial, { recursive: true })
+  } finally {
+    rmSync(outDir, { recursive: true, force: true })
+  }
   rmSync(cached, { recursive: true, force: true })
   renameSync(partial, cached)
   return { dist: cached, built: true }
