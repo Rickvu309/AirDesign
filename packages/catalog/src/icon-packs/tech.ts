@@ -10,7 +10,6 @@ export const tech: readonly PackIcon[] = [
   { name: "tech/elasticsearch", label: "Elasticsearch", words: ["search", "elastic", "logs"] },
   { name: "tech/influxdb", label: "InfluxDB", words: ["time series", "metrics database"] },
   { name: "tech/memcached", label: "Memcached", words: ["cache", "in memory"] },
-  { name: "tech/sqlite", label: "SQLite", words: ["embedded database", "sql", "database"] },
   { name: "tech/kafka", label: "Apache Kafka", words: ["stream", "streaming", "event log", "topic", "broker"] },
   { name: "tech/rabbitmq", label: "RabbitMQ", words: ["queue", "message broker", "amqp"] },
   { name: "tech/nats", label: "NATS", words: ["messaging", "pub sub"] },
