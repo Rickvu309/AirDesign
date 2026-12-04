@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { editorCopy } from "@/copy/editor-copy"
-import { undoCopy } from "@/copy/undo-copy"
 import { EditorIcon, type EditorIconName } from "@/components/ui/editor-icons"
 import { PanelSwitch } from "@/editor/panel-switch"
 import { ShapeTool, type ShapesShown } from "@/editor/shape-tool"
 import { cn } from "@/lib/class-names"
 import { ActionsPanel, type ActionRun } from "./actions-popover"
+import { HistoryButtons } from "./history-buttons"
 import { toolForShape } from "./shape-tool-picks"
 import type { Tool } from "./use-canvas-pointer"
 
@@ -47,27 +47,6 @@ const moves = [
   { tool: "move", icon: "cursor", label: editorCopy.toolMove, key: editorCopy.toolMoveKey },
   { tool: "hand", icon: "hand", label: editorCopy.toolHand, key: editorCopy.toolHandKey },
 ] as const satisfies readonly { tool: string; icon: EditorIconName; label: string; key: string }[]
-
-function HistoryButtons({ onHistory }: { readonly onHistory: (kind: "undo" | "redo") => void }) {
-  return (
-    <>
-      <Divider />
-      {(["undo", "redo"] as const).map((kind) => (
-        <Button
-          key={kind}
-          variant="ghost"
-          size="icon"
-          aria-label={undoCopy[kind]}
-          className={toolButton}
-          onPointerDown={(event) => event.preventDefault()}
-          onClick={() => onHistory(kind)}
-        >
-          <EditorIcon name={kind} />
-        </Button>
-      ))}
-    </>
-  )
-}
 
 export const EditorToolbar = memo(function EditorToolbar(props: {
   readonly deck: string
@@ -205,7 +184,12 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
           />
         </PopoverContent>
       </Popover>
-      {props.onHistory === undefined ? null : <HistoryButtons onHistory={props.onHistory} />}
+      {props.onHistory === undefined ? null : (
+        <>
+          <Divider />
+          <HistoryButtons onHistory={props.onHistory} className={toolButton} />
+        </>
+      )}
       <Divider />
       <PanelSwitch active={props.panel} onPick={props.onPanel} />
     </div>
