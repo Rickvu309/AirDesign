@@ -27,6 +27,14 @@ try {
     ["tests/picked.test.ts"],
   )
   assert.equal(report.numPassedTests, 1)
+  const jsonOutput = path.join(root, "prove-unit.json")
+  await runSelectedUnitTests(["tests/picked.test.ts"], 2, { jsonOutput })
+  const jsonReport = JSON.parse(fs.readFileSync(jsonOutput, "utf8"))
+  assert.equal(jsonReport.numPassedTests, 1)
+  assert.deepEqual(
+    jsonReport.testResults.map((test) => path.relative(root, test.name)),
+    ["tests/picked.test.ts"],
+  )
   await assert.rejects(runSelectedUnitTests(["tests/missing.test.ts"], 2), /cannot find.*tests\/missing\.test\.ts/)
 } finally {
   process.chdir(from)

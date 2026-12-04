@@ -166,8 +166,8 @@ const stopGate = (token) => {
   stopEveryGroup()
 }
 
-const node = async (args) => {
-  const child = spawnGroup("plan", process.execPath, args, { cwd: root, stdio: ["ignore", "pipe", "pipe"] })
+const node = async (args, cwd = root) => {
+  const child = spawnGroup("plan", process.execPath, args, { cwd, stdio: ["ignore", "pipe", "pipe"] })
   let stdout = ""
   let stderr = ""
   child.stdout.setEncoding("utf8").on("data", (chunk) => {
@@ -181,18 +181,44 @@ const node = async (args) => {
   return stdout
 }
 
-const relatedTests = async (base, folder, unitFolders) => {
+const relatedTests = async (base, folder, unitFolders, cwd = root) => {
   const listed = path.join(folder, "related.json")
-  await node([
-    "node_modules/vitest/vitest.mjs",
-    "list",
-    "--filesOnly",
-    `--json=${listed}`,
-    "--changed",
-    base,
-    ...unitFolders,
-  ])
-  return [...new Set(JSON.parse(fs.readFileSync(listed, "utf8")).map((entry) => path.relative(root, entry.file)))]
+  await node(
+    ["node_modules/vitest/vitest.mjs", "list", "--filesOnly", `--json=${listed}`, "--changed", base, ...unitFolders],
+    cwd,
+  )
+  return [...new Set(JSON.parse(fs.readFileSync(listed, "utf8")).map((entry) => path.relative(cwd, entry.file)))]
+}
+
+export const selectLocalUnitTests = async ({
+  folderRoot = root,
+  base,
+  changed,
+  tempDir,
+  graph = readChangeGraph(folderRoot),
+}) => {
+  const map = changeMap(changed, graph)
+  const inventory = unitTestFiles(folderRoot)
+  const blockScope = map.everything ? undefined : blockScopeFor(folderRoot, changed)
+  const candidates =
+    blockScope === undefined
+      ? map.unitTests
+      : testsNamingBlocks(folderRoot, unitTestsIn(map.unitTests, inventory), blockScope)
+  const related =
+    candidates === "all" || candidates.length === 0 ? [] : await relatedTests(base, tempDir, candidates, folderRoot)
+  const workspace = await loadWorkspace(folderRoot)
+  const distances = affectedDistances(workspace, changed)
+  const { files, reach } = testsFor({
+    map,
+    related,
+    inventory,
+    changed,
+    blockScope,
+    firstTimings: changed.includes(unitSecondsFile) ? firstUnitTimings(folderRoot, base) : {},
+    seconds: related.length > 0 || map.readers.length > 0 ? estimatedSeconds(folderRoot) : {},
+    distance: (file) => distances.get(unitOf(workspace, file) ?? "") ?? Number.POSITIVE_INFINITY,
+  })
+  return { map, blockScope, related, files, reach }
 }
 
 export function refuseUndefinedFolder(folder) {
@@ -247,27 +273,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const reads = path.join(ownTemp, "reads.json")
         fs.writeFileSync(reads, JSON.stringify(graph.reads))
         const plan = JSON.parse(await node([prove, "prove", "--plan", "--base", against, "--reads", reads]))
-        const map = changeMap(plan.changed, graph)
-        const inventory = unitTestFiles(root)
-        const blockScope = map.everything ? undefined : blockScopeFor(root, plan.changed)
-        const candidates =
-          blockScope === undefined
-            ? map.unitTests
-            : testsNamingBlocks(root, unitTestsIn(map.unitTests, inventory), blockScope)
-        const related =
-          candidates === "all" || candidates.length === 0 ? [] : await relatedTests(base, ownTemp, candidates)
-        const workspace = await loadWorkspace(root)
-        const distances = affectedDistances(workspace, plan.changed)
-        const { files: tests, reach } = testsFor({
+        const {
           map,
-          related,
-          inventory,
-          changed: plan.changed,
           blockScope,
-          firstTimings: plan.changed.includes(unitSecondsFile) ? firstUnitTimings(root, base) : {},
-          seconds: related.length > 0 || map.readers.length > 0 ? estimatedSeconds(root) : {},
-          distance: (file) => distances.get(unitOf(workspace, file) ?? "") ?? Number.POSITIVE_INFINITY,
-        })
+          related,
+          files: tests,
+          reach,
+        } = await selectLocalUnitTests({ folderRoot: root, base, changed: plan.changed, tempDir: ownTemp, graph })
         left = ciAlsoRuns(map, tests.length, reach)
         const tooling = map.parts.scripts ? (plan.steps.find((step) => step.kind === "script-tests")?.files ?? []) : []
         const packages = packagesFor(plan.changed)

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { proofPlan } from "./prove-plan.mjs"
-import { lookResult, readFacts } from "./prove.mjs"
+import { budgetedUnitStep, lookResult, readFacts } from "./prove.mjs"
 
 const rules = [
   { name: "check", script: ["check"], paths: [""] },
@@ -233,5 +233,44 @@ describe("lookResult", () => {
       passed: true,
       result: "PASSED 180 states, findings 12, sheet /run/sheet/sheet-00.png",
     })
+  })
+})
+
+describe("budgetedUnitStep", () => {
+  it("keeps full-reach changes (package.json or json edits) in the small lane and runs only budgeted files", async () => {
+    const ran = []
+    const step = budgetedUnitStep({
+      picked: { files: ["packages/doom/src/media-bytes.test.ts"], reach: 359 },
+      budgetSeconds: 15,
+      json: "/tmp/unit.json",
+      runSelected: async (files, json) => {
+        ran.push({ files, json })
+        return { passed: true, result: "PASSED 12 tests" }
+      },
+    })
+    expect(step.lane).toBe("small")
+    expect(step.what).toContain("1 of 359")
+    expect(step.what).toContain("358 deferred to ci")
+    expect(await step.go()).toEqual({ passed: true, result: "PASSED 12 tests" })
+    expect(ran).toEqual([{ files: ["packages/doom/src/media-bytes.test.ts"], json: "/tmp/unit.json" }])
+  })
+
+  it("defers every unit file to ci in the small lane when none fit the local budget", async () => {
+    const ran = []
+    const step = budgetedUnitStep({
+      picked: { files: [], reach: 359 },
+      budgetSeconds: 15,
+      json: "/tmp/unit.json",
+      runSelected: async (files) => {
+        ran.push(files)
+        return { passed: true, result: "should not run" }
+      },
+    })
+    expect(step.lane).toBe("small")
+    expect(await step.go()).toEqual({
+      passed: true,
+      result: "PASSED 0 local tests; ci runs all 359 reached unit files",
+    })
+    expect(ran).toEqual([])
   })
 })

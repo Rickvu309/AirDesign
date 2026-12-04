@@ -10,7 +10,6 @@ import { changedFiles, failedTests, rerunCommand, suiteRules } from "./suites.mj
 
 const cli = fileURLToPath(new URL("./verify-airdesign.mjs", import.meta.url))
 const vitest = "node_modules/vitest/vitest.mjs"
-const smallUnitLimit = 40
 const kinds = ["unit-tests", "script-tests", "model-check", "browser-tests", "look", "bench"]
 const optIn = { bench: "bench suggested: pnpm prove --bench" }
 
@@ -102,6 +101,29 @@ export const lookResult = ({ status, output }, sheet, log) => {
   return { passed, result: `${states}, findings ${String(answer.count)}, sheet ${answer.summary ?? sheet}` }
 }
 
+export const budgetedUnitStep = ({ picked, budgetSeconds, json, runSelected }) => {
+  const deferred = Math.max(0, picked.reach - picked.files.length)
+  const what = `gate budget (${String(budgetSeconds)} s): ${String(picked.files.length)} of ${String(picked.reach)} reached unit files${deferred > 0 ? ` (${String(deferred)} deferred to ci)` : ""}`
+  if (picked.files.length === 0) {
+    return {
+      lane: "small",
+      what,
+      go: async () => ({
+        passed: true,
+        result:
+          picked.reach === 0
+            ? "no test file reaches them"
+            : `PASSED 0 local tests; ci runs all ${String(picked.reach)} reached unit files`,
+      }),
+    }
+  }
+  return {
+    lane: "small",
+    what,
+    go: async () => runSelected(picked.files, json),
+  }
+}
+
 export const proveCommand = async (args, { repo, evidenceRoot }) => {
   const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
   const reads = flag("--reads") && JSON.parse(readFileSync(flag("--reads"), "utf8"))
@@ -137,28 +159,29 @@ export const proveCommand = async (args, { repo, evidenceRoot }) => {
   }
 
   const steps = {
-    "unit-tests": async (step, log) => {
-      if (step.tests === "all") {
-        const json = path.join(out, "unit.json")
-        return {
-          lane: "full",
-          what: "every unit test",
-          go: async () => vitestResult(await exec(repo, tests("full", [], json), specEnv, log), json),
-        }
-      }
-      const listed = path.join(out, "unit-list.json")
-      await exec(repo, ["node", [vitest, "list", "--filesOnly", `--json=${listed}`, "--changed", plan.base]], {}, log)
-      const files = (readJson(listed) ?? []).map((entry) => path.relative(repo, entry.file))
-      const lane = files.length <= smallUnitLimit ? "small" : "full"
-      const what = `vitest related: ${String(step.files.length)} changed sources -> ${String(files.length)} test files`
-      if (files.length === 0)
-        return { lane, what, go: async () => ({ passed: true, result: "no test file reaches them" }) }
-      const json = path.join(out, "unit.json")
-      return {
-        lane,
-        what,
-        go: async () => vitestResult(await exec(repo, tests(lane, files, json), specEnv, log), json),
-      }
+    "unit-tests": async (_step, log) => {
+      const { selectLocalUnitTests, unitSecondsBudget } = await fromRepo(repo, "scripts/gate.mjs")
+      const picked = await selectLocalUnitTests({
+        folderRoot: repo,
+        base: plan.base,
+        changed: plan.changed,
+        tempDir: out,
+      })
+      return budgetedUnitStep({
+        picked,
+        budgetSeconds: unitSecondsBudget,
+        json: path.join(out, "unit.json"),
+        runSelected: async (files, json) =>
+          vitestResult(
+            await exec(
+              repo,
+              run("small", "node", ["scripts/selected-unit-tests.mjs", "2", `--json=${json}`, ...files]),
+              specEnv,
+              log,
+            ),
+            json,
+          ),
+      })
     },
     "script-tests": async (step, log) => ({
       lane: "small",
