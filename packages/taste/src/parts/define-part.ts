@@ -49,8 +49,8 @@ type Simple<S extends PartSchema, Settings> = Details<S, Settings> & {
 
 type Compound<S extends PartSchema, Settings> = Details<S, Settings> & {
   readonly tier: "compound"
-  readonly holds?: never
-  readonly build: (props: Values<S>, settings: Settings, kit: Kit) => LayoutFrame | PartNode
+  readonly holds?: true
+  readonly build: (props: Values<S>, settings: Settings, kit: Kit, content: readonly Child[]) => LayoutFrame | PartNode
 }
 
 export function definePart<const S extends PartSchema, const Settings>(
@@ -62,7 +62,7 @@ export function definePart<const S extends PartSchema, const Settings>(
       const props = readProps(definition.name, definition.props, raw)
       if (definition.tier === "simple")
         return definition.build(props, definition.settings, content, { number: kit.number })
-      const tree = definition.build(props, definition.settings, kit)
+      const tree = definition.build(props, definition.settings, kit, content)
       checkLayout(tree)
       return tree
     },

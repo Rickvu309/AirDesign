@@ -1,7 +1,6 @@
 import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, filled, keysOf, reference, series, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
-import type { Kit } from "../parts/define-part.js"
+import { drawBlock, type LayoutFrame, type Place } from "../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
@@ -9,7 +8,30 @@ const rules = counts({ denominator: 100, columns: 10 })
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const advice = "Use a whole count on a stated denominator, or use a bar or value label."
 
-function arrayOf(kit: Kit, key: string, count: number, total: number, shape: "circle" | "square"): LayoutFrame {
+type Shape = "circle" | "square"
+
+function pictogramUnit(name: string, shape: Shape, filled: boolean, cell?: Place["cell"]) {
+  const size = "{part.pictogram-unit.size}"
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+      sizing: { w: "fixed", h: "fixed" },
+      geometry: shape === "circle" ? { kind: "ellipse" } : { kind: "rect" },
+      fills: filled ? [{ kind: "solid", color: { var: "accent1" } }] : [],
+      ...(filled
+        ? {}
+        : {
+            strokes: [{ kind: "solid", color: { var: "text2" } }],
+            stroke: { weight: "{part.pictogram-unit.edge}", align: "inside", dash: "solid" },
+          }),
+      ...(cell === undefined ? {} : { cell }),
+    },
+  })
+}
+
+function arrayOf(key: string, count: number, total: number, shape: Shape): LayoutFrame {
   const columns = Math.min(total, rules.columns)
   return {
     type: "frame",
@@ -25,15 +47,10 @@ function arrayOf(kit: Kit, key: string, count: number, total: number, shape: "ci
       },
     },
     children: Array.from({ length: total }, (_, at) =>
-      kit.part(
-        "pictogram-unit",
-        {
-          name: `Unit: ${at < count ? "Affected" : "Remaining"} ${String(at + 1)}`,
-          shape,
-          emphasis: at < count ? "emphasised" : "muted",
-        },
-        { cell: { row: Math.floor(at / columns), col: at % columns } },
-      ),
+      pictogramUnit(`Unit: ${at < count ? "Affected" : "Remaining"} ${String(at + 1)}`, shape, at < count, {
+        row: Math.floor(at / columns),
+        col: at % columns,
+      }),
     ),
   }
 }
@@ -74,9 +91,23 @@ export const pictogram = defineBlock({
     const paired = groups.length === 2
     const keys = keysOf(groups.map(([name]) => name))
     const entries = [
-      { part: "pictogram-unit" as const, words: affected, label: "Affected", props: { shape, emphasis: "emphasised" } },
-      { part: "pictogram-unit" as const, words: remaining, label: "Remaining", props: { shape, emphasis: "muted" } },
+      { part: "swatch" as const, words: affected, label: "Affected" },
+      { part: "swatch" as const, words: remaining, label: "Remaining" },
     ]
+    const legendKey = () => {
+      const keys = keysOf(entries.map(({ words }) => words))
+      return kit.part(
+        "legend",
+        {
+          entries: entries.map((entry, at) => ({ ...entry, labelKey: `Series label: ${keys[at]!}` })),
+          spacing: "series",
+        },
+        {
+          sizing: { w: "fill", h: "hug" },
+          children: keys.map((key, at) => pictogramUnit(`Swatch: ${key}`, shape, at === 0)),
+        },
+      )
+    }
     const labelW = kit.number("{sizing.pictogram.caption}")
     const labelH = kit.number("{sizing.pictogram.minimum.h}")
     const anchors = groups.map(([, [count]]): LegendAnchor[] =>
@@ -99,7 +130,9 @@ export const pictogram = defineBlock({
             },
           ],
     )
-    const names = anchors.map((group) => (group.length === 0 ? undefined : kit.legendNames(entries, [group])))
+    const names = anchors.map((group) =>
+      group.length === 0 ? undefined : kit.legendNames(entries, [group], "square", legendKey),
+    )
     const chartKey = names.find((each) => each?.key !== undefined)?.key
     const panels = groups.map(([name, values], at): LayoutFrame => {
       const [count] = values
@@ -167,7 +200,7 @@ export const pictogram = defineBlock({
             align: paired ? "top-left" : "center-left",
           },
         },
-        children: count === null ? [caption] : [arrayOf(kit, key, count, denominator, shape), caption],
+        children: count === null ? [caption] : [arrayOf(key, count, denominator, shape), caption],
       }
     })
     const markUnit = `Each mark represents one of the ${String(denominator)} ${unit}`

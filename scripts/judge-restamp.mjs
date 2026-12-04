@@ -82,10 +82,11 @@ export function restamped({ verdict, filed, then, now, peers = [], asked }) {
   if (asked?.(then.rules) === now.checklist)
     return { verdict: { ...verdict, definition: now.definition, checklist: now.checklist }, ...carry }
   const before = new Map(then.rules.map((rule) => [rule.id, rule]))
-  if (
-    now.rules.length >= before.size ||
-    now.rules.some(({ card, id, rule }) => before.get(id)?.card !== card || before.get(id)?.rule !== rule)
-  )
+  const sameQuestion = ({ card, id, rule }) => {
+    const prior = before.get(id)
+    return prior?.rule === rule && (prior.card === card || card === now.block)
+  }
+  if (now.rules.length >= before.size || now.rules.some((rule) => !sameQuestion(rule)))
     return { stale: "today's checklist is not a strict subset of the judged checklist" }
   if (new Set(peers.map(({ judge }) => judge.vendor)).size < 2)
     return { stale: "the judged checklist and drawing lack verdicts from two vendors" }

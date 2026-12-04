@@ -1,5 +1,12 @@
 {
   "base": {
+    "part.pictogram-unit.size": "{space.300}",
+    "part.pictogram-unit.edge": "{stroke.thin}",
+    "part.ribbon.opacity.default": "{opacity.650}",
+    "part.ribbon.opacity.emphasised": "{opacity.900}",
+    "part.ribbon.opacity.muted": "{opacity.400}",
+    "part.spoke-axis.weight": "{stroke.thin}",
+    "part.spoke-axis.gap": "{gap.related}",
     "layout.region.boxPlot.edgeMedianReach": 0.36,
     "layout.region.boxPlot.outlierReach": 0.4,
     "layout.region.bubble.largestShare": 0.36,

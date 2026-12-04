@@ -1,6 +1,0 @@
-{
-  "part.difference-arrow.gap": "{space.100}",
-  "part.difference-arrow.weight.default": "{stroke.regular}",
-  "part.difference-arrow.weight.emphasised": "{stroke.heavy}",
-  "part.difference-arrow.weight.muted": "{stroke.thin}"
-}

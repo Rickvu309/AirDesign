@@ -10,7 +10,7 @@ import type { Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
 import { sampleOf } from "./testing/samples.js"
-import { baseVariables } from "./variables.js"
+import { baseVariables, blockVariablesByNeed } from "./variables.js"
 
 const wide = formats[0]!.size
 const standard = formats[1]!.size
@@ -259,7 +259,6 @@ describe("part settings", () => {
     "leader-line": [{ backing: "photo", end: "arrow" }],
     "flow-arrow": [{ from: "Start", to: "End", ends: "clear" }],
     node: [{ treatment: "panel", emphasis: "emphasised" }],
-    takeaway: [{ marker: "bullet", support: "Pilot stores beat their sales forecast" }],
     "titled-box": [{ treatment: "panel", emphasis: "emphasised" }],
     legend: [
       { treatment: "allocations", marker: "numbered", allocations: [{ label: "Pilot", amount: "USD 500" }] },
@@ -274,7 +273,7 @@ describe("part settings", () => {
   }
   const named = parts.map((part) => {
     const { name, props } = part
-    const sample = name === "scale-bar" ? { pixelSize: 0.08 } : "text" in props ? { text: "Sample words" } : {}
+    const sample = "text" in props ? { text: "Sample words" } : {}
     const cases =
       name === "flow-arrow"
         ? [{}, ...choices(props), ...choices(props).map((choice) => ({ from: "Start", to: "End", ...choice }))]
@@ -331,11 +330,10 @@ describe("part settings", () => {
     for (const { part, settings } of named) {
       expect(settings.toSorted(), part).toEqual(drawn.filter((key) => ownedBy(key, part)).toSorted())
     }
-    expect(
-      Object.keys(baseVariables)
-        .filter((name) => name.startsWith("part."))
-        .sort(),
-    ).toEqual(drawn.toSorted())
+    const folded = new Set(Object.values(blockVariablesByNeed).flatMap(({ base }) => Object.keys(base)))
+    expect(Object.values(partVariablesByName).flatMap(Object.keys).sort()).toEqual(
+      drawn.filter((name) => !folded.has(name)).toSorted(),
+    )
     for (const { id, theme } of styles)
       for (const { name: format, size } of formats) {
         const variables = variablesOf(theme, size)

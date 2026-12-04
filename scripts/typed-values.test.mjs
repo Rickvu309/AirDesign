@@ -196,6 +196,15 @@ function scanDefinitions(files) {
   }
 }
 
+it("allows normalized outlines inside a block's drawing", (what) => {
+  const found = scanDefinitions({
+    "blocks/probe.ts": `import { drawBlock } from "../block-tree.js"
+const glyph = drawBlock({ props: { geometry: { kind: "path", d: "M0 0 L0.23 1" } } })
+const outside = drawBlock({ props: { geometry: { kind: "path", d: "M0 0 L23 100" } } })`,
+  })
+  same(what, found, ["M0 0 L23 100"])
+})
+
 for (const [field, expression] of [
   ["w", 'Number("24")'],
   ["w", 'parseFloat("24px")'],

@@ -1,6 +1,8 @@
 import { choice, filled, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
+const flat = { t: 0, r: 0, b: 0, l: 0 }
+
 export const pictureWithCaption = defineBlock({
   name: "picture-with-caption",
   need: "show",
@@ -18,21 +20,39 @@ export const pictureWithCaption = defineBlock({
     shape: choice(["rectangle", "rounded"], "rectangle"),
   },
   variants: [],
-  build: ({ title, picture, caption, shape }, kit) =>
-    kit.part(
-      "picture-with-caption",
-      { name: "Evidence", title, picture, caption, shape },
-      {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.picture.w}",
-          h: "{layout.region.picture.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
-        sizing: { w: "fixed", h: "fixed" },
+  build: ({ title, picture, caption, shape }, kit) => ({
+    type: "frame",
+    name: "Evidence",
+    props: {
+      sizing: { w: "fixed", h: "fixed" },
+      layout: { mode: "column", gap: "{part.picture-with-caption.gap}", padding: flat, align: "top-left" },
+      box: {
+        x: 0,
+        y: 0,
+        w: "{layout.region.picture.w}",
+        h: "{layout.region.picture.h}",
+        rotation: 0,
+        flipH: false,
+        flipV: false,
       },
-    ),
+    },
+    children: [
+      ...(title.trim() === "" ? [] : [kit.part("header", { name: "Evidence title", text: title })]),
+      kit.part("picture-mask", { name: "Evidence picture", picture, shape }),
+      {
+        type: "frame",
+        name: "Evidence caption room",
+        props: {
+          sizing: { w: "fill", h: "hug" },
+          layout: {
+            mode: "row",
+            gap: 0,
+            padding: { ...flat, r: "{part.picture-with-caption.room}" },
+            align: "top-left",
+          },
+        },
+        children: [kit.part("caption", { name: "Evidence caption", text: caption })],
+      },
+    ],
+  }),
 })

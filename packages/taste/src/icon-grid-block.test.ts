@@ -78,7 +78,11 @@ describe("the icon grid", () => {
 
   it("draws each icon above its label when every item has one, and leads with the bold label when none has", () => {
     const pictured = drawn({ items: features(4) }).layers
-    expect(pictured.get("Item: Feature 1 icon")!.y).toBeLessThan(pictured.get("Item: Feature 1 label")!.y)
+    const badge = pictured.get("Item: Feature 1 icon")!
+    const glyph = pictured.get("Item: Feature 1 icon glyph")!
+    expect(badge.y).toBeLessThan(pictured.get("Item: Feature 1 label")!.y)
+    expect(glyph.w).toBeCloseTo(badge.w / 2)
+    expect(glyph.x + glyph.w / 2).toBeCloseTo(badge.x + badge.w / 2)
     const plain = drawn({ items: features(4, false) }).layers
     expect([...plain.keys()].filter((name) => name.endsWith(" icon"))).toEqual([])
     expect(plain.get("Item: Feature 1 label")!.y).toBe(plain.get("Items")!.y)

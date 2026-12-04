@@ -95,6 +95,24 @@
         "section": "Keyboard Shortcuts section, keys right-aligned beside each action. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
+    },
+    {
+      "id": "keycap-contrast",
+      "rule": "Does the key name meet WCAG AA against the keycap fill, at least 4.5:1?",
+      "source": {
+        "id": "WCAG-TEXT",
+        "section": "Understanding SC 1.4.3 Contrast (Minimum)"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "keycap-square",
+      "rule": "Is a keycap for a single character at least as wide as it is tall?",
+      "source": {
+        "id": "SHADCN-KBD",
+        "section": "Kbd: h-5 with min-w-5. Observed in 4 of 5 references."
+      },
+      "basis": "references"
     }
   ],
   "range": [
@@ -148,7 +166,7 @@
       "min": 1.66,
       "max": 2.92,
       "unit": "name sizes",
-      "basis": "Measured, no published source. Observed min–max in the keycap part's references: shadcn/ui 1.67 and Primer 1.67, Radix 1.75, Mantine 2.38, Financial Edge 2.92."
+      "basis": "Measured, no published source. Observed min–max in keycap reference implementations: shadcn/ui 1.67 and Primer 1.67, Radix 1.75, Mantine 2.38, Financial Edge 2.92."
     },
     {
       "id": "shortcuts-keycap-narrowest",

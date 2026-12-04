@@ -1,10 +1,11 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import { flowTones } from "./ribbon.js"
 import { definePart } from "./define-part.js"
 import { aligns, textAfter, textLayer } from "./text-layer.js"
 import { cardLayer } from "./card.js"
 import { panelLayer } from "./panel.js"
 import { nodeDetailText } from "./value-label.js"
+
+export const flowTones = ["accent1", "accent2", "accent3", "accent4", "accent5", "accent6"] as const
 
 export const tones = ["quiet", "light"] as const
 export const kinds = ["step", "decision", "start", "end"] as const

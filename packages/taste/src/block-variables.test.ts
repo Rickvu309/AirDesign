@@ -53,6 +53,7 @@ describe("block variables", () => {
     const misplaced = Object.entries(blockVariablesByNeed).flatMap(([need, layers]) => {
       const names = new Set(Object.values(layers).flatMap((layer) => Object.keys(layer)))
       return [...names].flatMap((name) => {
+        if (name.startsWith("part.")) return []
         const owner = needOf(name)
         return owner === need ? [] : [`${need}.json: ${name} belongs in ${owner ?? "shared variables"}`]
       })

@@ -1,7 +1,19 @@
+import { beside } from "../parts/beside.js"
+import { textBeside } from "../parts/text-layer.js"
 import { measureWith, textFromMarkdown } from "@airdesign/doom"
 
-import { BlockPropertyError, keysOf, names, type Point, reference, series, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import {
+  BlockPropertyError,
+  filled,
+  keysOf,
+  names,
+  type Point,
+  reference,
+  series,
+  text,
+  counts,
+} from "../block-props.js"
+import { drawBlock, type LayoutFrame } from "../block-tree.js"
 import type { LegendAnchor, LegendGroups } from "../parts/legend.js"
 import { styles } from "../styles.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
@@ -18,6 +30,81 @@ const keyLine = [
   [1, middle],
 ] satisfies readonly Point[]
 type Side = "left" | "right" | "above" | "below"
+const criterionLine = filled("", "the criterion named at the end of the spoke")
+const anchor = { sizing: { w: "fixed", h: "fixed" } } as const
+const layerNamed = (name: string) => name as never
+const plotBox = {
+  sizing: { w: "fill", h: "fill" },
+  layout: { mode: "plot", x: unit, y: unit, padding: { t: 0, r: 0, b: 0, l: 0 } },
+} as const
+
+function spokeAxis({
+  name,
+  text,
+  x,
+  y,
+  labelX,
+  labelY,
+  side,
+}: {
+  name: string
+  text: string
+  x: number
+  y: number
+  labelX: number
+  labelY: number
+  side: Side
+}) {
+  if (!criterionLine.accepts(text))
+    throw new BlockPropertyError("text", `spoke-axis: text must be ${criterionLine.type}`)
+  const place = beside(side, "{part.spoke-axis.gap}")
+  const label = textBeside(
+    { name: `${name} label`, text, emphasis: "default" },
+    { style: "caption" },
+    { ...place, hug: true },
+  )
+  const start = `${name} centre`
+  const end = `${name} end`
+  return drawBlock({
+    type: "frame",
+    name,
+    props: plotBox,
+    children: [
+      {
+        type: "frame",
+        name: `${name} guide`,
+        props: plotBox,
+        children: [
+          { type: "frame", name: start, props: { ...anchor, plot: { x: middle, y: middle } } },
+          { type: "frame", name: end, props: { ...anchor, plot: { x, y: 1 - y } } },
+          {
+            type: "shape",
+            name: `${name} line`,
+            props: {
+              geometry: {
+                kind: "line",
+                start: { node: layerNamed(start), site: "c" },
+                end: { node: layerNamed(end), site: "c" },
+                route: "straight",
+                arrows: ["none", "none"],
+              },
+              fills: [],
+              strokes: [{ kind: "solid", color: { var: "text2" } }],
+              stroke: { weight: "{part.spoke-axis.weight}", align: "center", dash: "solid" },
+            },
+          },
+        ],
+      },
+      {
+        type: "frame",
+        name: `${name} caption`,
+        props: plotBox,
+        children: [{ ...label, props: { ...label.props, plot: { ...place.plot, x: labelX, y: 1 - labelY } } }],
+      },
+    ],
+  })
+}
+
 type LabelBox = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type ProfileAnchor = LegendAnchor & { readonly box: LabelBox }
 type Segment = readonly [Point, Point]
@@ -290,9 +377,7 @@ export const radar = defineBlock({
         ...rings.map((ring, at) =>
           kit.part("gridline", { name: `Grid: ${String(at + 1)}`, points: close(ring) }, inside),
         ),
-        ...spokes.map(({ name, text, x, y, side, labelX, labelY }) =>
-          kit.part("spoke-axis", { name, text, x, y, side, labelX, labelY }),
-        ),
+        ...spokes.map(spokeAxis),
         ...tracks.map((track, at) =>
           kit.part(
             "line",

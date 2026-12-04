@@ -7,9 +7,11 @@ import ts from "typescript-api"
 import { describe, expect, it } from "vitest"
 
 import { checkLayout, type LayoutFrame } from "./block-tree.js"
+import { definitions as blocks } from "./blocks/block-list.js"
 import { definePart, type Kit } from "./parts/define-part.js"
 import { kitFor, parts } from "./parts/index.js"
 import { emphasis, text } from "./block-props.js"
+import { blockVariablesByNeed } from "./variables.js"
 
 const sourcesIn = (folder: string) => {
   const dir = fileURLToPath(new URL(folder, import.meta.url))
@@ -83,8 +85,13 @@ function literalText(node: PropertyKey): string | undefined {
 async function blockDrawingOffenders({ file, source }: Source) {
   const program = parseSource({ file, source })
   const reached: string[] = []
+  const local: { start: number; end: number }[] = []
   new Visitor({
-    ObjectExpression({ properties }) {
+    CallExpression({ callee, arguments: [node] }) {
+      if (callee.type === "Identifier" && callee.name === "drawBlock" && node !== undefined) local.push(node)
+    },
+    ObjectExpression({ properties, start, end }) {
+      if (local.some((drawn) => drawn.start <= start && drawn.end >= end)) return
       for (const property of properties) {
         if (property.type !== "Property") continue
         const { key, value, computed } = property
@@ -95,9 +102,16 @@ async function blockDrawingOffenders({ file, source }: Source) {
     },
   }).visit(program)
   return reached.concat(
-    await importedOffenders(program, file, (target, name, value) =>
-      target === "block-tree.js" ? name !== "checkLayout" : drawingCode(value),
-    ),
+    await importedOffenders(program, file, (target, name, value) => {
+      if (target === "block-tree.js") return name !== "checkLayout" && name !== "drawBlock"
+      if (
+        local.length > 0 &&
+        ((target === "parts/text-layer.js" && ["textLayer", "textBeside"].includes(name)) ||
+          (target === "parts/beside.js" && name === "beside"))
+      )
+        return false
+      return drawingCode(value)
+    }),
   )
 }
 
@@ -138,6 +152,12 @@ function blockSettingsOffenders(sources: readonly Source[]) {
   )
   const readers = [...files.values()].flatMap((file) => {
     const missing = new Set(settingsOwners(file))
+    const block = blocks.find(({ name }) => name === file.fileName.split("/").at(-1)?.replace(/\.ts$/, ""))
+    if (block !== undefined)
+      for (const name of Object.keys(blockVariablesByNeed[block.need].base)) {
+        const [group, owner] = name.split(".")
+        if (group === "part" && owner !== undefined) missing.delete(owner)
+      }
     if (missing.size === 0) return []
     function visit(node: ts.Node) {
       if (missing.size === 0) return
@@ -272,7 +292,7 @@ function axisOffenders({ file, source }: Source): string[] {
   return found.map((offender) => `${file}: ${offender}`)
 }
 
-describe("only parts draw layers", () => {
+describe("layers come from parts or explicit block drawings", () => {
   it("keeps variable data imports out of blocks and parts", () => {
     const folder = fileURLToPath(new URL("../files/variables/", import.meta.url))
     const offenders = [...sourcesIn("blocks"), ...sourcesIn("parts")].flatMap(({ file, source }) => {
@@ -287,7 +307,7 @@ describe("only parts draw layers", () => {
   })
 
   it.each(sourcesIn("blocks").filter(({ file }) => file !== "blocks/index.ts"))(
-    "keeps drawing code out of $file",
+    "keeps drawing inside its boundary in $file",
     async ({ file, source }) => {
       expect(await blockDrawingOffenders({ file, source })).toEqual([])
     },

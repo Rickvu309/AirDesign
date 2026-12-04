@@ -1,5 +1,14 @@
 {
   "base": {
+    "part.agenda-item.gap": "{gap.group}",
+    "part.step-indicator.gap": "{space.200}",
+    "part.step-indicator.space": "{space.100}",
+    "part.step-indicator.dot": "{sizing.dot}",
+    "part.step-indicator.current": "{space.500}",
+    "part.step-indicator.number": "{space.400}",
+    "part.step-indicator.tick": "{space.200}",
+    "part.step-indicator.weight": "{stroke.thin}",
+    "part.step-indicator.radius": "{radius.full}",
     "layout.region.budgetTable.labelShare": 0.36,
     "layout.region.calendar.noteShare": 3,
     "layout.region.calendar.titleShare": 2,

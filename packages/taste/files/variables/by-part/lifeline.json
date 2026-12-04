@@ -1,9 +1,0 @@
-{
-  "part.lifeline.width": "{sizing.lane}",
-  "part.lifeline.length": "{space.2000}",
-  "part.lifeline.inset": "{space.150}",
-  "part.lifeline.radius": "{radius.card}",
-  "part.lifeline.weight": "{stroke.thin}",
-  "part.lifeline.alignedHead": 76,
-  "part.lifeline.alignedInset": "{space.050}"
-}

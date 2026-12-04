@@ -1,5 +1,6 @@
+import { textLayer } from "../parts/text-layer.js"
 import { BlockPropertyError, filled, items, counts } from "../block-props.js"
-import type { LayoutFrame, PartNode } from "../block-tree.js"
+import { drawBlock, type Child, type LayoutFrame, type PartNode } from "../block-tree.js"
 import { codeExcerpt, codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 
@@ -18,7 +19,27 @@ const sample = [
   "}",
 ].join("\n")
 
-function besideListing(snippet: PartNode, notes: ReadonlyMap<number, PartNode>, lines: readonly string[]): LayoutFrame {
+function footnote(number: number, text: string) {
+  const name = `Line ${String(number)} note`
+  const look = { style: "body2", size: "{part.footnote.size}", color: { var: "text2" } } as const
+  return drawBlock({
+    type: "frame",
+    name,
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "row", gap: "{part.footnote.gap}", padding: flat, align: "top-left" },
+    },
+    children: [
+      textLayer(
+        { name: `${name} number`, text: `[${String(number)}]`, emphasis: "default" },
+        { ...look, hug: true, figures: "tabular", bold: true },
+      ),
+      textLayer({ name: `${name} text`, text, emphasis: "default" }, { ...look, lastWordsTogether: true }),
+    ],
+  })
+}
+
+function besideListing(snippet: PartNode, notes: ReadonlyMap<number, Child>, lines: readonly string[]): LayoutFrame {
   return {
     type: "frame",
     name: "Annotated listing",
@@ -109,12 +130,7 @@ export const codeBlock = defineBlock({
 
     const beside = form === "beside" && annotations.length > 0
     const snippet = kit.part("code-snippet", { code, highlights: annotations.map(({ number }) => number) })
-    const notesByLine = new Map(
-      annotations.map(({ number, text }) => [
-        number,
-        kit.part("callout", { name: `Line ${String(number)} note`, treatment: "line-note", number, text }),
-      ]),
-    )
+    const notesByLine = new Map(annotations.map(({ number, text }) => [number, footnote(number, text)]))
 
     return {
       type: "frame",

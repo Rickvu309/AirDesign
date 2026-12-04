@@ -22,17 +22,6 @@ describe("planned connector and annotation parts", () => {
     })
   })
 
-  it("labels the span between two marks at both ends", () => {
-    expect(kit.part("difference-arrow", { from: "Actual", to: "Target", label: "8 pp" }).props).toMatchObject({
-      geometry: {
-        start: { node: "Actual" },
-        end: { node: "Target" },
-        arrows: ["triangle", "triangle"],
-      },
-      text: { chars: "8\u00a0pp" },
-    })
-  })
-
   it("labels growth along the forward direction of a period", () => {
     expect(kit.part("growth-arrow", { from: "2025", to: "2026", label: "+12%" }).props).toMatchObject({
       geometry: {

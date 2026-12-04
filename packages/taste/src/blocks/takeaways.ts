@@ -1,4 +1,6 @@
-import { BlockPropertyError, itemOrder, items, keysOf, text, counts as itemCounts } from "../block-props.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
+import { BlockPropertyError, filled, itemOrder, items, keysOf, text, counts as itemCounts } from "../block-props.js"
 import type { ListMarker, Property } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
@@ -10,6 +12,66 @@ const marker: Property<ListMarker | "plain"> = {
 }
 
 const wordsIn = (words: string) => words.split(/\s+/).filter((word) => word !== "").length
+
+const flat = { t: 0, r: 0, b: 0, l: 0 }
+const leadLine = filled("")
+
+function takeaway(
+  kit: Kit,
+  {
+    name,
+    lead,
+    support,
+    marker,
+    number,
+  }: { name: string; lead: string; support: string; marker: "number" | "bullet"; number: number },
+): LayoutFrame {
+  if (!leadLine.accepts(lead)) throw new BlockPropertyError("lead", `takeaway: lead must be ${leadLine.type}`)
+  const gap = "{part.takeaway.gap}"
+  const beside = "{part.takeaway.beside}"
+  const bulletInset = "{part.takeaway.bullet.inset}"
+
+  const badge = marker === "number" ? [kit.part("marker-number", { name: `${name} number`, number })] : []
+  const statement = kit.part("list-item", {
+    name: `${name} lead`,
+    text: lead,
+    size: "lead",
+    presentation: marker === "bullet" ? "list" : "plain",
+    lastWords: "together",
+  })
+  const note = support === "" ? [] : [kit.part("note", { name: `${name} support`, text: support, emphasis: "muted" })]
+  const supporting: readonly Child[] =
+    marker === "bullet" && note.length > 0
+      ? [
+          {
+            type: "frame",
+            name: `${name} support inset`,
+            props: {
+              sizing: { w: "fill", h: "hug" },
+              layout: { mode: "column", gap: 0, padding: { ...flat, l: bulletInset }, align: "top-left" },
+            },
+            children: note,
+          },
+        ]
+      : note
+  return {
+    type: "frame",
+    name,
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "row", gap: beside, padding: flat, align: "top-left" },
+    },
+    children: [
+      ...badge,
+      {
+        type: "frame",
+        name: `${name} words`,
+        props: { sizing: { w: "fill", h: "hug" }, layout: { mode: "column", gap, padding: flat, align: "top-left" } },
+        children: [statement, ...supporting],
+      },
+    ],
+  }
+}
 
 export const takeaways = defineBlock({
   name: "takeaways",
@@ -84,7 +146,7 @@ export const takeaways = defineBlock({
               sizing: { w: "fill", h: "hug" },
               layout: { mode: "column", gap: 0, padding: { t: "{space.300}", r: 0, b: 0, l: 0 }, align: "top-left" },
               children: [
-                kit.part("takeaway", {
+                takeaway(kit, {
                   name: `Point: ${keys[at]!}`,
                   lead,
                   support: support.trim(),

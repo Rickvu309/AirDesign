@@ -1,8 +1,75 @@
+import { drawBlock } from "../block-tree.js"
 import { address, BlockPropertyError, filled, picture, text } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const clipLength = /^(\d{1,2}:)?\d{1,2}:\d{2}$/
+
+function clipFrame(poster: string, clip: string) {
+  const side = "{part.video-placeholder.play.large}"
+  return drawBlock({
+    type: "frame",
+    name: "Frame",
+    props: {
+      box: {
+        x: 0,
+        y: 0,
+        w: "{layout.region.video.w}",
+        h: "{layout.region.video.h}",
+        rotation: 0,
+        flipH: false,
+        flipV: false,
+      },
+      sizing: { w: "fixed", h: "fixed" },
+      layout: {
+        mode: "plot",
+        x: { kind: "linear", min: 0, max: 1 },
+        y: { kind: "linear", min: 0, max: 1 },
+        padding: flat,
+      },
+      ...(clip === "" ? {} : { link: clip }),
+    },
+    children: [
+      {
+        type: "shape",
+        name: "Frame poster",
+        props: {
+          role: "picture",
+          geometry: { kind: "rect" },
+          plot: { x: [0, 1], y: [0, 1] },
+          fills: [
+            poster === ""
+              ? { kind: "solid", color: { var: "background2" } }
+              : { kind: "image", asset: poster, fit: "fill" },
+          ],
+        },
+      },
+      {
+        type: "frame",
+        name: "Frame play",
+        props: {
+          box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fixed", h: "fixed" },
+          plot: { x: 1 / 2, y: 1 / 2, align: "center-center" },
+          radius: "{part.video-placeholder.radius}",
+          fills: [{ kind: "solid", color: "{part.video-placeholder.disc.default}" }],
+          layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
+        },
+        children: [
+          {
+            type: "shape",
+            name: "Frame play glyph",
+            props: {
+              geometry: { kind: "path", d: "M0.385 0.3 L0.731 0.5 L0.385 0.7 Z" },
+              sizing: { w: "fill", h: "fill" },
+              fills: [{ kind: "solid", color: "{part.video-placeholder.glyph}" }],
+            },
+          },
+        ],
+      },
+    ],
+  })
+}
 
 export const video = defineBlock({
   name: "video",
@@ -47,22 +114,7 @@ export const video = defineBlock({
             layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
           },
           children: [
-            kit.part(
-              "video-placeholder",
-              { name: "Frame", poster, video: clip, size: "large" },
-              {
-                box: {
-                  x: 0,
-                  y: 0,
-                  w: "{layout.region.video.w}",
-                  h: "{layout.region.video.h}",
-                  rotation: 0,
-                  flipH: false,
-                  flipV: false,
-                },
-                sizing: { w: "fixed", h: "fixed" },
-              },
-            ),
+            clipFrame(poster, clip),
             kit.part("caption", {
               name: "Caption",
               text: time === "" ? caption : `${caption.trim()}\u00a0·\u00a0${time}`,

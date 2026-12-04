@@ -1,10 +1,45 @@
 import { BlockPropertyError, filled, items, keysOf, names, text, type Item, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { flowTones } from "../parts/ribbon.js"
-import type { Child } from "../block-tree.js"
+import { flowTones } from "../parts/node.js"
+import { drawBlock, type Child } from "../block-tree.js"
 import { chartFrame, countValue, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
+
+const middle = 1 / 2
+
+function ribbon(
+  {
+    name,
+    from,
+    to,
+    share,
+    tone,
+  }: { name: string; from: number; to: number; share: number; tone: (typeof flowTones)[number] },
+  x: readonly [number, number],
+) {
+  const fromBottom = from + share
+  const toBottom = to + share
+  if (fromBottom > 1) throw new BlockPropertyError("from", "ribbon: the source band must end within the part's height")
+  if (toBottom > 1) throw new BlockPropertyError("to", "ribbon: the destination band must end within the part's height")
+  const d = [
+    `M0 ${from}`,
+    `C${middle} ${from} ${middle} ${to} 1 ${to}`,
+    `L1 ${toBottom}`,
+    `C${middle} ${toBottom} ${middle} ${fromBottom} 0 ${fromBottom}`,
+    "Z",
+  ].join(" ")
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      geometry: { kind: "path", d },
+      sizing: { w: "fill", h: "fill" },
+      fills: [{ kind: "solid", color: { var: tone }, opacity: "{part.ribbon.opacity.emphasised}" }],
+      plot: { x, y: [0, 1] },
+    },
+  })
+}
 
 const rules = counts({ stages: 4, smallNodes: 4, nodes: 6, links: 16 })
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -176,17 +211,15 @@ export const sankey = defineBlock({
       received.set(to, after + drawn)
       const fromTop = source.y + before
       const toTop = target.y + after
-      return kit.part(
-        "ribbon",
+      return ribbon(
         {
           name: `Flow: ${source.key} to ${target.key}`,
           from: fromTop,
           to: toTop,
           share: drawn,
           tone: toneOf(from),
-          emphasis: "emphasised",
         },
-        { plot: { x: [source.x + bar, target.x], y: [0, 1] } },
+        [source.x + bar, target.x],
       )
     })
     const marks = nodes.flatMap(({ name }): readonly Child[] => {
