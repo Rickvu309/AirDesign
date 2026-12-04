@@ -10,3 +10,4 @@ dependencies:
 public:
   - chat-deck-view.tsx
   - deck-view.tsx
+  - mobile-deck-view.tsx
