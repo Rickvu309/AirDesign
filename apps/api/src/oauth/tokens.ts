@@ -101,7 +101,7 @@ async function refresh(host: TokenHost, request: Extract<TokenRequest, { grant: 
   const advanced = await advance(
     host.db,
     token.grantId,
-    { command: "rotate", generation: token.generation },
+    { command: "rotate", generation: token.generation, now: host.now },
     { issue: true, now: host.now },
   )
   return grantAnswer(advanced, secret)
@@ -123,7 +123,7 @@ export async function revokeToken(db: Sql, secret: string | undefined): Promise<
 
 const bearerSql = `
 select t.generation as used, t.kind, t.expires, g.id, g.principal, g.code, g.generation, g.revoked, g.rotates,
-  g.redirect_uri, c.name, c.redirect_uris
+  g.rotated, g.redirect_uri, c.name, c.redirect_uris
 from session.oauth_token t
 join session.oauth_grant g on g.id = t.grant_id
 left join session.oauth_client c on c.id = g.client_id
@@ -139,6 +139,7 @@ type BearerRow = {
   readonly generation: number
   readonly revoked: boolean
   readonly rotates: boolean
+  readonly rotated: number | null
   readonly redirect_uri: string
   readonly name: string | null
   readonly redirect_uris: string[] | null
@@ -154,8 +155,9 @@ export async function bearerPrincipal(db: Sql, secret: string, now: number): Pro
     generation: row.generation,
     revoked: row.revoked,
     rotates: row.rotates,
+    rotated: row.rotated,
   }
-  const result = oauth(grant, { command: "call", generation: row.used })
+  const result = oauth(grant, { command: "call", generation: row.used, now })
   if (!result.accepted) return { ok: false }
   return {
     ok: true,

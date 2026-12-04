@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto"
 import { oauthRoutes } from "@airdesign/catalog"
+import { rotationGrace } from "@airdesign/oauth"
 import type { Pool } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -168,6 +169,46 @@ function holdingTwoWrites(pool: Pool): Pool {
   })
 }
 
+describe("a rotating grant's grace window", () => {
+  const rotating = () => connected({ redirect_uris: [loopback], client_name: "Claude Code" }, loopback)
+
+  it("answers a retry whose first answer was lost, and the grant stays linked", async () => {
+    const { clientId, pair } = await rotating()
+    expect((await refresh(clientId, pair.refresh)).status).toBe(200)
+    clock += rotationGrace - 1
+    const retry = pairOf(await refresh(clientId, pair.refresh))
+    expect(retry.refresh).not.toBe(pair.refresh)
+    expect(await grantOf(clientId)).toMatchObject({ generation: 2, revoked: false })
+    expect(await works(retry.access)).toBe(true)
+    expect(await works(pairOf(await refresh(clientId, retry.refresh)).access)).toBe(true)
+    expect(await grantOf(clientId)).toMatchObject({ generation: 3, revoked: false })
+  })
+
+  it("answers two refreshes of one token at once, and the grant stays linked", async () => {
+    const { clientId, pair } = await rotating()
+    const side = await served(holdingTwoWrites)
+    const [left, right] = await Promise.all([
+      refresh(clientId, pair.refresh, side.base),
+      refresh(clientId, pair.refresh, side.base),
+    ])
+    expect([left.status, right.status]).toEqual([200, 200])
+    expect(await grantOf(clientId)).toMatchObject({ generation: 2, revoked: false })
+    for (const reply of [left, right]) expect(await works(pairOf(reply).access)).toBe(true)
+    expect((await refresh(clientId, pairOf(right).refresh)).status).toBe(200)
+    expect(await grantOf(clientId)).toMatchObject({ generation: 3, revoked: false })
+  })
+
+  it("keeps the previous access token working until the window ends", async () => {
+    const { clientId, pair } = await rotating()
+    const next = pairOf(await refresh(clientId, pair.refresh))
+    clock += rotationGrace - 1
+    expect(await works(pair.access)).toBe(true)
+    clock += 1
+    expect(await works(pair.access)).toBe(false)
+    expect(await works(next.access)).toBe(true)
+  })
+})
+
 describe("a Gemini grant keeps its refresh token", () => {
   const gemini = () => connected(geminiRegistration, geminiCallback)
 
@@ -231,11 +272,12 @@ describe("a Gemini grant keeps its refresh token", () => {
     ["Claude Code", { redirect_uris: [loopback], client_name: "Claude Code" }],
     ["Codex", { redirect_uris: [loopback], client_name: "Codex" }],
     ["any other client", { redirect_uris: [loopback] }],
-  ])("leaves %s rotating, and its reuse still revokes the grant", async (_kind, body) => {
+  ])("leaves %s rotating, and its reuse after the grace window still revokes the grant", async (_kind, body) => {
     const { clientId, pair: first } = await connected(body, body.redirect_uris[0] ?? "")
     expect(await grantOf(clientId)).toMatchObject({ rotates: true })
     const second = pairOf(await refresh(clientId, first.refresh))
     expect(second.refresh).not.toBe(first.refresh)
+    clock += rotationGrace
     expect(await works(first.access)).toBe(false)
     expect((await refresh(clientId, first.refresh)).json).toEqual({ error: "invalid_grant" })
     expect(await grantOf(clientId)).toMatchObject({ generation: 2, revoked: true })

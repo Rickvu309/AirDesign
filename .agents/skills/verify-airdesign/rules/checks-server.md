@@ -27,4 +27,4 @@ A hold exists exactly while a turn is open, and spend plus hold never passes the
 
 ## oauth
 
-A code works once, a rotated refresh token is dead and its reuse revokes the grant, and a Gemini grant keeps one refresh token. The trade: reuse detection cannot catch a stolen kept refresh token, but revoke, disconnect and account deletion still end it. With no forward secret set, `apps/api/src/platform/forward-secret.ts` trusts visitor headers from anyone.
+A code works once, a rotated refresh token and its access token work for 60 s more (`rotationGrace`), a reuse after that or of an older token revokes the grant, and a Gemini grant keeps one refresh token. The 60 s trade: a stolen previous refresh token used inside the window is not caught at once, only at the next refresh of either holder. The trade: reuse detection cannot catch a stolen kept refresh token, but revoke, disconnect and account deletion still end it. With no forward secret set, `apps/api/src/platform/forward-secret.ts` trusts visitor headers from anyone.

@@ -44,6 +44,7 @@ type GrantRow = {
   generation: number
   revoked: boolean
   rotates: boolean
+  rotated: number | null
   client_id: string
   redirect_uri: string
   challenge: string
@@ -51,7 +52,7 @@ type GrantRow = {
 }
 
 const columns =
-  "id, principal, code, generation, revoked, rotates, client_id, redirect_uri, challenge, code_expires from session.oauth_grant"
+  "id, principal, code, generation, revoked, rotates, rotated, client_id, redirect_uri, challenge, code_expires from session.oauth_grant"
 
 const writeSql = `
 with updated as (
@@ -60,6 +61,7 @@ with updated as (
       generation = $3,
       revoked = $4,
       rotates = $12,
+      rotated = $13,
       connected = coalesce(connected, to_timestamp($11::float8 / 1000.0))
   where id = $1 and code = $5 and generation = $6 and revoked = $7
   returning id, generation
@@ -82,6 +84,7 @@ function approvalFrom(row: GrantRow | undefined): Approval | undefined {
       generation: row.generation,
       revoked: row.revoked,
       rotates: row.rotates,
+      rotated: row.rotated,
     },
     clientId: row.client_id,
     redirectUri: row.redirect_uri,
@@ -144,7 +147,8 @@ function sameGrant(left: Grant, right: Grant): boolean {
     left.code === right.code &&
     left.generation === right.generation &&
     left.revoked === right.revoked &&
-    left.rotates === right.rotates
+    left.rotates === right.rotates &&
+    left.rotated === right.rotated
   )
 }
 
@@ -167,7 +171,9 @@ export async function advance(
       return { grant: result.grant, accepted: result.accepted }
     }
     last = { grant: stored.grant, accepted: false }
-    const newRefresh = result.grant.generation !== stored.grant.generation
+    const newRefresh =
+      result.grant.generation !== stored.grant.generation ||
+      (command.command === "rotate" && command.generation !== result.grant.generation)
     const tokens =
       issuing === undefined
         ? []
@@ -188,6 +194,7 @@ export async function advance(
       tokens.map((token) => token.expires),
       command.command === "exchange" && plan.issue && result.accepted ? plan.now : null,
       result.grant.rotates,
+      result.grant.rotated,
     ])
     if (written.rows.length > 0) {
       return {
