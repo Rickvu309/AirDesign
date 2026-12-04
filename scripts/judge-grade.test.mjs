@@ -40,7 +40,8 @@ assert.deepEqual(new Set(comparisons.flat().map(({ preferred }) => preferred)), 
 assert.equal(new Set(blind.flat().map(({ id }) => id)).size, blind.flat().length)
 assert.equal(majorityGrade(["Ready", "Close", "Weak"]), "Close")
 assert.equal(majorityGrade(["Ready", "Weak", "Ready"]), "Ready")
-assert.equal(majorityGrade(["Ready", "Weak"]), undefined)
+assert.equal(majorityGrade(["Ready", "Weak"]), "Close")
+assert.equal(majorityGrade(["Ready"]), undefined)
 assert.deepEqual(
   countedJudges(
     new Map([
@@ -61,6 +62,27 @@ assert.deepEqual(
     ]),
   ),
   ["claude", "codex", "neon"],
+)
+assert.deepEqual(
+  countedJudges(
+    new Map([
+      ["anthropic", "claude"],
+      ["openai", "codex"],
+      ["google", "neon"],
+      ["tencent", "hy4"],
+    ]),
+  ),
+  ["claude", "codex", "neon"],
+)
+assert.deepEqual(
+  countedJudges(
+    new Map([
+      ["anthropic", "claude"],
+      ["xai", "grok"],
+      ["tencent", "hy4"],
+    ]),
+  ),
+  ["claude", "grok"],
 )
 assert.equal(plantedPass(1, 10), true)
 assert.equal(plantedPass(1, 9), false)
