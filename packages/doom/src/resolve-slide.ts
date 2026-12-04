@@ -14,7 +14,7 @@ import type { PropName, Props } from "./props.js"
 import { resolveEffects, resolvePaints, resolveRadius } from "./resolve-paint.js"
 import { resolveText } from "./resolve-text.js"
 import { labelText, plateOf } from "./line-label.js"
-import { clearLabel, meets } from "./place-line-label.js"
+import { clearLabel, meets, rectAround } from "./place-line-label.js"
 import type { Box, LayoutBox, Point, Resolved, ResolvedGeometry, ResolvedPaint, ResolvedText } from "./resolved.js"
 import type { Node, Doom } from "./doom.js"
 import { solveLayout } from "./solve-layout.js"
@@ -114,14 +114,6 @@ function pairOf(id: NodeId, { start, end }: Line): string {
 function barOf(pair: string, from: Point, to: Point): Bar {
   const box = rectAround([from, to])
   return { pair, bar: { box, overlaps: (ink) => windowOn(from, to, ink) !== null } }
-}
-
-function rectAround(corners: readonly Point[]): Rect {
-  const xs = corners.map(({ x }) => x)
-  const ys = corners.map(({ y }) => y)
-  const x = Math.min(...xs)
-  const y = Math.min(...ys)
-  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
 }
 
 const holds = (rect: Rect, { x, y }: Point) =>

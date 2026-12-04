@@ -7,6 +7,14 @@ import type { Point } from "./resolved.js"
 const boxLabelClearance = 8
 const solid = () => true
 
+export function rectAround(points: readonly Point[]): Rect {
+  const xs = points.map(({ x }) => x)
+  const ys = points.map(({ y }) => y)
+  const x = Math.min(...xs)
+  const y = Math.min(...ys)
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
+}
+
 export const meets = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
 const grown = ({ x, y, w, h }: Rect, by: number): PlacedArrowhead => ({
@@ -75,8 +83,11 @@ export function clearLabel(
   const kept = nearestClear(words, preferred, points, arrowheads) ?? preferred
   const plate = plateOf(words, kept)
   if (!boxes.some((box) => meets(box, plate))) return kept
-  const crossed = [...arrowheads, ...bars()]
-  const roomy = [...crossed, ...boxes.map((box) => grown(box, boxLabelClearance - arrowLabelClearance))]
-  const snug = [...crossed, ...boxes.map((box) => grown(box, 0))]
+  const reach = grown(rectAround(points), Math.max(plate.w, plate.h) / 2 + boxLabelClearance).box
+  const near = (box: Rect) => meets(box, reach)
+  const crossed = [...arrowheads, ...bars()].filter(({ box }) => near(box))
+  const close = boxes.filter(near)
+  const roomy = [...crossed, ...close.map((box) => grown(box, boxLabelClearance - arrowLabelClearance))]
+  const snug = [...crossed, ...close.map((box) => grown(box, 0))]
   return nearestClear(words, preferred, points, roomy) ?? nearestClear(words, preferred, points, snug) ?? kept
 }
