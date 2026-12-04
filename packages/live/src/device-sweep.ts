@@ -1,7 +1,7 @@
 import { readDeckId } from "@airdesign/catalog"
 import { accountKey, accountRange, deckRange, deleteDatabase, finished, storeName, transaction } from "./device.js"
 import { dropShelvedChats } from "./chat-slot.js"
-import { dropShelvedQueue } from "./deck-queue.js"
+import { dropShelvedQueue } from "./deck-star.js"
 import { pageShelf, type Shelf } from "./shelf.js"
 
 export async function dropDeck(deck: string, shelf: Shelf | undefined = pageShelf()): Promise<void> {

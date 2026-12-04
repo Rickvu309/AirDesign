@@ -27,10 +27,35 @@ async function render(node: ReactNode): Promise<HTMLDivElement> {
   return host
 }
 
-function visibilityEvent(skipped: boolean): Event {
-  const event = new Event("contentvisibilityautostatechange")
-  Object.defineProperty(event, "skipped", { value: skipped })
-  return event
+function observerOf(): { readonly observed: Element[]; report(cell: Element, isIntersecting: boolean): Promise<void> } {
+  const observed: Element[] = []
+  const callbacks = new Map<Element, IntersectionObserverCallback>()
+  class FakeObserver {
+    private readonly callback: IntersectionObserverCallback
+    constructor(callback: IntersectionObserverCallback) {
+      this.callback = callback
+    }
+    observe(cell: Element): void {
+      observed.push(cell)
+      callbacks.set(cell, this.callback)
+    }
+    disconnect(): void {}
+    unobserve(): void {}
+    takeRecords(): IntersectionObserverEntry[] {
+      return []
+    }
+  }
+  vi.stubGlobal("IntersectionObserver", FakeObserver)
+  return {
+    observed,
+    async report(cell, isIntersecting) {
+      const callback = callbacks.get(cell)
+      if (callback === undefined) throw new Error("missing observer")
+      await act(async () => {
+        callback([{ isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver)
+      })
+    },
+  }
 }
 
 function framesOf(): { readonly frames: FrameRequestCallback[]; flush(index: number): Promise<void> } {
@@ -58,6 +83,7 @@ function framesOf(): { readonly frames: FrameRequestCallback[]; flush(index: num
 describe("Filmstrip", () => {
   it("fifty thumbs stay mounted and unpainted until one is near", async () => {
     const { frames, flush } = framesOf()
+    const { report } = observerOf()
     const thumbs = Array.from({ length: 50 }, (_, index) =>
       createElement(Filmstrip, {
         key: index,
@@ -76,9 +102,9 @@ describe("Filmstrip", () => {
     expect(cell.style.containIntrinsicSize).toBe("auto 32px auto 18px")
     expect(cell.getAttribute("aria-hidden")).toBe("true")
     expect(cell.style.pointerEvents).toBe("none")
-    cell.dispatchEvent(visibilityEvent(true))
+    await report(cell, false)
     expect(frames).toHaveLength(0)
-    cell.dispatchEvent(visibilityEvent(false))
+    await report(cell, true)
     expect(frames).toHaveLength(1)
     expect(host.querySelector("[data-painted]")).toBeNull()
     await flush(0)
@@ -88,6 +114,7 @@ describe("Filmstrip", () => {
 
   it("a thumb that leaves view before the frame does not paint", async () => {
     const { frames, flush } = framesOf()
+    const { report } = observerOf()
     const host = await render(
       createElement(Filmstrip, {
         width: 32,
@@ -97,31 +124,16 @@ describe("Filmstrip", () => {
     )
     const cell = host.querySelector("[data-slide-thumb]")
     if (!(cell instanceof HTMLElement)) throw new Error("missing thumb")
-    cell.dispatchEvent(visibilityEvent(false))
+    await report(cell, true)
     expect(frames).toHaveLength(1)
-    cell.dispatchEvent(visibilityEvent(true))
+    await report(cell, false)
     await flush(0)
     expect(host.querySelector("[data-painted]")).toBeNull()
   })
 
   it("paints a thumb the list can see and clears it when the list cannot", async () => {
     const { frames, flush } = framesOf()
-    let observe = 0
-    const callbacks: IntersectionObserverCallback[] = []
-    class FakeObserver {
-      constructor(callback: IntersectionObserverCallback) {
-        callbacks.push(callback)
-      }
-      observe(): void {
-        observe += 1
-      }
-      disconnect(): void {}
-      unobserve(): void {}
-      takeRecords(): IntersectionObserverEntry[] {
-        return []
-      }
-    }
-    vi.stubGlobal("IntersectionObserver", FakeObserver)
+    const { observed, report } = observerOf()
     const host = await render(
       createElement(
         "div",
@@ -133,26 +145,17 @@ describe("Filmstrip", () => {
         }),
       ),
     )
-    expect(observe).toBe(1)
-    const callback = callbacks[0]
-    if (callback === undefined) throw new Error("missing observer")
-    const report = (isIntersecting: boolean) => {
-      callback([{ isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver)
-    }
-    await act(async () => {
-      report(false)
-    })
+    expect(observed).toHaveLength(1)
+    const cell = host.querySelector("[data-slide-thumb]")
+    if (cell === null) throw new Error("missing thumb")
+    await report(cell, false)
     expect(frames).toHaveLength(0)
     expect(host.querySelector("[data-painted]")).toBeNull()
-    await act(async () => {
-      report(true)
-    })
+    await report(cell, true)
     expect(frames).toHaveLength(1)
     await flush(0)
     expect(host.querySelector("[data-painted]")?.textContent).toBe("Seen")
-    await act(async () => {
-      report(false)
-    })
+    await report(cell, false)
     expect(host.querySelector("[data-painted]")).toBeNull()
   })
 })

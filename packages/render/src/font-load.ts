@@ -130,10 +130,8 @@ export class FontLoader {
   private readonly pending = new Map<string, Promise<FontIssue | null>>()
   private readonly manifests = new Map<string, Promise<Manifest | null>>()
   private readonly settled = new Set<string>()
-  private readonly failures = new Set<string>()
   private readonly watchers = new Set<() => void>()
   private readonly served = new Map<string, { readonly family: string; readonly faces: readonly ServedFace[] }>()
-  private readonly doc: Document
   private readonly network: typeof fetchServed
   private readonly install: (family: Manifest) => Promise<void>
 
@@ -142,21 +140,12 @@ export class FontLoader {
     network: typeof fetchServed = fetchServed,
     install = (family: Manifest) => installFonts(doc, family),
   ) {
-    this.doc = doc
     this.network = network
     this.install = install
   }
 
   ready(name: string): boolean {
     return this.settled.has(name.toLowerCase())
-  }
-
-  pendingNames(): readonly string[] {
-    return [...new Set([...this.pending.keys(), ...this.failures])].filter((name) => !this.settled.has(name))
-  }
-
-  failed(name: string): boolean {
-    return this.failures.has(name.toLowerCase())
   }
 
   faces(name: string): readonly ServedFace[] | undefined {
@@ -175,25 +164,11 @@ export class FontLoader {
     return this.settled.size
   }
 
-  busy(): boolean {
-    return this.pending.size > this.settled.size
-  }
-
   subscribe(watcher: () => void): () => void {
     this.watchers.add(watcher)
     return () => {
       this.watchers.delete(watcher)
     }
-  }
-
-  async wait(names: readonly string[]): Promise<boolean> {
-    const installed = async () => {
-      const issues = await Promise.all(names.map((name) => this.load(name)))
-      if (issues.some((issue) => issue?.refusal === "unavailable")) return false
-      await this.doc.fonts?.ready
-      return true
-    }
-    return beforeFontDeadline(installed(), outputFontWait)
   }
 
   load(name: string): Promise<FontIssue | null> {
@@ -203,13 +178,8 @@ export class FontLoader {
     pending = this.register(name)
       .catch((): FontIssue => ({ family: name, refusal: "unavailable" }))
       .then((issue) => {
-        if (issue?.refusal === "unavailable") {
-          this.pending.delete(key)
-          this.failures.add(key)
-        } else {
-          this.settled.add(key)
-          this.failures.delete(key)
-        }
+        if (issue?.refusal === "unavailable") this.pending.delete(key)
+        else this.settled.add(key)
         this.tell()
         return issue
       })

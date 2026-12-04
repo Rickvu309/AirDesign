@@ -39,7 +39,7 @@ same(
 )
 
 same(
-  "replaying apps/web/src/editor/use-deck-open.rule.md before this check names the three tests the old editor's removal deleted",
+  "replaying apps/web/src/editor/use-deck-open.rule.md before this check names the four tests the old editor's removal and this deletion took",
   cited(
     markdownFaults(
       "apps/web/src/editor/use-deck-open.rule.md",
@@ -47,7 +47,12 @@ same(
       index,
     ),
   ),
-  ["use-deck-open.test.tsx", "use-grid-viewport.test.tsx", "tests/browser/deck-ready-font.spec.ts"],
+  [
+    "use-deck-open.test.tsx",
+    "font-wait.test.ts",
+    "use-grid-viewport.test.tsx",
+    "tests/browser/deck-ready-font.spec.ts",
+  ],
 )
 
 same(

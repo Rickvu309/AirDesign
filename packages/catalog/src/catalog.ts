@@ -18,7 +18,6 @@ type OpDetails = {
 }
 
 export type OpRow = OpDetails & {
-  readonly runsOn: "server" | "device"
   readonly title: string
   readonly description: string
   readonly read: WireReader
@@ -32,7 +31,6 @@ export type AgentTool<Op extends string = AgentOp> = {
   readonly op: Op
   readonly title: string
   readonly description: string
-  readonly runsOn: "server" | "device"
   readonly readOnlyHint: boolean
   readonly destructiveHint: boolean
   readonly idempotentHint: boolean
@@ -44,7 +42,6 @@ export const catalog = {
   send_feedback: {
     title: "Send feedback",
     kind: "command",
-    runsOn: "server",
     openWorld: true,
     read: readFeedbackText,
     description: "Send only when the person asks or a fault blocks you. Describe the fault without deck content.",
@@ -53,7 +50,6 @@ export const catalog = {
     title: "Finish run",
     idempotent: true,
     kind: "command",
-    runsOn: "server",
     read: readRun,
     description:
       "Call when your run is finished, with the runId from airdesign_execute, so a person's edits stop closing layers to you.",
@@ -63,14 +59,12 @@ export const catalog = {
     idempotent: true,
     destructive: true,
     kind: "command",
-    runsOn: "server",
     read: readRunTurn,
     description: "Undo your run. Set redo=true to restore it if undo only removed untouched blocks.",
   },
   execute: {
     title: "Edit deck",
     kind: "command",
-    runsOn: "server",
     destructive: true,
     openWorld: true,
     view: true,
@@ -81,7 +75,6 @@ export const catalog = {
   get_app_state: {
     title: "List decks",
     kind: "query",
-    runsOn: "server",
     view: true,
     read: readAppState,
     description: "List your decks and see the deck and selection in an open tab.",
@@ -89,14 +82,12 @@ export const catalog = {
   get_style: {
     title: "Read style",
     kind: "query",
-    runsOn: "server",
     read: readOptionalName,
     description: "Read an AirDesign visual style and its parameters. Omit name to list available styles.",
   },
   read_skill: {
     title: "Read guide",
     kind: "query",
-    runsOn: "server",
     read: readOptionalName,
     description: "Read an AirDesign guide. Omit name for the index.",
   },
@@ -127,15 +118,11 @@ export function projectTools<Ops extends Readonly<Record<string, OpRow>>>(
 ): readonly AgentTool<keyof Ops & string>[] {
   const tools: AgentTool<keyof Ops & string>[] = []
   for (const [op, row] of Object.entries(ops)) {
-    if (row.runsOn !== "server" && row.runsOn !== "device") {
-      throw new Error(`agent tool ${op} must say where it runs`)
-    }
     tools.push({
       name: `airdesign_${op}`,
       op: op as keyof Ops & string,
       title: row.title,
       description: row.description,
-      runsOn: row.runsOn,
       readOnlyHint: row.kind !== "command",
       destructiveHint: row.destructive === true,
       idempotentHint: row.kind !== "command" || row.idempotent === true,
