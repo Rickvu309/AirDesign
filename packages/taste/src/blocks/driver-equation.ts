@@ -6,6 +6,7 @@ import { defineBlock } from "./define-block.js"
 const joins = { "×": "Times", "+": "Plus", "−": "Minus", "÷": "Over" } as const
 const hug = { w: "hug", h: "hug" } as const
 const none = { t: 0, r: 0, b: 0, l: 0 } as const
+const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const
 
 type Form = "row" | "result below" | "stacked"
 type Places = {
@@ -25,10 +26,11 @@ function placesOf(form: Form, count: number): Places {
       join: () => ({}),
       equals: {},
       result: {
+        sizing: { w: "hug", h: "fill" },
         layout: {
           mode: "column",
           gap: "{space.100}",
-          padding: { t: "{inset.card}", r: 0, b: "{inset.card}", l: 0 },
+          padding: inset,
           align: "top-left",
         },
       },
@@ -125,7 +127,7 @@ export const driverEquation = defineBlock({
           layout: {
             mode: "column",
             gap: "{space.100}",
-            padding: { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" },
+            padding: inset,
             align: "top-left",
           },
           children: [
@@ -135,6 +137,24 @@ export const driverEquation = defineBlock({
         },
       ),
     ])
+    const boxed = form === "row"
+    const textPlace = { sizing: hug }
+    const resultParts = [
+      kit.part(
+        "big-number",
+        {
+          name: "Name",
+          text: result,
+          size: "small",
+          figures: "default",
+          emphasis: boxed ? "emphasised" : "default",
+        },
+        textPlace,
+      ),
+      resultNote.trim() === ""
+        ? kit.part("caption", { name: "Note", text: resultNote }, textPlace)
+        : kit.part("delta", { name: "Note", comparison: resultNote }, textPlace),
+    ]
     return {
       type: "frame",
       name: "Driver equation",
@@ -146,17 +166,14 @@ export const driverEquation = defineBlock({
       children: [
         ...terms,
         kit.part("operator", { name: "Equals", sign: "=" }, places.equals),
-        {
-          type: "frame",
-          name: "Result",
-          props: { sizing: { w: "hug", h: "fill" }, ...places.result },
-          children: [
-            kit.part("big-number", { name: "Name", text: result, size: "small", figures: "default" }, { sizing: hug }),
-            resultNote.trim() === ""
-              ? kit.part("caption", { name: "Note", text: resultNote }, { sizing: hug })
-              : kit.part("delta", { name: "Note", comparison: resultNote }, { sizing: hug }),
-          ],
-        },
+        boxed
+          ? kit.part("node", { name: "Result", treatment: "card" }, { ...places.result, children: resultParts })
+          : {
+              type: "frame",
+              name: "Result",
+              props: { sizing: { w: "hug", h: "fill" }, ...places.result },
+              children: resultParts,
+            },
       ],
     }
   },

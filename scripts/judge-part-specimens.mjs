@@ -26,6 +26,21 @@ export function cardSpecimens(kit) {
   })
 }
 
+export function bigNumberSpecimens(kit) {
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "−38.4%" })),
+    { hard: "Long text", text: "12,480,001.75" },
+    { hard: "Empty text", text: "" },
+    { hard: "Number text", text: "$1,248.75" },
+  ]
+  return cases.flatMap(({ hard, ...sample }) =>
+    ["small", "medium", "regular"].map((size) => {
+      const props = { ...sample, size, align: "center" }
+      return { hard, props, node: kit.part("big-number", props) }
+    }),
+  )
+}
+
 export function ruleSpecimens(kit) {
   const samples = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Delivery performance" })),
