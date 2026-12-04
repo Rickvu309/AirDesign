@@ -81,25 +81,29 @@ it("switches as the window turns, and holds the layout while a pointer is down",
   expect(seen).toEqual(["aira", "editor", "aira"])
 })
 
-it("holds the editor while the keyboard shortens the window under a text field, and still turns with the device", async () => {
+it("never switches on a height-only change, so the keyboard rising or hiding keeps the editor", async () => {
   const { window, turn } = await fakeWindow(1024, 768)
-  const field = window.document.createElement("div")
-  field.setAttribute("contenteditable", "true")
-  field.tabIndex = 0
-  window.document.body.append(field)
   const seen: string[] = []
   const stop = watchScreenLayout(window, (layout) => seen.push(layout))
 
-  field.focus()
   turn(1024, 440)
-  expect(seen).toEqual([])
-  field.blur()
-  expect(seen).toEqual(["aira"])
-
+  turn(1024, 300)
   turn(1024, 768)
-  expect(seen).toEqual(["aira", "editor"])
-  field.focus()
+  expect(seen).toEqual([])
   turn(768, 1024)
-  expect(seen).toEqual(["aira", "editor", "aira"])
+  expect(seen).toEqual(["aira"])
+  stop()
+})
+
+it("ignores a 0 or 1 px window, as a full-page capture briefly makes", async () => {
+  const { window, turn } = await fakeWindow(2700, 1340)
+  const seen: string[] = []
+  const stop = watchScreenLayout(window, (layout) => seen.push(layout))
+
+  turn(1, 1)
+  turn(0, 0)
+  turn(2700, 5000)
+  turn(2700, 1340)
+  expect(seen).toEqual([])
   stop()
 })

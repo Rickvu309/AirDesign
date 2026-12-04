@@ -29,49 +29,40 @@ export function canEditSideways(): boolean {
   return canEditSidewaysAt(screenOf(window))
 }
 
-function editable(target: EventTarget | null): boolean {
-  const element = target as Element | null
-  if (typeof element?.matches !== "function") return false
-  if (element.matches("input, textarea")) return true
-  const host = element.closest("[contenteditable]")
-  return host !== null && host.getAttribute("contenteditable") !== "false"
-}
+const degenerate = (screen: Screen) => screen.width <= 1 || screen.height <= 1
 
 export function watchScreenLayout(view: Window, changed: (layout: ScreenLayout) => void): () => void {
   const pointersDown = new Set<number>()
-  let shown = screenLayoutAt(screenOf(view))
-  let shownWidth = screenOf(view).width
-  const settle = (focused: EventTarget | null = view.document.activeElement) => {
+  let settled = screenOf(view)
+  let shown = screenLayoutAt(settled)
+  const settle = () => {
     if (pointersDown.size > 0) return
     const screen = screenOf(view)
-    if (editable(focused) && screen.width === shownWidth) return
-    shownWidth = screen.width
+    if (degenerate(screen)) return
+    if (screen.width === settled.width && screen.coarse === settled.coarse) return
+    settled = screen
     const next = screenLayoutAt(screen)
     if (next === shown) return
     shown = next
     changed(next)
   }
-  const resized = () => settle()
   const press = (event: Event) => pointersDown.add((event as PointerEvent).pointerId)
   const release = (event: Event) => {
     pointersDown.delete((event as PointerEvent).pointerId)
     settle()
   }
-  const leave = (event: Event) => settle((event as FocusEvent).relatedTarget)
   const pointer = view.matchMedia?.(touchPointer)
-  view.addEventListener("resize", resized)
+  view.addEventListener("resize", settle)
   view.addEventListener("pointerdown", press, true)
   view.addEventListener("pointerup", release, true)
   view.addEventListener("pointercancel", release, true)
-  view.addEventListener("focusout", leave, true)
-  pointer?.addEventListener("change", resized)
+  pointer?.addEventListener("change", settle)
   return () => {
-    view.removeEventListener("resize", resized)
+    view.removeEventListener("resize", settle)
     view.removeEventListener("pointerdown", press, true)
     view.removeEventListener("pointerup", release, true)
     view.removeEventListener("pointercancel", release, true)
-    view.removeEventListener("focusout", leave, true)
-    pointer?.removeEventListener("change", resized)
+    pointer?.removeEventListener("change", settle)
   }
 }
 
