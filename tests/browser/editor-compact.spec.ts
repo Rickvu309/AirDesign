@@ -3,7 +3,7 @@ import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy"
 import { test } from "./api-stack"
 import { covers } from "./gesture"
-import { landNodes, openEditor, savedNode, spot } from "./editor-deck"
+import { accent, landNodes, openEditor, savedNode, spot } from "./editor-deck"
 
 const toggle = (page: Page) => page.getByRole("button", { name: editorCopy.sidePanel, exact: true })
 const widthOf = async (page: Page, selector: string) => (await page.locator(selector).boundingBox())?.width ?? 0
@@ -54,7 +54,7 @@ test.describe("a touch screen held sideways", () => {
     covers("undo", "redo")
     const opened = await openEditor(page, context, stack)
     await landNodes(stack, opened, [
-      { id: "m:bar", type: "shape", parent: opened.slide, props: { box: spot(1200, 400, 400, 300) } },
+      { id: "m:1", type: "shape", parent: opened.slide, props: { box: spot(1200, 400, 400, 300), fills: accent } },
     ])
     const zoom = page.locator("[data-zoom-readout]").first()
     const before = await zoom.innerText()
@@ -82,10 +82,10 @@ test.describe("a touch screen held sideways", () => {
     await pinch(260, 100)
     await expect(zoom).toHaveText(before)
 
-    const bar = await page.locator('[data-slide-box] [data-node="m:bar"]').boundingBox()
+    const bar = await page.locator('[data-slide-box] [data-node="m:1"]').boundingBox()
     if (bar === null) throw new Error("bar not painted")
     await page.touchscreen.tap(bar.x + bar.width / 2, bar.y + bar.height / 2)
-    await expect(page.locator('[data-selection-outline="m:bar"]')).toBeAttached()
+    await expect(page.locator('[data-selection-outline="m:1"]')).toBeAttached()
     const corner = { x: bar.x + bar.width + 11, y: bar.y + bar.height + 11 }
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ ...corner, id: 3 }] })
     for (let step = 1; step <= 6; step++)
@@ -94,7 +94,7 @@ test.describe("a touch screen held sideways", () => {
         touchPoints: [{ x: corner.x + step * 8, y: corner.y + step * 6, id: 3 }],
       })
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
-    const width = async () => ((await savedNode(stack, opened, "m:bar"))?.box as { w: number } | undefined)?.w
+    const width = async () => ((await savedNode(stack, opened, "m:1"))?.box as { w: number } | undefined)?.w
     await expect.poll(width).toBeGreaterThan(400)
 
     await page.getByRole("button", { name: undoCopy.undo, exact: true }).tap()
