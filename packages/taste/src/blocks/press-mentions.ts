@@ -63,12 +63,12 @@ function mentionOf(kit: Kit, mention: Mention, key: string, at: number, columns:
       layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left" },
     },
     children: [
-      kit.part("logo-tile", {
+      kit.part("logo", {
         name: `${name} masthead`,
         company: mention.publication,
         picture: mention.picture,
         ratio: mention.ratio,
-        inset: "tight",
+        padding: "tight",
       }),
       kit.part("quote", {
         name: `${name} line`,

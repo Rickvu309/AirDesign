@@ -26,6 +26,7 @@ export const logo = definePart({
     align: choice(["center", "left"], "center"),
     on: choice(["plate", "slide"], "plate"),
     size: choice(["regular", "large"], "regular"),
+    padding: choice(["none", "regular", "tight"], "none"),
     emphasis,
   },
   variants: emphases,
@@ -42,19 +43,25 @@ export const logo = definePart({
       emphasised: "{part.logo.plate.ink}",
       muted: "{part.logo.plate.inkMuted}",
     },
+    outerPadding: {
+      x: "{part.logo.padding.x}",
+      regular: "{part.logo.padding.y}",
+      tight: "{part.logo.padding.tight}",
+    },
   },
   build: (
-    { name, company, picture, ratio, align, on, size, emphasis },
-    { boxes, plate, plateRadius, plateInset, plateInks },
+    { name, company, picture, ratio, align, on, size, padding, emphasis },
+    { boxes, plate, plateRadius, plateInset, plateInks, outerPadding },
   ) => {
     const plated = on === "plate"
+    const logoName = padding === "none" ? name : `${name} logo`
     const share = markShare(ratio)
     const left = align === "left" ? 0 : (1 - share.w) / 2
     const top = (1 - share.h) / 2
     const mark: TemplateNode =
       picture === ""
         ? textLayer(
-            { name: `${name} name`, text: company, emphasis: plated ? "default" : emphasis, align },
+            { name: `${logoName} name`, text: company, emphasis: plated ? "default" : emphasis, align },
             {
               style: "label",
               bold: true,
@@ -65,16 +72,16 @@ export const logo = definePart({
           )
         : {
             type: "shape",
-            name: `${name} mark`,
+            name: `${logoName} mark`,
             props: {
               geometry: { kind: "rect" },
               plot: { x: [left, left + share.w], y: [top, top + share.h] },
               fills: [{ kind: "image", asset: picture, fit: "fit", ...(emphasis === "muted" ? muted : {}) }],
             },
           }
-    return {
+    const drawn: TemplateNode = {
       type: "frame",
-      name,
+      name: logoName,
       props: {
         box: { x: 0, y: 0, w: boxes[size].w, h: boxes[size].h, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },
@@ -87,6 +94,18 @@ export const logo = definePart({
         },
       },
       children: [mark],
+    }
+    if (padding === "none") return drawn
+    const { x } = outerPadding
+    const y = outerPadding[padding]
+    return {
+      type: "frame",
+      name,
+      props: {
+        sizing: { w: "hug", h: "hug" },
+        layout: { mode: "row", gap: 0, padding: { t: y, r: x, b: y, l: x }, align: "center-center" },
+      },
+      children: [drawn],
     }
   },
 })

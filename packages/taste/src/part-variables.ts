@@ -38,7 +38,6 @@ import legend from "../files/variables/by-part/legend.json" with { type: "json" 
 import line from "../files/variables/by-part/line.json" with { type: "json" }
 import listItem from "../files/variables/by-part/list-item.json" with { type: "json" }
 import logo from "../files/variables/by-part/logo.json" with { type: "json" }
-import logoTile from "../files/variables/by-part/logo-tile.json" with { type: "json" }
 import mapPin from "../files/variables/by-part/map-pin.json" with { type: "json" }
 import markerNumber from "../files/variables/by-part/marker-number.json" with { type: "json" }
 import milestone from "../files/variables/by-part/milestone.json" with { type: "json" }
@@ -116,7 +115,6 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   line,
   "list-item": listItem,
   logo,
-  "logo-tile": logoTile,
   "map-pin": mapPin,
   "marker-number": markerNumber,
   milestone,
