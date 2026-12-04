@@ -166,9 +166,9 @@ const serverless = {
     },
   ],
   links: [
-    { from: "Shoppers", to: "Load balancer", says: "Sends orders", over: "HTTPS" },
-    { from: "Load balancer", to: "Orders", says: "Invokes handler", over: "HTTP" },
-    { from: "Orders", to: "Orders DB", says: "Writes orders", over: "SQL" },
+    { from: "Shoppers", to: "Load balancer", over: "HTTPS" },
+    { from: "Load balancer", to: "Orders", over: "HTTP" },
+    { from: "Orders", to: "Orders DB", over: "SQL" },
   ],
   path: [],
   zones: [
@@ -232,11 +232,11 @@ const kubernetes = {
     },
   ],
   links: [
-    { from: "Shoppers", to: "Ingress", says: "Sends requests", over: "HTTPS" },
-    { from: "Ingress", to: "Orders", says: "Routes orders", over: "HTTP" },
-    { from: "Ingress", to: "Cart", says: "Routes baskets", over: "HTTP" },
-    { from: "Orders", to: "Orders DB", says: "Writes orders", over: "SQL" },
-    { from: "Cart", to: "Cart cache", says: "Reads baskets", over: "RESP" },
+    { from: "Shoppers", to: "Ingress", over: "HTTPS" },
+    { from: "Ingress", to: "Orders", over: "HTTP" },
+    { from: "Ingress", to: "Cart", over: "HTTP" },
+    { from: "Orders", to: "Orders DB", over: "SQL" },
+    { from: "Cart", to: "Cart cache", over: "RESP" },
   ],
   path: [],
   zones: [
