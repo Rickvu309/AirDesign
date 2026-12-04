@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { useLayoutEffect, useRef } from "react"
+import { Button } from "@/components/ui/button"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { cn } from "@/lib/class-names"
 import { slideNumber } from "@/lib/slide-numbering"
@@ -38,15 +39,8 @@ export function PhoneSlideGrid({
     >
       <ol className="grid" style={{ gridTemplateColumns: `repeat(${String(columns)}, minmax(0, 1fr))`, gap }}>
         {slides.map((slide, index) => (
-          <li key={slide}>
-            <button
-              ref={index === at ? current : undefined}
-              type="button"
-              aria-label={slideListCopy.slideName(slideNumber(index), slides.length)}
-              aria-current={index === at ? "true" : undefined}
-              className="flex w-full touch-manipulation flex-col items-start gap-1 rounded-sm text-left outline-hidden [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring"
-              onClick={() => onChoose(index)}
-            >
+          <li key={slide} className="flex flex-col gap-1">
+            <span className="relative block">
               <span
                 className={cn(
                   "block overflow-hidden rounded-xs shadow-[0_0_0_1px_var(--black-10)]",
@@ -64,10 +58,19 @@ export function PhoneSlideGrid({
                   />
                 ) : null}
               </span>
-              <span aria-hidden="true" className="text-xs text-muted-foreground tabular-nums">
-                {slideNumber(index)}
-              </span>
-            </button>
+              <Button
+                ref={index === at ? current : undefined}
+                variant="slide-card"
+                size="bare"
+                className="absolute inset-0"
+                aria-label={slideListCopy.slideName(slideNumber(index), slides.length)}
+                aria-current={index === at ? "true" : undefined}
+                onClick={() => onChoose(index)}
+              />
+            </span>
+            <span aria-hidden="true" className="text-xs text-muted-foreground tabular-nums">
+              {slideNumber(index)}
+            </span>
           </li>
         ))}
       </ol>
