@@ -211,9 +211,9 @@ function Editing({
   )
   usePrintKeyHeld()
   const mode = useTemplateMode(id, start)
-  useMediaFlush(id)
+  const pictureRefused = useMediaFlush(id)
   const rebuild = useRebuildNotice(client)
-  const notice = noticeShown(saved.notice, exporting.failed) ?? rebuild.notice
+  const notice = noticeShown(saved.notice, exporting.failed) ?? rebuild.notice ?? pictureRefused
   const tryAgain = (failed: ThinNotice) => {
     if (failed === "block-edits-dropped") rebuild.dismiss()
     if (failed === "export-capacity") exporting.control.openDialog("export")

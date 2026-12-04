@@ -1,8 +1,9 @@
 import { type Hex, mediaAlpha } from "@airdesign/doom"
-import { flushMedia, keepMedia, readMedia } from "@airdesign/live"
+import { keepMedia, readMedia } from "@airdesign/live"
 import { useEffect, useState } from "react"
 import { pictureColor, readPicture } from "@/editing/picture-file"
 import { mediaUrl } from "@/editing/use-asset-urls"
+import { flushPictures } from "./use-media-flush"
 
 const sha = /^[0-9a-f]{64}$/
 
@@ -10,7 +11,7 @@ export async function storePicture(deck: string, file: Blob): Promise<string | n
   const picture = await readPicture(file)
   if (typeof picture === "string") return null
   const asset = await keepMedia(deck, picture.bytes)
-  void flushMedia(deck)
+  void flushPictures(deck)
   return asset
 }
 

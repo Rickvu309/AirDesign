@@ -9,6 +9,7 @@ export const pictureCopy = {
   "picture-type": "Choose a PNG, JPEG, GIF, WebP or SVG image.",
   "picture-size": `Choose an image under ${largest} and ${most}.`,
   "picture-unread": "Unable to read that image. Choose another.",
+  "picture-refused": "Unable to upload an image. Replace it so others see it.",
   uploading: "Image is still uploading from another device",
   ...picturePanelCopy,
 } as const

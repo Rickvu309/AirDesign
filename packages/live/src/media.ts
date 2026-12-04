@@ -42,16 +42,19 @@ async function sendMedia(deck: string, sha256: string): Promise<"sent" | "refuse
   return put.ok || put.status === 412 ? "sent" : "failed"
 }
 
-export async function flushMedia(deck: string): Promise<{ readonly ok: boolean }> {
+export async function flushMedia(deck: string): Promise<{ readonly ok: boolean; readonly refused: number }> {
+  let refused = 0
   try {
     const waiting = await queued(deck)
     for (const sha256 of waiting) {
-      if ((await sendMedia(deck, sha256)) === "failed") return { ok: false }
+      const sent = await sendMedia(deck, sha256)
+      if (sent === "failed") return { ok: false, refused }
+      if (sent === "refused") refused += 1
       await changeSlot(queueKey(deck), (stored) => hashList(stored).filter((each) => each !== sha256))
     }
-    return { ok: true }
+    return { ok: true, refused }
   } catch {
-    return { ok: false }
+    return { ok: false, refused }
   }
 }
 

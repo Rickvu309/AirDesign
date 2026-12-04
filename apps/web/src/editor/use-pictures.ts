@@ -1,10 +1,11 @@
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
-import { flushMedia, keepMedia, readMedia } from "@airdesign/live"
+import { keepMedia, readMedia } from "@airdesign/live"
 import { useCallback, useEffect, useRef, useState, type DragEvent, type RefObject } from "react"
 import { readPicture, type PictureFile } from "@/editing/picture-file"
 import type { ThinNotice } from "./thin-notice"
 import { intentWrites } from "./editor-intents"
+import { flushPictures } from "./use-media-flush"
 import { pastedPicture } from "./pasted-picture"
 import { logoNatural, pictureBox } from "./picture-box"
 import type { Point } from "@/editing/slide-geometry"
@@ -96,7 +97,7 @@ export function useDoomPictures(args: {
       setNotice(null)
       const asset = await keepMedia(latest.current.deck, picture.bytes)
       keepUrl(asset, picture.bytes)
-      if (insert(picture, asset, at, name)) void flushMedia(latest.current.deck)
+      if (insert(picture, asset, at, name)) void flushPictures(latest.current.deck)
     },
     [keepUrl, insert],
   )
