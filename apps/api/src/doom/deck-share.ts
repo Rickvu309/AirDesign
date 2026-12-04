@@ -106,12 +106,9 @@ export async function shareDeck(
   const head = await ownedHead(db, parsed.deck, email)
   if ("ok" in head) return head
   if (parsed.email === email) return refused("field")
-  const placed = await db.query<{ fresh: boolean }>(shareSql, [
-    parsed.deck,
-    parsed.email,
-    parsed.role,
-    templateLimits.people,
-  ])
+  const placed = await withLock(db, `deck-share:${parsed.deck}`, (client) =>
+    client.query<{ fresh: boolean }>(shareSql, [parsed.deck, parsed.email, parsed.role, templateLimits.people]),
+  )
   const row = placed.rows[0]
   if (row === undefined) return refused("limit")
   await db.query(wakeSql, [parsed.deck])

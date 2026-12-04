@@ -9,8 +9,7 @@ import * as doom from "@airdesign/doom"
 import { styleOf } from "@airdesign/taste"
 
 import type { OriginalStore } from "../platform/original-store.js"
-import type { Sql } from "../platform/pool.js"
-import { canListInCommunity } from "./deck-access.js"
+import { type Sql, withLock } from "../platform/pool.js"
 import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck-clone.js"
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
@@ -62,7 +61,7 @@ const scopes: Readonly<Record<TemplateScope, string>> = {
   mine: "t.owner = viewer.email",
   shared: `t.owner <> viewer.email and t.published_fold is not null
     and exists (select 1 from deck.template_share s where s.template_id = t.id and s.email = viewer.email)`,
-  community: canListInCommunity("t"),
+  community: "t.visibility = 'community' and t.published_fold is not null",
 }
 const previewFold = "jsonb_set(t.preview_fold, '{revs}', '{}'::jsonb)"
 const listedColumns = `${columns}, ${previewFold} as preview_fold`
@@ -310,13 +309,15 @@ export async function shareTemplate(
   const row = await owned(db, parsed.template, email)
   if ("ok" in row) return row
   if (parsed.email === email) return refused("field")
-  const placed = await db.query<{ fresh: boolean }>(
-    `insert into deck.template_share (template_id, email)
-    select $1, $2 where (select count(*) from deck.template_share where template_id = $1) < $3
-      or exists (select 1 from deck.template_share where template_id = $1 and email = $2)
-    on conflict (template_id, email) do update set email = excluded.email
-    returning email, xmax = 0 as fresh`,
-    [parsed.template, parsed.email, templateLimits.people],
+  const placed = await withLock(db, `template-share:${parsed.template}`, (client) =>
+    client.query<{ fresh: boolean }>(
+      `insert into deck.template_share (template_id, email)
+      select $1, $2 where (select count(*) from deck.template_share where template_id = $1) < $3
+        or exists (select 1 from deck.template_share where template_id = $1 and email = $2)
+      on conflict (template_id, email) do update set email = excluded.email
+      returning email, xmax = 0 as fresh`,
+      [parsed.template, parsed.email, templateLimits.people],
+    ),
   )
   const placedRow = placed.rows[0]
   if (placedRow === undefined) return refused("limit")

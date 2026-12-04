@@ -3,8 +3,8 @@ import type { DeckId, WireRefusal } from "@airdesign/catalog"
 import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
-import type { Sql } from "../platform/pool.js"
-import { canEditDeck, canReadDeck, editorSql } from "./deck-access.js"
+import { type Sql, withLock } from "../platform/pool.js"
+import { canEditDeck, deckRole, editorSql } from "./deck-access.js"
 
 type MediaRow = { readonly key: string; readonly bytes: number }
 
@@ -28,7 +28,7 @@ async function unowned(db: Sql, deck: DeckId, email: string) {
 }
 
 async function unreadable(db: Sql, deck: DeckId, email: string) {
-  return (await canReadDeck(db, email, deck)) ? undefined : refused("owner")
+  return (await deckRole(db, deck, email)) === undefined ? refused("owner") : undefined
 }
 
 export function mediaKey(email: string, deck: DeckId, sha256: string): string {
@@ -50,14 +50,9 @@ async function placedMedia(
   if (missing !== undefined) return missing
   if (parsed.bytes < 1 || parsed.bytes >= limits.media) return refused("limit")
   const key = mediaKey(email, parsed.deck, parsed.sha256)
-  const inserted = await db.query<MediaRow>(insertSql, [
-    parsed.deck,
-    email,
-    key,
-    parsed.sha256,
-    parsed.bytes,
-    limits.bytes,
-  ])
+  const inserted = await withLock(db, `media:${parsed.deck}`, (client) =>
+    client.query<MediaRow>(insertSql, [parsed.deck, email, key, parsed.sha256, parsed.bytes, limits.bytes]),
+  )
   const row = inserted.rows[0] ?? (await held(db, parsed.deck, parsed.sha256))
   if (row === undefined) return (await unowned(db, parsed.deck, email)) ?? refused("limit")
   return row.bytes === parsed.bytes ? { ok: true, row } : refused("present")
