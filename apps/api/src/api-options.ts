@@ -1,0 +1,44 @@
+import type { LayoutComparison } from "@airdesign/fonts"
+
+import type { FeedbackSender } from "./account/linear-feedback.js"
+import type { IntercomSecrets } from "./account/intercom-token.js"
+import type { AiraSettings } from "./aira/aira.js"
+import type { Closing } from "./aira/aira-closing.js"
+import type { FontSource } from "./platform/font-source.js"
+import type { DeckListen } from "./platform/listen.js"
+import type { Sender } from "./platform/mail.js"
+import type { OriginalStore } from "./platform/original-store.js"
+import type { PinnedNet } from "./platform/pinned-net.js"
+import type { Sql } from "./platform/pool.js"
+import type { InstrumentMcp, ReportCrash, Track } from "./signals/signals.js"
+
+export type ApiOptions = {
+  readonly session: Sql
+  readonly deck: Sql
+  readonly listen: DeckListen
+  readonly forwardFeedback?: FeedbackSender
+  readonly send: Sender
+  readonly publicOrigin: string
+  readonly siteOrigin: string
+  readonly cookieDomain?: string
+  readonly now?: () => number
+  readonly mint?: () => string
+  readonly hosts?: readonly string[]
+  readonly resource: string
+  readonly commit?: string
+  readonly smokeToken?: string
+  readonly originals?: OriginalStore
+  readonly fonts?: FontSource
+  readonly recordFontComparison?: (result: LayoutComparison) => void
+  readonly imageNet?: PinnedNet
+  readonly clientNet?: PinnedNet
+  readonly screenshotWait?: number
+  readonly viewHold?: number
+  readonly aira?: AiraSettings
+  readonly closing?: Closing
+  readonly forwardSecret?: string
+  readonly track?: Track
+  readonly crash?: ReportCrash
+  readonly instrumentMcp?: InstrumentMcp
+  readonly intercom?: IntercomSecrets
+}
