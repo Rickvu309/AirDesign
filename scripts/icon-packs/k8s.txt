@@ -1,0 +1,28 @@
+pod | k8s:icons/svg/resources/unlabeled/pod.svg | Pod | pods, container, workload
+deployment | k8s:icons/svg/resources/unlabeled/deploy.svg | Deployment | deploy, workload, rollout
+service | k8s:icons/svg/resources/unlabeled/svc.svg | Service | svc, cluster ip, endpoint
+ingress | k8s:icons/svg/resources/unlabeled/ing.svg | Ingress | ing, http routing, gateway
+namespace | k8s:icons/svg/resources/unlabeled/ns.svg | Namespace | ns, tenant
+replicaset | k8s:icons/svg/resources/unlabeled/rs.svg | ReplicaSet | rs, replicas
+statefulset | k8s:icons/svg/resources/unlabeled/sts.svg | StatefulSet | sts, stateful
+daemonset | k8s:icons/svg/resources/unlabeled/ds.svg | DaemonSet | ds, agent
+job | k8s:icons/svg/resources/unlabeled/job.svg | Job | batch job
+cronjob | k8s:icons/svg/resources/unlabeled/cronjob.svg | CronJob | cron, schedule
+configmap | k8s:icons/svg/resources/unlabeled/cm.svg | ConfigMap | cm, config, configuration
+secret | k8s:icons/svg/resources/unlabeled/secret.svg | Secret | secrets, credentials
+persistent-volume | k8s:icons/svg/resources/unlabeled/pv.svg | PersistentVolume | pv, volume, storage
+persistent-volume-claim | k8s:icons/svg/resources/unlabeled/pvc.svg | PersistentVolumeClaim | pvc, volume claim, storage
+storage-class | k8s:icons/svg/resources/unlabeled/sc.svg | StorageClass | sc, storage
+hpa | k8s:icons/svg/resources/unlabeled/hpa.svg | HorizontalPodAutoscaler | autoscaler, autoscaling, scaling
+network-policy | k8s:icons/svg/resources/unlabeled/netpol.svg | NetworkPolicy | netpol, firewall rules
+service-account | k8s:icons/svg/resources/unlabeled/sa.svg | ServiceAccount | sa, identity
+role | k8s:icons/svg/resources/unlabeled/role.svg | Role | rbac, permissions
+cluster-role | k8s:icons/svg/resources/unlabeled/c-role.svg | ClusterRole | rbac, permissions
+crd | k8s:icons/svg/resources/unlabeled/crd.svg | CustomResourceDefinition | custom resource, operator
+endpoints | k8s:icons/svg/resources/unlabeled/ep.svg | Endpoints | ep, endpoint slice
+node | k8s:icons/svg/infrastructure_components/unlabeled/node.svg | Node | worker, machine, host
+control-plane | k8s:icons/svg/infrastructure_components/unlabeled/control-plane.svg | Control plane | master, api server, cluster
+etcd | k8s:icons/svg/infrastructure_components/unlabeled/etcd.svg | etcd | key value store, cluster state
+kubernetes | logos:kubernetes | Kubernetes | k8s, cluster, container orchestration
+helm | logos:helm | Helm | chart, package manager
+argo | logos:argo-icon | Argo | argo cd, gitops, workflows

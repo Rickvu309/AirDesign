@@ -9,6 +9,10 @@
       "types": "./dist/icon-names.d.ts",
       "import": "./dist/icon-names.js"
     },
+    "./icon-search": {
+      "types": "./dist/icon-search.d.ts",
+      "import": "./dist/icon-search.js"
+    },
     "./undo-copy": {
       "types": "./dist/undo-copy.d.ts",
       "import": "./dist/undo-copy.js"

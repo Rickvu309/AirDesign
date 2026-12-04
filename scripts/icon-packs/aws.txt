@@ -1,0 +1,86 @@
+ec2 | aws:Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2_64.svg | Amazon Elastic Compute Cloud (EC2) | vm, virtual machine, instance, server, compute
+lambda | aws:Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg | AWS Lambda | function, serverless, faas
+ecs | aws:Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Container-Service_64.svg | Amazon Elastic Container Service (ECS) | containers, docker, tasks
+eks | aws:Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Kubernetes-Service_64.svg | Amazon Elastic Kubernetes Service (EKS) | kubernetes, k8s, cluster
+fargate | aws:Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_AWS-Fargate_64.svg | AWS Fargate | serverless containers
+ecr | aws:Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Container-Registry_64.svg | Amazon Elastic Container Registry (ECR) | registry, container images
+elastic-beanstalk | aws:Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Elastic-Beanstalk_64.svg | AWS Elastic Beanstalk | paas, web app
+ec2-auto-scaling | aws:Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2-Auto-Scaling_64.svg | Amazon EC2 Auto Scaling | autoscaling, scaling
+s3 | aws:Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg | Amazon Simple Storage Service (S3) | bucket, object storage, blob storage, storage
+s3-glacier | aws:Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service-Glacier_64.svg | Amazon S3 Glacier | archive, cold storage
+ebs | aws:Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Elastic-Block-Store_64.svg | Amazon Elastic Block Store (EBS) | volume, disk, block storage
+efs | aws:Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-EFS_64.svg | Amazon Elastic File System (EFS) | file system, nfs, shared storage
+fsx | aws:Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-FSx_64.svg | Amazon FSx | file system, windows file server, lustre
+backup | aws:Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_AWS-Backup_64.svg | AWS Backup | snapshots, restore
+rds | aws:Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-RDS_64.svg | Amazon Relational Database Service (RDS) | database, sql, relational, postgres, mysql
+aurora | aws:Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Aurora_64.svg | Amazon Aurora | database, sql, relational, postgres, mysql
+dynamodb | aws:Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-DynamoDB_64.svg | Amazon DynamoDB | nosql, key value, database, table
+elasticache | aws:Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-ElastiCache_64.svg | Amazon ElastiCache | cache, redis, memcached, valkey
+documentdb | aws:Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-DocumentDB_64.svg | Amazon DocumentDB | document database, mongodb, nosql
+neptune | aws:Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Neptune_64.svg | Amazon Neptune | graph database
+dms | aws:Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_AWS-Database-Migration-Service_64.svg | AWS Database Migration Service (DMS) | migration, replication
+vpc | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-Virtual-Private-Cloud_64.svg | Amazon Virtual Private Cloud (VPC) | network, virtual network
+cloudfront | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-CloudFront_64.svg | Amazon CloudFront | cdn, edge, content delivery
+route-53 | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-Route-53_64.svg | Amazon Route 53 | dns, domain, route53
+api-gateway | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-API-Gateway_64.svg | Amazon API Gateway | api, rest, http api, websocket api, gateway
+elb | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Elastic-Load-Balancing_64.svg | Elastic Load Balancing (ELB) | alb, nlb, load balancer, application load balancer, network load balancer
+direct-connect | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Direct-Connect_64.svg | AWS Direct Connect | dedicated connection, on premises link
+transit-gateway | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Transit-Gateway_64.svg | AWS Transit Gateway | tgw, hub, network hub
+privatelink | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-PrivateLink_64.svg | AWS PrivateLink | vpc endpoint, private endpoint
+site-to-site-vpn | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Site-to-Site-VPN_64.svg | AWS Site-to-Site VPN | vpn, ipsec, tunnel
+vpc-lattice | aws:Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-VPC-Lattice_64.svg | Amazon VPC Lattice | service network, service mesh
+sqs | aws:Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Queue-Service_64.svg | Amazon Simple Queue Service (SQS) | queue, message queue, messages
+sns | aws:Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Notification-Service_64.svg | Amazon Simple Notification Service (SNS) | notification, pub sub, topic, fan out
+eventbridge | aws:Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-EventBridge_64.svg | Amazon EventBridge | event bus, events, scheduler
+step-functions | aws:Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_AWS-Step-Functions_64.svg | AWS Step Functions | workflow, state machine, orchestration
+mq | aws:Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-MQ_64.svg | Amazon MQ | message broker, activemq, rabbitmq
+appsync | aws:Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_AWS-AppSync_64.svg | AWS AppSync | graphql, api
+athena | aws:Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Athena_64.svg | Amazon Athena | sql query, query, analytics
+glue | aws:Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Glue_64.svg | AWS Glue | etl, data catalog, crawler
+redshift | aws:Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Redshift_64.svg | Amazon Redshift | data warehouse, warehouse, analytics
+emr | aws:Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-EMR_64.svg | Amazon EMR | spark, hadoop, big data
+kinesis-data-streams | aws:Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Kinesis-Data-Streams_64.svg | Amazon Kinesis Data Streams | kinesis, stream, streaming
+firehose | aws:Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Data-Firehose_64.svg | Amazon Data Firehose | kinesis firehose, delivery stream, streaming
+msk | aws:Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Managed-Streaming-for-Apache-Kafka_64.svg | Amazon Managed Streaming for Apache Kafka (MSK) | kafka, stream, streaming
+opensearch | aws:Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-OpenSearch-Service_64.svg | Amazon OpenSearch Service | search, elasticsearch, logs
+bedrock | aws:Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Bedrock_64.svg | Amazon Bedrock | llm, generative ai, genai, foundation models, ai
+bedrock-agentcore | aws:Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Bedrock-AgentCore_64.svg | Amazon Bedrock AgentCore | agents, ai agents
+sagemaker | aws:Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-SageMaker-AI_64.svg | Amazon SageMaker AI | machine learning, ml, model training
+rekognition | aws:Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Rekognition_64.svg | Amazon Rekognition | vision, image recognition
+q | aws:Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Q_64.svg | Amazon Q | assistant, ai assistant
+iam | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Identity-and-Access-Management_64.svg | AWS Identity and Access Management (IAM) | roles, policies, permissions, identity
+iam-identity-center | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-IAM-Identity-Center_64.svg | AWS IAM Identity Center | sso, single sign on
+cognito | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Cognito_64.svg | Amazon Cognito | auth, sign in, user pool, login
+kms | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Key-Management-Service_64.svg | AWS Key Management Service (KMS) | keys, encryption
+secrets-manager | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Secrets-Manager_64.svg | AWS Secrets Manager | secrets, credentials, passwords
+waf | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-WAF_64.svg | AWS WAF | web application firewall, firewall
+shield | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Shield_64.svg | AWS Shield | ddos, protection
+guardduty | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-GuardDuty_64.svg | Amazon GuardDuty | threat detection
+acm | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Certificate-Manager_64.svg | AWS Certificate Manager (ACM) | certificate, tls, ssl
+security-hub | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Security-Hub_64.svg | AWS Security Hub | security findings, compliance
+network-firewall | aws:Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Network-Firewall_64.svg | AWS Network Firewall | firewall
+cloudwatch | aws:Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-CloudWatch_64.svg | Amazon CloudWatch | monitoring, metrics, logs, alarms, observability
+cloudtrail | aws:Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-CloudTrail_64.svg | AWS CloudTrail | audit, audit log
+cloudformation | aws:Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-CloudFormation_64.svg | AWS CloudFormation | infrastructure as code, iac, stack, template
+systems-manager | aws:Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Systems-Manager_64.svg | AWS Systems Manager | ssm, parameter store, patching
+config | aws:Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Config_64.svg | AWS Config | configuration, compliance rules
+organizations | aws:Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Organizations_64.svg | AWS Organizations | accounts, multi account, org
+codepipeline | aws:Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodePipeline_64.svg | AWS CodePipeline | ci cd, pipeline, deploy
+codebuild | aws:Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeBuild_64.svg | AWS CodeBuild | build, ci
+cdk | aws:Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-Cloud-Development-Kit_64.svg | AWS Cloud Development Kit (CDK) | infrastructure as code, iac
+x-ray | aws:Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-X-Ray_64.svg | AWS X-Ray | tracing, traces, observability
+amplify | aws:Architecture-Service-Icons_07312026/Arch_Front-End-Web-Mobile/64/Arch_AWS-Amplify_64.svg | AWS Amplify | frontend, web hosting, mobile
+ses | aws:Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-Simple-Email-Service_64.svg | Amazon Simple Email Service (SES) | email, mail
+iot-core | aws:Architecture-Service-Icons_07312026/Arch_Internet-of-Things/64/Arch_AWS-IoT-Core_64.svg | AWS IoT Core | iot, devices, mqtt
+cloud | aws:Architecture-Group-Icons_07312026/AWS-Cloud_32.svg | AWS Cloud | cloud zone, group
+cloud-logo | aws:Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg | AWS Cloud logo | aws logo, cloud zone, group
+region | aws:Architecture-Group-Icons_07312026/Region_32.svg | Region | aws region, zone, group
+account | aws:Architecture-Group-Icons_07312026/AWS-Account_32.svg | AWS Account | account zone, group
+vpc-group | aws:Architecture-Group-Icons_07312026/Virtual-private-cloud-VPC_32.svg | Virtual private cloud (VPC) group | vpc zone, network zone, group
+public-subnet | aws:Architecture-Group-Icons_07312026/Public-subnet_32.svg | Public subnet | subnet, public, dmz, group
+private-subnet | aws:Architecture-Group-Icons_07312026/Private-subnet_32.svg | Private subnet | subnet, private, group
+auto-scaling-group | aws:Architecture-Group-Icons_07312026/Auto-Scaling-group_32.svg | Auto Scaling group | asg, autoscaling, group
+corporate-data-center | aws:Architecture-Group-Icons_07312026/Corporate-data-center_32.svg | Corporate data center | on premises, datacenter, office, group
+server-contents | aws:Architecture-Group-Icons_07312026/Server-contents_32.svg | Server contents | server, rack, group
+ec2-instance-contents | aws:Architecture-Group-Icons_07312026/EC2-instance-contents_32.svg | EC2 instance contents | instance, group
+spot-fleet | aws:Architecture-Group-Icons_07312026/Spot-Fleet_32.svg | Spot Fleet | spot instances, group

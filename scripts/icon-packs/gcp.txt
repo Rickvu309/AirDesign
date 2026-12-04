@@ -1,0 +1,40 @@
+compute-engine | gcp-core:Unique Icons/Compute Engine/SVG/ComputeEngine-512-color-rgb.svg | Compute Engine | gce, vm, virtual machine, instance, server, compute
+gke | gcp-core:Unique Icons/GKE/SVG/GKE-512-color.svg | Google Kubernetes Engine (GKE) | kubernetes, k8s, cluster
+cloud-run | gcp-core:Unique Icons/Cloud Run/SVG/CloudRun-512-color-rgb.svg | Cloud Run | serverless, containers
+cloud-sql | gcp-core:Unique Icons/Cloud SQL/SVG/CloudSQL-512-color.svg | Cloud SQL | database, sql, relational, postgres, mysql
+spanner | gcp-core:Unique Icons/Cloud Spanner/SVG/CloudSpanner-512-color.svg | Spanner | cloud spanner, database, distributed sql
+alloydb | gcp-core:Unique Icons/AlloyDB/SVG/AlloyDB-512-color.svg | AlloyDB for PostgreSQL | database, postgres
+cloud-storage | gcp-core:Unique Icons/Cloud Storage/SVG/Cloud_Storage-512-color.svg | Cloud Storage | gcs, bucket, object storage, storage
+bigquery | gcp-core:Unique Icons/BigQuery/SVG/BigQuery-512-color.svg | BigQuery | data warehouse, warehouse, analytics, bq
+vertex-ai | gcp-core:Unique Icons/Vertex AI/SVG/VertexAI-512-color.svg | Vertex AI | machine learning, ml, gemini, llm, ai
+apigee | gcp-core:Unique Icons/Apigee/SVG/Apigee-512-color-rgb.svg | Apigee API Management | api, api management, gateway
+looker | gcp-core:Unique Icons/Looker/SVG/Looker-512-color.svg | Looker | bi, dashboards, reporting
+security-command-center | gcp-core:Unique Icons/Security Command Center/SVG/SecurityCommandCenter-512-color.svg | Security Command Center | scc, security findings
+cloud-functions | gcp-legacy:cloud_functions/cloud_functions.svg | Cloud Run functions | cloud functions, function, serverless, faas
+app-engine | gcp-legacy:app_engine/app_engine.svg | App Engine | paas, web app
+pubsub | gcp-legacy:pubsub/pubsub.svg | Pub/Sub | pub sub, queue, messaging, topic, events
+bigtable | gcp-legacy:bigtable/bigtable.svg | Bigtable | nosql, wide column, database
+firestore | gcp-legacy:firestore/firestore.svg | Firestore | document database, nosql, database
+memorystore | gcp-legacy:memorystore/memorystore.svg | Memorystore | cache, redis, memcached, valkey
+persistent-disk | gcp-legacy:persistent_disk/persistent_disk.svg | Persistent Disk | disk, volume, block storage
+load-balancing | gcp-legacy:cloud_load_balancing/cloud_load_balancing.svg | Cloud Load Balancing | load balancer, lb
+cloud-cdn | gcp-legacy:cloud_cdn/cloud_cdn.svg | Cloud CDN | cdn, edge, content delivery
+cloud-dns | gcp-legacy:cloud_dns/cloud_dns.svg | Cloud DNS | dns, domain
+vpc | gcp-legacy:virtual_private_cloud/virtual_private_cloud.svg | Virtual Private Cloud (VPC) | network, virtual network
+cloud-nat | gcp-legacy:cloud_nat/cloud_nat.svg | Cloud NAT | nat, egress
+cloud-vpn | gcp-legacy:cloud_vpn/cloud_vpn.svg | Cloud VPN | vpn, ipsec, tunnel
+cloud-armor | gcp-legacy:cloud_armor/cloud_armor.svg | Cloud Armor | waf, ddos, firewall
+api-gateway | gcp-legacy:cloud_api_gateway/cloud_api_gateway.svg | API Gateway | api, gateway
+iam | gcp-legacy:identity_and_access_management/identity_and_access_management.svg | Identity and Access Management (IAM) | roles, policies, permissions, identity
+kms | gcp-legacy:key_management_service/key_management_service.svg | Cloud Key Management Service (KMS) | keys, encryption
+secret-manager | gcp-legacy:secret_manager/secret_manager.svg | Secret Manager | secrets, credentials, passwords
+dataflow | gcp-legacy:dataflow/dataflow.svg | Dataflow | beam, stream processing, etl, pipeline
+dataproc | gcp-legacy:dataproc/dataproc.svg | Dataproc | spark, hadoop, big data
+composer | gcp-legacy:cloud_composer/cloud_composer.svg | Cloud Composer | airflow, workflow, orchestration
+cloud-build | gcp-legacy:cloud_build/cloud_build.svg | Cloud Build | ci, build, ci cd
+artifact-registry | gcp-legacy:artifact_registry/artifact_registry.svg | Artifact Registry | registry, container images, packages
+cloud-logging | gcp-legacy:cloud_logging/cloud_logging.svg | Cloud Logging | logs, logging
+cloud-monitoring | gcp-legacy:cloud_monitoring/cloud_monitoring.svg | Cloud Monitoring | monitoring, metrics, alerts, observability
+cloud-tasks | gcp-legacy:cloud_tasks/cloud_tasks.svg | Cloud Tasks | task queue, queue
+eventarc | gcp-legacy:eventarc/eventarc.svg | Eventarc | events, event bus
+workflows | gcp-legacy:workflows/workflows.svg | Workflows | workflow, orchestration, state machine

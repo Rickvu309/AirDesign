@@ -1,0 +1,44 @@
+virtual-machines | azure:Azure_Public_Service_Icons/Icons/compute/10021-icon-service-Virtual-Machine.svg | Virtual Machines | vm, virtual machine, instance, server, compute
+vm-scale-sets | azure:Azure_Public_Service_Icons/Icons/compute/10034-icon-service-VM-Scale-Sets.svg | Virtual Machine Scale Sets | vmss, autoscaling, scale set
+app-service | azure:Azure_Public_Service_Icons/Icons/app services/10035-icon-service-App-Services.svg | App Service | web app, paas, app services
+functions | azure:Azure_Public_Service_Icons/Icons/compute/10029-icon-service-Function-Apps.svg | Azure Functions | function app, function, serverless, faas
+aks | azure:Azure_Public_Service_Icons/Icons/containers/10023-icon-service-Kubernetes-Services.svg | Azure Kubernetes Service (AKS) | kubernetes, k8s, cluster
+container-apps | azure:Azure_Public_Service_Icons/Icons/other/02989-icon-service-Container-Apps-Environments.svg | Azure Container Apps | serverless containers, containers
+container-registry | azure:Azure_Public_Service_Icons/Icons/containers/10105-icon-service-Container-Registries.svg | Azure Container Registry | acr, registry, container images
+sql-database | azure:Azure_Public_Service_Icons/Icons/databases/10130-icon-service-SQL-Database.svg | Azure SQL Database | database, sql, sql server, relational
+cosmos-db | azure:Azure_Public_Service_Icons/Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg | Azure Cosmos DB | nosql, document database, database
+postgresql | azure:Azure_Public_Service_Icons/Icons/databases/10131-icon-service-Azure-Database-PostgreSQL-Server.svg | Azure Database for PostgreSQL | postgres, database, relational
+cache-for-redis | azure:Azure_Public_Service_Icons/Icons/databases/10137-icon-service-Cache-Redis.svg | Azure Cache for Redis | redis, cache
+storage-accounts | azure:Azure_Public_Service_Icons/Icons/storage/10086-icon-service-Storage-Accounts.svg | Storage accounts | storage, storage account
+blob-storage | azure:Azure_Public_Service_Icons/Icons/general/10780-icon-service-Blob-Block.svg | Blob Storage | blob, bucket, object storage
+service-bus | azure:Azure_Public_Service_Icons/Icons/integration/10836-icon-service-Azure-Service-Bus.svg | Azure Service Bus | queue, message queue, messaging, topic
+event-hubs | azure:Azure_Public_Service_Icons/Icons/analytics/00039-icon-service-Event-Hubs.svg | Event Hubs | stream, streaming, kafka, events
+event-grid | azure:Azure_Public_Service_Icons/Icons/integration/10206-icon-service-Event-Grid-Topics.svg | Event Grid | events, event bus, pub sub
+logic-apps | azure:Azure_Public_Service_Icons/Icons/integration/02631-icon-service-Logic-Apps.svg | Logic Apps | workflow, orchestration, integration
+api-management | azure:Azure_Public_Service_Icons/Icons/integration/10042-icon-service-API-Management-Services.svg | API Management | apim, api, gateway
+front-door | azure:Azure_Public_Service_Icons/Icons/networking/10073-icon-service-Front-Door-and-CDN-Profiles.svg | Azure Front Door and CDN | cdn, edge, global load balancer
+application-gateway | azure:Azure_Public_Service_Icons/Icons/networking/10076-icon-service-Application-Gateways.svg | Application Gateway | app gateway, layer 7, load balancer, waf
+load-balancer | azure:Azure_Public_Service_Icons/Icons/networking/10062-icon-service-Load-Balancers.svg | Load Balancer | lb, load balancer
+vnet | azure:Azure_Public_Service_Icons/Icons/networking/10061-icon-service-Virtual-Networks.svg | Virtual Network | vnet, network, virtual network
+subnet | azure:Azure_Public_Service_Icons/Icons/networking/02742-icon-service-Subnet.svg | Subnet | subnet, network
+network-security-group | azure:Azure_Public_Service_Icons/Icons/networking/10067-icon-service-Network-Security-Groups.svg | Network security group | nsg, firewall rules
+firewall | azure:Azure_Public_Service_Icons/Icons/networking/10084-icon-service-Firewalls.svg | Azure Firewall | firewall
+vpn-gateway | azure:Azure_Public_Service_Icons/Icons/networking/10063-icon-service-Virtual-Network-Gateways.svg | VPN Gateway | vpn, virtual network gateway, tunnel
+expressroute | azure:Azure_Public_Service_Icons/Icons/networking/10079-icon-service-ExpressRoute-Circuits.svg | ExpressRoute | dedicated connection, on premises link
+dns | azure:Azure_Public_Service_Icons/Icons/networking/10064-icon-service-DNS-Zones.svg | Azure DNS | dns, domain
+key-vault | azure:Azure_Public_Service_Icons/Icons/security/10245-icon-service-Key-Vaults.svg | Key Vault | keys, secrets, certificates, encryption
+managed-identity | azure:Azure_Public_Service_Icons/Icons/identity/10227-icon-service-Managed-Identities.svg | Managed identities | identity, entra, service identity
+app-registrations | azure:Azure_Public_Service_Icons/Icons/identity/10232-icon-service-App-Registrations.svg | App registrations | entra, oauth, client, identity
+monitor | azure:Azure_Public_Service_Icons/Icons/monitor/00001-icon-service-Monitor.svg | Azure Monitor | monitoring, metrics, alerts, observability
+application-insights | azure:Azure_Public_Service_Icons/Icons/monitor/00012-icon-service-Application-Insights.svg | Application Insights | apm, tracing, telemetry
+log-analytics | azure:Azure_Public_Service_Icons/Icons/monitor/00009-icon-service-Log-Analytics-Workspaces.svg | Log Analytics workspace | logs, logging, kql
+openai | azure:Azure_Public_Service_Icons/Icons/ai + machine learning/03438-icon-service-Azure-OpenAI.svg | Azure OpenAI | llm, gpt, generative ai, genai
+ai-foundry | azure:Azure_Public_Service_Icons/Icons/ai + machine learning/035746832-icon-service-AI-Foundry.svg | Azure AI Foundry | ai, agents, models, llm
+machine-learning | azure:Azure_Public_Service_Icons/Icons/ai + machine learning/038470510-icon-service-Azure-Machine-Learning.svg | Azure Machine Learning | ml, model training
+ai-search | azure:Azure_Public_Service_Icons/Icons/ai + machine learning/10044-icon-service-Cognitive-Search.svg | Azure AI Search | search, vector search, cognitive search
+data-factory | azure:Azure_Public_Service_Icons/Icons/analytics/10126-icon-service-Data-Factories.svg | Data Factory | etl, pipeline, adf
+databricks | azure:Azure_Public_Service_Icons/Icons/analytics/10787-icon-service-Azure-Databricks.svg | Azure Databricks | spark, lakehouse, big data
+devops | azure:Azure_Public_Service_Icons/Icons/devops/10261-icon-service-Azure-DevOps.svg | Azure DevOps | ci cd, pipeline, repos
+defender | azure:Azure_Public_Service_Icons/Icons/security/10241-icon-service-Microsoft-Defender-for-Cloud.svg | Microsoft Defender for Cloud | security, threat protection
+resource-group | azure:Azure_Public_Service_Icons/Icons/general/10007-icon-service-Resource-Groups.svg | Resource group | group, resource group
+subscription | azure:Azure_Public_Service_Icons/Icons/general/10002-icon-service-Subscriptions.svg | Subscription | account, billing

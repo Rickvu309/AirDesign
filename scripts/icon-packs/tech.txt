@@ -1,0 +1,47 @@
+postgresql | logos:postgresql | PostgreSQL | postgres, pg, sql, database, relational
+mysql | logos:mysql-icon | MySQL | sql, database, relational
+redis | logos:redis | Redis | cache, key value, in memory
+mongodb | logos:mongodb-icon | MongoDB | mongo, document database, nosql
+cassandra | logos:cassandra | Apache Cassandra | wide column, nosql, database
+clickhouse | logos:clickhouse-icon | ClickHouse | olap, analytics database, columnar
+elasticsearch | logos:elasticsearch | Elasticsearch | search, elastic, logs
+influxdb | logos:influxdb-icon | InfluxDB | time series, metrics database
+memcached | logos:memcached | Memcached | cache, in memory
+sqlite | logos:sqlite | SQLite | embedded database, sql, database
+kafka | logos:kafka-icon | Apache Kafka | stream, streaming, event log, topic, broker
+rabbitmq | logos:rabbitmq-icon | RabbitMQ | queue, message broker, amqp
+nats | logos:nats-icon | NATS | messaging, pub sub
+spark | logos:spark | Apache Spark | big data, batch processing
+airflow | logos:airflow-icon | Apache Airflow | workflow, dag, orchestration, scheduler
+docker | logos:docker-icon | Docker | container, image, containers
+terraform | logos:terraform-icon | Terraform | infrastructure as code, iac, hcl
+ansible | logos:ansible | Ansible | configuration management, automation, playbook
+vault | logos:vault-icon | HashiCorp Vault | secrets, credentials, encryption
+consul | logos:consul | Consul | service discovery, service mesh
+envoy | logos:envoy-icon | Envoy | proxy, service mesh, sidecar
+nginx | logos:nginx | NGINX | web server, reverse proxy, proxy, load balancer
+cloudflare | logos:cloudflare-icon | Cloudflare | cdn, edge, dns, waf
+prometheus | logos:prometheus | Prometheus | metrics, monitoring, alerting
+grafana | logos:grafana | Grafana | dashboards, observability, monitoring
+opentelemetry | logos:opentelemetry-icon | OpenTelemetry | otel, tracing, telemetry
+jenkins | logos:jenkins | Jenkins | ci, ci cd, build
+github | logos:github-icon | GitHub | git, repository, repo, source code
+github-actions | logos:github-actions | GitHub Actions | ci, ci cd, workflow
+gitlab | logos:gitlab-icon | GitLab | git, repository, ci cd
+git | logos:git-icon | Git | version control, repository
+graphql | logos:graphql | GraphQL | api, query
+openapi | logos:openapi-icon | OpenAPI | rest, api, swagger
+websocket | logos:websocket | WebSocket | realtime, ws, socket
+nodejs | logos:nodejs-icon | Node.js | node, javascript runtime, backend
+python | logos:python | Python | py, backend
+go | logos:go | Go | golang, backend
+java | logos:java | Java | jvm, backend
+typescript | logos:typescript-icon | TypeScript | ts, javascript
+rust | logos:rust | Rust | backend, systems
+react | logos:react | React | frontend, web app, ui
+nextjs | logos:nextjs-icon | Next.js | next, frontend, web app
+django | logos:django-icon | Django | python web framework, backend
+fastapi | logos:fastapi-icon | FastAPI | python api, backend
+spring | logos:spring-icon | Spring | spring boot, java, backend
+pytorch | logos:pytorch-icon | PyTorch | machine learning, ml, deep learning
+tensorflow | logos:tensorflow | TensorFlow | machine learning, ml, deep learning
