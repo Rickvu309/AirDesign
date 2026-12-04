@@ -6,9 +6,11 @@ const packages = fileURLToPath(new URL("../../../packages/", import.meta.url))
 
 registerHooks({
   resolve(specifier, context, next) {
-    const workspace = /^@airdesign\/([a-z0-9-]+)$/.exec(specifier)
+    const workspace = /^@airdesign\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/.exec(specifier)
     if (workspace !== null) {
-      return { url: pathToFileURL(`${packages}${workspace[1] ?? ""}/src/index.ts`).href, shortCircuit: true }
+      const [, name = "", part = "index"] = workspace
+      const source = `${packages}${name}/src/${part}.ts`
+      if (existsSync(source)) return { url: pathToFileURL(source).href, shortCircuit: true }
     }
     if (specifier.startsWith(".") && specifier.endsWith(".js") && context.parentURL !== undefined) {
       const source = new URL(specifier.replace(/\.js$/, ".ts"), context.parentURL)
