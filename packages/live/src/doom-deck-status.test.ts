@@ -42,6 +42,7 @@ function steered(remote: DoomRemote) {
   let answer: Answer = "server"
   let release: () => void = () => undefined
   let holding = 0
+  let sent = 0
   const wrapped: DoomRemote = {
     ...remote,
     since: async (body, signal) => {
@@ -49,6 +50,7 @@ function steered(remote: DoomRemote) {
       return remote.since(body, signal)
     },
     edit: async (body) => {
+      sent += 1
       if (answer === "offline") throw new TypeError("offline")
       if (answer === "held") await new Promise<void>((resolve) => (release = resolve))
       return answer === "server" || answer === "held" ? remote.edit(body) : answer
@@ -61,6 +63,7 @@ function steered(remote: DoomRemote) {
     },
     release: () => release(),
     holding: () => holding,
+    sent: () => sent,
   }
 }
 
@@ -127,6 +130,52 @@ describe("a deck's status", () => {
     expect(await mine.sync()).toEqual({ ok: false, reason: "blocked", refusal: "session" })
     expect(mine.status()).toEqual({ kind: "blocked" })
     expect(mine.pending()).toHaveLength(1)
+  })
+
+  it("waits to send again when AirDesign fails to take an edit, and saves once it does", async () => {
+    const { steer, mine } = await pair()
+    steer.answer({ ok: false, refusal: "server" })
+    mine.push([{ node: card, prop: "name", value: "Later" }])
+    expect(await mine.sync()).toEqual({ ok: false, reason: "offline" })
+    expect(mine.pending()).toHaveLength(1)
+    steer.answer("server")
+    expect(await mine.sync()).toEqual({ ok: true })
+    expect(mine.status()).toEqual({ kind: "saved" })
+  })
+
+  it("stops sending an edit the server cannot read while it keeps following the deck", async () => {
+    const { steer, mine, theirs } = await pair()
+    const stop = new AbortController()
+    const following = mine.follow(stop.signal)
+    await expect.poll(() => steer.holding()).toBe(1)
+    steer.answer({ ok: false, refusal: "payload" })
+    mine.push([{ node: card, prop: "name", value: "Stuck" }])
+    await expect.poll(() => mine.status()).toEqual({ kind: "blocked" })
+    for (const chars of ["one", "two", "three"]) {
+      theirs.push([{ node: title, prop: "text", value: words(chars) }])
+      expect(await theirs.sync()).toEqual({ ok: true })
+    }
+    await expect.poll(() => mine.server().rev).toBe(theirs.server().rev)
+    expect(steer.sent()).toBe(1)
+    expect(mine.pending()).toHaveLength(1)
+    stop.abort()
+    await following
+  })
+
+  it("sends an edit refused for a lapsed session again once following shows the session is back", async () => {
+    const { steer, mine, theirs } = await pair()
+    const stop = new AbortController()
+    const following = mine.follow(stop.signal)
+    await expect.poll(() => steer.holding()).toBe(1)
+    steer.answer({ ok: false, refusal: "session" })
+    mine.push([{ node: card, prop: "name", value: "Back" }])
+    await expect.poll(() => mine.status()).toEqual({ kind: "blocked" })
+    steer.answer("server")
+    theirs.push([{ node: title, prop: "text", value: words("theirs") }])
+    expect(await theirs.sync()).toEqual({ ok: true })
+    await expect.poll(() => mine.status()).toEqual({ kind: "saved" })
+    stop.abort()
+    await following
   })
 
   it("says how many edits a refusal set aside, counting the edits queued behind it, until the notices are cleared", async () => {

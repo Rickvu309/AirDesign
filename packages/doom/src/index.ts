@@ -56,7 +56,7 @@ export { paletteColorVars } from "./paint.js"
 export { type NodeType, type PropName, type Props, type WriteKey, props } from "./props.js"
 export { textFromMarkdown, textToMarkdown } from "./markdown.js"
 export { readEdit } from "./read-write.js"
-export { type Expectation, type Refusal, isRefusal } from "./refusal.js"
+export { type Expectation, type Refusal, isRefusal, refusalKinds } from "./refusal.js"
 export {
   type Author,
   type Edit,
