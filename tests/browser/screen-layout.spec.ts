@@ -34,6 +34,11 @@ const shown = {
   aira: "[data-mobile-deck]",
 } as const
 
+const ready = {
+  editor: "[data-editor-ready]",
+  aira: "[data-mobile-deck] h1",
+} as const
+
 const entry = (page: Page, number: number) => page.locator(`[data-slide-entry="${String(number)}"]`)
 
 async function deviceContext(context: BrowserContext, page: Page, device: Device) {
@@ -73,21 +78,19 @@ test("each screen on the device list gets its layout, with nothing to scroll sid
   context,
   stack,
 }) => {
+  test.setTimeout(180_000)
   const address = await deckOnThirdSlide(page, context, stack)
-  await Promise.all(
-    devices.map(async (device) => {
-      const sized = await deviceContext(context, page, device)
-      try {
-        const tab = await openOn(sized, stack, address)
-        await expect(tab.locator(shown[device.layout]), device.name).toBeVisible()
-        await expect(tab.locator(shown[device.layout === "editor" ? "aira" : "editor"]), device.name).toHaveCount(0)
-        if (!compactEditorPending.has(device.name))
-          expect(await sidewaysScroll(tab), device.name).toBeLessThanOrEqual(0)
-      } finally {
-        await sized.close()
-      }
-    }),
-  )
+  for (const device of devices) {
+    const sized = await deviceContext(context, page, device)
+    try {
+      const tab = await openOn(sized, stack, address)
+      await tab.locator(ready[device.layout]).waitFor()
+      await expect(tab.locator(shown[device.layout === "editor" ? "aira" : "editor"]), device.name).toHaveCount(0)
+      if (!compactEditorPending.has(device.name)) expect(await sidewaysScroll(tab), device.name).toBeLessThanOrEqual(0)
+    } finally {
+      await sized.close()
+    }
+  }
 })
 
 test("folding and unfolding switches the layout in place on the same deck and slide", async ({
@@ -139,6 +142,31 @@ test("a fold turned upright mid-drag keeps the editor until the finger lifts", a
     await tab.mouse.up()
     await expect(tab.locator(shown.aira)).toBeVisible()
     expect(new URL(tab.url()).pathname + new URL(tab.url()).search).toBe(address)
+  } finally {
+    await sized.close()
+  }
+})
+
+test("the keyboard rising under slide text on a sideways tablet keeps the editor", async ({ page, context, stack }) => {
+  const address = await deckOnThirdSlide(page, context, stack)
+  const tablet = devices.find((device) => device.name === "iPad mini sideways")
+  if (tablet === undefined) throw new Error("no tablet")
+  const sized = await deviceContext(context, page, tablet)
+  try {
+    const tab = await openOn(sized, stack, address)
+    await tab.locator(shown.editor).waitFor()
+    const title = await tab.locator("[data-slide-box] [data-node]").filter({ hasText: "Untitled" }).last().boundingBox()
+    if (title === null) throw new Error("no title")
+    await tab.mouse.dblclick(title.x + 12, title.y + title.height / 2)
+    await expect(tab.locator("[data-text-editor]")).toBeFocused()
+
+    await tab.setViewportSize({ width: 1024, height: 440 })
+    await tab.evaluate(() => new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled))))
+    await expect(tab.locator("[data-text-editor]")).toBeFocused()
+    await expect(tab.locator(shown.aira)).toHaveCount(0)
+
+    await tab.setViewportSize({ width: 768, height: 1024 })
+    await expect(tab.locator(shown.aira)).toBeVisible()
   } finally {
     await sized.close()
   }

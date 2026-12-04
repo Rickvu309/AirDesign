@@ -19,44 +19,59 @@ export function canEditSidewaysAt({ width, height, coarse }: Screen): boolean {
 }
 
 function screenOf(view: Window): Screen {
-  return {
-    width: view.innerWidth,
-    height: view.innerHeight,
-    coarse: view.matchMedia?.(touchPointer).matches ?? false,
-  }
+  const coarse = view.matchMedia?.(touchPointer).matches ?? false
+  if (!coarse) return { width: view.innerWidth, height: view.innerHeight, coarse }
+  const layoutViewport = view.document.documentElement
+  return { width: layoutViewport.clientWidth, height: layoutViewport.clientHeight, coarse }
 }
 
 export function canEditSideways(): boolean {
   return canEditSidewaysAt(screenOf(window))
 }
 
+function editable(target: EventTarget | null): boolean {
+  const element = target as Element | null
+  if (typeof element?.matches !== "function") return false
+  if (element.matches("input, textarea")) return true
+  const host = element.closest("[contenteditable]")
+  return host !== null && host.getAttribute("contenteditable") !== "false"
+}
+
 export function watchScreenLayout(view: Window, changed: (layout: ScreenLayout) => void): () => void {
   const pointersDown = new Set<number>()
   let shown = screenLayoutAt(screenOf(view))
-  const settle = () => {
+  let shownWidth = screenOf(view).width
+  const settle = (focused: EventTarget | null = view.document.activeElement) => {
     if (pointersDown.size > 0) return
-    const next = screenLayoutAt(screenOf(view))
+    const screen = screenOf(view)
+    if (editable(focused) && screen.width === shownWidth) return
+    shownWidth = screen.width
+    const next = screenLayoutAt(screen)
     if (next === shown) return
     shown = next
     changed(next)
   }
+  const resized = () => settle()
   const press = (event: Event) => pointersDown.add((event as PointerEvent).pointerId)
   const release = (event: Event) => {
     pointersDown.delete((event as PointerEvent).pointerId)
     settle()
   }
+  const leave = (event: Event) => settle((event as FocusEvent).relatedTarget)
   const pointer = view.matchMedia?.(touchPointer)
-  view.addEventListener("resize", settle)
+  view.addEventListener("resize", resized)
   view.addEventListener("pointerdown", press, true)
   view.addEventListener("pointerup", release, true)
   view.addEventListener("pointercancel", release, true)
-  pointer?.addEventListener("change", settle)
+  view.addEventListener("focusout", leave, true)
+  pointer?.addEventListener("change", resized)
   return () => {
-    view.removeEventListener("resize", settle)
+    view.removeEventListener("resize", resized)
     view.removeEventListener("pointerdown", press, true)
     view.removeEventListener("pointerup", release, true)
     view.removeEventListener("pointercancel", release, true)
-    pointer?.removeEventListener("change", settle)
+    view.removeEventListener("focusout", leave, true)
+    pointer?.removeEventListener("change", resized)
   }
 }
 
