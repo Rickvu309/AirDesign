@@ -50,6 +50,7 @@ import { requireDomain, requireOrigin } from "./platform/start-origins.js"
 import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
+import { templateRedactor } from "./aira/template-redaction.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
@@ -445,6 +446,14 @@ export const routes: readonly Route[] = [
     parsedJson,
     sendJson,
     people: (visit: Visit) => (emails) => accountPeople(visit.options.session, emails),
+    redact: (visit: Visit) =>
+      templateRedactor({
+        db: visit.options.session,
+        now: visit.now,
+        fonts: visit.options.fonts,
+        aira: visit.options.aira,
+        mint: visit.mint,
+      }),
   }),
   ...accountRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
 ]

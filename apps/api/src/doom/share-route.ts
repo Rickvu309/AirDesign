@@ -9,12 +9,15 @@ import { type PeopleOf, deckPeople, linkDeck, shareDeck, sharedDecks, unshareDec
 import {
   getTemplate,
   listTemplates,
+  makeTemplate,
   previewTemplate,
   publishTemplate,
   publishedTemplate,
   templateMediaBytes,
+  type RedactTemplate,
   setTemplateVisibility,
   shareTemplate,
+  templateOfDeck,
   templatePeople,
   unshareTemplate,
   useTemplate,
@@ -34,6 +37,7 @@ type ShareHttp<Visit> = {
   readonly parsedJson: (body: Buffer) => unknown
   readonly sendJson: (res: ServerResponse, status: number, body: unknown) => void
   readonly people: (visit: Visit) => PeopleOf
+  readonly redact: (visit: Visit) => RedactTemplate
 }
 
 type Route<Visit> = {
@@ -82,6 +86,15 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
     route(shareRoutes.link, (visit, parsed, email) => linkDeck(db(visit), parsed, email, http.people(visit))),
     route(shareRoutes.shared, (visit, _parsed, email) => sharedDecks(db(visit), email)),
     route(templateRoutes.get, (visit, parsed, email) => getTemplate(db(visit), parsed, email)),
+    route(templateRoutes.ofDeck, (visit, parsed, email) => templateOfDeck(db(visit), parsed, email)),
+    route(templateRoutes.make, (visit, parsed, email) =>
+      makeTemplate(db(visit), parsed, email, {
+        store: visit.options.originals,
+        mint: visit.mint,
+        people: http.people(visit),
+        redact: http.redact(visit),
+      }),
+    ),
     route(templateRoutes.list, (visit, parsed, email) => listTemplates(db(visit), parsed, email)),
     route(templateRoutes.visibility, (visit, parsed, email) => setTemplateVisibility(db(visit), parsed, email)),
     route(templateRoutes.people, (visit, parsed, email) =>

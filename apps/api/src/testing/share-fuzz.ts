@@ -13,6 +13,8 @@ export function shareFuzzGood(deck: string) {
     "POST /decks/share/link": answered({ deck, access: "restricted", role: "can-view" }),
     "POST /decks/shared": answered({}),
     "POST /templates/get": answered({ template }, missing),
+    "POST /templates/of-deck": answered({ deck }, missing),
+    "POST /templates/make": answered({ deck, keepImages: false }),
     "POST /templates/list": answered({ scope: "community", limit: 10 }),
     "POST /templates/visibility": answered({ template, visibility: "everyone" }, missing),
     "POST /templates/people": answered({ template }, missing),

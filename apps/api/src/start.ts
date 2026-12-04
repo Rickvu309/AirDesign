@@ -2,7 +2,7 @@ import type { LayoutComparison } from "@airdesign/fonts"
 import type { Socket } from "node:net"
 
 import { linearFeedback } from "./account/linear-feedback.js"
-import { anthropicTransport } from "./aira/anthropic-transport.js"
+import { anthropicJson, anthropicTransport } from "./aira/anthropic-transport.js"
 import { DeckListen } from "./platform/listen.js"
 import { sendWithResend } from "./platform/mail.js"
 import { openPool } from "./platform/pool.js"
@@ -66,7 +66,7 @@ const server = createApi({
   ...(commit === undefined ? {} : { commit }),
   ...(smokeToken === undefined ? {} : { smokeToken }),
   ...(forwardSecret === undefined ? {} : { forwardSecret }),
-  aira: { ...aira, transport: anthropicTransport() },
+  aira: { ...aira, transport: anthropicTransport(), json: anthropicJson() },
   track,
   crash: track.crash,
   instrumentMcp: track.mcp,

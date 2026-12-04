@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { EditorMenuContent } from "@/editor/editor-menu"
 import { deckActionsOf, productCopy } from "@/copy/product-copy"
+import { templateCopy } from "@/copy/template-copy"
 import { nameReading } from "@/editor/deck-name-edit"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
@@ -17,11 +18,13 @@ import { composing } from "@/lib/composing"
 export function DeckTitleEdit({
   title,
   onRename,
+  onMakeTemplate,
   onTrash,
   className,
   fieldClassName,
 }: {
   title: string
+  onMakeTemplate?: () => void
   onTrash?: () => void
   onRename: (name: string) => void
   className?: string
@@ -106,6 +109,11 @@ export function DeckTitleEdit({
             >
               {productCopy.rename}
             </DropdownMenuItem>
+            {onMakeTemplate === undefined ? null : (
+              <DropdownMenuItem onClick={onMakeTemplate} variant="editor">
+                {templateCopy.makeTemplate}
+              </DropdownMenuItem>
+            )}
             {onTrash === undefined ? null : (
               <>
                 <DropdownMenuSeparator className="mx-0 bg-quiet" />

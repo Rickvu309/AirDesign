@@ -3,6 +3,18 @@ export type GeneralAccess = "restricted" | "everyone" | "community"
 const counted = (count: number) => new Intl.NumberFormat("en").format(count)
 
 export const templateCopy = {
+  makeTemplate: "Make template",
+  makingTemplate: "Making template…",
+  makeTemplateFailed: "Unable to make a template. Try again.",
+  exportedShort: "PDF saved",
+  exportedNudgeHeadline: "Reuse this look next time",
+  dismiss: "Dismiss",
+  templateWord: "Template",
+  templateStatus: {
+    restricted: "Private",
+    everyone: "Everyone",
+    community: "Community",
+  } as const satisfies Record<GeneralAccess, string>,
   useTemplate: "Use template",
   usingTemplate: "Creating deck…",
   useFailed: "Unable to create a deck from this template.",

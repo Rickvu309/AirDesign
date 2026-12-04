@@ -1,0 +1,117 @@
+import * as doom from "@airdesign/doom"
+import { blocks, placementRules, rebuildOf, startRules } from "@airdesign/taste"
+
+const rebuilder: doom.Author = { kind: "person", id: "airdesign" }
+
+type Samples = ReadonlyMap<string, Readonly<Record<string, unknown>>>
+
+let samples: Samples | undefined
+
+function samplesOf(): Samples {
+  samples ??= new Map(
+    blocks().map((block) => [
+      block.name,
+      Object.fromEntries(Object.entries(block.props).map(([key, { default: value }]) => [key, value])),
+    ]),
+  )
+  return samples
+}
+
+const wholePercent = 100
+
+function shares(rows: readonly (readonly unknown[])[], draw: doom.Draw): readonly (readonly unknown[])[] {
+  const weights = rows.map(() => 0.2 + draw())
+  const total = weights.reduce((sum, each) => sum + each, 0)
+  const values = weights.map((each) => Math.max(1, Math.round((each / total) * wholePercent)))
+  values[values.length - 1]! += wholePercent - values.reduce((sum, each) => sum + each, 0)
+  return rows.map((row, at) => [row[0], values[at], ...row.slice(2)])
+}
+
+const isShareRows = (value: readonly unknown[]): value is readonly (readonly unknown[])[] =>
+  value.length > 1 &&
+  value.every((row) => Array.isArray(row) && typeof row[1] === "number") &&
+  Math.abs(value.reduce((sum: number, row) => sum + ((row as readonly number[])[1] ?? 0), 0) - wholePercent) < 0.5
+
+const rising = (value: readonly unknown[]): boolean =>
+  value.length > 1 &&
+  value.every((each, at) => typeof each === "number" && (at === 0 || each > (value[at - 1] as number)))
+
+function scaled(value: number, factor: number): number {
+  if (value === 0) return 0
+  const next = value * factor
+  return Number.isInteger(value) ? Math.max(1, Math.round(next)) : Math.round(next * 100) / 100
+}
+
+function jittered(value: unknown, draw: doom.Draw, factor: number | undefined): unknown {
+  if (Array.isArray(value) && isShareRows(value)) return shares(value, draw)
+  if (Array.isArray(value) && rising(value)) return value
+  if (Array.isArray(value)) {
+    const own = factor ?? 0.5 + draw() * 0.5
+    return value.map((each) => jittered(each, draw, own))
+  }
+  if (typeof value === "number" && factor !== undefined) return scaled(value, factor * (0.85 + draw() * 0.15))
+  if (typeof value === "object" && value !== null)
+    return Object.fromEntries(Object.entries(value).map(([key, each]) => [key, jittered(each, draw, factor)]))
+  return value
+}
+
+function outermost(source: doom.Doom): readonly doom.Node[] {
+  const deck = [...source.nodes.values()].find((node) => node.type === "deck")
+  if (deck === undefined) return []
+  const found: doom.Node[] = []
+  const visit = (node: doom.Node) => {
+    if (doom.propOf(node, "origin") !== undefined) found.push(node)
+    else for (const child of doom.childrenOf(source, node.id)) visit(child)
+  }
+  visit(deck)
+  return found
+}
+
+export function rebuiltBlocks(source: doom.Doom, draw: doom.Draw): doom.Doom {
+  const { theme, size } = doom.deckOf(source)
+  let minted = 0
+  const mint = () => doom.nodeId(`kb:${String((minted += 1))}`)
+  let view = source
+  const dropped = (node: doom.Node): doom.Doom => {
+    const landed = doom.applyEdit(view, {
+      once: `drop-${node.id}`,
+      author: rebuilder,
+      writes: [{ node: node.id, prop: "parent", value: null }],
+      rev: doom.rev(view.rev + 1),
+    })
+    return doom.isRefusal(landed) ? view : landed
+  }
+  for (const node of outermost(source)) {
+    const origin = doom.propOf(node, "origin")!
+    const sample = samplesOf().get(origin.block)
+    if (sample === undefined) {
+      view = dropped(node)
+      continue
+    }
+    const box = doom.propOf(node, "box")
+    const room = box === undefined ? {} : { w: box.w, h: box.h }
+    const rebuilt = view
+    for (const props of [jittered(sample, draw, undefined), sample]) {
+      try {
+        const { base, next } = rebuildOf(origin, props, { theme, size, room })
+        const landed = doom.intentWrites(view, [{ op: "rebuild", target: node.id, base, next }], {
+          mint,
+          placement: placementRules,
+          starts: startRules,
+        })
+        if ("refused" in landed) continue
+        const after = doom.applyEdit(view, {
+          ...doom.onTop(view, { once: `rebuild-${node.id}`, author: rebuilder, writes: landed.writes }),
+          rev: doom.rev(view.rev + 1),
+        })
+        if (doom.isRefusal(after)) continue
+        view = after
+        break
+      } catch {
+        continue
+      }
+    }
+    if (view === rebuilt) view = dropped(node)
+  }
+  return view
+}

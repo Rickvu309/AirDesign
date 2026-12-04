@@ -12,6 +12,7 @@ public:
   - aira-usage-route.ts
   - aira.ts
   - anthropic-transport.ts
+  - template-redaction.ts
 owns_tables:
   - session.aira_turn
   - session.aira_ask

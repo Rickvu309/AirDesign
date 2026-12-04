@@ -1,5 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import type { AiraStart } from "@/aira/aira-panel"
+import type { GeneralAccess } from "@/copy/template-copy"
 import type { Saving } from "@/editing/save-shown"
 import type { ShownPanel } from "@/editor/kept-panel"
 import type { ShapesShown } from "@/editor/shape-tool"
@@ -15,6 +16,9 @@ export type EditorStart = {
   readonly aira?: AiraStart
   readonly save?: Saving
   readonly export?: ExportStart
+  readonly templateAccess?: GeneralAccess
+  readonly canMakeTemplate?: boolean
+  readonly postExport?: boolean
   readonly grid?: GridStart
   readonly fromAira?: boolean
 }

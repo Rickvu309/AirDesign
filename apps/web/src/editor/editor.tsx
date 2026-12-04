@@ -5,6 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { peekFirstRequest } from "@/lib/first-request"
 import { replaceDeckAddress } from "@/lib/slide-address"
 import { NotFoundPage } from "@/decks/not-found-page"
+import { useDeckTemplate } from "@/decks/deck-template"
+import { TemplateOverlays, useTemplateMode } from "@/editor/template-overlays"
 import { editorCopy } from "@/copy/editor-copy"
 import { notesWidth, slideRoom, zoomRanges } from "@/editing/canvas-zoom"
 import { Island, PanelHead } from "@/editor/editor-chrome"
@@ -213,6 +215,7 @@ function Editing({
     start.export,
   )
   usePrintKeyHeld()
+  const mode = useTemplateMode(id, start)
   useEffect(() => {
     void flushMedia(id)
     const again = () => void flushMedia(id)
@@ -365,6 +368,7 @@ function Editing({
               }}
               save={saved.save}
               onRename={rename}
+              {...(mode.canMake ? { onMakeTemplate: mode.make } : {})}
               arrived={leftGrid}
               arrival={{ view, caught: client.caught, still: `${slide ?? ""} ${String(scale)}` }}
               onGrid={() => {
@@ -383,7 +387,8 @@ function Editing({
                 </Island>
               </div>
             ) : null}
-            <div ref={canvas.onCanvas} className="relative min-h-0 min-w-0 flex-1" data-editor-canvas>
+            <div ref={canvas.onCanvas} className="@container relative min-h-0 min-w-0 flex-1" data-editor-canvas>
+              <TemplateOverlays mode={mode} exporting={exporting} postExport={start.postExport} />
               {slide === undefined ? null : (
                 <DoomCanvas
                   {...canvasProps}
@@ -507,6 +512,11 @@ export function Editor({
         <div className="h-full bg-canvas" />
       </div>
     )
-  const started = request === undefined ? start : { ...start, aira: { ...start.aira, request } }
+  const deckTemplate = useDeckTemplate(open.remote === undefined ? id : null, start.templateAccess)
+  const started = {
+    ...start,
+    ...(request === undefined ? {} : { aira: { ...start.aira, request } }),
+    ...deckTemplate,
+  }
   return <Editing client={opening.deck} id={opening.id} start={started} measuring={measuring} />
 }

@@ -45,3 +45,24 @@ it("puts a normal deck name on its own row, still able to ellipsize", async () =
   expect(markup).not.toContain('aria-label="Grid"')
   expect(markup).toContain("truncate")
 })
+
+it("offers Make template when its handler is available", async () => {
+  const { templateCopy } = await import("@/copy/template-copy")
+  const without = renderToStaticMarkup(<DeckTitleEdit title="Plan" onRename={() => undefined} />)
+  const offered = renderToStaticMarkup(
+    <DeckTitleEdit title="Plan" onRename={() => undefined} onMakeTemplate={() => undefined} />,
+  )
+  expect(without).not.toContain(templateCopy.makeTemplate)
+  expect(offered).toContain(`>${templateCopy.makeTemplate}<`)
+})
+
+it("marks a template deck with a pill that names its access", async () => {
+  const { TemplateModePill } = await import("./editor-chrome")
+  const { templateCopy } = await import("@/copy/template-copy")
+  for (const access of ["restricted", "everyone", "community"] as const) {
+    const markup = renderToStaticMarkup(<TemplateModePill access={access} onClick={() => undefined} />)
+    expect(markup).toContain(`data-template-badge="${access}"`)
+    expect(markup).toContain(templateCopy.templateWord)
+    expect(markup).toContain(templateCopy.templateStatus[access])
+  }
+})

@@ -1,3 +1,4 @@
+import { Globe, LayoutTemplate, Link2, Lock } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { DeckTitleEdit } from "@/editor/deck-title-edit"
@@ -5,6 +6,7 @@ import { SaveStatusLine } from "@/editor/save-status"
 import type { SaveStatus } from "@/editing/save-shown"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { productCopy } from "@/copy/product-copy"
+import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { Button } from "@/components/ui/button"
@@ -15,11 +17,13 @@ export function DeckTitle({
   className,
   fieldClassName,
   onRename,
+  onMakeTemplate,
   onTrash,
 }: {
   title: string
   className?: string
   fieldClassName?: string
+  onMakeTemplate?: () => void
   onTrash?: () => void
   onRename?: (name: string) => void
 }) {
@@ -28,6 +32,7 @@ export function DeckTitle({
       <DeckTitleEdit
         title={title}
         onRename={onRename}
+        {...(onMakeTemplate === undefined ? {} : { onMakeTemplate })}
         {...(onTrash === undefined ? {} : { onTrash })}
         {...(className === undefined ? {} : { className })}
         {...(fieldClassName === undefined ? {} : { fieldClassName })}
@@ -129,12 +134,14 @@ export function GridHead({ title, save, canAdd, onAdd, onSlides, onRename, onTra
 export function SidebarHead({
   title,
   onRename,
+  onMakeTemplate,
   onTrash,
   homeHref,
   save = null,
   onGrid,
 }: {
   title: string
+  onMakeTemplate?: () => void
   onTrash?: () => void
   onRename?: (name: string) => void
   homeHref?: string
@@ -160,6 +167,7 @@ export function SidebarHead({
           className="min-w-0 flex-1"
           fieldClassName="max-xl:absolute max-xl:inset-y-0 max-xl:left-0 max-xl:z-30 max-xl:w-[calc(100vw-1rem)] max-xl:max-w-xl max-xl:items-center"
           {...(onRename === undefined ? {} : { onRename })}
+          {...(onMakeTemplate === undefined ? {} : { onMakeTemplate })}
           {...(onTrash === undefined ? {} : { onTrash })}
         />
         {onGrid === undefined ? null : (
@@ -178,6 +186,31 @@ export function SidebarHead({
         )}
       </div>
       {save === null ? null : <SaveStatusLine status={save} />}
+    </div>
+  )
+}
+
+export function TemplateModePill({
+  access,
+  onClick,
+}: {
+  readonly access: GeneralAccess
+  readonly onClick: () => void
+}) {
+  const AccessIcon = access === "community" ? Globe : access === "everyone" ? Link2 : Lock
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-center">
+      <Button type="button" variant="template-pill" size="template-pill" data-template-badge={access} onClick={onClick}>
+        <span className="inline-flex items-center gap-1.5 font-medium">
+          <LayoutTemplate className="size-3.5 text-primary-strong" aria-hidden="true" />
+          <span>{templateCopy.templateWord}</span>
+        </span>
+        <span aria-hidden="true" className="h-3.5 w-px bg-line" />
+        <span className="inline-flex items-center gap-1 text-[length:var(--type-caption)] text-muted-foreground">
+          <AccessIcon className="size-3" aria-hidden="true" />
+          <span>{templateCopy.templateStatus[access]}</span>
+        </span>
+      </Button>
     </div>
   )
 }

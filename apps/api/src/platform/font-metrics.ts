@@ -360,7 +360,7 @@ export class FontMetrics {
   }
 }
 
-type Fonts = Pick<FontSource, "family" | "file">
+export type Fonts = Pick<FontSource, "family" | "file">
 const held = new WeakMap<Fonts, FontMetrics>()
 
 export function servedFontMetrics(fonts: Fonts, record?: (result: LayoutComparison) => void): FontMetrics {

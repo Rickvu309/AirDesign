@@ -25,6 +25,14 @@ copied as (
 ),
 used as (
   update deck.template set use_count = use_count + 1 where id = $10 and exists (select 1 from inserted)
+),
+made as (
+  insert into deck.template (id, deck, owner, author_name, author_handle, name, tags, slide_count, slide_outline)
+  select m.id, landed.id, $2, m.author_name, m.author_handle, m.name, m.tags, m.slide_count, m.slide_outline
+  from landed, jsonb_to_record($11::jsonb) as m(
+    id text, author_name text, author_handle text, name text, tags text[], slide_count integer, slide_outline jsonb
+  )
+  where $11::jsonb is not null
 )
 select id from inserted`
 
@@ -43,6 +51,19 @@ export type CloneFrom = {
   readonly media: (assets: readonly string[]) => Promise<readonly Held[]>
 }
 export type CloneInto = { readonly deck: DeckId; readonly email: string; readonly name?: string | undefined }
+export type CloneFor =
+  | { readonly used: string }
+  | {
+      readonly made: {
+        readonly id: string
+        readonly author_name: string
+        readonly author_handle: string
+        readonly name: string
+        readonly tags: readonly string[]
+        readonly slide_count: number
+        readonly slide_outline: readonly string[]
+      }
+    }
 
 export async function dropCopies(db: Sql, copies: readonly Held[], email: string): Promise<void> {
   if (copies.length > 0) await db.query(queueSql, [copies.map((copy) => copy.key), email])
@@ -99,7 +120,7 @@ export async function cloneDeck(
   store: OriginalStore | undefined,
   from: CloneFrom,
   into: CloneInto,
-  template: string | null = null,
+  purpose?: CloneFor,
 ): Promise<{ readonly ok: true; readonly deck: DeckId } | Refused> {
   const edit = named(doom.liveClone(from.fold), from.fold, into.name)
   const read = doom.readEdit({ once: edit.once, author: edit.author, writes: edit.writes }, doom.emptyDoom)
@@ -121,7 +142,8 @@ export async function cloneDeck(
       JSON.stringify(read),
       JSON.stringify(nodeRows(landed, landed.nodes.keys())),
       JSON.stringify(copied),
-      template,
+      purpose !== undefined && "used" in purpose ? purpose.used : null,
+      purpose !== undefined && "made" in purpose ? JSON.stringify(purpose.made) : null,
     ])
     if (inserted.rows.length > 0) return { ok: true, deck: into.deck }
   } catch (error) {
