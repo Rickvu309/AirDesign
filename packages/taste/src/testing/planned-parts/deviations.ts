@@ -45,13 +45,6 @@ export const planDeviations: Readonly<Record<string, Readonly<Record<string, str
     "entity-relationship":
       "The branch endpoints show both entities’ cardinalities and the stroke distinguishes identifying relationships.",
   },
-  "difference-arrow": {
-    column: "The exact values label each column and a reference line gives target context where needed.",
-  },
-  footnote: {
-    disclaimer: "Each notice has a heading and stays prominent beside the text it qualifies.",
-    references: "A numbered bibliography gives each work its own entry.",
-  },
   gridline: {
     bar: "The exact end values and common zero give the reader the scale.",
     bubble: "The two labelled scales locate bubbles while their edges stay visible where they overlap.",
@@ -182,9 +175,6 @@ export const planDeviations: Readonly<Record<string, Readonly<Record<string, str
     "priority-buckets": "The bucket heading states the priority for every item under it.",
     "quiz-question": "A tick and the words Correct answer identify the answer in the optional answer key.",
     "rollout-map": "The label attached to each region names its phase and the key explains the phase colours.",
-  },
-  takeaway: {
-    architecture: "An optional highlighted path draws attention to the exchange between named nodes.",
   },
   "threshold-label": {
     "survival-curve": "The chart uses regular probability ticks and identifies censor marks in its own key.",

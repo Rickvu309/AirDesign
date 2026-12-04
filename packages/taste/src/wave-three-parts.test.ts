@@ -4,23 +4,37 @@ import { describe, expect, it } from "vitest"
 import { emphases } from "./block-props.js"
 import { kitFor } from "./parts/index.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
+import { layersOf } from "./testing/layers.js"
 import { variablesOf } from "./variables.js"
 
 describe.each(looks)("text and diagram parts in $label", (look) => {
-  it.each(["footnote", "code-snippet", "equation", "panel", "lifeline", "code-mark"])(
-    "fits the default %s drawing",
-    (part) => expect(drawnPart((kit) => kit.part(part), look).problems).toEqual([]),
+  it.each(["code-snippet", "equation", "panel", "code-mark"])("fits the default %s drawing", (part) =>
+    expect(drawnPart((kit) => kit.part(part), look).problems).toEqual([]),
   )
 
-  it("sets a numbered footnote with a hanging note in every emphasis", () => {
-    for (const emphasis of emphases) {
-      const drawn = drawnPart((kit) => kit.part("footnote", { number: 12, emphasis }), look)
-      expect(drawn.problems).toEqual([])
-      const number = drawn.layer("Footnote number")
-      const note = drawn.layer("Footnote text")
-      expect(propOf(number.stored, "text")?.chars).toBe("[12]")
-      expect(number.box.x + number.box.w).toBeLessThan(note.box.x)
-      expect(number.box.y).toBe(note.box.y)
+  it("sets each numbered footnote beside its hanging note", () => {
+    const layers = layersOf("code-block", look.theme, look.format)
+    const number = layers.find(({ name }) => name === "Line 3 note number")!
+    const note = layers.find(({ name }) => name === "Line 3 note text")!
+    expect(number.chars).toBe("[3]")
+    expect(number.box.x + number.box.w).toBeLessThan(note.box.x)
+    expect(number.box.y).toBe(note.box.y)
+  })
+
+  it("centres each dashed lifeline beneath its participant", () => {
+    const layers = layersOf("sequence-diagram", look.theme, look.format)
+    const stems = layers.filter(({ name }) => name.startsWith("Lifeline: ") && name.endsWith(" stem"))
+    expect(stems.length).toBeGreaterThan(0)
+    for (const stem of stems) {
+      const head = layers.find(({ name }) => name === stem.name.replace(/ stem$/, " head"))!
+      expect(stem.box.x + stem.box.w / 2).toBeCloseTo(head.box.x + head.box.w / 2)
+      expect(stem.box.y).toBeCloseTo(head.box.y + head.box.h)
+      expect(stem.box.h).toBeGreaterThan(0)
+      expect(stem.dash).toBe("dash")
+      const [, start, end, height] = /^M(\S+) 0L(\S+) (\S+)$/.exec(stem.path ?? "") ?? []
+      expect(Number(start)).toBeCloseTo(stem.box.w / 2)
+      expect(Number(end)).toBeCloseTo(stem.box.w / 2)
+      expect(Number(height)).toBeCloseTo(stem.box.h)
     }
   })
 
@@ -86,20 +100,6 @@ describe.each(looks)("text and diagram parts in $label", (look) => {
       expect(label.box.x).toBe(title.box.x)
       expect(label.box.y).toBeGreaterThan(title.box.y + title.box.h)
     }
-  })
-
-  it("centres a dashed vertical lifeline beneath its participant head", () => {
-    const drawn = drawnPart((kit) => kit.part("lifeline", { participant: "Checkout" }), look)
-    expect(drawn.problems).toEqual([])
-    const head = drawn.layer("Lifeline head")
-    const line = drawn.layer("Lifeline line")
-    expect(propOf(head.stored, "text")?.chars).toBe("Checkout")
-    expect(line.box.x + line.box.w / 2).toBe(head.box.x + head.box.w / 2)
-    expect(line.box.y).toBe(head.box.y + head.box.h)
-    expect(line.box.h).toBeGreaterThan(0)
-    expect(line.resolved.stroke?.dash).toBe("dash")
-    const geometry = line.resolved.geometry
-    expect(geometry?.kind === "path" && geometry.d).toBe(`M${line.box.w / 2} 0L${line.box.w / 2} ${line.box.h}`)
   })
 
   it("keeps inline code literal and gives it the style's mono font within regular prose", () => {

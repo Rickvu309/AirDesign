@@ -2,6 +2,7 @@ import { propOf, strokeDash } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, formats, styles } from "./index.js"
+import { keysOf } from "./block-props.js"
 import { bottom, centre, drawn, middle, right, type Box } from "./testing/drawn-chart.js"
 import { layersOf } from "./testing/layers.js"
 import { refusal } from "./testing/refusal.js"
@@ -221,5 +222,29 @@ describe("pictogram", () => {
   it("refuses parts of an icon and denominators above the cap", () => {
     expect(refusal("pictogram", { groups: [["Clinic", [23.5]]] }).message).toMatch(/whole count/)
     expect(refusal("pictogram", { denominator: 101 }).message).toMatch(/bar or value label/)
+  })
+
+  it("uses the same unit marks in the key when the outcome names need more room", () => {
+    const affected = "A missed follow-up scheduled through the patient support programme"
+    const remaining = "A completed follow-up scheduled through the patient support programme"
+    const chart = drawn("pictogram", {
+      affected,
+      remaining,
+      shape: "square",
+      groups: [["Clinic", [4]]],
+      denominator: 20,
+    })
+    expect(chart.text("Affected").chars).toBe(affected)
+    const marks = [
+      ["Unit: Affected 1", affected],
+      ["Unit: Remaining 5", remaining],
+    ] as const
+    const keys = keysOf(marks.map(([, label]) => label))
+    for (const [at, [unit]] of marks.entries()) {
+      const swatch = `Swatch: ${keys[at]!}`
+      expect(chart.at(swatch)).toMatchObject({ w: chart.at(unit).w, h: chart.at(unit).h })
+      expect(chart.fill(swatch)).toEqual(chart.fill(unit))
+      expect(propOf(chart.node(swatch), "geometry")).toEqual(propOf(chart.node(unit), "geometry"))
+    }
   })
 })

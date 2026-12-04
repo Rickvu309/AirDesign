@@ -1,5 +1,5 @@
 import { sameValue, type TreeNode } from "@airdesign/doom"
-import { drawingOfPart, isPart, type PartDrawing, type PartNode } from "./parts/kit.js"
+import { drawingOfPart, isPart, keepNumberUnits, type PartDrawing, type PartNode } from "./parts/kit.js"
 
 export { isPart, partNamesOf, type PartNode } from "./parts/kit.js"
 
@@ -28,7 +28,14 @@ const placing: ReadonlySet<string> = new Set(layoutFields)
 
 export type LayoutProps = Pick<TemplateProps, (typeof layoutFields)[number]>
 
-export type Child = LayoutFrame | PartNode
+const blockDrawing = Symbol("block drawing")
+type BlockDrawing = TemplateNode & { readonly [blockDrawing]: true }
+
+export type Child = LayoutFrame | PartNode | BlockDrawing
+
+export function drawBlock(node: TemplateNode): BlockDrawing {
+  return { ...keepNumberUnits(node), [blockDrawing]: true }
+}
 
 export type LayoutFrame = {
   readonly type: "frame"
@@ -54,8 +61,9 @@ function checkDrawing(node: TemplateNode, drawing: PartDrawing): void {
   children.forEach((child, at) => checkDrawing(child, drawing.children[at]!))
 }
 
-export function checkLayout(node: LayoutFrame | PartNode): void {
+export function checkLayout(node: Child): void {
   if (isPart(node)) return checkDrawing(node, drawingOfPart(node))
+  if (blockDrawing in node) return
   const type: string = node.type
   const drawn = type === "frame" ? Object.keys(node.props ?? {}).find((key) => !placing.has(key)) : type
   if (drawn !== undefined) throw new Error(`${node.name}: draw ${drawn} with a part`)

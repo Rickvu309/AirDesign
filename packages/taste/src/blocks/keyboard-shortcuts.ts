@@ -1,9 +1,32 @@
+import { textLayer } from "../parts/text-layer.js"
 import { BlockPropertyError, type Item, items, keysOf } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { drawBlock, type Child, type LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 type Shortcut = Item<"group" | "action" | "keys">
+
+function keycap(name: string, text: string) {
+  const size = "{part.keycap.size}"
+  const inset = "{part.keycap.inset}"
+  const layer = textLayer({ name, text, emphasis: "default", align: "center" }, { style: "label", alignV: "center" })
+  const { props } = layer
+  const written = props?.text
+  if (typeof written !== "object") throw new Error("keycap: its key name draws as text")
+  return drawBlock({
+    ...layer,
+    props: {
+      ...props,
+      box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+      sizing: { w: "hug", h: "fixed", minW: size },
+      radius: "{part.keycap.radius}",
+      fills: [{ kind: "solid", color: { var: "background2" } }],
+      strokes: [{ kind: "solid", color: { var: "text2" } }],
+      stroke: { weight: "{part.keycap.edge}", align: "inside", dash: "solid" },
+      text: { ...written, resize: "fixed", wrap: "none", padding: { t: 0, r: inset, b: 0, l: inset } },
+    },
+  })
+}
 
 const keyNames: Readonly<Record<string, string>> = {
   ctrl: "Ctrl",
@@ -78,7 +101,7 @@ function chordOf(keys: string, kit: Kit): LayoutFrame {
     ...(at === 0
       ? []
       : [kit.part("label", { name: `Then ${String(at)}`, text: "then", size: "small", emphasis: "muted" })]),
-    ...step.map((key) => kit.part("keycap", { name: `Key ${String((count += 1))}`, text: key })),
+    ...step.map((key) => keycap(`Key ${String((count += 1))}`, key)),
   ])
   return {
     type: "frame",

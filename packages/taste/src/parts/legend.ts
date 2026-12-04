@@ -27,7 +27,6 @@ const samplePart = choice(
     "heat-cell",
     "line",
     "map-pin",
-    "pictogram-unit",
     "point",
     "rating",
     "segment",
@@ -226,6 +225,7 @@ export const legend = definePart({
   name: "legend",
   group: "annotation",
   tier: "compound",
+  holds: true,
   props: {
     name: text("Key"),
     kind: choice(["categorical", "sequential"], "categorical"),
@@ -304,6 +304,7 @@ export const legend = definePart({
       rating,
     },
     kit,
+    samples,
   ): LayoutFrame | PartNode => {
     if (prose !== "") return kit.part("label", { name, text: prose, size: "caption", align: proseAlign, emphasis })
     if (treatment === "allocations") return allocationKey(name, allocations, marker === "numbered", total, kit)
@@ -326,7 +327,7 @@ export const legend = definePart({
         box: box(messages ? message.width : diagram ? swatch : sample, diagram ? 0 : sample),
         sizing: { w: "fixed", h: diagram ? "fill" : "fixed" },
       }
-      if (sampleSize === "native" || entry.part === "pictogram-unit") return sampleOf(entry, name, {}, kit)
+      if (sampleSize === "native") return sampleOf(entry, name, {}, kit)
       if (sampleSize === "cell") return sampleOf(entry, name, { box: box(cell, cell), sizing: fixed }, kit)
       if (sampleSize === "proportional" && entry.diameter !== undefined) {
         return [
@@ -427,19 +428,21 @@ export const legend = definePart({
               },
             },
             children: [
-              ...marksOf(
-                entry,
-                entry.sample ??
-                  (compact !== undefined
-                    ? "Mark"
-                    : messages
-                      ? `Swatch: ${text}`
-                      : series
-                        ? `Swatch: ${key}`
-                        : pictogram
-                          ? `${entryName} swatch`
-                          : `${name}: ${text} swatch`),
-              ),
+              ...(samples[index] === undefined
+                ? marksOf(
+                    entry,
+                    entry.sample ??
+                      (compact !== undefined
+                        ? "Mark"
+                        : messages
+                          ? `Swatch: ${text}`
+                          : series
+                            ? `Swatch: ${key}`
+                            : pictogram
+                              ? `${entryName} swatch`
+                              : `${name}: ${text} swatch`),
+                  )
+                : [samples[index]]),
               entry.labelKey === undefined ? label : { ...label, key: entry.labelKey },
             ],
           } satisfies LayoutFrame

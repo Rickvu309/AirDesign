@@ -1,3 +1,4 @@
+import { drawBlock } from "../block-tree.js"
 import { propOf, readNodeId } from "@airdesign/doom"
 import { filled, items, keysOf, names, text, counts } from "../block-props.js"
 import type { LayoutFrame, LayoutProps } from "../block-tree.js"
@@ -65,6 +66,21 @@ function fit({ drawn, doom }: Laid) {
     if (name.startsWith("Message band: ") && (node.children[0]?.text?.lines.length ?? 0) > 1)
       refuse("messages", `shorten "${name.slice("Message band: ".length)}" to fit above its arrow`)
   }
+}
+
+function lifeline(name: string) {
+  const weight = "{part.lifeline.weight}"
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      geometry: { kind: "path", d: "M0.5 0L0.5 1" },
+      box: { x: 0, y: 0, w: weight, h: "{part.lifeline.length}", rotation: 0, flipH: false, flipV: false },
+      sizing: { w: "fixed", h: "fill", minH: 0 },
+      strokes: [{ kind: "solid", color: { var: "text2" } }],
+      stroke: { weight, align: "center", dash: "dash" },
+    },
+  })
 }
 
 export const sequenceDiagram = defineBlock({
@@ -247,7 +263,7 @@ export const sequenceDiagram = defineBlock({
                   sizing: fill,
                   layout: { mode: "row", gap: 0, padding: flat, align: "top-center" },
                 },
-                children: [kit.part("lifeline", { name: `Lifeline: ${key} stem`, segment: "stem" })],
+                children: [lifeline(`Lifeline: ${key} stem`)],
               },
             ]),
             ...rows.map((h, row): LayoutFrame => ({

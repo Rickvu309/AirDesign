@@ -72,6 +72,17 @@ assert.deepEqual(
   carried,
   "fields the digest ignores do not stop a carry",
 )
+const folded = { ...today, block: "kpi", rules: [{ ...droppedRule, card: "kpi" }] }
+assert.deepEqual(
+  stamp([partial("first"), withDropped("second", failed)], folded),
+  carried,
+  "a block keeps a judged question and its answer when it takes ownership of the question",
+)
+assert.match(
+  stamp([partial("first"), partial("second")], { ...folded, rules: [{ ...droppedRule, card: "point" }] }).stale,
+  /subset/,
+  "a question moved to another part is not a fold into the block",
+)
 
 const askedOf = (rules) => `asked:${rules.map(({ card, id, rule }) => `${card}/${id}/${rule}`).join("|")}`
 const rescoped = { ...then, checklist: askedOf(then.rules), rules: [{ ...keptRule, variants: ["row"] }, droppedRule] }

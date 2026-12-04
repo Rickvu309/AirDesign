@@ -1,3 +1,4 @@
+import { drawBlock } from "../block-tree.js"
 import { BlockPropertyError, choice, keysOf, text, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import { niceTicks } from "../nice-ticks.js"
@@ -121,16 +122,20 @@ export const gapAnalysis = defineBlock({
         ...(current === null || target === null || gap === 0
           ? []
           : [
-              kit.part(
-                "difference-arrow",
-                { name: `Difference: ${key}`, treatment: "span", tone: ahead ? "positive" : "negative" },
-                {
+              drawBlock({
+                type: "shape",
+                name: `Difference: ${key}`,
+                props: {
+                  geometry: { kind: "rect" },
+                  sizing: { w: "fixed", h: "fill" },
+                  radius: 0,
+                  fills: [{ kind: "solid", color: { var: ahead ? "positive" : "negative" } }],
                   plot: {
                     x: [current, target],
                     y: [row - differenceLine - gapThickness, row - differenceLine + gapThickness],
                   },
                 },
-              ),
+              }),
             ]),
         kit.part(
           "label",

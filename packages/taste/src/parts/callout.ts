@@ -1,7 +1,6 @@
 import { choice, emphases, filled, fraction, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { equationTerms } from "./equation.js"
-import { footnoteNumber } from "./footnote.js"
 import { leaderProps } from "./leader-line.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -19,17 +18,15 @@ export const callout = definePart({
     text: filled("Paints at once"),
     x: fraction(middle),
     y: fraction(middle),
-    number: footnoteNumber,
-    treatment: choice(["tag", "anchored", "line-note"], "tag"),
+    treatment: choice(["tag", "anchored"], "tag"),
     title: text(""),
     terms: equationTerms,
   },
   variants: emphases,
   settings: { reach: "{part.callout.reach}" },
-  build: ({ text: words, x, y, number, treatment, title, terms, ...leader }, { reach }, kit) => {
+  build: ({ text: words, x, y, treatment, title, terms, ...leader }, { reach }, kit) => {
     const { name, emphasis } = leader
     if (treatment === "anchored") return kit.part("leader-line", leader)
-    if (treatment === "line-note") return kit.part("footnote", { name, number, text: words, emphasis })
     if (title.trim() !== "")
       return kit.part(
         "panel",

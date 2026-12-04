@@ -30,7 +30,7 @@ const drawingOf = (node: TemplateNode): PartDrawing => ({
   children: (node.children ?? []).map(drawingOf),
 })
 
-function keepNumberUnits(node: TemplateNode): TemplateNode {
+export function keepNumberUnits(node: TemplateNode): TemplateNode {
   const children = node.children?.map(keepNumberUnits)
   const built = children?.some((child, index) => child !== node.children?.[index]) ? { ...node, children } : node
   const { props } = built

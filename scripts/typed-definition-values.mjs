@@ -197,7 +197,7 @@ export function definitionValues(root, paths) {
     }
     if (typeof value === "string") {
       if (
-        (field === "path" && numericPath(value) && !inPartSettings(node)) ||
+        (field === "path" && numericPath(value) && !inPartSettings(node) && !blockOutline(node, value)) ||
         (field === "paint" && hex.test(value)) ||
         ((field === "geometry" || field === "paint") && numberText.test(value))
       )
@@ -238,6 +238,17 @@ export function definitionValues(root, paths) {
         binding?.name === "definePart" &&
         binding.from?.replace(/\.ts$/, ".js") === `${tasteDir}/parts/define-part.js`
       )
+        return true
+    }
+    return false
+  }
+
+  function blockOutline(node, outline) {
+    if ([...outline.matchAll(svgNumber)].some(([number]) => Number(number) < 0 || Number(number) > 1)) return false
+    for (let parent = locations.get(node).parent; parent; parent = locations.get(parent).parent) {
+      if (parent.type !== "CallExpression" || parent.callee.type !== "Identifier") continue
+      const binding = bindingFor(parent.callee)
+      if (binding?.name === "drawBlock" && binding.from?.replace(/\.ts$/, ".js") === `${tasteDir}/block-tree.js`)
         return true
     }
     return false

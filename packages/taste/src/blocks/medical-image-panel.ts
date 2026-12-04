@@ -1,7 +1,7 @@
-import { propOf, readNodeId, type Resolved } from "@airdesign/doom"
+import { isRefusal, propOf, props, readNodeId, type Resolved } from "@airdesign/doom"
 
 import { aspect, BlockPropertyError, choice, filled, keysOf, picture, records, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { drawBlock, type LayoutFrame, type Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
@@ -80,6 +80,72 @@ function calibrationOf(
     throw new BlockPropertyError("views", `Give view ${letter} a shorter scale bar length that fits beside its label.`)
   }
   return { length, pixelSize: spacing, imageScale }
+}
+
+function scaleBar(
+  name: string,
+  { length, pixelSize, imageScale }: NonNullable<ReturnType<typeof calibrationOf>>,
+  plot: NonNullable<Place["plot"]>,
+) {
+  const ink = "{part.scale-bar.ink}"
+  const halo = "{part.scale-bar.halo}"
+  const weight = "{part.scale-bar.weight}"
+  const outline = "{part.scale-bar.outline}"
+  const labelInset = "{part.scale-bar.labelInset}"
+
+  const width = (length / pixelSize) * imageScale
+  const box = { x: 0, y: 0, w: width, h: 0, rotation: 0, flipH: false, flipV: false }
+  if (!Number.isFinite(width) || width <= 0 || isRefusal(props.box.read(box)))
+    throw new BlockPropertyError("length", "scale-bar: choose a length that fits at the given image calibration")
+
+  const chars = `${String(length)} mm`
+  return drawBlock({
+    type: "frame",
+    name,
+    props: {
+      sizing: { w: "hug", h: "hug" },
+      plot,
+      layout: {
+        mode: "row",
+        gap: "{part.scale-bar.gap}",
+        padding: { t: 0, r: 0, b: 0, l: outline },
+        align: "center-left",
+      },
+    },
+    children: [
+      {
+        type: "shape",
+        name: "Bar",
+        props: {
+          geometry: { kind: "rect" },
+          sizing: { w: "fixed", h: "fixed" },
+          box: { ...box, h: weight },
+          fills: [{ kind: "solid", color: ink }],
+          strokes: [{ kind: "solid", color: halo }],
+          stroke: { weight: outline, align: "outside", dash: "solid" },
+        },
+      },
+      {
+        type: "shape",
+        name: "Length",
+        props: {
+          geometry: { kind: "rect" },
+          sizing: { w: "hug", h: "hug" },
+          fills: [{ kind: "solid", color: halo }],
+          text: {
+            chars,
+            spans: [{ end: chars.length, size: "{part.scale-bar.labelSize}", color: ink }],
+            paras: [{}],
+            style: "label",
+            resize: "widthAndHeight",
+            alignV: "center",
+            wrap: "none",
+            padding: { t: 0, r: labelInset, b: 0, l: labelInset },
+          },
+        },
+      },
+    ],
+  })
 }
 
 type Point = { readonly x: number; readonly y: number }
@@ -337,12 +403,10 @@ export const medicalImagePanel = defineBlock({
                 ...(calibration === undefined
                   ? []
                   : [
-                      kit.part(
-                        "scale-bar",
-                        { name: `${name} scale`, ...calibration },
-                        {
-                          plot: scaleSpot(box, calibration, arrows, side, letter, inset, kit),
-                        },
+                      scaleBar(
+                        `${name} scale`,
+                        calibration,
+                        scaleSpot(box, calibration, arrows, side, letter, inset, kit),
                       ),
                     ]),
               ],

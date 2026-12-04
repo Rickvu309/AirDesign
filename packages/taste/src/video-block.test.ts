@@ -46,6 +46,11 @@ describe("the video", () => {
       expect(frame.w / size.w).toBeGreaterThan(0.72)
       expect(play.x + play.w / 2).toBeCloseTo(frame.x + frame.w / 2, 0)
       expect(play.y + play.h / 2).toBeCloseTo(frame.y + frame.h / 2, 0)
+      expect(doom.propOf(layers.get("Frame poster")!.node, "role")).toBe("picture")
+      expect(doom.propOf(layers.get("Frame play glyph")!.node, "geometry")).toMatchObject({
+        kind: "path",
+        d: "M0.385 0.3 L0.731 0.5 L0.385 0.7 Z",
+      })
       const caption = layers.get("Caption")!
       expect(caption.box.y).toBeGreaterThanOrEqual(frame.y + frame.h)
       expect(doom.propOf(caption.node, "text")?.chars).toMatch(/\u00a0·\u00a02:06$/)
@@ -55,5 +60,12 @@ describe("the video", () => {
 
   it("refuses a length that is not minutes and seconds", () => {
     expect(() => drawn({ length: "two minutes" })).toThrow(/minutes and seconds/)
+  })
+
+  it("reports an insecure clip address or a poster without an asset hash at its field", () => {
+    expect(() => drawn({ video: "http://example.com/clip.mp4" })).toThrow(expect.objectContaining({ field: "video" }))
+    expect(() => drawn({ poster: "https://example.com/clip.png" })).toThrow(
+      expect.objectContaining({ field: "poster" }),
+    )
   })
 })

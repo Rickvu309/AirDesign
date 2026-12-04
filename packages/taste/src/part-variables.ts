@@ -1,6 +1,5 @@
 import type { VariableLayer } from "@airdesign/doom"
 
-import agendaItem from "../files/variables/by-part/agenda-item.json" with { type: "json" }
 import area from "../files/variables/by-part/area.json" with { type: "json" }
 import arrow from "../files/variables/by-part/arrow.json" with { type: "json" }
 import avatar from "../files/variables/by-part/avatar.json" with { type: "json" }
@@ -24,10 +23,8 @@ import cycleArc from "../files/variables/by-part/cycle-arc.json" with { type: "j
 import definition from "../files/variables/by-part/definition.json" with { type: "json" }
 import delta from "../files/variables/by-part/delta.json" with { type: "json" }
 import deviceFrame from "../files/variables/by-part/device-frame.json" with { type: "json" }
-import differenceArrow from "../files/variables/by-part/difference-arrow.json" with { type: "json" }
 import equation from "../files/variables/by-part/equation.json" with { type: "json" }
 import flowArrow from "../files/variables/by-part/flow-arrow.json" with { type: "json" }
-import footnote from "../files/variables/by-part/footnote.json" with { type: "json" }
 import gridline from "../files/variables/by-part/gridline.json" with { type: "json" }
 import growthArrow from "../files/variables/by-part/growth-arrow.json" with { type: "json" }
 import header from "../files/variables/by-part/header.json" with { type: "json" }
@@ -35,12 +32,9 @@ import headerRow from "../files/variables/by-part/header-row.json" with { type: 
 import heatCell from "../files/variables/by-part/heat-cell.json" with { type: "json" }
 import highlight from "../files/variables/by-part/highlight.json" with { type: "json" }
 import iconBadge from "../files/variables/by-part/icon-badge.json" with { type: "json" }
-import iconWithText from "../files/variables/by-part/icon-with-text.json" with { type: "json" }
-import keycap from "../files/variables/by-part/keycap.json" with { type: "json" }
 import label from "../files/variables/by-part/label.json" with { type: "json" }
 import leaderLine from "../files/variables/by-part/leader-line.json" with { type: "json" }
 import legend from "../files/variables/by-part/legend.json" with { type: "json" }
-import lifeline from "../files/variables/by-part/lifeline.json" with { type: "json" }
 import line from "../files/variables/by-part/line.json" with { type: "json" }
 import listItem from "../files/variables/by-part/list-item.json" with { type: "json" }
 import logo from "../files/variables/by-part/logo.json" with { type: "json" }
@@ -51,9 +45,7 @@ import milestone from "../files/variables/by-part/milestone.json" with { type: "
 import node from "../files/variables/by-part/node.json" with { type: "json" }
 import operator from "../files/variables/by-part/operator.json" with { type: "json" }
 import panel from "../files/variables/by-part/panel.json" with { type: "json" }
-import pictogramUnit from "../files/variables/by-part/pictogram-unit.json" with { type: "json" }
 import pictureMask from "../files/variables/by-part/picture-mask.json" with { type: "json" }
-import pictureWithCaption from "../files/variables/by-part/picture-with-caption.json" with { type: "json" }
 import point from "../files/variables/by-part/point.json" with { type: "json" }
 import progressBar from "../files/variables/by-part/progress-bar.json" with { type: "json" }
 import quote from "../files/variables/by-part/quote.json" with { type: "json" }
@@ -61,23 +53,18 @@ import rangeBar from "../files/variables/by-part/range-bar.json" with { type: "j
 import rating from "../files/variables/by-part/rating.json" with { type: "json" }
 import referenceLine from "../files/variables/by-part/reference-line.json" with { type: "json" }
 import region from "../files/variables/by-part/region.json" with { type: "json" }
-import ribbon from "../files/variables/by-part/ribbon.json" with { type: "json" }
 import row from "../files/variables/by-part/row.json" with { type: "json" }
 import rule from "../files/variables/by-part/rule.json" with { type: "json" }
-import scaleBar from "../files/variables/by-part/scale-bar.json" with { type: "json" }
 import segment from "../files/variables/by-part/segment.json" with { type: "json" }
 import set from "../files/variables/by-part/set.json" with { type: "json" }
 import slice from "../files/variables/by-part/slice.json" with { type: "json" }
 import sparkline from "../files/variables/by-part/sparkline.json" with { type: "json" }
-import spokeAxis from "../files/variables/by-part/spoke-axis.json" with { type: "json" }
 import statusMark from "../files/variables/by-part/status-mark.json" with { type: "json" }
 import sourceLine from "../files/variables/by-part/source-line.json" with { type: "json" }
-import stepIndicator from "../files/variables/by-part/step-indicator.json" with { type: "json" }
 import stepLine from "../files/variables/by-part/step-line.json" with { type: "json" }
 import swatch from "../files/variables/by-part/swatch.json" with { type: "json" }
 import swimlane from "../files/variables/by-part/swimlane.json" with { type: "json" }
 import tag from "../files/variables/by-part/tag.json" with { type: "json" }
-import takeaway from "../files/variables/by-part/takeaway.json" with { type: "json" }
 import targetMark from "../files/variables/by-part/target-mark.json" with { type: "json" }
 import thresholdLabel from "../files/variables/by-part/threshold-label.json" with { type: "json" }
 import tick from "../files/variables/by-part/tick.json" with { type: "json" }
@@ -88,11 +75,9 @@ import titledBox from "../files/variables/by-part/titled-box.json" with { type: 
 import track from "../files/variables/by-part/track.json" with { type: "json" }
 import valueAxis from "../files/variables/by-part/value-axis.json" with { type: "json" }
 import valueLabel from "../files/variables/by-part/value-label.json" with { type: "json" }
-import videoPlaceholder from "../files/variables/by-part/video-placeholder.json" with { type: "json" }
 import whisker from "../files/variables/by-part/whisker.json" with { type: "json" }
 
 export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
-  "agenda-item": agendaItem,
   area,
   arrow,
   avatar,
@@ -116,10 +101,8 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   definition,
   delta,
   "device-frame": deviceFrame,
-  "difference-arrow": differenceArrow,
   equation,
   "flow-arrow": flowArrow,
-  footnote,
   gridline,
   "growth-arrow": growthArrow,
   header,
@@ -127,12 +110,9 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   "heat-cell": heatCell,
   highlight,
   "icon-badge": iconBadge,
-  "icon-with-text": iconWithText,
-  keycap,
   label,
   "leader-line": leaderLine,
   legend,
-  lifeline,
   line,
   "list-item": listItem,
   logo,
@@ -143,9 +123,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   node,
   operator,
   panel,
-  "pictogram-unit": pictogramUnit,
   "picture-mask": pictureMask,
-  "picture-with-caption": pictureWithCaption,
   point,
   "progress-bar": progressBar,
   quote,
@@ -153,23 +131,18 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   rating,
   "reference-line": referenceLine,
   region,
-  ribbon,
   row,
   rule,
-  "scale-bar": scaleBar,
   segment,
   set,
   slice,
   sparkline,
-  "spoke-axis": spokeAxis,
   "status-mark": statusMark,
   "source-line": sourceLine,
-  "step-indicator": stepIndicator,
   "step-line": stepLine,
   swatch,
   swimlane,
   tag,
-  takeaway,
   "target-mark": targetMark,
   "threshold-label": thresholdLabel,
   tick,
@@ -180,6 +153,5 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   track,
   "value-axis": valueAxis,
   "value-label": valueLabel,
-  "video-placeholder": videoPlaceholder,
   whisker,
 }

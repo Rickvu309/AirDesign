@@ -112,14 +112,12 @@ export const iconGrid = defineBlock({
       const name = `Item: ${keys[at]!}`
       return shown.flatMap((piece, part) => {
         if (piece === "detail" && detail.trim() === "") return []
-        const content = kit.part("icon-with-text", {
-          name,
-          icon: icons[at]!,
-          text: label,
-          detail,
-          align: "left",
-          piece,
-        })
+        const content =
+          piece === "icon"
+            ? kit.part("icon-badge", { name: `${name} icon`, icon: icons[at]! })
+            : piece === "label"
+              ? kit.part("header", { name: `${name} label`, text: label, size: "smaller", align: "left" })
+              : kit.part("caption", { name: `${name} detail`, text: detail, align: "left" })
         return [cellOf(at, part, content)]
       })
     }

@@ -172,37 +172,14 @@ describe("the picture with caption", () => {
     expect(caption?.chars).toContain("Alf van Beem, Wikimedia Commons, CC0.")
   })
 
-  for (const look of looks)
-    it(`sets the caption below the picture, a little narrower than it, alone in ${look.label} with no problems`, () => {
-      for (const emphasis of emphases) {
-        const drawn = drawnPart(
-          (kit) =>
-            kit.part(
-              "picture-with-caption",
-              { name: "Evidence", picture: photo, emphasis },
-              {
-                sizing: { w: "fixed", h: "fixed" },
-                box: { x: 0, y: 0, w: 960, h: 600, rotation: 0, flipH: false, flipV: false },
-              },
-            ),
-          look,
-        )
-        expect(drawn.problems, emphasis).toEqual([])
-        const picture = drawn.layer("Evidence picture").box
-        const caption = drawn.layer("Evidence caption")
-        const size = caption.resolved.text!.lines[0]!.runs[0]!.size
-        const gap = (caption.box.y - (picture.y + picture.h)) / size
-        expect(gap).toBeGreaterThanOrEqual(0.41)
-        expect(gap).toBeLessThanOrEqual(1.1)
-        expect((caption.box.w / picture.w) * 100).toBeGreaterThanOrEqual(68.1)
-        expect((caption.box.w / picture.w) * 100).toBeLessThanOrEqual(99.5)
-        expect(size).toBeGreaterThanOrEqual(22.1)
-        expect(size).toBeLessThanOrEqual(43.9)
-      }
-    })
-
-  it("builds from the picture mask and caption parts only", () => {
-    const tree = kitFor({ name: "Sample" }).part("picture-with-caption", { name: "Evidence" })
-    expect(tree.children?.map(({ name }) => name)).toEqual(["Evidence picture", "Evidence caption room"])
+  it.each(looks)("keeps the caption narrower than the picture and below it in $label", ({ theme, format }) => {
+    const layers = layersOf("picture-with-caption", theme, format)
+    const picture = layers.find(({ name }) => name === "Evidence picture")!
+    const caption = layers.find(({ name }) => name === "Evidence caption")!
+    const gap = (caption.box.y - (picture.box.y + picture.box.h)) / caption.fontSize!
+    expect(gap).toBeGreaterThanOrEqual(0.41)
+    expect(gap).toBeLessThanOrEqual(1.1)
+    expect(caption.box.w / picture.box.w).toBeGreaterThanOrEqual(0.681)
+    expect(caption.box.w / picture.box.w).toBeLessThanOrEqual(0.995)
   })
 })

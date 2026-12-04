@@ -1,7 +1,7 @@
 {
   "block": "keyboard-shortcuts",
   "definition": "sha256:8e99429cc24d1dc2189302b9df9f91bc0cb30321d76d616c99854f8e5068bdd7",
-  "checklist": "sha256:7759bc0f5db242f988dbd477d42cc6b79eb0693510b78a72a0393327c0cd5ddb",
+  "checklist": "sha256:807b86082a184fecc7003908ef53dab35db43fb19bdab73e3e8e71686e5636c5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

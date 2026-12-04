@@ -14,7 +14,6 @@ const sampleParts: ReadonlySet<string> = new Set([
   "heat-cell",
   "line",
   "map-pin",
-  "pictogram-unit",
   "point",
   "rating",
   "segment",
