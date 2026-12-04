@@ -119,6 +119,8 @@ export {
   creatorRoutes,
   shareRoutes,
   templateLimits,
+  templateMediaPath,
+  templateMediaRoute,
   templateRoutes,
   type DeckRole,
   type TemplateScope,

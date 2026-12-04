@@ -130,6 +130,7 @@ const templateSummary = z.object({
   mine: z.boolean(),
   deck: deckId.optional(),
   rev: z.number().optional(),
+  preview: z.unknown().optional(),
 })
 const templateOne = z.object({ template: templateSummary })
 const templateList = z.object({ templates: z.array(templateSummary), next: z.string().optional() })
@@ -188,6 +189,17 @@ export const templateRoutes = {
   published: { path: "/templates/published", read: readTemplate, result: decodeAnswer(templatePreview) },
 } as const
 
+const readTemplateMedia = readInput(
+  z.strictObject({ template: templateInput, sha256: z.string().regex(/^[0-9a-f]{64}$/) }),
+  inputRefusal,
+)
+
+export const templateMediaRoute = { path: "/templates/media", read: readTemplateMedia } as const
+
+export function templateMediaPath(template: string, sha256: string): string {
+  return `${templateMediaRoute.path}?template=${encodeURIComponent(template)}&sha256=${encodeURIComponent(sha256)}`
+}
+
 export const creatorRoutes = {
   profile: { path: "/creators/profile", read: readCreator, result: decodeAnswer(creatorProfile) },
 } as const
@@ -196,4 +208,5 @@ export const sharePaths: readonly string[] = [
   ...Object.values(shareRoutes),
   ...Object.values(templateRoutes),
   ...Object.values(creatorRoutes),
+  templateMediaRoute,
 ].map((route) => route.path)
