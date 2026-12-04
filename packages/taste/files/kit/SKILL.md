@@ -1,6 +1,6 @@
 ---
 name: kit
-description: "Find editable slide blocks by job, with filled examples and a cover template."
+description: "Find editable slide blocks by job, with filled examples, cover and logo templates."
 ---
 
 # Kit
@@ -21,8 +21,16 @@ For an exhibit that accepts `source`, set it to the dataset, publication or anal
 
 {{needs}}
 
-## Slide template
+## Slide templates
 
-Use `copy({ from: "kit/cover", parent, box? })` to place editable layers. The size is in pixels for the neutral theme on a 1920 by 1080 slide. Read the box again with `get` after changing the words.
+Use `copy({ from: "kit/<template>", parent, box? })` to place editable layers. The size is in pixels for the neutral theme on a 1920 by 1080 slide. Read the box again with `get` after changing the words.
 
 - `kit/cover` (1440 by 368). `Title`, `Audience` and `Date` open the deck. Place it at `layout.margin.side` and `layout.region.body.y`.
+- `kit/logo-cover` (1440 by 600). `Logo`, `Title`, `Audience` and `Date` open a deck for one client. Place it at `layout.margin.side` and `layout.region.title.y`.
+- `kit/co-brand-header` (640 by 96). `Logo 1`, `Divider` and `Logo 2`, yours first, above the title.
+- `kit/partner-wall` (1680 by 576). `Logo 1` to `Logo 12` in frames `Cell 1` to `Cell 12`, four to a row; remove the cells you do not fill. Place it at `layout.region.body.y`.
+- `kit/logo-strip` (1680 by 80). `Logo 1` to `Logo 6` along a slide's foot, a `gap.section` above `layout.region.source.y`.
+
+## Logos
+
+Swap each slot, a text layer, with `replace({ target, kind: "picture", fill: { image: "brand:stripe.com" } })`, then `balance({ targets })` the whole group in that call: each logo keeps its ratio and its box, and all share one area. On a wall or strip add `recolor: "text2"`; keep brand colours on a cover or header. Keep logos at least `sizing.logoSmallest` tall, and never stretch or crop one.

@@ -13,5 +13,8 @@ export const foundLogoBoxes = exported("found-logos", "json")
 export const tintStyles = ["consulting", "midnight"]
 export const tintPdf = (style) => exported(`tint-${style}`, "pdf")
 export const tintSlide = (style) => exported(`tint-${style}`, "json")
+export const logoLayouts = { wall: "consulting", strip: "midnight" }
+export const logoLayoutPdf = (layout) => exported(`logo-${layout}`, "pdf")
+export const logoLayoutSlide = (layout) => exported(`logo-${layout}`, "json")
 export const iconPdf = (style) => exported(`tech-icons-${style}`, "pdf")
 export const iconPages = exported("tech-icons", "json")

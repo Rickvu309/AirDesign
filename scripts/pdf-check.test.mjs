@@ -130,3 +130,20 @@ same(
   }),
   [`logo 1 prints ${tintColors.own}, not its recolor ${tintColors.ink}`, "logo 2 prints blank"],
 )
+
+const wall = {
+  background: tintColors.slide,
+  boxes: [{ x: 0.1, y: 0.1, w: 0.4, h: 0.2, ink: tintColors.ink, ratio: 2 }],
+}
+
+same(
+  "passes a balanced logo whose ink fills its box in its own ratio, in its recolor",
+  tintFaults(painted(100, 100, [14, 22, 38], [{ x: 10, y: 10, w: 40, h: 20, color: [244, 246, 250] }]), wall),
+  [],
+)
+
+same(
+  "names a balanced logo that prints cut or squashed",
+  tintFaults(painted(100, 100, [14, 22, 38], [{ x: 10, y: 10, w: 20, h: 20, color: [244, 246, 250] }]), wall),
+  ["logo 1 prints 1.00:1, not its own 2:1, so it is cut or stretched"],
+)

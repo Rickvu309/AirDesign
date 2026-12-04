@@ -6,6 +6,7 @@ import { onceIds } from "../once-ids.js"
 import { swatch } from "./suite-art.js"
 import { heldRun, noteTouched, runningWith, stoppedRun } from "./suite-changed-decks.js"
 import { type Attempt, type Reason, type Step, type Task, edit, read, run, stop } from "./score.js"
+import { logoRows } from "./suite-logos.js"
 import { templateRows } from "./suite-templates.js"
 
 export type SuiteRow = {
@@ -509,6 +510,7 @@ export const suite: readonly SuiteRow[] = [
     "tool",
   ),
   ...templateRows,
+  ...logoRows,
   {
     task: {
       id: "board-brief",

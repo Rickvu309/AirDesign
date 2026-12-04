@@ -2,6 +2,7 @@ import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { callTool, type Session } from "../call-tool.js"
+import { brandImages } from "./brand-logos.js"
 import { scriptOf } from "./change-script.js"
 import { evalTemplates } from "./eval-deck.js"
 import { memoryDecks } from "./memory-decks.js"
@@ -70,7 +71,7 @@ function changed(start: doom.Doom, end: doom.Doom): readonly string[] {
 
 export async function score(task: Task, attempt: Attempt): Promise<ScoreResult> {
   const start = task.deck()
-  const decks = memoryDecks(() => start, new Map([[evalDeckId, start]]), evalTemplates())
+  const decks = { ...memoryDecks(() => start, new Map([[evalDeckId, start]]), evalTemplates()), images: brandImages }
   const answers: Answer[] = []
   const end = () => decks.decks.get(evalDeckId as never) ?? start
   const failed = (reason: Reason): ScoreResult => ({ pass: false, reason, answers, deck: end(), start })

@@ -1,0 +1,470 @@
+{
+  "type": "frame",
+  "name": "Logo strip",
+  "props": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": "{layout.region.body.w}",
+      "h": "{sizing.logoStrip.h}",
+      "rotation": 0,
+      "flipH": false,
+      "flipV": false
+    },
+    "sizing": {
+      "w": "fixed",
+      "h": "hug"
+    },
+    "layout": {
+      "mode": "row",
+      "gap": "{gap.section}",
+      "padding": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+      },
+      "align": "center-center"
+    }
+  },
+  "children": [
+    {
+      "type": "frame",
+      "name": "Cell 1",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.logoStrip.cell.w}",
+          "h": "{sizing.logoStrip.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 1",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.logoStrip.cell.w}",
+              "h": "{sizing.logoStrip.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Customer 1",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 2",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.logoStrip.cell.w}",
+          "h": "{sizing.logoStrip.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 2",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.logoStrip.cell.w}",
+              "h": "{sizing.logoStrip.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Customer 2",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 3",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.logoStrip.cell.w}",
+          "h": "{sizing.logoStrip.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 3",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.logoStrip.cell.w}",
+              "h": "{sizing.logoStrip.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Customer 3",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 4",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.logoStrip.cell.w}",
+          "h": "{sizing.logoStrip.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 4",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.logoStrip.cell.w}",
+              "h": "{sizing.logoStrip.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Customer 4",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 5",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.logoStrip.cell.w}",
+          "h": "{sizing.logoStrip.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 5",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.logoStrip.cell.w}",
+              "h": "{sizing.logoStrip.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Customer 5",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 6",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.logoStrip.cell.w}",
+          "h": "{sizing.logoStrip.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 6",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.logoStrip.cell.w}",
+              "h": "{sizing.logoStrip.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Customer 6",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,9 @@ import {
   iconPages,
   iconPdf,
   logoBoxes,
+  logoLayoutPdf,
+  logoLayouts,
+  logoLayoutSlide,
   logoPdf,
   pathParityCanvas,
   pathParityPdf,
@@ -126,18 +129,32 @@ export function tintFaults(ppm, slide) {
     const ink = rgbOf(box.ink)
     const strong = []
     let area = 0
+    let reach = { left: width, top: height, right: 0, bottom: 0 }
     for (let y = Math.round(box.y * height); y < Math.round((box.y + box.h) * height); y += 1)
       for (let x = Math.round(box.x * width); x < Math.round((box.x + box.w) * width); x += 1) {
         area += 1
         const at = (y * width + x) * 3
         const color = [body[at], body[at + 1], body[at + 2]]
-        if (deltaE(color, back) > 10) strong.push(color)
+        if (deltaE(color, back) <= 10) continue
+        strong.push(color)
+        reach = {
+          left: Math.min(reach.left, x),
+          top: Math.min(reach.top, y),
+          right: Math.max(reach.right, x + 1),
+          bottom: Math.max(reach.bottom, y + 1),
+        }
       }
     if (strong.length < area * 0.02) return [`${name} prints blank`]
     const median = [0, 1, 2].map(
       (channel) => strong.map((color) => color[channel]).sort((a, b) => a - b)[strong.length >> 1],
     )
-    return deltaE(median, ink) > 3 ? [`${name} prints ${hexOf(median)}, not its recolor ${box.ink}`] : []
+    const shape = (reach.right - reach.left) / (reach.bottom - reach.top)
+    return [
+      ...(deltaE(median, ink) > 3 ? [`${name} prints ${hexOf(median)}, not its recolor ${box.ink}`] : []),
+      ...(box.ratio !== undefined && Math.abs(shape / box.ratio - 1) > 0.12
+        ? [`${name} prints ${shape.toFixed(2)}:1, not its own ${String(box.ratio)}:1, so it is cut or stretched`]
+        : []),
+    ]
   })
 }
 
@@ -201,6 +218,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       foundLogoPdf,
       foundLogoBoxes,
       ...tintStyles.flatMap((style) => [tintPdf(style), tintSlide(style)]),
+      ...Object.keys(logoLayouts).flatMap((layout) => [logoLayoutPdf(layout), logoLayoutSlide(layout)]),
       iconPages,
       iconPdf("technical"),
       iconPdf("midnight"),
@@ -215,6 +233,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         "tests/browser/editor-logo.spec.ts",
         "tests/browser/editor-logo-find.spec.ts",
         "tests/browser/editor-logo-recolor.spec.ts",
+        "tests/browser/editor-logo-layouts.spec.ts",
         "tests/browser/editor-tech-icons.spec.ts",
         "--grep",
         "@pdf",
@@ -251,6 +270,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       ...tintFaults(fs.readFileSync(path.join(scratch, `${style}.ppm`)), slide).map((fault) => `${style}: ${fault}`),
     )
   }
+  for (const [layout, style] of Object.entries(logoLayouts)) {
+    const raster = path.join(scratch, `logo-${layout}`)
+    poppler("pdftoppm", ["-r", "144", "-f", "1", "-l", "1", "-singlefile", logoLayoutPdf(layout), raster])
+    const slide = JSON.parse(fs.readFileSync(logoLayoutSlide(layout), "utf8"))
+    faults.push(
+      ...tintFaults(fs.readFileSync(`${raster}.ppm`), slide).map((fault) => `${layout} on ${style}: ${fault}`),
+    )
+  }
   faults.push(...iconPdfFaults(JSON.parse(fs.readFileSync(iconPages, "utf8")), scratch))
   fs.rmSync(scratch, { recursive: true, force: true })
   if (faults.length > 0) {
@@ -258,6 +285,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(1)
   }
   console.log(
-    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo and each logo found by brand prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, and the 30 corpus icons print in their own colours and in accent1 on a light and a dark style.",
+    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo and each logo found by brand prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, an agent's partner wall on consulting and logo strip on midnight print every logo whole, in its own ratio and in text2, and the 30 corpus icons print in their own colours and in accent1 on a light and a dark style.",
   )
 }

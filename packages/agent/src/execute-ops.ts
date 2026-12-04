@@ -11,6 +11,7 @@ import {
 } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
+import { balancedBoxes, knowPictures } from "./balance-logos.js"
 import { blockFreeBox } from "./block-free-box.js"
 import { belowMinimum, resizedBelowMinimum } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
@@ -423,6 +424,16 @@ async function read(plan: Plan, op: number, verb: Verb, fields: Readonly<Record<
   }
 }
 
+async function balance(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
+  const ids = targeted(fields).targets as readonly unknown[]
+  if (ids.length === 0) stop(plan, op, "balance", refused("field", { field: "targets", fault: "missing" }))
+  const nodes = ids.map((id) => nodeOf(plan, op, "balance", id, "targets"))
+  await knowPictures(plan.host, plan.opened.deck, plan.view, nodes, plan.pictures)
+  const made = balancedBoxes(plan.view, nodes, plan.pictures)
+  if ("note" in made) stop(plan, op, "balance", refused("field", { field: "targets", ...made }))
+  for (const { target, box } of made) await compile(plan, op, "update", { target, box })
+}
+
 export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promise<unknown> {
   plan.ops += 1
   const op = plan.ops
@@ -450,6 +461,8 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
     case "remove":
       await compile(plan, op, verb, targeted(fields))
       return undefined
+    case "balance":
+      return balance(plan, op, fields)
     case "variables":
       return variables(plan, op, fields)
     case "get": {

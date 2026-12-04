@@ -8,6 +8,7 @@ describe("the taste entry", () => {
   it("lists with a plural, reads with a singular and looks back with Of, and nothing else", () => {
     expect(Object.keys(taste).sort()).toEqual([
       "BlockPropertyError",
+      "balancedLogos",
       "block",
       "blocks",
       "formats",
@@ -54,7 +55,13 @@ describe("the taste entry", () => {
     expect(named(".json").length).toBeGreaterThan(0)
   })
 
-  it("reads the kit’s cover template with its size", () => {
-    expect(taste.pieces()).toEqual([{ name: "cover", size: { w: 1440, h: 368 } }])
+  it("reads the kit’s cover and logo templates with their sizes", () => {
+    expect(taste.pieces()).toEqual([
+      { name: "co-brand-header", size: { w: 640, h: 96 } },
+      { name: "cover", size: { w: 1440, h: 368 } },
+      { name: "logo-cover", size: { w: 1440, h: 600 } },
+      { name: "logo-strip", size: { w: 1680, h: 80 } },
+      { name: "partner-wall", size: { w: 1680, h: 576 } },
+    ])
   })
 })
