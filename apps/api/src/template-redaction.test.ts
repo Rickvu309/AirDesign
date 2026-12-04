@@ -86,6 +86,7 @@ const host = (ask: JsonAsk | undefined, extra: Partial<RedactionHost> = {}): Red
   db,
   now: () => Date.now(),
   model: ask === undefined ? undefined : { ask, key: "test-key-not-real" },
+  draw: seededDraw(7),
   ...extra,
 })
 
@@ -345,7 +346,7 @@ describe("redacting a deck into a template", () => {
     )
     const plotted = plottedOf(deck.doom).filter((value) => !sampledPlots.has(value) && String(value).length >= 4)
     expect(paths.length).toBeGreaterThan(3)
-    const redaction = await redacted(host(undefined, { draw: seededDraw(7) }), await account(), deck.doom, options)
+    const redaction = await redacted(host(undefined), await account(), deck.doom, options)
     const raw = JSON.stringify([foldToJson(redaction.doom), redaction.writes])
     expect(raw).not.toContain("Kestrel")
     expect(raw).not.toContain("origin")
