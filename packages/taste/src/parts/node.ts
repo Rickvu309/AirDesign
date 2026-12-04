@@ -243,7 +243,7 @@ function serviceCard(
         mode: "column",
         gap,
         padding: { t: padding, r: padding, b: padding, l: padding },
-        align: "center-center",
+        align: "top-center",
       },
     },
     children: [

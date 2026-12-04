@@ -240,7 +240,7 @@ const served = (name: string, layer: string, icon: string, technology = "Go"): E
 const cloud: Zoned = {
   elements: [
     served("Shoppers", "Internet", "users", "Browser"),
-    served("Load balancer", "Public subnet", "aws/elb", "ALB"),
+    served("Load balancer", "Public subnet", "aws/elb", "Elastic Load Balancing"),
     served("Orders", "Private subnet", "aws/lambda", "Lambda"),
     served("Payments", "Private subnet", "aws/lambda", "Lambda"),
     served("Orders DB", "Data subnet", "aws/aurora", "Aurora"),
@@ -281,6 +281,10 @@ function zonesDrawn(drawing: Drawing, system: Zoned) {
     if (within !== undefined) expect(inside(drawing.framed(name).box, drawing.framed(within).box), name).toBe(true)
     expect(drawing.named(`${name} name`).text).toBe(name)
   }
+  const insets = new Set(
+    system.elements.map(({ name }) => Math.round(drawing.named(`${name} icon`).box.y - cards.get(name)!.box.y)),
+  )
+  expect([...insets], "every icon sits the same inset below its card's top").toHaveLength(1)
   const ids = new Map([...cards].map(([name, { id }]) => [id, name]))
   for (const { from, to, over } of system.links) {
     const line = drawing.lines.find((each) => each.name === `${from} to ${to}`)!
