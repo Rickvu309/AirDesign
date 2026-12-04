@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto"
 
 import * as doom from "@airdesign/doom"
-import { type CorpusDeck, foldToJson, privacyCorpus, testTheme } from "@airdesign/doom/testing"
+import { type CorpusDeck, foldToJson, privacyCorpus, seededDraw, testTheme } from "@airdesign/doom/testing"
 import { block, blocks, newDeckTheme, placeholderWords } from "@airdesign/taste"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -345,7 +345,7 @@ describe("redacting a deck into a template", () => {
     )
     const plotted = plottedOf(deck.doom).filter((value) => !sampledPlots.has(value) && String(value).length >= 4)
     expect(paths.length).toBeGreaterThan(3)
-    const redaction = await redacted(host(undefined), await account(), deck.doom, options)
+    const redaction = await redacted(host(undefined, { draw: seededDraw(7) }), await account(), deck.doom, options)
     const raw = JSON.stringify([foldToJson(redaction.doom), redaction.writes])
     expect(raw).not.toContain("Kestrel")
     expect(raw).not.toContain("origin")
