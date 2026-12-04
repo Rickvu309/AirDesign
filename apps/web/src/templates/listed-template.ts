@@ -24,6 +24,7 @@ export type ListedTemplate = {
   readonly uses: number
   readonly slideCount: number
   readonly publishedRev: number | null
+  readonly fonts: readonly string[]
   readonly href: string
 }
 
@@ -38,6 +39,10 @@ export function listedOf(summary: TemplateSummary, tab: CommunityTab): ListedTem
     uses: summary.useCount,
     slideCount: summary.slideCount,
     publishedRev: summary.publishedRev,
+    fonts:
+      summary.themeSummary.fonts === undefined
+        ? []
+        : [summary.themeSummary.fonts.heading, summary.themeSummary.fonts.body],
     href:
       tab === "mine" && summary.deck !== undefined
         ? templatePaths.deck(summary.deck)

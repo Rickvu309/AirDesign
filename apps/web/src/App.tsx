@@ -8,6 +8,7 @@ import { AccountPage } from "./settings/account-page"
 import { AgentsPage } from "./settings/agents-page"
 import { settingsPaths } from "./account/settings-paths"
 import { UsagePage } from "./settings/usage-page"
+import { CommunityPage } from "./templates/community-page"
 import { creatorAt, templateAt, templatePaths } from "./templates/template-routes"
 
 import { AccountProfile } from "./account/account-profile"
@@ -18,9 +19,6 @@ import { useMessenger } from "./account/use-messenger"
 const ScreenRoute = lazy(() => import("./screen-routes"))
 const MobileDeckView = lazy(() =>
   import("./deck-view/deck-view").then((module) => ({ default: module.MobileDeckView })),
-)
-const CommunityPage = lazy(() =>
-  import("./templates/community-page").then((module) => ({ default: module.CommunityPage })),
 )
 const TemplatePreviewPage = lazy(() =>
   import("./templates/template-preview-page").then((module) => ({ default: module.TemplatePreviewPage })),
@@ -66,12 +64,7 @@ function AppRoutes() {
   if (path === "/" || path === "/all" || path === "/trash")
     return <Home key={mobile ? "mobile" : "desktop"} mobile={mobile} section={homeSection(path)} navigate={navigate} />
   if (path === "/aira") return <AiraPage navigate={navigate} />
-  if (path === templatePaths.community)
-    return (
-      <Suspense>
-        <CommunityPage navigate={navigate} />
-      </Suspense>
-    )
+  if (path === templatePaths.community) return <CommunityPage navigate={navigate} />
   const template = templateAt(path)
   if (template !== undefined)
     return (

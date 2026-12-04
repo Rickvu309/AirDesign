@@ -82,12 +82,13 @@ const foldFor = (index: number, styleId: string) =>
   themedFold(slideValues[index % slideValues.length]?.doom ?? sampleDeck.doom, styleId)
 
 const sample = (
-  fields: Omit<SampleTemplate, "href" | "publishedRev" | "access" | "slideCount"> &
+  fields: Omit<SampleTemplate, "href" | "publishedRev" | "access" | "slideCount" | "fonts"> &
     Partial<Pick<SampleTemplate, "access" | "slideCount">>,
 ): SampleTemplate => ({
   access: "community",
   slideCount: doom.slidesOf(fields.doom).length,
   publishedRev: 1,
+  fonts: [],
   href: templateRoutes.templatePreview,
   ...fields,
 })
