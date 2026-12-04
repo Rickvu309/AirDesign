@@ -8,6 +8,7 @@ import { descendantsOf, propOf, slideOf, slidesOf } from "./doom-walk.js"
 import { readNodeId, type NodeId } from "./ids.js"
 import { type Backing, type Contrast, lowContrast, slideBase } from "./layout-contrast.js"
 import { barCrosses, routeCrosses, strokeCrosses, strokeRoute } from "./layout-line-crossing.js"
+import { type LabelCover, labelCovers } from "./layout-label-covers.js"
 import { connectorStroke, lineLabel, type LayoutStroke, type LineLabel } from "./layout-line-placement.js"
 import { mapRect, type Spin, turn } from "./layout-spins.js"
 import type { Measure } from "./measure.js"
@@ -73,6 +74,8 @@ type Slide = {
   readonly backings: Backing[]
   readonly letters: { readonly id: NodeId; readonly inks: readonly Rect[]; readonly label: LineLabel | null }[]
   readonly strokes: LayoutStroke[]
+  readonly areas: Map<string, Rect>
+  readonly covers: LabelCover[]
 }
 
 const onSlide = (slide: Slide, size: number) => (size * slide.size.h) / slide.rules.onHeight
@@ -146,6 +149,11 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
     slide.backings.push({ id: node.id, area: mapRect(chain, box), exact, paints: node.fills, alpha })
   }
   const below = slide.backings.length
+  const plate = lineLabel(node, box, chain)
+  slide.areas.set(node.id, plate?.box ?? mapRect(chain, box))
+  const over = node.geometry?.kind === "line" ? node.geometry.over : undefined
+  const labelled = readNodeId(node.id)
+  if (shown && over !== undefined && labelled !== undefined) slide.covers.push({ line: labelled, over })
   const origin = node.box.fit?.origin
   const laid = node.children.map((kid) =>
     place(slide, kid, box.x - (origin?.x ?? 0), box.y - (origin?.y ?? 0), chain, alpha),
@@ -157,7 +165,7 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
   const ownInk = inked.map((line) => line.ink)
   const id = readNodeId(node.id)
   if (shown && id !== undefined) {
-    if (ownInk.length > 0) slide.letters.push({ id, inks: ownInk, label: lineLabel(node, box, chain) })
+    if (ownInk.length > 0) slide.letters.push({ id, inks: ownInk, label: plate })
     if (slide.rules.contrast !== undefined && inked.length > 0) {
       const { contrast } = slide.rules
       const large = onSlide(slide, contrast.large.size)
@@ -403,9 +411,12 @@ export function slideLayoutProblems(
     backings: [],
     letters: [],
     strokes: [],
+    areas: new Map(),
+    covers: [],
   }
   const tops = layers.map((node) => place(slide, node, 0, 0, []))
   judgeKids(slide, tops)
+  found.push(...labelCovers(slide.covers, slide.areas, found))
   judgeStrokes(slide)
   for (const top of tops) judgeEdges(slide, top)
   return found
