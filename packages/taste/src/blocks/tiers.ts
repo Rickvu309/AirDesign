@@ -1,5 +1,5 @@
 import { itemOrder, type ListMarker, BlockPropertyError, filled, items, keysOf, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { drawBlock, type Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { type CardRow, cardColumns } from "./card-columns.js"
 import { defineBlock } from "./define-block.js"
@@ -154,7 +154,21 @@ export const tiers = defineBlock({
       rows,
       gutter: kit.number("{layout.region.tiers.gutterShare}"),
       joined: false,
-      picked,
+      picked: {
+        index: picked,
+        draw: (name, place) =>
+          drawBlock({
+            type: "frame",
+            name,
+            props: {
+              fills: [{ kind: "solid", color: { var: "background2" } }],
+              strokes: [{ kind: "solid", color: { var: "accent1" } }],
+              stroke: { weight: "{part.tiers.recommendation.weight}", align: "inside", dash: "solid" },
+              ...place,
+            },
+            children: [],
+          }),
+      },
     })
   },
   advice: "Drop levels few buyers choose, or move the full feature list to a feature matrix.",

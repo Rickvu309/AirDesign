@@ -1,65 +1,130 @@
 {
   "block": "vendor-shortlist",
-  "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+  "definition": "sha256:43d46a05561db26ddf287c1e95b06d5d30369382111f9e51674fc8eeae80f712",
   "checklist": "sha256:4914a4b721162bf12cd4f74cac91579cdc22ead11f7f9f766a8887044869a005",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
-    "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
-    "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
-    "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
-    "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162"
-  },
-  "answers": {
-    "clinical": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list: inside the two side-by-side cool-gray cards (Fenwick Payroll at 4 / 4 'Preferred for pilot' and Marsh Payroll at 2 / 4 'Reserve finalist'), the four two-bullet Strengths and Concerns sections list unordered audit attributes—payslip match counts, recovery minutes, recovery regions, manual backup verification, and overtime discrepancies—rather than sequential steps or ranked items."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or labels beside bars: two side-by-side finalist cards score Fenwick Payroll (4 / 4) and Marsh Payroll (2 / 4) using circular Harvey balls above bulleted Strengths and Concerns."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:9b127fc70d8cfdeffd49a901b49ac14292fd31537e4134eca59f6d703e6ef916",
+      "checklist": "sha256:4914a4b721162bf12cd4f74cac91579cdc22ead11f7f9f766a8887044869a005",
+      "images": {
+        "clinical": "sha256:e6b7c124dcefa5b8f8443ac516ab9f450e9eb3b12f195400c6bb2c75f798f6fa",
+        "midnight": "sha256:3bf639db7720be5e75bdde9666be368603bc5fa07878d48b50273a90da69f778",
+        "technical": "sha256:0ad3f044580bb2cda01a608db244f855d9ba286d23cb178266df3f5e11c8d3a4",
+        "consulting": "sha256:8b18fe8e524e302be8e6c3280de60c83e02c46ac4463f3f05367325aa574abfc",
+        "neutral": "sha256:344ec5d13195801034e264af3f7ec1fc6519787bd0e07b1dd788fb445b05c162"
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered or ranked list items exist: Fenwick Payroll's Strengths ('500 matches in 500 payslips', 'Recovery in 18 minutes') and Concerns ('One recovery region', 'Manual backup verification') are unordered facts with plain bullets, while scores and footers distinguish the two finalist cards."
-      }
-    },
-    "midnight": {
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "In both dark-navy payroll finalist cards (Fenwick 4/4 and Marsh 2/4), all eight Strengths and Concerns bullet items ('500 matches in 500 payslips', 'Recovery in 18 minutes', 'One recovery region', 'Manual backup verification', '498 matches in 500 payslips', 'Two recovery regions', 'Two overtime discrepancies', 'Recovery in 51 minutes') avoid trailing semicolons, commas, and conjunctions."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: inside the two side-by-side cool-gray cards (Fenwick Payroll at 4 / 4 'Preferred for pilot' and Marsh Payroll at 2 / 4 'Reserve finalist'), the four two-bullet Strengths and Concerns sections list unordered audit attributes—payslip match counts, recovery minutes, recovery regions, manual backup verification, and overtime discrepancies—rather than sequential steps or ranked items."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or labels beside bars: two side-by-side finalist cards score Fenwick Payroll (4 / 4) and Marsh Payroll (2 / 4) using circular Harvey balls above bulleted Strengths and Concerns."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered or ranked list items exist: Fenwick Payroll's Strengths ('500 matches in 500 payslips', 'Recovery in 18 minutes') and Concerns ('One recovery region', 'Manual backup verification') are unordered facts with plain bullets, while scores and footers distinguish the two finalist cards."
+          }
+        },
+        "midnight": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "In both dark-navy payroll finalist cards (Fenwick 4/4 and Marsh 2/4), all eight Strengths and Concerns bullet items ('500 matches in 500 payslips', 'Recovery in 18 minutes', 'One recovery region', 'Manual backup verification', '498 matches in 500 payslips', 'Two recovery regions', 'Two overtime discrepancies', 'Recovery in 51 minutes') avoid trailing semicolons, commas, and conjunctions."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list items appear on the slide: each dark card groups two unordered strengths and two unordered concerns (such as single recovery region and manual backup verification) under icon-headed labels with dot bullets."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bar graphics appear in the exhibit: overall accuracy-and-recovery scores render as a full or half-filled circular dot next to '4 / 4' and '2 / 4' inside two text-based profile cards."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequential or ranked list is shown: the two-item bullet groups inside Marsh Payroll record parallel pros ('498 matches in 500 payslips', 'Two recovery regions') and caveats ('Two overtime discrepancies', 'Recovery in 51 minutes') without step order."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: each ice-gray technical vendor card pairs a deep-cobalt Harvey-ball score (4 / 4 for Fenwick Payroll, 2 / 4 for Marsh Payroll) with teal Strengths and ochre Concerns subsections whose two plain bullets capture parallel, non-sequential findings rather than a numbered sequence or ranked list."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars: the UK payroll pilot shortlist compares Fenwick and Marsh in two borderless cards containing circle score glyphs, plus/exclamation section headers, and short bullet lists."
+          }
+        }
       },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list items appear on the slide: each dark card groups two unordered strengths and two unordered concerns (such as single recovery region and manual backup verification) under icon-headed labels with dot bullets."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bar graphics appear in the exhibit: overall accuracy-and-recovery scores render as a full or half-filled circular dot next to '4 / 4' and '2 / 4' inside two text-based profile cards."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No sequential or ranked list is shown: the two-item bullet groups inside Marsh Payroll record parallel pros ('498 matches in 500 payslips', 'Two recovery regions') and caveats ('Two overtime discrepancies', 'Recovery in 51 minutes') without step order."
-      }
-    },
-    "technical": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list: each ice-gray technical vendor card pairs a deep-cobalt Harvey-ball score (4 / 4 for Fenwick Payroll, 2 / 4 for Marsh Payroll) with teal Strengths and ochre Concerns subsections whose two plain bullets capture parallel, non-sequential findings rather than a numbered sequence or ranked list."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars: the UK payroll pilot shortlist compares Fenwick and Marsh in two borderless cards containing circle score glyphs, plus/exclamation section headers, and short bullet lists."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

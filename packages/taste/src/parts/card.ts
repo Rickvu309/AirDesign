@@ -12,7 +12,7 @@ export function cardLayer(
     radius,
   }: { fill: ColorVar; outline: ColorVar; weight: `{${string}}`; radius?: `{${string}}` },
   content: readonly Child[],
-): TemplateNode {
+) {
   return {
     type: "frame",
     name,
@@ -23,7 +23,7 @@ export function cardLayer(
       stroke: { weight, align: "inside", dash: "solid" },
     },
     children: content,
-  }
+  } satisfies TemplateNode
 }
 
 export const card = definePart({
@@ -33,6 +33,15 @@ export const card = definePart({
   props: { name: text("Card"), emphasis, corners: choice(["square", "round"], "square") },
   variants: emphases,
   settings: { fill: "background2", outline: "accent1", weight: "{part.card.weight}", radius: "{part.card.radius}" },
-  build: ({ corners, ...props }, { radius, ...look }, content) =>
-    cardLayer(props, corners === "round" ? { ...look, radius } : look, content),
+  build: ({ corners, ...props }, { radius, ...look }, content) => {
+    const layer = cardLayer(props, corners === "round" ? { ...look, radius } : look, content)
+    if (props.emphasis !== "emphasised") return layer
+    return {
+      ...layer,
+      props: {
+        ...layer.props,
+        stroke: { ...layer.props.stroke, sides: { t: look.weight } },
+      },
+    }
+  },
 })

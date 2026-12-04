@@ -4,6 +4,7 @@
     "part.difference-arrow.weight.default": "{stroke.regular}",
     "part.difference-arrow.weight.emphasised": "{stroke.heavy}",
     "part.difference-arrow.weight.muted": "{stroke.thin}",
+    "part.tiers.recommendation.weight": "{stroke.regular}",
     "layout.region.beforeAndAfter.aspectShare": 0.36,
     "layout.region.beforeAndAfter.changeShare": 0.34,
     "layout.region.beforeAndAfter.gutterShare": 0.1,
@@ -131,7 +132,8 @@
     "layout.region.riskMatrix.grid.w": 736,
     "layout.region.riskMatrix.impact.w": 216,
     "layout.region.riskMatrix.w": 1200,
-    "layout.region.scorecard.w": 1200
+    "layout.region.scorecard.w": 1200,
+    "layout.region.vendorShortlist.w": 1344
   },
   "standard": {
     "layout.region.equation.h": 320,

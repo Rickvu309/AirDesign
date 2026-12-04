@@ -1,5 +1,6 @@
 import { packageBuild } from "./package-build.mjs"
 import {
+  cardSpecimens,
   lineSpecimens,
   nodeSpecimens,
   pointSpecimens,
@@ -319,6 +320,8 @@ export async function partCatalog(repo, wanted = []) {
   if (specimens.has("node")) {
     specimens.set("node", nodeSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
+  if (specimens.has("card"))
+    specimens.get("card").push(...cardSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   if (specimens.has("rule")) {
     specimens.set("rule", ruleSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
