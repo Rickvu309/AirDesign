@@ -19,7 +19,7 @@ import {
 import { BlockPropertyError, type Schema, type Swap } from "../block-props.js"
 import { childrenOf, type TemplateNode } from "../block-tree.js"
 import { kitFor } from "../parts/index.js"
-import { bindingProblem, resolveProps } from "../pieces.js"
+import { bindingProblem, type ReadBinding, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
 import { newDeckTheme } from "../styles.js"
 import { baseVariables, variablesOf } from "../variables.js"
@@ -172,7 +172,7 @@ function joining(props: Settable): NonNullable<TreeNode["props"]> {
   })
 }
 
-function resolved(node: TemplateNode, bind: (name: string, field: readonly string[]) => unknown): TreeNode {
+function resolved(node: TemplateNode, bind: ReadBinding): TreeNode {
   const children = childrenOf(node)
   const names = new Set(children.map((child) => child.name))
   if (names.has("") || names.size !== children.length) throw new Error(`${node.name}: give each child a unique name`)
@@ -249,12 +249,15 @@ function definitionOf(name: unknown): Definition {
 function resolvedWith(owner: string, frame: TemplateNode, variables: Variables): TreeNode {
   checkJoins(frame)
   return resolved(frame, (key, field) => {
-    if (field.join(".") === "text.chars") return `{${key}}`
-    const problem = bindingProblem(key, field)
+    const path = field.join(".")
+    if (path === "text.chars") return { name: key, value: `{${key}}` }
+    const local = key.startsWith("part.") ? `part.${owner}.${key.slice("part.".length)}` : key
+    const name = Object.hasOwn(variables, local) ? local : key
+    const problem = bindingProblem(name, field)
     if (problem !== undefined) throw new Error(`${owner} ${field.join(".")}: ${problem}`)
-    const value = boundValue(variables, key, field.join("."))
-    if (value === undefined) throw new Error(`${owner} names ${key}, which is not defined`)
-    return value
+    const value = boundValue(variables, name, path)
+    if (value === undefined) throw new Error(`${owner} names ${name}, which is not defined`)
+    return { name, value }
   })
 }
 

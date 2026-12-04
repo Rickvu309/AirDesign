@@ -1,466 +1,14 @@
 {
   "block": "value-chain",
-  "definition": "sha256:5b3223a77b4f1672c27e4b04eadbc0f793cd6d485a856402bf4db6d1f2440e6c",
+  "definition": "sha256:e187ad1f4f592b4f8653eaaa9724798639d91f22bced1f39b6bcc80b51153fe5",
   "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:aca58a740fdc99e5eb70c1f750bb46f35d1a359b059b7091efe5bd4c6aec1c23",
-    "consulting": "sha256:4a331dc7690df3d5d92aa033f02447d79bdeca96bb09ee50b16040de9a89cccf",
-    "editorial": "sha256:d56fd487936785d1f405153119fa593e4d5cf70ca8f2697d81dda309c23599b7",
-    "midnight": "sha256:c37d13de8c18e5a97fe06e9a6d6033afd906d62751653361265e499eaa72a9e6",
-    "neutral": "sha256:50957c4db1566ff5d720891b25bfcac056d6c0ea6eb59cd09736219bcf1ea693",
-    "technical": "sha256:311186302b0bce178d2be7b33942a597a02c3d82e34dc2757e6f627a9f52b5e9"
-  },
-  "answers": {
-    "clinical": {
-      "vc-input-to-end-user": {
-        "answer": "yes",
-        "evidence": "Pale-blue chevrons read left to right Growing, Exporting, Roasting, Retailing, numbered 1 to 4, ending at the deep-blue Retailing chevron for the household buyer."
-      },
-      "vc-stage-count": {
-        "answer": "yes",
-        "evidence": "Four chevrons on the white slide: Growing, Exporting, Roasting, Retailing, inside the 3 to 10 range."
-      },
-      "vc-one-row": {
-        "answer": "yes",
-        "evidence": "The four blue chevrons share one top and bottom edge, and each point nests into the notch of the next one."
-      },
-      "vc-detail-under-stage": {
-        "answer": "yes",
-        "evidence": "Under each chevron sit a bold '% of the price' line and two bullets, all on one line and inside the column, e.g. 'Smallholders grow on family farms' ends before the Exporting column begins."
-      },
-      "vc-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "'Across every stage: fair-trade certification and bean tracing' is a full-width pale grey band above the four chevrons, not a fifth chevron in the row."
-      },
-      "vc-values-where-the-point": {
-        "answer": "yes",
-        "evidence": "Each stage carries a bold share label: 10%, 6%, 24% and 60% of the price, so where value lands is readable."
-      },
-      "vc-parallel-names": {
-        "answer": "yes",
-        "evidence": "Growing, Exporting, Roasting, Retailing are all -ing verb forms naming steps of the coffee chain."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold '% of the price' label sits left-aligned directly beneath its own chevron, so 60% clearly belongs to the darker Retailing stage."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Stage names match the bullets in plain words: Growing with 'grow on family farms', Roasting with 'roast single origins', Retailing with 'sell bags to households'."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the exhibit is a row of four blue chevrons with labels set underneath."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark charcoal stage names on pale blue chevrons and white 'Retailing' on the saturated blue chevron are both clearly above 4.5:1; black bullets sit on white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All eight bullets are subject plus present-tense verb plus object: 'Traders sell via brokers', 'Specialists roast single origins', 'Shops sell bags to households'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list: the bullets inside each stage are unordered dots, and the 1 to 4 numerals belong to the chevrons."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The two entries under each stage use small round bullet dots, which fits since neither entry ranks above the other."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Each bullet pair is introduced by a bold lead-in such as '24% of the price' sitting above it under the chevron."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Each of the eight bullets finishes on its last word, e.g. 'Estates grow on larger farms' ends at 'farms' and 'Traders sell via brokers' ends at 'brokers'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: every entry is led by the same plain round bullet dot."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bullet text on the white slide background, and dark text on the pale grey band, are high contrast."
-      }
-    },
-    "consulting": {
-      "vc-input-to-end-user": {
-        "answer": "yes",
-        "evidence": "Periwinkle chevrons run Growing, Exporting, Roasting, Retailing left to right with numerals 1 to 4, finishing on the vivid royal-blue Retailing chevron."
-      },
-      "vc-stage-count": {
-        "answer": "yes",
-        "evidence": "Counted four stages in the row, each a chevron with a numeral; 4 sits between 3 and 10."
-      },
-      "vc-one-row": {
-        "answer": "yes",
-        "evidence": "All four chevrons are the same height on a single baseline, with each arrow tip tucked into the next chevron's notch."
-      },
-      "vc-detail-under-stage": {
-        "answer": "yes",
-        "evidence": "Every column's share line and two bullets sit left-aligned under its chevron and stay on single lines inside the column, e.g. 'Commercial roasters blend at scale' ends before the Retailing column."
-      },
-      "vc-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "A light grey full-width band reading 'Across every stage: fair-trade certification and bean tracing' spans above all four chevrons as its own strip."
-      },
-      "vc-values-where-the-point": {
-        "answer": "yes",
-        "evidence": "Bold share labels 10%, 6%, 24%, 60% of the price sit under the four stages and show value concentrating at retail."
-      },
-      "vc-parallel-names": {
-        "answer": "yes",
-        "evidence": "The stage names Growing, Exporting, Roasting, Retailing share the gerund form and all describe steps in the coffee chain."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The '6% of the price' label is placed straight under the Exporting chevron and not under a neighbour, so each share maps to one stage."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Exporting' pairs with 'Traders sell via brokers' and 'Co-ops sell direct to roasters', using everyday wording for the same step."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels in this slide, only a chevron row with captions below."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Navy-black stage names on light periwinkle and white 'Retailing' on the saturated royal blue both clear 4.5:1 with room."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Bullets keep one pattern of subject, verb, object, such as 'Cafés brew and serve each cup' and 'Estates grow on larger farms'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "The bullets are not an ordered list: each stage holds two round-dot bullets and the sequence numbers live on the chevrons."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The pairs of entries under each chevron are plain dot bullets, appropriate because order within a stage does not matter."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The bold '10% of the price' style line directly above each bullet pair acts as the lead-in for that column."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Bullet lines on the periwinkle slide close on their final noun, e.g. 'Traders sell via brokers' ends at 'brokers' and 'Shops sell bags to households' ends at 'households'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "List items carry no icons, only identical small round bullet dots."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on white for the bullets and on the grey band for the cross-cutting line, strong contrast throughout."
-      }
-    },
-    "editorial": {
-      "vc-input-to-end-user": {
-        "answer": "yes",
-        "evidence": "On the cream slide the tan chevrons go Growing, Exporting, Roasting to the rust-red Retailing chevron on the right, numbered 1 to 4."
-      },
-      "vc-stage-count": {
-        "answer": "yes",
-        "evidence": "Four terracotta-toned chevrons are shown, within 3 to 10."
-      },
-      "vc-one-row": {
-        "answer": "yes",
-        "evidence": "The tan and rust chevrons line up at one height along one row, each point meeting the next chevron's notch."
-      },
-      "vc-detail-under-stage": {
-        "answer": "yes",
-        "evidence": "Each stage's share line and bullets hang under its chevron; the only wrap is 'Commercial roasters blend / at scale', which stays inside the Roasting column."
-      },
-      "vc-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "The beige 'Across every stage: fair-trade certification and bean tracing' band runs the full width above the chevrons rather than appearing as a stage."
-      },
-      "vc-values-where-the-point": {
-        "answer": "yes",
-        "evidence": "Bold labels 10%, 6%, 24% and 60% of the price under each stage give the value share per stage."
-      },
-      "vc-parallel-names": {
-        "answer": "yes",
-        "evidence": "Growing, Exporting, Roasting and Retailing are parallel -ing names of consecutive coffee chain stages."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'24% of the price' starts at the same left edge as the Roasting chevron, so the reader ties it to that stage."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Retailing' lines up with 'Cafés brew and serve each cup' and 'Shops sell bags to households', plain terms for the same step."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: the editorial slide uses terracotta chevrons with captions beneath."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black stage names on light tan chevrons and white 'Retailing' on the dark rust chevron both read well above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Every bullet is subject, verb, object, for instance 'Specialists roast single origins' and 'Co-ops sell direct to roasters'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list in the bullets: the two entries per stage on the cream slide are plain dots, such as 'Traders sell via brokers', while numerals 1 to 4 appear only on the terracotta chevrons."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Entries under every chevron use round bullets, matching their equal standing."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "A bold share heading such as '6% of the price' introduces each two-bullet group."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "On the cream slide every bullet closes on its final word, including the wrapped 'Commercial roasters blend / at scale', which ends at 'scale'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons lead any list item; all entries use the same black round bullet."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bullet text on the warm off-white background, and dark text on the beige band, give strong contrast."
-      }
-    },
-    "midnight": {
-      "vc-input-to-end-user": {
-        "answer": "yes",
-        "evidence": "On the dark navy slide the slate chevrons read Growing, Exporting, Roasting, then the bright cornflower Retailing chevron, numbered 1 to 4 left to right."
-      },
-      "vc-stage-count": {
-        "answer": "yes",
-        "evidence": "Four chevrons appear: three slate-navy and one light-blue, so the count is 4."
-      },
-      "vc-one-row": {
-        "answer": "yes",
-        "evidence": "The slate chevrons and the bright Retailing chevron share one top and bottom edge in a single row, each tip nesting in the next notch."
-      },
-      "vc-detail-under-stage": {
-        "answer": "yes",
-        "evidence": "Each column's share line and bullets sit under its chevron; the wraps 'Smallholders grow on / family farms' and 'blend / at scale' stay inside their own columns."
-      },
-      "vc-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "A slightly lighter navy full-width band with white 'Across every stage: fair-trade certification and bean tracing' sits above the chevrons, separate from the row."
-      },
-      "vc-values-where-the-point": {
-        "answer": "yes",
-        "evidence": "White bold labels 10%, 6%, 24% and 60% of the price sit under their chevrons, showing the share each stage keeps."
-      },
-      "vc-parallel-names": {
-        "answer": "yes",
-        "evidence": "The names Growing, Exporting, Roasting, Retailing are all gerunds for stages of the same chain."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'60% of the price' is left-aligned under the bright Retailing chevron, so it is clearly that stage's share."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Growing' matches 'Smallholders grow on family farms' and 'Estates grow on larger farms', same plain verb."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars; the dark slide shows a chevron row with captions below it."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White stage names on mid-dark slate-navy chevrons and dark navy 'Retailing' text on the light cornflower chevron both read clearly above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All bullets use subject, verb, object, such as 'Traders sell via brokers' and 'Shops sell bags to households'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list in the bullets: they are unordered dots in each column, with numerals only on the chevrons."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "The entries below each chevron carry small round white bullets, suiting items with no ranking."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Each bullet group follows a bold white lead-in line like '10% of the price'."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "On the dark slide the bullets close on their last word: 'Estates grow on larger farms' ends at 'farms' and the wrapped 'Smallholders grow on / family farms' ends at 'farms'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: all bullets are the same white round dot on the dark background."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white bullet text on the very dark navy background has very high contrast."
-      }
-    },
-    "neutral": {
-      "vc-input-to-end-user": {
-        "answer": "yes",
-        "evidence": "Lavender chevrons run Growing, Exporting, Roasting and end at the royal-blue Retailing chevron, numbered 1 to 4 from left to right."
-      },
-      "vc-stage-count": {
-        "answer": "yes",
-        "evidence": "The row holds four chevrons, within the allowed 3 to 10."
-      },
-      "vc-one-row": {
-        "answer": "yes",
-        "evidence": "Four lavender and blue chevrons share one height on one row, each arrow tip fitting into the next chevron's notch."
-      },
-      "vc-detail-under-stage": {
-        "answer": "yes",
-        "evidence": "Share line and bullets fall directly below each chevron and inside its width; 'Commercial roasters blend / at scale' wraps within the Roasting column."
-      },
-      "vc-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "'Across every stage: fair-trade certification and bean tracing' lies in a pale grey-lavender band spanning the whole chain above the row."
-      },
-      "vc-values-where-the-point": {
-        "answer": "yes",
-        "evidence": "Each of the four stages shows a bold share, 10%, 6%, 24% and 60% of the price."
-      },
-      "vc-parallel-names": {
-        "answer": "yes",
-        "evidence": "Growing, Exporting, Roasting and Retailing are all -ing names for steps of one coffee chain."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'10% of the price' sits flush left under the Growing chevron with its two bullets, leaving no doubt which stage it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Roasting' is paired with 'Specialists roast single origins' and 'Commercial roasters blend at scale', consistent plain words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars here, only chevrons with the captions placed under them."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black stage names on light lavender and white 'Retailing' on the strong blue chevron both pass 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Bullets keep subject, verb, object form, e.g. 'Cafés brew and serve each cup' and 'Co-ops sell direct to roasters'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list among the bullets: the entries under each lavender chevron are round dots like 'Specialists roast single origins', and the numerals 1 to 4 label the chevrons only."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Two round-dot bullets per column with no ranking implied between them."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "The bold '24% of the price' style heading leads each bullet pair."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Bullets on the white slide stop on their final word, e.g. 'Shops sell bags to households' ends at 'households' and 'Co-ops sell direct to roasters' ends at 'roasters'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "List items have no icons; each is marked with the identical black dot."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Black bullet text on the white slide is high contrast, as is the dark text on the light grey band."
-      }
-    },
-    "technical": {
-      "vc-input-to-end-user": {
-        "answer": "yes",
-        "evidence": "Steel-blue chevrons go Growing, Exporting, Roasting to the dark navy Retailing chevron, numbered 1 to 4 left to right."
-      },
-      "vc-stage-count": {
-        "answer": "yes",
-        "evidence": "Four chevrons are drawn on the off-white slide, inside 3 to 10."
-      },
-      "vc-one-row": {
-        "answer": "yes",
-        "evidence": "All four chevrons share the same top and bottom edge in one row, with each point sitting inside the next notch."
-      },
-      "vc-detail-under-stage": {
-        "answer": "yes",
-        "evidence": "Bold share lines and bullets sit under their own chevrons; wrapped lines like 'Smallholders grow on / family farms' stay inside the Growing column and do not reach Exporting."
-      },
-      "vc-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "The cool pale band 'Across every stage: fair-trade certification and bean tracing' spans the full chain width above the chevrons as a separate strip."
-      },
-      "vc-values-where-the-point": {
-        "answer": "yes",
-        "evidence": "Bold 10%, 6%, 24% and 60% of the price labels sit under the four stages."
-      },
-      "vc-parallel-names": {
-        "answer": "yes",
-        "evidence": "Stage names Growing, Exporting, Roasting, Retailing are in the same -ing form and all belong to the coffee chain."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'6% of the price' begins at the left edge of the Exporting chevron's column, so it is plainly that stage's label."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Retailing' reads consistently with 'Cafés brew and serve each cup' and 'Shops sell bags to households', plain terms for the same step."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels; this slide has a chevron row with labels underneath."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy stage names on muted steel-blue chevrons and white 'Retailing' on the dark navy chevron are above 4.5:1."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Each bullet follows subject, verb, object, such as 'Specialists roast single origins' and 'Traders sell via brokers'."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list in the bullets: the steel-blue slide gives each column two dot bullets such as 'Co-ops sell direct to roasters', and the only numbers are the 1 to 4 on the chevrons."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Entries under each chevron use small round bullets, fitting items without order."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Every bullet pair is introduced by a bold share heading, e.g. '60% of the price'."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Each bullet on the off-white slide closes on its last word, including the wrapped 'Commercial roasters blend / at scale', which ends at 'scale', and 'Cafés brew and serve each cup', which ends at 'cup'."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons mark the list items; every entry has the same plain round bullet."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy bullet text on the near-white background offers strong contrast."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:57df29d10a22d32780a740de761a547bfe8684f0154f885722cd91510fdf7e93",
@@ -1920,6 +1468,1115 @@
           "style": "technical",
           "rule": "list-item-numbering",
           "reasons": ["superseded by a full re-judge on the current drawing"],
+          "settledBy": []
+        }
+      ]
+    },
+    {
+      "definition": "sha256:5b3223a77b4f1672c27e4b04eadbc0f793cd6d485a856402bf4db6d1f2440e6c",
+      "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
+      "images": {
+        "clinical": "sha256:aca58a740fdc99e5eb70c1f750bb46f35d1a359b059b7091efe5bd4c6aec1c23",
+        "consulting": "sha256:4a331dc7690df3d5d92aa033f02447d79bdeca96bb09ee50b16040de9a89cccf",
+        "editorial": "sha256:d56fd487936785d1f405153119fa593e4d5cf70ca8f2697d81dda309c23599b7",
+        "midnight": "sha256:c37d13de8c18e5a97fe06e9a6d6033afd906d62751653361265e499eaa72a9e6",
+        "neutral": "sha256:50957c4db1566ff5d720891b25bfcac056d6c0ea6eb59cd09736219bcf1ea693",
+        "technical": "sha256:311186302b0bce178d2be7b33942a597a02c3d82e34dc2757e6f627a9f52b5e9"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "Pale-blue chevrons read left to right Growing, Exporting, Roasting, Retailing, numbered 1 to 4, ending at the deep-blue Retailing chevron for the household buyer."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "Four chevrons on the white slide: Growing, Exporting, Roasting, Retailing, inside the 3 to 10 range."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "The four blue chevrons share one top and bottom edge, and each point nests into the notch of the next one."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Under each chevron sit a bold '% of the price' line and two bullets, all on one line and inside the column, e.g. 'Smallholders grow on family farms' ends before the Exporting column begins."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "'Across every stage: fair-trade certification and bean tracing' is a full-width pale grey band above the four chevrons, not a fifth chevron in the row."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "Each stage carries a bold share label: 10%, 6%, 24% and 60% of the price, so where value lands is readable."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "Growing, Exporting, Roasting, Retailing are all -ing verb forms naming steps of the coffee chain."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold '% of the price' label sits left-aligned directly beneath its own chevron, so 60% clearly belongs to the darker Retailing stage."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stage names match the bullets in plain words: Growing with 'grow on family farms', Roasting with 'roast single origins', Retailing with 'sell bags to households'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the exhibit is a row of four blue chevrons with labels set underneath."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark charcoal stage names on pale blue chevrons and white 'Retailing' on the saturated blue chevron are both clearly above 4.5:1; black bullets sit on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All eight bullets are subject plus present-tense verb plus object: 'Traders sell via brokers', 'Specialists roast single origins', 'Shops sell bags to households'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: the bullets inside each stage are unordered dots, and the 1 to 4 numerals belong to the chevrons."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The two entries under each stage use small round bullet dots, which fits since neither entry ranks above the other."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each bullet pair is introduced by a bold lead-in such as '24% of the price' sitting above it under the chevron."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each of the eight bullets finishes on its last word, e.g. 'Estates grow on larger farms' ends at 'farms' and 'Traders sell via brokers' ends at 'brokers'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: every entry is led by the same plain round bullet dot."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bullet text on the white slide background, and dark text on the pale grey band, are high contrast."
+          }
+        },
+        "consulting": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "Periwinkle chevrons run Growing, Exporting, Roasting, Retailing left to right with numerals 1 to 4, finishing on the vivid royal-blue Retailing chevron."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "Counted four stages in the row, each a chevron with a numeral; 4 sits between 3 and 10."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "All four chevrons are the same height on a single baseline, with each arrow tip tucked into the next chevron's notch."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Every column's share line and two bullets sit left-aligned under its chevron and stay on single lines inside the column, e.g. 'Commercial roasters blend at scale' ends before the Retailing column."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "A light grey full-width band reading 'Across every stage: fair-trade certification and bean tracing' spans above all four chevrons as its own strip."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "Bold share labels 10%, 6%, 24%, 60% of the price sit under the four stages and show value concentrating at retail."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "The stage names Growing, Exporting, Roasting, Retailing share the gerund form and all describe steps in the coffee chain."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The '6% of the price' label is placed straight under the Exporting chevron and not under a neighbour, so each share maps to one stage."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Exporting' pairs with 'Traders sell via brokers' and 'Co-ops sell direct to roasters', using everyday wording for the same step."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels in this slide, only a chevron row with captions below."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy-black stage names on light periwinkle and white 'Retailing' on the saturated royal blue both clear 4.5:1 with room."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Bullets keep one pattern of subject, verb, object, such as 'Cafés brew and serve each cup' and 'Estates grow on larger farms'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "The bullets are not an ordered list: each stage holds two round-dot bullets and the sequence numbers live on the chevrons."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The pairs of entries under each chevron are plain dot bullets, appropriate because order within a stage does not matter."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bold '10% of the price' style line directly above each bullet pair acts as the lead-in for that column."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullet lines on the periwinkle slide close on their final noun, e.g. 'Traders sell via brokers' ends at 'brokers' and 'Shops sell bags to households' ends at 'households'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "List items carry no icons, only identical small round bullet dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white for the bullets and on the grey band for the cross-cutting line, strong contrast throughout."
+          }
+        },
+        "editorial": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "On the cream slide the tan chevrons go Growing, Exporting, Roasting to the rust-red Retailing chevron on the right, numbered 1 to 4."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "Four terracotta-toned chevrons are shown, within 3 to 10."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "The tan and rust chevrons line up at one height along one row, each point meeting the next chevron's notch."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Each stage's share line and bullets hang under its chevron; the only wrap is 'Commercial roasters blend / at scale', which stays inside the Roasting column."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "The beige 'Across every stage: fair-trade certification and bean tracing' band runs the full width above the chevrons rather than appearing as a stage."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "Bold labels 10%, 6%, 24% and 60% of the price under each stage give the value share per stage."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "Growing, Exporting, Roasting and Retailing are parallel -ing names of consecutive coffee chain stages."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'24% of the price' starts at the same left edge as the Roasting chevron, so the reader ties it to that stage."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Retailing' lines up with 'Cafés brew and serve each cup' and 'Shops sell bags to households', plain terms for the same step."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: the editorial slide uses terracotta chevrons with captions beneath."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black stage names on light tan chevrons and white 'Retailing' on the dark rust chevron both read well above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every bullet is subject, verb, object, for instance 'Specialists roast single origins' and 'Co-ops sell direct to roasters'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list in the bullets: the two entries per stage on the cream slide are plain dots, such as 'Traders sell via brokers', while numerals 1 to 4 appear only on the terracotta chevrons."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Entries under every chevron use round bullets, matching their equal standing."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "A bold share heading such as '6% of the price' introduces each two-bullet group."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "On the cream slide every bullet closes on its final word, including the wrapped 'Commercial roasters blend / at scale', which ends at 'scale'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons lead any list item; all entries use the same black round bullet."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bullet text on the warm off-white background, and dark text on the beige band, give strong contrast."
+          }
+        },
+        "midnight": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "On the dark navy slide the slate chevrons read Growing, Exporting, Roasting, then the bright cornflower Retailing chevron, numbered 1 to 4 left to right."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "Four chevrons appear: three slate-navy and one light-blue, so the count is 4."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "The slate chevrons and the bright Retailing chevron share one top and bottom edge in a single row, each tip nesting in the next notch."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Each column's share line and bullets sit under its chevron; the wraps 'Smallholders grow on / family farms' and 'blend / at scale' stay inside their own columns."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "A slightly lighter navy full-width band with white 'Across every stage: fair-trade certification and bean tracing' sits above the chevrons, separate from the row."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "White bold labels 10%, 6%, 24% and 60% of the price sit under their chevrons, showing the share each stage keeps."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "The names Growing, Exporting, Roasting, Retailing are all gerunds for stages of the same chain."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'60% of the price' is left-aligned under the bright Retailing chevron, so it is clearly that stage's share."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Growing' matches 'Smallholders grow on family farms' and 'Estates grow on larger farms', same plain verb."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars; the dark slide shows a chevron row with captions below it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White stage names on mid-dark slate-navy chevrons and dark navy 'Retailing' text on the light cornflower chevron both read clearly above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All bullets use subject, verb, object, such as 'Traders sell via brokers' and 'Shops sell bags to households'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list in the bullets: they are unordered dots in each column, with numerals only on the chevrons."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The entries below each chevron carry small round white bullets, suiting items with no ranking."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each bullet group follows a bold white lead-in line like '10% of the price'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "On the dark slide the bullets close on their last word: 'Estates grow on larger farms' ends at 'farms' and the wrapped 'Smallholders grow on / family farms' ends at 'farms'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: all bullets are the same white round dot on the dark background."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white bullet text on the very dark navy background has very high contrast."
+          }
+        },
+        "neutral": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "Lavender chevrons run Growing, Exporting, Roasting and end at the royal-blue Retailing chevron, numbered 1 to 4 from left to right."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "The row holds four chevrons, within the allowed 3 to 10."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "Four lavender and blue chevrons share one height on one row, each arrow tip fitting into the next chevron's notch."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Share line and bullets fall directly below each chevron and inside its width; 'Commercial roasters blend / at scale' wraps within the Roasting column."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "'Across every stage: fair-trade certification and bean tracing' lies in a pale grey-lavender band spanning the whole chain above the row."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "Each of the four stages shows a bold share, 10%, 6%, 24% and 60% of the price."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "Growing, Exporting, Roasting and Retailing are all -ing names for steps of one coffee chain."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'10% of the price' sits flush left under the Growing chevron with its two bullets, leaving no doubt which stage it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Roasting' is paired with 'Specialists roast single origins' and 'Commercial roasters blend at scale', consistent plain words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars here, only chevrons with the captions placed under them."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black stage names on light lavender and white 'Retailing' on the strong blue chevron both pass 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Bullets keep subject, verb, object form, e.g. 'Cafés brew and serve each cup' and 'Co-ops sell direct to roasters'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list among the bullets: the entries under each lavender chevron are round dots like 'Specialists roast single origins', and the numerals 1 to 4 label the chevrons only."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Two round-dot bullets per column with no ranking implied between them."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bold '24% of the price' style heading leads each bullet pair."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets on the white slide stop on their final word, e.g. 'Shops sell bags to households' ends at 'households' and 'Co-ops sell direct to roasters' ends at 'roasters'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "List items have no icons; each is marked with the identical black dot."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Black bullet text on the white slide is high contrast, as is the dark text on the light grey band."
+          }
+        },
+        "technical": {
+          "vc-input-to-end-user": {
+            "answer": "yes",
+            "evidence": "Steel-blue chevrons go Growing, Exporting, Roasting to the dark navy Retailing chevron, numbered 1 to 4 left to right."
+          },
+          "vc-stage-count": {
+            "answer": "yes",
+            "evidence": "Four chevrons are drawn on the off-white slide, inside 3 to 10."
+          },
+          "vc-one-row": {
+            "answer": "yes",
+            "evidence": "All four chevrons share the same top and bottom edge in one row, with each point sitting inside the next notch."
+          },
+          "vc-detail-under-stage": {
+            "answer": "yes",
+            "evidence": "Bold share lines and bullets sit under their own chevrons; wrapped lines like 'Smallholders grow on / family farms' stay inside the Growing column and do not reach Exporting."
+          },
+          "vc-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "The cool pale band 'Across every stage: fair-trade certification and bean tracing' spans the full chain width above the chevrons as a separate strip."
+          },
+          "vc-values-where-the-point": {
+            "answer": "yes",
+            "evidence": "Bold 10%, 6%, 24% and 60% of the price labels sit under the four stages."
+          },
+          "vc-parallel-names": {
+            "answer": "yes",
+            "evidence": "Stage names Growing, Exporting, Roasting, Retailing are in the same -ing form and all belong to the coffee chain."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'6% of the price' begins at the left edge of the Exporting chevron's column, so it is plainly that stage's label."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Retailing' reads consistently with 'Cafés brew and serve each cup' and 'Shops sell bags to households', plain terms for the same step."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels; this slide has a chevron row with labels underneath."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy stage names on muted steel-blue chevrons and white 'Retailing' on the dark navy chevron are above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each bullet follows subject, verb, object, such as 'Specialists roast single origins' and 'Traders sell via brokers'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list in the bullets: the steel-blue slide gives each column two dot bullets such as 'Co-ops sell direct to roasters', and the only numbers are the 1 to 4 on the chevrons."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Entries under each chevron use small round bullets, fitting items without order."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Every bullet pair is introduced by a bold share heading, e.g. '60% of the price'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each bullet on the off-white slide closes on its last word, including the wrapped 'Commercial roasters blend / at scale', which ends at 'scale', and 'Cafés brew and serve each cup', which ends at 'cup'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons mark the list items; every entry has the same plain round bullet."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bullet text on the near-white background offers strong contrast."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-stage-count",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-one-row",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "vc-parallel-names",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-stage-count",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-one-row",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "vc-parallel-names",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-stage-count",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-one-row",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "vc-parallel-names",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-stage-count",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-one-row",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "vc-parallel-names",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-stage-count",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-one-row",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "vc-parallel-names",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-input-to-end-user",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-stage-count",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-one-row",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-detail-under-stage",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-cross-cutting-apart",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-values-where-the-point",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "vc-parallel-names",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the marker-number polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
           "settledBy": []
         }
       ]
