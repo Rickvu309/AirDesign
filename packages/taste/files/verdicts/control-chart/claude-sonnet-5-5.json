@@ -1,490 +1,14 @@
 {
   "block": "control-chart",
-  "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+  "definition": "sha256:92c12b7d8c5b65316b0b61bb623958f818f70f252b8e01fdfffdc908e09c2c69",
   "checklist": "sha256:45253a55aa6eb839083fdc6c03db9bba174478d67e35d0576e10e798e515dec2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-    "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-    "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-    "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-    "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-    "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
-  },
-  "answers": {
-    "clinical": {
-      "control-chart-time": {
-        "answer": "yes",
-        "evidence": "Twelve points W1 to W12 run left to right in week order, subtitle names the measure as weekly median check-in wait in minutes."
-      },
-      "control-chart-centre": {
-        "answer": "yes",
-        "evidence": "Dotted centre line plus upper and lower control limit lines, named Centre line, Upper control limit, Lower control limit at the right."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "Only control limits are drawn; no warning limits appear."
-      },
-      "control-chart-signal": {
-        "answer": "yes",
-        "evidence": "W4 at 45 min, above the upper limit near 39, is a large red dot with a callout W4: 45 min, above limit."
-      },
-      "control-chart-method": {
-        "answer": "yes",
-        "evidence": "A vertical divider between W7 and W8 starts new limit segments (upper about 33, lower about 15) and the note says New check-in desk opened in W8."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each line label sits level with its line and the W4 callout points to the red dot."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Control limit wording in the title matches Upper and Lower control limit labels."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All tick, line and callout text is horizontal."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W1 to W12 follow the word Weekly in the subtitle, min is defined in the subtitle, and 3 sigma is spelled out; nothing invented to fit."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate axis and line labels on white are above 4.5:1; callout is near-black."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black W4 callout on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title One wait-time spike exceeded the control limit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "W4 at 45 min is the only point above the upper limit, as the title says."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: Weekly median check-in wait (min), Riverside clinic, Aug-Oct 2026 gives measure, place, period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Riverside clinic weekly check-in waits, August-October 2026."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on white about 6:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "X-axis categories are W1 to W12 and right labels Upper control limit, Centre line, Lower control limit wrap onto two lines in full; nothing truncated."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a blue connected-dot line over W1-W12 with a red outlier at W4 and control limit lines, no bar rows."
-      }
-    },
-    "consulting": {
-      "control-chart-time": {
-        "answer": "yes",
-        "evidence": "W1 to W12 left to right, subtitle names weekly median check-in wait in minutes."
-      },
-      "control-chart-centre": {
-        "answer": "yes",
-        "evidence": "Dotted centre line and upper and lower control limit lines, each named at right."
-      },
-      "control-chart-signal": {
-        "answer": "yes",
-        "evidence": "W4 at 45 min is a large red dot with callout above limit."
-      },
-      "control-chart-method": {
-        "answer": "yes",
-        "evidence": "Vertical divider after W7 and separate limit segments from W8; note says new desk opened in W8."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit level with their lines; callout points to the red dot."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Control limit wording is the same in title and labels."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W for week follows Weekly in subtitle, min is defined, sigma spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey ticks and near-black labels on white above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black callout on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Only W4 sits above the upper limit, as titled."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, clinic and Aug-Oct 2026."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Riverside clinic weekly check-in waits, August-October 2026."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.7:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Week labels W1 to W12 are short; the limit labels wrap on two lines but stay complete, with the royal-blue series unlabeled otherwise."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits: only grey Upper control limit and Lower control limit lines plus a dotted Centre line, labelled at the right; no separate warning lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a line with dots over W1 to W12 and a red W4 outlier, with week labels under the x axis."
-      }
-    },
-    "editorial": {
-      "control-chart-time": {
-        "answer": "yes",
-        "evidence": "W1 to W12 in week order, measure named in subtitle."
-      },
-      "control-chart-centre": {
-        "answer": "yes",
-        "evidence": "Dotted centre line and control limit lines named at right."
-      },
-      "control-chart-signal": {
-        "answer": "yes",
-        "evidence": "W4 45 min is a large crimson dot with an above-limit callout."
-      },
-      "control-chart-method": {
-        "answer": "yes",
-        "evidence": "Divider between W7 and W8 with new limit segments; note names the new desk in W8."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels aligned with their lines, callout on the outlier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Control limit wording consistent."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W follows Weekly in subtitle; min and sigma are defined or spelled out."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey ticks on cream about 5:1; labels near-black."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black callout on cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Only W4 exceeds the upper limit."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, clinic and period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Riverside clinic weekly check-in waits."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on cream about 5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "W1 to W12 axis labels are short, and the right-hand labels for the limits wrap fully without clipping."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "Only Upper control limit, Centre line and Lower control limit are drawn (3 sigma limits, split at W8); no separate warning limits appear."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a rust-coloured line with dots over W1 to W12, a crimson W4 outlier and limit lines, no bars with labels beside them."
-      }
-    },
-    "midnight": {
-      "control-chart-time": {
-        "answer": "yes",
-        "evidence": "W1 to W12 in order; subtitle names the measure."
-      },
-      "control-chart-centre": {
-        "answer": "yes",
-        "evidence": "Dotted white centre line and named upper and lower control limit lines."
-      },
-      "control-chart-signal": {
-        "answer": "yes",
-        "evidence": "W4 is a larger coral-red dot with callout above limit."
-      },
-      "control-chart-method": {
-        "answer": "yes",
-        "evidence": "Vertical divider at W7/W8 with separate new limits; note explains the new desk."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels level with their lines; callout over W4."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Control limit wording consistent."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W follows Weekly in subtitle; min and sigma clear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey ticks and white labels on dark navy."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold white callout on dark navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "W4 alone exceeds the upper limit."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, clinic and period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey subtitle on navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Riverside clinic weekly check-in waits."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue on navy above 7:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Week labels W1 to W12 and the wrapped Upper/Lower control limit labels are fully visible in white."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits: on the dark slide only Upper control limit, Lower control limit and Centre line are drawn and named; no inner warning lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a light-blue dotted line chart with a coral W4 point; week labels W1-W12 run along the bottom."
-      }
-    },
-    "neutral": {
-      "control-chart-time": {
-        "answer": "yes",
-        "evidence": "W1 to W12 in order; measure named in subtitle."
-      },
-      "control-chart-centre": {
-        "answer": "yes",
-        "evidence": "Dotted centre line and named upper and lower control limits."
-      },
-      "control-chart-signal": {
-        "answer": "yes",
-        "evidence": "W4 is a larger red dot with above-limit callout."
-      },
-      "control-chart-method": {
-        "answer": "yes",
-        "evidence": "Divider between W7 and W8, new limit segments, note names the W8 change."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels level with their lines; callout over W4."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Control limit wording consistent."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W follows Weekly in subtitle; min and sigma clear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey ticks on white about 5.5:1, labels near-black."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black callout on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Only W4 exceeds the limit."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, clinic and period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Riverside clinic weekly check-in waits."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Categories W1 to W12 are short and the limit names wrap on two lines but remain complete."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits: only two grey control limit lines per phase and a dotted centre line, with Upper/Lower control limit and Centre line named at the right."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a blue line chart with a large red dot at W4 and a W8 phase divider, category labels W1-W12 below the plot."
-      }
-    },
-    "technical": {
-      "control-chart-time": {
-        "answer": "yes",
-        "evidence": "W1 to W12 in order; measure named in subtitle."
-      },
-      "control-chart-centre": {
-        "answer": "yes",
-        "evidence": "Dotted centre line and named control limits."
-      },
-      "control-chart-signal": {
-        "answer": "yes",
-        "evidence": "W4 is a larger red dot with above-limit callout."
-      },
-      "control-chart-method": {
-        "answer": "yes",
-        "evidence": "Divider between W7 and W8, new limit segments, note names W8 change."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels level with their lines; callout over W4."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Control limit wording consistent."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "W follows Weekly in subtitle; min and sigma clear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate ticks on near-white above 7:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black callout on near-white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Only W4 exceeds the limit."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, clinic and period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on near-white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Riverside clinic weekly check-in waits."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate on near-white above 7:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "W1 to W12 axis labels are short, and the limit labels at the right are whole, wrapped across two lines."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Control chart of weekly waits W1-W12 with right-hand limit labels; no horizontal bars."
-      },
-      "control-chart-limits": {
-        "answer": "n/a",
-        "evidence": "No warning limits: the navy line sits between one upper and one lower control limit per phase, named at right with Centre line; no second pair of limits."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
@@ -1005,50 +529,1219 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:2237028abdeaef11f96a89dc3d8abbf7578ebe7122418556ee2c6df02911f819",
+      "checklist": "sha256:45253a55aa6eb839083fdc6c03db9bba174478d67e35d0576e10e798e515dec2",
+      "images": {
+        "clinical": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+        "consulting": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+        "editorial": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+        "midnight": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+        "neutral": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+        "technical": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+          "freshHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+          "freshHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+          "freshHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+          "freshHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+          "freshHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
+          "freshHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "control-chart-time": {
+            "answer": "yes",
+            "evidence": "Twelve points W1 to W12 run left to right in week order, subtitle names the measure as weekly median check-in wait in minutes."
+          },
+          "control-chart-centre": {
+            "answer": "yes",
+            "evidence": "Dotted centre line plus upper and lower control limit lines, named Centre line, Upper control limit, Lower control limit at the right."
+          },
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "Only control limits are drawn; no warning limits appear."
+          },
+          "control-chart-signal": {
+            "answer": "yes",
+            "evidence": "W4 at 45 min, above the upper limit near 39, is a large red dot with a callout W4: 45 min, above limit."
+          },
+          "control-chart-method": {
+            "answer": "yes",
+            "evidence": "A vertical divider between W7 and W8 starts new limit segments (upper about 33, lower about 15) and the note says New check-in desk opened in W8."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each line label sits level with its line and the W4 callout points to the red dot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Control limit wording in the title matches Upper and Lower control limit labels."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All tick, line and callout text is horizontal."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W1 to W12 follow the word Weekly in the subtitle, min is defined in the subtitle, and 3 sigma is spelled out; nothing invented to fit."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate axis and line labels on white are above 4.5:1; callout is near-black."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black W4 callout on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title One wait-time spike exceeded the control limit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "W4 at 45 min is the only point above the upper limit, as the title says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: Weekly median check-in wait (min), Riverside clinic, Aug-Oct 2026 gives measure, place, period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Riverside clinic weekly check-in waits, August-October 2026."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on white about 6:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "X-axis categories are W1 to W12 and right labels Upper control limit, Centre line, Lower control limit wrap onto two lines in full; nothing truncated."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a blue connected-dot line over W1-W12 with a red outlier at W4 and control limit lines, no bar rows."
+          }
+        },
+        "consulting": {
+          "control-chart-time": {
+            "answer": "yes",
+            "evidence": "W1 to W12 left to right, subtitle names weekly median check-in wait in minutes."
+          },
+          "control-chart-centre": {
+            "answer": "yes",
+            "evidence": "Dotted centre line and upper and lower control limit lines, each named at right."
+          },
+          "control-chart-signal": {
+            "answer": "yes",
+            "evidence": "W4 at 45 min is a large red dot with callout above limit."
+          },
+          "control-chart-method": {
+            "answer": "yes",
+            "evidence": "Vertical divider after W7 and separate limit segments from W8; note says new desk opened in W8."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit level with their lines; callout points to the red dot."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Control limit wording is the same in title and labels."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W for week follows Weekly in subtitle, min is defined, sigma spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey ticks and near-black labels on white above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black callout on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Only W4 sits above the upper limit, as titled."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, clinic and Aug-Oct 2026."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Riverside clinic weekly check-in waits, August-October 2026."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.7:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Week labels W1 to W12 are short; the limit labels wrap on two lines but stay complete, with the royal-blue series unlabeled otherwise."
+          },
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits: only grey Upper control limit and Lower control limit lines plus a dotted Centre line, labelled at the right; no separate warning lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a line with dots over W1 to W12 and a red W4 outlier, with week labels under the x axis."
+          }
+        },
+        "editorial": {
+          "control-chart-time": {
+            "answer": "yes",
+            "evidence": "W1 to W12 in week order, measure named in subtitle."
+          },
+          "control-chart-centre": {
+            "answer": "yes",
+            "evidence": "Dotted centre line and control limit lines named at right."
+          },
+          "control-chart-signal": {
+            "answer": "yes",
+            "evidence": "W4 45 min is a large crimson dot with an above-limit callout."
+          },
+          "control-chart-method": {
+            "answer": "yes",
+            "evidence": "Divider between W7 and W8 with new limit segments; note names the new desk in W8."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels aligned with their lines, callout on the outlier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Control limit wording consistent."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W follows Weekly in subtitle; min and sigma are defined or spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey ticks on cream about 5:1; labels near-black."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black callout on cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Only W4 exceeds the upper limit."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, clinic and period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Riverside clinic weekly check-in waits."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on cream about 5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "W1 to W12 axis labels are short, and the right-hand labels for the limits wrap fully without clipping."
+          },
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "Only Upper control limit, Centre line and Lower control limit are drawn (3 sigma limits, split at W8); no separate warning limits appear."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a rust-coloured line with dots over W1 to W12, a crimson W4 outlier and limit lines, no bars with labels beside them."
+          }
+        },
+        "midnight": {
+          "control-chart-time": {
+            "answer": "yes",
+            "evidence": "W1 to W12 in order; subtitle names the measure."
+          },
+          "control-chart-centre": {
+            "answer": "yes",
+            "evidence": "Dotted white centre line and named upper and lower control limit lines."
+          },
+          "control-chart-signal": {
+            "answer": "yes",
+            "evidence": "W4 is a larger coral-red dot with callout above limit."
+          },
+          "control-chart-method": {
+            "answer": "yes",
+            "evidence": "Vertical divider at W7/W8 with separate new limits; note explains the new desk."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels level with their lines; callout over W4."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Control limit wording consistent."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W follows Weekly in subtitle; min and sigma clear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey ticks and white labels on dark navy."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold white callout on dark navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "W4 alone exceeds the upper limit."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, clinic and period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey subtitle on navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Riverside clinic weekly check-in waits."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue on navy above 7:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Week labels W1 to W12 and the wrapped Upper/Lower control limit labels are fully visible in white."
+          },
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits: on the dark slide only Upper control limit, Lower control limit and Centre line are drawn and named; no inner warning lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a light-blue dotted line chart with a coral W4 point; week labels W1-W12 run along the bottom."
+          }
+        },
+        "neutral": {
+          "control-chart-time": {
+            "answer": "yes",
+            "evidence": "W1 to W12 in order; measure named in subtitle."
+          },
+          "control-chart-centre": {
+            "answer": "yes",
+            "evidence": "Dotted centre line and named upper and lower control limits."
+          },
+          "control-chart-signal": {
+            "answer": "yes",
+            "evidence": "W4 is a larger red dot with above-limit callout."
+          },
+          "control-chart-method": {
+            "answer": "yes",
+            "evidence": "Divider between W7 and W8, new limit segments, note names the W8 change."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels level with their lines; callout over W4."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Control limit wording consistent."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W follows Weekly in subtitle; min and sigma clear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey ticks on white about 5.5:1, labels near-black."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black callout on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Only W4 exceeds the limit."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, clinic and period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Riverside clinic weekly check-in waits."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Categories W1 to W12 are short and the limit names wrap on two lines but remain complete."
+          },
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits: only two grey control limit lines per phase and a dotted centre line, with Upper/Lower control limit and Centre line named at the right."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a blue line chart with a large red dot at W4 and a W8 phase divider, category labels W1-W12 below the plot."
+          }
+        },
+        "technical": {
+          "control-chart-time": {
+            "answer": "yes",
+            "evidence": "W1 to W12 in order; measure named in subtitle."
+          },
+          "control-chart-centre": {
+            "answer": "yes",
+            "evidence": "Dotted centre line and named control limits."
+          },
+          "control-chart-signal": {
+            "answer": "yes",
+            "evidence": "W4 is a larger red dot with above-limit callout."
+          },
+          "control-chart-method": {
+            "answer": "yes",
+            "evidence": "Divider between W7 and W8, new limit segments, note names W8 change."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels level with their lines; callout over W4."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Control limit wording consistent."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "W follows Weekly in subtitle; min and sigma clear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate ticks on near-white above 7:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black callout on near-white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Only W4 exceeds the limit."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, clinic and period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on near-white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Riverside clinic weekly check-in waits."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate on near-white above 7:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "W1 to W12 axis labels are short, and the limit labels at the right are whole, wrapped across two lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Control chart of weekly waits W1-W12 with right-hand limit labels; no horizontal bars."
+          },
+          "control-chart-limits": {
+            "answer": "n/a",
+            "evidence": "No warning limits: the navy line sits between one upper and one lower control limit per phase, named at right with Centre line; no second pair of limits."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "control-chart-time",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "control-chart-centre",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "control-chart-limits",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "control-chart-signal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "control-chart-method",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "control-chart-time",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "control-chart-centre",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "control-chart-signal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "control-chart-method",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "control-chart-limits",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "control-chart-time",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "control-chart-centre",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "control-chart-signal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "control-chart-method",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "control-chart-limits",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "control-chart-time",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "control-chart-centre",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "control-chart-signal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "control-chart-method",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "control-chart-limits",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "control-chart-time",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "control-chart-centre",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "control-chart-signal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "control-chart-method",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "control-chart-limits",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "control-chart-time",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "control-chart-centre",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "control-chart-signal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "control-chart-method",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "control-chart-limits",
+          "reasons": ["drawing changed by the reference-line polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-      "freshHash": "sha256:a8bc0216312c39610bcc5c2aef190bdca10819f6af45b63fc2ac76a026f4b1a8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-      "freshHash": "sha256:779c31e3d099aa42bcd33f99f5bc420179cc2e90a6b89929b563e33174f0b5a6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-      "freshHash": "sha256:0235c9aa014d6bad9c25d71664b1f268069ddfee2db9ab79e5a56b1fe536cb93",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-      "freshHash": "sha256:6d039ecb78d32675cc6f05efc77f66471730b64414adea3cd90f42ecd82d7807",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-      "freshHash": "sha256:3bf6219162968e6bfe0dc96393d4e342d9188bd4c5d662440dfea56bb4186c3e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
-      "freshHash": "sha256:e45babc9d5c0149ac66f63fd0dec09e9bb85aae494d7bdea2a9cb378cad7d58c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
