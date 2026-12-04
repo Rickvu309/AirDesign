@@ -1,6 +1,6 @@
 import { creditsRoutes, readAutoReset, readCreditReset, readNoFields } from "@airdesign/catalog"
-import { sessionBody, type AccountHttp, type AccountVisit } from "../account/account-route.js"
-import { withAddress } from "../account/account.js"
+import { jsonBody, sessionJson, type AccountHttp, type AccountVisit } from "../account/account-route.js"
+import { withLock } from "../platform/pool.js"
 import type { Track } from "../signals/signals.js"
 import { joinCreditsWaitlist, readCredits, resetCredits, setAutoReset } from "./credits.js"
 
@@ -14,11 +14,11 @@ export function creditsRouteList<Visit extends CreditsVisit>(http: AccountHttp<V
     method: route.method,
     path: route.path,
     serve: async (visit: Visit) => {
-      const session = await sessionBody(http, visit)
+      const session = await sessionJson(http, visit)
       if (session === undefined) return
       visit.res.setHeader("cache-control", "no-store")
-      const body = http.parsedJson(session.body)
-      if (visit.req.headers["content-type"]?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
+      const body = session.raw
+      if (!jsonBody(visit.req)) {
         http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
         return
       }
@@ -50,7 +50,7 @@ export function creditsRouteList<Visit extends CreditsVisit>(http: AccountHttp<V
           http.sendJson(visit.res, 200, { ok: true, ...result })
           return
         }
-        const result = await withAddress(db, session.email, (client) => readCredits(client, session.email))
+        const result = await withLock(db, session.email, (client) => readCredits(client, session.email))
         http.sendJson(visit.res, 200, { ok: true, ...result })
       }
     },

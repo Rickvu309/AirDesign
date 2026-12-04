@@ -1,39 +1,17 @@
 import type { DeckId } from "@airdesign/catalog"
 import { rev, type Rev } from "@airdesign/doom"
-import { Pool } from "pg"
 
-import type { Sql } from "../platform/pool.js"
+import { inTransaction, type Sql } from "../platform/pool.js"
 import { editorSql } from "./deck-access.js"
 
-export async function withDoomWrite<T>(
-  db: Sql,
-  deck: DeckId,
-  email: string,
-  write: (client: Sql) => Promise<T>,
-): Promise<T> {
-  const owned = db instanceof Pool ? await db.connect() : undefined
-  const client = owned ?? db
-  let broken: Error | undefined
-  const noteBroken = (error: Error): void => {
-    broken = error
-  }
-  owned?.on("error", noteBroken)
-  try {
-    await client.query("begin")
+export function withDoomWrite<T>(db: Sql, deck: DeckId, email: string, write: (client: Sql) => Promise<T>): Promise<T> {
+  return inTransaction(db, async (client) => {
     await client.query(
       `select id from deck.doom where id = $1 and ${editorSql("id", "$2")} and trashed is null for update`,
       [deck, email],
     )
-    const result = await write(client)
-    await client.query("commit")
-    return result
-  } catch (error) {
-    await client.query("rollback").catch(noteBroken)
-    throw error
-  } finally {
-    owned?.off("error", noteBroken)
-    owned?.release(broken)
-  }
+    return write(client)
+  })
 }
 
 export async function runUndoRevs(db: Sql, deck: DeckId, email: string, agent: string): Promise<ReadonlySet<Rev>> {

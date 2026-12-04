@@ -30,13 +30,12 @@ import {
 } from "../usage/aira-ledger.js"
 import { autoResetCredits } from "../usage/credits.js"
 
-import { withAddress } from "../account/account.js"
 import type { JsonAsk } from "./anthropic-transport.js"
 import type { Closing, Followed } from "./aira-closing.js"
 import { admit } from "../account/admit.js"
 import { lockedLog, writeLog } from "../account/caller-log.js"
 import { overloaded, play, type AiraEvent, type Counts, type Played, type Reported } from "./aira-stream.js"
-import type { Sql } from "../platform/pool.js"
+import { type Sql, withLock } from "../platform/pool.js"
 import { accountId, type Signal, type Track } from "../signals/signals.js"
 
 export const airaModel = "claude-sonnet-5-5"
@@ -249,7 +248,7 @@ export async function sweepStaleTurns(db: Sql, now: number, track: Track): Promi
     [new Date(now - staleTurn)],
   )
   for (const { id, email } of rows) {
-    const dropped = await withAddress(db, email, (client) => dropStale(client, email, id, now))
+    const dropped = await withLock(db, email, (client) => dropStale(client, email, id, now))
     if (dropped !== undefined) track(email, dropped.completed)
   }
 }
@@ -273,7 +272,7 @@ async function reserveTurn(
   model: string,
 ): Promise<Reserved> {
   let completed: TurnCompleted | undefined
-  const reserved = await withAddress<Reserved>(db, account, async (client) => {
+  const reserved = await withLock<Reserved>(db, account, async (client) => {
     const admission = admit(await lockedLog(client, account), "turn", now)
     if (!admission.ok) {
       return {
@@ -332,14 +331,14 @@ export async function settleTurn(
   counts: Counts,
   now: number,
 ): Promise<ClosedTurn> {
-  return withAddress(db, account, async (client) => {
+  return withLock(db, account, async (client) => {
     const ledger = await readLedger(client, account, now)
     return closeTurn(client, account, ledger, id, outcome, counts, now)
   })
 }
 
 async function releaseTurn(db: Sql, account: string, id: string, now: number): Promise<ClosedTurn> {
-  return withAddress(db, account, async (client) => {
+  return withLock(db, account, async (client) => {
     const ledger = await readLedger(client, account, now)
     const result = applied(ledger, { command: "release", id })
     if (!result.accepted) return { ledger }

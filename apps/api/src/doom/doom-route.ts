@@ -1,14 +1,16 @@
 import type { ServerResponse } from "node:http"
 
-import { doomRoutes, viewMedia, type TabSelection } from "@airdesign/catalog"
+import { deckRoutes, doomRoutes, viewMedia, type TabSelection } from "@airdesign/catalog"
 
 import type { DeckScreenshots } from "./deck-screenshots.js"
+import type { JsonHttp, PostRoute } from "../platform/json-route.js"
 import type { DeckListen } from "../platform/listen.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { createDoom, editDoom, openDoom, runDoom, doomRev, sinceDoom } from "./doom-deck.js"
 import { canEditDeck } from "./deck-access.js"
-import { mediaBytes } from "./media.js"
+import { deleteDecks, listDecks, restoreDeck, starDeck, trashDeck } from "./deck-list.js"
+import { downloadMedia, mediaBytes, uploadMedia } from "./media.js"
 import type { Track } from "../signals/signals.js"
 
 type DoomVisit = {
@@ -17,24 +19,12 @@ type DoomVisit = {
     readonly listen: DeckListen
     readonly screenshots: DeckScreenshots
     readonly track: Track
+    readonly originals?: OriginalStore | undefined
   }
   readonly res: ServerResponse
-  readonly body: () => Promise<Buffer | undefined>
 }
 
-type DoomHttp<Visit> = {
-  readonly signedIn: (visit: Visit) => Promise<string | undefined>
-  readonly answerSize: (res: ServerResponse) => void
-  readonly parsedJson: (body: Buffer) => unknown
-  readonly sendJson: (res: ServerResponse, status: number, body: unknown) => void
-  readonly gone: (res: ServerResponse) => AbortSignal
-}
-
-type Route<Visit> = {
-  readonly method: "POST"
-  readonly path: string
-  readonly serve: (visit: Visit) => Promise<void>
-}
+type DoomHttp<Visit> = JsonHttp<Visit> & { readonly gone: (res: ServerResponse) => AbortSignal }
 
 type Painting = { readonly deck: string; readonly screenshots?: boolean | undefined; readonly paints: boolean }
 
@@ -121,11 +111,7 @@ async function answerRead<R extends Read<{ readonly ok: boolean }>>(
   return parsed.ok ? answer(parsed as Parsed<R>) : parsed
 }
 
-export function doomViewHost(
-  options: DoomOptions & { readonly originals?: OriginalStore | undefined },
-  email: string,
-  hold = viewHold,
-) {
+export function doomViewHost(options: DoomOptions, email: string, hold = viewHold) {
   return {
     open: (raw: unknown) =>
       answerRead(doomRoutes.open.read, raw, (parsed) => {
@@ -149,52 +135,30 @@ export function doomViewHost(
   }
 }
 
-export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): readonly Route<Visit>[] {
-  function route<Read extends (raw: unknown) => { readonly ok: boolean }>(
-    path: string,
-    read: Read,
-    answer: (visit: Visit, parsed: Extract<ReturnType<Read>, { readonly ok: true }>, email: string) => Promise<unknown>,
-  ): Route<Visit> {
-    return {
-      method: "POST",
-      path,
-      serve: async (visit) => {
-        const email = await http.signedIn(visit)
-        if (email === undefined) return
-        const body = await visit.body()
-        if (body === undefined) {
-          http.answerSize(visit.res)
-          return
-        }
-        const parsed = read(http.parsedJson(body)) as ReturnType<Read>
-        if (!parsed.ok) {
-          http.sendJson(visit.res, 200, parsed)
-          return
-        }
-        const answered = await answer(visit, parsed as Extract<ReturnType<Read>, { readonly ok: true }>, email)
-        if (answered !== undefined) http.sendJson(visit.res, 200, answered)
-      },
-    }
-  }
+export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): readonly PostRoute<Visit>[] {
+  const route = http.jsonRoute
   return [
-    route(doomRoutes.create.path, doomRoutes.create.read, (visit, parsed, email) =>
+    route(deckRoutes.list, (visit, _parsed, email) => listDecks(visit.options.deck, email)),
+    route(deckRoutes.star, (visit, parsed, email) => starDeck(visit.options.deck, parsed, email)),
+    route(deckRoutes.trash, (visit, parsed, email) => trashDeck(visit.options.deck, parsed, email)),
+    route(deckRoutes.restore, (visit, parsed, email) => restoreDeck(visit.options.deck, parsed, email)),
+    route(deckRoutes.delete, (visit, parsed, email) => deleteDecks(visit.options.deck, parsed, email)),
+    route(deckRoutes.mediaUpload, (visit, parsed, email) =>
+      uploadMedia(visit.options.deck, parsed, email, visit.options.originals),
+    ),
+    route(deckRoutes.media, (visit, parsed, email) =>
+      downloadMedia(visit.options.deck, parsed, email, visit.options.originals),
+    ),
+    route(doomRoutes.create, (visit, parsed, email) =>
       createDoom(visit.options.deck, parsed, email, {}, () =>
         visit.options.track(email, { event: "deck_created", properties: { source: parsed.source ?? "web" } }),
       ),
     ),
-    route(doomRoutes.open.path, doomRoutes.open.read, (visit, parsed, email) =>
-      openDoom(visit.options.deck, parsed, email),
-    ),
-    route(doomRoutes.edit.path, doomRoutes.edit.read, (visit, parsed, email) =>
-      editDoom(visit.options.deck, parsed, email),
-    ),
-    route(doomRoutes.screenshots.path, doomRoutes.screenshots.read, (visit, parsed, email) =>
-      keptScreenshots(visit.options, parsed, email),
-    ),
-    route(doomRoutes.run.path, doomRoutes.run.read, (visit, parsed, email) =>
-      runDoom(visit.options.deck, parsed, email),
-    ),
-    route(doomRoutes.since.path, doomRoutes.since.read, async (visit, read, email) => {
+    route(doomRoutes.open, (visit, parsed, email) => openDoom(visit.options.deck, parsed, email)),
+    route(doomRoutes.edit, (visit, parsed, email) => editDoom(visit.options.deck, parsed, email)),
+    route(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),
+    route(doomRoutes.run, (visit, parsed, email) => runDoom(visit.options.deck, parsed, email)),
+    route(doomRoutes.since, async (visit, read, email) => {
       const parsed = await painting(visit.options, read, email)
       if (parsed.wait !== true) return unheldSince(visit.options, parsed, email)
       const signal = http.gone(visit.res)

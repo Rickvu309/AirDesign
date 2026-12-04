@@ -1,7 +1,6 @@
 import { resetCents, type Credits } from "@airdesign/catalog"
-import { withAddress } from "../account/account.js"
 import { readLedger, writeLedger, turnOver } from "./aira-ledger.js"
-import type { Sql } from "../platform/pool.js"
+import { type Sql, withLock } from "../platform/pool.js"
 
 export async function readCredits(db: Sql, email: string): Promise<{ credits: Credits; waitlisted: boolean }> {
   const account = await db.query<{ cents: number; auto_reset: boolean; waitlisted: boolean }>(
@@ -46,7 +45,7 @@ export async function autoResetCredits(db: Sql, email: string, now: number, once
 
 export async function resetCredits(db: Sql, email: string, now: number, once: string) {
   const request = `manual_${once}`
-  return withAddress(db, email, async (client) => {
+  return withLock(db, email, async (client) => {
     const previous = await client.query("select 1 from session.credit_history where email=$1 and once=$2", [
       email,
       request,
@@ -68,7 +67,7 @@ export async function setAutoReset(
   email: string,
   enabled: boolean,
 ): Promise<{ credits: Credits; waitlisted: boolean }> {
-  return withAddress(db, email, async (client) => {
+  return withLock(db, email, async (client) => {
     await client.query(
       `insert into session.credits(email,auto_reset) values ($1,$2)
       on conflict(email) do update set auto_reset=excluded.auto_reset`,
@@ -79,7 +78,7 @@ export async function setAutoReset(
 }
 
 export function joinCreditsWaitlist(db: Sql, email: string) {
-  return withAddress(db, email, async (client) => {
+  return withLock(db, email, async (client) => {
     const joined = await client.query(
       `insert into session.credits(email,waitlisted) values ($1,true)
       on conflict(email) do update set waitlisted=true where not credits.waitlisted

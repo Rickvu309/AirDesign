@@ -1,6 +1,6 @@
 import { airaRoutes, countryHeader, readNoFields } from "@airdesign/catalog"
 
-import { sessionBody, type AccountHttp, type AccountVisit } from "../account/account-route.js"
+import { sessionJson, type AccountHttp, type AccountVisit } from "../account/account-route.js"
 import { airaOffered } from "./aira.js"
 import { readUsage } from "../usage/aira-ledger.js"
 
@@ -17,9 +17,9 @@ export function airaUsageRoute<Visit extends UsageVisit>(
     method: airaRoutes.usage.method,
     path: airaRoutes.usage.path,
     serve: async (visit) => {
-      const session = await sessionBody(http, visit)
+      const session = await sessionJson(http, visit)
       if (session === undefined) return
-      if (!readNoFields(http.parsedJson(session.body)).ok) {
+      if (!readNoFields(session.raw).ok) {
         http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
         return
       }

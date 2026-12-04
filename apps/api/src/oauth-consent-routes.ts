@@ -1,28 +1,20 @@
-import type { ServerResponse } from "node:http"
 import { oauthRoutes, readApprovalRequest, readClientRequest } from "@airdesign/catalog"
 import { approve, describeClient } from "./oauth/consent.js"
+import type { JsonHttp } from "./platform/json-route.js"
 import type { Route } from "./server.js"
 
 type Visit = Parameters<Route["serve"]>[0]
-type Reader = (raw: unknown) => { readonly ok: boolean }
 
-type ConsentHttp = {
-  readonly signedIn: (visit: Visit) => Promise<string | undefined>
-  readonly readJson: <Read extends Reader>(visit: Visit, read: Read) => Promise<ReturnType<Read> | undefined>
-  readonly sendJson: (res: ServerResponse, status: number, body: unknown) => void
-}
-
-export function oauthConsentRoutes({ signedIn, readJson, sendJson }: ConsentHttp): readonly Route[] {
+export function oauthConsentRoutes({ signedJson, sendJson }: JsonHttp<Visit>): readonly Route[] {
   return [
     {
       method: "POST",
       path: oauthRoutes.client.path,
       serve: async (visit) => {
         const { options, now, res } = visit
-        const email = await signedIn(visit)
-        if (email === undefined) return
-        const parsed = await readJson(visit, readClientRequest)
-        if (parsed === undefined) return
+        const signed = await signedJson(visit)
+        if (signed === undefined) return
+        const parsed = readClientRequest(signed.raw)
         if (!parsed.ok) {
           sendJson(res, 400, parsed)
           return
@@ -39,10 +31,9 @@ export function oauthConsentRoutes({ signedIn, readJson, sendJson }: ConsentHttp
       path: oauthRoutes.approve.path,
       serve: async (visit) => {
         const { options, now, res } = visit
-        const email = await signedIn(visit)
-        if (email === undefined) return
-        const parsed = await readJson(visit, readApprovalRequest)
-        if (parsed === undefined) return
+        const signed = await signedJson(visit)
+        if (signed === undefined) return
+        const parsed = readApprovalRequest(signed.raw)
         if (!parsed.ok) {
           sendJson(res, 400, parsed)
           return
@@ -50,7 +41,7 @@ export function oauthConsentRoutes({ signedIn, readJson, sendJson }: ConsentHttp
         const answer = await approve(
           { db: options.session, clients: options.clients, own: options.resource, now: now() },
           parsed,
-          email,
+          signed.email,
           options.track,
         )
         sendJson(res, answer.status, answer.body)

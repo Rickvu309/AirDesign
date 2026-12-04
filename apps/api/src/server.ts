@@ -32,18 +32,14 @@ import { Closing } from "./aira/aira-closing.js"
 import { airaRouteList } from "./aira/aira-route.js"
 import { creditsRouteList } from "./usage/credits-route.js"
 import { airaUsageRoute } from "./aira/aira-usage-route.js"
-import { deckListAnswers } from "./doom/deck-list.js"
 import { readRegistration, registerClient } from "./oauth/clients.js"
 import { ClientDocuments } from "./oauth/cimd.js"
 import { oauthConsentRoutes } from "./oauth-consent-routes.js"
 import { agentHost } from "./doom/agent-host.js"
 import { DeckScreenshots } from "./doom/deck-screenshots.js"
 import { DeckFollowers } from "./doom/deck-followers.js"
-import { answeredDeckRoutes, type DeckAnswers } from "./platform/deck-answer.js"
+import type { Accepted, PostRoute, SignedJson } from "./platform/json-route.js"
 import { serveMcp, serveServerCard } from "./mcp/mcp.js"
-import type { Sql } from "./platform/pool.js"
-import { mediaAnswers } from "./doom/media.js"
-import type { OriginalStore } from "./platform/original-store.js"
 import { sameSecret } from "./platform/secrets.js"
 import { checkedResource, readUrl } from "./platform/resource.js"
 import { requireDomain, requireOrigin } from "./platform/start-origins.js"
@@ -115,7 +111,6 @@ function parsedJson(body: Buffer): unknown {
 }
 
 type Reader = (raw: unknown) => { readonly ok: boolean }
-type Accepted<Read extends Reader> = Extract<ReturnType<Read>, { readonly ok: true }>
 
 function accepted<Value extends { readonly ok: boolean }>(
   value: Value,
@@ -123,13 +118,18 @@ function accepted<Value extends { readonly ok: boolean }>(
   return value.ok
 }
 
-async function readJson<Read extends Reader>(visit: Visit, read: Read): Promise<ReturnType<Read> | undefined> {
+async function jsonBody(visit: Visit): Promise<{ readonly raw: unknown } | undefined> {
   const body = await visit.body()
   if (body === undefined) {
     answerSize(visit.res)
     return undefined
   }
-  return read(parsedJson(body)) as ReturnType<Read>
+  return { raw: parsedJson(body) }
+}
+
+async function readJson<Read extends Reader>(visit: Visit, read: Read): Promise<ReturnType<Read> | undefined> {
+  const json = await jsonBody(visit)
+  return json === undefined ? undefined : (read(json.raw) as ReturnType<Read>)
 }
 
 async function readForm<Parsed>(
@@ -170,6 +170,30 @@ async function signedIn({ options, req, res, body }: Visit): Promise<string | un
   await body()
   sendJson(res, 401, { ok: false, refusal: "session" }, accountCookie("", 0, options.cookieDomain))
   return undefined
+}
+
+async function signedJson(visit: Visit): Promise<SignedJson | undefined> {
+  const email = await signedIn(visit)
+  if (email === undefined) return undefined
+  const json = await jsonBody(visit)
+  return json === undefined ? undefined : { email, raw: json.raw }
+}
+
+function jsonRoute<Read extends Reader>(
+  served: { readonly path: string; readonly read: Read },
+  answer: (visit: Visit, parsed: Accepted<Read>, email: string) => Promise<unknown>,
+): PostRoute<Visit> {
+  return {
+    method: "POST",
+    path: served.path,
+    serve: async (visit) => {
+      const signed = await signedJson(visit)
+      if (signed === undefined) return
+      const parsed = served.read(signed.raw) as ReturnType<Read>
+      const answered = accepted(parsed) ? await answer(visit, parsed, signed.email) : parsed
+      if (answered !== undefined) sendJson(visit.res, 200, answered)
+    },
+  }
 }
 
 async function deckLimit({ options, now }: Visit, email: string): Promise<string | undefined> {
@@ -272,29 +296,6 @@ async function linkRoute({ options, query, res }: Visit): Promise<void> {
   }
   if (session.created) options.track(session.email, { event: "signed_up", properties: {} })
   redirect(res, "/", await signedInCookies(options.session, options.cookieDomain, session.token))
-}
-
-function deckRoute<Read extends Reader>(
-  read: Read,
-  answer: (
-    db: Sql,
-    parsed: Accepted<Read>,
-    email: string,
-    store: OriginalStore | undefined,
-    mint: () => string,
-  ) => Promise<unknown>,
-): Serve {
-  return async (visit) => {
-    const email = await signedIn(visit)
-    if (email === undefined) return
-    const parsed = await readJson(visit, read)
-    if (parsed === undefined) return
-    sendJson(
-      visit.res,
-      200,
-      accepted(parsed) ? await answer(visit.options.deck, parsed, email, visit.options.originals, visit.mint) : parsed,
-    )
-  }
 }
 
 async function registerRoute(visit: Visit): Promise<void> {
@@ -421,12 +422,7 @@ async function authorizationMetadataRoute({ options, res }: Visit): Promise<void
   sendJson(res, 200, authorizationMetadata(options))
 }
 
-export const deckAnswers: DeckAnswers = {
-  ...deckListAnswers,
-  ...mediaAnswers,
-}
-
-const deckHttp = { signedIn, answerSize, parsedJson, sendJson, gone }
+const http = { signedIn, signedJson, jsonRoute, answerSize, sendJson, clearSessionCookie, gone, notFound }
 
 export const routes: readonly Route[] = [
   ...fontRouteList,
@@ -438,28 +434,24 @@ export const routes: readonly Route[] = [
   { method: "POST", path: "/smoke/session", serve: smokeRoute },
   { method: "any", path: mcpRoutes.mcp.path, serve: mcpRoute },
   { method: "any", path: mcpRoutes.serverCard.path, serve: serverCardRoute },
-  ...airaRouteList({ signedIn, answerSize, parsedJson, sendJson }),
-  airaUsageRoute({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
-  feedbackHttp({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
-  ...creditsRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
+  ...airaRouteList(http),
+  airaUsageRoute(http),
+  feedbackHttp(http),
+  ...creditsRouteList(http),
   { method: "POST", path: oauthRoutes.register.path, serve: registerRoute },
-  ...oauthConsentRoutes({ signedIn, readJson, sendJson }),
+  ...oauthConsentRoutes(http),
   { method: "POST", path: oauthRoutes.token.path, serve: tokenRoute, cap: limits.form },
   { method: "POST", path: oauthRoutes.revoke.path, serve: revokeRoute, cap: limits.form },
   { method: "POST", path: signInRoutes.email.path, serve: emailRoute },
   { method: "POST", path: signInRoutes.code.path, serve: codeRoute },
   { method: "GET", path: signInRoutes.link.path, serve: linkRoute },
-  ...answeredDeckRoutes(deckAnswers, deckRoute),
-  exportRoute({ signedIn, readJson, sendJson }),
-  crashReportRoute({ signedIn, parsedJson, answerSize }),
-  intercomTokenHttp({ signedIn, sendJson, notFound }),
-  ...doomRouteList(deckHttp),
-  logoRoute(deckHttp, (visit: Visit) => logoFinder(visit.options)),
+  exportRoute(http),
+  crashReportRoute(http),
+  intercomTokenHttp(http),
+  ...doomRouteList(http),
+  logoRoute(http, (visit: Visit) => logoFinder(visit.options)),
   ...shareRouteList({
-    signedIn,
-    answerSize,
-    parsedJson,
-    sendJson,
+    ...http,
     deckLimit,
     people: (visit: Visit) => (emails) => accountPeople(visit.options.session, emails),
     redact: (visit: Visit) =>
@@ -471,7 +463,7 @@ export const routes: readonly Route[] = [
         mint: visit.mint,
       }),
   }),
-  ...accountRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
+  ...accountRouteList(http),
 ]
 
 async function handle(context: Context): Promise<void> {
