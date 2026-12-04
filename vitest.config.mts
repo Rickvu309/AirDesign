@@ -5,12 +5,15 @@ import { commitVariable } from "./scripts/property-seed.mjs"
 import { requirePinnedNode } from "./scripts/node-version.cjs"
 import { sourceOnly } from "./scripts/source-only.mjs"
 import LongestFirst from "./scripts/vitest-longest-first.mjs"
+import { enforceLocalVitestGuard, localVitestMaxWorkers } from "./scripts/local-vitest-guard.mjs"
 import { testFilesByProject } from "./scripts/unit-test-files.mjs"
 
 requirePinnedNode()
 
 const root = import.meta.dirname
 const testFiles = testFilesByProject(root)
+enforceLocalVitestGuard({ root, files: Object.values(testFiles).flat() })
+const maxWorkers = localVitestMaxWorkers()
 const commit = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).stdout?.trim() ?? ""
 
 const alias = [
@@ -48,6 +51,7 @@ export default defineConfig({
   test: {
     retry: 0,
     isolate: true,
+    ...(maxWorkers === undefined ? {} : { maxWorkers }),
     sequence: { sequencer: LongestFirst },
     allowOnly: !process.env.CI,
     env: commit === "" ? {} : { [commitVariable]: commit },
