@@ -22,9 +22,23 @@ export function childrenOf(doom: Doom, id: NodeId): readonly Node[] {
   })
 }
 
+const deckIds = new WeakMap<ReadonlyMap<NodeId, Node>, NodeId>()
+
 export function deckNode(doom: Doom): Extract<Node, { readonly type: "deck" }> | undefined {
-  for (const node of doom.nodes.values()) if (node.type === "deck") return node
+  const known = deckIds.get(doom.nodes)
+  const found = known === undefined ? undefined : doom.nodes.get(known)
+  if (found?.type === "deck") return found
+  for (const node of doom.nodes.values())
+    if (node.type === "deck") {
+      deckIds.set(doom.nodes, node.id)
+      return node
+    }
   return undefined
+}
+
+export function carryDeck(from: Doom, to: ReadonlyMap<NodeId, Node>): void {
+  const deck = deckNode(from)
+  if (deck !== undefined) deckIds.set(to, deck.id)
 }
 
 export function* upFrom(nodes: ReadonlyMap<NodeId, Node>, id: NodeId): Iterable<Node> {

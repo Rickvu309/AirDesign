@@ -82,11 +82,12 @@ const readAlign: Reader<Align9> = literal<Align9>([
   "bottom-right",
 ])
 
-const datum = finite(-1e15, 1e15)
+const datumLimit = 1e15
+const datum = finite(-datumLimit, datumLimit)
 
 const readLinear: Reader<{ readonly min: number; readonly max: number }> = (raw) => {
   const scale = object({ min: datum, max: datum })(raw)
-  return scale.min < scale.max ? scale : reject()
+  return scale.min < scale.max && Number.isFinite((4 * datumLimit) / (scale.max - scale.min)) ? scale : reject()
 }
 
 const readScale: Reader<Scale> = variant("kind", {
