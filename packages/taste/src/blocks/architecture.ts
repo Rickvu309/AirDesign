@@ -138,9 +138,22 @@ function zonedSystem(
     [
       ...layers.flatMap((layer, rank) => {
         if (zone === "" ? within.has(layer) : layer !== zone) return []
-        const cards = laid(`${keyFor(layer)} cards`, "column", cardsIn(layer), (deepest - depthOf(layer)) * heading)
+        const lower = (deepest - depthOf(layer)) * heading
         const node =
-          zone === "" ? kit.part("boundary", { name: keyFor(layer), outline: "titled" }, { children: [cards] }) : cards
+          zone === ""
+            ? laid(
+                `${keyFor(layer)} column`,
+                "column",
+                [
+                  kit.part(
+                    "boundary",
+                    { name: keyFor(layer), outline: "titled" },
+                    { children: [laid(`${keyFor(layer)} cards`, "column", cardsIn(layer))] },
+                  ),
+                ],
+                lower,
+              )
+            : laid(`${keyFor(layer)} cards`, "column", cardsIn(layer), lower)
         return [{ low: rank, node }]
       }),
       ...[...within].flatMap(([name, outer]) =>

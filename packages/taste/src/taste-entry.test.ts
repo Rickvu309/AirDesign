@@ -57,7 +57,7 @@ describe("the taste entry", () => {
 
   it("reads the kit’s cover, logo and architecture templates with their sizes", () => {
     expect(taste.pieces()).toEqual([
-      { name: "cloud-zone", size: { w: 296, h: 296 } },
+      { name: "cloud-zone", size: { w: 296, h: 248 } },
       { name: "co-brand-header", size: { w: 640, h: 96 } },
       { name: "cover", size: { w: 1440, h: 368 } },
       { name: "logo-cover", size: { w: 1440, h: 600 } },
