@@ -85,9 +85,14 @@ const parse = (line, start, nested) => {
       const heredoc = heredocStart(line, index)
       heredocs.push(heredoc)
       index = heredoc.next
+    } else if (char === "&" && (line[index - 1] === ">" || line[index - 1] === "<" || line[index + 1] === ">")) {
+      endWord()
+      index += 1
+    } else if (char === "&" && line[index - 1] === "|") {
+      index += 1
     } else if (char === "\n") {
       endCommand()
-      pipeline += 1
+      if (!/(?<!\|)\|&?[ \t]*$/.test(line.slice(start, index))) pipeline += 1
       index = skipHeredocs(line, index + 1, heredocs)
       heredocs = []
     } else if (char === ")" && depth === 0 && nested) {
@@ -188,6 +193,14 @@ const gitRefusal = (args) => {
 
 const killsByName = new Set(["pkill", "killall"])
 const searchers = new Set(["ps", "pgrep", "pidof", "lsof", "fuser"])
+const xargsValueFlags = new Set(["-n", "-L", "-P", "-s", "-I", "-E", "-d", "-a"])
+const xargsProgram = (args) => {
+  for (let at = 0; at < args.length; at += 1) {
+    if (xargsValueFlags.has(args[at])) at += 1
+    else if (!args[at].startsWith("-")) return path.basename(args[at])
+  }
+  return undefined
+}
 const bodyFlags = new Set(["--body", "--body-file", "-b", "-F"])
 const bodyField = /^body=/
 
@@ -226,7 +239,7 @@ const ghOptions = (args) => {
       options.push([arg, args[at + 1] ?? ""])
       at += 1
     } else if (/^-[A-Za-z]./.test(arg) && ghValueFlags.has(arg.slice(0, 2)))
-      options.push([arg.slice(0, 2), arg.slice(2)])
+      options.push([arg.slice(0, 2), arg.slice(2).replace(/^=/, "")])
     else if (!arg.startsWith("-")) paths.push(arg)
   }
   return { options, paths }
@@ -286,8 +299,7 @@ export const refusedCommand = (line) => {
     if (program === undefined) continue
     const name = path.basename(program)
     if (searchers.has(name)) searches.add(words.pipeline)
-    if (name === "kill" || (name === "xargs" && args.some((arg) => path.basename(arg) === "kill")))
-      kills.add(words.pipeline)
+    if (name === "kill" || (name === "xargs" && xargsProgram(args) === "kill")) kills.add(words.pipeline)
     if (killsByName.has(name)) return refusals.kill
     if (name === "gh") {
       const refusal = ghRefusal(args)
