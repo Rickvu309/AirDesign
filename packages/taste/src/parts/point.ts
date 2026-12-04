@@ -64,7 +64,7 @@ export const point = definePart({
     { name, emphasis, fill, shape, tone, treatment, text },
     { size, ring, edge, ink, inks, alert, pin, tag, diamond },
   ) => {
-    if (treatment === "label") return tagBadge({ name, words: text, emphasis }, tag)
+    if (treatment === "label" && text.trim() !== "") return tagBadge({ name, words: text, emphasis }, tag)
     if (treatment === "pin")
       return {
         type: "shape",

@@ -70,7 +70,7 @@ export const scatter = defineBlock({
       { min: rules.least, max: rules.most },
     ),
     named: names(
-      ["Leeds", "Bath"],
+      ["Bath"],
       { min: 0, max: rules.named },
       "names of the items the message is about, drawn in colour and named beside their points",
     ),

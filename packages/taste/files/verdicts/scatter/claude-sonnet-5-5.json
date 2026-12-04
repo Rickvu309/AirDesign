@@ -1,514 +1,14 @@
 {
   "block": "scatter",
-  "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+  "definition": "sha256:c62eb4b1f28d0b8648c5cc5fefe450db02338db34467f43288e7326fb845fd0b",
   "checklist": "sha256:952f3b6e573dcb190c4f74141c20461034078973ef53db0d923d39cf91b9928c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
-    "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
-    "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
-    "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
-    "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
-    "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
-  },
-  "answers": {
-    "clinical": {
-      "scatter-relation": {
-        "answer": "yes",
-        "evidence": "Store size on x and sales per m2 on y; message is the downward pattern and the Bath outlier"
-      },
-      "scatter-no-causal-claim": {
-        "answer": "yes",
-        "evidence": "Title 'Smaller stores sell more per square metre, except Bath' states a pattern, no 'because'"
-      },
-      "scatter-named-points": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath named beside their blue dots; the 16 grey stores are unnamed"
-      },
-      "scatter-reference-lines": {
-        "answer": "yes",
-        "evidence": "Both thin light grey reference lines are labelled 'Average' and lighter than the dots"
-      },
-      "scatter-enough-points": {
-        "answer": "yes",
-        "evidence": "18 stores drawn, subtitle says 18 UK stores"
-      },
-      "scatter-no-clipped-outlier": {
-        "answer": "yes",
-        "evidence": "Leeds at top left and Bath low are both inside the axes; nothing cut off"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath labels in dark text on white"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles name each measure and 'Average' sits at the end of each reference line"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Sales per m2' and 'Store size' match the subtitle's sales per square metre and store size"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Axis titles, ticks and point names all horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate ticks and axis titles on white above 4.5:1"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top left"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states the downward pattern and Bath as the exception, both visible"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: sales per square metre against store size, 18 UK stores, FY25"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "'UK store footprint and sales productivity dataset, FY25' names the dataset"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on white about 6:1"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Only two colour groups: cobalt dots for Leeds and Bath, each named beside its dot, and 16 grey dots as the unhighlighted rest; well under four groups."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On-plot labels are the single words Leeds and Bath, and the axis titles 'Sales per m², £ thousand' and 'Store size, thousand m²' are short and unclipped."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the slide is a scatter of grey dots with blue Leeds and Bath points and average reference lines."
-      }
-    },
-    "consulting": {
-      "scatter-relation": {
-        "answer": "yes",
-        "evidence": "Two measures on separate axes; message is pattern plus Bath outlier"
-      },
-      "scatter-no-causal-claim": {
-        "answer": "yes",
-        "evidence": "Title describes association only"
-      },
-      "scatter-named-points": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath labelled beside bright blue dots"
-      },
-      "scatter-reference-lines": {
-        "answer": "yes",
-        "evidence": "Thin pale average lines each labelled 'Average'"
-      },
-      "scatter-enough-points": {
-        "answer": "yes",
-        "evidence": "18 dots"
-      },
-      "scatter-no-clipped-outlier": {
-        "answer": "yes",
-        "evidence": "All 18 points are inside the plot area"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy point names on white"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and 'Average' labels at line ends are clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis wording matches subtitle's sales per square metre and store size"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey ticks and titles on white about 5:1"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states pattern and exception visible in the dots"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title and grey subtitle on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source text on white about 5:1"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Two groups only: bright-blue Leeds and Bath, labelled on the plot, and pale grey dots for the other stores."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels Leeds, Bath, Average and the two axis titles are short and fully displayed."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the slide is a dot scatter with bright blue Leeds and Bath points, grey dots and two Average lines."
-      }
-    },
-    "editorial": {
-      "scatter-relation": {
-        "answer": "yes",
-        "evidence": "Two measures on two axes; message is the trend and Bath standing apart"
-      },
-      "scatter-no-causal-claim": {
-        "answer": "yes",
-        "evidence": "Title claims only that smaller stores sell more per square metre"
-      },
-      "scatter-named-points": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath named beside rust dots"
-      },
-      "scatter-reference-lines": {
-        "answer": "yes",
-        "evidence": "Thin pale average lines both named 'Average'"
-      },
-      "scatter-enough-points": {
-        "answer": "yes",
-        "evidence": "18 dots"
-      },
-      "scatter-no-clipped-outlier": {
-        "answer": "yes",
-        "evidence": "Every dot sits inside the axes"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black point names on cream"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and Average labels identify what they name"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis titles match subtitle wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey ticks on cream, roughly 5:1"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Pattern and Bath exception are visible"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title on cream; warm grey subtitle roughly 5:1"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey source on cream, roughly 5:1"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "On cream, rust-coloured Leeds and Bath are named beside their dots, while the rest are warm-grey; just two groups."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Point labels Leeds and Bath and the Average reference labels are brief and unclipped."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the cream slide is a scatter with rust Leeds and Bath dots among grey dots, no bars."
-      }
-    },
-    "midnight": {
-      "scatter-relation": {
-        "answer": "yes",
-        "evidence": "Store size against sales per m2; pattern plus Bath apart"
-      },
-      "scatter-no-causal-claim": {
-        "answer": "yes",
-        "evidence": "Title states association only"
-      },
-      "scatter-named-points": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath named in white beside blue dots"
-      },
-      "scatter-reference-lines": {
-        "answer": "yes",
-        "evidence": "Thin dim average lines labelled 'Average'"
-      },
-      "scatter-enough-points": {
-        "answer": "yes",
-        "evidence": "18 dots"
-      },
-      "scatter-no-clipped-outlier": {
-        "answer": "yes",
-        "evidence": "All dots inside the plot"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White point names on navy"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and Average labels are clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis wording matches subtitle"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue ticks and titles on navy above 4.5:1"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Pattern and exception visible"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey subtitle on navy"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey source on navy"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "On navy, light-blue dots for Leeds and Bath are named on the plot and the remaining 16 dots are dark grey; two groups."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "White labels Leeds and Bath plus Average and the axis titles are short, nothing truncated."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Scatter of 18 UK stores with Leeds and Bath highlighted and Average reference lines; no horizontal bars."
-      }
-    },
-    "neutral": {
-      "scatter-relation": {
-        "answer": "yes",
-        "evidence": "Two measures on separate axes; trend and outlier message"
-      },
-      "scatter-no-causal-claim": {
-        "answer": "yes",
-        "evidence": "Title claims only a pattern"
-      },
-      "scatter-named-points": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath labelled by blue dots"
-      },
-      "scatter-reference-lines": {
-        "answer": "yes",
-        "evidence": "Thin pale average lines named 'Average'"
-      },
-      "scatter-enough-points": {
-        "answer": "yes",
-        "evidence": "18 dots"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black point names on white"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and Average labels are clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis wording matches subtitle"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey ticks on white about 5:1"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Pattern and Bath exception visible"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and grey subtitle on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source on white about 5:1"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "Mid-blue Leeds and Bath are named on the plot, and the other stores are light grey; two groups, below the four-group limit."
-      },
-      "scatter-no-clipped-outlier": {
-        "answer": "yes",
-        "evidence": "All 18 stores (Leeds, Bath and 16 grey dots) sit inside the 0-8 by 0-15 axes; the highest, Leeds near 13.7, and the lowest, Bath near 5, are both fully drawn and labelled, none cut off."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Leeds, Bath, Average and the axis titles are short and shown in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the white slide is a scatter with royal blue Leeds and Bath dots, grey dots and crossing Average lines."
-      }
-    },
-    "technical": {
-      "scatter-relation": {
-        "answer": "yes",
-        "evidence": "Store size against sales per m2 on separate axes"
-      },
-      "scatter-no-causal-claim": {
-        "answer": "yes",
-        "evidence": "Title describes pattern only"
-      },
-      "scatter-named-points": {
-        "answer": "yes",
-        "evidence": "Leeds and Bath named beside navy-blue dots"
-      },
-      "scatter-reference-lines": {
-        "answer": "yes",
-        "evidence": "Thin pale average lines labelled 'Average'"
-      },
-      "scatter-enough-points": {
-        "answer": "yes",
-        "evidence": "18 dots"
-      },
-      "scatter-no-clipped-outlier": {
-        "answer": "yes",
-        "evidence": "All dots inside the axes"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark point names on near-white"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis titles and Average labels are clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Axis wording matches subtitle"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate ticks and titles on near-white above 4.5:1"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Pattern and exception visible"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, 18 UK stores, FY25"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on near-white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on near-white above 4.5:1"
-      },
-      "scatter-groups": {
-        "answer": "yes",
-        "evidence": "On pale lavender, deep-blue Leeds and Bath are named on the plot and the rest are grey; two groups only."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels Leeds, Bath and Average and the axis titles are short and complete."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the off-white slide is a scatter with dark blue Leeds and Bath dots, grey dots and Average reference lines."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
@@ -1082,50 +582,1279 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+      "checklist": "sha256:952f3b6e573dcb190c4f74141c20461034078973ef53db0d923d39cf91b9928c",
+      "images": {
+        "clinical": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+        "consulting": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+        "editorial": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+        "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+        "neutral": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+        "technical": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+          "freshHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+          "freshHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+          "freshHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+          "freshHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+          "freshHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
+          "freshHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "scatter-relation": {
+            "answer": "yes",
+            "evidence": "Store size on x and sales per m2 on y; message is the downward pattern and the Bath outlier"
+          },
+          "scatter-no-causal-claim": {
+            "answer": "yes",
+            "evidence": "Title 'Smaller stores sell more per square metre, except Bath' states a pattern, no 'because'"
+          },
+          "scatter-named-points": {
+            "answer": "yes",
+            "evidence": "Leeds and Bath named beside their blue dots; the 16 grey stores are unnamed"
+          },
+          "scatter-reference-lines": {
+            "answer": "yes",
+            "evidence": "Both thin light grey reference lines are labelled 'Average' and lighter than the dots"
+          },
+          "scatter-enough-points": {
+            "answer": "yes",
+            "evidence": "18 stores drawn, subtitle says 18 UK stores"
+          },
+          "scatter-no-clipped-outlier": {
+            "answer": "yes",
+            "evidence": "Leeds at top left and Bath low are both inside the axes; nothing cut off"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Leeds and Bath labels in dark text on white"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles name each measure and 'Average' sits at the end of each reference line"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Sales per m2' and 'Store size' match the subtitle's sales per square metre and store size"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Axis titles, ticks and point names all horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate ticks and axis titles on white above 4.5:1"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top left"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states the downward pattern and Bath as the exception, both visible"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: sales per square metre against store size, 18 UK stores, FY25"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "'UK store footprint and sales productivity dataset, FY25' names the dataset"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on white about 6:1"
+          },
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Only two colour groups: cobalt dots for Leeds and Bath, each named beside its dot, and 16 grey dots as the unhighlighted rest; well under four groups."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On-plot labels are the single words Leeds and Bath, and the axis titles 'Sales per m², £ thousand' and 'Store size, thousand m²' are short and unclipped."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the slide is a scatter of grey dots with blue Leeds and Bath points and average reference lines."
+          }
+        },
+        "consulting": {
+          "scatter-relation": {
+            "answer": "yes",
+            "evidence": "Two measures on separate axes; message is pattern plus Bath outlier"
+          },
+          "scatter-no-causal-claim": {
+            "answer": "yes",
+            "evidence": "Title describes association only"
+          },
+          "scatter-named-points": {
+            "answer": "yes",
+            "evidence": "Leeds and Bath labelled beside bright blue dots"
+          },
+          "scatter-reference-lines": {
+            "answer": "yes",
+            "evidence": "Thin pale average lines each labelled 'Average'"
+          },
+          "scatter-enough-points": {
+            "answer": "yes",
+            "evidence": "18 dots"
+          },
+          "scatter-no-clipped-outlier": {
+            "answer": "yes",
+            "evidence": "All 18 points are inside the plot area"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy point names on white"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and 'Average' labels at line ends are clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis wording matches subtitle's sales per square metre and store size"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey ticks and titles on white about 5:1"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states pattern and exception visible in the dots"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, 18 UK stores, FY25"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title and grey subtitle on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source text on white about 5:1"
+          },
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Two groups only: bright-blue Leeds and Bath, labelled on the plot, and pale grey dots for the other stores."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels Leeds, Bath, Average and the two axis titles are short and fully displayed."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the slide is a dot scatter with bright blue Leeds and Bath points, grey dots and two Average lines."
+          }
+        },
+        "editorial": {
+          "scatter-relation": {
+            "answer": "yes",
+            "evidence": "Two measures on two axes; message is the trend and Bath standing apart"
+          },
+          "scatter-no-causal-claim": {
+            "answer": "yes",
+            "evidence": "Title claims only that smaller stores sell more per square metre"
+          },
+          "scatter-named-points": {
+            "answer": "yes",
+            "evidence": "Leeds and Bath named beside rust dots"
+          },
+          "scatter-reference-lines": {
+            "answer": "yes",
+            "evidence": "Thin pale average lines both named 'Average'"
+          },
+          "scatter-enough-points": {
+            "answer": "yes",
+            "evidence": "18 dots"
+          },
+          "scatter-no-clipped-outlier": {
+            "answer": "yes",
+            "evidence": "Every dot sits inside the axes"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black point names on cream"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and Average labels identify what they name"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis titles match subtitle wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey ticks on cream, roughly 5:1"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Pattern and Bath exception are visible"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, 18 UK stores, FY25"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title on cream; warm grey subtitle roughly 5:1"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey source on cream, roughly 5:1"
+          },
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "On cream, rust-coloured Leeds and Bath are named beside their dots, while the rest are warm-grey; just two groups."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Point labels Leeds and Bath and the Average reference labels are brief and unclipped."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the cream slide is a scatter with rust Leeds and Bath dots among grey dots, no bars."
+          }
+        },
+        "midnight": {
+          "scatter-relation": {
+            "answer": "yes",
+            "evidence": "Store size against sales per m2; pattern plus Bath apart"
+          },
+          "scatter-no-causal-claim": {
+            "answer": "yes",
+            "evidence": "Title states association only"
+          },
+          "scatter-named-points": {
+            "answer": "yes",
+            "evidence": "Leeds and Bath named in white beside blue dots"
+          },
+          "scatter-reference-lines": {
+            "answer": "yes",
+            "evidence": "Thin dim average lines labelled 'Average'"
+          },
+          "scatter-enough-points": {
+            "answer": "yes",
+            "evidence": "18 dots"
+          },
+          "scatter-no-clipped-outlier": {
+            "answer": "yes",
+            "evidence": "All dots inside the plot"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White point names on navy"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and Average labels are clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis wording matches subtitle"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue ticks and titles on navy above 4.5:1"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Pattern and exception visible"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, 18 UK stores, FY25"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey subtitle on navy"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey source on navy"
+          },
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "On navy, light-blue dots for Leeds and Bath are named on the plot and the remaining 16 dots are dark grey; two groups."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "White labels Leeds and Bath plus Average and the axis titles are short, nothing truncated."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Scatter of 18 UK stores with Leeds and Bath highlighted and Average reference lines; no horizontal bars."
+          }
+        },
+        "neutral": {
+          "scatter-relation": {
+            "answer": "yes",
+            "evidence": "Two measures on separate axes; trend and outlier message"
+          },
+          "scatter-no-causal-claim": {
+            "answer": "yes",
+            "evidence": "Title claims only a pattern"
+          },
+          "scatter-named-points": {
+            "answer": "yes",
+            "evidence": "Leeds and Bath labelled by blue dots"
+          },
+          "scatter-reference-lines": {
+            "answer": "yes",
+            "evidence": "Thin pale average lines named 'Average'"
+          },
+          "scatter-enough-points": {
+            "answer": "yes",
+            "evidence": "18 dots"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black point names on white"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and Average labels are clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis wording matches subtitle"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey ticks on white about 5:1"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Pattern and Bath exception visible"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, 18 UK stores, FY25"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and grey subtitle on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source on white about 5:1"
+          },
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "Mid-blue Leeds and Bath are named on the plot, and the other stores are light grey; two groups, below the four-group limit."
+          },
+          "scatter-no-clipped-outlier": {
+            "answer": "yes",
+            "evidence": "All 18 stores (Leeds, Bath and 16 grey dots) sit inside the 0-8 by 0-15 axes; the highest, Leeds near 13.7, and the lowest, Bath near 5, are both fully drawn and labelled, none cut off."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Leeds, Bath, Average and the axis titles are short and shown in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the white slide is a scatter with royal blue Leeds and Bath dots, grey dots and crossing Average lines."
+          }
+        },
+        "technical": {
+          "scatter-relation": {
+            "answer": "yes",
+            "evidence": "Store size against sales per m2 on separate axes"
+          },
+          "scatter-no-causal-claim": {
+            "answer": "yes",
+            "evidence": "Title describes pattern only"
+          },
+          "scatter-named-points": {
+            "answer": "yes",
+            "evidence": "Leeds and Bath named beside navy-blue dots"
+          },
+          "scatter-reference-lines": {
+            "answer": "yes",
+            "evidence": "Thin pale average lines labelled 'Average'"
+          },
+          "scatter-enough-points": {
+            "answer": "yes",
+            "evidence": "18 dots"
+          },
+          "scatter-no-clipped-outlier": {
+            "answer": "yes",
+            "evidence": "All dots inside the axes"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark point names on near-white"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis titles and Average labels are clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis wording matches subtitle"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate ticks and titles on near-white above 4.5:1"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Pattern and exception visible"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, 18 UK stores, FY25"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle on near-white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the UK store footprint and sales productivity dataset, FY25"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on near-white above 4.5:1"
+          },
+          "scatter-groups": {
+            "answer": "yes",
+            "evidence": "On pale lavender, deep-blue Leeds and Bath are named on the plot and the rest are grey; two groups only."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels Leeds, Bath and Average and the axis titles are short and complete."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the off-white slide is a scatter with dark blue Leeds and Bath dots, grey dots and Average reference lines."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "scatter-relation",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "scatter-no-causal-claim",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "scatter-named-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "scatter-reference-lines",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "scatter-enough-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "scatter-no-clipped-outlier",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "scatter-groups",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scatter-relation",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scatter-no-causal-claim",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scatter-named-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scatter-reference-lines",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scatter-enough-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scatter-no-clipped-outlier",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "scatter-groups",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "scatter-relation",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "scatter-no-causal-claim",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "scatter-named-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "scatter-reference-lines",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "scatter-enough-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "scatter-no-clipped-outlier",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "scatter-groups",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scatter-relation",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scatter-no-causal-claim",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scatter-named-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scatter-reference-lines",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scatter-enough-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scatter-no-clipped-outlier",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "scatter-groups",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "scatter-relation",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "scatter-no-causal-claim",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "scatter-named-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "scatter-reference-lines",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "scatter-enough-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "scatter-groups",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "scatter-no-clipped-outlier",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scatter-relation",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scatter-no-causal-claim",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scatter-named-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scatter-reference-lines",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scatter-enough-points",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scatter-no-clipped-outlier",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "scatter-groups",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
-      "freshHash": "sha256:791b7301381780601c90c63ed3eb7306c776c9495414eb84c9cae1785e95c6af",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
-      "freshHash": "sha256:5bde2e62db5d4f81a7f794883bbe4a8b78efaaa995f5e517afe19fb5c631a03e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
-      "freshHash": "sha256:2a78096377437ca21ed6dac214c1b46d06c99eb90d24665b476111429f23f8c2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
-      "freshHash": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
-      "freshHash": "sha256:7226511638cb03652a4e6d6df7cf2c1ba0a90e2b018435259d579b200eecea5a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
-      "freshHash": "sha256:72254052e682ec9877cdf00af4cafed93a444a7b1cd57a557a409f1ebe6bb696",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

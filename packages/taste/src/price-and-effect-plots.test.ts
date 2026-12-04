@@ -46,7 +46,8 @@ describe("forest plot", () => {
   it("shows the pooled result and inverse variance method for the sample", () => {
     const plot = drawn("forest-plot", {})
     expect(plot.text("Pooled interval").chars).toBe("0.84 (0.74–0.96)")
-    expect(plot.has("Pooled estimate: All studies")).toBe(true)
+    const diamond = plot.at("Pooled estimate: All studies")
+    expect(plot.at("Effect axis").y - (diamond.y + diamond.h)).toBeGreaterThanOrEqual(8)
     expect(plot.text("Direction: treatment").chars).toBe("Favours treatment")
     expect(plot.text("Note").chars).toMatch(/random-effects,\s+inverse-variance/u)
   })
