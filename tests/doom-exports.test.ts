@@ -26,7 +26,7 @@ it("hands other packs only the Doom names they import", () => {
     Placeholders PlacementRules Point Pressed ProblemRules PropName Props RedactName RedactText Redactable Refusal
     Replaced Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Secrets Sides
     Site SlideContent SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme
-    ThemeProblem TreeNode TreeSlide UndoBy Undoable Undoing Undone VariableLayer Variables Write WriteKey
+    ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable Undoing Undone VariableLayer Variables Write WriteKey
     acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
     boundValue boxMatrix bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
     contentMatrix copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckOf deckTexts descendantsOf

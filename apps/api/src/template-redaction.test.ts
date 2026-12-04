@@ -265,7 +265,7 @@ describe("redacting a deck into a template", () => {
           return value.map(data)
         }
         if (typeof value === "number" && value !== 0)
-          return Number.isInteger(value) ? Math.max(1, Math.round(value * 0.73)) : Math.round(value * 73) / 100
+          return Number.isInteger(value) ? Math.max(1, Math.round(value * 0.73)) : (Math.round(value * 73) + 0.5) / 100
         if (typeof value === "string" && labels && /^\p{L}/u.test(value)) {
           if (!renamed.has(value)) renamed.set(value, `Kestrel${String(renamed.size + 1)}`)
           return renamed.get(value)
