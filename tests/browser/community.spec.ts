@@ -172,4 +172,8 @@ test("keeps a long template's filmstrip and the whole preview page reachable on 
     expect(box?.height).toBeLessThan(40)
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  const card = page.locator(`[data-template-card="${long}"]`)
+  const tray = await card.locator(".pointer-events-none").boundingBox()
+  const slide = await card.locator(".aspect-video").boundingBox()
+  expect((slide?.y ?? 0) + (slide?.height ?? 0)).toBeLessThanOrEqual((tray?.y ?? 0) + (tray?.height ?? 0))
 })
