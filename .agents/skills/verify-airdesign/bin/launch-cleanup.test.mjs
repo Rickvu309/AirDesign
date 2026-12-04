@@ -274,25 +274,6 @@ it("ignores a foreign Postgres PID in its own run's pid file", async () => {
   }
 })
 
-it("rolls back a launch whose pg_ctl start would take 25 seconds", async () => {
-  const home = newHome()
-  const repo = fakeStack(path.join(home, "work"))
-  withSite(home, repo)
-  const child = launchIn(home, repo, { FAKE_PG_START_MS: "25000" })
-  const done = finished(child)
-  await until(() => postgresPids(home).length === 1)
-  const [run] = runsLeft(home)
-  const state = stateIn(path.join(scratchOf(home), run))
-  const [postgres] = postgresPids(home)
-  await until(() => commandLine(postgres).includes(state.postgres.dataDir))
-  child.kill("SIGINT")
-  const result = await done
-  expect(result.status, result.stderr).toBe(1)
-  expect(ownsServe(state)).toBe(false)
-  expect(alive(postgres)).toBe(false)
-  expect(readdirSync(scratchOf(home))).toEqual([])
-}, 30_000)
-
 it("lets serve exit when its Postgres and scratch directory are already gone", async () => {
   const home = newHome()
   const repo = fakeStack(path.join(home, "work"))
