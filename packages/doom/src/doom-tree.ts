@@ -14,7 +14,8 @@ export class TreeRefused extends Error {
   readonly refusal: Refusal
 
   constructor(refusal: Refusal) {
-    super(`doom tree refused ${JSON.stringify(refusal)}`)
+    super(JSON.stringify(refusal))
+    this.name = "TreeRefused"
     this.refusal = refusal
   }
 }
