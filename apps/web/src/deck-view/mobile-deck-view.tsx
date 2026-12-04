@@ -29,14 +29,13 @@ import { canEditSideways } from "@/lib/screen-layout"
 import { slideNumber } from "@/lib/slide-numbering"
 import { DeckSaveLine } from "./deck-save-line"
 import { PhoneSlideGrid } from "./phone-slide-grid"
+import { roundButton, SlidePager } from "./slide-pager"
 import { useSlideArrival } from "./use-slide-arrival"
 import { useViewDeck, type OpenDeck } from "./use-view-deck"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 
 const sharedRemote = httpDoomRemote()
 const space = "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
-const roundButton =
-  "size-12 touch-manipulation rounded-full [-webkit-tap-highlight-color:transparent] active:bg-line aria-disabled:opacity-40"
 
 const openEditable: OpenDeck<DoomDeck> = async (remote, id) => {
   const opened = await openDoomDeck(remote, id)
@@ -201,41 +200,7 @@ function AiraLayout({
             ) : null}
           </main>
           {slides.length > 1 ? (
-            <div
-              role="group"
-              aria-label={slideListCopy.listName}
-              onKeyDown={step}
-              className="flex items-center justify-center gap-4"
-            >
-              <Button
-                variant="ghost"
-                size="icon"
-                className={roundButton}
-                aria-label={deckViewCopy.previousSlide}
-                aria-keyshortcuts={deckViewCopy.keys.previous}
-                disabled={at === 0}
-                focusableWhenDisabled
-                onClick={() => choose(at - 1)}
-              >
-                <EditorIcon name="chevl" size={22} />
-              </Button>
-              <span role="status" className="min-w-12 text-center text-sm text-muted-foreground tabular-nums">
-                <span aria-hidden="true">{deckViewCopy.counter(slideNumber(at), slides.length)}</span>
-                <span className="sr-only">{slideListCopy.slideName(slideNumber(at), slides.length)}</span>
-              </span>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={roundButton}
-                aria-label={deckViewCopy.nextSlide}
-                aria-keyshortcuts={deckViewCopy.keys.next}
-                disabled={at === slides.length - 1}
-                focusableWhenDisabled
-                onClick={() => choose(at + 1)}
-              >
-                <EditorIcon name="chevr" size={22} />
-              </Button>
-            </div>
+            <SlidePager look="phone" at={at} count={slides.length} onChoose={choose} onKeyDown={step} />
           ) : (
             <span className="h-3" />
           )}

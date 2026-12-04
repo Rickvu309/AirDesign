@@ -14,7 +14,6 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
-import { slideListCopy } from "@/copy/slide-list-copy"
 import { useAssetUrls, type AssetSource } from "@/editing/use-asset-urls"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { composing } from "@/lib/composing"
@@ -23,6 +22,7 @@ import { appUrl } from "./app-url"
 import type { ChatHost, HostContext, Shown, Viewed } from "./chat-host"
 import { DeckStage } from "./deck-stage"
 import { OpenLink, opener } from "./open-link"
+import { SlidePager } from "./slide-pager"
 import { useViewDeck } from "./use-view-deck"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 import "./deck-view.css"
@@ -270,43 +270,7 @@ function DeckCard({
             </h1>
           )}
         </div>
-        {many && (
-          <div role="group" aria-label={slideListCopy.listName} className="flex shrink-0 items-center">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-7"
-              aria-label={deckViewCopy.previousSlide}
-              aria-keyshortcuts={deckViewCopy.keys.previous}
-              title={deckViewCopy.previousSlide}
-              disabled={at === 0}
-              focusableWhenDisabled
-              onClick={() => choose(at - 1)}
-            >
-              <EditorIcon name="chevl" strokeWidth={2} />
-            </Button>
-            <span
-              className="min-w-9 text-center text-xs whitespace-nowrap text-(--deck-view-quiet) tabular-nums"
-              aria-live="polite"
-            >
-              <span aria-hidden="true">{deckViewCopy.counter(slideNumber(at), slides.length)}</span>
-              <span className="sr-only">{slideListCopy.slideName(slideNumber(at), slides.length)}</span>
-            </span>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-7"
-              aria-label={deckViewCopy.nextSlide}
-              aria-keyshortcuts={deckViewCopy.keys.next}
-              title={deckViewCopy.nextSlide}
-              disabled={at === slides.length - 1}
-              focusableWhenDisabled
-              onClick={() => choose(at + 1)}
-            >
-              <EditorIcon name="chevr" strokeWidth={2} />
-            </Button>
-          </div>
-        )}
+        {many && <SlidePager look="card" at={at} count={slides.length} onChoose={choose} />}
         {shell.canFullscreen && requestDisplayMode !== undefined && (
           <Button
             variant="ghost"
