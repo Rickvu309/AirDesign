@@ -165,3 +165,17 @@ export function tickSpecimens(kit) {
     },
   }))
 }
+
+export function lineSpecimens(kit) {
+  const points = [
+    [0, 0.82],
+    [0.23, 1],
+    [0.5, 0.44],
+    [0.72, 0.56],
+    [1, 0],
+  ]
+  return ["default", "emphasised", "muted"].map((emphasis) => {
+    const props = { emphasis, points, on: emphasis === "default" ? "columns" : "page" }
+    return { props, node: kit.part("line", props) }
+  })
+}
