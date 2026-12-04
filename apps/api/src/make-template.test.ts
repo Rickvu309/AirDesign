@@ -81,7 +81,7 @@ describe("make a template from a deck", () => {
     expect(raw.edits.map((edit) => edit.rev)).toEqual([1])
     expect(raw.media).toEqual([])
     expect(raw.text).not.toContain(imageSha)
-    expect(raw.text).not.toContain(String(deleted))
+    expect(raw.text).not.toContain(JSON.stringify(deleted))
     for (const secret of secrets) expect(raw.text).not.toContain(secret)
     expect(JSON.stringify(made)).not.toMatch(/Northwind|18\.4/)
     const source = await rawStorage(deck)
