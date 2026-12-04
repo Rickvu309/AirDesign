@@ -89,6 +89,20 @@ for (const command of [
 }
 
 for (const command of [
+  "git push origin --delete green",
+  "git push origin :green",
+  "git push -d origin green",
+  "git push origin :refs/heads/green",
+  "gh api -X DELETE repos/Rickvu309/AirDesign/git/refs/heads/green",
+]) {
+  same(`deleting green is refused: ${JSON.stringify(command)}`, kindOf(command), "green")
+}
+
+for (const command of [
+  "git push origin --delete shapes",
+  "git push origin :greenhouse",
+  "git push origin HEAD:green-check",
+  "git log origin/green -1",
   "kill 12345",
   "kill -TERM $pid",
   "pgrep -f vite",
