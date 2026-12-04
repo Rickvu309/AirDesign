@@ -397,11 +397,15 @@ export function DoomCanvas(props: CanvasProps) {
     ...(props.card?.carry === undefined ? {} : { carry: props.card.carry }),
   })
 
+  const beforeTouch = useRef(current)
   const pinch = useCanvasPinch({
     slideBox,
     scale,
     zoomTo,
-    cancelDrag: () => void pointer.cancelDrag(),
+    onStart: () => {
+      pointer.cancelDrag()
+      onSelection(beforeTouch.current)
+    },
   })
   const pinches = props.card === undefined
   useTextAboveKeyboard({ editing: pinches ? (text.session?.node ?? null) : null, stage, pan })
@@ -518,6 +522,7 @@ export function DoomCanvas(props: CanvasProps) {
       crop={crop}
       cropUrl={cropUrl}
       onPointerDown={(event) => {
+        if (event.pointerType === "touch" && event.isPrimary) beforeTouch.current = current
         if (!pinches || !pinch.down(event)) pointer.down(event)
       }}
       onPointerMove={(event) => {
