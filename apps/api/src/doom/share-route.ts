@@ -1,6 +1,7 @@
 import type { ServerResponse } from "node:http"
 
-import { shareRoutes, templateRoutes } from "@airdesign/catalog"
+import { shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
+import { mediaTypeOf } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -11,6 +12,7 @@ import {
   previewTemplate,
   publishTemplate,
   publishedTemplate,
+  templateMediaBytes,
   setTemplateVisibility,
   shareTemplate,
   templatePeople,
@@ -21,6 +23,7 @@ import {
 type ShareVisit = {
   readonly options: { readonly deck: Sql; readonly originals?: OriginalStore | undefined }
   readonly mint: () => string
+  readonly query: URLSearchParams
   readonly res: ServerResponse
   readonly body: () => Promise<Buffer | undefined>
 }
@@ -33,7 +36,17 @@ type ShareHttp<Visit> = {
   readonly people: (visit: Visit) => PeopleOf
 }
 
-type Route<Visit> = { readonly method: "POST"; readonly path: string; readonly serve: (visit: Visit) => Promise<void> }
+type Route<Visit> = {
+  readonly method: "GET" | "POST"
+  readonly path: string
+  readonly serve: (visit: Visit) => Promise<void>
+}
+
+const pictureHeaders = {
+  "cache-control": "private, max-age=31536000, immutable",
+  "x-content-type-options": "nosniff",
+  "content-security-policy": "default-src 'none'; sandbox",
+} as const
 
 type Answered<Read extends (raw: unknown) => { readonly ok: boolean }> = Extract<
   ReturnType<Read>,
@@ -85,6 +98,29 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
       useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint),
     ),
     route(templateRoutes.preview, (visit, parsed, email) => previewTemplate(db(visit), parsed, email)),
+    {
+      method: "GET",
+      path: templateMediaRoute.path,
+      serve: async (visit) => {
+        const email = await http.signedIn(visit)
+        if (email === undefined) return
+        const parsed = templateMediaRoute.read(Object.fromEntries(visit.query))
+        const bytes = parsed.ok
+          ? await templateMediaBytes(db(visit), parsed, email, visit.options.originals)
+          : undefined
+        if (bytes === undefined) {
+          visit.res.writeHead(404, { "cache-control": "no-store" })
+          visit.res.end()
+          return
+        }
+        visit.res.writeHead(200, {
+          ...pictureHeaders,
+          "content-type": mediaTypeOf(bytes) ?? "application/octet-stream",
+          "content-length": String(bytes.byteLength),
+        })
+        visit.res.end(bytes)
+      },
+    },
     route(templateRoutes.published, (visit, parsed, email) => publishedTemplate(db(visit), parsed, email)),
   ]
 }

@@ -40,6 +40,8 @@ type TemplateRow = {
   readonly rev: number | null
 }
 
+type ListedRow = TemplateRow & { readonly preview_fold: unknown }
+
 const columns = `t.id, t.deck, t.owner, t.author_name, t.author_handle, t.name, t.description, t.tags, t.visibility,
   t.slide_count, t.slide_outline, t.theme_summary, t.use_count, t.published_rev, t.published_at,
   (select rev from deck.doom where id = t.deck) as rev`
@@ -64,7 +66,7 @@ select ${at} as at, t.id from deck.template t, viewer where t.id = $2 and ${scop
 
 const listSql = (scope: TemplateScope) => `
 with cursor as (${cursorOf(scope)})
-select ${columns} from deck.template t, (select $1::text as email) viewer
+select ${columns}, t.preview_fold from deck.template t, (select $1::text as email) viewer
 where ${scopes[scope]}
   and ($2::text is null or (${at}, t.id) < (select at, id from cursor))
 order by ${order}
@@ -86,7 +88,7 @@ limit $3`
 const likePattern = (words: string) => `%${words.replace(/[\\%_]/g, (special) => `\\${special}`)}%`
 
 const creatorSql = `
-select ${columns} from deck.template t
+select ${columns}, t.preview_fold from deck.template t
 where t.owner = $1 and ${scopes.community}
 order by ${order}
 limit 200`
@@ -138,6 +140,11 @@ export function templateSummary(row: TemplateRow, email: string) {
   }
 }
 
+function listedSummary(row: ListedRow, email: string) {
+  const summary = templateSummary(row, email)
+  return row.preview_fold === null ? summary : { ...summary, preview: row.preview_fold }
+}
+
 async function readable(db: Sql, template: string, email: string): Promise<TemplateRow | undefined> {
   return (await db.query<TemplateRow>(readableSql, [template, email])).rows[0]
 }
@@ -163,11 +170,11 @@ export async function listTemplates(
     const cursor = await db.query(cursorOf(parsed.scope), [email, parsed.after])
     if (cursor.rows.length === 0) return refused("field")
   }
-  const { rows } = await db.query<TemplateRow>(listSql(parsed.scope), [email, parsed.after ?? null, limit])
+  const { rows } = await db.query<ListedRow>(listSql(parsed.scope), [email, parsed.after ?? null, limit])
   const last = rows.at(-1)
   return {
     ok: true,
-    templates: rows.map((row) => templateSummary(row, email)),
+    templates: rows.map((row) => listedSummary(row, email)),
     ...(rows.length === limit && last !== undefined ? { next: last.id } : {}),
   } as const
 }
@@ -377,9 +384,9 @@ export async function publishedTemplate(db: Sql, parsed: { readonly template: st
 }
 
 export async function creatorTemplates(db: Sql, owner: string, viewer: string) {
-  const { rows } = await db.query<TemplateRow>(creatorSql, [owner])
+  const { rows } = await db.query<ListedRow>(creatorSql, [owner])
   return {
-    templates: rows.map((row) => templateSummary(row, viewer)),
+    templates: rows.map((row) => listedSummary(row, viewer)),
     uses: rows.reduce((total, row) => total + row.use_count, 0),
   }
 }
@@ -390,4 +397,21 @@ export async function renameAuthor(db: Sql, owner: string, author: { readonly na
     author.name,
     author.handle,
   ])
+}
+
+const templateMediaReadSql = `
+select m.key from deck.template_media m
+join deck.template t on t.id = m.template_id
+where m.template_id = $1 and m.sha256 = $2 and t.published_fold is not null and deck.can_read_template(t.id, $3)`
+
+export async function templateMediaBytes(
+  db: Sql,
+  parsed: { readonly template: string; readonly sha256: string },
+  email: string,
+  store: OriginalStore | undefined,
+): Promise<Uint8Array | undefined> {
+  if (store === undefined) return undefined
+  const key = (await db.query<{ key: string }>(templateMediaReadSql, [parsed.template, parsed.sha256, email])).rows[0]
+    ?.key
+  return key === undefined ? undefined : store.read(key)
 }

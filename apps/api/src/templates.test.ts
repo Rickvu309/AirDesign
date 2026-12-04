@@ -1,4 +1,12 @@
-import { accountRoutes, creatorRoutes, deckRoutes, doomRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
+import {
+  accountRoutes,
+  creatorRoutes,
+  deckRoutes,
+  doomRoutes,
+  shareRoutes,
+  templateMediaPath,
+  templateRoutes,
+} from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { styleOf } from "@airdesign/taste"
 import { createHash } from "node:crypto"
@@ -171,6 +179,19 @@ describe("what a template hands out", () => {
     })
   })
 
+  it("hands each listed template's slide 1 with the list, so a card needs no second request", async () => {
+    const { template } = await published("community")
+    const preview = await call(templateRoutes.preview, { template }, stranger)
+    const listed = await call(templateRoutes.list, { scope: "community" }, stranger)
+    const card = listed.templates.find((each: { template: string }) => each.template === template)
+    expect(card.preview).toEqual(preview.fold)
+    const profile = await call(creatorRoutes.profile, { handle: "ada-lovelace" }, stranger)
+    expect(profile.templates.find((each: { template: string }) => each.template === template).preview).toEqual(
+      preview.fold,
+    )
+    expect(await call(templateRoutes.get, { template }, stranger)).not.toHaveProperty("template.preview")
+  })
+
   it("previews slide 1 alone", async () => {
     const { template } = await published("everyone")
     const preview = await call(templateRoutes.preview, { template }, stranger)
@@ -219,6 +240,23 @@ describe("what a template hands out", () => {
     const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: imageSha }, stranger)
     expect(read).toMatchObject({ ok: true })
     expect(Buffer.from(stack.store.get(read.url))).toEqual(image)
+  })
+
+  it("shows a published template's pictures to its readers and to no one else, cached for good", async () => {
+    const picture = (template: string, who: Person) =>
+      fetch(`${stack.base}${templateMediaPath(template, imageSha)}`, { headers: { cookie: who.cookie } })
+    const listed = await published("community")
+    const shown = await picture(listed.template, stranger)
+    expect(shown.status).toBe(200)
+    expect(Buffer.from(await shown.arrayBuffer())).toEqual(image)
+    expect(shown.headers.get("cache-control")).toBe("private, max-age=31536000, immutable")
+    expect(shown.headers.get("x-content-type-options")).toBe("nosniff")
+    const kept = await published("restricted")
+    expect((await picture(kept.template, stranger)).status).toBe(404)
+    expect((await picture(kept.template, author)).status).toBe(200)
+    const other = `${stack.base}${templateMediaPath(listed.template, "0".repeat(64))}`
+    expect((await fetch(other, { headers: { cookie: stranger.cookie } })).status).toBe(404)
+    expect((await fetch(`${stack.base}${templateMediaPath(listed.template, imageSha)}`)).status).toBe(401)
   })
 
   it("names a new deck after the name it is asked for", async () => {
