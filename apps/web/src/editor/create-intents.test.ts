@@ -152,6 +152,16 @@ describe("inserting", () => {
     })
   })
 
+  it("places a pack icon in its own colours, and a Lucide icon swapped for one takes them too", () => {
+    const pack = landed(built.view, iconWrites(built.view, id, "aws/lambda", inside))
+    expect(pack.nodes.get(id)).toMatchObject({ geometry: { kind: "icon", name: "aws/lambda" } })
+    expect(doom.propOf(pack.nodes.get(id), "strokes")).toBeUndefined()
+    const lucide = landed(built.view, iconWrites(built.view, id, "rocket", inside))
+    const after = landed(lucide, swapped(lucide, [id], "tech/redis") ?? [])
+    expect(doom.propOf(after.nodes.get(id), "geometry")).toEqual({ kind: "icon", name: "tech/redis" })
+    expect(doom.propOf(after.nodes.get(id), "strokes") ?? []).toEqual([])
+  })
+
   it("swaps every selected icon, each keeping its own box", () => {
     const two = doom.nodeId("m:2")
     const icons = landed(built.view, [

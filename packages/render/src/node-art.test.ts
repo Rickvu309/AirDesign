@@ -470,17 +470,16 @@ describe("NodeArt", () => {
     expect(html).toContain('d="M5 12h14"')
   })
 
-  it("paints an icon that has not loaded yet as nothing, and a name Lucide lacks the same", async () => {
-    await loadIcon("lucide/no-such-icon-anywhere")
+  it("paints an icon that has not loaded yet as nothing", () => {
     const html = painted([
       shape("i", {
         box: spot(0, 0, 48, 48),
-        geometry: { kind: "icon", name: "lucide/no-such-icon-anywhere" },
+        geometry: { kind: "icon", name: "lucide/not-loaded-yet" },
         strokes: [solid(swatches.black)],
-        stroke: { weight: 2, align: "center", dash: "solid" },
       }),
     ])
     expect(html).not.toContain("<path")
+    expect(html).not.toContain("data-icon-missing")
   })
 })
 

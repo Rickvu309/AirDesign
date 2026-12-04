@@ -84,6 +84,8 @@ function fitted(paints: readonly Paint[], look: IntentLook): readonly Paint[] {
 
 export const iconName = (icon: string): string => (icon.includes("/") ? icon : `lucide/${icon}`)
 
+export const lineIcon = (icon: string): boolean => iconName(icon).startsWith("lucide/")
+
 export const sidesOf = (all: number | Sides): Sides =>
   typeof all === "number" ? { t: all, r: all, b: all, l: all } : all
 

@@ -1,0 +1,84 @@
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { describe, expect, it } from "vitest"
+import { loadIcon } from "./icon-nodes.js"
+import { NodeArt } from "./node-art.js"
+import { vendor } from "./testing/vendor-colors-art.js"
+
+const navy = testTheme.colors.accent1
+
+const icon = (name: string, x: number, tint?: string): doom.TreeNode => ({
+  type: "shape",
+  name,
+  props: {
+    box: { x, y: 0, w: 120, h: 120, rotation: 0, flipH: false, flipV: false },
+    geometry: { kind: "icon", name },
+    ...(tint === undefined ? {} : { strokes: [{ kind: "solid", color: { var: tint } }] }),
+  } as never,
+})
+
+async function painted(nodes: readonly doom.TreeNode[]): Promise<string> {
+  await Promise.all(nodes.map((node) => loadIcon((node.props as { geometry: { name: string } }).geometry.name)))
+  const grown = doom.doomFromTree({ theme: testTheme, slides: [{ children: nodes }] })
+  const resolved = doom.resolveSlide(grown.doom, grown.slides[0]!, doom.measureWith({}))
+  return renderToStaticMarkup(
+    createElement(
+      "div",
+      null,
+      resolved.map((node) => createElement(NodeArt, { key: node.id, node, assetUrl: () => undefined })),
+    ),
+  )
+}
+
+const svgs = (html: string): readonly string[] => html.match(/<svg[\s\S]*?<\/svg>/g) ?? []
+const idsIn = (html: string): readonly string[] => [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]!)
+const refsIn = (html: string): readonly string[] =>
+  [...html.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g)].map((match) => match[1] ?? match[2]!)
+
+describe("IconArt for a pack icon", () => {
+  it("paints the icon in its own colours inside its own viewBox", async () => {
+    const html = await painted([icon("aws/lambda", 0)])
+    expect(html).toContain('viewBox="0 0 80 80"')
+    expect(html).toContain(`fill="${vendor.lambdaOrange}"`)
+    expect(html).toContain(`fill="${vendor.knockoutWhite}"`)
+    expect(html).not.toContain("stroke=")
+  })
+
+  it("gives every copy its own ids, and every reference points inside its own copy", async () => {
+    const names = ["azure/functions", "azure/functions", "aws/bedrock-agentcore", "aws/bedrock-agentcore"]
+    const html = await painted(names.map((name, at) => icon(name, at * 140)))
+    const ids = idsIn(html)
+    expect(ids.length).toBeGreaterThanOrEqual(4)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const svg of svgs(html)) {
+      const own = new Set(idsIn(svg))
+      expect(refsIn(svg).filter((ref) => !own.has(ref))).toEqual([])
+    }
+  })
+
+  it("paints a coloured icon in that one colour, keeping its white knockouts and its masks", async () => {
+    const tile = await painted([icon("aws/lambda", 0, "accent1")])
+    expect(tile).toContain(`fill="${navy}"`)
+    expect(tile).toContain(`fill="${vendor.knockoutWhite}"`)
+    expect(tile).not.toContain(vendor.lambdaOrange)
+    const masked = await painted([icon("gcp/pubsub", 0, "accent1")])
+    expect(masked).not.toContain(vendor.pubsubBlue)
+    expect(masked).toMatch(new RegExp(`<mask [^>]*fill="${vendor.maskBlack}"`))
+    const labelled = await painted([icon("azure/sql-database", 0, "accent1")])
+    expect(labelled).toContain(`stop-color="${vendor.sqlLabelGrey}"`)
+    expect(labelled).not.toContain(vendor.sqlBlue)
+    const gradient = await painted([icon("azure/functions", 0, "accent1")])
+    expect(gradient).toContain(`stop-color="${navy}"`)
+    expect(gradient).not.toContain(vendor.boltYellow)
+  })
+
+  it("paints a name no pack or Lucide holds, or a pack AirDesign lacks, as missing", async () => {
+    for (const name of ["aws/nope", "bogus/icon", "lucide/no-such-icon-anywhere"]) {
+      const html = await painted([icon(name, 0)])
+      expect(html).toContain("data-icon-missing")
+      expect(html).not.toContain("<svg")
+    }
+  })
+})

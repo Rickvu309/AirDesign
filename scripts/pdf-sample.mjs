@@ -11,3 +11,5 @@ export const logoBoxes = exported("logos", "json")
 export const tintStyles = ["consulting", "midnight"]
 export const tintPdf = (style) => exported(`tint-${style}`, "pdf")
 export const tintSlide = (style) => exported(`tint-${style}`, "json")
+export const iconPdf = (style) => exported(`tech-icons-${style}`, "pdf")
+export const iconPages = exported("tech-icons", "json")

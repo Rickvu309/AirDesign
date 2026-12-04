@@ -8,11 +8,12 @@
     "lib": ["dom", "es2023"],
     "types": [],
     "jsx": "react-jsx",
+    "resolveJsonModule": true,
     "rootDir": "src",
     "outDir": "dist",
     "tsBuildInfoFile": "./dist/tsconfig.tsbuildinfo"
   },
-  "include": ["src"],
+  "include": ["src", "src/icon-packs/*.json"],
   "references": [
     { "path": "../doom" },
     {

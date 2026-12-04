@@ -6,6 +6,7 @@ export const picturePanelCopy = {
 } as const
 
 export const pictureWords = {
+  original: "Original",
   fill: "Fill",
   fit: "Fit",
   crop: "Crop",

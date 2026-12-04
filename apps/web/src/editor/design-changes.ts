@@ -170,7 +170,10 @@ function strokeChange(context: ChangeContext, control: PanelControl, value: unkn
       return setEach(context, "strokes", (id) => strokePaintWrite(propOf(context.view.nodes.get(id), "strokes"), color))
     }
     case "image.color": {
-      const color = doom.readColor(value)
+      const picked = typeof value === "object" && value !== null && "color" in value ? value.color : value
+      if (typeof value === "object" && value !== null && "original" in value)
+        return setEach(context, "strokes", () => null)
+      const color = doom.readColor(picked)
       return color === undefined
         ? []
         : setEach(context, "strokes", (id) => strokePaintWrite(propOf(context.view.nodes.get(id), "strokes"), color))

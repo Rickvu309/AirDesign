@@ -85,6 +85,11 @@ const built = grow([
       stroke: { weight: 10, align: "center", dash: "solid" },
     },
   },
+  {
+    type: "shape",
+    name: "lambda",
+    props: { box: spot(200, 0, 120, 120), geometry: { kind: "icon", name: "aws/lambda" } },
+  },
 ])
 const { ids, view, geometry } = built
 const id = (name: string) => ids[name]!
@@ -333,6 +338,21 @@ describe("picture, icon, frame and line", () => {
     expect(find(model, "image", "color").value).toEqual({ var: "text" })
     const coloured = write(["star"], find(model, "image", "color"), { var: "accent1" })
     expect(prop(coloured, "star", "strokes")).toEqual([{ kind: "solid", color: { var: "accent1" } }])
+  })
+
+  it("shows a pack icon as Original or one colour, and writes each choice as one change", () => {
+    const original = find(modelOf("lambda"), "image", "color")
+    expect(original.value).toEqual({ original: true })
+    expect(original.desc).toMatchObject({
+      kind: "union",
+      cases: { original: { kind: "mark" }, color: { kind: "color" } },
+    })
+    const coloured = write(["lambda"], original, { color: { var: "accent5" } })
+    expect(prop(coloured, "lambda", "strokes")).toEqual([{ kind: "solid", color: { var: "accent5" } }])
+    const shown = find(modelOf("lambda", coloured), "image", "color")
+    expect(shown.value).toEqual({ color: { var: "accent5" } })
+    const back = write(["lambda"], shown, { original: true }, coloured)
+    expect(prop(back, "lambda", "strokes") ?? []).toEqual([])
   })
 
   it("shows a frame's fill, and a line's border without a none choice", () => {

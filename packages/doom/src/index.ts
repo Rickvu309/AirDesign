@@ -41,7 +41,7 @@ export {
 } from "./layout-problems.js"
 export { type PictureProblem, pictureProblems } from "./picture-problems.js"
 export { kindOf as layerKind } from "./layer-kind.js"
-export { uniformAlign, uniformColor } from "./intent-look.js"
+export { lineIcon, uniformAlign, uniformColor } from "./intent-look.js"
 export { applyEdit, countsOf, hasDeck, landEdit } from "./apply-edit.js"
 export { foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson } from "./fold-json.js"
 export { type End, type Geometry, lineArrowheads } from "./geometry.js"
