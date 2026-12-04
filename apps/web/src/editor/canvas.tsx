@@ -34,7 +34,7 @@ import { propOf } from "@airdesign/doom"
 import { useCanvasKeys } from "./use-canvas-keys"
 import { unpanned, useCanvasPan } from "./use-canvas-pan"
 import { useCanvasPointer, type DrawRequest, type Tool } from "./use-canvas-pointer"
-import { idleRun, type ActionRun } from "./actions-popover"
+import { idleRun, type ActionRun, type StoredLogo } from "./actions-popover"
 import { drawIntent, iconIntent, iconSwapIntents, insertionTarget } from "./create-intents"
 import { intentWrites } from "./editor-intents"
 import type { RightPanel } from "./editor-toolbar"
@@ -298,8 +298,17 @@ export function DoomCanvas(props: CanvasProps) {
       const made = intentWrites(view, [iconIntent(view, parent, name, inside, anchor)], { mint: () => id })
       if (made !== null && client.push(made.writes).ok) onSelection({ ids: [id], inside: null })
     },
-    picture(file: File) {
-      pictures.add(file)
+    picture(file: File, name?: string) {
+      pictures.add(file, name)
+    },
+    stored(): readonly StoredLogo[] {
+      return doom
+        .deckPictures(view)
+        .filter((picture) => picture.name !== "")
+        .map(({ asset, name }) => ({ asset, name, url: pictures.assetUrl(asset) }))
+    },
+    reuse(asset: string, name: string) {
+      pictures.reuse(asset, name)
     },
   }
 
@@ -314,7 +323,9 @@ export function DoomCanvas(props: CanvasProps) {
   const run = useMemo(
     () => ({
       icon: (name: string) => latestInserts.current.icon(name),
-      picture: (file: File) => latestInserts.current.picture(file),
+      picture: (file: File, name?: string) => latestInserts.current.picture(file, name),
+      stored: () => latestInserts.current.stored(),
+      reuse: (asset: string, name: string) => latestInserts.current.reuse(asset, name),
       exportPdf: () => latestExport.current(),
     }),
     [],

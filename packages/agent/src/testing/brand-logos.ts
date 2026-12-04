@@ -1,6 +1,7 @@
 import { brandImage, brandQuery } from "@airdesign/catalog"
 
 import type { NamedImage, NamedImages } from "../named-image.js"
+import { colors } from "./brand-colors-art.js"
 
 const sizes = {
   "stripe.com": [512, 213, true],
@@ -18,6 +19,7 @@ const sizes = {
   "spotify.com": [256, 256, true],
   "figma.com": [256, 384, true],
   "acme.example": [800, 400, false],
+  "caterpillar.com": [512, 300, true],
 } as const satisfies Record<string, readonly [number, number, boolean]>
 
 export const brands = Object.keys(sizes) as readonly (keyof typeof sizes)[]
@@ -30,7 +32,16 @@ function found(name: string): NamedImage {
   const brand = brands.find((each) => query !== undefined && brandQuery(each)?.word === query.word)
   if (brand === undefined) return /^[0-9a-f]{64}$/.test(name) ? stored(name) : { ok: false, refusal: "none" }
   const [width, height, alpha] = sizes[brand]
-  return { ok: true, asset: brandAsset(brand), width, height, alpha }
+  const color = colors[brand]
+  const word = brand.split(".")[0]!
+  return {
+    ok: true,
+    asset: brandAsset(brand),
+    width,
+    height,
+    alpha,
+    brand: { name: word[0]!.toUpperCase() + word.slice(1), ...(color === undefined ? {} : { color }) },
+  }
 }
 
 function stored(asset: string): NamedImage {

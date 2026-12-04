@@ -40,7 +40,7 @@ export function pictureProblems(
       found.push({ code: "missing-image", node: id })
     const scales = images.flatMap((paint) => {
       const natural = pictures.get(paint.asset)
-      return natural === undefined ? [] : [scaleOf(paint, natural, node.box)]
+      return natural === undefined || natural.vector === true ? [] : [scaleOf(paint, natural, node.box)]
     })
     const scale = Math.max(0, ...scales)
     if (id !== undefined && imageScale !== undefined && scale > imageScale)

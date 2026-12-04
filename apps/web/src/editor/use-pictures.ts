@@ -1,11 +1,12 @@
 import * as doom from "@airdesign/doom"
-import { flushMedia, keepMedia } from "@airdesign/live"
+import { variablesOf } from "@airdesign/taste"
+import { flushMedia, keepMedia, readMedia } from "@airdesign/live"
 import { useCallback, useEffect, useRef, useState, type DragEvent, type RefObject } from "react"
-import { readPicture } from "@/editing/picture-file"
+import { readPicture, type PictureFile } from "@/editing/picture-file"
 import type { ThinNotice } from "./thin-notice"
 import { intentWrites } from "./editor-intents"
 import { pastedPicture } from "./pasted-picture"
-import { pictureBox } from "./picture-box"
+import { logoNatural, pictureBox } from "./picture-box"
 import type { Point } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
 
@@ -17,7 +18,8 @@ export type Pictures = {
   readonly assetUrl: (asset: string) => string | undefined
   readonly drop: (event: DragEvent) => void
   readonly over: (event: DragEvent) => void
-  readonly add: (file: Blob) => void
+  readonly add: (file: Blob, name?: string) => void
+  readonly reuse: (asset: string, name: string) => void
   readonly notice: ThinNotice | null
 }
 
@@ -44,8 +46,48 @@ export function useDoomPictures(args: {
     return () => window.clearTimeout(clear)
   }, [notice])
 
+  const insert = useCallback((picture: PictureFile, asset: string, at: Point | null, name: string | undefined) => {
+    const now = latest.current
+    const minted: doom.NodeId[] = []
+    const view = now.client.view()
+    const { theme, size } = doom.deckOf(view)
+    const variables = variablesOf(theme, size)
+    const logoRoom = {
+      w: Number(variables["sizing.logoCover.logo.w"]),
+      h: Number(variables["sizing.logoCover.logo.h"]),
+    }
+    const vectorLogo = name !== undefined && picture.type === "image/svg+xml"
+    const box = pictureBox(vectorLogo ? logoNatural(picture, logoRoom) : picture, size, at)
+    const { width, height, alpha } = picture
+    const made = intentWrites(
+      view,
+      [
+        {
+          op: "insert",
+          kind: "picture",
+          parent: now.slide,
+          fill: { image: asset },
+          box,
+          ...(name === undefined ? {} : { name }),
+        },
+      ],
+      {
+        mint: () => {
+          const id = now.client.mint()
+          minted.push(id)
+          return id
+        },
+        pictures: new Map([[asset, { width, height, alpha }]]),
+      },
+    )
+    const [placed] = minted
+    if (made === null || placed === undefined || !now.client.push(made.writes).ok) return false
+    now.onPlaced(placed)
+    return true
+  }, [])
+
   const place = useCallback(
-    async (file: Blob, at: Point | null) => {
+    async (file: Blob, at: Point | null, name?: string) => {
       const picture = await readPicture(file)
       if (typeof picture === "string") {
         setNotice(`picture-${picture}`)
@@ -54,29 +96,22 @@ export function useDoomPictures(args: {
       setNotice(null)
       const asset = await keepMedia(latest.current.deck, picture.bytes)
       keepUrl(asset, picture.bytes)
-      const now = latest.current
-      const minted: doom.NodeId[] = []
-      const view = now.client.view()
-      const box = pictureBox(picture, doom.deckOf(view).size, at)
-      const { width, height, alpha } = picture
-      const made = intentWrites(
-        view,
-        [{ op: "insert", kind: "picture", parent: now.slide, fill: { image: asset }, box }],
-        {
-          mint: () => {
-            const id = now.client.mint()
-            minted.push(id)
-            return id
-          },
-          pictures: new Map([[asset, { width, height, alpha }]]),
-        },
-      )
-      const [placed] = minted
-      if (made === null || placed === undefined || !now.client.push(made.writes).ok) return
-      now.onPlaced(placed)
-      void flushMedia(now.deck)
+      if (insert(picture, asset, at, name)) void flushMedia(latest.current.deck)
     },
-    [keepUrl],
+    [keepUrl, insert],
+  )
+
+  const reuse = useCallback(
+    async (asset: string, name: string) => {
+      const bytes = (await readMedia(latest.current.deck, [asset])).get(asset)
+      const picture = bytes === undefined ? "unread" : await readPicture(new Blob([new Uint8Array(bytes)]))
+      if (typeof picture === "string") {
+        setNotice(`picture-${picture}`)
+        return
+      }
+      insert(picture, asset, null, name)
+    },
+    [insert],
   )
 
   useEffect(() => {
@@ -110,11 +145,11 @@ export function useDoomPictures(args: {
   )
 
   const add = useCallback(
-    (file: Blob) => {
-      void place(file, null)
+    (file: Blob, name?: string) => {
+      void place(file, null, name)
     },
     [place],
   )
 
-  return { assetUrl, drop, over, add, notice }
+  return { assetUrl, drop, over, add, reuse: (asset, name) => void reuse(asset, name), notice }
 }

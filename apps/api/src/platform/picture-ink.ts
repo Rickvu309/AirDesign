@@ -1,4 +1,4 @@
-import { type AcceptedMedia, acceptedMedia, inkBox, inkDrawSize, svgToInk } from "@airdesign/doom"
+import { type AcceptedMedia, type Hex, acceptedMedia, brandColor, inkBox, inkDrawSize, svgToInk } from "@airdesign/doom"
 import type { Sharp } from "sharp"
 
 const decoder = async () => (await import("sharp")).default
@@ -36,4 +36,16 @@ async function cutRaster(taken: AcceptedMedia): Promise<AcceptedMedia> {
 export async function cutToInk(taken: AcceptedMedia): Promise<AcceptedMedia> {
   if (taken.type === "image/svg+xml") return cutVector(taken)
   return taken.alpha && taken.type !== "image/gif" ? cutRaster(taken) : taken
+}
+
+const colorSide = 160
+
+export async function inkColor(bytes: Uint8Array): Promise<Hex | undefined> {
+  const sharp = await decoder()
+  const { data } = await sharp(bytes, { density: 144 })
+    .resize(colorSide, colorSide, { fit: "inside" })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  return brandColor(data, 4)
 }

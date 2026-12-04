@@ -1,0 +1,15 @@
+export const art = {
+  stripe: "#635bff",
+  caterpillar: "#ffcd11",
+  ikeaUpper: "#0058AB",
+  ikea: "#0058ab",
+  deere: "#ffde00",
+  tiffany: "#81d8d0",
+  slack: "#4a154b",
+  red: "#ff0000",
+  white: "#ffffff",
+  panel: "#f2f2f2",
+  night: "#0b1020",
+  nightPanel: "#1a2033",
+  charcoal: "#333333",
+} as const

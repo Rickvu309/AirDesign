@@ -1,7 +1,7 @@
-import { mediaAlpha } from "@airdesign/doom"
+import { type Hex, mediaAlpha } from "@airdesign/doom"
 import { flushMedia, keepMedia, readMedia } from "@airdesign/live"
 import { useEffect, useState } from "react"
-import { readPicture } from "@/editing/picture-file"
+import { pictureColor, readPicture } from "@/editing/picture-file"
 import { mediaUrl } from "@/editing/use-asset-urls"
 
 const sha = /^[0-9a-f]{64}$/
@@ -14,7 +14,7 @@ export async function storePicture(deck: string, file: Blob): Promise<string | n
   return asset
 }
 
-export type ShownPicture = { readonly url: string; readonly alpha: boolean }
+export type ShownPicture = { readonly url: string; readonly alpha: boolean; readonly color?: Hex }
 
 export function useShownPicture(deck: string, asset: string | undefined): ShownPicture | null {
   const [shown, setShown] = useState<(ShownPicture & { readonly asset: string }) | null>(null)
@@ -26,7 +26,14 @@ export function useShownPicture(deck: string, asset: string | undefined): ShownP
       const bytes = found.get(asset)
       if (!current || bytes === undefined) return
       made = mediaUrl(bytes)
-      if (made !== null) setShown({ asset, url: made, alpha: mediaAlpha(bytes) })
+      if (made === null) return
+      const url = made
+      const alpha = mediaAlpha(bytes)
+      setShown({ asset, url, alpha })
+      if (!alpha) return
+      void pictureColor(bytes).then((color) => {
+        if (current && color !== undefined) setShown({ asset, url, alpha, color })
+      })
     })
     return () => {
       current = false

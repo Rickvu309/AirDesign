@@ -1,5 +1,7 @@
 import {
   acceptedMedia,
+  brandColor,
+  type Hex,
   inkBox,
   inkDrawSize,
   svgToInk,
@@ -84,4 +86,27 @@ async function cutToInk(taken: AcceptedMedia): Promise<PictureFile | PictureRefu
 export async function readPicture(file: Blob): Promise<PictureFile | PictureRefusal> {
   const taken = acceptedMedia(new Uint8Array(await file.arrayBuffer()))
   return typeof taken === "string" ? taken : cutToInk(taken)
+}
+
+const colorSide = 160
+
+export async function pictureColor(bytes: Uint8Array): Promise<Hex | undefined> {
+  const taken = acceptedMedia(bytes)
+  if (typeof taken === "string") return undefined
+  const source =
+    taken.type === "image/svg+xml"
+      ? await vector(taken).catch(() => null)
+      : await createImageBitmap(new Blob([new Uint8Array(taken.bytes)], { type: taken.type })).catch(() => null)
+  if (source === null) return undefined
+  try {
+    const scale = Math.min(1, colorSide / Math.max(taken.width, taken.height))
+    const width = Math.max(1, Math.round(taken.width * scale))
+    const height = Math.max(1, Math.round(taken.height * scale))
+    const context = new OffscreenCanvas(width, height).getContext("2d")
+    context?.drawImage(source, 0, 0, width, height)
+    const pixels = context?.getImageData(0, 0, width, height).data
+    return pixels === undefined ? undefined : brandColor(pixels, 4)
+  } finally {
+    if (source instanceof ImageBitmap) source.close()
+  }
 }

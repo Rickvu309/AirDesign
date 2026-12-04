@@ -1,15 +1,20 @@
 import { createHash } from "node:crypto"
 
 import type { BrandQuery, LogoCandidate, LogoMiss, LogoSource } from "@airdesign/catalog"
+import type { Hex } from "@airdesign/doom"
 
-import { logoDevLogo, type LogoDev } from "../platform/logo-dev.js"
+import { logoDevLogo, type LogoDev, type LogoDevLogo } from "../platform/logo-dev.js"
 import { bundledBrands, bundledSet, type LogoSet } from "../platform/logo-set.js"
 import type { PinnedNet } from "../platform/pinned-net.js"
 import type { Sql } from "../platform/pool.js"
 import { nodeNet } from "../platform/image-fetch.js"
-import { pageNet, siteIcons, type FoundIcon, type SiteIcons } from "../platform/site-icons.js"
+import { pageNet, siteIcons, type FoundIcon } from "../platform/site-icons.js"
 
-export type Logo = Omit<LogoCandidate, "data"> & { readonly bytes: Uint8Array; readonly alpha: boolean }
+export type Logo = Omit<LogoCandidate, "data"> & {
+  readonly bytes: Uint8Array
+  readonly alpha: boolean
+  readonly color?: Hex
+}
 
 export type LogosAnswer =
   | { readonly ok: true; readonly logos: readonly Logo[] }
@@ -53,7 +58,13 @@ function bundled(set: LogoSet, query: BrandQuery): Logo[] {
     .slice(0, shown)
 }
 
-type Found = { readonly id: string; readonly name: string; readonly from: LogoSource; readonly licence: string }
+type Found = {
+  readonly id: string
+  readonly name: string
+  readonly from: LogoSource
+  readonly licence: string
+  readonly color?: Hex
+}
 type Kept = { readonly found: readonly Found[]; readonly miss?: LogoMiss }
 type FileRow = { type: string; bytes: Buffer; width: number; height: number; alpha: boolean }
 
@@ -103,7 +114,7 @@ async function keep(db: Sql, key: string, now: number, kept: Kept, icon?: FoundI
 }
 
 async function upstream(query: BrandQuery & { readonly domain: string }, finder: LogoFinder, deadline: number) {
-  const steps: { readonly from: LogoSource; readonly licence: string; readonly run: () => Promise<SiteIcons> }[] = []
+  const steps: { readonly from: LogoSource; readonly licence: string; readonly run: () => Promise<LogoDevLogo> }[] = []
   if (finder.page !== undefined && finder.image !== undefined) {
     const net = { page: finder.page, image: finder.image }
     steps.push({ from: "site", licence: "the brand's own site", run: () => siteIcons(query.domain, net, deadline) })
@@ -113,12 +124,18 @@ async function upstream(query: BrandQuery & { readonly domain: string }, finder:
     steps.push({ from: "logo.dev", licence: "Logo.dev API", run: () => logoDevLogo(query.domain, logoDev, deadline) })
   let miss: LogoMiss = "none"
   for (const step of steps) {
-    const late = new Promise<SiteIcons>((done) => {
+    const late = new Promise<LogoDevLogo>((done) => {
       const timer = setTimeout(() => done({ ok: false, miss: "none" }), Math.max(0, deadline - Date.now()))
       timer.unref()
     })
-    const answer = await Promise.race([step.run().catch((): SiteIcons => ({ ok: false, miss: "none" })), late])
-    if (answer.ok) return { from: step.from, licence: step.licence, icon: answer.icon }
+    const answer = await Promise.race([step.run().catch((): LogoDevLogo => ({ ok: false, miss: "none" })), late])
+    if (answer.ok)
+      return {
+        from: step.from,
+        licence: step.licence,
+        icon: answer.icon,
+        ...(answer.color === undefined ? {} : { color: answer.color }),
+      }
     if (answer.miss === "small") miss = "small"
   }
   return miss
@@ -141,14 +158,20 @@ export async function findLogos(db: Sql, query: BrandQuery, finder: LogoFinder =
     return { ok: false, miss: got }
   }
   const id = sha(got.icon.bytes)
-  const each: Found = { id, name: query.domain, from: got.from, licence: got.licence }
+  const each: Found = {
+    id,
+    name: query.domain,
+    from: got.from,
+    licence: got.licence,
+    ...("color" in got ? { color: got.color } : {}),
+  }
   await keep(db, query.key, now, { found: [each] }, { ...got.icon, id })
   const { bytes, type, width, height, alpha } = got.icon
   return { ok: true, logos: [{ ...each, kind: "icon", bytes, type, width, height, alpha }] }
 }
 
 export const logoAnswer = (logo: Logo): LogoCandidate => {
-  const { bytes, alpha: _alpha, ...rest } = logo
+  const { bytes, alpha: _alpha, color: _color, ...rest } = logo
   return { ...rest, data: Buffer.from(bytes).toString("base64") }
 }
 

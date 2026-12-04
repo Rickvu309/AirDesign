@@ -117,7 +117,7 @@ export {
 export { type StaleBinding, staleBindings } from "./bound.js"
 export { type Grown, type TreeNode, TreeRefused, type TreeSlide, doomFromTree } from "./doom-tree.js"
 export { deckName, deckOf } from "./deck-of.js"
-export { imageAssets, liveClone, slideClone } from "./live-clone.js"
+export { deckPictures, imageAssets, liveClone, slideClone } from "./live-clone.js"
 export {
   childrenOf,
   descendantsOf,
@@ -154,6 +154,7 @@ export {
   mediaTypes,
 } from "./media-bytes.js"
 export { inkBox, inkDrawSize } from "./ink-box.js"
+export { accentContrast, accentRatios, brandColor, readableAccent } from "./brand-color.js"
 export { svgToInk } from "./svg-clean.js"
 export { type FontFace, type FontWidths, fontFace } from "./line-breaks.js"
 export { familyOf, paintedFace, storedFace } from "./painted-face.js"

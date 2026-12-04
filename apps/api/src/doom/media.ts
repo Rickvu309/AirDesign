@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import type { DeckId, WireRefusal } from "@airdesign/catalog"
-import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize } from "@airdesign/doom"
+import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -101,7 +101,7 @@ export async function storedMedia(
   return stored === undefined ? undefined : (cleanedMedia(stored)?.bytes ?? undefined)
 }
 
-type StoredSize = PixelSize & { readonly alpha: boolean }
+type StoredSize = PixelSize & { readonly alpha: boolean; readonly vector: boolean }
 
 const pixelSizes = new Map<string, StoredSize | null>()
 const pixelSizesKept = 10_000
@@ -119,7 +119,8 @@ export async function storedPixelSize(
   const bytes = await store.read(row.key)
   if (bytes === undefined) return undefined
   const found = mediaSize(bytes)
-  const size = found === null ? null : { ...found, alpha: mediaAlpha(bytes) }
+  const size =
+    found === null ? null : { ...found, alpha: mediaAlpha(bytes), vector: mediaTypeOf(bytes) === "image/svg+xml" }
   pixelSizes.set(sha256, size)
   if (pixelSizes.size > pixelSizesKept) pixelSizes.delete(pixelSizes.keys().next().value!)
   return size

@@ -12,16 +12,22 @@ import { iconResults, packTabs, useIconSearch, type PackTab } from "./icon-resul
 import { useLogoSearch, type FoundLogo, type LogoSearch } from "./logo-search"
 import { pickPicture } from "./picture-picker"
 
+export type StoredLogo = { readonly asset: string; readonly name: string; readonly url: string | undefined }
+
 export type ActionRun = {
   readonly icon: (name: string) => void
-  readonly picture: (file: File) => void
+  readonly picture: (file: File, name?: string) => void
   readonly exportPdf: () => void
+  readonly stored: () => readonly StoredLogo[]
+  readonly reuse: (asset: string, name: string) => void
 }
 
 export const idleRun: ActionRun = {
   icon: () => undefined,
   picture: () => undefined,
   exportPdf: () => undefined,
+  stored: () => [],
+  reuse: () => undefined,
 }
 
 type Action = {
@@ -92,6 +98,28 @@ const logoLine: Partial<Record<LogoSearch["state"], string>> = {
 
 const foundLogos = (search: LogoSearch): readonly FoundLogo[] => (search.state === "found" ? search.logos : [])
 
+const shownStored = 4
+
+function storedLogos(run: ActionRun, words: string): readonly StoredLogo[] {
+  const wanted = words.toLowerCase()
+  if (wanted.length < 2) return []
+  return run
+    .stored()
+    .filter((logo) => {
+      const name = logo.name.toLowerCase()
+      return name !== "" && (name.includes(wanted) || wanted.includes(name))
+    })
+    .slice(0, shownStored)
+}
+
+type LogoRow = {
+  readonly key: string
+  readonly from: string
+  readonly name: string
+  readonly url: string | undefined
+  readonly kind: string
+}
+
 export function ActionsPanel(props: {
   readonly run: ActionRun
   readonly finish: () => void
@@ -113,16 +141,42 @@ export function ActionsPanel(props: {
         .filter((each) => each.actions.length > 0)
   const feedback = !all && feedbackCopy.title.toLowerCase().includes(words.toLowerCase())
   const logoSearch = useLogoSearch(all ? "" : words)
-  const logos = foundLogos(logoSearch)
+  const stored = all ? [] : storedLogos(props.run, words)
+  const found = foundLogos(logoSearch)
+  const logos: readonly LogoRow[] = [
+    ...stored.map((logo) => ({
+      key: `stored-${logo.asset}`,
+      from: "stored",
+      name: logo.name,
+      url: logo.url,
+      kind: editorCopy.inDeck,
+    })),
+    ...found.map((logo) => ({
+      key: `logo-${logo.id}`,
+      from: logo.from,
+      name: logo.name,
+      url: logo.url,
+      kind: editorCopy.logoKinds[logo.kind],
+    })),
+  ]
   const actionRows = sections.flatMap((each) => each.actions)
   const rows = [
     ...actionRows,
-    ...logos.map((logo): Action => ({
+    ...stored.map((logo): Action => ({
+      key: `stored-${logo.asset}`,
+      label: logo.name,
+      glyph: Image,
+      run(run, finish) {
+        run.reuse(logo.asset, logo.name)
+        finish()
+      },
+    })),
+    ...found.map((logo): Action => ({
       key: `logo-${logo.id}`,
       label: logo.name,
       glyph: Image,
       run(run, finish) {
-        run.picture(logo.file)
+        run.picture(logo.file, logo.name)
         finish()
       },
     })),
@@ -243,16 +297,18 @@ export function ActionsPanel(props: {
             </p>
             {logos.map((logo, index) => (
               <div
-                key={logo.id}
+                key={logo.key}
                 data-logo-option={logo.from}
                 className={cn(rowClass, "h-10")}
                 {...option(actionRows.length + index)}
               >
                 <span className="flex h-6 w-12 shrink-0 items-center justify-center">
-                  <img src={logo.url} alt="" className="max-h-6 max-w-12 object-contain" draggable={false} />
+                  {logo.url === undefined ? null : (
+                    <img src={logo.url} alt="" className="max-h-6 max-w-12 object-contain" draggable={false} />
+                  )}
                 </span>
                 <span className="min-w-0 flex-1 truncate">{logo.name}</span>
-                <span className="shrink-0 text-quiet">{editorCopy.logoKinds[logo.kind]}</span>
+                <span className="shrink-0 text-quiet">{logo.kind}</span>
               </div>
             ))}
             {line === undefined ? null : (

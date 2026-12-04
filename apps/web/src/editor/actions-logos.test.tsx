@@ -38,7 +38,16 @@ async function panelFor(words: string) {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)
-  const run = { icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() }
+  const run = {
+    icon: vi.fn(),
+    picture: vi.fn(),
+    exportPdf: vi.fn(),
+    stored: () => [
+      { asset: "c".repeat(64), name: "Stripe", url: "blob:held" },
+      { asset: "d".repeat(64), name: "Acme photo", url: "blob:photo" },
+    ],
+    reuse: vi.fn(),
+  }
   const finish = vi.fn()
   await act(async () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
   const input = host.querySelector("input")!
@@ -62,12 +71,17 @@ it("lists found logos and places the clicked one through the picture path", asyn
   try {
     const rows = [...panel.host.querySelectorAll<HTMLElement>("[data-logo-option]")]
     expect(rows.map((row) => row.textContent)).toEqual([
+      `Stripe${editorCopy.inDeck}`,
       `Stripe${editorCopy.logoKinds.logo}`,
       `Stripe${editorCopy.logoKinds.mark}`,
     ])
-    await act(async () => rows[0]!.dispatchEvent(new window.MouseEvent("click", { bubbles: true })))
-    expect(panel.run.picture).toHaveBeenCalledWith(file)
+    await act(async () => rows[1]!.dispatchEvent(new window.MouseEvent("click", { bubbles: true })))
+    expect(panel.run.picture).toHaveBeenCalledWith(file, "Stripe")
     expect(panel.finish).toHaveBeenCalledTimes(1)
+    await act(async () => rows[0]!.dispatchEvent(new window.MouseEvent("click", { bubbles: true })))
+    expect(panel.run.reuse).toHaveBeenCalledWith("c".repeat(64), "Stripe")
+    expect(panel.run.picture).toHaveBeenCalledTimes(1)
+    expect(panel.finish).toHaveBeenCalledTimes(2)
   } finally {
     await act(async () => panel.root.unmount())
   }

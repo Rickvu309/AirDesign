@@ -14,6 +14,7 @@ import { DesignHead, ElementDesign } from "@/editor/design-sections"
 import { ElementTitleActions } from "@/editor/element-title-actions"
 import { SlideBackground } from "@/editor/slide-background"
 import { PicturePreview } from "@/editor/picture-preview"
+import { BrandColor } from "@/editor/brand-color"
 import { pickPicture } from "@/editor/picture-picker"
 import { RemoveAutoLayoutButton } from "@/editor/remove-auto-layout"
 import { changeWrites, linkOf, type ChangeContext } from "./design-changes"
@@ -154,6 +155,15 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
       </div>
     )
   }
+  const brandHex = ids.length === 1 ? shownPicture?.color : undefined
+  const readable = brandHex === undefined ? undefined : doom.readableAccent(brandHex, theme)
+  const brand = readable === theme.colors.accent1.toLowerCase() ? undefined : readable
+  const applyAccent = (accent: doom.Hex) => {
+    const compiled = intentWrites(client.view(), [{ op: "variables", colors: { accent1: accent } }], {
+      mint: client.mint,
+    })
+    if (compiled !== null) client.push(compiled.writes)
+  }
   const words = ids.length === 1 && props.words?.node === only ? props.words : null
   const pictureAlpha = ids.length === 1 ? shownPicture?.alpha : undefined
   const models = ids.map((id) => nodeModel({ view, id, theme, slides, words, pictureAlpha }))
@@ -174,7 +184,14 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
           ? undefined
           : (name) => client.push([{ node: only, prop: "name", value: name }])
       }
-      picture={shownPicture === null ? null : <PicturePreview src={shownPicture.url} />}
+      picture={
+        shownPicture === null ? null : (
+          <>
+            <PicturePreview src={shownPicture.url} />
+            {brand === undefined ? null : <BrandColor color={brand} onApply={() => applyAccent(brand)} />}
+          </>
+        )
+      }
       titleActions={
         <ElementTitleActions onMatch={undefined} model={model} onReplace={(_node, file) => replaceImage(ids, file)} />
       }

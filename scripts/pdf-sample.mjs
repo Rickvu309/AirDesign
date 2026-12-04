@@ -16,6 +16,8 @@ export const tintSlide = (style) => exported(`tint-${style}`, "json")
 export const logoLayouts = { wall: "consulting", strip: "midnight" }
 export const logoLayoutPdf = (layout) => exported(`logo-${layout}`, "pdf")
 export const logoLayoutSlide = (layout) => exported(`logo-${layout}`, "json")
+export const brandCoverPdf = exported("brand-cover", "pdf")
+export const brandCoverSlide = exported("brand-cover", "json")
 export const iconPdf = (style) => exported(`tech-icons-${style}`, "pdf")
 export const iconPages = exported("tech-icons", "json")
 export const connectorLabelPdf = exported("connector-labels", "pdf")
