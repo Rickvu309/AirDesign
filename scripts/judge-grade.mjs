@@ -8,8 +8,9 @@ import { assertJudgeVendor } from "./judge-models.mjs"
 import { pngHash, readJson, replaceJson, writeJson } from "./judge-record.mjs"
 
 const grades = ["Weak", "Close", "Ready"]
-const vendors = ["anthropic", "openai", "xai", "google"]
-const fallbackFor = { google: "xai" }
+const judges = ["anthropic", "openai", "xai"]
+const fallbacks = { google: "gemini-4-neon-xhigh", tencent: "hy4-flash-free" }
+const vendors = [...judges, ...Object.keys(fallbacks)]
 const sides = ["left", "right"]
 const maxImages = 30
 const plantCount = 4
@@ -50,12 +51,16 @@ export function blindBatches(subjects, { seed = newSeed(), anchors = 0 } = {}) {
 export function majorityGrade(votes) {
   return (
     grades.find((grade) => votes.filter((vote) => vote === grade).length >= 2) ??
-    (votes.length === 3 && new Set(votes).size === 3 ? "Close" : undefined)
+    (votes.length >= 2 ? "Close" : undefined)
   )
 }
 
-export const countedJudges = (passed) =>
-  [...passed].filter(([vendor]) => !passed.has(fallbackFor[vendor])).map(([, answers]) => answers)
+export function countedJudges(passed) {
+  const counted = judges.filter((vendor) => passed.has(vendor))
+  const fallback = Object.keys(fallbacks).find((vendor) => passed.has(vendor))
+  if (!passed.has("xai") && fallback !== undefined) counted.push(fallback)
+  return counted.map((vendor) => passed.get(vendor))
+}
 
 export const plantedPass = (wrong, total) => total > 0 && wrong * 10 <= total
 
@@ -204,8 +209,10 @@ const verdictFile = (folder, batch, vendor) => path.join(folder, "grades", batch
 
 export function recordGrades(folder, answersFile, { vendor, model, templatedEvidence }) {
   assertJudgeVendor({ vendor, model }, { recording: true })
-  if (!vendors.includes(vendor) || (vendor === "google" && model !== "gemini-4-neon-xhigh"))
-    throw new Error("Use Claude (anthropic), Codex (openai), Grok (xai) or Neon (google) in place of Grok.")
+  if (!vendors.includes(vendor) || (vendor in fallbacks && model !== fallbacks[vendor]))
+    throw new Error(
+      "Use Claude (anthropic), Codex (openai), Grok (xai), or in place of Grok Neon (google) or Hy4 (tencent).",
+    )
   const manifest = openBlind(folder)
   const source = realpathSync(answersFile)
   const batch = manifest.batches.find(({ name }) => path.dirname(source) === path.join(manifest.folder, name))
