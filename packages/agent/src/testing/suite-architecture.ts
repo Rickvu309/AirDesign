@@ -78,8 +78,10 @@ const kitScript = (slide: string, title: string, body: string) => `
 const v = variables({})
 const s = "${slide}"
 const nodes = (id) => get({ target: id }).nodes.map((node) => node.id)
+const outer = []
 const zone = (parent, name, icon, box, look = {}) => {
   const [made] = copy({ from: "kit/cloud-zone", parent, ...(box === undefined ? {} : { box }) })
+  if (parent === s) outer.push(made)
   const [, , mark, label, contents] = nodes(made)
   update({ target: mark, icon, ...look })
   update({ target: label, text: name })
@@ -97,7 +99,13 @@ const card = (parent, title, spec, icon, look = {}) => {
 const link = (from, to, text, stroke) =>
   insert({ parent: s, kind: "line", from: { layer: from, side: "right" }, to: { layer: to, side: "left" }, arrow: true, text, ...(stroke === undefined ? {} : { stroke }) })
 insert({ parent: s, kind: "text", textStyle: "title", text: ${JSON.stringify(title)}, box: { x: v["layout.margin.side"], y: v["layout.region.title.y"], w: v["layout.region.body.w"], h: 120 } })
-${body}`
+${body}
+const boxes = outer.map((id) => get({ target: id }).box)
+const left = Math.min(...boxes.map((box) => box.x))
+const top = Math.min(...boxes.map((box) => box.y))
+const w = Math.max(...boxes.map((box) => box.x + box.w)) - left
+const h = Math.max(...boxes.map((box) => box.y + box.h)) - top
+move({ targets: outer, box: { x: v["layout.margin.side"] + (v["layout.region.body.w"] - w) / 2, y: v["layout.region.body.y"] + (v["layout.region.body.h"] - h) / 2 } })`
 
 export type Scenario = {
   readonly id: string

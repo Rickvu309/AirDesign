@@ -110,6 +110,47 @@ function zonesOf(zones: readonly Zone[], layers: readonly string[], parts: reado
 
 const hugging = { w: "hug", h: "hug" } as const
 
+function spread(
+  { within }: Zoned,
+  layers: readonly string[],
+  kit: Kit,
+): { readonly card: number; readonly gap: number } {
+  const card = kit.number("{sizing.serviceCard.w}")
+  const gap = kit.number("{space.1600}")
+  const inset = kit.number("{part.boundary.zone.inset}")
+  const heading = kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}")
+  const named = (name: string) => kit.labelSize(name, "label").w
+  const row = (widths: readonly number[], apart: number) =>
+    widths.reduce((sum, each) => sum + each, 0) + apart * (widths.length - 1)
+  const widthOf = (zone: string, scale: number): number =>
+    row(
+      [
+        ...layers.flatMap((layer) =>
+          zone === ""
+            ? within.has(layer)
+              ? []
+              : [Math.max(card * scale, named(layer))]
+            : layer === zone
+              ? [card * scale]
+              : [],
+        ),
+        ...[...within].flatMap(([name, outer]) =>
+          outer === zone ? [2 * inset + Math.max(heading + named(name), widthOf(name, scale))] : [],
+        ),
+      ],
+      gap * scale,
+    )
+  const room = kit.number("{layout.region.body.w}")
+  let [low, high] = [1, kit.number("{sizing.architecture.growth}")]
+  if (widthOf("", high) <= room) low = high
+  while ((high - low) * card > 1) {
+    const middle = (low + high) / 2
+    if (widthOf("", middle) <= room) low = middle
+    else high = middle
+  }
+  return { card: Math.floor(card * low), gap: Math.floor(gap * low) }
+}
+
 function zonedSystem(
   { within, ranks }: Zoned,
   zones: readonly Zone[],
@@ -117,6 +158,7 @@ function zonedSystem(
   cardsIn: (layer: string) => readonly Child[],
   keyFor: (name: string) => string,
   lines: readonly Child[],
+  apart: number,
   kit: Kit,
 ): Child {
   const iconOf = new Map(zones.map(({ name, icon }) => [name.trim(), icon.trim()]))
@@ -134,7 +176,7 @@ function zonedSystem(
       sizing: hugging,
       layout:
         mode === "row"
-          ? { mode, gap: "{space.1600}", padding: flat, align: "center-left" }
+          ? { mode, gap: apart, padding: flat, align: "center-left" }
           : { mode, gap: "{gap.group}", padding: { ...flat, t: lower }, align: "center-center" },
     },
     children,
@@ -183,7 +225,7 @@ function zonedSystem(
     name: "System",
     props: {
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{space.1600}", padding: flat, align: "center-center" },
+      layout: { mode: "row", gap: apart, padding: flat, align: "center-center" },
     },
     children: [...held(""), ...lines],
   }
@@ -266,13 +308,15 @@ export const architecture = defineBlock({
     const keys = new Map(named.map((name, at) => [name, keyed[at]!]))
     const keyFor = (name: string) => keys.get(name.trim())!
     const inset = kit.number("{part.node.inset.detail}")
+    const spaced = zoned === undefined ? undefined : spread(zoned, layers, kit)
+    const cardWidth = spaced?.card ?? kit.number("{sizing.serviceCard.w}")
     const tallest = Math.max(
       ...elements.map(
         ({ name, type, technology, does }) =>
           kit.labelSize(
             [`**${name.trim()}**`, `[${type}: ${technology}]`, does].join("\n"),
             "caption",
-            kit.number("{sizing.serviceCard.w}") - 2 * inset,
+            cardWidth - 2 * inset,
           ).h,
       ),
     )
@@ -302,7 +346,7 @@ export const architecture = defineBlock({
               ...(zoned === undefined
                 ? {}
                 : {
-                    box: { x: 0, y: 0, w: "{sizing.serviceCard.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+                    box: { x: 0, y: 0, w: cardWidth, h: 0, rotation: 0, flipH: false, flipV: false },
                   }),
             },
           ),
@@ -334,13 +378,29 @@ export const architecture = defineBlock({
       type: "frame",
       name: "Architecture",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug", minH: cardHeight },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+        ...(zoned === undefined
+          ? {
+              box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+              sizing: { w: "fixed", h: "hug", minH: cardHeight },
+              layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+            }
+          : {
+              box: {
+                x: 0,
+                y: 0,
+                w: "{layout.region.body.w}",
+                h: "{layout.region.body.h}",
+                rotation: 0,
+                flipH: false,
+                flipV: false,
+              },
+              sizing: { w: "fixed", h: "fixed" },
+              layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-center" },
+            }),
       },
       children: [
-        zoned !== undefined
-          ? zonedSystem(zoned, zones, layers, cardsIn, keyFor, lines, kit)
+        zoned !== undefined && spaced !== undefined
+          ? zonedSystem(zoned, zones, layers, cardsIn, keyFor, lines, spaced.gap, kit)
           : {
               type: "frame",
               name: "System",

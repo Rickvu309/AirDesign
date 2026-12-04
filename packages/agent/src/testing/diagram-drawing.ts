@@ -106,7 +106,40 @@ export function picture(fold: doom.Doom, frame: doom.NodeId) {
     expect(found, name).toBeDefined()
     return found!
   }
-  return { layers, lines, named, framed }
+  return { layers, lines, named, framed, size: { w: top.box.w, h: top.box.h }, ink: inkOf(fold, top.children) }
+}
+
+const inked = (fold: doom.Doom, id: string) => {
+  const stored = fold.nodes.get(id as doom.NodeId)!
+  return (
+    stored.type !== "frame" ||
+    (doom.propOf(stored, "fills") ?? []).length > 0 ||
+    (doom.propOf(stored, "strokes") ?? []).length > 0
+  )
+}
+
+function inkOf(fold: doom.Doom, roots: readonly doom.Resolved[]): Rect {
+  const boxes: Rect[] = []
+  const walk = (node: doom.Resolved, at: Point): void => {
+    if (inked(fold, node.id)) boxes.push({ x: at.x + node.box.x, y: at.y + node.box.y, w: node.box.w, h: node.box.h })
+    for (const kid of node.children) walk(kid, { x: at.x + node.box.x, y: at.y + node.box.y })
+  }
+  for (const root of roots) walk(root, { x: 0, y: 0 })
+  const left = Math.min(...boxes.map((box) => box.x))
+  const top = Math.min(...boxes.map((box) => box.y))
+  return {
+    x: left,
+    y: top,
+    w: Math.max(...boxes.map((box) => box.x + box.w)) - left,
+    h: Math.max(...boxes.map((box) => box.y + box.h)) - top,
+  }
+}
+
+export function inkBelow(fold: doom.Doom, slide: doom.NodeId, from: number): Rect {
+  return inkOf(
+    fold,
+    doom.resolveSlide(fold, slide, estimate).filter((each) => each.box.y >= from),
+  )
 }
 
 const flat = (all: readonly doom.Resolved[]): readonly doom.Resolved[] =>
