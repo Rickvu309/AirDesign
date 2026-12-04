@@ -152,6 +152,7 @@ test("error notices match their white pill with a light close button and give th
 
   await page.setViewportSize({ width: 320, height: 700 })
   for (const control of [close, page.getByRole("button", { name: productCopy.payTryAgain, exact: true })]) {
+    await expect(control).toBeInViewport({ ratio: 1 })
     const box = await control.boundingBox()
     if (box === null) throw new Error("Missing error toast control")
     expect(box.x).toBeGreaterThanOrEqual(0)

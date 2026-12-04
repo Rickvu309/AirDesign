@@ -193,11 +193,12 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "dist",
     "createLucideIcon",
     "check",
+    "usage-load",
     "circle-exclamation-point",
     "copy",
     "loader-circle",
     "x",
-    "usage-load",
+    "not-found-page",
   ])
   const chunk = assets.find((name) => /^layout-[\w-]{8}\.js$/.test(name))
   expect(chunk).toBeDefined()
