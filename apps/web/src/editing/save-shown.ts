@@ -18,6 +18,7 @@ export const saveWords: Readonly<Record<SaveStatus, string>> = {
 const setAsideMilliseconds = 10_000
 
 export function saveShown({ status, online }: Saving): SaveShown {
+  if (status.kind === "saved" && !online) return { notice: null, save: "offline" }
   if (status.kind === "saved" || status.kind === "saving") return { notice: null, save: status.kind }
   if (status.kind === "storage-failed") return { notice: "storage-failed", save: "saving" }
   if (status.kind === "offline" && !online) return { notice: null, save: "offline" }
