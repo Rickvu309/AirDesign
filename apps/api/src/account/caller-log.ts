@@ -1,6 +1,5 @@
-import { withAddress } from "./account.js"
 import { admit, type Admission, type CallerLog, type LimitKind } from "./admit.js"
-import type { Sql } from "../platform/pool.js"
+import { type Sql, withLock } from "../platform/pool.js"
 
 export async function lockedLog(client: Sql, email: string): Promise<CallerLog> {
   const found = await client.query<{ events: CallerLog["events"] }>(
@@ -23,7 +22,7 @@ export async function admitCaller(
   now: number,
   agent?: string,
 ): Promise<Admission> {
-  return withAddress(db, email, async (client) => {
+  return withLock(db, email, async (client) => {
     const admission = admit(await lockedLog(client, email), kind, now, agent)
     if (admission.ok) await writeLog(client, email, admission.log)
     return admission

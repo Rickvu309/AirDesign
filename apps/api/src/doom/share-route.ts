@@ -3,6 +3,7 @@ import type { ServerResponse } from "node:http"
 import { shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
+import type { JsonHttp } from "../platform/json-route.js"
 import type { Sender } from "../platform/mail.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -35,14 +36,10 @@ type ShareVisit = {
   readonly mint: () => string
   readonly query: URLSearchParams
   readonly res: ServerResponse
-  readonly body: () => Promise<Buffer | undefined>
 }
 
-type ShareHttp<Visit> = {
+type ShareHttp<Visit> = JsonHttp<Visit> & {
   readonly signedIn: (visit: Visit) => Promise<string | undefined>
-  readonly answerSize: (res: ServerResponse) => void
-  readonly parsedJson: (body: Buffer) => unknown
-  readonly sendJson: (res: ServerResponse, status: number, body: unknown) => void
   readonly people: (visit: Visit) => PeopleOf
   readonly redact: (visit: Visit) => RedactTemplate
   readonly deckLimit: (visit: Visit, email: string) => Promise<string | undefined>
@@ -60,32 +57,8 @@ const pictureHeaders = {
   "content-security-policy": "default-src 'none'; sandbox",
 } as const
 
-type Answered<Read extends (raw: unknown) => { readonly ok: boolean }> = Extract<
-  ReturnType<Read>,
-  { readonly ok: true }
->
-
 export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>): readonly Route<Visit>[] {
-  function route<Read extends (raw: unknown) => { readonly ok: boolean }>(
-    served: { readonly path: string; readonly read: Read },
-    answer: (visit: Visit, parsed: Answered<Read>, email: string) => Promise<unknown>,
-  ): Route<Visit> {
-    return {
-      method: "POST",
-      path: served.path,
-      serve: async (visit) => {
-        const email = await http.signedIn(visit)
-        if (email === undefined) return
-        const body = await visit.body()
-        if (body === undefined) {
-          http.answerSize(visit.res)
-          return
-        }
-        const parsed = served.read(http.parsedJson(body))
-        http.sendJson(visit.res, 200, parsed.ok ? await answer(visit, parsed as Answered<Read>, email) : parsed)
-      },
-    }
-  }
+  const route = http.jsonRoute
   const db = (visit: Visit) => visit.options.deck
   const tell = (visit: Visit): Tell => mailTeller(visit.options.send, visit.options.publicOrigin)
   return [

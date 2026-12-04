@@ -102,12 +102,8 @@ function digest(value: string): string {
   return createHash("sha256").update(value).digest("hex")
 }
 
-export async function withAddress<T>(db: Sql, email: string, run: (client: Sql) => Promise<T>): Promise<T> {
-  return withLock(db, email, run)
-}
-
 async function dropSend(db: Sql, email: string, id: string): Promise<void> {
-  await withAddress(db, email, async (client) => {
+  await withLock(db, email, async (client) => {
     await client.query("delete from session.sent where id = $1::bigint", [id])
   })
 }
@@ -115,7 +111,7 @@ async function dropSend(db: Sql, email: string, id: string): Promise<void> {
 export async function issueMail(db: Sql, email: string, publicOrigin: string, send: Sender): Promise<void> {
   const code = newCode()
   const token = newToken()
-  const reserved = await withAddress(db, email, async (client) => {
+  const reserved = await withLock(db, email, async (client) => {
     const stored = await client.query<{ id: string }>(reserveSql, [email, digest(code), digest(token)])
     return stored.rows[0]?.id
   })
@@ -126,7 +122,7 @@ export async function issueMail(db: Sql, email: string, publicOrigin: string, se
     await dropSend(db, email, reserved)
     throw error
   }
-  await withAddress(db, email, async (client) => {
+  await withLock(db, email, async (client) => {
     await client.query(promoteSql, [reserved])
   })
 }

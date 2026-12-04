@@ -1,8 +1,7 @@
 import { resetCents } from "@airdesign/catalog"
 import { resetCredits } from "../usage/credits.js"
-import { withAddress } from "../account/account.js"
 import { applied, readLedger, writeLedger, turnOver } from "../usage/aira-ledger.js"
-import type { Sql } from "../platform/pool.js"
+import { type Sql, withLock } from "../platform/pool.js"
 import type { Graph, SpecState } from "./spec-graph.js"
 import { same } from "./spec-graph.js"
 
@@ -85,7 +84,7 @@ async function drive(db: Sql, email: string, source: SpecState, action: string) 
     await resetCredits(db, email, now, action === "ResetA" ? "a" : "b")
     return
   }
-  await withAddress(db, email, async (client) => {
+  await withLock(db, email, async (client) => {
     const ledger = await readLedger(client, email, now)
     if (action === "Monday") {
       await writeLedger(client, email, turnOver(ledger, firstMonday + weekLength))

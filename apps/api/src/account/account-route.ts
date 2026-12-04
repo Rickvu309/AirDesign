@@ -20,6 +20,7 @@ import { creatorTemplates, renameAuthor } from "../doom/templates.js"
 import { drainOriginals } from "../doom/original.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import { isUniqueViolation, type Sql } from "../platform/pool.js"
+import type { JsonHttp, SignedJson } from "../platform/json-route.js"
 import { readUrl } from "../platform/resource.js"
 
 export type AccountVisit = {
@@ -35,11 +36,7 @@ export type AccountVisit = {
   readonly body: () => Promise<Buffer | undefined>
 }
 
-export type AccountHttp<Visit extends AccountVisit> = {
-  readonly signedIn: (visit: Visit) => Promise<string | undefined>
-  readonly answerSize: (res: ServerResponse) => void
-  readonly parsedJson: (body: Buffer) => unknown
-  readonly sendJson: (res: ServerResponse, status: number, body: unknown, cookie?: string | readonly string[]) => void
+export type AccountHttp<Visit extends AccountVisit> = JsonHttp<Visit> & {
   readonly clearSessionCookie: (cookieDomain?: string) => readonly string[]
 }
 
@@ -49,20 +46,16 @@ type AccountRoute<Visit> = {
   readonly serve: (visit: Visit) => Promise<void>
 }
 
-function jsonBody(req: IncomingMessage): boolean {
+export function jsonBody(req: IncomingMessage): boolean {
   return req.headers["content-type"]?.split(";")[0]?.trim().toLowerCase() === "application/json"
 }
 
 async function deleteAccount<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
   const { options, req, res } = visit
-  const email = await http.signedIn(visit)
-  if (email === undefined) return
-  const body = await visit.body()
-  if (body === undefined) {
-    http.answerSize(res)
-    return
-  }
-  const confirmed = readEmail(http.parsedJson(body))
+  const signed = await http.signedJson(visit)
+  if (signed === undefined) return
+  const { email } = signed
+  const confirmed = readEmail(signed.raw)
   if (!jsonBody(req) || !confirmed.ok || confirmed.email !== email) {
     http.sendJson(res, 400, { ok: false, refusal: "field" })
     return
@@ -72,10 +65,10 @@ async function deleteAccount<Visit extends AccountVisit>(http: AccountHttp<Visit
   http.sendJson(res, 200, { ok: true }, http.clearSessionCookie(options.cookieDomain))
 }
 
-export async function sessionBody<Visit extends AccountVisit>(
+export async function sessionJson<Visit extends AccountVisit>(
   http: AccountHttp<Visit>,
   visit: Visit,
-): Promise<{ readonly email: string; readonly body: Buffer } | undefined> {
+): Promise<SignedJson | undefined> {
   const { req, res } = visit
   if (req.headers.authorization !== undefined) {
     if ((await visit.body()) === undefined) {
@@ -85,14 +78,7 @@ export async function sessionBody<Visit extends AccountVisit>(
     http.sendJson(res, 401, { ok: false, refusal: "session" })
     return undefined
   }
-  const email = await http.signedIn(visit)
-  if (email === undefined) return undefined
-  const body = await visit.body()
-  if (body === undefined) {
-    http.answerSize(res)
-    return undefined
-  }
-  return { email, body }
+  return http.signedJson(visit)
 }
 
 async function profile<Visit extends AccountVisit>(
@@ -100,9 +86,9 @@ async function profile<Visit extends AccountVisit>(
   visit: Visit,
   save: boolean,
 ): Promise<void> {
-  const session = await sessionBody(http, visit)
+  const session = await sessionJson(http, visit)
   if (session === undefined) return
-  const raw = http.parsedJson(session.body)
+  const raw = session.raw
   const parsed = save ? readAccountName(raw) : readNoFields(raw)
   if (!jsonBody(visit.req) || !parsed.ok) {
     http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
@@ -148,9 +134,9 @@ async function rename(db: Sql, email: string, name: string) {
 }
 
 async function creatorProfile<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
-  const session = await sessionBody(http, visit)
+  const session = await sessionJson(http, visit)
   if (session === undefined) return
-  const parsed = creatorRoutes.profile.read(http.parsedJson(session.body))
+  const parsed = creatorRoutes.profile.read(session.raw)
   if (!parsed.ok) {
     http.sendJson(visit.res, 200, parsed)
     return
@@ -179,9 +165,9 @@ async function creatorProfile<Visit extends AccountVisit>(http: AccountHttp<Visi
 }
 
 async function format<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
-  const session = await sessionBody(http, visit)
+  const session = await sessionJson(http, visit)
   if (session === undefined) return
-  const parsed = readSlideFormat(http.parsedJson(session.body))
+  const parsed = readSlideFormat(session.raw)
   if (!jsonBody(visit.req) || !parsed.ok) {
     http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
     return
@@ -192,9 +178,9 @@ async function format<Visit extends AccountVisit>(http: AccountHttp<Visit>, visi
 
 async function listAgents<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
   const { options, req, res } = visit
-  const session = await sessionBody(http, visit)
+  const session = await sessionJson(http, visit)
   if (session === undefined) return
-  if (!jsonBody(req) || !readNoFields(http.parsedJson(session.body)).ok) {
+  if (!jsonBody(req) || !readNoFields(session.raw).ok) {
     http.sendJson(res, 400, { ok: false, refusal: "field" })
     return
   }
@@ -215,9 +201,9 @@ async function listAgents<Visit extends AccountVisit>(http: AccountHttp<Visit>, 
 
 async function revokeAgent<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
   const { options, req, res } = visit
-  const session = await sessionBody(http, visit)
+  const session = await sessionJson(http, visit)
   if (session === undefined) return
-  const parsed = readGrantId(http.parsedJson(session.body))
+  const parsed = readGrantId(session.raw)
   if (!jsonBody(req) || !parsed.ok) {
     http.sendJson(res, 400, { ok: false, refusal: "field" })
     return

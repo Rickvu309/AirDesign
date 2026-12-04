@@ -1,4 +1,3 @@
-import type { DeckAnswers } from "../platform/deck-answer.js"
 import type { DeckId } from "@airdesign/catalog"
 
 import type { Sql } from "../platform/pool.js"
@@ -141,11 +140,3 @@ export async function deleteDecks(
   const gone = new Set((await db.query<{ id: string }>(deleteSql, [email, parsed.decks])).rows.map((row) => row.id))
   return { ok: true, deleted: parsed.decks.filter((deck) => gone.has(deck)) }
 }
-
-export const deckListAnswers = {
-  list: (db, _, email) => listDecks(db, email),
-  star: starDeck,
-  trash: trashDeck,
-  restore: restoreDeck,
-  delete: deleteDecks,
-} satisfies Partial<DeckAnswers>

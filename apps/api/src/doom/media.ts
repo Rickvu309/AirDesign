@@ -1,4 +1,3 @@
-import type { DeckAnswers } from "../platform/deck-answer.js"
 import { createHash } from "node:crypto"
 import type { DeckId, WireRefusal } from "@airdesign/catalog"
 import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize } from "@airdesign/doom"
@@ -153,8 +152,3 @@ export async function mediaBytes(
   if (bytes === undefined) return refused("missing")
   return { ok: true, deck: parsed.deck, sha256: parsed.sha256, data: Buffer.from(bytes).toString("base64") }
 }
-
-export const mediaAnswers = {
-  mediaUpload: uploadMedia,
-  media: downloadMedia,
-} satisfies Partial<DeckAnswers>

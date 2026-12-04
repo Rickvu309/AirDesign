@@ -1,12 +1,9 @@
 import { crashRoute, crashStackLimit } from "@airdesign/catalog"
+import type { JsonHttp } from "./platform/json-route.js"
 import type { Route } from "./server.js"
 
 type Visit = Parameters<Route["serve"]>[0]
-type CrashHttp = {
-  readonly signedIn: (visit: Visit) => Promise<string | undefined>
-  readonly parsedJson: (body: Buffer) => unknown
-  readonly answerSize: (res: Visit["res"]) => void
-}
+type CrashHttp = Pick<JsonHttp<Visit>, "signedJson">
 
 const dailyReports = 30
 const day = 86_400_000
@@ -21,7 +18,7 @@ function requestOrigin(given: string | undefined): string | undefined {
   }
 }
 
-export function crashReportRoute({ signedIn, parsedJson, answerSize }: CrashHttp): Route {
+export function crashReportRoute({ signedJson }: CrashHttp): Route {
   const sent = new Map<string, readonly number[]>()
   const admitted = (email: string, at: number): boolean => {
     const recent = (sent.get(email) ?? []).filter((time) => time > at - day)
@@ -34,14 +31,10 @@ export function crashReportRoute({ signedIn, parsedJson, answerSize }: CrashHttp
     path: crashRoute.path,
     cap: crashRoute.cap,
     serve: async (visit) => {
-      const email = await signedIn(visit)
-      if (email === undefined) return
-      const body = await visit.body()
-      if (body === undefined) {
-        answerSize(visit.res)
-        return
-      }
-      const report = crashRoute.read(parsedJson(body))
+      const signed = await signedJson(visit)
+      if (signed === undefined) return
+      const { email } = signed
+      const report = crashRoute.read(signed.raw)
       const origin = requestOrigin(visit.req.headers.origin)
       if (report.ok && origin !== undefined && admitted(email, visit.now())) {
         visit.options.crash({

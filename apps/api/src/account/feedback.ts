@@ -1,8 +1,7 @@
 import { feedbackRoute, type Feedback, type FeedbackResult } from "@airdesign/catalog"
-import { withAddress } from "./account.js"
-import { sessionBody, type AccountHttp, type AccountVisit } from "./account-route.js"
+import { jsonBody, sessionJson, type AccountHttp, type AccountVisit } from "./account-route.js"
 import { forwardFeedback, type FeedbackSender } from "./linear-feedback.js"
-import type { Sql } from "../platform/pool.js"
+import { type Sql, withLock } from "../platform/pool.js"
 import type { Track } from "../signals/signals.js"
 
 export class FeedbackReports {
@@ -16,7 +15,7 @@ export class FeedbackReports {
   }
 
   async save(email: string, body: Feedback, from: "person" | "agent", once?: string): Promise<FeedbackResult> {
-    const result = await withAddress(this.options.db, email, async (client) => {
+    const result = await withLock(this.options.db, email, async (client) => {
       if (once !== undefined) {
         const saved = await client.query("select 1 from session.feedback where email = $1 and agent_once = $2", [
           email,
@@ -82,10 +81,10 @@ export function feedbackHttp<Visit extends FeedbackVisit>(http: AccountHttp<Visi
     method: feedbackRoute.method,
     path: feedbackRoute.path,
     serve: async (visit: Visit) => {
-      const session = await sessionBody(http, visit)
+      const session = await sessionJson(http, visit)
       if (!session) return
-      const body = feedbackRoute.read(http.parsedJson(session.body))
-      if (!body.ok || visit.req.headers["content-type"]?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
+      const body = feedbackRoute.read(session.raw)
+      if (!body.ok || !jsonBody(visit.req)) {
         http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
         return
       }

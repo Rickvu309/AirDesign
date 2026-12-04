@@ -8,7 +8,7 @@ public:
   runtime:
     [
       answer.ts,
-      deck-answer.ts,
+      json-route.ts,
       font-metrics.ts,
       font-route.ts,
       font-source.ts,

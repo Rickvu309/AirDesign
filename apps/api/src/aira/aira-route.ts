@@ -5,6 +5,7 @@ import { airaRoutes, countryHeader, readStop } from "@airdesign/catalog"
 import { airaTurn, airaTurnCap, type AiraLine, type AiraSettings } from "./aira.js"
 import type { Closing } from "./aira-closing.js"
 import { filterForwardedHeaders } from "../platform/forward-secret.js"
+import type { JsonHttp } from "../platform/json-route.js"
 import type { Sql } from "../platform/pool.js"
 import { spendOnce } from "../doom/doom-deck.js"
 import type { Track } from "../signals/signals.js"
@@ -22,14 +23,6 @@ type AiraVisit = {
   readonly mint: () => string
   readonly req: IncomingMessage
   readonly res: ServerResponse
-  readonly body: () => Promise<Buffer | undefined>
-}
-
-type AiraHttp<Visit extends AiraVisit> = {
-  readonly signedIn: (visit: Visit) => Promise<string | undefined>
-  readonly answerSize: (res: ServerResponse) => void
-  readonly parsedJson: (body: Buffer) => unknown
-  readonly sendJson: (res: ServerResponse, status: number, body: unknown) => void
 }
 
 function leftEarly(res: ServerResponse): AbortSignal {
@@ -59,7 +52,7 @@ type AiraServed<Visit> = {
   readonly serve: (visit: Visit) => Promise<void>
 }
 
-export function airaRouteList<Visit extends AiraVisit>(http: AiraHttp<Visit>): readonly AiraServed<Visit>[] {
+export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): readonly AiraServed<Visit>[] {
   return [
     {
       method: "POST",
@@ -69,18 +62,13 @@ export function airaRouteList<Visit extends AiraVisit>(http: AiraHttp<Visit>): r
         const { options, now, mint, req, res } = visit
         filterForwardedHeaders(req.headers, options.forwardSecret)
         const signal = leftEarly(res)
-        const email = await http.signedIn(visit)
-        if (email === undefined) return
-        const body = await visit.body()
-        if (body === undefined) {
-          http.answerSize(res)
-          return
-        }
+        const signed = await http.signedJson(visit)
+        if (signed === undefined) return
         const answer = await airaTurn(
           { settings: options.aira, db: options.session, now, mint, closing: options.closing, track: options.track },
-          email,
+          signed.email,
           req.headers[countryHeader],
-          http.parsedJson(body),
+          signed.raw,
           signal,
         )
         if ("lines" in answer) await streamLines(res, answer.lines)
@@ -94,14 +82,10 @@ export function airaRouteList<Visit extends AiraVisit>(http: AiraHttp<Visit>): r
       method: "POST",
       path: airaRoutes.stop.path,
       serve: async (visit) => {
-        const email = await http.signedIn(visit)
-        if (email === undefined) return
-        const body = await visit.body()
-        if (body === undefined) {
-          http.answerSize(visit.res)
-          return
-        }
-        const stop = readStop(http.parsedJson(body))
+        const signed = await http.signedJson(visit)
+        if (signed === undefined) return
+        const { email } = signed
+        const stop = readStop(signed.raw)
         if (!stop.ok) {
           http.sendJson(visit.res, 400, { ok: false, refusal: "body" })
           return
