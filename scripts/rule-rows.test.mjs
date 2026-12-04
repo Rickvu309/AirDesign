@@ -29,6 +29,24 @@ same(
 )
 
 const pdfRow = "| PDF pages keep their fonts and text | `pnpm check:pdf` reads the exported file |"
+
+for (const header of ["| Rule | Enforcement |", "| Rules | Held by |", "| rule | checked by |", "| Rule | Enforcer |"])
+  same(
+    `a check-held row under "${header}" is a fault too`,
+    faultFiles(
+      ruleRowFaults(
+        {
+          file: "AGENTS.md",
+          before: "",
+          after: `${header}\n| --- | --- |\n| PDF pages keep their fonts and text | \`pnpm check:pdf\` reads the exported file |\n`,
+        },
+        tracked,
+        commands,
+      ),
+    ),
+    ["scripts/pdf-check.rule.md"],
+  )
+
 same(
   "a PDF check row names the rule file beside the PDF check script",
   faultFiles(ruleRowFaults(withRow(pdfRow), tracked, commands)),

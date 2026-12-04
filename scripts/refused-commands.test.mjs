@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { refusedGit } from "./refused-git.mjs"
+import { refusedCommand } from "./refused-commands.mjs"
 
 const same = (name, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -11,7 +11,7 @@ const same = (name, actual, expected) => {
 }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const kindOf = (command) => refusedGit(command)?.kind
+const kindOf = (command) => refusedCommand(command)?.kind
 
 for (const command of [
   "git commit -q --no-verify -m wip",
@@ -64,6 +64,42 @@ for (const command of [
 }
 
 for (const command of [
+  "pkill -f vite",
+  "killall node",
+  "sudo pkill postgres",
+  "cd apps/web && pkill -9 -f 'playwright test'",
+  'bash -c "killall -q chrome"',
+  "kill $(pgrep -f verify-airdesign)",
+  "pgrep -f vitest | xargs kill",
+  "kill -9 `pidof postgres`",
+]) {
+  same(`a kill by name is refused: ${JSON.stringify(command)}`, kindOf(command), "kill")
+}
+
+for (const command of [
+  "gh pr edit 1912 --body-file body.md",
+  "gh pr edit 1912 -F body.md",
+  "gh pr edit --body 'new text'",
+  "gh pr edit 1912 -b x",
+  "gh api -X PATCH repos/Rickvu309/AirDesign/pulls/1912 -f body=@body.md",
+  "gh api repos/Rickvu309/AirDesign/pulls/1912 --method PATCH -F body=@body.md",
+  "gh api repos/Rickvu309/AirDesign/pulls/1912 -X PATCH --raw-field body=x",
+]) {
+  same(`a hand edit of a PR body is refused: ${JSON.stringify(command)}`, kindOf(command), "body")
+}
+
+for (const command of [
+  "kill 12345",
+  "kill -TERM $pid",
+  "pgrep -f vite",
+  "pidof postgres",
+  "node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs stop",
+  "rg pkill scripts",
+  "gh pr edit 1912 --add-label lowers-the-bar",
+  "gh pr view 1912 --json body",
+  "gh api repos/Rickvu309/AirDesign/pulls/1912",
+  "gh api repos/Rickvu309/AirDesign/issues/12/comments -f body=hello",
+  "pnpm pr-body 1912 body.md",
   'git commit -m "no-verify in text"',
   "git commit -m '--no-verify'",
   "git commit -m -n",
@@ -90,20 +126,26 @@ for (const command of [
   "git diff 1f61382c^1 1f61382c",
   "",
 ]) {
-  same(`a harmless command passes: ${JSON.stringify(command)}`, refusedGit(command), undefined)
+  same(`a harmless command passes: ${JSON.stringify(command)}`, refusedCommand(command), undefined)
 }
 
-const commit = refusedGit("git commit --no-verify -m wip")
+const commit = refusedCommand("git commit --no-verify -m wip")
 same("a commit refusal names the hook and a wip commit", /git commit -m wip/.test(commit.message), true)
-const push = refusedGit("git push --no-verify")
+const push = refusedCommand("git push --no-verify")
 same("a push refusal names pnpm land", /pnpm land/.test(push.message), true)
-const stash = refusedGit("git stash")
+const stash = refusedCommand("git stash")
 same("a stash refusal says every worktree shares the stash", /shares one `git stash`/.test(stash.message), true)
 same("a stash refusal names the commit to keep work in", /git commit -m wip/.test(stash.message), true)
 same("a stash refusal says how to read an old entry", /git reflog refs\/stash/.test(stash.message), true)
+same(
+  "a kill refusal names the own-runs stop",
+  /verify-airdesign\.mjs stop/.test(refusedCommand("pkill -f vite").message),
+  true,
+)
+same("a body refusal names pnpm pr-body", /pnpm pr-body/.test(refusedCommand("gh pr edit 1 -F b.md").message), true)
 
 const hook = (input) =>
-  spawnSync(process.execPath, [path.join(root, "scripts/refused-git.mjs")], {
+  spawnSync(process.execPath, [path.join(root, "scripts/refused-commands.mjs")], {
     input: JSON.stringify(input),
     encoding: "utf8",
   })
@@ -118,6 +160,6 @@ const settings = JSON.parse(fs.readFileSync(path.join(root, ".claude/settings.js
 const bashHooks = settings.hooks.PreToolUse.filter(({ matcher }) => matcher === "Bash").flatMap(({ hooks }) => hooks)
 same(
   "the project settings run this script before every Bash call",
-  bashHooks.some(({ type, command }) => type === "command" && command.includes("scripts/refused-git.mjs")),
+  bashHooks.some(({ type, command }) => type === "command" && command.includes("scripts/refused-commands.mjs")),
   true,
 )
