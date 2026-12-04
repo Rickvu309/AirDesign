@@ -4,7 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { installHooks, preCommitHook } from "./install-hooks.mjs"
-import { formatWhole, unparsed } from "./pre-commit.mjs"
+import { commentLines, formatWhole, unparsed } from "./pre-commit.mjs"
 
 const source = path.resolve(import.meta.dirname, "..")
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pre-commit-"))
@@ -75,6 +75,11 @@ try {
   assert.equal(big.status, 0, big.stderr)
   assert.ok(big.stderr.includes("left many-half.ts as staged: it does not parse yet."), big.stderr)
   assert.equal(git("show", "HEAD:many-0.ts"), "const value9 = 1\n")
+  fs.writeFileSync(path.join(root, "noted.ts"), "export const noted = 1 // why\n")
+  git("add", "noted.ts")
+  const noted = commit()
+  assert.equal(noted.status, 0, noted.stderr)
+  assert.ok(noted.stderr.includes("noted.ts:1: a comment; the gate's lint refuses it"), noted.stderr)
   fs.unlinkSync(path.join(root, "node_modules"))
   fs.writeFileSync(path.join(root, "other.ts"), "const other=2\n")
   git("add", "other.ts")
@@ -104,3 +109,13 @@ assert.deepEqual(
   unparsed("  x Expected `)` but found `EOF`\n   ,-[many-half.ts:2:1]\n", ["many-0.ts", "many-half.ts"]),
   ["many-half.ts"],
 )
+
+assert.deepEqual(commentLines("a.ts", "#!/usr/bin/env node\n// one\nconst a = 1 /* two */\n"), [2, 3])
+assert.deepEqual(commentLines("b.tsx", "const b = <div>{/* three */}</div>\n"), [1])
+assert.deepEqual(
+  commentLines("c.ts", "// @ts-expect-error\nconst c: number = 'x'\n"),
+  [],
+  "the lint decides where @ts-expect-error may stay",
+)
+assert.deepEqual(commentLines("d.ts", "const d = '// not a comment'\n"), [])
+assert.deepEqual(commentLines("e.ts", "export const e = (\n"), [], "a file that does not parse yet is left to the gate")

@@ -8,5 +8,5 @@ This file holds only the rules that review holds: its rows say `review` first. T
 | --- | --- |
 | Set new rules to `warn` in `scripts/check-steps.mjs` until they catch a real fault with no false stop | review |
 | Extend before you build a parallel version, reduced motion shows the finished state | review |
-| Copy: `better-writing`, `GLOSSARY.md`, current behavior | review |
+| Copy: `better-writing` and current behavior | review |
 | How agents work here | review |

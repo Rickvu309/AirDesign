@@ -91,8 +91,8 @@ const jobsOf = (said) => JSON.parse(said.check).map((job) => [job.part, job.shar
 const everyJob = checkJobs.map((job) => [job.part, job.shard ?? ""].join(" ").trim())
 
 try {
-  const docs = pullRequestStep(["GLOSSARY.md"])
-  same("the step and the map agree on a glossary row", pullRequest(["GLOSSARY.md"]), docs)
+  const docs = pullRequestStep(["COMMANDS.md"])
+  same("the step and the map agree on a glossary row", pullRequest(["COMMANDS.md"]), docs)
   same(
     "895aee5b4, a glossary row, runs only source and scripts, with no unit test folder and no model check",
     [partsOn(docs), jobsOf(docs), docs["unit-tests"], docs["model-check"]],
@@ -210,7 +210,7 @@ try {
   )
 
   git(repo, "checkout", "-q", "--detach", start)
-  touch(["GLOSSARY.md"])
+  touch(["COMMANDS.md"])
   const pr = git(repo, "rev-parse", "HEAD")
   git(repo, "checkout", "-q", "--detach", start)
   touch(["tests/browser/export-pdf.spec.ts"])
@@ -223,7 +223,7 @@ try {
 
   for (const event of ["merge_group", "push"]) {
     git(repo, "checkout", "-q", "--detach", start)
-    touch(["GLOSSARY.md"])
+    touch(["COMMANDS.md"])
     const full = step(event)
     same(`a ${event} run passes --full and runs every part and job`, [partsOn(full), jobsOf(full)], [ciParts, everyJob])
   }

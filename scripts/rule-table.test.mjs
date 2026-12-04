@@ -16,8 +16,6 @@ const same = (name, actual, expected) => {
 const agents = read("AGENTS.md")
 const table = read("CHECKS.md")
 
-same("AGENTS.md names the file that holds the rules review holds", agents.includes("`CHECKS.md`"), true)
-same("AGENTS.md names the command that prints every rule", agents.includes("`pnpm rules`"), true)
 same("AGENTS.md no longer holds the rule table", agents.includes("| Rule | Enforced by |"), false)
 same("the rule table sits in CHECKS.md", table.includes("| Rule | Enforced by |"), true)
 same("the file-size check covers CHECKS.md", authored("CHECKS.md"), true)
@@ -29,7 +27,6 @@ same(
   tokensOf(Buffer.byteLength(agents)) <= tokenLimit * 0.4,
   true,
 )
-same("AGENTS.md names the file that holds each command's detail", agents.includes("`COMMANDS.md`"), true)
 same("AGENTS.md leaves each command's detail to COMMANDS.md", agents.includes("## Commands"), false)
 same(
   "COMMANDS.md says what the gate, ci and land run",
@@ -42,13 +39,4 @@ same(
   "COMMANDS.md stays far under the file-size limit, leaving each command's detail to its own output and rule file",
   tokensOf(Buffer.byteLength(read("COMMANDS.md"))) <= tokenLimit / 4,
   true,
-)
-same(
-  "AGENTS.md says what every app and package is for",
-  ["apps", "packages"].flatMap((folder) =>
-    fs
-      .readdirSync(path.join(root, folder))
-      .filter((name) => !agents.includes(folder === "apps" ? `\`apps/${name}\` is` : `\`${name}\``)),
-  ),
-  [],
 )

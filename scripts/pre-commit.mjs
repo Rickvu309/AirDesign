@@ -29,6 +29,19 @@ const extensions = new Set([
   ".astro",
 ])
 
+const scripts = new Set([".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"])
+
+const parser = await import("oxc-parser").catch(() => undefined)
+
+export const commentLines = (file, source) => {
+  if (parser === undefined) return []
+  const parsed = parser.parseSync(file, source)
+  if (parsed.errors.length > 0) return []
+  return parsed.comments
+    .filter((comment) => !/^\s*@ts-expect-error\b/u.test(comment.value))
+    .map((comment) => source.slice(0, comment.start).split("\n").length)
+}
+
 const gateNote = "The gate's format step checks it before any push."
 
 export const unparsed = (output, batch) => {
@@ -75,6 +88,10 @@ export const formatStaged = (root, say = (line) => console.error(line)) => {
   })
   for (const file of left) say(`left ${file} as staged: it does not parse yet. ${gateNote}`)
   if (formatted.length > 0) git("add", "--", ...formatted)
+  for (const file of files.filter((each) => scripts.has(path.extname(each)))) {
+    for (const line of commentLines(file, git("show", `:${file}`)))
+      say(`${file}:${line}: a comment; the gate's lint refuses it, so remove it before you push.`)
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
