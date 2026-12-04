@@ -6,6 +6,8 @@ import { PNG } from "pngjs"
 import { cardinalityFaults, differences, measure, parityFaults } from "../tests/browser/path-parity-score.ts"
 import { iconFaults } from "../tests/browser/icon-paint-score.ts"
 import {
+  brandCoverPdf,
+  brandCoverSlide,
   connectorLabelPages,
   connectorLabelPdf,
   foundLogoBoxes,
@@ -308,6 +310,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       foundLogoBoxes,
       ...tintStyles.flatMap((style) => [tintPdf(style), tintSlide(style)]),
       ...Object.keys(logoLayouts).flatMap((layout) => [logoLayoutPdf(layout), logoLayoutSlide(layout)]),
+      brandCoverPdf,
+      brandCoverSlide,
       iconPages,
       iconPdf("technical"),
       iconPdf("midnight"),
@@ -325,6 +329,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         "tests/browser/editor-logo-find.spec.ts",
         "tests/browser/editor-logo-recolor.spec.ts",
         "tests/browser/editor-logo-layouts.spec.ts",
+        "tests/browser/editor-brand-cover.spec.ts",
         "tests/browser/editor-tech-icons.spec.ts",
         "tests/browser/connector-labels.spec.ts",
         "--grep",
@@ -370,6 +375,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       ...tintFaults(fs.readFileSync(`${raster}.ppm`), slide).map((fault) => `${layout} on ${style}: ${fault}`),
     )
   }
+  const cover = path.join(scratch, "brand-cover")
+  poppler("pdftoppm", ["-r", "72", "-f", "1", "-l", "1", "-singlefile", brandCoverPdf, cover])
+  faults.push(
+    ...tintFaults(fs.readFileSync(`${cover}.ppm`), JSON.parse(fs.readFileSync(brandCoverSlide, "utf8")))
+      .map((fault) => fault.replace("logo 2", "the accent bar").replace("its recolor", "its colour"))
+      .map((fault) => `branded cover: ${fault}`),
+  )
   faults.push(...iconPdfFaults(JSON.parse(fs.readFileSync(iconPages, "utf8")), scratch))
   faults.push(...connectorLabelPdfFaults(JSON.parse(fs.readFileSync(connectorLabelPages, "utf8")), scratch))
   fs.rmSync(scratch, { recursive: true, force: true })
@@ -378,6 +390,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(1)
   }
   console.log(
-    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo and each logo found by brand prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, an agent's partner wall on consulting and logo strip on midnight print every logo whole, in its own ratio and in text2, the 30 corpus icons print in their own colours and in accent1 on a light and a dark style, and every connector label in the six Corpus 2 diagrams prints its words on a plate cut into its own connector, clear of every card.",
+    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo and each logo found by brand prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, an agent's partner wall on consulting and logo strip on midnight print every logo whole, in its own ratio and in text2, a branded cover prints its logo in the brand's colour and its accent bar in the readable brand accent, the 30 corpus icons print in their own colours and in accent1 on a light and a dark style, and every connector label in the six Corpus 2 diagrams prints its words on a plate cut into its own connector, clear of every card.",
   )
 }

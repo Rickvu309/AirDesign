@@ -27,6 +27,7 @@ export const editorCopy = {
   noActions: "Nothing matches. Try another word.",
   logosGroup: "Logos",
   logoKinds: { logo: "Full logo", mark: "Mark", icon: "Site icon" },
+  inDeck: "In this deck",
   noLogo: "No logo found. Try the company's web address, like stripe.com.",
   smallLogo: "This site only has small icons, which would print blurry.",
   logosOffline: "Finding logos needs a connection. You can still place an image file.",

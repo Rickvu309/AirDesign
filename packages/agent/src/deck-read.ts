@@ -83,6 +83,9 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
   const found = laid === undefined || laid.problems.length === 0 ? {} : { problems: listed(laid.problems) }
   const { theme, language } = doom.deckOf(opened.fold)
   const named = styleOf(theme)
+  const pictures = doom
+    .deckPictures(opened.fold)
+    .map(({ asset, name }) => (name === "" ? { image: asset } : { image: asset, name }))
   const answer = {
     ok: true,
     deck: opened.deck,
@@ -94,6 +97,7 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
     ...(named?.variant === undefined ? {} : { variant: named.variant }),
     theme: themeValues(theme),
     ...(language === undefined ? {} : { language }),
+    pictures,
     ...found,
   }
   const note = [lead(opened, slides.length), ...(laid === undefined ? [] : readProblemsNote(laid))].join(" ")

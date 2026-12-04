@@ -4,6 +4,11 @@ type Point = { readonly x: number; readonly y: number }
 type Natural = { readonly width: number; readonly height: number }
 type Size = { readonly w: number; readonly h: number }
 
+export function logoNatural(natural: Natural, room: Size): Natural {
+  const scale = Math.min(room.w / Math.max(1, natural.width), room.h / Math.max(1, natural.height))
+  return { width: natural.width * scale, height: natural.height * scale }
+}
+
 export function pictureBox(natural: Natural, slide: Size, at: Point | null): doom.Box {
   const { w, h } = doom.pictureFit(natural, slide)
   const centre = at ?? { x: slide.w / 2, y: slide.h / 2 }

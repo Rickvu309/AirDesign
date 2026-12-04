@@ -7,6 +7,7 @@ import * as doom from "@airdesign/doom"
 import { servedFontMetrics } from "../platform/font-metrics.js"
 import type { FontSource } from "../platform/font-source.js"
 import { fetchImage } from "../platform/image-fetch.js"
+import { inkColor } from "../platform/picture-ink.js"
 import type { PinnedNet } from "../platform/pinned-net.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -59,7 +60,14 @@ type ImageStore = {
   readonly logos: LogoFinder | undefined
 }
 
-type Fetched = { readonly bytes: Uint8Array; readonly width: number; readonly height: number; readonly alpha: boolean }
+type Fetched = {
+  readonly bytes: Uint8Array
+  readonly width: number
+  readonly height: number
+  readonly alpha: boolean
+  readonly type: string
+  readonly brand?: { readonly name: string; readonly color?: doom.Hex }
+}
 type Unfetched = { readonly refusal: Extract<NamedImage, { readonly ok: false }>["refusal"] }
 
 async function fetchedImage(db: Sql, name: string, images: ImageStore): Promise<Fetched | Unfetched> {
@@ -70,7 +78,9 @@ async function fetchedImage(db: Sql, name: string, images: ImageStore): Promise<
   }
   const found = await findLogos(db, brand, images.logos)
   const [first] = found.ok ? found.logos : []
-  return first ?? { refusal: found.ok ? "none" : found.miss }
+  if (first === undefined) return { refusal: found.ok ? "none" : found.miss }
+  const color = first.color ?? (await inkColor(first.bytes).catch(() => undefined))
+  return { ...first, brand: { name: first.name, ...(color === undefined ? {} : { color }) } }
 }
 
 async function namedImage(db: Sql, deck: DeckId, email: string, name: string, images: ImageStore): Promise<NamedImage> {
@@ -82,7 +92,17 @@ async function namedImage(db: Sql, deck: DeckId, email: string, name: string, im
   if ("refusal" in fetched) return { ok: false, refusal: fetched.refusal }
   const kept = await keepMedia(db, deck, fetched.bytes, email, images.originals)
   if (!kept.ok) return { ok: false, refusal: kept.refusal === "limit" ? "full" : "store" }
-  return { ok: true, asset: kept.sha256, width: fetched.width, height: fetched.height, alpha: fetched.alpha }
+  const { width, height, alpha, brand } = fetched
+  const vector = fetched.type === "image/svg+xml"
+  return {
+    ok: true,
+    asset: kept.sha256,
+    width,
+    height,
+    alpha,
+    ...(vector ? { vector } : {}),
+    ...(brand === undefined ? {} : { brand }),
+  }
 }
 
 async function storedImages(

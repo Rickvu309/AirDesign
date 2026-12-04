@@ -1,0 +1,28 @@
+import * as doom from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+import { style } from "./styles.js"
+import { brandColors } from "./testing/brand-colors-art.js"
+
+describe("a brand accent on the consulting and midnight styles", () => {
+  it.each(["consulting", "midnight"])("passes WCAG AA for all 20 brand colours on %s", (id) => {
+    const theme = style(id)!.theme
+    const failing = brandColors.flatMap(([brand, hex]) => {
+      const accent = doom.readableAccent(hex, theme)
+      if (accent === undefined) return [`${brand}: none`]
+      const ratios = doom.accentRatios(accent, theme)
+      return ratios.text >= doom.accentContrast.text && ratios.fill >= doom.accentContrast.fill
+        ? []
+        : [`${brand}: ${accent}`]
+    })
+    expect(brandColors).toHaveLength(20)
+    expect(failing).toEqual([])
+  })
+
+  it("moves only the colours that fail, and keeps the ones that pass", () => {
+    const theme = style("consulting")!.theme
+    const ikea = brandColors.find(([brand]) => brand === "IKEA blue")![1]
+    const deere = brandColors.find(([brand]) => brand === "Deere yellow")![1]
+    expect(doom.readableAccent(ikea, theme)).toBe(ikea)
+    expect(doom.readableAccent(deere, theme)).not.toBe(deere)
+  })
+})

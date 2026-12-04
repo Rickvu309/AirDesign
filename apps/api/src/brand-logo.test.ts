@@ -24,7 +24,7 @@ const run = randomBytes(4).toString("hex")
 const sharp = `sharp-${run}.example.com`
 const blurry = `blurry-${run}.example.com`
 const empty = `empty-${run}.example.com`
-const files: Readonly<Record<string, Uint8Array>> = {
+const served: Record<string, Uint8Array> = {
   [`https://${sharp}/`]: site(
     `<link rel="icon" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" href="/touch.png">`,
   ),
@@ -39,7 +39,7 @@ const net: PinnedNet = {
   resolve: async (): Promise<readonly Resolved[]> => [{ address: "93.184.216.34", family: 4 }],
   get: async (url) => {
     asked.push(url.href)
-    const body = files[url.href] ?? new Uint8Array()
+    const body = served[url.href] ?? new Uint8Array()
     return {
       status: body.byteLength > 0 ? 200 : 404,
       location: undefined,
@@ -56,6 +56,7 @@ const mails: Mail[] = []
 const store = new LocalOriginalStore()
 const fonts = new FontSource(store)
 let base = ""
+let deckPool: ReturnType<typeof openPool> | undefined
 let close = async () => {}
 
 beforeAll(async () => {
@@ -63,6 +64,7 @@ beforeAll(async () => {
   const info = await postgresInfo()
   const session = openPool(info.session, "brand-logo-session")
   const deck = openPool(info.deck, "brand-logo-deck")
+  deckPool = deck
   const listen = new DeckListen(info.listen)
   const api = await serve({
     publicOrigin: "https://app.example",
@@ -109,7 +111,7 @@ async function agent() {
     )
     return { made, placed, read: async () => (await call("get()", made.deck)).result?.layers ?? "" }
   }
-  return { cookie, place }
+  return { cookie, place, call }
 }
 
 const pagesOf = (domain: string) => asked.filter((href) => href === `https://${domain}/`).length
@@ -150,4 +152,35 @@ it("refuses a site that only has blurry icons, says why, and remembers the miss"
   expect(none.placed.note).toContain("no logo was found")
   await place(`brand:${empty}`)
   expect(pagesOf(empty)).toBe(1)
+})
+
+it("reuses one stored logo on three slides: one deck.media row and no second fetch", async () => {
+  const { call } = await agent()
+  const reused = `reused-${run}.example.com`
+  const made = await call('createDeck({ name: "Reuse" })')
+  const before = asked.length
+  const slides = [made.slides[0]!]
+  for (let at = 1; at < 3; at += 1) {
+    const added = await call('insert({ kind: "slide" })', made.deck)
+    slides.push((added as unknown as { result: string }).result)
+  }
+  const files = { [`https://${reused}/`]: site(`<link rel="apple-touch-icon" href="/touch.png">`) }
+  Object.assign(served, files, { [`https://${reused}/touch.png`]: png(180, 180) })
+  for (const slide of slides) {
+    const placed = await call(
+      `insert(${JSON.stringify({ parent: slide, kind: "picture", fill: { image: `brand:${reused}` } })})`,
+      made.deck,
+    )
+    expect(placed.ok, JSON.stringify(placed)).toBe(true)
+  }
+  const rows = await deckPool!.query<{ count: string }>("select count(*) from deck.media where deck = $1", [made.deck])
+  expect(Number(rows.rows[0]!.count)).toBe(1)
+  expect(asked.slice(before).filter((href) => href.includes(reused))).toEqual([
+    `https://${reused}/`,
+    `https://${reused}/touch.png`,
+  ])
+  const read = await call("get().pictures", made.deck)
+  expect((read as unknown as { result: unknown }).result).toEqual([
+    { image: expect.stringMatching(/^[0-9a-f]{64}$/), name: reused },
+  ])
 })

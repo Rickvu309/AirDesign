@@ -13,6 +13,8 @@ import {
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { balancedBoxes, knowPictures } from "./balance-logos.js"
 import { blockFreeBox } from "./block-free-box.js"
+import { brandAccents, brandEntries } from "./brand-accents.js"
+import { planImages } from "./plan-images.js"
 import { belowMinimum, resizedBelowMinimum } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
@@ -27,6 +29,8 @@ import { laidOnce, readNodes } from "./read-nodes.js"
 import {
   imageName,
   imageProblem,
+  type NamedImage,
+  type NamedImages,
   pictureProblem,
   pictureSizes,
   storedAsset,
@@ -44,6 +48,7 @@ export type Plan = {
   readonly run: string
   readonly session: doom.IntentSession
   readonly pictures: Map<string, doom.Natural>
+  readonly found: Map<string, NamedImage>
   images: number
   view: doom.Doom
   ops: number
@@ -101,6 +106,7 @@ export function newPlan(
     run,
     session,
     pictures,
+    found: new Map(),
     images: 0,
     view: opened.fold,
     ops: 0,
@@ -150,20 +156,24 @@ function stopDoom(
   return stop(plan, op, verb, doomRefused(rest), asked)
 }
 
-async function withImages(plan: Plan, op: number, verb: Verb, intent: doom.Intent) {
-  const name = plan.host.images === undefined ? undefined : imageName(intent)
-  plan.images += name === undefined ? 0 : 1
-  if (plan.images > imagesPerCall)
+async function fetched(plan: Plan, op: number, verb: Verb, names: readonly string[], field: string) {
+  const got = await planImages(plan, names)
+  if (got === undefined)
     stop(
       plan,
       op,
       verb,
       refused("limit", {
-        field: "fill",
+        field,
         note: `One call fetches at most ${String(imagesPerCall)} images. Add the rest in another call.`,
       }),
     )
-  const found = name === undefined ? undefined : await plan.host.images?.(plan.opened.deck, [name])
+  return got
+}
+
+async function withImages(plan: Plan, op: number, verb: Verb, intent: doom.Intent) {
+  const name = plan.host.images === undefined ? undefined : imageName(intent)
+  const found: NamedImages | undefined = name === undefined ? undefined : await fetched(plan, op, verb, [name], "fill")
   const problem = imageProblem(intent, found)
   if (problem !== undefined) stop(plan, op, verb, problem)
   if (found === undefined) return intent
@@ -175,19 +185,14 @@ async function blockPictures(plan: Plan, op: number, verb: Verb, name: unknown, 
   const { images } = plan.host
   const { named } = picturesOf(name, raw)
   if (images === undefined || named.length === 0) return raw
-  const fetched = named.filter(({ name: picture }) => !storedAsset.test(picture))
-  plan.images += new Set(fetched.map(({ name: picture }) => picture)).size
-  if (plan.images > imagesPerCall)
-    stop(
-      plan,
-      op,
-      verb,
-      refused("limit", {
-        field: (fetched[0] ?? named[0]!).field,
-        note: `One call fetches at most ${String(imagesPerCall)} images. Add the rest in another call.`,
-      }),
-    )
-  const found = await images(plan.opened.deck, [...new Set(named.map((each) => each.name))])
+  const outside = named.filter(({ name: picture }) => !storedAsset.test(picture))
+  const found = await fetched(
+    plan,
+    op,
+    verb,
+    named.map((each) => each.name),
+    (outside[0] ?? named[0]!).field,
+  )
   for (const { name: address, field } of named) {
     const problem = pictureProblem(address, field, found)
     if (problem !== undefined) stop(plan, op, verb, problem)
@@ -369,11 +374,20 @@ async function copy(plan: Plan, op: number, fields: Readonly<Record<string, unkn
 }
 
 async function variables(plan: Plan, op: number, fields: Readonly<Record<string, unknown>>) {
-  const { style: requested, variant, ...look } = fields
+  const { style: requested, variant, colors, ...look } = fields
   const chosen = styleChoice(requested, variant)
   if ("refusal" in chosen) stop(plan, op, "variables", chosen.refusal)
-  if (Object.keys(fields).length > 0)
-    await compile(plan, op, "variables", { ...look, ...(chosen.theme === undefined ? {} : { theme: chosen.theme }) })
+  const { plain, brands } = brandEntries(colors)
+  const onlyBrands = brands.length > 0 && Object.keys(plain as object).length === 0
+  const asked = { ...look, ...(colors === undefined || onlyBrands ? {} : { colors: plain }) }
+  if (Object.keys(asked).length > 0 || chosen.theme !== undefined)
+    await compile(plan, op, "variables", { ...asked, ...(chosen.theme === undefined ? {} : { theme: chosen.theme }) })
+  if (brands.length > 0) {
+    const find = (name: string, field: string) => fetched(plan, op, "variables", [name], field)
+    const made = await brandAccents(brands, doom.deckOf(plan.view).theme, find)
+    if (!made.ok) stop(plan, op, "variables", made.refusal)
+    await compile(plan, op, "variables", { colors: made.accents })
+  }
   const { theme, size } = doom.deckOf(plan.view)
   const named = Object.entries(variablesOf(theme, size)).filter(([name]) => !(name in doom.oldVariableNames))
   return { ...themeValues(theme), ...Object.fromEntries(named) }

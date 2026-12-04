@@ -20,6 +20,7 @@ public:
       local-original-store.ts,
       mail.ts,
       original-store.ts,
+      picture-ink.ts,
       pinned-net.ts,
       pool.ts,
       provision.ts,

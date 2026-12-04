@@ -16,7 +16,12 @@ import { isRefusal } from "./refusal.js"
 import { onTop } from "./view-of.js"
 
 export type Values = { readonly [K in PropName]?: Props[K] }
-export type Natural = { readonly width: number; readonly height: number; readonly alpha?: boolean }
+export type Natural = {
+  readonly width: number
+  readonly height: number
+  readonly alpha?: boolean
+  readonly vector?: boolean
+}
 export type Reading = {
   readonly read?: Doom
   readonly boxes?: ReadonlyMap<NodeId, Box>

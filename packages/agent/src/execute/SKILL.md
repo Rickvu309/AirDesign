@@ -30,7 +30,7 @@ Owner only; each call applies as it runs, and `deck` defaults to the open deck: 
 ## The script
 
 - Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide, fill it, measure it and fix it.
-- Compute sizes and positions with constants, loops and arithmetic, such as a bar's width from its value, instead of guessing. Take margins, regions, gaps, corners and strokes from `variables({})` by name instead of typing pixels.
+- Compute sizes and positions with arithmetic, such as a bar's width from its value, instead of guessing. Take margins, regions, gaps, corners and strokes from `variables({})` by name instead of typing pixels.
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters.
 - A refused operation throws an Error naming the operation's number and what to fix. Uncaught, nothing lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
 - On a `stale` refusal, read the changed property with `get` in a new call, then revise your edit.
@@ -73,19 +73,19 @@ get({ target: s }).problems
   - `shape`: a preset `shape`, such as `rect` or `ellipse`, that can hold text.
   - `line`: a line or connector with `from`, `to`, `route`, `arrow`. `path`: SVG commands in `d`, from 0 to 1 across the box.
   - `frame`: holds layers (`layout`, `gap`, `padding`, `clip`). A table is the `table` block.
-  - `picture`: `fill: { image }` with an https address of a PNG, JPEG, GIF, WebP or SVG, `brand:<name or domain>` for a company logo, such as `brand:stripe.com`, or an asset hash from this deck. It shows the whole picture, cut to its visible ink; give a photo that should cover its box `fit: "fill"`. `icon`: a Lucide or pack name in `icon`, such as `trending-up` or `aws/lambda`; `icons({ query, pack? })` finds them.
+  - `picture`: `fill: { image }` with an https address of a PNG, JPEG, GIF, WebP or SVG, `brand:<name or domain>` for a company logo, such as `brand:stripe.com`, or an `image` hash from `get().pictures`. It shows the whole picture, cut to its visible ink; give a photo that should cover its box `fit: "fill"`. `icon`: a Lucide or pack name in `icon`, such as `trending-up` or `aws/lambda`; `icons({ query, pack? })` finds them.
 - `insert({ kind: "slide", after?, group?, ...look })` adds a slide, last unless `after` names a slide, and returns its id. `group` is a slide group id or `"new"`.
 - `update({ target, ...look })` changes a layer or a slide. A `box` with only some of `x`, `y`, `w` and `h` keeps the rest. `target` is an id, `<slide>.title`, `<slide>.subtitle`, `<slide>.body`, or `*.title` for every slide's title.
 - `replace({ target, kind, ...look })` puts a new layer in the place of `target`, in the same parent and order and with its box unless you give one. Returns the new id.
 - `copy({ targets })` copies layers or slides, each right after its source, and returns the new ids.
 - `insert({ kind: "block", block, parent, box?, ...props })` places a linked block, in the free body area at its default size when `box` is left out. `copy({ from: "kit/<piece>", parent, box? })` copies a kit piece as plain layers you own and returns its id in a list. Read the `kit` skill for both.
-- `move({ target or targets, parent?, after?, box? })` moves layers. `parent` is a frame or a slide, `after` a sibling id or `null` for first, and `box` places them: `x`, `y` or both move the group, and `w` and `h` do not resize. A slide moves with `after` or `before` a slide, or into a `group`.
+- `move({ target or targets, parent?, after?, box? })` moves layers. `parent` is a frame or a slide, `after` a sibling id or `null` for first, and `box` places them: `x` and `y` move the group; `w` and `h` do not resize. A slide moves with `after` or `before` a slide, or into a `group`.
 - `remove({ target or targets })` deletes layers or slides. A deck keeps one slide.
 - `group({ targets, layout?, clip?, ...look })` wraps layers in a new frame and returns its id. `ungroup({ target })` dissolves one.
-- `variables({ style?, variant?, colors?, fonts?, name?, nameFollows?, language?, size? })` applies edits and returns the deck's variables. Read values by name, such as `v["text.body"].fontSize`. The result also holds `colors`, `fonts` and `sizes`. Read a style and its variants with `airdesign_get_style {name: <style>}`. Set theme colours with `colors` (theme name to `#rrggbb`) and typefaces with `fonts: { heading?, body? }`. Set `size: { w, h }` with width and height in pixels. Use 1440 by 1080 for 4:3 or 1920 by 1080 for 16:9.
+- `variables({ style?, variant?, colors?, fonts?, name?, nameFollows?, language?, size? })` applies edits and returns the deck's variables. Read values by name, such as `v["text.body"].fontSize`. The result also holds `colors`, `fonts` and `sizes`. Read a style and its variants with `airdesign_get_style {name: <style>}`. Set theme colours with `colors` (theme name to `#rrggbb`, or `brand:<name>` for its logo's colour, made readable) and typefaces with `fonts: { heading?, body? }`. Set `size: { w, h }` in pixels: 1440 by 1080 for 4:3, 1920 by 1080 for 16:9.
 - `get(...)` reads the deck as the script has left it so far:
   - `get({ target })` returns `{ id, kind, box, parent, children, nodes, layers, problems }` for a slide or a layer. `box` is measured with the deck's own fonts: the size the words really take. `nodes` holds the layer and every layer inside it, or a slide's layers, in tree order as `{ id, kind, role, parent, box, text, textStyle, fill, color, children }`: compute positions from it, not from `layers`.
-  - `get()` returns the deck as `{ name, slides, style, theme, layers, problems }`, with `next` when more slides are left. Continue with `get({ cursor: next })`. `style` is the name matching the theme values, or `null` for a custom theme, with `variant` when one is applied. `theme` holds `{ colors, fonts, sizes }`.
+  - `get()` returns the deck as `{ name, slides, style, theme, pictures, layers, problems }`, with `next` when more slides are left. Continue with `get({ cursor: next })`. `style` is the name matching the theme values, or `null` for a custom theme, with `variant` when one is applied. `theme` holds `{ colors, fonts, sizes }`.
   - `get({ find: "words" })` returns every layer whose line holds the words.
   - `layers` has one line per layer: its id, kind, `@x,y` and size, then its look.
 - `screenshot({ target })` adds a screenshot of the slide holding `target`, taken by the person's open AirDesign tab once the edit lands, up to 4 slides a call. With no tab open the answer says so: do not ask again.
@@ -100,7 +100,7 @@ Sizes are pixels on a 1920 by 1080 slide. Name the deck's own colours and text s
 
 ## The answer
 
-- `names` gives the id of each layer the script named with `name`. Every other new id is what its operation returned to the script.
+- `names` gives the id of each layer named with `name`; other new ids are what their operations returned.
 - `problems` lists what is off on the slides the call touched, such as overflow, overlap, small text or a colour off the deck's own choices, and how to fix each. Fix each one unless the person asked for it.
 - `result`, `logs` and `screenshots` hold what the script returned, printed and asked to see.
 - Send `runId` with every later call in your turn, and to `airdesign_stop_run` when you are done.

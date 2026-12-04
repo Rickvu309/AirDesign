@@ -30,7 +30,7 @@ for (const [name, value] of Object.entries({
 }))
   vi.stubGlobal(name, value)
 const { createRoot } = await import("react-dom/client")
-const { ActionsPanel } = await import("./actions-popover")
+const { ActionsPanel, idleRun } = await import("./actions-popover")
 const { EditorToolbar } = await import("./editor-toolbar")
 const { editorCopy } = await import("@/copy/editor-copy")
 
@@ -43,7 +43,7 @@ async function openPanel() {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)
-  const run = { icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() }
+  const run = { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() }
   const finish = vi.fn()
   await act(async () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
   await act(async () => {
@@ -325,7 +325,7 @@ it("opens Send feedback from the editor's Actions panel", async () => {
           onTool: vi.fn(),
           actionsOpen: true,
           onActionsOpen,
-          run: { icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() },
+          run: { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() },
           panel: "design",
           onPanel: vi.fn(),
         }),

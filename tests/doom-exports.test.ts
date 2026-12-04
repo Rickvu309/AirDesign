@@ -27,9 +27,9 @@ it("hands other packs only the Doom names they import", () => {
     Replaced Resolved ResolvedEffect ResolvedLine ResolvedPaint ResolvedRun Rev RevisionKey RunEdit Secrets Sides
     Site SlideContent SlideStart Span StaleBinding StartRules StrokeStyle Text TextPatch TextStyleName Theme
     ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable Undoing Undone VariableLayer Variables Write WriteKey
-    acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
-    boundValue bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
-    copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckOf deckTexts descendantsOf
+    accentContrast accentRatios acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead artMatrix bakeLayout bakeTextLayers bindable
+    boundValue brandColor bytesOf categoryOf charsByFace childrenOf cleanedMedia colorVariable contentAreaOf
+    copiedMove countsOf coverCrop cropSides deckName deckNameFollows deckOf deckPictures deckTexts descendantsOf
     doomFaces doomFromTree duplicateWrites emptyDoom familyOf fitShift flows foldToJson fontFace fontSamples
     freedEnds graphemes hasDeck holdsLineEnd holdsText identityMatrix imageAssets inkBox inkDrawSize
     intentSession intentWrites intentsSchema invertMatrix isCardinality isLaidOut isLive isRefusal labelStyle land
@@ -39,7 +39,7 @@ it("hands other packs only the Doom names they import", () => {
     numberVariable oldVariableNames onDeck onTop orderKeyBetween paintedFace
     paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit pictureProblems
     placeArrowheads placeBox presetHolds presetOutline propOf props readColor readEdit readFold
-    readIntent readLanded readLinkAddress readNodeId readRunEdit readRuns readStoredNode redactDeck redactable
+    readIntent readLanded readLinkAddress readNodeId readRunEdit readRuns readStoredNode readableAccent redactDeck redactable
     refitBox refusalKinds reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots
     rev revsToJson routeDistance routeSpots runsToJson sameColor sameValue shapeNames siblingOrder siteSpot slideBackground
     slideClone slideGroups slideKeyText slideLayoutProblems slideOf slideStartWrites slideStarts slidesOf

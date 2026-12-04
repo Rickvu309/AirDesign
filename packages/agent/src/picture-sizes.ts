@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 
 import type { DeckHost } from "./deck-host.js"
 
-type Natural = { readonly width: number; readonly height: number }
+type Natural = { readonly width: number; readonly height: number; readonly vector?: boolean }
 
 function imageAssets(fold: doom.Doom, slides: readonly doom.NodeId[]): readonly string[] {
   const assets = slides.flatMap((slide) =>
@@ -27,7 +27,12 @@ export async function pictureSizes(
   return new Map(
     [...found.values()].flatMap((image) =>
       image.ok && image.width !== undefined && image.height !== undefined
-        ? [[image.asset, { width: image.width, height: image.height }] as const]
+        ? [
+            [
+              image.asset,
+              { width: image.width, height: image.height, ...(image.vector ? { vector: true } : {}) },
+            ] as const,
+          ]
         : [],
     ),
   )

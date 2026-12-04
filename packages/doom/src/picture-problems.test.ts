@@ -52,4 +52,10 @@ describe("picture problems: what a slide's pictures lack", () => {
     const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [slot([image("fill")])] }] })
     expect(pictureProblems(grown.doom, grown.slides, measure, new Map(), sharp)).toEqual([])
   })
+
+  it("leaves alone an SVG drawn far past its own pixels, since a vector stays sharp", () => {
+    const grown = doomFromTree({ theme: plainTheme, slides: [{ children: [slot([image("fit")])] }] })
+    const svg = new Map([["photo", { width: 24, height: 15, vector: true }]])
+    expect(pictureProblems(grown.doom, grown.slides, measure, svg, sharp)).toEqual([])
+  })
 })

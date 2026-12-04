@@ -27,6 +27,8 @@ export type NamedImage =
       readonly width?: number
       readonly height?: number
       readonly alpha?: boolean
+      readonly vector?: boolean
+      readonly brand?: { readonly name: string; readonly color?: doom.Hex }
     }
   | { readonly ok: false; readonly refusal: ImageRefusal }
 
@@ -70,6 +72,7 @@ export function pictureSizes(images: NamedImages): ReadonlyMap<string, doom.Natu
                 width: image.width,
                 height: image.height,
                 ...(image.alpha === undefined ? {} : { alpha: image.alpha }),
+                ...(image.vector === true ? { vector: true } : {}),
               },
             ] as const,
           ]
@@ -81,7 +84,9 @@ export function pictureSizes(images: NamedImages): ReadonlyMap<string, doom.Natu
 export function withAsset(intent: doom.Intent, images: NamedImages): doom.Intent {
   const fill = "fill" in intent ? intent.fill : undefined
   const found = typeof fill === "object" && "image" in fill ? images.get(fill.image) : undefined
-  return found?.ok === true ? ({ ...intent, fill: { image: found.asset } } as doom.Intent) : intent
+  if (found?.ok !== true) return intent
+  const named = intent.op === "insert" && intent.name === undefined && found.brand !== undefined
+  return { ...intent, fill: { image: found.asset }, ...(named ? { name: found.brand!.name } : {}) } as doom.Intent
 }
 
 export function pictureProblem(address: string, field: string, images: NamedImages | undefined): Answer | undefined {
