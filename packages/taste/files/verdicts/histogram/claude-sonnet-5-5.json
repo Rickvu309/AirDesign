@@ -1,514 +1,14 @@
 {
   "block": "histogram",
-  "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+  "definition": "sha256:7687fb34b1dccf1ff72ab06ae040e75e760006d9155caabcd20dda1c23d3db96",
   "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
-    "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
-    "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
-    "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
-    "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
-    "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
-  },
-  "answers": {
-    "clinical": {
-      "histogram-equal-bins": {
-        "answer": "yes",
-        "evidence": "Nine columns each about 140 px wide with 2-week edges 0,2,...,16+; only the last bin is open and named 16+."
-      },
-      "histogram-small-gaps": {
-        "answer": "yes",
-        "evidence": "Gaps are about 46 px against 140 px columns, a third of the column width, so the outline reads as one shape."
-      },
-      "histogram-bin-labels": {
-        "answer": "yes",
-        "evidence": "Bin edges 0 to 16+ sit between columns and the axis title Weeks from first notice to payment names measure and unit once."
-      },
-      "histogram-zero": {
-        "answer": "yes",
-        "evidence": "All columns rise from one baseline at zero and the share is printed above each column."
-      },
-      "histogram-one-distribution": {
-        "answer": "yes",
-        "evidence": "One set of nine columns summing to 100 percent, nothing stacked."
-      },
-      "histogram-focus": {
-        "answer": "yes",
-        "evidence": "Only the 12-14, 14-16 and 16+ tail columns are blue; the other six are one light grey."
-      },
-      "histogram-distribution-message": {
-        "answer": "yes",
-        "evidence": "Title is about the tail of the shape, 14 percent (6+4+4) at 12 weeks or more, not a ranking of named items."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black percentage labels on white; the bold blue-tail labels are also dark on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis title says what the bins measure; percentages sit on their columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Weeks and claims wording is the same in title, subtitle and axis."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All tick, value and axis text is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate tick and axis text on white above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 14% of claims take 12 weeks or more to pay at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The three blue columns 6+4+4 add to 14 percent, exactly what the title states."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle Share of home insurance claims paid in FY26, % gives measure, unit and period; no geography to add."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source: AirDesign, home insurance claim payment times, FY26 names the dataset and year."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on white about 6:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the x-axis ticks are bare numbers 0, 2, 4 ... 12, 14 and 16+ under grey columns with blue tail columns; the axis title is not a category."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: nine vertical columns rise from one baseline with percentage labels above them, and there are no category labels beside bars."
-      }
-    },
-    "consulting": {
-      "histogram-equal-bins": {
-        "answer": "yes",
-        "evidence": "Nine equal columns about 140 px wide, 2-week edges, last bin open and named 16+."
-      },
-      "histogram-small-gaps": {
-        "answer": "yes",
-        "evidence": "Gaps about 46 px versus 140 px columns, clearly narrower."
-      },
-      "histogram-bin-labels": {
-        "answer": "yes",
-        "evidence": "Edges 0 to 16+ labelled under the gaps; axis title Weeks from first notice to payment appears once."
-      },
-      "histogram-zero": {
-        "answer": "yes",
-        "evidence": "Columns all stand on one zero baseline, shares printed on top."
-      },
-      "histogram-one-distribution": {
-        "answer": "yes",
-        "evidence": "One distribution of nine columns, no stacking."
-      },
-      "histogram-focus": {
-        "answer": "yes",
-        "evidence": "Only the last three columns are bright blue; the rest are one grey."
-      },
-      "histogram-distribution-message": {
-        "answer": "yes",
-        "evidence": "Message is the share in the tail, 6+4+4 = 14 percent, about shape not ranked items."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis title and bin edges make every label's target clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Same weeks and claims wording throughout."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey tick text on white about 5.7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Blue tail columns sum to 14 percent, matching the title."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, unit and FY26."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names home insurance claim payment times dataset, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.7:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the ticks under the vertical columns are short numbers 0 to 14 and 16+, with the last three columns in bright blue."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: grey and bright blue columns stand vertically on a baseline, labelled by percentages above and week ticks below, not by labels at their side."
-      }
-    },
-    "editorial": {
-      "histogram-equal-bins": {
-        "answer": "yes",
-        "evidence": "Nine columns of equal width, 2-week bins, final bin named 16+."
-      },
-      "histogram-small-gaps": {
-        "answer": "yes",
-        "evidence": "About 46 px gaps against 140 px columns."
-      },
-      "histogram-bin-labels": {
-        "answer": "yes",
-        "evidence": "Edge labels 0 to 16+ and one axis title Weeks from first notice to payment."
-      },
-      "histogram-zero": {
-        "answer": "yes",
-        "evidence": "Columns start at a common zero baseline with percentages above."
-      },
-      "histogram-one-distribution": {
-        "answer": "yes",
-        "evidence": "Single set of columns, nothing stacked."
-      },
-      "histogram-focus": {
-        "answer": "yes",
-        "evidence": "Last three columns rust, all others one warm grey."
-      },
-      "histogram-distribution-message": {
-        "answer": "yes",
-        "evidence": "Title states the tail share, 14 percent, a shape claim."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis title and edges clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Same weeks and claims wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey ticks on cream about 5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Rust columns total 14 percent, as titled."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, unit, FY26."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, grey subtitle on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names home insurance claim payment times, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on cream about 5:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the x-axis shows only numeric ticks 0, 2 ... 14, 16+ beneath warm grey columns, with three rust columns at the tail."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: warm grey and rust vertical columns with percentage labels on top, so there are no category labels beside horizontal bars."
-      }
-    },
-    "midnight": {
-      "histogram-equal-bins": {
-        "answer": "yes",
-        "evidence": "Nine equal columns, last bin open and named 16+."
-      },
-      "histogram-small-gaps": {
-        "answer": "yes",
-        "evidence": "About 46 px gaps versus 140 px dark-grey columns."
-      },
-      "histogram-bin-labels": {
-        "answer": "yes",
-        "evidence": "Edge labels 0 to 16+ and one axis title for measure and unit."
-      },
-      "histogram-zero": {
-        "answer": "yes",
-        "evidence": "Columns share a zero baseline; shares printed above."
-      },
-      "histogram-one-distribution": {
-        "answer": "yes",
-        "evidence": "One distribution only."
-      },
-      "histogram-focus": {
-        "answer": "yes",
-        "evidence": "Last three columns light blue, the rest one dark slate."
-      },
-      "histogram-distribution-message": {
-        "answer": "yes",
-        "evidence": "Title is about the tail, 14 percent at 12 weeks or more."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on dark navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis title and edges clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Same weeks and claims wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue ticks on navy above 7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Light-blue columns 6+4+4 = 14 percent as titled."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, unit, FY26."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey subtitle on dark navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names claim payment times dataset, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue on navy above 7:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the dark slide's x-axis has only short numeric ticks 0 to 14 and 16+ under slate columns, with three light blue tail columns."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: slate and light blue vertical columns sit on a baseline with values above them, and no labels stand beside bars."
-      }
-    },
-    "neutral": {
-      "histogram-equal-bins": {
-        "answer": "yes",
-        "evidence": "Nine equal columns, 2-week bins, last open bin 16+."
-      },
-      "histogram-small-gaps": {
-        "answer": "yes",
-        "evidence": "Gaps about 46 px against 140 px columns."
-      },
-      "histogram-bin-labels": {
-        "answer": "yes",
-        "evidence": "Edge labels and a single axis title with unit."
-      },
-      "histogram-zero": {
-        "answer": "yes",
-        "evidence": "Common zero baseline, percentages on columns."
-      },
-      "histogram-one-distribution": {
-        "answer": "yes",
-        "evidence": "One set of columns."
-      },
-      "histogram-focus": {
-        "answer": "yes",
-        "evidence": "Last three columns blue, others one light grey."
-      },
-      "histogram-distribution-message": {
-        "answer": "yes",
-        "evidence": "Title states tail share of 14 percent."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis title and edges clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Same wording throughout."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey ticks on white about 5.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Blue columns add to 14 percent."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, unit, FY26."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names claim payment times, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.5:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The x-axis uses numeric week bins (0, 2, 4 ... 16+) and an axis title 'Weeks from first notice to payment'; no long category names."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: light grey vertical columns with three royal blue tail columns share a baseline, and the only labels are values above and numeric ticks below."
-      }
-    },
-    "technical": {
-      "histogram-equal-bins": {
-        "answer": "yes",
-        "evidence": "Nine equal columns, last bin named 16+."
-      },
-      "histogram-small-gaps": {
-        "answer": "yes",
-        "evidence": "Gaps about 46 px against 140 px columns."
-      },
-      "histogram-bin-labels": {
-        "answer": "yes",
-        "evidence": "Edge labels 0 to 16+, one axis title with unit."
-      },
-      "histogram-zero": {
-        "answer": "yes",
-        "evidence": "Zero baseline with percentages above."
-      },
-      "histogram-one-distribution": {
-        "answer": "yes",
-        "evidence": "One distribution."
-      },
-      "histogram-focus": {
-        "answer": "yes",
-        "evidence": "Last three columns navy, others one blue-grey."
-      },
-      "histogram-distribution-message": {
-        "answer": "yes",
-        "evidence": "Title is the tail share, 14 percent."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on near-white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Axis title and edges clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Same wording throughout."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate ticks on near-white above 7:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Navy columns add to 14 percent."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, unit, FY26."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, slate subtitle on near-white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names claim payment times, FY26."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate on near-white above 7:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: ticks are the numbers 0, 2, 4 ... 14, 16+ under pale grey-blue columns, with the last three in dark navy."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the nine columns are vertical on a pale slide, with percentage labels above and numeric ticks below, not labels beside bars."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
@@ -1004,50 +504,1279 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+      "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
+      "images": {
+        "clinical": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+        "consulting": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+        "editorial": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+        "midnight": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+        "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+        "technical": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:28ea870a2dce2510888859aac9b1022cb8fa4eac02a2c41fb32a9a5a5ccb72e3",
+          "freshHash": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "consulting": {
+          "judgedHash": "sha256:b03787948448d6b6dd8f842bd1cda8b9eaed2c5b9cd9a8ed5ae8367d6a1c883b",
+          "freshHash": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        },
+        "editorial": {
+          "judgedHash": "sha256:d2e05a238b0eaafc2b49fe304a1f93891ee54b3825094f880e41eed479c47991",
+          "freshHash": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 7
+        },
+        "midnight": {
+          "judgedHash": "sha256:a8c0b1650b146569c8d963a5ef7b7f463650b7bc0ab12cad636ff7b473c7c834",
+          "freshHash": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "neutral": {
+          "judgedHash": "sha256:439c2ebd4f6e7234320887aad076c64cb03ab797b916005b6c15b84b605c5244",
+          "freshHash": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 8
+        },
+        "technical": {
+          "judgedHash": "sha256:3668db64acc2b94c0ba6b4a1c77dcf6754ee562a4966fc1db121f24ddb16d374",
+          "freshHash": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00038580246913580245,
+          "maxChannelDelta": 26
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "Nine columns each about 140 px wide with 2-week edges 0,2,...,16+; only the last bin is open and named 16+."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "Gaps are about 46 px against 140 px columns, a third of the column width, so the outline reads as one shape."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "Bin edges 0 to 16+ sit between columns and the axis title Weeks from first notice to payment names measure and unit once."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "All columns rise from one baseline at zero and the share is printed above each column."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "One set of nine columns summing to 100 percent, nothing stacked."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "Only the 12-14, 14-16 and 16+ tail columns are blue; the other six are one light grey."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "Title is about the tail of the shape, 14 percent (6+4+4) at 12 weeks or more, not a ranking of named items."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black percentage labels on white; the bold blue-tail labels are also dark on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis title says what the bins measure; percentages sit on their columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Weeks and claims wording is the same in title, subtitle and axis."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All tick, value and axis text is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate tick and axis text on white above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 14% of claims take 12 weeks or more to pay at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The three blue columns 6+4+4 add to 14 percent, exactly what the title states."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle Share of home insurance claims paid in FY26, % gives measure, unit and period; no geography to add."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source: AirDesign, home insurance claim payment times, FY26 names the dataset and year."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on white about 6:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the x-axis ticks are bare numbers 0, 2, 4 ... 12, 14 and 16+ under grey columns with blue tail columns; the axis title is not a category."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: nine vertical columns rise from one baseline with percentage labels above them, and there are no category labels beside bars."
+          }
+        },
+        "consulting": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "Nine equal columns about 140 px wide, 2-week edges, last bin open and named 16+."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "Gaps about 46 px versus 140 px columns, clearly narrower."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "Edges 0 to 16+ labelled under the gaps; axis title Weeks from first notice to payment appears once."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "Columns all stand on one zero baseline, shares printed on top."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "One distribution of nine columns, no stacking."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "Only the last three columns are bright blue; the rest are one grey."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "Message is the share in the tail, 6+4+4 = 14 percent, about shape not ranked items."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis title and bin edges make every label's target clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Same weeks and claims wording throughout."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey tick text on white about 5.7:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Blue tail columns sum to 14 percent, matching the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, unit and FY26."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names home insurance claim payment times dataset, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.7:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the ticks under the vertical columns are short numbers 0 to 14 and 16+, with the last three columns in bright blue."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: grey and bright blue columns stand vertically on a baseline, labelled by percentages above and week ticks below, not by labels at their side."
+          }
+        },
+        "editorial": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "Nine columns of equal width, 2-week bins, final bin named 16+."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "About 46 px gaps against 140 px columns."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "Edge labels 0 to 16+ and one axis title Weeks from first notice to payment."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "Columns start at a common zero baseline with percentages above."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "Single set of columns, nothing stacked."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "Last three columns rust, all others one warm grey."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "Title states the tail share, 14 percent, a shape claim."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis title and edges clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Same weeks and claims wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey ticks on cream about 5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Rust columns total 14 percent, as titled."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, unit, FY26."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, grey subtitle on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names home insurance claim payment times, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on cream about 5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the x-axis shows only numeric ticks 0, 2 ... 14, 16+ beneath warm grey columns, with three rust columns at the tail."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: warm grey and rust vertical columns with percentage labels on top, so there are no category labels beside horizontal bars."
+          }
+        },
+        "midnight": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "Nine equal columns, last bin open and named 16+."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "About 46 px gaps versus 140 px dark-grey columns."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "Edge labels 0 to 16+ and one axis title for measure and unit."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "Columns share a zero baseline; shares printed above."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "One distribution only."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "Last three columns light blue, the rest one dark slate."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "Title is about the tail, 14 percent at 12 weeks or more."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis title and edges clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Same weeks and claims wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue ticks on navy above 7:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Light-blue columns 6+4+4 = 14 percent as titled."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, unit, FY26."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey subtitle on dark navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names claim payment times dataset, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue on navy above 7:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the dark slide's x-axis has only short numeric ticks 0 to 14 and 16+ under slate columns, with three light blue tail columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: slate and light blue vertical columns sit on a baseline with values above them, and no labels stand beside bars."
+          }
+        },
+        "neutral": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "Nine equal columns, 2-week bins, last open bin 16+."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "Gaps about 46 px against 140 px columns."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "Edge labels and a single axis title with unit."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "Common zero baseline, percentages on columns."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "One set of columns."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "Last three columns blue, others one light grey."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "Title states tail share of 14 percent."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis title and edges clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Same wording throughout."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey ticks on white about 5.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Blue columns add to 14 percent."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, unit, FY26."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names claim payment times, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The x-axis uses numeric week bins (0, 2, 4 ... 16+) and an axis title 'Weeks from first notice to payment'; no long category names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: light grey vertical columns with three royal blue tail columns share a baseline, and the only labels are values above and numeric ticks below."
+          }
+        },
+        "technical": {
+          "histogram-equal-bins": {
+            "answer": "yes",
+            "evidence": "Nine equal columns, last bin named 16+."
+          },
+          "histogram-small-gaps": {
+            "answer": "yes",
+            "evidence": "Gaps about 46 px against 140 px columns."
+          },
+          "histogram-bin-labels": {
+            "answer": "yes",
+            "evidence": "Edge labels 0 to 16+, one axis title with unit."
+          },
+          "histogram-zero": {
+            "answer": "yes",
+            "evidence": "Zero baseline with percentages above."
+          },
+          "histogram-one-distribution": {
+            "answer": "yes",
+            "evidence": "One distribution."
+          },
+          "histogram-focus": {
+            "answer": "yes",
+            "evidence": "Last three columns navy, others one blue-grey."
+          },
+          "histogram-distribution-message": {
+            "answer": "yes",
+            "evidence": "Title is the tail share, 14 percent."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on near-white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Axis title and edges clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Same wording throughout."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate ticks on near-white above 7:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Navy columns add to 14 percent."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, unit, FY26."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, slate subtitle on near-white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names claim payment times, FY26."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate on near-white above 7:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: ticks are the numbers 0, 2, 4 ... 14, 16+ under pale grey-blue columns, with the last three in dark navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the nine columns are vertical on a pale slide, with percentage labels above and numeric ticks below, not labels beside bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "histogram-equal-bins",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "histogram-small-gaps",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "histogram-bin-labels",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "histogram-zero",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "histogram-one-distribution",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "histogram-focus",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "histogram-distribution-message",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "histogram-equal-bins",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "histogram-small-gaps",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "histogram-bin-labels",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "histogram-zero",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "histogram-one-distribution",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "histogram-focus",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "histogram-distribution-message",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "histogram-equal-bins",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "histogram-small-gaps",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "histogram-bin-labels",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "histogram-zero",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "histogram-one-distribution",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "histogram-focus",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "histogram-distribution-message",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "histogram-equal-bins",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "histogram-small-gaps",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "histogram-bin-labels",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "histogram-zero",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "histogram-one-distribution",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "histogram-focus",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "histogram-distribution-message",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "histogram-equal-bins",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "histogram-small-gaps",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "histogram-bin-labels",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "histogram-zero",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "histogram-one-distribution",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "histogram-focus",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "histogram-distribution-message",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "histogram-equal-bins",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "histogram-small-gaps",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "histogram-bin-labels",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "histogram-zero",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "histogram-one-distribution",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "histogram-focus",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "histogram-distribution-message",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:28ea870a2dce2510888859aac9b1022cb8fa4eac02a2c41fb32a9a5a5ccb72e3",
-      "freshHash": "sha256:e67d1b431092b08fd6b7ce77be5b7e0503332145f57d6fb19e6f231d9bc4b5dc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "consulting": {
-      "judgedHash": "sha256:b03787948448d6b6dd8f842bd1cda8b9eaed2c5b9cd9a8ed5ae8367d6a1c883b",
-      "freshHash": "sha256:c84779541b7b13185606c8aac5bda54948a2df601369c36d31332bfa434d533e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "editorial": {
-      "judgedHash": "sha256:d2e05a238b0eaafc2b49fe304a1f93891ee54b3825094f880e41eed479c47991",
-      "freshHash": "sha256:3da4f863fc35880afd2b55596699ad82f85b93a04c3ee30d4a85ba2bdfd33517",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:a8c0b1650b146569c8d963a5ef7b7f463650b7bc0ab12cad636ff7b473c7c834",
-      "freshHash": "sha256:99256da4381fbd7d5396f839bce181141bd975be4ed0a734d17905039938c026",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:439c2ebd4f6e7234320887aad076c64cb03ab797b916005b6c15b84b605c5244",
-      "freshHash": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:3668db64acc2b94c0ba6b4a1c77dcf6754ee562a4966fc1db121f24ddb16d374",
-      "freshHash": "sha256:924398413fc5f9fb8c324bd4eeedeebda3fa3bfc86bb5d5cef6ea82e3a64148a",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00038580246913580245,
-      "maxChannelDelta": 26
-    }
-  }
+  ]
 }

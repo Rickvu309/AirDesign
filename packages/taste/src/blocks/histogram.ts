@@ -127,6 +127,8 @@ function plotOf(bins: readonly Bin[], edges: readonly Edge[], light: (bin: Bin) 
         side: "bottom",
         at: 0,
         ticks: edges.map(({ text, at }) => ({ text, at, name: `Edge: ${text}` })),
+        mark: "long",
+        spacing: "close",
         emphasis: "muted",
         baseline: "default",
         baselineName: "Zero line",
