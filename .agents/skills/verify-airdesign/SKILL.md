@@ -51,6 +51,7 @@ To prove what no journey covers, write a file that exports `default async functi
 - `failReply(route, { status, json }?)`: fail the connection or answer that status until `restore()`.
 - `aira(scripts)`: recorded streams for the next Aira calls (`features/aira-turn.md`).
 - `mail(to)`, `mailParts(to)`: the last mail to that address, and its `code` and `link`.
+- `origin`: the run's app origin, for a plain `fetch`.
 - `siteOrigin`, `useSite()`: the site's origin, and the call that sends the sign-in redirect there.
 - `countryHeader`: the visitor-country header name.
 - `capture(label)`: a screenshot and an ARIA snapshot.
@@ -94,11 +95,11 @@ For every change a person sees:
 
 ### Fast
 
-`$V bench` times the editor on a 40-slide deck, on the merge base and this checkout, and says `slower` only when the gap beats both spreads and 5 %. A PR that touches the editor's gestures pastes its table in `## Proof`. See [bench.md](bench.md).
+`$V bench` times the editor on a 40-slide deck, on the merge base and this checkout, and says `slower` only when the gap beats both spreads and 5 %. A PR that touches the editor's gestures puts its table under the body's `**Proof:**` line, or in the tree's details block. See [bench.md](bench.md).
 
 ## Pick the proof
 
-`pnpm gate` skips the browser tests on this machine, and `ci` runs them. Before `pnpm land`, run `pnpm prove`, which runs the tests, specs, replays and look states the diff reaches, and quote its `proof.md` in `## Proof`. `--plan` prints the plan and runs nothing. [prove-and-suites.md](prove-and-suites.md) has the rules and `$V suites`.
+`pnpm gate` skips the browser tests on this machine, and `ci` runs them. Before `pnpm land`, run `pnpm prove`, which runs the tests, specs, replays and look states the diff reaches, and quote its `proof.md` on the body's `**Proof:**` line, or in the tree's details block. `--plan` prints the plan and runs nothing. [prove-and-suites.md](prove-and-suites.md) has the rules and `$V suites`.
 
 ## Stop
 

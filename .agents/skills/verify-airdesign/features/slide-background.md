@@ -23,7 +23,7 @@ Preconditions:
 
 - **Specs.** `pnpm test:browser tests/browser/editor-design.spec.ts tests/browser/editor-gradient-fill.spec.ts` sets a solid, a gradient, a template colour and a picture on the background, reads each from the saved slide node, undoes and reloads.
 - **In a scratch journey.** Make a deck with `newDoomDeck`, click `button "Design"`, click the button whose name starts `Background color`, pick a template colour, press Escape, and poll `post(doomRoutes.open, { deck }, cookie)` until the slide node's `fills[0].color` names it. Click the slide, press Ctrl/Cmd+Z, and poll until it does not.
-- **Agent.** Over MCP, `get` in `airdesign_execute`, then `airdesign_execute` with the change `{ "op": "set", "target": "<slide>", "fill": "#1F4E79" }`. The open editor paints it, and `doomRoutes.open` holds the slide node's new `fills`.
+- **Agent.** Over MCP, `get` in `airdesign_execute`, then `airdesign_execute` with the script `update({ target: "<slide>", fill: "#1F4E79" })`. The open editor paints it, and `doomRoutes.open` holds the slide node's new `fills`.
 - **States for look.** The states named above.
 
 ## Gotchas

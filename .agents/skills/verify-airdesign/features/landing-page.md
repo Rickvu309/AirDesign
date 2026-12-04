@@ -17,7 +17,7 @@ The site's home page, `${siteOrigin}/`, is a document a thumb can read: it scrol
 
 ## Driving it with verify-airdesign
 
-- `$V look <run> landing-hero-phone`, and the other `landing-*` states: `landing-hero`, `landing-hero-landscape`, `landing-hero-narrow`, `landing-product-phone`, `landing-agents-phone`, `landing-pricing-phone`, `landing-footer-phone`. Each is a capture of journey `landing-pages` at a named viewport and scroll.
+- `$V look <run> landing-hero-phone`, and the other `landing-*` states: `landing-hero`, `landing-hero-landscape`, `landing-hero-narrow`, `landing-product-phone`, `landing-agents-phone`, `landing-pricing-phone`, `landing-footer-phone`. Each is a capture of journey `landing-pages` at a named viewport and scroll. `landing-product-playing`, `landing-product-paused` and `landing-product-reduced` drive the product demo themselves.
 - `pnpm test:browser tests/browser/site-mobile.spec.ts` builds the site and checks the rules above in Chromium with touch emulation.
 
 ## Gotchas

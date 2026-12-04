@@ -27,7 +27,7 @@ Preconditions:
 - `$V doctor <run>` is ok.
 - `tests/browser/fixtures/picture.png` exists (480 by 320 px).
 
-- **Browser tests.** `pnpm test:browser tests/browser/editor-picture.spec.ts`: a dropped `picture.png` lands at the drop point at 1.5 to 1, its asset is on the server and `deckRoutes.media` answers ok, undo and redo, a reload and a fresh device paint it; a pasted picture lands centred and a text file lands nothing with `Unable to add image.`; a drop while the upload fails lands, and the upload goes through once the device is back online. `tests/browser/editor-design.spec.ts` picks an image fill for a shape, the slide background and a picture's Replace.
+- **Browser tests.** `pnpm test:browser tests/browser/editor-picture.spec.ts`: a dropped `picture.png` lands at the drop point at 1.5 to 1, its asset is on the server and `deckRoutes.media` answers ok, undo and redo, a reload and a fresh device paint it; a pasted picture lands centred and a text file lands nothing with `Choose a PNG, JPEG or GIF image.`; a drop while the upload fails lands, and the upload goes through once the device is back online. `tests/browser/editor-design.spec.ts` picks an image fill for a shape, the slide background and a picture's Replace.
 - **States for look.** `picture-added`, `picture-uploading` (a picture whose bytes this device lacks), `design-picture-fill`, `panel-picture`.
 
 ## Gotchas
