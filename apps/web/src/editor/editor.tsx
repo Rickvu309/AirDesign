@@ -505,6 +505,7 @@ export function Editor({
     measure: () => measuring.current,
     ...open,
   })
+  const deckTemplate = useDeckTemplate(open.remote === undefined ? id : null, start.templateAccess)
   if (opening.status === "missing") return <NotFoundPage kind="deck" />
   if (opening.status === "loading")
     return (
@@ -512,7 +513,6 @@ export function Editor({
         <div className="h-full bg-canvas" />
       </div>
     )
-  const deckTemplate = useDeckTemplate(open.remote === undefined ? id : null, start.templateAccess)
   const started = {
     ...start,
     ...(request === undefined ? {} : { aira: { ...start.aira, request } }),
