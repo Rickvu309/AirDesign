@@ -53,6 +53,6 @@ it("hands tests and the bench the Doom names only they import, behind @airdesign
   expect(exportedNames("packages/doom/src/testing/index.ts")).toEqual(
     `CorpusDeck IntentColor LogoFile Run Tree activeParts agentReadFixture board boardDeckIntents boxMatrix colorVars
     compileIntent compileIntents defaults elementsOnDeck foldToJson freeLineEnds invert invertRun logoCorpus notesText placeSlide placement
-    privacyCorpus seededDraw sharedFoldJson starts testTheme variableCategories`.split(/\s+/),
+    privacyCorpus seededDraw sharedFoldJson starts testTheme themeProblems variableCategories`.split(/\s+/),
   )
 })

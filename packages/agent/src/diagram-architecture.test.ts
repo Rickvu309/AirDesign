@@ -1,7 +1,18 @@
 import { blocks } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
-import { blockScript, clean, type Drawing, near, refused, styles, wellJoined } from "./testing/diagram-drawing.js"
+import {
+  blockScript,
+  clean,
+  type Drawing,
+  near,
+  overlaps,
+  type Rect,
+  refused,
+  segments,
+  styles,
+  wellJoined,
+} from "./testing/diagram-drawing.js"
 
 type Element = {
   readonly name: string
@@ -209,5 +220,119 @@ describe("the architecture block", () => {
       path: [],
     }
     expect(await said(crowded)).toMatch(/overlaps|needs \d+ px/)
+  })
+})
+
+type Zoned = System & {
+  readonly elements: readonly (Element & { readonly icon: string })[]
+  readonly zones: readonly { readonly name: string; readonly icon: string; readonly within?: string }[]
+}
+
+const served = (name: string, layer: string, icon: string, technology = "Go"): Element & { icon: string } => ({
+  ...part(name, layer, "Service", technology, "Does its job"),
+  icon,
+})
+
+const cloud: Zoned = {
+  elements: [
+    served("Shoppers", "Internet", "users", "Browser"),
+    served("Load balancer", "Public subnet", "aws/elb", "ALB"),
+    served("Orders", "Private subnet", "aws/lambda", "Lambda"),
+    served("Payments", "Private subnet", "aws/lambda", "Lambda"),
+    served("Orders DB", "Data subnet", "aws/aurora", "Aurora"),
+  ],
+  links: [
+    link("Shoppers", "Load balancer", "Sends orders", "HTTPS"),
+    link("Load balancer", "Orders", "Routes orders", "HTTP"),
+    link("Load balancer", "Payments", "Routes payments", "HTTP"),
+    link("Orders", "Orders DB", "Writes orders", "SQL"),
+  ],
+  path: [],
+  zones: [
+    { name: "AWS Cloud", icon: "aws/cloud" },
+    { name: "VPC", icon: "aws/vpc-group", within: "AWS Cloud" },
+    { name: "Public subnet", icon: "aws/public-subnet", within: "VPC" },
+    { name: "Private subnet", icon: "aws/private-subnet", within: "VPC" },
+    { name: "Data subnet", icon: "aws/private-subnet", within: "VPC" },
+  ],
+}
+
+const inside = (inner: Rect, outer: Rect) =>
+  inner.x >= outer.x &&
+  inner.y >= outer.y &&
+  inner.x + inner.w <= outer.x + outer.w &&
+  inner.y + inner.h <= outer.y + outer.h
+
+function zonesDrawn(drawing: Drawing, system: Zoned) {
+  const cards = new Map(system.elements.map(({ name }) => [name, drawing.framed(name)]))
+  for (const { name, layer, icon } of system.elements) {
+    const card = cards.get(name)!
+    expect(inside(drawing.named(`${name} icon`).box, card.box), `${name} holds its icon`).toBe(true)
+    expect(drawing.layers.find((each) => each.name === `${name} icon`)!.stroke === "", icon).toBe(icon.includes("/"))
+    const zone = system.zones.find((each) => each.name === layer)
+    if (zone !== undefined)
+      expect(inside(card.box, drawing.framed(zone.name).box), `${name} sits in ${layer}`).toBe(true)
+  }
+  for (const { name, within } of system.zones) {
+    if (within !== undefined) expect(inside(drawing.framed(name).box, drawing.framed(within).box), name).toBe(true)
+    expect(drawing.named(`${name} name`).text).toBe(name)
+  }
+  const ids = new Map([...cards].map(([name, { id }]) => [id, name]))
+  for (const { from, to, over } of system.links) {
+    const line = drawing.lines.find((each) => each.name === `${from} to ${to}`)!
+    expect(line.text, line.name).toBe(over)
+    expect([ids.get(line.from), ids.get(line.to)]).toEqual([from, to])
+    for (const [name, card] of cards)
+      if (name !== from && name !== to)
+        for (const [a, b] of segments(line.points))
+          expect(
+            overlaps(
+              {
+                x: Math.min(a.x, b.x),
+                y: Math.min(a.y, b.y),
+                w: Math.abs(a.x - b.x) || 0.01,
+                h: Math.abs(a.y - b.y) || 0.01,
+              },
+              card.box,
+            ),
+            `${line.name} passes behind ${name}`,
+          ).toBe(false)
+  }
+}
+
+describe("the architecture block with zones", () => {
+  for (const style of ["technical", "midnight", "neutral"])
+    it(`nests service cards three zones deep in ${style}, each link labelled with its protocol and behind no card`, async () => {
+      const drawing = await clean(style, blockScript("architecture", cloud))
+      zonesDrawn(drawing, cloud)
+      const across = drawing.lines.find((each) => each.name === "Shoppers to Load balancer")!
+      expect(new Set(across.points.map(({ y }) => Math.round(y))).size, "cards at every depth line up").toBe(1)
+    })
+
+  it("lays out without zones exactly as before when zones are empty", async () => {
+    systemDrawn(await clean("neutral", blockScript("architecture", { ...sample, zones: [] })), sample)
+  })
+
+  it("stops with a sentence the agent can act on", async () => {
+    const said = async (zones: Zoned["zones"], elements: Zoned["elements"] = cloud.elements) =>
+      refused(blockScript("architecture", { ...cloud, elements, zones } as Record<string, unknown>))
+    const [outer, vpc, ...subnets] = cloud.zones
+    expect(await said([outer!, { ...vpc!, within: "Region" }, ...subnets])).toContain(
+      "VPC sits within Region, which is no zone",
+    )
+    expect(await said([{ ...outer!, within: "VPC" }, vpc!, ...subnets])).toContain("sits within itself")
+    expect(await said([...cloud.zones, { name: "Region", icon: "aws/region" }])).toContain("Region holds no layer")
+    expect(await said([...cloud.zones, { name: "Orders", icon: "aws/lambda" }])).toContain(
+      'Orders\\" names a part and a zone',
+    )
+    expect(await said([outer!, vpc!, subnets[0]!, { ...subnets[1]!, within: "" }, subnets[2]!])).toContain(
+      "AWS Cloud holds Public subnet and Data subnet but not Private subnet, which runs between them: place Private subnet in AWS Cloud too",
+    )
+    expect(await said(cloud.zones, [...cloud.elements, served("Queue", "Queue subnet", "aws/sqs")])).toContain(
+      "a system takes 2 to 4 layers, not 5",
+    )
+    expect(
+      await said([...cloud.zones.slice(0, 2), { ...cloud.zones[2]!, icon: "aws/nope" }, ...cloud.zones.slice(3)]),
+    ).toContain("aws/nope is not an icon AirDesign holds")
   })
 })

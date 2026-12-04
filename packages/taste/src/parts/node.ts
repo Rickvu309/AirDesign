@@ -1,4 +1,5 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
+import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { aligns, textAfter, textLayer } from "./text-layer.js"
 import { cardLayer } from "./card.js"
@@ -41,6 +42,7 @@ export const node = definePart({
     textPart: choice(["node", "label"], "node"),
     detailPart: choice(["text", "tag", "value-label"], "text"),
     treatment: choice(["shape", "card", "panel"], "shape"),
+    icon: text(""),
   },
   variants: [...emphases, ...kinds],
   settings: {
@@ -79,6 +81,11 @@ export const node = definePart({
       radius: "{part.node.participant.radius}",
     },
     card: { fill: "background2", outline: "accent1", weight: "{part.node.card.weight}" },
+    service: {
+      icon: "{part.node.icon}",
+      gap: "{part.node.icon.gap}",
+      stroke: "{stroke.icon}",
+    },
     panel: {
       inset: "{part.node.panel.inset}",
       gap: "{part.node.panel.gap}",
@@ -103,6 +110,7 @@ export const node = definePart({
       detail: detailKind,
       detailPart,
       treatment,
+      icon,
       ...words
     },
     {
@@ -120,6 +128,7 @@ export const node = definePart({
       participant,
       card,
       panel,
+      service,
     },
     content,
   ) => {
@@ -188,7 +197,7 @@ export const node = definePart({
           : dashed
             ? { color: border, weight: borders.dashed }
             : undefined
-    return {
+    const shaped: TemplateNode = {
       ...layer,
       props: {
         ...layer.props,
@@ -209,5 +218,59 @@ export const node = definePart({
         stroke: { weight: ringed?.weight ?? weight, align: "inside", dash: dashed ? "dash" : "solid" },
       },
     }
+    return icon === "" || !step ? shaped : serviceCard(shaped, icon, padding, service)
   },
 })
+
+function serviceCard(
+  shaped: TemplateNode,
+  icon: string,
+  padding: number | `{${string}}`,
+  { icon: side, gap, stroke }: { icon: `{${string}}`; gap: `{${string}}`; stroke: `{${string}}` },
+): TemplateNode {
+  const { text: words, fills, strokes, stroke: edge } = shaped.props ?? {}
+  if (typeof words !== "object") throw new Error("node: its name draws as text")
+  const name = shaped.name ?? "Node"
+  const packed = icon.includes("/") && !icon.startsWith("lucide/")
+  return {
+    type: "frame",
+    name,
+    props: {
+      ...(fills === undefined ? {} : { fills }),
+      ...(strokes === undefined ? {} : { strokes }),
+      ...(edge === undefined ? {} : { stroke: edge }),
+      layout: {
+        mode: "column",
+        gap,
+        padding: { t: padding, r: padding, b: padding, l: padding },
+        align: "center-center",
+      },
+    },
+    children: [
+      {
+        type: "shape",
+        name: `${name} icon`,
+        props: {
+          geometry: { kind: "icon", name: icon.includes("/") ? icon : `lucide/${icon}` },
+          box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fixed", h: "fixed" },
+          ...(packed
+            ? {}
+            : {
+                strokes: [{ kind: "solid", color: { var: "text" } }],
+                stroke: { weight: stroke, align: "center", dash: "solid" },
+              }),
+        },
+      },
+      {
+        type: "shape",
+        name: `${name} words`,
+        props: {
+          geometry: { kind: "rect" },
+          sizing: { w: "fill", h: "hug" },
+          text: { ...words, alignV: "top", padding: { t: 0, r: 0, b: 0, l: 0 } },
+        },
+      },
+    ],
+  }
+}

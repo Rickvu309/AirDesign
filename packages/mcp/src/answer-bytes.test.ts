@@ -177,6 +177,6 @@ it("fits each need's planned blocks and a fifth more at the longest entry in 70%
 })
 
 it("keeps the mean execute answer of the eval references 15% under its 340.82 bytes before answers were trimmed", () => {
-  expect(executeSizes).toHaveLength(58)
+  expect(executeSizes).toHaveLength(62)
   expect(executeSizes.reduce((sum, size) => sum + size, 0) / executeSizes.length).toBeLessThanOrEqual(340.82 * 0.85)
 })

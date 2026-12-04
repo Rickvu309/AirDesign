@@ -1,13 +1,14 @@
 import { BlockPropertyError, type Item, items, keysOf, names, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
-import { architectureIcons } from "./architecture-icons.js"
+import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "./define-block.js"
 
-const rules = counts({ layers: 3, across: 3, elements: 9, links: 12, path: 6, words: 2 })
+const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, words: 2, zones: 6 })
 
-type Element = Item<"name" | "layer" | "type" | "technology" | "does">
+type Element = Item<"name" | "layer" | "type" | "technology" | "does", "icon">
 type Link = Item<"from" | "to" | "says" | "over">
+type Zone = Item<"name" | "icon", "within">
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
@@ -17,15 +18,15 @@ const refuse = (field: string, note: string): never => {
 
 const twice = (list: readonly string[]) => list.find((each, at) => list.indexOf(each) !== at)
 
-function layersOf(elements: readonly Element[]): readonly string[] {
+function layersOf(elements: readonly Element[], most: number): readonly string[] {
   const named = elements.map(({ name }) => name.trim())
   if (named.includes("")) refuse("elements", "name every part")
   const repeated = twice(named)
   if (repeated !== undefined) refuse("elements", `two parts are named "${repeated}"; give each its own name`)
   const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
   if (layers.includes("")) refuse("elements", "put every part in a layer")
-  if (layers.length < 2 || layers.length > rules.layers)
-    refuse("elements", `a system takes 2 to ${String(rules.layers)} layers, not ${String(layers.length)}`)
+  if (layers.length < 2 || layers.length > most)
+    refuse("elements", `a system takes 2 to ${String(most)} layers, not ${String(layers.length)}`)
   const crowded = layers.find((layer) => elements.filter((each) => each.layer.trim() === layer).length > rules.across)
   if (crowded !== undefined)
     refuse("elements", `${crowded} holds more than ${String(rules.across)} parts: merge parts, or split the system`)
@@ -64,11 +65,117 @@ function checkPath(path: readonly string[], links: readonly Link[]): void {
     refuse("path", `the path takes ${missing}, which no link joins: add the link, or fix the path`)
 }
 
-function keyOf(kit: Kit, path: boolean): Child {
+type Zoned = { readonly within: ReadonlyMap<string, string>; readonly ranks: (zone: string) => readonly number[] }
+
+function zonesOf(zones: readonly Zone[], layers: readonly string[], parts: readonly string[]): Zoned {
+  const named = zones.map(({ name }) => name.trim())
+  if (named.includes("")) refuse("zones", "name every zone")
+  const repeated = twice(named)
+  if (repeated !== undefined) refuse("zones", `two zones are named "${repeated}"; give each its own name`)
+  const clash = named.find((name) => parts.includes(name))
+  if (clash !== undefined) refuse("zones", `"${clash}" names a part and a zone; name the zone apart from its parts`)
+  const within = new Map(zones.map(({ name, within = "" }) => [name.trim(), within.trim()]))
+  for (const [name, outer] of within) {
+    if (outer !== "" && !within.has(outer))
+      refuse("zones", `${name} sits within ${outer}, which is no zone: add it to zones, or fix its spelling`)
+    const seen = new Set([name])
+    for (let at = outer; at !== ""; at = within.get(at)!) {
+      if (seen.has(at)) refuse("zones", `${name} sits within itself: leave within empty on the outermost zone`)
+      seen.add(at)
+    }
+  }
+  const ranks = (zone: string): readonly number[] =>
+    [
+      ...(layers.includes(zone) ? [layers.indexOf(zone)] : []),
+      ...named.filter((each) => within.get(each) === zone).flatMap(ranks),
+    ].toSorted((one, two) => one - two)
+  for (const zone of named) {
+    const held = ranks(zone)
+    if (held.length === 0)
+      refuse("zones", `${zone} holds no layer: name a layer after it, or set another zone's within to "${zone}"`)
+    const missing = layers.findIndex((_, rank) => rank > held[0]! && rank < held.at(-1)! && !held.includes(rank))
+    if (missing !== -1)
+      refuse(
+        "zones",
+        `${zone} holds ${layers[held[0]!]!} and ${layers[held.at(-1)!]!} but not ${layers[missing]!}, which runs between them: place ${layers[missing]!} in ${zone} too, or list the parts so each zone's layers come together`,
+      )
+  }
+  return { within, ranks }
+}
+
+const hugging = { w: "hug", h: "hug" } as const
+
+function zonedSystem(
+  { within, ranks }: Zoned,
+  zones: readonly Zone[],
+  layers: readonly string[],
+  cardsIn: (layer: string) => readonly Child[],
+  keyFor: (name: string) => string,
+  lines: readonly Child[],
+  kit: Kit,
+): Child {
+  const iconOf = new Map(zones.map(({ name, icon }) => [name.trim(), icon.trim()]))
+  const depthOf = (layer: string): number => {
+    let depth = 1
+    for (let at = within.get(layer) ?? ""; at !== ""; at = within.get(at) ?? "") depth += 1
+    return depth
+  }
+  const deepest = Math.max(...layers.map(depthOf))
+  const heading = kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.gap}")
+  const laid = (name: string, mode: "row" | "column", children: readonly Child[], lower = 0): Child => ({
+    type: "frame",
+    name,
+    props: {
+      sizing: hugging,
+      layout:
+        mode === "row"
+          ? { mode, gap: "{space.1600}", padding: flat, align: "center-left" }
+          : { mode, gap: "{gap.group}", padding: { ...flat, t: lower }, align: "center-center" },
+    },
+    children,
+  })
+  const held = (zone: string): readonly Child[] =>
+    [
+      ...layers.flatMap((layer, rank) => {
+        if (zone === "" ? within.has(layer) : layer !== zone) return []
+        const cards = laid(`${keyFor(layer)} cards`, "column", cardsIn(layer), (deepest - depthOf(layer)) * heading)
+        const node =
+          zone === "" ? kit.part("boundary", { name: keyFor(layer), outline: "titled" }, { children: [cards] }) : cards
+        return [{ low: rank, node }]
+      }),
+      ...[...within].flatMap(([name, outer]) =>
+        outer === zone
+          ? [
+              {
+                low: ranks(name)[0]!,
+                node: kit.part(
+                  "boundary",
+                  { name: keyFor(name), outline: "zone", icon: iconOf.get(name) ?? "" },
+                  { children: [laid(`${keyFor(name)} holds`, "row", held(name))] },
+                ),
+              },
+            ]
+          : [],
+      ),
+    ]
+      .toSorted((one, two) => one.low - two.low)
+      .map(({ node }) => node)
+  return {
+    type: "frame",
+    name: "System",
+    props: {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "row", gap: "{space.1600}", padding: flat, align: "center-center" },
+    },
+    children: [...held(""), ...lines],
+  }
+}
+
+function keyOf(kit: Kit, path: boolean, zoned: boolean): Child {
   const entries = [
-    { part: "arrow", words: "Call or data flow: what [how]" },
+    { part: "arrow", words: zoned ? "Call or data flow: how it travels" : "Call or data flow: what [how]" },
     ...(path ? [{ part: "swatch", props: { mark: "path" }, words: "Highlighted path" }] : []),
-    { part: "swatch", props: { mark: "group" }, words: "Layer" },
+    ...(zoned ? [] : [{ part: "swatch", props: { mark: "group" }, words: "Layer" }]),
   ]
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
 }
@@ -77,7 +184,7 @@ export const architecture = defineBlock({
   name: "architecture",
   need: "explain",
   purpose: "Show a system's running parts in layers and the calls between them.",
-  guidance: `Give each part a type, a technology and its job. Label each link with what it does in two words or more and how it travels. A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.\n\n${architectureIcons}`,
+  guidance: `Give each part a type, a technology and its job. Label each link with what it does in two words or more and how it travels. A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.\n\n${architectureZones}\n\n${architectureIcons}`,
   layout: "graph",
   minimum: { w: "{sizing.architecture.minimum.w}" },
   props: {
@@ -109,6 +216,7 @@ export const architecture = defineBlock({
         },
       ],
       { min: 2, max: rules.elements },
+      ["icon"],
     ),
     links: items(
       ["from", "to", "says", "over"],
@@ -121,44 +229,69 @@ export const architecture = defineBlock({
       { min: 1, max: rules.links },
     ),
     path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: rules.path }),
+    zones: items(["name", "icon"], [], { min: 0, max: rules.zones }, ["within"]),
   },
   variants: [],
   advice: "Let fewer links leave or reach one part, or split the system over two slides.",
-  build: ({ elements, links, path }, kit) => {
-    const layers = layersOf(elements)
+  build: ({ elements, links, path, zones }, kit) => {
+    const layers = layersOf(elements, zones.length === 0 ? rules.layers : rules.zoned)
     const rankOf = new Map(elements.map(({ name, layer }) => [name, layers.indexOf(layer.trim())]))
     checkLinks(links, rankOf)
     checkPath(path, links)
-    const named = [...layers, ...elements.map(({ name }) => name.trim())]
+    const parts = elements.map(({ name }) => name.trim())
+    const zoned = zones.length === 0 ? undefined : zonesOf(zones, layers, parts)
+    const zoneNames = zones.map(({ name }) => name.trim()).filter((name) => !layers.includes(name))
+    const named = [...layers, ...parts, ...zoneNames]
     const keyed = keysOf(named, (at) => `Part ${String(at + 1)}`, ["System", "Key"])
     const keys = new Map(named.map((name, at) => [name, keyed[at]!]))
     const keyFor = (name: string) => keys.get(name.trim())!
+    const inset = kit.number("{part.node.inset.detail}")
+    const tallest = Math.max(
+      ...elements.map(
+        ({ name, type, technology, does }) =>
+          kit.labelSize(
+            [`**${name.trim()}**`, `[${type}: ${technology}]`, does].join("\n"),
+            "caption",
+            kit.number("{sizing.serviceCard.w}") - 2 * inset,
+          ).h,
+      ),
+    )
+    const cardHeight = tallest + 2 * inset + kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}")
+    const cardsIn = (layer: string) =>
+      elements
+        .filter((each) => each.layer.trim() === layer)
+        .map(({ name, type, technology, does, icon = "" }) =>
+          kit.part(
+            "node",
+            {
+              name: keyFor(name),
+              text: name,
+              type,
+              technology,
+              does,
+              size: "detail",
+              align: "center",
+              emphasis: path.includes(name) ? "emphasised" : "default",
+              icon: icon.trim(),
+            },
+            {
+              sizing:
+                zoned === undefined
+                  ? { w: "fill", h: "fill", maxW: "{sizing.node}" }
+                  : { w: "fixed", h: "hug", minH: cardHeight },
+              ...(zoned === undefined
+                ? {}
+                : {
+                    box: { x: 0, y: 0, w: "{sizing.serviceCard.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+                  }),
+            },
+          ),
+        )
     const bands = layers.map((layer, rank) =>
       kit.part(
         "boundary",
         { name: keyFor(layer) },
-        {
-          sizing: { w: "fill", h: "hug" },
-          graph: { rank },
-          children: elements
-            .filter((each) => each.layer.trim() === layer)
-            .map(({ name, type, technology, does }) =>
-              kit.part(
-                "node",
-                {
-                  name: keyFor(name),
-                  text: name,
-                  type,
-                  technology,
-                  does,
-                  size: "detail",
-                  align: "center",
-                  emphasis: path.includes(name) ? "emphasised" : "default",
-                },
-                { sizing: { w: "fill", h: "fill", maxW: "{sizing.node}" } },
-              ),
-            ),
-        },
+        { sizing: { w: "fill", h: "hug" }, graph: { rank }, children: cardsIn(layer) },
       ),
     )
     const lines = links.map(({ from, to, says, over }) =>
@@ -166,8 +299,15 @@ export const architecture = defineBlock({
         name: `${keyFor(from)} to ${keyFor(to)}`,
         from: keyFor(from),
         to: keyFor(to),
-        label: `${says.trim()} [${over.trim()}]`,
-        direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
+        label: zoned === undefined ? `${says.trim()} [${over.trim()}]` : over.trim(),
+        direction:
+          rankOf.get(to)! > rankOf.get(from)!
+            ? zoned === undefined
+              ? "down"
+              : "right"
+            : zoned === undefined
+              ? "up"
+              : "left",
       }),
     )
     return {
@@ -175,27 +315,29 @@ export const architecture = defineBlock({
       name: "Architecture",
       props: {
         box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
+        sizing: { w: "fixed", h: "hug", minH: cardHeight },
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
       children: [
-        {
-          type: "frame",
-          name: "System",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "graph",
-              direction: "down",
-              arrange: "ranks",
-              rankGap: "{space.350}",
-              gap: "{gap.group}",
-              padding: flat,
+        zoned !== undefined
+          ? zonedSystem(zoned, zones, layers, cardsIn, keyFor, lines, kit)
+          : {
+              type: "frame",
+              name: "System",
+              props: {
+                sizing: { w: "fill", h: "hug" },
+                layout: {
+                  mode: "graph",
+                  direction: "down",
+                  arrange: "ranks",
+                  rankGap: "{space.350}",
+                  gap: "{gap.group}",
+                  padding: flat,
+                },
+              },
+              children: [...bands, ...lines],
             },
-          },
-          children: [...bands, ...lines],
-        },
-        keyOf(kit, path.length > 1),
+        ...(zoned !== undefined && path.length < 2 ? [] : [keyOf(kit, path.length > 1, zoned !== undefined)]),
       ],
     }
   },

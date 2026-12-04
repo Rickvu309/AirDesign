@@ -164,3 +164,43 @@ describe("a connector label that covers nothing", () => {
     expect(plateOn([...cards, card("Audit", alone.x - 40, y, "aws/s3")])).toEqual(alone)
   })
 })
+
+describe("a connector label on a line that enters a zone", () => {
+  const vpc = (x: number, children: readonly ReturnType<typeof card>[]) => ({
+    type: "frame" as const,
+    name: "VPC",
+    props: {
+      box: spot(x, 40, 600, 400),
+      strokes: [{ kind: "solid" as const, color: { var: "text2" as const } }],
+      stroke: { weight: 2, align: "inside" as const, dash: "dash" as const },
+    },
+    children,
+  })
+  const https = { from: "Users", to: "API", says: "HTTPS", route: "straight" as const }
+  const drawn = (zoneX: number) => {
+    const grown = doomFromTree({
+      theme: plainTheme,
+      slides: [
+        {
+          children: [card("Users", 100, 200, "aws/users"), vpc(zoneX, [card("API", 200, 160, "aws/elb")]), link(https)],
+        },
+      ],
+    })
+    const zone = propOf(grown.doom.nodes.get(grown.ids["VPC"]!), "box")!
+    const { plate } = measureLabels(grown.doom, grown.slides[0]!, measure).labels[0]!
+    return { grown, zone, plate }
+  }
+
+  it("moves off the dashed edge of the zone that holds its end, so it sits wholly outside or inside", () => {
+    const { grown, zone, plate } = drawn(540)
+    const outside = plate.x + plate.w <= zone.x
+    const inside = plate.x >= zone.x && plate.x + plate.w <= zone.x + zone.w
+    expect(outside || inside).toBe(true)
+    expect(layoutProblems(grown.doom, grown.slides, measure, rules)).toEqual([])
+  })
+
+  it("keeps its spot when it already sits wholly outside the zone", () => {
+    const { plate } = drawn(700)
+    expect(plate.x + plate.w / 2).toBeCloseTo((340 + 900) / 2, 0)
+  })
+})
