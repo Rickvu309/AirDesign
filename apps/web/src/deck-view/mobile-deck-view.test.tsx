@@ -9,6 +9,7 @@ import { deckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { DeckSaveLine, saveShown } from "./deck-save-line"
+import "./mobile-deck-view"
 
 const id = "quarterly"
 const grown = doomFromTree({
@@ -70,7 +71,6 @@ beforeAll(async () => {
     fetch: vi.fn<typeof fetch>(async () => new Response("{}", { status: 500 })),
   }))
     vi.stubGlobal(key, value)
-  await import("./mobile-deck-view")
 })
 
 beforeEach(() => {
