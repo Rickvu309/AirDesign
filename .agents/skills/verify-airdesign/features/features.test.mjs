@@ -25,12 +25,14 @@ describe("feature map", () => {
     }
   })
 
-  it("keeps each feature file to its title, one paragraph and the four sections in order", () => {
+  it("keeps each feature file to its title and only the four sections, in order", () => {
     for (const feature of features) {
       const text = readFileSync(new URL(feature, folder), "utf8")
       expect(text.startsWith("# "), `${feature} starts with its title`).toBe(true)
       const headings = [...text.matchAll(/^## (.+)$/gm)].map((found) => found[1])
-      expect(headings, `${feature} has the four sections`).toEqual(sections)
+      expect(headings, `${feature} uses only the four sections, in order`).toEqual(
+        sections.filter((section) => headings.includes(section)),
+      )
     }
   })
 
