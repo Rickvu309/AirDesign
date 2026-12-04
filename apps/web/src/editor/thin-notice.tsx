@@ -13,6 +13,7 @@ const notices = {
   "picture-type": { text: pictureCopy["picture-type"] },
   "picture-size": { text: pictureCopy["picture-size"] },
   "picture-unread": { text: pictureCopy["picture-unread"] },
+  "picture-refused": { text: pictureCopy["picture-refused"] },
   "storage-failed": { text: productCopy.storageFailed },
   "set-aside": { text: productCopy.editsSetAside },
   "set-aside-one": { text: productCopy.editSetAside },

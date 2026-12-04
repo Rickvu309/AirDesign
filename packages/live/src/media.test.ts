@@ -38,15 +38,15 @@ it("keeps a picture's bytes on the device first and uploads them on the next flu
   const sha256 = await hashOf(bytes)
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")))
   expect(await keepMedia("deck-one", bytes)).toBe(sha256)
-  expect(await flushMedia("deck-one")).toEqual({ ok: false })
+  expect(await flushMedia("deck-one")).toEqual({ ok: false, refused: 0 })
   expect((await readMedia("deck-one", [sha256])).get(sha256)).toEqual(bytes)
   const calls = server((call) =>
     call.path === deckRoutes.mediaUpload.path ? Response.json(signed) : new Response(null, { status: 200 }),
   )
-  expect(await flushMedia("deck-one")).toEqual({ ok: true })
+  expect(await flushMedia("deck-one")).toEqual({ ok: true, refused: 0 })
   expect(calls.map((call) => call.path)).toEqual([deckRoutes.mediaUpload.path, "https://bucket.test/put"])
   expect(calls[0]?.body).toEqual({ deck: "deck-one", bytes: bytes.length, sha256 })
-  expect(await flushMedia("deck-one")).toEqual({ ok: true })
+  expect(await flushMedia("deck-one")).toEqual({ ok: true, refused: 0 })
   expect(calls).toHaveLength(2)
 })
 
@@ -56,7 +56,7 @@ it("counts an upload the bucket already holds as sent", async () => {
   server((call) =>
     call.path === deckRoutes.mediaUpload.path ? Response.json(signed) : new Response(null, { status: 412 }),
   )
-  expect(await flushMedia("deck-two")).toEqual({ ok: true })
+  expect(await flushMedia("deck-two")).toEqual({ ok: true, refused: 0 })
 })
 
 it("fetches bytes another device uploaded, checks their hash, and keeps them for the next read", async () => {
@@ -115,8 +115,8 @@ it("keeps a picture queued while an earlier picture uploads", async () => {
   await entered
   const second = await keepMedia("during-upload", new Uint8Array([9, 8, 7]))
   release()
-  expect(await flushing).toEqual({ ok: true })
-  expect(await flushMedia("during-upload")).toEqual({ ok: true })
+  expect(await flushing).toEqual({ ok: true, refused: 0 })
+  expect(await flushMedia("during-upload")).toEqual({ ok: true, refused: 0 })
   expect(uploaded).toEqual([first, second])
 })
 
@@ -131,7 +131,7 @@ it("keeps every picture queued by concurrent adds", async () => {
   const calls = server((call) =>
     call.path === deckRoutes.mediaUpload.path ? Response.json(signed) : new Response(null, { status: 200 }),
   )
-  expect(await flushMedia("concurrent-adds")).toEqual({ ok: true })
+  expect(await flushMedia("concurrent-adds")).toEqual({ ok: true, refused: 0 })
   const uploads = calls.filter((call) => call.path === deckRoutes.mediaUpload.path)
   expect(uploads.map((call) => call.body)).toEqual(
     expect.arrayContaining(added.map((sha256) => expect.objectContaining({ sha256 }))),
@@ -147,11 +147,11 @@ it("drops a picture the server refuses and still uploads the pictures queued aft
     const { sha256 } = call.body as { readonly sha256: string }
     return sha256 === refused ? Response.json({ ok: false, refusal: "limit" }) : Response.json(signed)
   })
-  expect(await flushMedia("refused-first")).toEqual({ ok: true })
+  expect(await flushMedia("refused-first")).toEqual({ ok: true, refused: 1 })
   const uploads = calls.filter((call) => call.path === deckRoutes.mediaUpload.path)
   expect(uploads.map((call) => (call.body as { readonly sha256: string }).sha256)).toEqual([refused, later])
   expect(calls.filter((call) => call.path === signed.url)).toHaveLength(1)
-  expect(await flushMedia("refused-first")).toEqual({ ok: true })
+  expect(await flushMedia("refused-first")).toEqual({ ok: true, refused: 0 })
   expect(calls).toHaveLength(3)
 })
 
