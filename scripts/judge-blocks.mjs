@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process"
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -9,15 +8,16 @@ import { commitFolder, copyFolder, refuseOccupied } from "./judge-folder.mjs"
 import { imageOf, judgeText, requested, sheetName } from "./judge-sheet.mjs"
 import { drawings, formatOf, restamp } from "./judge-restamp.mjs"
 import { packageBuild } from "./package-build.mjs"
+import { polish, polishUsage } from "./judge-polish.mjs"
+import { captureShots, withRun } from "./judge-capture.mjs"
 
 export { commitFolder, copyFolder } from "./judge-folder.mjs"
 export { firstDifference, judgingCommit, restamped } from "./judge-restamp.mjs"
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const verify = path.join(repo, ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs")
-const shots = path.join(repo, "scripts/judge-shots.mjs")
 const verdictsDir = "packages/taste/files/verdicts"
 const usage = `usage:
+${polishUsage}
   node scripts/judge-blocks.mjs render <folder> [block or block--variant ...] [--format <wide|standard>] [--variant <name>]
       draws each block in every style through the real editor and writes a judge folder:
       images/, images.json, judge.md (the rules) and manifest.json (what was judged)
@@ -67,14 +67,6 @@ const stop = (message) => {
   process.exit(1)
 }
 
-const verifying = (args, env = process.env) =>
-  execFileSync(process.execPath, [verify, ...args], {
-    cwd: repo,
-    env,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "inherit"],
-  })
-
 export function sheetsFor({ selectors, names, variant, sheetOf, sheetsOf }) {
   const sheets = new Map()
   for (const selector of selectors.length > 0 ? selectors : names) {
@@ -88,9 +80,9 @@ export function sheetsFor({ selectors, names, variant, sheetOf, sheetsOf }) {
   return [...sheets.values()]
 }
 
-async function inventory() {
-  const { formats, blocks } = await packageBuild(repo, "@airdesign/taste")
-  const { cards, sheetOf, sheetsOf } = await packageBuild(repo, "@airdesign/taste", "testing/cards.js")
+async function inventory(checkout = repo) {
+  const { formats, blocks } = await packageBuild(checkout, "@airdesign/taste")
+  const { cards, sheetOf, sheetsOf } = await packageBuild(checkout, "@airdesign/taste", "testing/cards.js")
   const all = cards()
   return {
     blocks: new Map(blocks().map((block) => [block.name, block])),
@@ -156,23 +148,18 @@ async function freeze(folder, sheets, blocks, run, conditionOf) {
   await commitFolder(folder, async (partial) => {
     const images = path.join(partial, "images")
     mkdirSync(images, { recursive: true })
-    const env = {
-      ...process.env,
-      JUDGE_SHOTS: JSON.stringify({
-        blocks: requests.map(({ sheet, images }) => ({
-          block: sheet.block,
-          props: sheet.props,
-          companion: sheet.companion,
-          images,
-          whole: blocks.get(sheet.block)?.fills === "slide",
-        })),
-        format: sheets[0].format,
-        styles: [...new Set(requests.flatMap(({ images }) => Object.keys(images)))],
-        out: images,
-      }),
-    }
-    verifying(["doctor", run])
-    process.stdout.write(verifying(["journey", run, shots], env))
+    captureShots(repo, run, {
+      blocks: requests.map(({ sheet, images }) => ({
+        block: sheet.block,
+        props: sheet.props,
+        companion: sheet.companion,
+        images,
+        whole: blocks.get(sheet.block)?.fills === "slide",
+      })),
+      format: sheets[0].format,
+      styles: [...new Set(requests.flatMap(({ images }) => Object.keys(images)))],
+      out: images,
+    })
     return writeJudgeFiles(partial, sheets, conditionOf, folder)
   })
   process.stdout.write(
@@ -183,37 +170,33 @@ async function freeze(folder, sheets, blocks, run, conditionOf) {
 async function render({ folder, names, format, variant, pairsFile, need, noBuild }) {
   if (variant !== undefined && names.length === 0) throw new Error("Name a block when selecting a variant.")
   if (pairsFile === undefined) refuseOccupied(folder)
-  const { run } = JSON.parse(
-    verifying(noBuild ? ["launch", "--no-build"] : ["launch"])
-      .trim()
-      .split("\n")
-      .at(-1),
+  await withRun(
+    repo,
+    async (run) => {
+      const catalog = await inventory()
+      const { conditionOf } = await packageBuild(repo, "@airdesign/taste", "testing/verdict-evidence.js")
+      const { blocks, sheetOf, sheetsOf } = catalog
+      if (pairsFile) {
+        const file = readJson(pairsFile)
+        const pairs = Array.isArray(file) ? file : file.blocks.flatMap(({ pairs }) => pairs)
+        const batches = planBatches(pairs, catalog).filter(
+          ({ name }) => need === undefined || name.split(path.sep)[0] === need,
+        )
+        if (batches.length === 0) throw new Error(`No requested pairs for need ${need}.`)
+        for (const { name, sheets } of batches) await freeze(path.join(folder, name), sheets, blocks, run, conditionOf)
+      } else {
+        const sheets = sheetsFor({
+          selectors: names,
+          names: [...blocks.keys()],
+          variant,
+          sheetOf: (name, selected) => sheetOf(name, format, selected),
+          sheetsOf: (name) => sheetsOf(name, format),
+        })
+        await freeze(folder, sheets, blocks, run, conditionOf)
+      }
+    },
+    noBuild,
   )
-  try {
-    const catalog = await inventory()
-    const { conditionOf } = await packageBuild(repo, "@airdesign/taste", "testing/verdict-evidence.js")
-    const { blocks, sheetOf, sheetsOf } = catalog
-    if (pairsFile) {
-      const file = readJson(pairsFile)
-      const pairs = Array.isArray(file) ? file : file.blocks.flatMap(({ pairs }) => pairs)
-      const batches = planBatches(pairs, catalog).filter(
-        ({ name }) => need === undefined || name.split(path.sep)[0] === need,
-      )
-      if (batches.length === 0) throw new Error(`No requested pairs for need ${need}.`)
-      for (const { name, sheets } of batches) await freeze(path.join(folder, name), sheets, blocks, run, conditionOf)
-    } else {
-      const sheets = sheetsFor({
-        selectors: names,
-        names: [...blocks.keys()],
-        variant,
-        sheetOf: (name, selected) => sheetOf(name, format, selected),
-        sheetsOf: (name) => sheetsOf(name, format),
-      })
-      await freeze(folder, sheets, blocks, run, conditionOf)
-    }
-  } finally {
-    verifying(["stop", run])
-  }
 }
 
 async function reask(file) {
@@ -343,7 +326,7 @@ async function record(folder, answersFile, { vendor, model, dryRun, decides, fre
   )
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+async function main() {
   const [command, folder, ...rest] = process.argv.slice(2)
   const flag = (name) => {
     const at = rest.indexOf(`--${name}`)
@@ -356,6 +339,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   )
   const format = flag("format") ?? "wide"
   try {
+    if (await polish(command, folder, rest, { repo, inventory })) return
     if (command === "render" && folder !== undefined)
       await render({ folder: path.resolve(folder), names, format, variant: flag("variant") })
     else if (command === "record" && folder !== undefined && rest[0] !== undefined)
@@ -407,3 +391,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     stop(error instanceof Error ? error.message : String(error))
   }
 }
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main()

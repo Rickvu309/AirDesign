@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
+import { partCatalog, partPage } from "./judge-parts.mjs"
 import { packageBuild } from "./package-build.mjs"
 
 const picturesOn = (doom, fold, slide) =>
@@ -47,9 +48,44 @@ const placing = ({ block, props, whole, companion }) =>
     "S",
   ].join("\n")
 
+async function storePart({ post, doomRoutes, cookie, deck, doom, opened, catalog, tree, serial }) {
+  const fold = doom.readFold(opened.fold)
+  const row = [...fold.nodes.values()].find((node) => doom.propOf(node, "type") === "slideRow")
+  const last = doom.propOf(doom.childrenOf(fold, row.id).at(-1), "parent")?.at ?? null
+  const {
+    edit,
+    ids,
+    slides: [slide],
+  } = doom.doomFromTree({ theme: catalog.theme, size: catalog.size, slides: [{ children: [tree] }] })
+  const sameRow = edit.writes.find(({ node, prop }) => node === slide && prop === "parent").value.id
+  const mint = (node) => doom.nodeId(`q${serial}:${node.split(":")[1]}`)
+  const remap = (end) => ("node" in end ? { ...end, node: mint(end.node) } : end)
+  const writes = edit.writes
+    .filter(({ node }) => node !== ids.deck && node !== sameRow)
+    .map(({ node, prop, value }) => {
+      if (prop === "parent")
+        value =
+          value.id === sameRow ? { id: row.id, at: doom.orderKeyBetween(last, null) } : { ...value, id: mint(value.id) }
+      if (prop === "geometry" && value.kind === "line")
+        value = { ...value, start: remap(value.start), end: remap(value.end) }
+      return { node: mint(node), prop, value }
+    })
+  const landed = await post(
+    doomRoutes.edit,
+    {
+      deck,
+      edit: { once: `judge-part-${serial}`, author: { kind: "person", id: "judge" }, writes },
+    },
+    cookie,
+  )
+  if (!landed.json.ok)
+    throw new Error(`${tree.name}: part page edit refused ${JSON.stringify(landed.json).slice(0, 500)}`)
+  return mint(slide)
+}
+
 export default async function drive(kit) {
   const { signIn, page, note, expect, repo, post, doomRoutes } = kit
-  const { blocks, format, styles, out } = JSON.parse(process.env.JUDGE_SHOTS)
+  const { blocks, format, styles, out, parts = [] } = JSON.parse(process.env.JUDGE_SHOTS)
   const taste = await packageBuild(repo, "@airdesign/taste")
   const { size } = taste.formats.find(({ name }) => name === format)
   const slideSize = { width: size.w, height: size.h }
@@ -57,18 +93,25 @@ export default async function drive(kit) {
   const doom = await packageBuild(repo, "@airdesign/doom")
   mkdirSync(out, { recursive: true })
   await page.setViewportSize({ width: 2600, height: 1500 })
+  const catalog = parts.length ? await partCatalog(repo) : undefined
+  const addressed = parts.length
+    ? (await packageBuild(repo, "@airdesign/taste", "testing/sample-pictures.js")).addressed
+    : undefined
   for (const style of styles) {
     const { cookie } = await signIn()
     const call = await connectOutsideAgent(kit, cookie, "Claude Code")
-    const requested = blocks.filter((block) => block.images[style] !== undefined)
-    const deckSize = Math.floor(doom.limits.slides / 2)
+    const requested = [
+      ...blocks.filter((block) => block.images[style] !== undefined),
+      ...parts.map(({ name, image }) => ({ part: name, images: { [style]: image } })),
+    ]
+    const deckSize = parts.length ? 8 : Math.floor(doom.limits.slides / 2)
     for (let at = 0; at < requested.length; at += deckSize) {
       const { deck } = await call("execute", {
         script: `createDeck({ name: "Judge ${style}", style: "${style}", format: "${format}" })`,
       })
-      const stored = async (props) => {
+      const stored = async (props, rawTree = false) => {
         const addresses = [...new Set(addressesIn(props))]
-        if (addresses.length <= picturesPerCall) return props
+        if (addresses.length === 0 || (!rawTree && addresses.length <= picturesPerCall)) return props
         const assets = new Map()
         for (let at = 0; at < addresses.length; at += picturesPerCall) {
           const chunk = addresses.slice(at, at + picturesPerCall)
@@ -93,6 +136,15 @@ export default async function drive(kit) {
       }
       const slides = []
       for (const placed of requested.slice(at, at + deckSize)) {
+        if (placed.part !== undefined) {
+          const props = await stored(addressed(catalog.examples.get(placed.part) ?? {}), true)
+          const tree = partPage(catalog, placed.part, props)
+          const opened = (await post(doomRoutes.open, { deck }, cookie)).json
+          const serial = at + slides.length
+          const slide = await storePart({ post, doomRoutes, cookie, deck, doom, opened, catalog, tree, serial })
+          slides.push({ slide, image: placed.images[style] })
+          continue
+        }
         const landed = await call("execute", {
           deck,
           script: placing({ ...placed, props: await stored(placed.props) }),
@@ -127,7 +179,7 @@ export default async function drive(kit) {
         ).toEqual([0, 0, slideSize.width, slideSize.height])
         writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
       }
-      note(`${style}: deck ${deck}, ${String(slides.length)} blocks`)
+      note(`${style}: deck ${deck}, ${String(slides.length)} slides`)
     }
   }
 }
