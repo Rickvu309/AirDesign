@@ -40,7 +40,7 @@ it("puts all four pressures on the cardinal axes, each with one arrow into rival
   expect(right.x).toBeGreaterThan(center.x)
   const linksDrawn = layers.filter(({ name }) => name.startsWith("Pressure from "))
   expect(linksDrawn).toHaveLength(4)
-  for (const { box } of linksDrawn) expect(Math.max(box.w, box.h)).toBeCloseTo(32)
+  for (const { box } of linksDrawn) expect(Math.max(box.w, box.h)).toBeCloseTo(48)
 
   const nodes = nodesOf({})
   const named = new Map(nodes.map((node) => [node.id, doom.propOf(node, "name")]))

@@ -88,6 +88,8 @@ export const fiveForces = defineBlock({
     const focus = assessments.find(
       ({ field, rating }) => field === props.strongest && ratings.indexOf(rating) === highest,
     )
+    const isStrongest = ({ field, rating }: Pick<(typeof assessments)[number], "field" | "rating">) =>
+      rating !== "unassessed" && ratings.indexOf(rating) === highest && (focus === undefined || focus.field === field)
     return {
       type: "frame",
       name: "Five forces",
@@ -116,15 +118,14 @@ export const fiveForces = defineBlock({
               mode: "grid",
               columns: [share, share, share],
               rows: [share, share, share],
-              gap: "{gap.section}",
+              gap: detailed ? "{gap.section}" : "{space.800}",
               padding: flat,
             },
           },
           children: [
             ...assessments.map(({ field, title, row, col, rating, points }) => {
               const assessed = rating !== "unassessed"
-              const strongest =
-                assessed && ratings.indexOf(rating) === highest && (focus === undefined || focus.field === field)
+              const strongest = isStrongest({ field, rating })
               const level = `${rating[0]?.toUpperCase()}${rating.slice(1)}`
               const ratingText = strongest ? `${level} (highest)` : level
               const word = strongest ? `**${ratingText}**` : ratingText
@@ -161,7 +162,7 @@ export const fiveForces = defineBlock({
                 },
               )
             }),
-            ...forces.flatMap((force) =>
+            ...assessments.flatMap((force) =>
               "direction" in force
                 ? [
                     kit.part("arrow", {
@@ -170,6 +171,7 @@ export const fiveForces = defineBlock({
                       to: "Industry rivalry",
                       direction: force.direction,
                       ends: "clear",
+                      emphasis: isStrongest(force) ? "emphasised" : "default",
                     }),
                   ]
                 : [],

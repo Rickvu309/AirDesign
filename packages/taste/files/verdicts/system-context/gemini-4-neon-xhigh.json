@@ -1,28 +1,51 @@
 {
   "block": "system-context",
-  "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+  "definition": "sha256:304d479dbfe2dabc18dd994be03ab8ea5a30f80e2ba84b03349f60904a9418e8",
   "checklist": "sha256:067c90ed1aad57165e61bf6aa8d665fb31ec4c4d3f3a33b0b4a617b02327f3f0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
-    "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or bar-chart category labels exist: this is a C4 system-context diagram with a central blue-outlined 'Library Loans' box linked by arrows to 'Library member', 'Librarian', 'Library catalogue' and 'Email service'."
-      }
-    },
-    "consulting": {
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Every box, stereotype, and connector label spells its words out in full ('Library Loans', 'Library catalogue', 'Library member', 'Librarian', 'Email service', '[Software System]', '[Person]', 'Queries stock in', 'Sends due dates to'), wrapping 'Renews books in' and 'Records returns in' onto two lines instead of inventing abbreviations to fit."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:067c90ed1aad57165e61bf6aa8d665fb31ec4c4d3f3a33b0b4a617b02327f3f0",
+      "images": {
+        "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928",
+        "consulting": "sha256:e48e2890e0a288626c77c35f9080b7a6e37cbcc0ba2ed0723295387bc2f963cf"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or bar-chart category labels exist: this is a C4 system-context diagram with a central blue-outlined 'Library Loans' box linked by arrows to 'Library member', 'Librarian', 'Library catalogue' and 'Email service'."
+          }
+        },
+        "consulting": {
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every box, stereotype, and connector label spells its words out in full ('Library Loans', 'Library catalogue', 'Library member', 'Librarian', 'Email service', '[Software System]', '[Person]', 'Queries stock in', 'Sends due dates to'), wrapping 'Renews books in' and 'Records returns in' onto two lines instead of inventing abbreviations to fit."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the arrow polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the arrow polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

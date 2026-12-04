@@ -53,7 +53,7 @@
     "layout.region.pyramid.noteShare": 2,
     "layout.region.pyramid.pyramidShare": 3,
     "layout.region.sequenceDiagram.h": 468,
-    "layout.region.sequenceDiagram.w": 1460,
+    "layout.region.sequenceDiagram.w": 1600,
     "layout.region.swimlaneFlow.endShare": 1,
     "layout.region.swimlaneFlow.stepShare": 1,
     "layout.region.systemContext.h": 520,
@@ -171,7 +171,7 @@
     "sizing.ring.2": 390,
     "sizing.ring.3": 270,
     "sizing.ring.4": 150,
-    "sizing.sequenceDiagram.arrowBand": 16,
+    "sizing.sequenceDiagram.arrowBand": 24,
     "sizing.sequenceDiagram.compactArrowBand": 6,
     "sizing.sequenceDiagram.head": 208,
     "sizing.sequenceDiagram.headGap": 6,
@@ -204,7 +204,9 @@
   },
   "wide": {
     "layout.region.cycle.w": 960,
-    "sizing.businessModelCanvas.regularMinimum.w": 1280
+    "layout.region.systemContext.w": 1380,
+    "sizing.businessModelCanvas.regularMinimum.w": 1280,
+    "sizing.systemContext.rankGap": 78
   },
   "standard": {
     "layout.region.cycle.w": 960,

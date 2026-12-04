@@ -80,7 +80,7 @@ export const arrow = definePart({
         },
       }
     }
-    return lineLayer(
+    const line = lineLayer(
       { ...props, heads: heads === "both" ? "both" : "one" },
       {
         ...look,
@@ -98,5 +98,14 @@ export const arrow = definePart({
         ...(external === "start" ? { tail: "circle" } : {}),
       },
     )
+    const text = line.props?.text
+    if (props.emphasis !== "emphasised" || typeof text !== "object") return line
+    return {
+      ...line,
+      props: {
+        ...line.props,
+        text: { ...text, spans: text.spans.map((span) => ({ ...span, color: { var: look.colors.emphasised } })) },
+      },
+    }
   },
 })
