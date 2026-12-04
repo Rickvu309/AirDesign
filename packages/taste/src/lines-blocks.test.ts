@@ -45,6 +45,13 @@ describe("charts for ranked causes, process limits and uncertainty", () => {
         ?.text?.lines.flatMap(({ runs }) => runs.map(({ text }) => text))
         .join(""),
     ).toContain("72.2%")
+    const guide = layers.get("Leading causes guide")!.box
+    const label = layers.get("Vital share")!.box
+    const marker = layers.get("Vital marker")!.box
+    expect(guide.x + guide.w / 2).toBeCloseTo(label.x + label.w / 2)
+    expect(guide.x + guide.w / 2).toBeCloseTo(marker.x + marker.w / 2)
+    expect(guide.y).toBeCloseTo(label.y + label.h)
+    expect(guide.y + guide.h).toBeGreaterThan(marker.y + marker.h)
   })
 
   it("leaves room for nine categories on a wide Pareto chart", () => {
@@ -107,6 +114,13 @@ describe("charts for ranked causes, process limits and uncertainty", () => {
 
   it("requires a stated process change before drawing a new control phase", () => {
     expect(() => drawn("control-chart", { change: "" })).toThrow(/process change/)
+  })
+
+  it("keeps the control limit names on one line beside their limits", () => {
+    const layers = drawn("control-chart")
+    for (const name of ["Upper control label", "Lower control label"]) {
+      expect(layers.get(name)?.text?.lines).toHaveLength(1)
+    }
   })
 
   it("can hide the centre line while retaining the central prediction band and the history boundary", () => {

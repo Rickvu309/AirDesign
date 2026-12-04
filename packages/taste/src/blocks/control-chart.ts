@@ -18,11 +18,11 @@ import { sourceProperty } from "./source-line.js"
 const rules = counts({ most: 40, phases: 4, limits: 3, withWarnings: 5 })
 const gutter = "{sizing.controlGutter}"
 const words = [
-  "Lower control\nlimit",
+  "Lower control limit",
   "Centre line",
-  "Upper control\nlimit",
-  "Lower warning\nlimit",
-  "Upper warning\nlimit",
+  "Upper control limit",
+  "Lower warning limit",
+  "Upper warning limit",
 ]
 const roles = ["Lower control", "Centre", "Upper control", "Lower warning", "Upper warning"]
 
