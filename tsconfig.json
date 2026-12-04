@@ -14,6 +14,7 @@
       "@/*": ["./apps/web/src/*"],
       "@airdesign/*": ["./packages/*/src/index.ts"],
       "@airdesign/agent/*": ["./packages/agent/src/*.ts"],
+      "@airdesign/catalog/*": ["./packages/catalog/src/*.ts"],
       "@airdesign/doom/testing": ["./packages/doom/src/testing/index.ts"]
     }
   },
