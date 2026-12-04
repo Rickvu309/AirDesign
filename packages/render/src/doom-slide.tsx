@@ -79,7 +79,7 @@ export function useDoomSlide(
   readonly background: readonly doom.ResolvedPaint[]
   readonly ready: boolean
   readonly fontsReady: boolean
-  readonly measure: doom.Measure | null
+  readonly measure: doom.Measure
 } {
   const measure = useDoomMeasure(value, slide, priority)
   const nodes = useMemo(() => doom.resolveSlide(value, slide, measure), [value, slide, measure])

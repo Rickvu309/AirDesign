@@ -48,9 +48,10 @@ export function useSlideStrip(props: {
     return pushed.ok
   }
   const remove = (removed: readonly doom.NodeId[]): "removed" | "last-slide" | "refused" => {
-    const writes = deleteSlides(view, removed)
+    const now = client.view()
+    const writes = deleteSlides(now, removed)
     if (writes.length === 0) return "refused"
-    const next = neighbourAfterDelete(view, removed)
+    const next = neighbourAfterDelete(now, removed)
     const pushed = client.push(writes)
     if (!pushed.ok) return pushed.refused.refused === "last-slide" ? "last-slide" : "refused"
     if (next !== null) onCurrent(next)
@@ -93,7 +94,7 @@ export function useSlideStrip(props: {
     onClone: (at) => {
       const slide = slides[at]
       if (slide === undefined) return
-      const made = duplicateSlides(view, [slide], mint)
+      const made = duplicateSlides(client.view(), [slide], mint)
       if (doom.isRefusal(made)) return refused(made)
       const copy = made.slides[0]
       if (copy === undefined || !landed(made.writes)) return
@@ -110,14 +111,14 @@ export function useSlideStrip(props: {
     onMove: (from, to) => {
       const slide = slides[from]
       if (slide === undefined) return
-      client.push(moveSlides(view, [slide], to > from ? to + 1 : to, slides[to]))
+      client.push(moveSlides(client.view(), [slide], to > from ? to + 1 : to, slides[to]))
       onCurrent(slide)
     },
     onMoveMany: (held, at) => {
-      client.push(moveSlides(view, pick(held), at))
+      client.push(moveSlides(client.view(), pick(held), at))
     },
     onMoveGroups: (held, at, side) => {
-      const writes = moveSlideGroups(view, pick(held), at, side, mint)
+      const writes = moveSlideGroups(client.view(), pick(held), at, side, mint)
       if (writes.length === 0 || !client.push(writes).ok) return false
       const first = pick(held)[0]
       if (side !== "keep" && first !== undefined) onCurrent(first)
@@ -125,7 +126,7 @@ export function useSlideStrip(props: {
     },
     skipped: slides.map((id) => doom.propOf(view.nodes.get(id), "skipped") === true),
     onSkip: (indices, skipping) => {
-      const writes = skipWrites(view, slides, indices, skipping)
+      const writes = skipWrites(client.view(), slides, indices, skipping)
       if (writes.length === 0) return
       const pushed = client.push(writes)
       if (!pushed.ok || "unchanged" in pushed) return
@@ -138,7 +139,7 @@ export function useSlideStrip(props: {
         if (removed !== "removed") return null
         return { picked: [], order: doom.slidesOf(client.view()).map((each) => each.id) }
       }
-      const made = duplicateSlides(view, pick(held), mint)
+      const made = duplicateSlides(client.view(), pick(held), mint)
       if (doom.isRefusal(made)) return null
       const copy = made.slides[0]
       if (copy === undefined || !client.push(made.writes).ok) return null

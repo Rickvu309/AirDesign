@@ -29,7 +29,7 @@ import {
   type Selection,
 } from "./selection"
 import type { Placed, Point, SlideGeometry } from "@/editing/slide-geometry"
-import type { CanvasGesture, Moving } from "./canvas-gesture"
+import { rebased, type CanvasGesture, type Moving } from "./canvas-gesture"
 import { transformedBy } from "./transform-drag"
 import type { EditorClient } from "./use-deck"
 
@@ -55,6 +55,7 @@ export type PointerArgs = {
   readonly client: EditorClient
   readonly view: doom.Doom
   readonly geometry: SlideGeometry
+  readonly measure: doom.Measure
   readonly selection: Selection
   readonly onSelection: (next: Selection) => void
   readonly scale: number
@@ -222,6 +223,15 @@ export function useCanvasPointer(args: PointerArgs) {
     return { ...transformed, copies: null }
   }
 
+  function rebase(gesture: Extract<CanvasGesture, { kind: "move" | "transform" | "end" | "crop" }>) {
+    const a = latest.current
+    const next = rebased(gesture, a.client.view(), a.slide, a.measure)
+    if (next.view === gesture.view) return
+    gesture.view = next.view
+    gesture.geometry = next.geometry
+    if (gesture.kind === "move") gesture.lifted = null
+  }
+
   function farFromPress(event: PointerEvent | ReactPointerEvent): boolean {
     return Math.hypot(event.clientX - pressedAt.current.x, event.clientY - pressedAt.current.y) >= threshold
   }
@@ -240,6 +250,7 @@ export function useCanvasPointer(args: PointerArgs) {
     const at = toSlide(event)
     if (!gesture.moved && !farFromPress(event)) return
     gesture.moved = true
+    if (gesture.kind !== "draw" && gesture.kind !== "marquee") rebase(gesture)
     if (gesture.kind === "end") {
       const done = lineEndDrag({
         view: gesture.view,
@@ -368,6 +379,7 @@ export function useCanvasPointer(args: PointerArgs) {
     }
     if (gesture?.kind === "crop") {
       if (!commit || last === null || !gesture.moved) return
+      rebase(gesture)
       a.client.push(
         cropDrag({
           view: gesture.view,
@@ -383,6 +395,7 @@ export function useCanvasPointer(args: PointerArgs) {
     }
     if (gesture?.kind === "end") {
       if (!commit || last === null || !gesture.moved) return
+      rebase(gesture)
       const done = lineEndDrag({
         view: gesture.view,
         geometry: gesture.geometry,
@@ -403,6 +416,7 @@ export function useCanvasPointer(args: PointerArgs) {
       if (gesture.kind === "move" && gesture.alone !== null) a.onSelection(gesture.alone)
       return
     }
+    rebase(gesture)
     if (gesture.kind === "move" && carry.drop(gesture, last)) return
     const done = evaluate(gesture, last)
     if (gesture.kind === "move") {

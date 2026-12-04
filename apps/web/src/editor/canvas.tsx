@@ -365,6 +365,7 @@ export function DoomCanvas(props: CanvasProps) {
     client,
     view,
     geometry,
+    measure: painted.measure,
     selection: current,
     onSelection,
     scale,
