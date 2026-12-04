@@ -281,6 +281,9 @@ export async function partCatalog(repo, wanted = []) {
   if (specimens.has("node")) {
     specimens.set("node", nodeSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
+  if (specimens.has("rule")) {
+    specimens.set("rule", ruleSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
   for (const name of ["header-row", "cell"]) {
     if (specimens.has(name))
       specimens.set(name, tableSpecimens(kitFor({ name: "part page" }, { theme, variables }), name))
@@ -298,6 +301,25 @@ export async function partCatalog(repo, wanted = []) {
     measure,
     fit,
   }
+}
+
+function ruleSpecimens(kit) {
+  const samples = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Delivery performance" })),
+    { hard: "Long text", text: "Orders delivered on the promised day" },
+    { hard: "Empty text", text: "" },
+    { hard: "Number text", text: "1,248.75" },
+  ]
+  return samples.map(({ hard, text, emphasis = "default" }) => {
+    const props = { emphasis }
+    const empty = text === ""
+    const node = kit.part("rule", props, {
+      sizing: { w: "fill", h: "hug", minH: 36 },
+      layout: { mode: "column", gap: 0, padding: { t: 14, r: 0, b: 0, l: 0 }, align: "top-left" },
+      children: empty ? [] : [kit.part("caption", { text, ink: "inherit" })],
+    })
+    return { hard, props, node, empty }
+  })
 }
 
 function nodeSpecimens(kit) {

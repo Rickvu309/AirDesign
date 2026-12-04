@@ -1,76 +1,153 @@
 {
   "block": "themes",
-  "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+  "definition": "sha256:50b145aa3acc7972d6b2e19c10c0ea7cc789378cf3f310760cf7d6c29d6fa22e",
   "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
-    "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
-    "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
-    "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
-    "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
-    "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
-  },
-  "answers": {
-    "clinical": {
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "Condition absent (tags): the clinical white slide displays three theme-and-quote pairs with slate vertical rules and no tags."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:83b37871a93d26d04e0daeb9b00d80e6ae6d593cf25d332e585e6b5fd33d61e0",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "editorial": "sha256:f205cd048338f712ff05d4bdd0c804e37fcc18e4d6f59111ad97d5bf44305696",
+        "midnight": "sha256:a82512887653ae352fc3596903b28045a04f8b487da18afadd2be48d0394544a",
+        "neutral": "sha256:f70fad0df1bc71ead6819781d77bf84227cc3b6b6701cc39c864cf5f5d65cd3b",
+        "clinical": "sha256:2a71e0411f5738e960d4a8cef463bf6132eece9c959a7ac7c0b242ab579fd847",
+        "consulting": "sha256:4e64c1020ab88b7f42731aeda6e1e9a8f861337f33e464d811572550dc4b519e",
+        "technical": "sha256:1773008d82d77793a6919ad12f16f5c4109b6d5bf5a9aa6e120b1316727b2a46"
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Condition absent (a repeated status tag): the white slide shows three theme rows with slate-blue manager counts and quotes, and no status tags."
-      }
-    },
-    "consulting": {
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "Condition absent (tags): the consulting white slide shows three rows of text themes and quotes with no tags."
-      }
-    },
-    "editorial": {
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "Condition absent (tags): the cream slide shows three theme rows (bold statement + manager count, vertical divider, quote + attribution) with no tags anywhere on the slide."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "Condition absent (tags): the clinical white slide displays three theme-and-quote pairs with slate vertical rules and no tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Condition absent (a repeated status tag): the white slide shows three theme rows with slate-blue manager counts and quotes, and no status tags."
+          }
+        },
+        "consulting": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "Condition absent (tags): the consulting white slide shows three rows of text themes and quotes with no tags."
+          }
+        },
+        "editorial": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "Condition absent (tags): the cream slide shows three theme rows (bold statement + manager count, vertical divider, quote + attribution) with no tags anywhere on the slide."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Condition absent (a repeated status tag): the cream slide displays three theme-and-quote rows with plain text and vertical rules, and no status tags."
+          }
+        },
+        "midnight": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "Condition absent (tags): the dark navy slide presents three theme-and-quote rows separated by vertical bars, with no tags."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "Condition absent (status tags): the dark navy slide contains no status tags, only manager counts ('12 of 18 managers', etc.) and quotes."
+          }
+        },
+        "neutral": {
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "Condition absent (tags): the white slide displays three theme-and-quote rows with grey vertical dividers and no tags."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "Condition absent (tags): the white slide shows only text columns separated by vertical lines, with no tags."
+          }
+        },
+        "technical": {
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "Condition absent (tags): the cool off-white slide shows three two-part theme/quote rows with dark-slate vertical bars and no tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "Condition absent (a repeated status tag): the cool off-white slide displays three theme rows with slate counts and quotes, and no status tags."
+          }
+        }
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Condition absent (a repeated status tag): the cream slide displays three theme-and-quote rows with plain text and vertical rules, and no status tags."
-      }
-    },
-    "midnight": {
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "Condition absent (tags): the dark navy slide presents three theme-and-quote rows separated by vertical bars, with no tags."
-      },
-      "tag-status-phrase": {
-        "answer": "n/a",
-        "evidence": "Condition absent (status tags): the dark navy slide contains no status tags, only manager counts ('12 of 18 managers', etc.) and quotes."
-      }
-    },
-    "neutral": {
-      "tag-short": {
-        "answer": "n/a",
-        "evidence": "Condition absent (tags): the white slide displays three theme-and-quote rows with grey vertical dividers and no tags."
-      },
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "Condition absent (tags): the white slide shows only text columns separated by vertical lines, with no tags."
-      }
-    },
-    "technical": {
-      "tag-one-line": {
-        "answer": "n/a",
-        "evidence": "Condition absent (tags): the cool off-white slide shows three two-part theme/quote rows with dark-slate vertical bars and no tags."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "Condition absent (a repeated status tag): the cool off-white slide displays three theme rows with slate counts and quotes, and no status tags."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the rule polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
