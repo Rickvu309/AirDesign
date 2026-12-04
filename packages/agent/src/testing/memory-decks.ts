@@ -11,6 +11,7 @@ export type MemoryTemplate = {
   readonly summary: TemplateSummary
   readonly fold: doom.Doom
   readonly invited?: boolean
+  readonly imagesGone?: boolean
 }
 
 const readable = ({ summary, invited }: MemoryTemplate) =>
@@ -140,6 +141,7 @@ export function memoryDecks(
     createFromTemplate: async (id, asked, once) => {
       const template = templateOf(id)
       if (template === undefined) return { ok: false, refusal: "missing" }
+      if (template.imagesGone === true) return { ok: false, refusal: "images" }
       const read = readDeckId(`d${shortHash(once)}`)
       if (!read.ok) return refusal("deck")
       if (!decks.has(read.deck)) {

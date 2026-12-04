@@ -13,6 +13,12 @@ export const isTemplateVerb = (verb: string): verb is TemplateVerb =>
 export const templateMissing =
   "No template with this id is open to you. templates() lists the ones you can use; a Restricted template opens only to the people its owner invites."
 
+export const templatePublishFirst =
+  "This template is not published yet, so no deck can start from it. Publish it from its Share dialog first."
+
+export const templateImagesMissing =
+  "This template's images are missing, so no deck was made. Ask its creator to publish it again."
+
 export type TemplateOpAnswer =
   | { readonly ok: true; readonly value: unknown }
   | { readonly ok: false; readonly answer: Answer }
@@ -28,6 +34,7 @@ function listedTemplate(summary: TemplateSummary) {
     slides: summary.slideCount,
     uses: summary.useCount,
     mine: summary.mine,
+    published: summary.publishedRev !== null,
   }
 }
 

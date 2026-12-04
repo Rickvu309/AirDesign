@@ -54,6 +54,7 @@ export type TemplatesAsked = {
   readonly limit: number
 }
 export type TemplateMissing = { readonly ok: false; readonly refusal: "missing" }
+export type TemplateImagesGone = { readonly ok: false; readonly refusal: "images" }
 export type TemplatesFound = { readonly ok: true; readonly templates: readonly TemplateSummary[] }
 export type TemplateFound = { readonly ok: true; readonly template: TemplateSummary }
 
@@ -83,7 +84,7 @@ export type DeckHost = {
     template: string,
     name: string | undefined,
     once: string,
-  ) => Promise<Opened | TemplateMissing | DoomRefusal>
+  ) => Promise<Opened | TemplateMissing | TemplateImagesGone | DoomRefusal>
   readonly open: (deck: DeckId) => Promise<Opened | DoomRefusal>
   readonly edit: (deck: DeckId, edit: doom.Edit) => Promise<Landed | DoomRefusal>
   readonly run: (deck: DeckId, run: string) => Promise<RunLog | DoomRefusal>
