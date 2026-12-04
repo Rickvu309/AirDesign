@@ -1,14 +1,11 @@
 import { wrapRotation } from "./angle.js"
 import { sameValue } from "./changing-writes.js"
 import type { Doom, Write } from "./doom.js"
-import { propOf, zeroBox } from "./doom-walk.js"
+import { parentOf, propOf, zeroBox } from "./doom-walk.js"
 import type { Geometry } from "./geometry.js"
 import type { NodeId, Rev } from "./ids.js"
 import { landingsOf, replanted } from "./replant.js"
 import type { Box } from "./resolved.js"
-
-const parentIn = (doom: Doom, node: NodeId) =>
-  (doom.nodes.get(node) as { parent?: { readonly id: NodeId } | null } | undefined)?.parent
 
 const movesIn = (writes: readonly Write[]) =>
   new Map(
@@ -18,8 +15,8 @@ const movesIn = (writes: readonly Write[]) =>
   )
 
 function shows(now: Doom, node: NodeId): boolean {
-  let parent = parentIn(now, node)
-  for (let hops = 0; parent != null && hops <= now.nodes.size; hops += 1) parent = parentIn(now, parent.id)
+  let parent = parentOf(now.nodes.get(node))
+  for (let hops = 0; parent != null && hops <= now.nodes.size; hops += 1) parent = parentOf(now.nodes.get(parent.id))
   return parent === undefined
 }
 
@@ -32,8 +29,8 @@ function landingMoves(now: Doom, moves: ReadonlyMap<NodeId, NodeId>): ReadonlySe
     for (let hops = 0; hops <= now.nodes.size; hops += 1) {
       if (at === node) return false
       if (moves.has(at) && !lands.has(at) && !stays.has(at)) return undefined
-      const parent = lands.has(at) ? { id: moves.get(at)! } : parentIn(now, at)
-      if (parent === null) return hidden && (at !== into || parentIn(now, node) === null)
+      const parent = lands.has(at) ? { id: moves.get(at)! } : parentOf(now.nodes.get(at))
+      if (parent === null) return hidden && (at !== into || parentOf(now.nodes.get(node)) === null)
       if (parent === undefined) return true
       at = parent.id
     }
@@ -67,10 +64,10 @@ function heldFrames(
   ]
   const held = new Set<NodeId>()
   for (const node of staying) {
-    let at = parentIn(now, node)
+    let at: { readonly id: NodeId } | null | undefined = parentOf(now.nodes.get(node))
     for (let hops = 0; at != null && hops <= now.nodes.size; hops += 1) {
       held.add(at.id)
-      at = lands.has(at.id) ? { id: moves.get(at.id)! } : parentIn(now, at.id)
+      at = lands.has(at.id) ? { id: moves.get(at.id)! } : parentOf(now.nodes.get(at.id))
     }
   }
   return held
@@ -84,7 +81,7 @@ export type LayerPositions = {
 }
 
 const framesIn = (doom: Doom): LayerPositions => ({
-  parent: (node) => parentIn(doom, node)?.id,
+  parent: (node) => parentOf(doom.nodes.get(node))?.id,
   rotation: (node) => propOf(doom.nodes.get(node), "box")?.rotation ?? 0,
 })
 
@@ -159,7 +156,7 @@ const placesLayer = (write: Write) =>
 type MeasuredIn = ReadonlyMap<NodeId, NodeId | null>
 
 function strayedFrom(now: Doom, node: NodeId, measuredIn: MeasuredIn, since: Rev): boolean {
-  const here = parentIn(now, node)?.id ?? null
+  const here = parentOf(now.nodes.get(node))?.id ?? null
   if (measuredIn.has(node)) return measuredIn.get(node) !== here
   return (now.revs.get(node)?.get("parent") ?? 0) > since
 }
@@ -180,7 +177,7 @@ export function onStandingLayers(
     !lands.has(node) && (moves.has(node) || (!wroteParent.has(node) && strayedFrom(now, node, measuredIn, since)))
   const standing = writes.filter((each) => {
     if (each.prop === "parent") return each.value === null ? !held.has(each.node) : lands.has(each.node)
-    return lands.has(each.node) || parentIn(now, each.node) !== null
+    return lands.has(each.node) || parentOf(now.nodes.get(each.node)) !== null
   })
   const turned = new Set(standing.flatMap((each) => (each.prop === "box" && placed(each.node) ? [each.node] : [])))
   const turnOf = turnsLeftInPlace(now, standing, (node) => turned.has(node), step)
@@ -194,7 +191,7 @@ export function onStandingLayers(
   const landings = landingsOf(kept)
   const replants = [...lands].flatMap((node) => {
     const into = moves.get(node)!
-    if (boxed.has(node) || parentIn(now, node)?.id === into) return []
+    if (boxed.has(node) || parentOf(now.nodes.get(node))?.id === into) return []
     const write = replanted(now, node, into, landings)
     const base = write === undefined ? undefined : now.revs.get(node)?.get(write.prop)
     return write === undefined || base === undefined || base <= began ? [] : [{ ...write, base }]

@@ -1,4 +1,4 @@
-import { deckOf, propOf } from "./doom-walk.js"
+import { deckNode, propOf } from "./doom-walk.js"
 import type { Doom, Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
 import { type Color, type ColorVar, type Hex, type Paint, colorVars, paletteColorVars } from "./paint.js"
@@ -66,7 +66,7 @@ function colorsOf(write: Write): readonly Placed[] {
 }
 
 export function themeProblems(after: Doom, writes: readonly Write[]): readonly ThemeProblem[] {
-  const deck = deckOf(after)
+  const deck = deckNode(after)
   const theme = deck === undefined ? undefined : propOf(deck, "theme")
   if (theme === undefined) return []
   const scale = new Set(textStyleNames.map((name) => theme.textStyles[name].size))

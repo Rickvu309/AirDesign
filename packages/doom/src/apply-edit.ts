@@ -6,7 +6,7 @@ import { type NodeType, type PropName, holds, props } from "./props.js"
 import { readWriteIn } from "./read-write.js"
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Landed, Node, Run, Doom, Write } from "./doom.js"
-import { onDeck, propOf, slideOf } from "./doom-walk.js"
+import { deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } from "./doom-walk.js"
 import { parentLanding } from "./parent-landing.js"
 import type { End } from "./geometry.js"
 import { freedInFold } from "./lost-ends.js"
@@ -27,11 +27,6 @@ type Working = {
   readonly keptDeleted: Set<NodeId>
   regrouped: boolean
 }
-
-const parentOf = (node: Node | undefined): Parent | null | undefined =>
-  node === undefined ? undefined : (node as { parent?: Parent | null }).parent
-
-const deleted = (node: Node) => parentOf(node) === null
 
 const takesBackDelete = (doom: Doom, write: Write) => parentLanding(doom, [write], write) === "restore"
 
@@ -90,15 +85,10 @@ function siblings(work: Working, parent: NodeId): NodeId[] {
   return own
 }
 
-const atOf = (work: Working, node: NodeId) => parentOf(work.nodes.get(node))?.at ?? ""
-
 function insertChild(work: Working, parent: NodeId, node: NodeId): void {
   const list = siblings(work, parent)
-  const at = atOf(work, node)
-  const earlier = (other: NodeId) => {
-    const order = atOf(work, other)
-    return order < at || (order === at && other < node)
-  }
+  const order = siblingOrder(work.nodes)
+  const earlier = (other: NodeId) => order(other, node) < 0
   const last = list.at(-1)
   if (last === undefined || earlier(last)) {
     list.push(node)
@@ -121,21 +111,12 @@ function removeChild(work: Working, parent: NodeId, node: NodeId): void {
 }
 
 function reaches(work: Working, from: NodeId, target: NodeId): boolean {
-  let at: NodeId | undefined = from
-  for (let hops = 0; at !== undefined && hops <= work.nodes.size; hops += 1) {
-    if (at === target) return true
-    at = parentOf(work.nodes.get(at))?.id
-  }
+  for (const at of upFrom(work.nodes, from)) if (at.id === target) return true
   return false
 }
 
 function underLayerDeletedHere(work: Working, doom: Doom, from: NodeId): boolean {
-  let at: NodeId | undefined = from
-  for (let hops = 0; at !== undefined && hops <= work.nodes.size; hops += 1) {
-    const now = work.nodes.get(at)
-    if (now !== undefined && deleted(now)) return parentOf(doom.nodes.get(at)) !== null
-    at = parentOf(now)?.id
-  }
+  for (const at of upFrom(work.nodes, from)) if (parentOf(at) === null) return parentOf(doom.nodes.get(at.id)) !== null
   return false
 }
 
@@ -208,7 +189,7 @@ function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Kno
   }
   if (work.keptDeleted.has(id)) return undefined
   const node = work.nodes.get(id)!
-  if (key !== "parent" && deleted(node)) return refuse("missing", id, key)
+  if (key !== "parent" && parentOf(node) === null) return refuse("missing", id, key)
   const undoingOwn =
     landed.author.kind === "agent" && landed.runUndo !== undefined && landed.author.run === landed.runUndo.run
   if (landed.author.kind === "agent" && !undoingOwn) {
@@ -230,7 +211,7 @@ function write(work: Working, doom: Doom, landed: Landed, raw: Write, known: Kno
       const target = work.nodes.get(parent.id)
       if (
         target === undefined ||
-        (deleted(target) && !restoringBlock && !takesBackDelete(doom, read)) ||
+        (parentOf(target) === null && !restoringBlock && !takesBackDelete(doom, read)) ||
         underLayerDeletedHere(work, doom, parent.id)
       )
         return refuse("missing", id, key)
@@ -295,7 +276,7 @@ function livesAsSlide(nodes: ReadonlyMap<NodeId, Node>, node: Node | undefined):
   if (node === undefined || node.type !== "slide") return false
   const parent = parentOf(node)
   const row = parent == null ? undefined : nodes.get(parent.id)
-  return row !== undefined && !deleted(row) && (row as { hidden?: boolean }).hidden !== true
+  return row !== undefined && parentOf(row) !== null && (row as { hidden?: boolean }).hidden !== true
 }
 
 const counted = new WeakMap<Doom, Counts>()
@@ -314,10 +295,7 @@ export function countsOf(doom: Doom): Counts {
   return counts
 }
 
-export const hasDeck = (doom: Doom): boolean => {
-  for (const node of doom.nodes.values()) if (node.type === "deck") return true
-  return false
-}
+export const hasDeck = (doom: Doom): boolean => deckNode(doom) !== undefined
 
 function countDelta(work: Working, doom: Doom, landed: Landed): Counts {
   if (!work.regrouped) return noChange

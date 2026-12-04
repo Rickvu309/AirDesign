@@ -1,7 +1,7 @@
 import type { Intent } from "./intent-read.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import { duplicateWrites, pasteWrites } from "./copy-writes.js"
-import { childrenOf, deckOf, propOf } from "./doom-walk.js"
+import { childrenOf, deckNode, propOf } from "./doom-walk.js"
 import { type Grown, type TreeNode, doomFromTree } from "./doom-tree.js"
 import type { Write } from "./doom.js"
 import type { Bound } from "./props.js"
@@ -49,7 +49,7 @@ export function compilePaste(draft: Draft, intent: Extract<Intent, { op: "paste"
 }
 
 export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "variables" }>): void {
-  const deck = deckOf(draft.doom) ?? stop("missing")
+  const deck = deckNode(draft.doom) ?? stop("missing")
   const { name, nameFollows, language, size, theme: newTheme, colors, fonts } = intent
   if (
     name === undefined &&

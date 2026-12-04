@@ -130,14 +130,7 @@ export function partOf(part: Part): doom.Doom | undefined {
     siblings.push(node.id)
     children.set(parent.id, siblings)
   }
-  for (const siblings of children.values()) {
-    siblings.sort((left, right) => {
-      const a = doom.parentOf(nodes.get(left))?.at ?? ""
-      const b = doom.parentOf(nodes.get(right))?.at ?? ""
-      if (a !== b) return a < b ? -1 : 1
-      return left < right ? -1 : 1
-    })
-  }
+  for (const siblings of children.values()) siblings.sort(doom.siblingOrder(nodes))
   const runs = doom.readRuns(part.runs)
   if (runs === undefined) return undefined
   return { nodes, revs, children, rev: doom.rev(part.rev), onces: new Map(), runs }

@@ -4,6 +4,7 @@ import { type NodeType, type PropName, accepts, nodeTypes, props } from "./props
 import { readEdit, readWriteKey } from "./read-write.js"
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Landed, Node, Run, Doom } from "./doom.js"
+import { parentOf, siblingOrder } from "./doom-walk.js"
 
 type Plain = Readonly<Record<string, unknown>>
 
@@ -38,27 +39,17 @@ function readNode(key: string, raw: unknown): Node | undefined {
   return node as Node
 }
 
-type Placed = { readonly id: NodeId; readonly at: string }
-
-const placeOf = (node: Node): Placed | null | undefined => (node as { parent?: Placed | null }).parent
-
 function childrenOf(nodes: ReadonlyMap<NodeId, Node>): Map<NodeId, NodeId[]> | undefined {
   const children = new Map<NodeId, NodeId[]>()
   for (const node of nodes.values()) {
-    const parent = placeOf(node)
-    if (parent === undefined || parent === null) continue
+    const parent = parentOf(node)
+    if (parent == null) continue
     if (!nodes.has(parent.id)) return undefined
     const list = children.get(parent.id)
     if (list === undefined) children.set(parent.id, [node.id])
     else list.push(node.id)
   }
-  for (const list of children.values())
-    list.sort((left, right) => {
-      const first = placeOf(nodes.get(left)!)!.at
-      const second = placeOf(nodes.get(right)!)!.at
-      if (first !== second) return first < second ? -1 : 1
-      return left < right ? -1 : 1
-    })
+  for (const list of children.values()) list.sort(siblingOrder(nodes))
   return children
 }
 

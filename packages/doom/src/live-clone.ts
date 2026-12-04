@@ -1,6 +1,6 @@
 import { copiesOf } from "./copy-writes.js"
 import type { Author, Doom, Edit, Node, Write } from "./doom.js"
-import { childrenOf, deckOf, descendantsOf, parentOf } from "./doom-walk.js"
+import { childrenOf, deckNode, descendantsOf, parentOf } from "./doom-walk.js"
 import type { NodeId } from "./ids.js"
 import type { Paint } from "./paint.js"
 import type { PropName } from "./props.js"
@@ -27,12 +27,12 @@ function cloneOf(source: Doom, heads: readonly Node[], roots: readonly Node[]): 
 }
 
 export function liveClone(source: Doom): Edit {
-  const deck = deckOf(source)
+  const deck = deckNode(source)
   return deck === undefined ? cloneOf(source, [], []) : cloneOf(source, [deck], childrenOf(source, deck.id))
 }
 
 export function slideClone(source: Doom, slide: NodeId): Edit {
-  const deck = deckOf(source)
+  const deck = deckNode(source)
   const shown = source.nodes.get(slide)
   const row = source.nodes.get(parentOf(shown)?.id ?? slide)
   if (deck === undefined || shown === undefined || row === undefined) return cloneOf(source, [], [])
@@ -44,7 +44,7 @@ function* imagesIn(paints: readonly Paint[] | undefined): Iterable<string> {
 }
 
 export function imageAssets(source: Doom): ReadonlySet<string> {
-  const deck = deckOf(source)
+  const deck = deckNode(source)
   const assets = new Set<string>()
   if (deck === undefined) return assets
   for (const node of [deck, ...descendantsOf(source, deck.id)]) {

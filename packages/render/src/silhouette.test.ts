@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { roundedRectPath } from "./node-outline.js"
 import { masksOf, silhouetteIn } from "./silhouette.js"
-import { testTheme } from "@airdesign/doom/testing"
+import { boxMatrix, testTheme } from "@airdesign/doom/testing"
 
 type Matrix = doom.Matrix
 const identity = doom.identityMatrix
@@ -48,7 +48,7 @@ describe("a node's silhouette", () => {
     ])
     expect(at(silhouetteIn(named("across"), identity).matrix, 0, 0)).toEqual({ x: 240, y: 30 })
     expect(at(silhouetteIn(named("down"), identity).matrix, 0, 0)).toEqual({ x: 40, y: 150 })
-    expect(at(doom.boxMatrix(identity, named("across").box), 0, 0)).toEqual({ x: 40, y: 30 })
+    expect(at(boxMatrix(identity, named("across").box), 0, 0)).toEqual({ x: 40, y: 30 })
   })
 
   it("turns about the box's centre and sits inside its parent", () => {

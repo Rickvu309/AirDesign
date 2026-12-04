@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { NodeId } from "./ids.js"
-import { freeLineEnds, orderKeyBetween, replacedBy, type Doom, type Write } from "./index.js"
+import { freeLineEnds } from "./freed-line-ends.js"
+import { orderKeyBetween, replacedBy, type Doom, type Write } from "./index.js"
 import { invert } from "./invert.js"
 import { invertRun } from "./invert-run.js"
 import { measure } from "./testing/doom-fixtures-art.js"

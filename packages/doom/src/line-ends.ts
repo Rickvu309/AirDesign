@@ -1,7 +1,7 @@
 import type { NodeId } from "./ids.js"
 import type { Box, LayoutBox, Point } from "./resolved.js"
 import type { Doom } from "./doom.js"
-import { propOf } from "./doom-walk.js"
+import { parentOf, propOf } from "./doom-walk.js"
 import { curvePoints, elbowPoints, type RouteEnd, type Side } from "./line-route.js"
 import { type GraphRoute, graphRoute } from "./graph-routes.js"
 import { spotAlong, spotCrossing } from "./line-label.js"
@@ -10,14 +10,11 @@ import type { Props } from "./props.js"
 
 type Line = Extract<NonNullable<Props["geometry"]>, { kind: "line" }>
 
-const parentOf = (doom: Doom, id: NodeId): NodeId | undefined =>
-  (doom.nodes.get(id) as { parent?: { id: NodeId } | null } | undefined)?.parent?.id
-
 function positionOf(doom: Doom, boxes: ReadonlyMap<NodeId, LayoutBox>, id: NodeId, content = false): Point | null {
   if (!boxes.has(id)) return null
   let x = 0
   let y = 0
-  for (let at: NodeId | undefined = id; at !== undefined && boxes.has(at); at = parentOf(doom, at)) {
+  for (let at: NodeId | undefined = id; at !== undefined && boxes.has(at); at = parentOf(doom.nodes.get(at))?.id) {
     const box = boxes.get(at)!
     const origin = at !== id || content ? box.fit?.origin : undefined
     x += box.x - (origin?.x ?? 0)
@@ -37,7 +34,7 @@ function resting(
   const node = doom.nodes.get(id)
   if (node === undefined) return null
   const own = propOf(node, "box") ?? empty
-  const parent = parentOf(doom, id)
+  const parent = parentOf(node)?.id
   if (parent === undefined) return { at: { x: own.x, y: own.y }, box: own }
   let x = own.x
   let y = own.y
@@ -55,7 +52,7 @@ function resting(
     const box = propOf(current, "box") ?? empty
     x += box.x
     y += box.y
-    at = parentOf(doom, at)
+    at = parentOf(doom.nodes.get(at))?.id
   }
   return { at: { x, y }, box: own }
 }

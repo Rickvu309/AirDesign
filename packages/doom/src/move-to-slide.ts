@@ -1,6 +1,6 @@
 import { wrapRotation } from "./angle.js"
 import type { Node, Doom, Write } from "./doom.js"
-import { boxOf, childrenOf, deckOf, descendantsOf, isLive, lockedIn, parentOf, propOf } from "./doom-walk.js"
+import { boxOf, childrenOf, deckNode, descendantsOf, isLive, lockedIn, parentOf, propOf, upFrom } from "./doom-walk.js"
 import type { End, Geometry } from "./geometry.js"
 import type { NodeId } from "./ids.js"
 import { apply, contentMatrix, fitShift, identity } from "./matrix.js"
@@ -60,12 +60,9 @@ function resolvedLandings(view: Doom, boxes: ReadonlyMap<NodeId, Box> | undefine
 
 function slideTurn(view: Doom, id: NodeId, boxes: ReadonlyMap<NodeId, Box> | undefined): number {
   let turn = 0
-  let at: Node | undefined = view.nodes.get(id)
-  for (let hops = 0; at !== undefined && hops <= view.nodes.size; hops += 1) {
+  for (const at of upFrom(view.nodes, id)) {
     if (at.type === "slide" || at.type === "deck" || at.type === "slideRow") break
     turn += boxOf(at, boxes).rotation
-    const parent = parentOf(at)
-    at = parent == null ? undefined : view.nodes.get(parent.id)
   }
   return wrapRotation(turn)
 }
@@ -131,7 +128,7 @@ function inOrder(view: Doom, ids: readonly NodeId[]): readonly NodeId[] {
     if (want.has(id)) found.push(id)
     for (const child of childrenOf(view, id)) walk(child.id)
   }
-  const deck = deckOf(view)
+  const deck = deckNode(view)
   if (deck !== undefined) walk(deck.id)
   for (const id of ids) if (!found.includes(id)) found.push(id)
   return found

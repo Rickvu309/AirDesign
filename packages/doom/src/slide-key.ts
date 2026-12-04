@@ -1,6 +1,6 @@
 import type { NodeId } from "./ids.js"
 import type { Node, Doom } from "./doom.js"
-import { deckOf } from "./doom-walk.js"
+import { deckNode } from "./doom-walk.js"
 
 const unpainted = new Set(["rev", "parent", "name"])
 
@@ -29,7 +29,7 @@ function gather(doom: Doom, id: NodeId, into: unknown[]): void {
 
 export function slideKeyText(doom: Doom, slide: NodeId): string {
   const parts: unknown[] = []
-  const deck = deckOf(doom)
+  const deck = deckNode(doom)
   if (deck !== undefined) parts.push(painted(deck))
   gather(doom, slide, parts)
   return JSON.stringify(parts)

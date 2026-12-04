@@ -2,7 +2,7 @@ import type { Channel, End } from "./geometry.js"
 import type { NodeId } from "./ids.js"
 import type { GraphPlace, Layout } from "./layout.js"
 import type { Site } from "./preset-geometry.js"
-import { parentOf, propOf } from "./doom-walk.js"
+import { parentOf, propOf, upFrom } from "./doom-walk.js"
 import type { Doom, Node } from "./doom.js"
 
 export type Graph = Extract<Layout, { mode: "graph" }>
@@ -82,11 +82,10 @@ export function graphEdges(
 ): readonly GraphEdge[] {
   const index = new Map(children.map(({ node }, at) => [node.id, at] as const))
   const holder = (id: NodeId): number | undefined => {
-    for (let at: NodeId | undefined = id, hops = 0; at !== undefined && hops <= doom.nodes.size; hops += 1) {
-      const found = index.get(at)
+    for (const at of upFrom(doom.nodes, id)) {
+      const found = index.get(at.id)
       if (found !== undefined) return isHeading(children[found]!.place) ? undefined : found
-      const up = parentOf(doom.nodes.get(at))
-      at = up == null || up.id === frame ? undefined : up.id
+      if (at.id === frame) return undefined
     }
     return undefined
   }

@@ -1,5 +1,5 @@
 import type { Doom, Write } from "./doom.js"
-import { childrenOf, deckOf, parentOf, slidesOf } from "./doom-walk.js"
+import { childrenOf, deckNode, parentOf, slidesOf } from "./doom-walk.js"
 import type { NodeId } from "./ids.js"
 import { type Keyed, siblingKeys } from "./sibling-keys.js"
 
@@ -66,7 +66,7 @@ export function slidePlacementWrites(doom: Doom, place: SlidePlacement): readonl
     const index = place.after === null ? 0 : remaining.indexOf(place.after) + 1
     return placeAmong(place.group, keysOf(doom, remaining), index, place.slides)
   }
-  const deck = deckOf(doom)
+  const deck = deckNode(doom)
   if (deck === undefined) return []
   const groups = slideGroups(doom).map((group) => group.group)
   const from = groups.indexOf(place.group)
