@@ -32,7 +32,7 @@ import { propOf } from "@airdesign/doom"
 import { useCanvasKeys } from "./use-canvas-keys"
 import { unpanned, useCanvasPan } from "./use-canvas-pan"
 import { useCanvasPointer, type DrawRequest, type Tool } from "./use-canvas-pointer"
-import type { ActionRun } from "./actions-popover"
+import { idleRun, type ActionRun } from "./actions-popover"
 import { drawIntent, iconIntent, iconSwapIntents, insertionTarget } from "./create-intents"
 import { intentWrites } from "./editor-intents"
 import type { RightPanel } from "./editor-toolbar"
@@ -64,12 +64,6 @@ export type CanvasCard = {
   readonly onRun: (run: ActionRun) => void
   readonly pointAt?: (client: { readonly x: number; readonly y: number }) => { readonly x: number; readonly y: number }
   readonly carry?: GridCarry
-}
-
-const idleRun: ActionRun = {
-  icon: () => undefined,
-  picture: () => undefined,
-  exportPdf: () => undefined,
 }
 
 export type CanvasProps = {
