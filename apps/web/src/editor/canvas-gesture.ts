@@ -75,3 +75,28 @@ export type GestureBase = { readonly view: doom.Doom; readonly geometry: SlideGe
 export function rebased(base: GestureBase, now: doom.Doom, slide: doom.NodeId, measure: doom.Measure): GestureBase {
   return base.view === now ? base : { view: now, geometry: geometryOf(doom.resolveSlide(now, slide, measure)) }
 }
+
+export function recopied(
+  copies: doom.Copies | null,
+  now: doom.Doom,
+  ids: readonly doom.NodeId[],
+  mint: () => doom.NodeId,
+): doom.Copies | null {
+  return copies === null ? null : doom.duplicateWrites(now, ids, (source) => copies.made.get(source) ?? mint())
+}
+
+export function rebase(
+  gesture: Extract<CanvasGesture, { kind: "move" | "transform" | "end" | "crop" }>,
+  now: doom.Doom,
+  slide: doom.NodeId,
+  measure: doom.Measure,
+  mint: () => doom.NodeId,
+): void {
+  const next = rebased(gesture, now, slide, measure)
+  if (next.view === gesture.view) return
+  gesture.view = next.view
+  gesture.geometry = next.geometry
+  if (gesture.kind !== "move") return
+  gesture.lifted = null
+  gesture.copies = recopied(gesture.copies, next.view, gesture.ids, mint)
+}

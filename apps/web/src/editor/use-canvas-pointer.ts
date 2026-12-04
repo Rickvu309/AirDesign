@@ -29,7 +29,7 @@ import {
   type Selection,
 } from "./selection"
 import type { Placed, Point, SlideGeometry } from "@/editing/slide-geometry"
-import { rebased, type CanvasGesture, type Moving } from "./canvas-gesture"
+import { rebase as rebaseGesture, type CanvasGesture, type Moving } from "./canvas-gesture"
 import { transformedBy } from "./transform-drag"
 import type { EditorClient } from "./use-deck"
 
@@ -225,11 +225,7 @@ export function useCanvasPointer(args: PointerArgs) {
 
   function rebase(gesture: Extract<CanvasGesture, { kind: "move" | "transform" | "end" | "crop" }>) {
     const a = latest.current
-    const next = rebased(gesture, a.client.view(), a.slide, a.measure)
-    if (next.view === gesture.view) return
-    gesture.view = next.view
-    gesture.geometry = next.geometry
-    if (gesture.kind === "move") gesture.lifted = null
+    rebaseGesture(gesture, a.client.view(), a.slide, a.measure, a.client.mint)
   }
 
   function farFromPress(event: PointerEvent | ReactPointerEvent): boolean {
