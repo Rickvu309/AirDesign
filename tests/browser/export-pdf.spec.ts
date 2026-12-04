@@ -188,6 +188,11 @@ test("the current slide or a range prints only those slides, and a wrong range s
 
   await exportButton(page).click()
   await choose(page, exportCopy.slides, exportCopy.range)
+  await dialog(page)
+    .and(page.locator("[data-open]:not([data-starting-style])"))
+    .evaluate(async (popup) => {
+      await Promise.all(popup.getAnimations().map((animation) => animation.finished))
+    })
   const first = dialog(page).getByRole("spinbutton", { name: exportCopy.from })
   const last = dialog(page).getByRole("spinbutton", { name: exportCopy.to })
   const action = dialog(page).getByRole("button", { name: exportCopy.action })
