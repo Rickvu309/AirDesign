@@ -46,13 +46,42 @@ export async function readPublished(template: string): Promise<doom.Doom | undef
   return foldOf(await ask(templateApi.published, { template }))
 }
 
+const fontsKey = "airdesign.template-fonts"
+const fontsKept = 8
+
+function rememberedFonts(): readonly string[] {
+  try {
+    const kept: unknown = JSON.parse(localStorage.getItem(fontsKey) ?? "[]")
+    return Array.isArray(kept)
+      ? kept.filter((font): font is string => typeof font === "string").slice(0, fontsKept)
+      : []
+  } catch {
+    return []
+  }
+}
+
+function rememberFonts(fonts: readonly string[]): void {
+  try {
+    localStorage.setItem(fontsKey, JSON.stringify(fonts.slice(0, fontsKept)))
+  } catch {
+    return
+  }
+}
+
+function startFonts(fonts: readonly string[]): void {
+  const loader = fontsFor(document)
+  for (const font of fonts) void loader?.load(font)
+}
+
 export function usePaintStart(templates: readonly ListedTemplate[]): void {
   useEffect(() => {
     void loadFontLayout().catch(() => undefined)
+    startFonts(rememberedFonts())
   }, [])
   useEffect(() => {
-    const loader = fontsFor(document)
-    for (const font of new Set(templates.flatMap((template) => template.fonts))) void loader?.load(font)
+    const fonts = [...new Set(templates.flatMap((template) => template.fonts))]
+    startFonts(fonts)
+    if (fonts.length > 0) rememberFonts(fonts)
   }, [templates])
 }
 
