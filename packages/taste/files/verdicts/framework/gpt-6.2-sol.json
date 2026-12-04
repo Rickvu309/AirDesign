@@ -1,355 +1,391 @@
 {
   "block": "framework",
-  "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+  "definition": "sha256:db3bd0e16e19985c9fd3c1f509a1b0d24c809a20854c71102cc041610088237f",
   "checklist": "sha256:5294f00a80272255c45d424b971f6739e574765422a66ed103ed73d5ea5725f4",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
-    "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
-    "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
-    "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
-    "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
-    "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+    "clinical": "sha256:5f5c294db50fd2d95a222b0f57879c14476e69bb4f7c70e6553bd0a546e6c0a7",
+    "consulting": "sha256:f6021d2c96dab1716a1b15a0c34ac5abf17faa9f51dfc295dad1ecea4d9daab8",
+    "editorial": "sha256:9bac1f1b2631315a5a6147929cff34be35d4e309ca99c9c41776c9697f18434b",
+    "midnight": "sha256:ffee48784545f020cf3934abb181e3ee218e917d9074639e5f354e3f4a000e8d",
+    "neutral": "sha256:61b639c2402186fcfc76d6618f391eda6f019bf466e41000438c5db443efe755",
+    "technical": "sha256:de930e0a46ed201dbf8ea15cdb89d1f2b4dee7ecf1550fe45dfd0f7ed7bc90f3"
   },
   "answers": {
     "clinical": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The blue heading explicitly starts with PESTLE."
+        "evidence": "PESTLE is the opening word of the sans-serif title about UK heat pump demand to 2028."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "Political, Economic, Social, Technological, Legal and Environmental each appear."
+        "evidence": "The six gray header strips name Political, Economic, Social, Technological, Legal and Environmental individually."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "The top row reads P–E–S and the second reads T–L–E."
+        "evidence": "The upper row reads Political, Economic, Social. Directly below it, Technological, Legal and Environmental finish the title's acronym left to right."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "The six factor headings each sit inside one bordered box."
+        "evidence": "Distinct bordered bodies sit under the six title strips, with the grant policy in Political, price evidence in Economic and one box for each remaining factor."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "The boxes name heat pump specifics from the £7,500 grant to projected annual CO2 savings."
+        "evidence": "All six factors give heat-pump findings, including the £7,500 grant in Political, 70°C water in Technological and yearly grid carbon decline in Environmental."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element is shown. Social and Environmental are comparable individual boxes with household and emissions findings."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Each factor has a bold category heading followed by two findings."
+        "evidence": "Each of the six gray strips precedes two factual bullets. Economic pairs upfront and running costs, while Legal pairs a new-home requirement with a planning rule."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The main blue header is on white and the black category headings are on light grey."
+        "evidence": "The PESTLE title is dark on white, and the bold dark Environmental heading reads clearly on a very light gray band."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The bullets are declarative clauses, as in the Economic pair on install and running costs."
+        "evidence": "The Economic bullets both use complete subject–verb statements, one beginning with installs and the other with running costs, as do the bullets in the other boxes."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered bullet list. Noise and space concerns and the eight-week booking lead time are separate observations in Social."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Two dot bullets appear in each of the six boxes."
+        "evidence": "Two small circular markers lead the two Technological observations, and each box repeats that unordered format."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each tinted category heading introduces the two items beneath it."
+        "evidence": "The Technological band sits directly over the water-temperature and radiator findings. Each other card also introduces its items with a category name."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Bullet endings such as 2028, ahead and year are unpunctuated."
+        "evidence": "Legal's bullets stop at heat and permission without trailing punctuation or a conjunction, matching the list endings in the other cards."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No bullets have icons. The two environmental observations start with simple dots to the left of their sentences."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark bullet text stands out against the near-white card bodies."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "Political through Environmental are six peer factors under the blue PESTLE heading. None is named as a foundation or enabler for the rest."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The £7,500 grant and the 2035 gas boiler date in the square Political card start with matching small dark dots."
+        "evidence": "The small dark serif-free lines about the grant and boiler sales stand clearly on the white Political body."
       }
     },
     "consulting": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "PESTLE is the first word in the blue title above the six cards."
+        "evidence": "The serif title puts PESTLE before the subject, UK heat pump demand to 2028, above the six cards."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "The grid has all six factors, from Political at upper left to Environmental at lower right."
+        "evidence": "Political, Economic and Social each have a labeled top card, with distinct Technological, Legal and Environmental cards beneath."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "Political, Economic and Social precede Technological, Legal and Environmental in row reading order."
+        "evidence": "The top row runs from the first PESTLE initial to S at the right, and the next row resumes at T on the left and ends with Environmental."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Six separate grey-topped cards each hold one unique PESTLE name."
+        "evidence": "Six separate frames each have a single heading. For example, the radiator and 70°C findings share one Technological frame, and the low-carbon heat and permission findings share one Legal frame."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Each card addresses UK heat pumps, including boiler policy, installation costs, owner concerns, technology, permission and emissions."
+        "evidence": "The content is about heat pumps across the board. The Social box mentions noise, space and installer lead times, and the Economic one gives a price range and operating cost comparison."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No foundation or factor spans the other elements. Legal and Economic, for example, sit in distinct equal-width cards with their own two findings."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Every card starts with its factor name and then gives two short findings in matching form."
+        "evidence": "The content follows heading then two findings throughout, from the grant and phaseout in Political through the grid trend and per-install savings in Environmental."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The saturated blue title contrasts with white, and near-black headings contrast with grey."
+        "evidence": "The near-black serif headline is set on white, and the bold Economic label is similarly dark against its light gray panel strip."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every bullet provides a subject and a verb, including the two Social findings about owners and installers."
+        "evidence": "The Technological lines each have a subject and verb, with new units heating water and most homes keeping their radiators. The same complete-clause form holds elsewhere."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The slide has no ordered list. The installation price and running-cost comparison in Economic are parallel cost facts."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each factual entry starts with a dark round bullet."
+        "evidence": "The two Social lines have separate round markers aligned beneath the gray strip, and two matching markers are present in each of the other frames."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Political through Environmental are explicit headings directly above their own lists."
+        "evidence": "The Economic header introduces the installation and running cost bullets immediately underneath it, with a comparable heading attached to every list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The list entries have bare endings such as 2035 and permission, without trailing separators."
+        "evidence": "The Political items end on the years 2028 and 2035 without commas or link words, and the other cards also leave their bullet endings bare."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon is attached to an item. Each legal statement begins with a small plain dot in the white card body."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "All twelve entries use dark navy type against white."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "The gray Legal header covers its own middle-column card only, alongside five peer headings. The card describes rules on new homes and planning permission."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Under Social, the owner concern and the eight-week installer wait take matching navy round bullets."
+        "evidence": "Owners' concerns and installer lead times are set in near-black type with white immediately behind both lines in Social."
       }
     },
     "editorial": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The rust title spells out PESTLE before the subject of heat pump demand."
+        "evidence": "The large serif heading begins with PESTLE and then specifies that the subject is UK heat pump demand through 2028."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "All six canonical dimensions are visible as full headings."
+        "evidence": "Each of the six square-cornered cards is named for one factor, from Political and Economic through Social, Technological, Legal and Environmental."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "The cream cards follow P–E–S across the first row and T–L–E across the second."
+        "evidence": "The Environmental card is at the lower right after Legal, completing a row-by-row read that starts at Political and follows PESTLE."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Each of the six named dimensions is enclosed by a distinct square-corner card."
+        "evidence": "The tan heading bands each span just one card. Social gets a single box for owners and installers, and Environmental gets a single box for grid carbon and emissions savings."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Every box contains subject-specific findings, including 70°C units in Technology and the planning requirement in Legal."
+        "evidence": "The Legal box gives rules for new homes and install permissions, and the Environmental box gives grid carbon and an install's CO2 savings. The other four boxes likewise give specifics for the same market."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No special spanning factor is present. The beige bands are individual headings over equal-width factor boxes, including Political and Technological at the left."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Each card has a bold factor label above two similarly styled findings."
+        "evidence": "Every beige heading sits over a pair of factual statements. Social has a concern and a capacity fact, and Technological has water temperature and radiator compatibility facts."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The rust title is readable on warm white, and dark type sits on light beige card heads."
+        "evidence": "The dark serif heading is legible against the cream slide, and the black Legal header stands out on its shallow beige strip."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The entries consistently read as complete statements, including both Legal findings."
+        "evidence": "Grid carbon falls and one install saves are both declarative subject–verb clauses. The same sentence structure runs through the other cards' bullets."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list appears in the cream grid. The heating temperature and radiator retention in the lower-left card are independent technology observations."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Visible black bullets mark both items in each card."
+        "evidence": "Each Environmental observation is preceded by a round black dot, as are the other five cards' observations."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "A labeled beige header tops every two-item list."
+        "evidence": "Social appears in bold within the tan band right above the two lines about owners and installers. The other lists have their own category bands."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullet lines finish on their final words or figures, including each year and 70°C."
+        "evidence": "The Social bullets end at space and ahead with no continuation punctuation. The other lists follow the same unpunctuated style."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no per-item icons. The two energy-cost lines in the upper center use black round dots on cream."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black findings stand out against the cream card bodies."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "Six equal-width cream cards sit below the rust title. The bottom row contains separate Technological, Legal and Environmental factors, each at the same level."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The two energy-cost facts in the Economic card and the two environmental facts lead with the same black dot on cream."
+        "evidence": "The Legal body uses near-black regular type on cream, making even the longer planning-permission line clearly visible."
       }
     },
     "midnight": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The bright blue line above the grid opens with the model name PESTLE."
+        "evidence": "The first word in the white title over the dark grid is PESTLE, followed by the UK heat-pump question and its horizon."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "All six dimensions are visible, with Legal and Environmental alongside Technological in the second row."
+        "evidence": "The navy strips spell out the six PESTLE factors in six cards, including separate Economic and Environmental headings."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "Reading the top row then the bottom row gives Political, Economic, Social, Technological, Legal, Environmental."
+        "evidence": "Political to Social across the first row supplies P, E and S. Technological to Environmental across the second supplies T, L and the final E."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "The six rounded rectangles map one-to-one to the six factor titles."
+        "evidence": "Each outlined card has one heading and its own bullet body. Even the wrapped Political grant finding remains within that single Political card."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Each box reports heat pump conditions, including grants, costs, installer availability, water temperature, permission and emissions."
+        "evidence": "The six cards state findings about heat pump demand, including an installer backlog under Social and how many tonnes of CO2 an install saves under Environmental."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "The dark grid presents peer factors with no spanning element. Political has its grant and boiler-sales lines inside a single rounded box in the upper left."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Every card has one header and a pair of findings, including Political where the first finding wraps."
+        "evidence": "Each strip leads into exactly two topical findings. In Political the grant finding wraps onto a second line, with the boiler-sales finding still starting at its own bullet."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Blue title lettering contrasts with the navy canvas, and white headings stand out against the slate bands."
+        "evidence": "The white main title stands against near-black navy, and the white Technological heading stands out on the lighter but still dark strip below."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The 12 bullets all use declarative clauses, including the wrapped statement about the grant."
+        "evidence": "Owners worry and installers are booked are two complete declarative clauses within Social. The same subject-and-predicate form is used by the other factors."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered list. The Environmental card gives the grid trend and an annual per-install saving as two separate facts."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "All findings are led by uniform white dots."
+        "evidence": "The white dot for the second Political item appears below the first item's wrapped line. The wrap remains aligned to its text, leaving two clear bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "A white category heading in a navy band introduces each pair."
+        "evidence": "Political appears in the top strip of the first rounded card, directly introducing the grant and boiler phaseout. The other strips introduce their own two topics."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The wrapped grant bullet finishes on 2028, and the next bullet finishes on 2035. Both end cleanly, as do the items in the other cards."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no list icons. The unadorned white dots beside the two Social statements match those used throughout the grid."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "White text is clearly distinguishable against the deep navy boxes."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The wrapped grant entry and the gas-boiler entry in Political each start with one white dot, matching the markers on the other navy cards."
+        "evidence": "The light regular-weight 70°C and radiator lines stay distinct from the very dark Technological card body."
       }
     },
     "neutral": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The title above the rounded cards explicitly names PESTLE."
+        "evidence": "PESTLE sits at the front of the large black sans-serif title on the white slide."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "Political, Economic, Social, Technological, Legal and Environmental all have visible headings."
+        "evidence": "Six separately named rounded cards cover the full PESTLE set, including both the Legal and Environmental dimensions alongside Technological."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "The two rows preserve the letter order of the PESTLE heading."
+        "evidence": "The rounded boxes read P-E-S across the upper row and T-L-E across the lower row, matching the letters in the title."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Each distinct heading is on its own outlined card and appears once."
+        "evidence": "Each factor occupies one rounded border and one header strip. Installation and running cost statements appear together in Economic, whose boundary is separate from its neighbors."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "The category findings address heat pump demand directly, including installation cost and homeowners’ concerns."
+        "evidence": "The grid stays with the UK heat-pump subject. For instance Political names a grant and a year for ending new gas boiler sales, while Technological gives water temperature and existing radiator compatibility."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "The slide has no spanning element. The grid ends in a self-contained Environmental card alongside the separate Legal card."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "The same sequence of category title and two findings repeats across the six cards."
+        "evidence": "Every rounded frame has a category strip and two declarative observations. The Political policy pair and Social owner/installer pair occupy equivalent positions in their respective cards."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Blue on white and near-black on pale grey are the two header pairings."
+        "evidence": "The black title on white is prominent. The bold Social and Environmental headings retain dark lettering against the pale gray strips of the right-hand cards."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All the entries are statements, such as the two Technological bullets about units and home radiators."
+        "evidence": "The political entries both make complete declarative statements, with the grant covering an install and new gas boiler sales ending. The other factors keep the same grammatical level."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list is present. The Legal bullets give the requirement for new homes and the permission situation for installs as peer observations."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The lists use two round dark bullets per card."
+        "evidence": "The Environmental box uses two solid dots for independent facts, with the same round bullets visible in the other white card bodies."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The tinted strip over each list names its governing PESTLE dimension."
+        "evidence": "Environmental is the local lead-in to the grid-carbon and savings bullets in the lower-right card, and a matching strip identifies each other list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "All items end on a word or figure, without trailing linking punctuation."
+        "evidence": "The Economic lines stop at grant and prices without trailing link words or punctuation. The bullet endings throughout the slide are similarly clean."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The bullets use no icons. Small solid circles precede the two technology findings beneath the lower-left strip."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark bullet wording contrasts with the near-white interiors."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The Legal card uses identical solid bullets for the low-carbon heat rule and the planning-permission fact."
+        "evidence": "The regular text in the lower-right Environmental card is black against a white body, including the longer CO2 savings line."
       }
     },
     "technical": {
       "framework-named": {
         "answer": "yes",
-        "evidence": "The navy-blue heading identifies PESTLE and the UK heat pump topic."
+        "evidence": "PESTLE is named in the dark headline just above the blue-gray card strips, with the demand subject and year following it."
       },
       "framework-all-elements": {
         "answer": "yes",
-        "evidence": "Six visible cards cover the full set of PESTLE elements."
+        "evidence": "The two rows show six different category names, with Political, Economic and Social above Technological, Legal and Environmental."
       },
       "framework-model-order": {
         "answer": "yes",
-        "evidence": "Political, Economic and Social sit above Technological, Legal and Environmental in row order."
+        "evidence": "The reading order carries from Social at the end of the taller upper row to Technological at the start of the lower row, yielding the PESTLE sequence."
       },
       "framework-one-box-per-element": {
         "answer": "yes",
-        "evidence": "Each factor appears once in a distinct grey-topped rectangle."
+        "evidence": "The thin outlines define one card per heading. The grant line wraps within Political and the cost findings stay within the adjacent Economic frame."
       },
       "framework-applied": {
         "answer": "yes",
-        "evidence": "Every card describes a real subject detail, including the eight-week booking lead and the projected carbon savings."
+        "evidence": "Each category is grounded in the named market, from £10k–£14k installation costs and eight-week booking waits to the low-carbon heat requirement for new homes."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No factor is presented as a foundation for the others. The bottom row contains three individually bordered cards for technology, law and the environment."
       },
       "framework-parallel-content": {
         "answer": "yes",
-        "evidence": "Each of the six cards combines a label with two observations in the same hierarchy."
+        "evidence": "A blue-gray label strip and two findings recur in each frame. The upper-left card uses an extra line for its grant bullet but keeps the same two-item structure as all its peers."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The strong blue title and dark navy panel heads are clear against their light backgrounds."
+        "evidence": "The PESTLE headline reads dark navy on the pale page. The bold Political label stays dark on its slightly deeper blue-gray strip."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All bullets use subject–verb statements, including the claim about a £7,500 grant and the boiler sales date."
+        "evidence": "New homes must use and most installs need both start complete clauses in Legal, and the remaining cards also phrase their findings as declarations."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered list in the blue-gray cards. The two Political dates describe different policy facts with a dot in front of each."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Round dot markers precede each of the twelve findings."
+        "evidence": "The first Political dot leads a wrapped finding and a second dot introduces boiler sales. The other category bodies use the same small markers."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The six factor labels are immediately above their respective bullets."
+        "evidence": "Legal is shown in the strip above low-carbon heat and planning permission in the lower-center card, and the other card strips introduce their paired observations."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The observations end cleanly, including the wrapped grant line ending in 2028."
+        "evidence": "The two technology bullets end at 70°C and radiators, with no punctuation or connector at either ending. The remaining cards use the same finish."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There is no item iconography. Economic has a pair of plain pinpoint bullets aligned just inside its left border."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy findings sit on the pale blue-grey slide tone."
-      },
-      "framework-cross-cutting-apart": {
-        "answer": "yes",
-        "evidence": "The pale blue Economic and Legal headers stop at their individual card edges. The blue title names the six-category framework above them."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The small navy dots before the 70°C fact and the radiator fact match the bullets in the adjacent Legal card."
+        "evidence": "Dark body text sits on a pale blue-white surface, clearly separating the installation amount and the comparison to gas prices from their background."
       }
     }
   },
@@ -594,50 +630,357 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:5294f00a80272255c45d424b971f6739e574765422a66ed103ed73d5ea5725f4",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "midnight": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "framework-named": {
+            "answer": "yes",
+            "evidence": "The blue heading explicitly starts with PESTLE."
+          },
+          "framework-all-elements": {
+            "answer": "yes",
+            "evidence": "Political, Economic, Social, Technological, Legal and Environmental each appear."
+          },
+          "framework-model-order": {
+            "answer": "yes",
+            "evidence": "The top row reads P–E–S and the second reads T–L–E."
+          },
+          "framework-one-box-per-element": {
+            "answer": "yes",
+            "evidence": "The six factor headings each sit inside one bordered box."
+          },
+          "framework-applied": {
+            "answer": "yes",
+            "evidence": "The boxes name heat pump specifics from the £7,500 grant to projected annual CO2 savings."
+          },
+          "framework-parallel-content": {
+            "answer": "yes",
+            "evidence": "Each factor has a bold category heading followed by two findings."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The main blue header is on white and the black category headings are on light grey."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The bullets are declarative clauses, as in the Economic pair on install and running costs."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Two dot bullets appear in each of the six boxes."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each tinted category heading introduces the two items beneath it."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullet endings such as 2028, ahead and year are unpunctuated."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bullet text stands out against the near-white card bodies."
+          },
+          "framework-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "Political through Environmental are six peer factors under the blue PESTLE heading. None is named as a foundation or enabler for the rest."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The £7,500 grant and the 2035 gas boiler date in the square Political card start with matching small dark dots."
+          }
+        },
+        "consulting": {
+          "framework-named": {
+            "answer": "yes",
+            "evidence": "PESTLE is the first word in the blue title above the six cards."
+          },
+          "framework-all-elements": {
+            "answer": "yes",
+            "evidence": "The grid has all six factors, from Political at upper left to Environmental at lower right."
+          },
+          "framework-model-order": {
+            "answer": "yes",
+            "evidence": "Political, Economic and Social precede Technological, Legal and Environmental in row reading order."
+          },
+          "framework-one-box-per-element": {
+            "answer": "yes",
+            "evidence": "Six separate grey-topped cards each hold one unique PESTLE name."
+          },
+          "framework-applied": {
+            "answer": "yes",
+            "evidence": "Each card addresses UK heat pumps, including boiler policy, installation costs, owner concerns, technology, permission and emissions."
+          },
+          "framework-parallel-content": {
+            "answer": "yes",
+            "evidence": "Every card starts with its factor name and then gives two short findings in matching form."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The saturated blue title contrasts with white, and near-black headings contrast with grey."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every bullet provides a subject and a verb, including the two Social findings about owners and installers."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Each factual entry starts with a dark round bullet."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Political through Environmental are explicit headings directly above their own lists."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The list entries have bare endings such as 2035 and permission, without trailing separators."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "All twelve entries use dark navy type against white."
+          },
+          "framework-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "The gray Legal header covers its own middle-column card only, alongside five peer headings. The card describes rules on new homes and planning permission."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Under Social, the owner concern and the eight-week installer wait take matching navy round bullets."
+          }
+        },
+        "editorial": {
+          "framework-named": {
+            "answer": "yes",
+            "evidence": "The rust title spells out PESTLE before the subject of heat pump demand."
+          },
+          "framework-all-elements": {
+            "answer": "yes",
+            "evidence": "All six canonical dimensions are visible as full headings."
+          },
+          "framework-model-order": {
+            "answer": "yes",
+            "evidence": "The cream cards follow P–E–S across the first row and T–L–E across the second."
+          },
+          "framework-one-box-per-element": {
+            "answer": "yes",
+            "evidence": "Each of the six named dimensions is enclosed by a distinct square-corner card."
+          },
+          "framework-applied": {
+            "answer": "yes",
+            "evidence": "Every box contains subject-specific findings, including 70°C units in Technology and the planning requirement in Legal."
+          },
+          "framework-parallel-content": {
+            "answer": "yes",
+            "evidence": "Each card has a bold factor label above two similarly styled findings."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The rust title is readable on warm white, and dark type sits on light beige card heads."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The entries consistently read as complete statements, including both Legal findings."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Visible black bullets mark both items in each card."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "A labeled beige header tops every two-item list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The bullet lines finish on their final words or figures, including each year and 70°C."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black findings stand out against the cream card bodies."
+          },
+          "framework-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "Six equal-width cream cards sit below the rust title. The bottom row contains separate Technological, Legal and Environmental factors, each at the same level."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The two energy-cost facts in the Economic card and the two environmental facts lead with the same black dot on cream."
+          }
+        },
+        "midnight": {
+          "framework-named": {
+            "answer": "yes",
+            "evidence": "The bright blue line above the grid opens with the model name PESTLE."
+          },
+          "framework-all-elements": {
+            "answer": "yes",
+            "evidence": "All six dimensions are visible, with Legal and Environmental alongside Technological in the second row."
+          },
+          "framework-model-order": {
+            "answer": "yes",
+            "evidence": "Reading the top row then the bottom row gives Political, Economic, Social, Technological, Legal, Environmental."
+          },
+          "framework-one-box-per-element": {
+            "answer": "yes",
+            "evidence": "The six rounded rectangles map one-to-one to the six factor titles."
+          },
+          "framework-applied": {
+            "answer": "yes",
+            "evidence": "Each box reports heat pump conditions, including grants, costs, installer availability, water temperature, permission and emissions."
+          },
+          "framework-parallel-content": {
+            "answer": "yes",
+            "evidence": "Every card has one header and a pair of findings, including Political where the first finding wraps."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Blue title lettering contrasts with the navy canvas, and white headings stand out against the slate bands."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The 12 bullets all use declarative clauses, including the wrapped statement about the grant."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "All findings are led by uniform white dots."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "A white category heading in a navy band introduces each pair."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "White text is clearly distinguishable against the deep navy boxes."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The wrapped grant entry and the gas-boiler entry in Political each start with one white dot, matching the markers on the other navy cards."
+          }
+        },
+        "neutral": {
+          "framework-named": {
+            "answer": "yes",
+            "evidence": "The title above the rounded cards explicitly names PESTLE."
+          },
+          "framework-all-elements": {
+            "answer": "yes",
+            "evidence": "Political, Economic, Social, Technological, Legal and Environmental all have visible headings."
+          },
+          "framework-model-order": {
+            "answer": "yes",
+            "evidence": "The two rows preserve the letter order of the PESTLE heading."
+          },
+          "framework-one-box-per-element": {
+            "answer": "yes",
+            "evidence": "Each distinct heading is on its own outlined card and appears once."
+          },
+          "framework-applied": {
+            "answer": "yes",
+            "evidence": "The category findings address heat pump demand directly, including installation cost and homeowners’ concerns."
+          },
+          "framework-parallel-content": {
+            "answer": "yes",
+            "evidence": "The same sequence of category title and two findings repeats across the six cards."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Blue on white and near-black on pale grey are the two header pairings."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All the entries are statements, such as the two Technological bullets about units and home radiators."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The lists use two round dark bullets per card."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The tinted strip over each list names its governing PESTLE dimension."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "All items end on a word or figure, without trailing linking punctuation."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bullet wording contrasts with the near-white interiors."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The Legal card uses identical solid bullets for the low-carbon heat rule and the planning-permission fact."
+          }
+        },
+        "technical": {
+          "framework-named": {
+            "answer": "yes",
+            "evidence": "The navy-blue heading identifies PESTLE and the UK heat pump topic."
+          },
+          "framework-all-elements": {
+            "answer": "yes",
+            "evidence": "Six visible cards cover the full set of PESTLE elements."
+          },
+          "framework-model-order": {
+            "answer": "yes",
+            "evidence": "Political, Economic and Social sit above Technological, Legal and Environmental in row order."
+          },
+          "framework-one-box-per-element": {
+            "answer": "yes",
+            "evidence": "Each factor appears once in a distinct grey-topped rectangle."
+          },
+          "framework-applied": {
+            "answer": "yes",
+            "evidence": "Every card describes a real subject detail, including the eight-week booking lead and the projected carbon savings."
+          },
+          "framework-parallel-content": {
+            "answer": "yes",
+            "evidence": "Each of the six cards combines a label with two observations in the same hierarchy."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The strong blue title and dark navy panel heads are clear against their light backgrounds."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All bullets use subject–verb statements, including the claim about a £7,500 grant and the boiler sales date."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Round dot markers precede each of the twelve findings."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The six factor labels are immediately above their respective bullets."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The observations end cleanly, including the wrapped grant line ending in 2028."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy findings sit on the pale blue-grey slide tone."
+          },
+          "framework-cross-cutting-apart": {
+            "answer": "yes",
+            "evidence": "The pale blue Economic and Legal headers stop at their individual card edges. The blue title names the six-category framework above them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The small navy dots before the 70°C fact and the radiator fact match the bullets in the adjacent Legal card."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
-      "freshHash": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
-      "freshHash": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
-      "freshHash": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
-      "freshHash": "sha256:38ad0e5982e826206018957e918452129063edc2acf674c4917b6ef3e3e5f6b6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
-      "freshHash": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f",
-      "freshHash": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

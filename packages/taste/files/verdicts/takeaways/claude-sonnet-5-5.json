@@ -1,390 +1,14 @@
 {
   "block": "takeaways",
-  "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+  "definition": "sha256:d961c7db6e21913726a99790302b770fa06626fa238b122d18d729aaa5f44ff9",
   "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
-    "consulting": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
-    "editorial": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
-    "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
-    "neutral": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
-    "technical": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633"
-  },
-  "answers": {
-    "clinical": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Leads are claims like Demand in Benelux can carry 40 stores, not topics."
-      },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "Longest lead is 11 words."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Demand, cost, competition, payback build the case in a logical order ending on the payback verdict."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Bold larger leads with smaller regular grey support lines beneath."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "Four rows stacked in one column separated by rules."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So what label and no dark box under the points."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate heading on white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All four leads are full declarative sentences."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Dot bullets on every point."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Heading Four findings support opening 40 stores in Benelux introduces the list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons, commas or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark leads and mid-slate support on white, above 4.5:1."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Four dot-bulleted findings under 'Four findings support opening 40 stores in Benelux'; no order or rank is claimed."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Items use identical small dots, not icons."
-      }
-    },
-    "consulting": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Each lead states a finding, e.g. The two market leaders sell only in stores."
-      },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "Leads are 7 to 11 words."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Logical case order from demand to payback."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Large bold navy leads over smaller regular grey support."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "Single column of four ruled rows."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So what label or dark box."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Deep navy heading on white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Four parallel declarative sentences."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Dot bullets used."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Heading above the rule introduces the four findings."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Navy leads and dark grey support on white."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: the four bold takeaways in the consulting sans use only small black dots between grey rules."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list: the four findings under the Benelux headline are parallel claims with small dot bullets, each bold line over a grey support sentence and split by thin horizontal rules."
-      }
-    },
-    "editorial": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Leads are claims, e.g. The stores pay back in 26 months, inside the 36-month limit."
-      },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "Longest lead is about 11 words."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Demand, cost, competition, payback in a coherent order."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Bold larger leads, smaller regular grey support beneath."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "One column, one point per ruled row."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So what label or dark box."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black heading on cream."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "All leads are full declarative sentences."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Dot bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Four findings support opening 40 stores in Benelux heads the list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark leads and warm grey support on cream, readable above 4.5:1."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: the cream slide leads four bold findings with round bullets and warm grey sub-lines."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered condition: four 'findings' on the cream slide carry round dot bullets, parallel reasons for the Benelux expansion with no rank."
-      }
-    },
-    "midnight": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Each lead is a conclusion, e.g. Net store costs land within 2 points of the Nordic average."
-      },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "Leads are 7 to 11 words."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Case builds from demand to payback."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Bold white leads, smaller regular grey-blue support beneath."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "Four stacked rows in one column."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So what label; no added dark box (slide background itself is dark)."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White heading on dark navy."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Parallel declarative sentences."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "White dot bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Heading above the first rule introduces the findings."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "White leads and light grey-blue support on dark navy, over 4.5:1."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "The four findings on navy are marked by identical small round bullet dots, not by icons."
-      }
-    },
-    "neutral": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Leads state findings, e.g. Demand in Benelux can carry 40 stores."
-      },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "Longest lead about 11 words."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Logical order demand, cost, competition, payback."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Bold larger black leads with smaller grey regular support."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "One column of four ruled rows."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So what label or dark box."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black heading on white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Four declarative sentences of the same form."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Dot bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Heading above the list introduces the four findings."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Black leads and mid-grey support on white, above 4.5:1."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Items on the white slide have identical black dot bullets, not icons."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "'Four findings support opening 40 stores in Benelux' lists four dot-bulleted findings separated by rules; no order or rank is claimed."
-      }
-    },
-    "technical": {
-      "takeaways-conclusions": {
-        "answer": "yes",
-        "evidence": "Each lead is a conclusion, e.g. The two market leaders sell only in stores."
-      },
-      "takeaways-count": {
-        "answer": "yes",
-        "evidence": "Four points."
-      },
-      "takeaways-short": {
-        "answer": "yes",
-        "evidence": "Leads are 7 to 11 words."
-      },
-      "takeaways-ordered": {
-        "answer": "yes",
-        "evidence": "Demand through payback in a coherent order."
-      },
-      "takeaways-lead-then-support": {
-        "answer": "yes",
-        "evidence": "Bold navy leads over smaller regular slate support."
-      },
-      "takeaways-one-column": {
-        "answer": "yes",
-        "evidence": "Single column, one point per ruled row."
-      },
-      "takeaways-no-so-what": {
-        "answer": "yes",
-        "evidence": "No So what label or dark box."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy heading on near-white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Parallel declarative sentences."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Dot bullets."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Heading above the list introduces the findings."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Navy leads and slate support on near-white, above 4.5:1."
-      },
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not an ordered list: four findings are marked with small dots and separated by hairlines, none ranked or sequenced."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: each bold takeaway has a small dot and a grey supporting line below it."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
@@ -762,50 +386,969 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+      "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+      "images": {
+        "clinical": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+        "consulting": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+        "editorial": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+        "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+        "neutral": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+        "technical": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+          "freshHash": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+          "freshHash": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+          "freshHash": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+          "freshHash": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+          "freshHash": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:0be44ef7471d7b565d5cbb3f5d63ea3895a14b513548ff08a9a335890b2efa3b",
+          "freshHash": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "takeaways-conclusions": {
+            "answer": "yes",
+            "evidence": "Leads are claims like Demand in Benelux can carry 40 stores, not topics."
+          },
+          "takeaways-count": {
+            "answer": "yes",
+            "evidence": "Four points."
+          },
+          "takeaways-short": {
+            "answer": "yes",
+            "evidence": "Longest lead is 11 words."
+          },
+          "takeaways-ordered": {
+            "answer": "yes",
+            "evidence": "Demand, cost, competition, payback build the case in a logical order ending on the payback verdict."
+          },
+          "takeaways-lead-then-support": {
+            "answer": "yes",
+            "evidence": "Bold larger leads with smaller regular grey support lines beneath."
+          },
+          "takeaways-one-column": {
+            "answer": "yes",
+            "evidence": "Four rows stacked in one column separated by rules."
+          },
+          "takeaways-no-so-what": {
+            "answer": "yes",
+            "evidence": "No So what label and no dark box under the points."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate heading on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All four leads are full declarative sentences."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets on every point."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Heading Four findings support opening 40 stores in Benelux introduces the list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing semicolons, commas or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark leads and mid-slate support on white, above 4.5:1."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Four dot-bulleted findings under 'Four findings support opening 40 stores in Benelux'; no order or rank is claimed."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Items use identical small dots, not icons."
+          }
+        },
+        "consulting": {
+          "takeaways-conclusions": {
+            "answer": "yes",
+            "evidence": "Each lead states a finding, e.g. The two market leaders sell only in stores."
+          },
+          "takeaways-count": {
+            "answer": "yes",
+            "evidence": "Four points."
+          },
+          "takeaways-short": {
+            "answer": "yes",
+            "evidence": "Leads are 7 to 11 words."
+          },
+          "takeaways-ordered": {
+            "answer": "yes",
+            "evidence": "Logical case order from demand to payback."
+          },
+          "takeaways-lead-then-support": {
+            "answer": "yes",
+            "evidence": "Large bold navy leads over smaller regular grey support."
+          },
+          "takeaways-one-column": {
+            "answer": "yes",
+            "evidence": "Single column of four ruled rows."
+          },
+          "takeaways-no-so-what": {
+            "answer": "yes",
+            "evidence": "No So what label or dark box."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy heading on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Four parallel declarative sentences."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets used."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Heading above the rule introduces the four findings."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Navy leads and dark grey support on white."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the four bold takeaways in the consulting sans use only small black dots between grey rules."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: the four findings under the Benelux headline are parallel claims with small dot bullets, each bold line over a grey support sentence and split by thin horizontal rules."
+          }
+        },
+        "editorial": {
+          "takeaways-conclusions": {
+            "answer": "yes",
+            "evidence": "Leads are claims, e.g. The stores pay back in 26 months, inside the 36-month limit."
+          },
+          "takeaways-count": {
+            "answer": "yes",
+            "evidence": "Four points."
+          },
+          "takeaways-short": {
+            "answer": "yes",
+            "evidence": "Longest lead is about 11 words."
+          },
+          "takeaways-ordered": {
+            "answer": "yes",
+            "evidence": "Demand, cost, competition, payback in a coherent order."
+          },
+          "takeaways-lead-then-support": {
+            "answer": "yes",
+            "evidence": "Bold larger leads, smaller regular grey support beneath."
+          },
+          "takeaways-one-column": {
+            "answer": "yes",
+            "evidence": "One column, one point per ruled row."
+          },
+          "takeaways-no-so-what": {
+            "answer": "yes",
+            "evidence": "No So what label or dark box."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black heading on cream."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All leads are full declarative sentences."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Four findings support opening 40 stores in Benelux heads the list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark leads and warm grey support on cream, readable above 4.5:1."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the cream slide leads four bold findings with round bullets and warm grey sub-lines."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered condition: four 'findings' on the cream slide carry round dot bullets, parallel reasons for the Benelux expansion with no rank."
+          }
+        },
+        "midnight": {
+          "takeaways-conclusions": {
+            "answer": "yes",
+            "evidence": "Each lead is a conclusion, e.g. Net store costs land within 2 points of the Nordic average."
+          },
+          "takeaways-count": {
+            "answer": "yes",
+            "evidence": "Four points."
+          },
+          "takeaways-short": {
+            "answer": "yes",
+            "evidence": "Leads are 7 to 11 words."
+          },
+          "takeaways-ordered": {
+            "answer": "yes",
+            "evidence": "Case builds from demand to payback."
+          },
+          "takeaways-lead-then-support": {
+            "answer": "yes",
+            "evidence": "Bold white leads, smaller regular grey-blue support beneath."
+          },
+          "takeaways-one-column": {
+            "answer": "yes",
+            "evidence": "Four stacked rows in one column."
+          },
+          "takeaways-no-so-what": {
+            "answer": "yes",
+            "evidence": "No So what label; no added dark box (slide background itself is dark)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White heading on dark navy."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Parallel declarative sentences."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "White dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Heading above the first rule introduces the findings."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "White leads and light grey-blue support on dark navy, over 4.5:1."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "The four findings on navy are marked by identical small round bullet dots, not by icons."
+          }
+        },
+        "neutral": {
+          "takeaways-conclusions": {
+            "answer": "yes",
+            "evidence": "Leads state findings, e.g. Demand in Benelux can carry 40 stores."
+          },
+          "takeaways-count": {
+            "answer": "yes",
+            "evidence": "Four points."
+          },
+          "takeaways-short": {
+            "answer": "yes",
+            "evidence": "Longest lead about 11 words."
+          },
+          "takeaways-ordered": {
+            "answer": "yes",
+            "evidence": "Logical order demand, cost, competition, payback."
+          },
+          "takeaways-lead-then-support": {
+            "answer": "yes",
+            "evidence": "Bold larger black leads with smaller grey regular support."
+          },
+          "takeaways-one-column": {
+            "answer": "yes",
+            "evidence": "One column of four ruled rows."
+          },
+          "takeaways-no-so-what": {
+            "answer": "yes",
+            "evidence": "No So what label or dark box."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black heading on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Four declarative sentences of the same form."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Heading above the list introduces the four findings."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Black leads and mid-grey support on white, above 4.5:1."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Items on the white slide have identical black dot bullets, not icons."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "'Four findings support opening 40 stores in Benelux' lists four dot-bulleted findings separated by rules; no order or rank is claimed."
+          }
+        },
+        "technical": {
+          "takeaways-conclusions": {
+            "answer": "yes",
+            "evidence": "Each lead is a conclusion, e.g. The two market leaders sell only in stores."
+          },
+          "takeaways-count": {
+            "answer": "yes",
+            "evidence": "Four points."
+          },
+          "takeaways-short": {
+            "answer": "yes",
+            "evidence": "Leads are 7 to 11 words."
+          },
+          "takeaways-ordered": {
+            "answer": "yes",
+            "evidence": "Demand through payback in a coherent order."
+          },
+          "takeaways-lead-then-support": {
+            "answer": "yes",
+            "evidence": "Bold navy leads over smaller regular slate support."
+          },
+          "takeaways-one-column": {
+            "answer": "yes",
+            "evidence": "Single column, one point per ruled row."
+          },
+          "takeaways-no-so-what": {
+            "answer": "yes",
+            "evidence": "No So what label or dark box."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy heading on near-white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Parallel declarative sentences."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dot bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Heading above the list introduces the findings."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Navy leads and slate support on near-white, above 4.5:1."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not an ordered list: four findings are marked with small dots and separated by hairlines, none ranked or sequenced."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each bold takeaway has a small dot and a grey supporting line below it."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "takeaways-conclusions",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "takeaways-count",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "takeaways-short",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "takeaways-ordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "takeaways-lead-then-support",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "takeaways-one-column",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "takeaways-no-so-what",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "takeaways-conclusions",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "takeaways-count",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "takeaways-short",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "takeaways-ordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "takeaways-lead-then-support",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "takeaways-one-column",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "takeaways-no-so-what",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "takeaways-conclusions",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "takeaways-count",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "takeaways-short",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "takeaways-ordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "takeaways-lead-then-support",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "takeaways-one-column",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "takeaways-no-so-what",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "takeaways-conclusions",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "takeaways-count",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "takeaways-short",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "takeaways-ordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "takeaways-lead-then-support",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "takeaways-one-column",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "takeaways-no-so-what",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "takeaways-conclusions",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "takeaways-count",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "takeaways-short",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "takeaways-ordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "takeaways-lead-then-support",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "takeaways-one-column",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "takeaways-no-so-what",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "takeaways-conclusions",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "takeaways-count",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "takeaways-short",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "takeaways-ordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "takeaways-lead-then-support",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "takeaways-one-column",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "takeaways-no-so-what",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
-      "freshHash": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
-      "freshHash": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
-      "freshHash": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
-      "freshHash": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
-      "freshHash": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:0be44ef7471d7b565d5cbb3f5d63ea3895a14b513548ff08a9a335890b2efa3b",
-      "freshHash": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    }
-  }
+  ]
 }

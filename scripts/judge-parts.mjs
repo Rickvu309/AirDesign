@@ -241,9 +241,11 @@ const treatmentFor = ({ name, props }, samples, base, column) => {
       ? [["compact"], ["regular"], ["body"]][column]
       : name === "node"
         ? [["detail"], ["small"], ["regular"]][column]
-        : name === "value-label" && size.options.includes("headline")
-          ? [["regular"], ["large"], ["headline"]][column]
-          : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
+        : name === "list-item"
+          ? [["caption"], ["small"], ["regular"]][column]
+          : name === "value-label" && size.options.includes("headline")
+            ? [["regular"], ["large"], ["headline"]][column]
+            : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
   const available = samples.filter((sample) => sample.pictures === base.pictures && sample.emphasis === base.emphasis)
   for (const treatment of treatments) {
     if (!size.options.includes(treatment)) continue
@@ -268,6 +270,7 @@ export function partPage(catalog, name) {
   if (!part) throw new Error(`Unknown part ${name}.`)
   const title = titleOf(name)
   const cases = partCases(part, specimens.get(name) ?? [])
+  const pageSizes = name === "list-item" ? ["Caption", "Small", "Regular"] : sizes
   const pageColumns = name === "caption" ? [234, 772, 1310] : columns
   const pageWidths = name === "caption" ? [488, 488, 488] : widths
   if (!cases.length) throw new Error(`No block samples for ${name}.`)
@@ -285,7 +288,7 @@ export function partPage(catalog, name) {
   }
   const children = [
     label(title, 72, 32, 700, "heading"),
-    ...sizes.map((caption, index) => ({
+    ...pageSizes.map((caption, index) => ({
       ...label(caption, pageColumns[index], 97, pageWidths[index], "label", "center"),
       name: `${caption} size`,
     })),

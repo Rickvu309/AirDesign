@@ -1,416 +1,416 @@
 {
   "block": "comparison",
   "variant": "versus",
-  "definition": "sha256:4b5187b971e0fc3e11788412838d36f92d832012dbdd6ec39f573906670866fe",
+  "definition": "sha256:0ddf9bca1ad3e5d2dd657df9d7e61e47af605ce29c0d517c0782d64e658b4cbb",
   "checklist": "sha256:d395f9ee1fba009ee5d9b9267afdfc7674198c67e184e58f2305ac30c083924e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:f50b3067022c9d7992545b1725303f32a1d32bcc8adfe657bdb4599392e6ce98",
-    "consulting": "sha256:650299d32a73e9501f8fbf721bd0029e2fe911abc1ea32d7bc0004f4055a91e9",
-    "editorial": "sha256:18b6c0cd78fdd06549b09f7bbf696234b6295bb82f54af19cd5572db4d395524",
-    "midnight": "sha256:d9b2f38d157c37035d7b63f501955443505ccba750ff3d0dcb495ef23272203f",
-    "neutral": "sha256:d02a183075e4506e624a7b741ce12f416b6f62d5a2e20f24a913b004c8bc9f64",
-    "technical": "sha256:48426e01be2ff599b70abcffef3a830f263d788e65363f546ad7ae9fe9e64055"
+    "clinical": "sha256:b334bbaf082e3b49ade577c45581d819b6ff30586e37895e458c6f039b4f149c",
+    "consulting": "sha256:5fc8f18553e411ee593699e56e419118343735faf0a94d004bdf9c76b8e3bc14",
+    "editorial": "sha256:0484268d57940fd7e1fa861d94e1f7851efe6f02ae183da4e87fed55ca04f4c8",
+    "midnight": "sha256:bdc7b95ebc43253954d5a89ad3abf6c5cfa5553fdd973b47875b5838e555119f",
+    "neutral": "sha256:13ec4178e51347175dded1d36738566a976e2a16b998477723d14f2517ca546f",
+    "technical": "sha256:f63b733d85926a8c77eb9e249732d12cb7e0b6c66016ae9b84bdbb0bbee5a591"
   },
   "answers": {
     "clinical": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Two subjects only, Current Branch dispatch at left and Proposed Shared dispatch at right of a small slate 'vs'."
+        "evidence": "Two subjects, Current branch dispatch and Proposed shared dispatch, flank a small 'vs'."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Each column opens with a bold sans heading at y≈401 naming its state, 'Current · Branch dispatch' and 'Proposed · Shared dispatch', above three bullets."
+        "evidence": "'Current · Branch dispatch' and 'Proposed · Shared dispatch' head the columns above their bullets."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Rows pair one to one: overnight assignment vs assign as calls arrive, own queue vs shared queue, wait for a planner vs next free crew."
+        "evidence": "Rows pair who assigns jobs (branches overnight vs one team on arrival), queue (own vs shared) and urgent calls (wait vs next free crew)."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Both columns share one grid: rules at y≈348, headings at y≈401, bullets at 471/538/606 on both sides, no cards or boxes."
+        "evidence": "Two open columns share rules at y≈352 and bullet rows near 471, 538 and 606."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Each column is rule, heading, three bullets; the only difference is the right rule drawn blue and thicker than the thin grey left rule."
+        "evidence": "Each side has a rule, a state-plus-name heading and three bullets; the 'vs' sits in the gutter, not inside a column."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Both headings sit on the same baseline under rules at one height, and both first bullets start at y≈471."
+        "evidence": "Both headings sit near y=404 under level rules, so the first bullets start together near y=471."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only the Proposed column carries the accent: a heavy medium-blue rule; the Current column has a thin light-grey rule and identical dark text."
+        "evidence": "Only the Proposed column's rule is the thick blue accent; Current gets a pale grey line."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "'Current · Branch dispatch' sits left and 'Proposed · Shared dispatch' right, both headings prefixed with their state word."
+        "evidence": "Current sits on the left and Proposed on the right, each heading prefixed with its state word."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold title 'Shared dispatch would assign jobs as calls arrive' and dark column headings on a pure white slide, far above 4.5:1."
+        "evidence": "The charcoal headline 'Shared dispatch would assign jobs as calls arrive' on white is high contrast."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All six bullets are plain subject-verb clauses in present tense, e.g. 'Each branch uses its own queue' / 'All branches use a shared queue'."
+        "evidence": "Every bullet is a subject plus present-tense verb, e.g. 'Branches assign…', 'Each branch uses…', 'Urgent calls wait…'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not an ordered list: the three points per side are unranked aspects shown with small round bullet dots, no numbers."
+        "evidence": "Not ordered: the dispatch traits are unranked and shown with small dots."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The unranked points use small black bullet dots at x≈125 and x≈1007 before each line."
+        "evidence": "Small dark dots lead each unranked dispatch trait in both columns."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each bullet list is introduced by its column heading, e.g. 'Current · Branch dispatch' directly above 'Branches assign jobs overnight'."
+        "evidence": "The 'Current · Branch dispatch' and 'Proposed · Shared dispatch' headings introduce the lists."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Bullets end cleanly, e.g. 'Urgent calls wait for a planner' and 'Urgent calls go to the next free crew', with no semicolon, comma or 'and'."
+        "evidence": "Lines end on 'overnight', 'queue', 'planner', 'arrive' and 'crew' with no trailing punctuation."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: each point is led by a plain small black dot, the same on both sides."
+        "evidence": "No icons on items: the lists use one small dot glyph throughout."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Bullet text is dark charcoal regular-weight sans on white, well above 4.5:1."
+        "evidence": "Charcoal bullet text on white is well above 4.5:1."
       }
     },
     "consulting": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Exactly two subjects, the current branch model and the proposed shared model, split by a grey serif 'vs'."
+        "evidence": "Only the current and proposed dispatch models are compared, with a grey serif 'vs' between."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' head each column at y≈408, above the sans bullets."
+        "evidence": "Bold navy headings name each subject, 'Current · Branch dispatch' and 'Proposed · Shared dispatch'."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Same three topics in the same order: who assigns jobs, which queue, where urgent calls go; each left point has a right counterpart."
+        "evidence": "The assignment, queue and urgent-call points line up row for row with a counterpart on each side."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two aligned columns of one grid with rules at y≈355 and bullets at 479/553/627 on both sides; no card frames."
+        "evidence": "Large-type bullets sit on shared rows near 479, 553 and 627 under rules at the same height, without card frames."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns use top rule, serif heading and three bullets; neither has an extra box or image."
+        "evidence": "Both columns contain rule, bold heading and three bullets in that order; nothing extra on either."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Rules start at the same height and the two serif headings share one line, so first bullets begin level at y≈479."
+        "evidence": "Both headings share a baseline around y=404 and their lists start together."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only the proposed side has the bright electric-blue rule; the current side's rule is pale grey and its heading is the same navy as the other."
+        "evidence": "The bright royal-blue rule tops only the Proposed column; Current has a thin grey rule."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Current is the left column and Proposed the right, each heading naming its state before the dot separator."
+        "evidence": "The left heading reads 'Current · Branch dispatch' and the right reads 'Proposed · Shared dispatch'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Very dark navy bold sans title and serif headings on white give contrast well over 7:1."
+        "evidence": "The serif headline about shared dispatch is set in near-black on a bright white slide, easily passing AA."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every point is a short declarative clause, e.g. 'Branches assign jobs overnight' parallel with 'One team assigns jobs as calls arrive'."
+        "evidence": "All six lines are complete clauses in present tense, such as 'All branches use a shared queue'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No ordered sequence: the points are unranked attributes marked with small dark round bullets."
+        "evidence": "Not ordered: no rank or sequence; the points carry black dots."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Small round bullets sit left of each of the six sans-serif points, with wide indent to the text at x≈164 and x≈1046."
+        "evidence": "Black round dots lead each unranked point in the widely spaced lists."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The serif state headings introduce each list, and the bold slide title 'Shared dispatch would assign jobs as calls arrive' frames both."
+        "evidence": "Each list is introduced by its state heading under the serif headline."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each bullet stops on its last word, e.g. 'Each branch uses its own queue' finishes plainly at 'queue'."
+        "evidence": "Every bullet ends on its last word, e.g. 'overnight' and 'free crew'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on items: plain dark dot bullets precede every line in both columns."
+        "evidence": "No icons on items: plain black dots only, the same on both sides."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Bullet text is dark navy-black sans on a white background, comfortably above 4.5:1."
+        "evidence": "Navy-black body text on white exceeds 4.5:1 comfortably."
       }
     },
     "editorial": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Two subjects side by side on the cream slide, branch dispatch and shared dispatch, with a brown-grey serif 'vs' between."
+        "evidence": "Two dispatch models share the cream slide, separated by a serif 'vs'."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Large serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' open each column at y≈405."
+        "evidence": "Bold sans 'Current · Branch dispatch' and 'Proposed · Shared dispatch' open each column."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Three matched rows: overnight vs as calls arrive, own queue vs shared queue, wait for a planner vs next free crew."
+        "evidence": "Overnight branch assignment pairs with on-arrival team assignment, own queue with shared queue, waiting with next free crew."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Both subjects are text columns on one grid with rules at y≈351 and bullets level at 477/548/618; no card backgrounds on the cream."
+        "evidence": "The columns are aligned text blocks on the cream ground, with shared bullet rows near 477, 548 and 618."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Each side has the same rule, serif heading and three-bullet list, with no extra element on either side."
+        "evidence": "Each column is rule, heading, three dots in the same order with no extra box."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Left grey rule and right rust rule share one top edge; headings on one baseline so the first bullets align."
+        "evidence": "Both headings are level near y=407 beneath rules at the same height."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only the proposed column has the rust-orange rule; the current column's rule is light warm grey."
+        "evidence": "Only the Proposed side carries the rust accent rule; Current's rule is light warm grey."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Baseline 'Current' sits on the left, 'Proposed' on the right, both naming the state in the heading."
+        "evidence": "Current is on the left and Proposed on the right, both named with their state word before the dot."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black bold title and serif headings on a warm off-white background, high contrast."
+        "evidence": "Its large serif title in deep brown-black stands out strongly against the warm off-white cream page."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All bullets follow subject + present verb + object, e.g. 'Urgent calls wait for a planner' and 'Urgent calls go to the next free crew'."
+        "evidence": "The bullets all follow subject-verb-object form, e.g. 'One team assigns jobs as calls arrive'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not ordered: points are unranked and marked with larger filled round bullets, not numbers."
+        "evidence": "Not ordered: the three paired traits (assignment, queue, urgent calls) are peers, each led by a large round dot."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Larger filled round bullets at x≈128 and x≈1010 mark each unranked point."
+        "evidence": "Large dark round dots lead each of the unranked lines on the cream ground."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Serif column headings sit directly above each list as its lead-in."
+        "evidence": "The state-plus-name headings introduce each list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Every item finishes on a noun, as in 'All branches use a shared queue' and 'Urgent calls wait for a planner'."
+        "evidence": "The six lines end without trailing punctuation or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: each point uses the same solid dark round bullet on the cream background."
+        "evidence": "No icons on items: same dark dot used for every bullet."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-black sans bullet text on cream (#faf7f2-like) reads at well over 4.5:1."
+        "evidence": "Near-black text on the cream background is well above AA."
       }
     },
     "midnight": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Two subjects on the dark navy slide, Current and Proposed dispatch, with a pale slate-blue 'vs' between them."
+        "evidence": "Two subjects in white type face each other across a light slate 'vs' on the navy slide."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "White semibold headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' top each column at y≈405."
+        "evidence": "White bold headings name the subject of each column: Branch dispatch and Shared dispatch."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Each left point has a right counterpart in the same row: assigning, queue, urgent calls."
+        "evidence": "Each side gives job assignment, queue setup and urgent-call handling in that order."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Columns share one grid on the navy: rules at y≈350, bullets at 475/544/612 on both sides; no panels or cards."
+        "evidence": "The white lists share rows near 475, 544 and 612 under level rules, forming one two-column grid on the navy."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Both columns are rule, white heading, three white bullets; no extra box on either side."
+        "evidence": "Rule, white heading and three white-dot bullets make up both columns identically."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Dark-grey left rule and periwinkle right rule are at one height; headings share a baseline so first points start level."
+        "evidence": "Both white headings align near y=406 and the first bullets match near y=475."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only the proposed column has the bright periwinkle-blue rule; the current column's rule is a dim grey line."
+        "evidence": "Only the Proposed side gets the periwinkle accent rule; Current has a dim slate line."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Current branch dispatch on the left, proposed shared dispatch on the right, each heading names its state."
+        "evidence": "Current on the left, Proposed on the right, each heading opening with its state word."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "White bold title and white headings on very dark navy (#0f172a-like) exceed 12:1."
+        "evidence": "The white headline on near-black navy is very high contrast."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Six bullets all present-tense clauses, e.g. 'Branches assign jobs overnight' / 'One team assigns jobs as calls arrive'."
+        "evidence": "All white bullets are present-tense clauses with a subject first, such as 'Urgent calls go to the next free crew'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No ordered items: unranked points marked with white round dots on navy."
+        "evidence": "Not ordered: the six white lines describe peer traits of each model, each led by a white dot."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "White filled round bullets precede each point in both columns."
+        "evidence": "White round dots lead each unranked line on the dark ground."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "White column headings introduce each list directly above the first bullet."
+        "evidence": "The white state headings introduce the two lists."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No trailing commas, semicolons or 'and'; e.g. 'Each branch uses its own queue' ends bare."
+        "evidence": "The white lines end cleanly on 'planner', 'arrive' and 'crew'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: identical white dot bullets on every line."
+        "evidence": "No icons: the white lists use only identical round dots."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Bullet text is off-white on dark navy, high contrast well above 4.5:1."
+        "evidence": "Off-white body text on dark navy is far above 4.5:1."
       }
     },
     "neutral": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Two subjects only on the white slide, branch dispatch vs shared dispatch, separated by a mid-grey sans 'vs'."
+        "evidence": "Two subjects are compared: branch dispatch now and shared dispatch proposed."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Large bold grotesque headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' at y≈403 head each column."
+        "evidence": "Bold black 'Current · Branch dispatch' and 'Proposed · Shared dispatch' top each column."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Points pair by row: job assignment, queue, urgent call handling, same order both sides."
+        "evidence": "Points match across: who assigns, which queue, and where urgent calls go."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Aligned columns on one grid: rules at y≈348, bullets at 473/540/608 left and right; no cards."
+        "evidence": "Both columns use rules at the same height and bullet rows near 473, 540 and 608, with no card frames."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Same structure each side: rule, heading, three bullets; nothing extra in either column."
+        "evidence": "The two sides are built from the same rule, heading and three-bullet list."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Both rules start at the same height and the headings sit on one line; first bullets level at y≈473."
+        "evidence": "The two black headings align near y=406 so the lists begin level."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only Proposed has the royal-blue rule; Current has a thin light-grey rule."
+        "evidence": "The medium-blue rule marks only Proposed; Current's rule is light grey."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Current left, Proposed right, each heading opening with its state word."
+        "evidence": "The Current heading is on the left and the Proposed heading on the right, each naming its state."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Black bold title and headings on white, contrast near 18:1."
+        "evidence": "The bold black sans headline on white is very high contrast."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All points are short subject-verb clauses such as 'All branches use a shared queue'."
+        "evidence": "Every line is subject plus verb in present tense, e.g. 'Each branch uses its own queue'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not an ordered list: unranked points led by black round bullets, no numerals."
+        "evidence": "Not ordered: the lines describe peer traits of each dispatch model, each led by a round black dot."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Black filled round bullets mark the three points in each column."
+        "evidence": "Round black dots mark each unranked line in the plain sans lists."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Column headings sit immediately above each list as its lead-in."
+        "evidence": "The two state headings introduce the lists beneath the headline."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "No terminal punctuation; 'Urgent calls go to the next free crew' ends at 'crew'."
+        "evidence": "Each black bullet line stops on its final word, such as 'queue' or 'planner'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons: the same plain black dot marks all six items."
+        "evidence": "No icons on items: one black dot style throughout."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black regular sans bullet text on white, well above 4.5:1."
+        "evidence": "Black body text on pure white passes AA easily."
       }
     },
     "technical": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Two subjects on the pale blue-white slide, Current and Proposed dispatch, with a slate 'vs' at x≈960."
+        "evidence": "The pale slide compares two subjects, Current and Proposed dispatch."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Compact bold headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' sit at y≈397 above the bullets."
+        "evidence": "Navy bold headings at about y=396 name Branch dispatch and Shared dispatch above the bullets."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Rows match: overnight vs as calls arrive, own queue vs shared queue, planner vs next free crew."
+        "evidence": "The three tightly spaced rows pair assignment, queue and urgent calls across both columns."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "One grid with rules at y≈346 and bullets at 461/526/591 in both columns; no boxed cards."
+        "evidence": "The columns share rules at y≈346 and bullet rows near 461, 526 and 591 as one aligned grid."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Rule, heading and three bullets per column; neither side carries an extra part."
+        "evidence": "Both columns use rule, navy heading and three small-dot bullets in the same order."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "Grey left rule and dark-blue right rule share one top edge; headings on one baseline so bullets start level at y≈461."
+        "evidence": "Both headings sit at about y=396 and the first bullets both start near y=461."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Only the Proposed column has the dark cobalt-blue rule; Current's rule is light grey."
+        "evidence": "The deep navy-blue accent rule tops only Proposed; Current has a light grey line."
       },
       "comparison-versus-order": {
         "answer": "yes",
-        "evidence": "Current branch dispatch at left, proposed shared dispatch at right, both headings naming the state."
+        "evidence": "Current branch dispatch sits left of Proposed shared dispatch, both with state words in the headings."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold title and headings on a near-white bluish background, high contrast."
+        "evidence": "The navy bold headline on the very light blue-white background is high contrast."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Bullets share one clause form, e.g. 'Each branch uses its own queue' and 'All branches use a shared queue'."
+        "evidence": "The six navy lines are matching present-tense clauses such as 'Branches assign jobs overnight'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No ordered list: unranked points use tiny dot bullets, not numbers."
+        "evidence": "Not ordered: the dispatch traits are unranked, with small navy dots."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Tiny dark dot bullets at x≈125 and x≈1008 lead each of the three points."
+        "evidence": "Small navy dots lead each unranked line in both columns."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each list is introduced by its bold column heading directly above."
+        "evidence": "The navy state headings introduce each of the two lists."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Bullet items close on their final word, e.g. 'Branches assign jobs overnight' ends at 'overnight'."
+        "evidence": "No line ends in a comma, semicolon or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: each line has the same tiny dark dot."
+        "evidence": "No icons on items: small identical navy dots lead each line."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate-navy bullet text on the very light bluish background, well above 4.5:1."
+        "evidence": "Dark navy body text on the pale blue-white ground is well above 4.5:1."
       }
     }
   },
@@ -1403,6 +1403,417 @@
           "settledBy": []
         }
       ]
+    },
+    {
+      "definition": "sha256:4b5187b971e0fc3e11788412838d36f92d832012dbdd6ec39f573906670866fe",
+      "checklist": "sha256:d395f9ee1fba009ee5d9b9267afdfc7674198c67e184e58f2305ac30c083924e",
+      "images": {
+        "clinical": "sha256:f50b3067022c9d7992545b1725303f32a1d32bcc8adfe657bdb4599392e6ce98",
+        "consulting": "sha256:650299d32a73e9501f8fbf721bd0029e2fe911abc1ea32d7bc0004f4055a91e9",
+        "editorial": "sha256:18b6c0cd78fdd06549b09f7bbf696234b6295bb82f54af19cd5572db4d395524",
+        "midnight": "sha256:d9b2f38d157c37035d7b63f501955443505ccba750ff3d0dcb495ef23272203f",
+        "neutral": "sha256:d02a183075e4506e624a7b741ce12f416b6f62d5a2e20f24a913b004c8bc9f64",
+        "technical": "sha256:48426e01be2ff599b70abcffef3a830f263d788e65363f546ad7ae9fe9e64055"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects only, Current Branch dispatch at left and Proposed Shared dispatch at right of a small slate 'vs'."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Each column opens with a bold sans heading at y≈401 naming its state, 'Current · Branch dispatch' and 'Proposed · Shared dispatch', above three bullets."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Rows pair one to one: overnight assignment vs assign as calls arrive, own queue vs shared queue, wait for a planner vs next free crew."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Both columns share one grid: rules at y≈348, headings at y≈401, bullets at 471/538/606 on both sides, no cards or boxes."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Each column is rule, heading, three bullets; the only difference is the right rule drawn blue and thicker than the thin grey left rule."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both headings sit on the same baseline under rules at one height, and both first bullets start at y≈471."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only the Proposed column carries the accent: a heavy medium-blue rule; the Current column has a thin light-grey rule and identical dark text."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "'Current · Branch dispatch' sits left and 'Proposed · Shared dispatch' right, both headings prefixed with their state word."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title 'Shared dispatch would assign jobs as calls arrive' and dark column headings on a pure white slide, far above 4.5:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All six bullets are plain subject-verb clauses in present tense, e.g. 'Each branch uses its own queue' / 'All branches use a shared queue'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not an ordered list: the three points per side are unranked aspects shown with small round bullet dots, no numbers."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The unranked points use small black bullet dots at x≈125 and x≈1007 before each line."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each bullet list is introduced by its column heading, e.g. 'Current · Branch dispatch' directly above 'Branches assign jobs overnight'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets end cleanly, e.g. 'Urgent calls wait for a planner' and 'Urgent calls go to the next free crew', with no semicolon, comma or 'and'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each point is led by a plain small black dot, the same on both sides."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Bullet text is dark charcoal regular-weight sans on white, well above 4.5:1."
+          }
+        },
+        "consulting": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Exactly two subjects, the current branch model and the proposed shared model, split by a grey serif 'vs'."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' head each column at y≈408, above the sans bullets."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Same three topics in the same order: who assigns jobs, which queue, where urgent calls go; each left point has a right counterpart."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Two aligned columns of one grid with rules at y≈355 and bullets at 479/553/627 on both sides; no card frames."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both columns use top rule, serif heading and three bullets; neither has an extra box or image."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Rules start at the same height and the two serif headings share one line, so first bullets begin level at y≈479."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only the proposed side has the bright electric-blue rule; the current side's rule is pale grey and its heading is the same navy as the other."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current is the left column and Proposed the right, each heading naming its state before the dot separator."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy bold sans title and serif headings on white give contrast well over 7:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every point is a short declarative clause, e.g. 'Branches assign jobs overnight' parallel with 'One team assigns jobs as calls arrive'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered sequence: the points are unranked attributes marked with small dark round bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Small round bullets sit left of each of the six sans-serif points, with wide indent to the text at x≈164 and x≈1046."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The serif state headings introduce each list, and the bold slide title 'Shared dispatch would assign jobs as calls arrive' frames both."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each bullet stops on its last word, e.g. 'Each branch uses its own queue' finishes plainly at 'queue'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on items: plain dark dot bullets precede every line in both columns."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Bullet text is dark navy-black sans on a white background, comfortably above 4.5:1."
+          }
+        },
+        "editorial": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects side by side on the cream slide, branch dispatch and shared dispatch, with a brown-grey serif 'vs' between."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Large serif headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' open each column at y≈405."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Three matched rows: overnight vs as calls arrive, own queue vs shared queue, wait for a planner vs next free crew."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Both subjects are text columns on one grid with rules at y≈351 and bullets level at 477/548/618; no card backgrounds on the cream."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Each side has the same rule, serif heading and three-bullet list, with no extra element on either side."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Left grey rule and right rust rule share one top edge; headings on one baseline so the first bullets align."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only the proposed column has the rust-orange rule; the current column's rule is light warm grey."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Baseline 'Current' sits on the left, 'Proposed' on the right, both naming the state in the heading."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and serif headings on a warm off-white background, high contrast."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All bullets follow subject + present verb + object, e.g. 'Urgent calls wait for a planner' and 'Urgent calls go to the next free crew'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered: points are unranked and marked with larger filled round bullets, not numbers."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Larger filled round bullets at x≈128 and x≈1010 mark each unranked point."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Serif column headings sit directly above each list as its lead-in."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Every item finishes on a noun, as in 'All branches use a shared queue' and 'Urgent calls wait for a planner'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each point uses the same solid dark round bullet on the cream background."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black sans bullet text on cream (#faf7f2-like) reads at well over 4.5:1."
+          }
+        },
+        "midnight": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects on the dark navy slide, Current and Proposed dispatch, with a pale slate-blue 'vs' between them."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "White semibold headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' top each column at y≈405."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Each left point has a right counterpart in the same row: assigning, queue, urgent calls."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Columns share one grid on the navy: rules at y≈350, bullets at 475/544/612 on both sides; no panels or cards."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Both columns are rule, white heading, three white bullets; no extra box on either side."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Dark-grey left rule and periwinkle right rule are at one height; headings share a baseline so first points start level."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only the proposed column has the bright periwinkle-blue rule; the current column's rule is a dim grey line."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current branch dispatch on the left, proposed shared dispatch on the right, each heading names its state."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold title and white headings on very dark navy (#0f172a-like) exceed 12:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Six bullets all present-tense clauses, e.g. 'Branches assign jobs overnight' / 'One team assigns jobs as calls arrive'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: unranked points marked with white round dots on navy."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "White filled round bullets precede each point in both columns."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "White column headings introduce each list directly above the first bullet."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing commas, semicolons or 'and'; e.g. 'Each branch uses its own queue' ends bare."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: identical white dot bullets on every line."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Bullet text is off-white on dark navy, high contrast well above 4.5:1."
+          }
+        },
+        "neutral": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects only on the white slide, branch dispatch vs shared dispatch, separated by a mid-grey sans 'vs'."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Large bold grotesque headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' at y≈403 head each column."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Points pair by row: job assignment, queue, urgent call handling, same order both sides."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Aligned columns on one grid: rules at y≈348, bullets at 473/540/608 left and right; no cards."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Same structure each side: rule, heading, three bullets; nothing extra in either column."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Both rules start at the same height and the headings sit on one line; first bullets level at y≈473."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only Proposed has the royal-blue rule; Current has a thin light-grey rule."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current left, Proposed right, each heading opening with its state word."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold title and headings on white, contrast near 18:1."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All points are short subject-verb clauses such as 'All branches use a shared queue'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not an ordered list: unranked points led by black round bullets, no numerals."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Black filled round bullets mark the three points in each column."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Column headings sit immediately above each list as its lead-in."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No terminal punctuation; 'Urgent calls go to the next free crew' ends at 'crew'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons: the same plain black dot marks all six items."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black regular sans bullet text on white, well above 4.5:1."
+          }
+        },
+        "technical": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Two subjects on the pale blue-white slide, Current and Proposed dispatch, with a slate 'vs' at x≈960."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Compact bold headings 'Current · Branch dispatch' and 'Proposed · Shared dispatch' sit at y≈397 above the bullets."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Rows match: overnight vs as calls arrive, own queue vs shared queue, planner vs next free crew."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "One grid with rules at y≈346 and bullets at 461/526/591 in both columns; no boxed cards."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Rule, heading and three bullets per column; neither side carries an extra part."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "Grey left rule and dark-blue right rule share one top edge; headings on one baseline so bullets start level at y≈461."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Only the Proposed column has the dark cobalt-blue rule; Current's rule is light grey."
+          },
+          "comparison-versus-order": {
+            "answer": "yes",
+            "evidence": "Current branch dispatch at left, proposed shared dispatch at right, both headings naming the state."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold title and headings on a near-white bluish background, high contrast."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Bullets share one clause form, e.g. 'Each branch uses its own queue' and 'All branches use a shared queue'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: unranked points use tiny dot bullets, not numbers."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Tiny dark dot bullets at x≈125 and x≈1008 lead each of the three points."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list is introduced by its bold column heading directly above."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullet items close on their final word, e.g. 'Branches assign jobs overnight' ends at 'overnight'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each line has the same tiny dark dot."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate-navy bullet text on the very light bluish background, well above 4.5:1."
+          }
+        }
+      }
     }
   ]
 }

@@ -212,6 +212,22 @@ export async function partCatalog(repo, wanted = []) {
       ),
     )
   }
+  if (specimens.has("list-item")) {
+    const kit = kitFor({ name: "part page" }, { theme, variables })
+    const samples = [
+      ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "Card payments\nEmail receipts", emphasis })),
+      ...textCases.map(([hard, text]) => ({ hard, text, ...(hard === "Number text" ? { marker: "number" } : {}) })),
+    ]
+    specimens.set(
+      "list-item",
+      samples.flatMap(({ hard, ...sample }) =>
+        ["caption", "small", "regular"].map((size) => {
+          const props = { ...sample, size }
+          return { props, hard, node: kit.part("list-item", props) }
+        }),
+      ),
+    )
+  }
   if (specimens.has("tick")) {
     specimens.set("tick", tickSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }

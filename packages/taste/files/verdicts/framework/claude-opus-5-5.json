@@ -1,73 +1,462 @@
 {
   "block": "framework",
-  "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+  "definition": "sha256:db3bd0e16e19985c9fd3c1f509a1b0d24c809a20854c71102cc041610088237f",
   "checklist": "sha256:5294f00a80272255c45d424b971f6739e574765422a66ed103ed73d5ea5725f4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
-    "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
-    "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
-    "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
-    "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+    "clinical": "sha256:5f5c294db50fd2d95a222b0f57879c14476e69bb4f7c70e6553bd0a546e6c0a7",
+    "consulting": "sha256:f6021d2c96dab1716a1b15a0c34ac5abf17faa9f51dfc295dad1ecea4d9daab8",
+    "editorial": "sha256:9bac1f1b2631315a5a6147929cff34be35d4e309ca99c9c41776c9697f18434b",
+    "midnight": "sha256:ffee48784545f020cf3934abb181e3ee218e917d9074639e5f354e3f4a000e8d",
+    "neutral": "sha256:61b639c2402186fcfc76d6618f391eda6f019bf466e41000438c5db443efe755",
+    "technical": "sha256:de930e0a46ed201dbf8ea15cdb89d1f2b4dee7ecf1550fe45dfd0f7ed7bc90f3"
   },
   "answers": {
     "clinical": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The title opens 'PESTLE: what drives UK heat pump demand to 2028', naming the model before the boxes."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "All six PESTLE elements have boxes: Political, Economic, Social, Technological, Legal and Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Read row by row the grey-headed boxes go Political, Economic, Social then Technological, Legal, Environmental, matching P-E-S-T-L-E."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Six white boxes with light grey header strips, one per element, with no element repeated."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Boxes state findings about UK heat pumps, e.g. Political 'A £7,500 grant covers each install until 2028', not definitions of 'political'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No element spans the others: the six PESTLE elements are equal boxes in a three-by-two grid."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Every box holds exactly two one-line finding sentences, such as Legal 'New homes must use low-carbon heat' and 'Most installs need no planning permission'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate bold headers like 'Economic' sit on a very light grey strip, and the slate title on white, both high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets are complete declarative sentences, e.g. Social 'Owners worry about noise and space' and 'Installers are booked eight weeks ahead'."
+      },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not ordered: six PESTLE cards (Political to Environmental) in a 3x2 grid are parallel categories, each with two dot-bulleted facts like 'A £7,500 grant covers each install until 2028'; no sequence or rank is implied."
+        "evidence": "No ordered list: the two findings in each box, like the Environmental pair, are unranked bullet points."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each box uses round bullets for its unranked findings, for example 'Grid carbon falls each year'."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The grey header strip naming the element, such as 'Technological', introduces each pair of bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each finding closes cleanly on its last word, e.g. 'Most homes keep their radiators' stops at 'radiators' in the grey-headed Technological box."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons: card headers are bold text on grey-green bands and every fact is led by a small dark dot bullet, e.g. '• Grid carbon falls each year'."
+        "evidence": "No icons on list items: findings like 'Running costs match gas at 2026 prices' start with plain dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey sentence text such as 'Installs cost £10k-£14k before the grant' sits on white box bodies with strong contrast."
       }
     },
     "consulting": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The serif title 'PESTLE: what drives UK heat pump demand to 2028' names the framework up front."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six neutral-grey-headed boxes cover Political, Economic, Social, Technological, Legal and Environmental with none merged."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Top row Political, Economic, Social; bottom row Technological, Legal, Environmental, the PESTLE sequence in reading order."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Each of the six elements has a single bordered box under its grey header, and no finding is duplicated across boxes."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Box text applies each element to heat pumps, e.g. Technological 'New units heat water to 70°C'."
+      },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "No spanning element: Political, Economic, Social, Technological, Legal and Environmental are six same-size boxes in a 3x2 grid, with no band running across them."
+        "evidence": "No element spans the others: the consulting grid shows six peer boxes, three per row, with no foundation band."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "All six boxes carry two sentence findings in the same pattern, e.g. Economic 'Installs cost £10k-£14k before the grant' then 'Running costs match gas at 2026 prices'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headers like 'Political' sit on a light neutral-grey strip, and the black serif title sits on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet is a full present-tense sentence, e.g. Political 'Sales of new gas boilers end in 2035'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the two Legal findings are interchangeable peers marked with round dots."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round bullets mark the unranked findings, e.g. 'One install saves 2 tonnes of CO2 a year'."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each pair of bullets is introduced by its grey header, such as 'Social'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Items like 'Owners worry about noise and space' end without punctuation or a trailing conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons: bold headers on grey bands and small dot bullets only, e.g. '• Most installs need no planning permission' in the Legal card."
+        "evidence": "No icons on list items: the consulting PESTLE uses plain dots before findings like 'Most homes keep their radiators'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black body text such as 'Most installs need no planning permission' on white box bodies is strongly legible."
       }
     },
     "editorial": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The dark serif title on cream reads 'PESTLE: what drives UK heat pump demand to 2028', naming the model."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six beige-headed boxes cover every PESTLE element from Political to Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "The beige headers read Political, Economic, Social across the top and Technological, Legal, Environmental below, keeping the acronym order."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "One cream-bodied box per element, six in total, with no repeated element or finding."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Each box gives subject-specific findings, e.g. Environmental 'Grid carbon falls each year' rather than a definition."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element: the editorial layout has six equal beige-headed boxes in two rows of three."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Every box holds two sentence findings of similar length, e.g. Social 'Owners worry about noise and space' and 'Installers are booked eight weeks ahead'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headers such as 'Legal' sit on a light beige strip, and the serif title on the cream page, both high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets are complete sentences with subject and verb, e.g. Technological 'Most homes keep their radiators'."
+      },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "PESTLE factors are unordered peers: six cream-headed cards with rust title 'PESTLE: what drives UK heat pump demand to 2028', each listing two round-bulleted facts without any order."
+        "evidence": "No ordered list: the paired findings, such as the Economic two, are unranked dots."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Dark round bullets lead each unranked finding, e.g. 'A £7,500 grant covers each install until 2028'."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The beige header label, like 'Environmental', introduces each box's bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Findings like 'New homes must use low-carbon heat' stop without trailing commas, semicolons or 'and'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icon-led list: the twelve facts all use black round bullets and the headers 'Political', 'Economic' etc. are plain bold words with no symbols."
+        "evidence": "No icons on list items: the editorial boxes use simple dark dots before findings such as 'New units heat water to 70°C'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black body text like 'Running costs match gas at 2026 prices' on the cream box body reads clearly."
+      }
+    },
+    "midnight": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The white title on the dark page reads 'PESTLE: what drives UK heat pump demand to 2028'."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six rounded navy-headed boxes show Political, Economic, Social, Technological, Legal and Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "The rounded boxes follow P-E-S across the top row and T-L-E across the bottom row."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Each element has one rounded outline box with a slate header strip; six boxes, none duplicated."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Findings apply the elements, e.g. Legal 'Most installs need no planning permission' for heat pumps."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No element spans the others: six rounded navy boxes sit as peers in a two-row grid."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Every box holds two findings; Political's first ('A £7,500 grant covers each install until 2028') wraps onto a second line but still matches the two-sentence pattern of the others."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headers like 'Economic' sit on a slate-navy strip, and the white title on the near-black page, both very high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All white bullets are full sentences, e.g. Environmental 'One install saves 2 tonnes of CO2 a year'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the white findings, such as the two Social points, carry no order and use dots."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White round bullets precede each unranked finding, like 'Installs cost £10k-£14k before the grant'."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a white header in the slate strip, such as 'Technological'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "White items like 'Grid carbon falls each year' end bare, with no trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the midnight boxes use white dots before findings such as 'New units heat water to 70°C'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white body text such as 'Owners worry about noise and space' on the near-black box body is strongly legible."
       }
     },
     "neutral": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered items: six rounded cards with light grey header bands hold parallel PESTLE factors; bullets such as 'Owners worry about noise and space' are unranked observations."
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The black sans title 'PESTLE: what drives UK heat pump demand to 2028' names the model."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six rounded boxes with pale grey headers cover all PESTLE elements, Political through Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Political, Economic, Social in the first row and Technological, Legal, Environmental in the second, the model's own order."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Exactly one rounded light-bordered box per element, six in all, with distinct findings in each."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Each box reports a heat-pump finding, e.g. Economic 'Running costs match gas at 2026 prices'."
       },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "No element spans the others: all six cards are equal-width peers in two rows of three; there is no enabler or foundation band, only the blue title line above the grid."
+        "evidence": "No spanning element: the neutral layout is six equal rounded boxes in a three-by-two grid."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "All boxes hold two one-line sentence findings, e.g. Technological 'New units heat water to 70°C' and 'Most homes keep their radiators'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headers like 'Social' sit on a near-white grey strip, and the black title on white, both well above AA."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are uniformly full sentences, e.g. Legal 'New homes must use low-carbon heat'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: each box's two findings, like the Political pair, are unranked dots."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Black round bullets mark unranked findings, e.g. 'Sales of new gas boilers end in 2035'."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet pair hangs from the element name in its header strip, such as 'Economic'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Findings like 'Installers are booked eight weeks ahead' end without commas, semicolons or conjunctions."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on items: each of the two bullets per card is a plain black dot, e.g. under Technological '• New units heat water to 70°C', with blue text only in the title."
+        "evidence": "No icons on list items: the neutral boxes use plain black dots before findings like 'Grid carbon falls each year'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black body text like 'One install saves 2 tonnes of CO2 a year' on white is very high contrast."
       }
     },
     "technical": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "The navy title on the pale blue page reads 'PESTLE: what drives UK heat pump demand to 2028'."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "Six blue-grey-headed boxes show Political, Economic, Social, Technological, Legal and Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right, top to bottom gives P, E, S, T, L, E in the blue-grey headers."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "One bordered box per element, six total, with no element drawn twice."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Findings are specific, e.g. Social 'Owners worry about noise and space' about heat-pump buyers."
+      },
       "framework-cross-cutting-apart": {
         "answer": "n/a",
-        "evidence": "No element spans the others: six equal pale blue-grey header cards sit in two rows; the top row is taller because of the wrapped Political bullet, but no foundation or enabler band crosses them."
+        "evidence": "No element spans the others: the technical slide shows six peer boxes in two rows of three, each the same width."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Every box has two sentence findings; Political's first wraps to 'until 2028' on a second line, but the content type and count match the other five boxes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold headers like 'Environmental' sit on a light blue-grey strip and the navy title on the pale page, comfortably high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are consistently full sentences, e.g. Economic 'Installs cost £10k-£14k before the grant'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: findings like the two Legal points are unranked and dotted."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small dark bullets lead each unranked finding, such as 'Most homes keep their radiators'."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits beneath its element header, e.g. 'Political' above the grant and boiler findings."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each Legal item closes on its final word, e.g. 'New homes must use low-carbon heat' stops at 'heat' in the blue-grey-headed box."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icon-led list: small dot bullets lead each fact, e.g. '• A £7,500 grant covers each install until 2028' wrapping onto two lines, and card headers are plain bold text."
+        "evidence": "No icons on list items: the technical boxes use small plain dots before findings like 'Grid carbon falls each year'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy body text such as 'Installers are booked eight weeks ahead' on white box bodies is clearly legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:5a60f94af9314fcf684e7759f98e5b363f17f7b6e884421c0dc2a97eb1f0de86",
+      "checklist": "sha256:5294f00a80272255c45d424b971f6739e574765422a66ed103ed73d5ea5725f4",
+      "images": {
+        "clinical": "sha256:a9166a0fd3fe46bacf0202233188bb870402d4d70535abaa365f3644b7b72b87",
+        "editorial": "sha256:c4d3ecee5a8587c4a8d802b75235961285944808e2096378f33cb4831e459df3",
+        "neutral": "sha256:8e5b1c8105b26133d4d7938c6827c42600b3dcd574a312471b4cbb29dfa24ef5",
+        "consulting": "sha256:78b98c516a16c382e721982e3334d586433da28c46bdb6e91a65c45f7eaba40e",
+        "technical": "sha256:576bb12e9462bff90735960df129f7227bbafdd8afa4c9fe6e3b7dfe80f70c7f"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered: six PESTLE cards (Political to Environmental) in a 3x2 grid are parallel categories, each with two dot-bulleted facts like 'A £7,500 grant covers each install until 2028'; no sequence or rank is implied."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons: card headers are bold text on grey-green bands and every fact is led by a small dark dot bullet, e.g. '• Grid carbon falls each year'."
+          }
+        },
+        "consulting": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "No spanning element: Political, Economic, Social, Technological, Legal and Environmental are six same-size boxes in a 3x2 grid, with no band running across them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons: bold headers on grey bands and small dot bullets only, e.g. '• Most installs need no planning permission' in the Legal card."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "PESTLE factors are unordered peers: six cream-headed cards with rust title 'PESTLE: what drives UK heat pump demand to 2028', each listing two round-bulleted facts without any order."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icon-led list: the twelve facts all use black round bullets and the headers 'Political', 'Economic' etc. are plain bold words with no symbols."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: six rounded cards with light grey header bands hold parallel PESTLE factors; bullets such as 'Owners worry about noise and space' are unranked observations."
+          },
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "No element spans the others: all six cards are equal-width peers in two rows of three; there is no enabler or foundation band, only the blue title line above the grid."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on items: each of the two bullets per card is a plain black dot, e.g. under Technological '• New units heat water to 70°C', with blue text only in the title."
+          }
+        },
+        "technical": {
+          "framework-cross-cutting-apart": {
+            "answer": "n/a",
+            "evidence": "No element spans the others: six equal pale blue-grey header cards sit in two rows; the top row is taller because of the wrapped Political bullet, but no foundation or enabler band crosses them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icon-led list: small dot bullets lead each fact, e.g. '• A £7,500 grant covers each install until 2028' wrapping onto two lines, and card headers are plain bold text."
+          }
+        }
+      }
+    }
+  ]
 }

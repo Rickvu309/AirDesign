@@ -1,64 +1,888 @@
 {
   "block": "swot",
-  "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+  "definition": "sha256:64b795610ee212205e1eba2c42c5d09d49d5cfdcb5f0b1d3ad8dbd8208a915e4",
   "checklist": "sha256:cc430cd272a032d91192a90f3d1c44f30b99fe39e8e60945685b0cd7668873ac",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
-    "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
-    "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
-    "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
-    "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
-    "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+    "clinical": "sha256:1ca4e0cb0dc7ae0f02277f167bb0baaffa1bbcc487c95ee2bb5b9e0f10f44b4e",
+    "consulting": "sha256:8d241bade308039f0220f88570a82d5c9f013259848dbb1c4b4ed9fb95a797d3",
+    "editorial": "sha256:1030cadc1848f5c13ea9c0a7248071f8035212c92ae66548d1b5a7150a79b340",
+    "midnight": "sha256:0057ed1b0d8c0cf1ff4ec0fea120cb45f7ff50052cd0013d70b90eddf24ef8f3",
+    "neutral": "sha256:bf39afcd01f1742ad2175509a881a17c377f94552d7f0707e841707d18448095",
+    "technical": "sha256:03a0a1987124147424b9a1ebfe5ecae27e68957bfb3014b4dfa485aa0153ec2e"
   },
   "answers": {
     "clinical": {
-      "list-item-icon-consistency": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "Four square-cornered boxes with grey header strips read Strengths, Weaknesses, Opportunities and Threats, each holding three bullets."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Internal boxes list own cost, fleet and on-time rate versus client concentration and turnover; outer boxes list port growth, grants, diesel prices and a driver shortage, all market forces."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Strengths sits top left under the title, Weaknesses top right, Opportunities bottom left and Threats closes bottom right."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "The top row pairs Strengths with Weaknesses and the lower row pairs Opportunities with Threats, separated by a thin white gutter."
+      },
+      "swot-helpful-and-harmful-sides": {
         "answer": "n/a",
-        "evidence": "No icon-led list: items such as 'Lowest cost per mile' and 'Grants for new trucks' carry only small grey dot bullets under pale grey-blue quadrant headers, with no pictograms."
+        "evidence": "No helpful/harmful mark or axis label: only the four plain grey header strips with group names sit above the bullets."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Each box carries exactly three short items such as 'Lowest cost per mile' and 'Two rivals for sale', no long brainstorm."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The slide ends at the Threats box; every line states a current fact such as 'Driver turnover at 28%', leaving any response to another block."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "The bold sans title 'Westport Haulage, FY26' above the grid names the company once."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Items within each box are noun phrases: 'Own fleet of 240 trucks', 'On-time delivery at 92%'; threats all open with an article ('A national rival nearby')."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not ordered: the four SWOT quadrants each list three parallel bullet facts, e.g. 'Diesel up 18% this year', with no sequence or rank among them."
+        "evidence": "No ordered list: the twelve items are unranked facts marked with small round dots, not numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small black dot bullets lead every item in all four boxes, fitting the unranked facts."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a bold heading on a pale grey band, e.g. 'Opportunities' above the port and grants items."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Lines end bare, e.g. 'No tracking after pickup' and 'Grants for new trucks', with no semicolons, commas or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: plain dot bullets only, identical in all four white boxes."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Item text is near-black sans on pure white box fill, clearly far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark slate headings on a very light grey strip and the dark title on white both read with strong contrast."
       }
     },
     "consulting": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "Below the serif title, the grid shows all of Strengths, Weaknesses, Opportunities and Threats; no quadrant is empty."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "'Own fleet of 240 trucks' and 'No tracking after pickup' are firm-controlled; 'A national rival nearby' and 'Port volume growth of 6% a year' are outside forces."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right then down gives Strengths, Weaknesses, Opportunities, Threats in that sequence."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "Two rows of a 2x2 grid: internal pair on top (Strengths beside Weaknesses), external pair below."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "n/a",
+        "evidence": "No helpful/harmful axis or marker appears; the slide shows a serif title and four light grey-headed boxes only."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Three concise bullets per box, e.g. 'One client, 34% of sales', so each group keeps only deciding points."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Nothing on the slide proposes an action; even the opportunity 'Two rivals for sale' is stated without saying to buy them."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "A serif heading 'Westport Haulage, FY26' names the subject once at top left."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Weaknesses items are all short noun phrases ('No tracking after pickup', 'Driver turnover at 28%'), matched in the other boxes."
+      },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "No ordered items: four grey-header quadrants each hold three parallel bullet facts, such as 'Own fleet of 240 trucks' and 'On-time delivery at 92%' under Strengths, with no sequence or rank between them."
-      }
-    },
-    "editorial": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No sequence or rank: the beige-header Threats quadrant lists 'Diesel up 18% this year', 'A national rival nearby', 'A 7,000-driver shortage' as independent round-bullet facts that could be read in any order."
-      }
-    },
-    "midnight": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not an ordered list: on the dark navy slide the rounded Weaknesses card bullets 'One client, 34% of sales', 'No tracking after pickup', 'Driver turnover at 28%' are unranked peer findings."
-      }
-    },
-    "neutral": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Items are not icon-led: rounded white cards with light grey headers list text after uniform dark round bullets, e.g. 'No tracking after pickup', with no symbol variation."
-      }
-    },
-    "technical": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordering present: Opportunities shows small-dot bullets 'Port volume up 6% a year', 'Two rivals up for sale', 'Grants for new trucks', three unrelated openings with no step or rank sequence."
+        "evidence": "Not an ordered list: the items carry round bullets and no rank or sequence is implied."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every entry in the consulting grid starts with a small round bullet rather than a number."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold sans headings like 'Threats' on grey bars introduce each set of three bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "'A 7,000-driver shortage' and 'On-time delivery at 92%' end with no trailing punctuation or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: every bullet in all four quadrants uses the same small plain dot marker before text like 'A 7,000-driver shortage'."
+        "evidence": "No icon-led list: only round text bullets precede the items, no pictograms."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black item text on white box bodies gives very high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Header labels are heavy near-black on a light grey band, and the serif title is dark on white; both easily pass."
+      }
+    },
+    "editorial": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "On the cream page, beige header bands label all four groups: Strengths, Weaknesses, Opportunities, Threats."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Inner boxes hold the firm's own cost, fleet, tracking and turnover; outer boxes hold grants, diesel prices and the driver shortage beyond its control."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Strengths opens the grid in the upper-left cell and Threats ends it in the lower-right cell, in S-W-O-T order."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "Strengths and Weaknesses share the upper row; Opportunities and Threats share the lower row."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "n/a",
+        "evidence": "No mark or axis dividing helpful from harmful: just beige-banded boxes with group titles on a cream ground."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Groups are trimmed to three items each, such as 'Driver turnover at 28%' and 'An 18% diesel price rise this year'."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The slide lists situation facts only; there is no 'next steps' or action wording anywhere."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "The serif title 'Westport Haulage, FY26' at top names whose position this is."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Opportunities items are noun phrases ('Two rivals for sale', 'Grants for new trucks'); each box keeps one form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the twelve facts on cream boxes are introduced by black dots, with no rank or sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Solid black dot bullets mark each of the twelve items on the cream boxes."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "A bold heading on a beige band, e.g. 'Weaknesses', sits directly above each bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each item ends on its final word, e.g. 'Lowest cost per mile' and 'Grants for new trucks', with a clean bare ending."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on items, only black round bullets beside the text."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black sans item text sits on an off-white cream fill with strong contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold headings on a light beige band remain clearly legible, well above 3:1 for large text."
+      }
+    },
+    "midnight": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "Four rounded dark-navy panels carry the headings Strengths, Weaknesses, Opportunities and Threats with white bullets."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Top panels describe the firm's lowest cost and driver turnover; bottom panels name outside rivals, port growth and fuel prices."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "The panels run Strengths, Weaknesses across the top and Opportunities, Threats across the bottom."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "Rounded panels form two rows: internal pair on top, external pair beneath, in a 2x2 grid."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "n/a",
+        "evidence": "No helpful/harmful axis on this dark slide; the panels have only the group names in their slightly lighter navy header bars."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Three brief points per panel, e.g. 'A national rival nearby', with plenty of dark space left below."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "The navy panels describe the situation only, e.g. 'Own fleet of 240 trucks' and 'A national rival nearby', and the slide stops after the grid."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "White title 'Westport Haulage, FY26' over the panels names the subject once."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Strengths lines are all noun phrases ('Lowest cost per mile', 'On-time delivery at 92%'), and each other panel stays consistent too."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: white dot bullets lead the unranked facts in each navy panel."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "White round bullets precede every line in all four navy panels."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "White bold headings in navy header bars, such as 'Strengths', lead each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "'Two rivals for sale' and 'One client, 34% of sales' end without trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons accompany items; white dots are the only markers."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white item text on very dark navy panels gives strong light-on-dark contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headings on the slightly lighter slate-navy header bars and the white title on near-black both read clearly."
+      }
+    },
+    "neutral": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "Rounded white cards with grey header bands show all four: Strengths, Weaknesses, Opportunities, Threats."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "'Driver turnover at 28%' sits in Weaknesses as an internal issue, while 'A 7,000-driver shortage' is correctly placed in Threats as a market force."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Top-left card is Strengths, top-right Weaknesses, then Opportunities and Threats along the bottom row."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "The two internal cards sit side by side on the upper row and the two external cards on the lower row."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "n/a",
+        "evidence": "No marker or axis labels helpful versus harmful; the rounded cards show only their group headings."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Each card holds three tight points, e.g. 'Port volume growth of 6% a year', not a long list."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "All twelve lines are conditions such as 'No tracking after pickup'; no action or plan appears on the slide."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "Bold black title 'Westport Haulage, FY26' names the company once above the cards."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Threats items share one form, article plus noun phrase: 'An 18% diesel price rise', 'A national rival', 'A 7,000-driver shortage'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: black round bullets mark the unranked facts in the rounded white cards."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every item in the neutral cards begins with a black round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Card headings like 'Opportunities' on a light grey band introduce each bullet list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Lines such as 'Own fleet of 240 trucks' and 'A national rival nearby' end with no comma, semicolon or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The list uses no icons, only uniform black dots before the item text."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black item text on white card bodies has very high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headings on a pale grey header fill are clearly readable and pass easily."
+      }
+    },
+    "technical": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "On a pale blue-grey slide, boxes headed Strengths, Weaknesses, Opportunities and Threats are all present."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "'One client, 34% of sales' and 'On-time delivery at 92%' are internal traits; 'Grants for new trucks' and 'An 18% diesel price rise this year' are external."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Grid reads Strengths then Weaknesses on top, Opportunities then Threats below, keeping S-W-O-T order."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "Upper row holds the internal pair and lower row the external pair, cells nearly touching across a narrow gap."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "n/a",
+        "evidence": "No helpful/harmful axis or mark; the technical grid has only blue-grey header bands with group names."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Three compact lines per box, e.g. 'Own fleet of 240 trucks', with no filler points."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Lines describe the current position, e.g. 'Grants for new trucks' states an opening as a fact, and the grid is the whole slide."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "Dark navy title 'Westport Haulage, FY26' sits once above the boxes."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Weaknesses read as matching noun phrases ('One client, 34% of sales', 'Driver turnover at 28%'), as do the other boxes."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordering: the items have tiny dot bullets and no numerals or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Very small navy dot bullets head each line in all four boxes."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold navy headings on light blue-grey bands, like 'Threats', introduce each group."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "'A 7,000-driver shortage' and 'Port volume growth of 6% a year' end cleanly without trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: just tiny round navy bullets before each line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy item text on near-white box bodies gives high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold headings on a light blue-grey header tint and the navy title on the pale page are clearly above AA."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:7e28c79e8ec15a1edc690fb895608b12510ea9640ada28e1dc6af31bc186e11f",
+      "checklist": "sha256:cc430cd272a032d91192a90f3d1c44f30b99fe39e8e60945685b0cd7668873ac",
+      "images": {
+        "clinical": "sha256:5beaee3fd864a004420bea4c110689a25187c74d1fa3b6016a0b812027cecc5d",
+        "consulting": "sha256:35f418cf2f78b57f052935377d57407be700f97c52bc284cdf9897b0160a8479",
+        "editorial": "sha256:a39b047cd0cb621c446716a2e4611a7e685151f9f9fec7612c428ace1ba55845",
+        "midnight": "sha256:5198add8d3d27e0fe878d414f06d7d4bd7e41bed23f1db514bc0f54f773c1d4a",
+        "neutral": "sha256:171df94653c2f484bf9c3361f1ec22a482e739973de07a899661424a0f91fab0",
+        "technical": "sha256:5bf76de4696e484931fc1b3e10901aec3b56f6bd62d74a4d3155ca924427f3eb"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icon-led list: items such as 'Lowest cost per mile' and 'Grants for new trucks' carry only small grey dot bullets under pale grey-blue quadrant headers, with no pictograms."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered: the four SWOT quadrants each list three parallel bullet facts, e.g. 'Diesel up 18% this year', with no sequence or rank among them."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: four grey-header quadrants each hold three parallel bullet facts, such as 'Own fleet of 240 trucks' and 'On-time delivery at 92%' under Strengths, with no sequence or rank between them."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No sequence or rank: the beige-header Threats quadrant lists 'Diesel up 18% this year', 'A national rival nearby', 'A 7,000-driver shortage' as independent round-bullet facts that could be read in any order."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not an ordered list: on the dark navy slide the rounded Weaknesses card bullets 'One client, 34% of sales', 'No tracking after pickup', 'Driver turnover at 28%' are unranked peer findings."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Items are not icon-led: rounded white cards with light grey headers list text after uniform dark round bullets, e.g. 'No tracking after pickup', with no symbol variation."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordering present: Opportunities shows small-dot bullets 'Port volume up 6% a year', 'Two rivals up for sale', 'Grants for new trucks', three unrelated openings with no step or rank sequence."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: every bullet in all four quadrants uses the same small plain dot marker before text like 'A 7,000-driver shortage'."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5ce1b0db359358ca7da2627172f119e06f1dfa285bceb093675fc027a0aecafb",
+      "checklist": "sha256:cc430cd272a032d91192a90f3d1c44f30b99fe39e8e60945685b0cd7668873ac",
+      "images": {
+        "clinical": "sha256:9d83a02e05f9365cf4b4204ae9d38c3cb572352af25b18365064fbeafb6b64c2",
+        "consulting": "sha256:cd2dff426feb45f31da94b88ba43b83ed94f2adf8f47d5d35925c4e890d70687",
+        "editorial": "sha256:817dcc419fe05f64b7a56eaa835fa2e7f52b92ab75ad5bb77a94386155fe02e3",
+        "midnight": "sha256:46a9f0c2ef277d846e60e3ba31cb84bb333935b0d3a105bb5193b744accadddd",
+        "neutral": "sha256:bee4fc002cccb0d517fcf63d2c7179f8fedd47e52c45898cf6b56e90c62d42db",
+        "technical": "sha256:4fe38a21ab7e6a298d56bf4248a40fce201f40fc2185c197b3ab6ac0ffa56a54"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "swot-four-groups": {
+            "answer": "yes",
+            "evidence": "Four grey-headed boxes show Strengths, Weaknesses, Opportunities and Threats."
+          },
+          "swot-internal-external": {
+            "answer": "yes",
+            "evidence": "Strengths ('Own fleet of 240 trucks') and Weaknesses ('Driver turnover at 28%') are internal; Opportunities ('Port volume up 6% a year') and Threats ('Diesel up 18% this year') are outside forces."
+          },
+          "swot-order": {
+            "answer": "yes",
+            "evidence": "Strengths is top-left, Weaknesses top-right, Opportunities bottom-left, Threats bottom-right, so S-W-O-T reads in order."
+          },
+          "swot-pairs-stay-together": {
+            "answer": "yes",
+            "evidence": "The internal pair fills the top row and the external pair the bottom row of the two-by-two grid."
+          },
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "No mark or axis separates helpful from harmful: the clinical grid shows only four light grey header strips naming each group."
+          },
+          "swot-refined-not-raw": {
+            "answer": "yes",
+            "evidence": "Each group is cut to three short points, e.g. Threats: diesel, a national rival, a driver shortage."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "All items describe the situation (e.g. 'No tracking after pickup'); no actions or recommendations appear."
+          },
+          "swot-subject-named": {
+            "answer": "yes",
+            "evidence": "The title 'Westport Haulage, FY26' names the subject once above the grid."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Items are noun phrases with a measure, e.g. 'On-time delivery at 92%', 'Driver turnover at 28%'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: the three Strengths, like 'Lowest cost per mile', are unranked bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Round bullets lead each unranked point, e.g. 'Two rivals up for sale'."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list sits under its grey header, such as 'Opportunities'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Items end bare; 'One client, 34% of sales' has an internal comma but nothing trailing."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: clinical points like 'Grants for new trucks' begin with plain dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate item text like 'A national rival nearby' on white box bodies is clearly legible."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark slate headers like 'Weaknesses' on a very light grey strip, and the slate title on white, read with high contrast."
+          }
+        },
+        "consulting": {
+          "swot-four-groups": {
+            "answer": "yes",
+            "evidence": "All four groups are present in neutral-grey-headed boxes: Strengths, Weaknesses, Opportunities, Threats."
+          },
+          "swot-internal-external": {
+            "answer": "yes",
+            "evidence": "Internal boxes hold company facts like 'Lowest cost per mile' and 'One client, 34% of sales'; external boxes hold market forces like 'Grants for new trucks' and 'A 7,000-driver shortage'."
+          },
+          "swot-order": {
+            "answer": "yes",
+            "evidence": "Strengths then Weaknesses across the top, Opportunities then Threats across the bottom, giving S-W-O-T reading order."
+          },
+          "swot-pairs-stay-together": {
+            "answer": "yes",
+            "evidence": "Strengths and Weaknesses share the top row; Opportunities and Threats share the bottom row."
+          },
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "No mark or axis separates helpful from harmful: the consulting grid shows four identical neutral grey header bars in a two-by-two layout."
+          },
+          "swot-refined-not-raw": {
+            "answer": "yes",
+            "evidence": "Three concise points per group, e.g. Weaknesses limited to client concentration, tracking and turnover."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "Items state conditions only, such as 'Diesel up 18% this year'; no 'should' or action items."
+          },
+          "swot-subject-named": {
+            "answer": "yes",
+            "evidence": "The serif title 'Westport Haulage, FY26' names the company once."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Bullets are parallel noun phrases, e.g. Opportunities 'Port volume up 6% a year', 'Two rivals up for sale', 'Grants for new trucks'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: Weaknesses such as 'Driver turnover at 28%' are peer points marked with round dots."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Round bullets precede each point, such as 'Own fleet of 240 trucks'."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Every list has a bold header above it, e.g. 'Threats'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Points like 'Driver turnover at 28%' end with no trailing punctuation or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: consulting bullets like 'A national rival nearby' use plain dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Black item text like 'On-time delivery at 92%' on white box bodies is strongly legible."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black headers such as 'Strengths' on light neutral grey, and the black serif title on white, have high contrast."
+          }
+        },
+        "editorial": {
+          "swot-four-groups": {
+            "answer": "yes",
+            "evidence": "Four beige-headed boxes cover Strengths, Weaknesses, Opportunities and Threats on the cream page."
+          },
+          "swot-internal-external": {
+            "answer": "yes",
+            "evidence": "Strengths and Weaknesses list Westport's own traits (fleet, tracking, turnover); Opportunities and Threats list outside forces (port volume, diesel prices, a driver shortage)."
+          },
+          "swot-order": {
+            "answer": "yes",
+            "evidence": "The beige headers read Strengths, Weaknesses on top and Opportunities, Threats below, in S-W-O-T order."
+          },
+          "swot-pairs-stay-together": {
+            "answer": "yes",
+            "evidence": "Internal groups share the top row and external groups the bottom row of the beige grid."
+          },
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "No mark or axis separates helpful from harmful: the editorial grid has only four beige header strips."
+          },
+          "swot-refined-not-raw": {
+            "answer": "yes",
+            "evidence": "Each beige box carries three decisive points, e.g. Opportunities: port growth, rivals for sale, truck grants."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "Every beige box states current facts, such as 'Two rivals up for sale' and 'Diesel up 18% this year', describing the position only."
+          },
+          "swot-subject-named": {
+            "answer": "yes",
+            "evidence": "The serif title 'Westport Haulage, FY26' names the subject once on the cream page."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Threats items are parallel noun phrases: 'Diesel up 18% this year', 'A national rival nearby', 'A 7,000-driver shortage'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: Opportunities like 'Grants for new trucks' are unranked bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Dark round bullets lead each unranked point, e.g. 'Lowest cost per mile'."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list sits under a beige header, such as 'Weaknesses'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each point closes on its last word, e.g. 'Driver turnover at 28%' stops at the percent sign in the beige Weaknesses box."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: editorial points like 'Own fleet of 240 trucks' start with plain dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black item text like 'Port volume up 6% a year' on the cream box body reads strongly."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold headers like 'Opportunities' on pale beige, and the dark serif title on cream, have high contrast."
+          }
+        },
+        "midnight": {
+          "swot-four-groups": {
+            "answer": "yes",
+            "evidence": "Four rounded navy boxes show Strengths, Weaknesses, Opportunities and Threats."
+          },
+          "swot-internal-external": {
+            "answer": "yes",
+            "evidence": "White internal points ('On-time delivery at 92%', 'No tracking after pickup') sit in the top boxes; external forces ('Two rivals up for sale', 'Diesel up 18% this year') sit in the bottom boxes."
+          },
+          "swot-order": {
+            "answer": "yes",
+            "evidence": "Strengths top-left, Weaknesses top-right, Opportunities bottom-left, Threats bottom-right on the dark page."
+          },
+          "swot-pairs-stay-together": {
+            "answer": "yes",
+            "evidence": "The top row of rounded boxes is the internal pair and the bottom row the external pair."
+          },
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "No mark or axis separates helpful from harmful: the midnight grid shows four rounded boxes with white titles on slate strips."
+          },
+          "swot-refined-not-raw": {
+            "answer": "yes",
+            "evidence": "Three short white points per box, e.g. Strengths: cost per mile, 240-truck fleet, 92% on time."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "Points such as 'A 7,000-driver shortage' describe conditions; no actions are listed."
+          },
+          "swot-subject-named": {
+            "answer": "yes",
+            "evidence": "The white title 'Westport Haulage, FY26' names the subject once."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Weaknesses read as parallel noun phrases: 'One client, 34% of sales', 'No tracking after pickup', 'Driver turnover at 28%'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: Threats like 'A national rival nearby' are unranked white bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "White round bullets mark each unranked point, such as 'Grants for new trucks'."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Every list sits under a white header in a slate strip, e.g. 'Strengths'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "White items close on their final word, e.g. 'Port volume up 6% a year' stops at 'year' in the rounded Opportunities box."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: midnight points like 'Lowest cost per mile' use white dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Off-white item text like 'Own fleet of 240 trucks' on the near-black box body is very high contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold headers like 'Threats' on slate-navy strips, and the white title on the dark page, have very high contrast."
+          }
+        },
+        "neutral": {
+          "swot-four-groups": {
+            "answer": "yes",
+            "evidence": "Four rounded boxes with pale grey headers show Strengths, Weaknesses, Opportunities, Threats."
+          },
+          "swot-internal-external": {
+            "answer": "yes",
+            "evidence": "Top boxes hold things Westport controls ('Lowest cost per mile', 'Driver turnover at 28%'); bottom boxes hold outside forces ('Port volume up 6% a year', 'A national rival nearby')."
+          },
+          "swot-order": {
+            "answer": "yes",
+            "evidence": "The rounded boxes read Strengths, Weaknesses, then Opportunities, Threats, so S-W-O-T in reading order."
+          },
+          "swot-pairs-stay-together": {
+            "answer": "yes",
+            "evidence": "Internal pair across the top row, external pair across the bottom row of the rounded grid."
+          },
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "No mark or axis separates helpful from harmful: the neutral grid has only four pale grey header bars."
+          },
+          "swot-refined-not-raw": {
+            "answer": "yes",
+            "evidence": "Each rounded box holds just three crisp points, e.g. Weaknesses: one big client, no tracking, turnover."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "Items like 'Grants for new trucks' state the position; no plan or actions appear."
+          },
+          "swot-subject-named": {
+            "answer": "yes",
+            "evidence": "The black title 'Westport Haulage, FY26' names the subject once."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Strengths are parallel noun phrases: 'Lowest cost per mile', 'Own fleet of 240 trucks', 'On-time delivery at 92%'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: Opportunities like 'Two rivals up for sale' are unranked bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Black round bullets lead each unranked point, e.g. 'Diesel up 18% this year'."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list sits under a bold header, such as 'Weaknesses'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Points like 'A 7,000-driver shortage' end bare, with no trailing punctuation."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: neutral points like 'Grants for new trucks' start with black round dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Black item text like 'One client, 34% of sales' on white is very high contrast."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold headers like 'Opportunities' on near-white grey, and the black title on white, are very high contrast."
+          }
+        },
+        "technical": {
+          "swot-four-groups": {
+            "answer": "yes",
+            "evidence": "Four blue-grey-headed boxes show Strengths, Weaknesses, Opportunities and Threats on the pale blue page."
+          },
+          "swot-internal-external": {
+            "answer": "yes",
+            "evidence": "Internal boxes list Westport's own fleet, delivery and turnover facts; external boxes list port volume, rival sales, diesel prices and driver shortage."
+          },
+          "swot-order": {
+            "answer": "yes",
+            "evidence": "Strengths top-left, Weaknesses top-right, Opportunities bottom-left, Threats bottom-right, in S-W-O-T order."
+          },
+          "swot-pairs-stay-together": {
+            "answer": "yes",
+            "evidence": "The top row pairs Strengths and Weaknesses; the bottom row pairs Opportunities and Threats."
+          },
+          "swot-helpful-and-harmful-sides": {
+            "answer": "n/a",
+            "evidence": "No mark or axis separates helpful from harmful: the technical grid has four blue-grey header bars with navy group names."
+          },
+          "swot-refined-not-raw": {
+            "answer": "yes",
+            "evidence": "Three tight points per box, e.g. Threats: diesel up 18%, a national rival, a 7,000-driver shortage."
+          },
+          "swot-position-not-plan": {
+            "answer": "yes",
+            "evidence": "Points like 'On-time delivery at 92%' describe the position; no actions appear."
+          },
+          "swot-subject-named": {
+            "answer": "yes",
+            "evidence": "The navy title 'Westport Haulage, FY26' names the subject once."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Opportunities are parallel noun phrases: 'Port volume up 6% a year', 'Two rivals up for sale', 'Grants for new trucks'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: technical Strengths like 'Own fleet of 240 trucks' are unranked small-dot bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Small dark bullets lead each unranked point, e.g. 'No tracking after pickup'."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each list sits under a bold navy header, such as 'Threats'."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Points like 'Driver turnover at 28%' end without trailing commas, semicolons or conjunctions."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: technical points like 'Lowest cost per mile' use small plain dots."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy item text like 'A national rival nearby' on the near-white body is clearly legible."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold navy headers like 'Strengths' on pale blue-grey strips, and the navy title on the pale page, have high contrast."
+          }
+        }
+      }
+    }
+  ]
 }
