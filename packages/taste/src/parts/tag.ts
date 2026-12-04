@@ -62,6 +62,7 @@ export const tag = definePart({
     if (words.includes("\n"))
       throw new BlockPropertyError("text", "tag: keep a tag to one line; put longer words in a label beside it.")
     if (appearance !== "pill") return textLayer({ name, text: words, emphasis, align }, looks[appearance])
+    if (words.trim() === "") return textLayer({ name, text: "", emphasis, align }, { style: "label", hug: true })
     return tagBadge({ name, words, emphasis }, { fills, inks, across, down, radius })
   },
 })

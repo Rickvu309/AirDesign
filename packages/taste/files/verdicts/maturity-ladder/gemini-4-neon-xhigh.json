@@ -1,21 +1,38 @@
 {
   "block": "maturity-ladder",
-  "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+  "definition": "sha256:e2c9ee51647fb09c805201d714897e122849513a6a0e068a5d89ff23fe6b636f",
   "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b"
-  },
-  "answers": {
-    "clinical": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Stage headings (1 Ad hoc, 2 Repeatable, 3 Defined, 4 Automated), status badges (Current, Target), and 'To move up:' prompts reuse the same plain terms as the step bodies—matching 'owner'/'data set' to 'Owners update the key data sets', 'definition' to 'Defined'/'definitions', and 'automate'/'checks' to 'Automated'/'Checks'."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stage headings (1 Ad hoc, 2 Repeatable, 3 Defined, 4 Automated), status badges (Current, Target), and 'To move up:' prompts reuse the same plain terms as the step bodies—matching 'owner'/'data set' to 'Owners update the key data sets', 'definition' to 'Defined'/'definitions', and 'automate'/'checks' to 'Automated'/'Checks'."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

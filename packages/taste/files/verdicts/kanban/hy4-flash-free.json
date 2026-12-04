@@ -1,458 +1,14 @@
 {
   "block": "kanban",
-  "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+  "definition": "sha256:c500e7810d521e693ed178925189c20ebf8c436b12a6e2894fd562d158ac3b0d",
   "checklist": "sha256:a239df6ab34daf83dee9b76844aa00fea7484a5ef2a5f58d8df5de18e496df8c",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-11-30",
-  "answers": {
-    "clinical": {
-      "kanban-states": {
-        "answer": "yes",
-        "evidence": "Columns read To do, In progress, In review, Done from left to right in workflow order."
-      },
-      "kanban-start-finish": {
-        "answer": "yes",
-        "evidence": "To do is the first column on the left and Done is the last on the right."
-      },
-      "kanban-work-items": {
-        "answer": "yes",
-        "evidence": "All seven cards are verb-first tasks such as Train the store crews and Size demand by city."
-      },
-      "kanban-wip-limit": {
-        "answer": "yes",
-        "evidence": "The In progress header reads 'In progress: 2 of 3' with two cards, and no other column shows a limit."
-      },
-      "kanban-card-content": {
-        "answer": "yes",
-        "evidence": "Each card holds only its task name plus at most an owner (Lea, Ana, Jonas) and one Blocked tag."
-      },
-      "kanban-size": {
-        "answer": "yes",
-        "evidence": "There are four columns and at most two cards in any column."
-      },
-      "kanban-not-roadmap": {
-        "answer": "yes",
-        "evidence": "The columns show the current status of tasks, with no dates, horizons or delivery milestones."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each header names the exact column beneath it, so the labelled state is clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headers use the plain board terms To do, In progress, In review and Done."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on the white slide and pale gray card fills is far above 4.5:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The only tag reads 'Blocked', seven characters long."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The Blocked tag fits on a single line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Blocked is a descriptive status adjective."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Blocked states the status without needing the blue fill."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White Blocked text on the solid blue tag fill is clearly legible."
-      }
-    },
-    "consulting": {
-      "kanban-states": {
-        "answer": "yes",
-        "evidence": "The four columns progress To do, In progress, In review, Done from left to right."
-      },
-      "kanban-start-finish": {
-        "answer": "yes",
-        "evidence": "To do starts the board on the left and Done closes it on the right."
-      },
-      "kanban-work-items": {
-        "answer": "yes",
-        "evidence": "Every card is a task in the same imperative form, e.g. Choose the pilot stores and Map the order flow."
-      },
-      "kanban-wip-limit": {
-        "answer": "yes",
-        "evidence": "'In progress: 2 of 3' displays the work-in-progress limit in that column's header."
-      },
-      "kanban-card-content": {
-        "answer": "yes",
-        "evidence": "Cards contain a task name and at most an owner plus the single Blocked tag."
-      },
-      "kanban-size": {
-        "answer": "yes",
-        "evidence": "Four columns, with two cards at most in any one column."
-      },
-      "kanban-not-roadmap": {
-        "answer": "yes",
-        "evidence": "The slide depicts current task states rather than dated deliveries or time horizons."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each column header clearly names the state of the column it heads."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels use the same everyday words as the board: To do, In progress, In review, Done."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text against the white slide and light gray cards gives strong contrast."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The tag text 'Blocked' is a single short word."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Blocked appears on one line beside Jonas."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Blocked describes a status with an adjective."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The status is readable from the word Blocked itself."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "There is only one Blocked tag on the board."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White text on the blue Blocked fill is high contrast."
-      }
-    },
-    "editorial": {
-      "kanban-states": {
-        "answer": "yes",
-        "evidence": "The beige-styled board still orders its columns To do, In progress, In review, Done."
-      },
-      "kanban-start-finish": {
-        "answer": "yes",
-        "evidence": "To do is the leftmost column and Done the rightmost."
-      },
-      "kanban-work-items": {
-        "answer": "yes",
-        "evidence": "All cards are tasks phrased as verb-first instructions like Lease the delivery vans."
-      },
-      "kanban-wip-limit": {
-        "answer": "yes",
-        "evidence": "The In progress column header shows '2 of 3', matching its two cards."
-      },
-      "kanban-card-content": {
-        "answer": "yes",
-        "evidence": "Cards carry only a task name plus an owner and, on one card, the Blocked tag."
-      },
-      "kanban-size": {
-        "answer": "yes",
-        "evidence": "Four columns with no more than two cards per column."
-      },
-      "kanban-not-roadmap": {
-        "answer": "yes",
-        "evidence": "It shows where tasks currently sit, not outcomes by quarter or dated milestones."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each beige header names the column below it unambiguously."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headers use plain terms To do, In progress, In review and Done."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown text on the cream background and beige card fills is comfortably legible."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The rust tag reads 'Blocked', under twenty characters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The Blocked tag renders on one line in the editorial style."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Blocked is a descriptive status word."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Blocked communicates the status without the rust fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only a single Blocked tag exists, with one rust fill."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White text on the rust-brown Blocked fill remains clearly readable."
-      }
-    },
-    "midnight": {
-      "kanban-states": {
-        "answer": "yes",
-        "evidence": "The dark board runs To do, In progress, In review, Done left to right."
-      },
-      "kanban-start-finish": {
-        "answer": "yes",
-        "evidence": "The first column is To do and the final column is Done."
-      },
-      "kanban-work-items": {
-        "answer": "yes",
-        "evidence": "Each card is a task in imperative form, for example Train the store crews."
-      },
-      "kanban-wip-limit": {
-        "answer": "yes",
-        "evidence": "'In progress: 2 of 3' in the header states the WIP limit for that column."
-      },
-      "kanban-card-content": {
-        "answer": "yes",
-        "evidence": "Cards show only the task name, an owner, and at most the one Blocked pill."
-      },
-      "kanban-size": {
-        "answer": "yes",
-        "evidence": "Four columns and a maximum of two cards per column."
-      },
-      "kanban-not-roadmap": {
-        "answer": "yes",
-        "evidence": "The board reports present task status, with no dates or horizon headings."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each white header text names the dark column it belongs to."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Column labels are the plain terms To do, In progress, In review and Done."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White card names and headings on the near-black navy background have strong contrast."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The tag is simply 'Blocked'."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The light-blue Blocked pill sits on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Blocked is an adjective describing the card's status."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Blocked conveys status even without its light fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "One Blocked tag only, so no second colour is present."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy lettering on the pale blue pill is high contrast."
-      }
-    },
-    "neutral": {
-      "kanban-states": {
-        "answer": "yes",
-        "evidence": "The rounded columns follow To do, In progress, In review, Done in sequence."
-      },
-      "kanban-start-finish": {
-        "answer": "yes",
-        "evidence": "To do begins the flow and Done ends it."
-      },
-      "kanban-work-items": {
-        "answer": "yes",
-        "evidence": "Every card is a work item phrased as a verb-led task such as Set the pilot budget."
-      },
-      "kanban-wip-limit": {
-        "answer": "yes",
-        "evidence": "The In progress header shows 'In progress: 2 of 3' with two cards beneath."
-      },
-      "kanban-card-content": {
-        "answer": "yes",
-        "evidence": "Cards hold just the task name, an owner and at most one Blocked pill."
-      },
-      "kanban-size": {
-        "answer": "yes",
-        "evidence": "Four columns with two cards at most in any column."
-      },
-      "kanban-not-roadmap": {
-        "answer": "yes",
-        "evidence": "The point is current work status, not roadmap outcomes by date."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each header identifies the rounded column beneath it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Headers use the plain-language states To do, In progress, In review, Done."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on the white slide and pale gray rounded cards meets AA."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The pill says 'Blocked', a single short word."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "The rounded Blocked pill fits on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Blocked is a descriptive status adjective."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The status comes from the word Blocked, not its blue fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Only one Blocked pill is shown."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White Blocked text on the blue pill has clear contrast."
-      }
-    },
-    "technical": {
-      "kanban-states": {
-        "answer": "yes",
-        "evidence": "The compact columns still read To do, In progress, In review, Done in order."
-      },
-      "kanban-start-finish": {
-        "answer": "yes",
-        "evidence": "To do is the first header and Done is the last."
-      },
-      "kanban-work-items": {
-        "answer": "yes",
-        "evidence": "All cards are tasks in the same imperative form, e.g. Hire-style verb-led names like Train the store crews."
-      },
-      "kanban-wip-limit": {
-        "answer": "yes",
-        "evidence": "The header 'In progress: 2 of 3' communicates the limit even in this compact style."
-      },
-      "kanban-card-content": {
-        "answer": "yes",
-        "evidence": "Each card has only a task name plus an owner and at most one tag."
-      },
-      "kanban-size": {
-        "answer": "yes",
-        "evidence": "Four columns with two cards per column at most."
-      },
-      "kanban-not-roadmap": {
-        "answer": "yes",
-        "evidence": "The board captures current status of work items, without dated horizons."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each small header clearly names the column it labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The labels remain plain To do, In progress, In review and Done."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on white and pale gray cards remains well contrasted."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "The tag 'Blocked' is short and under twenty characters."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Blocked sits on a single line in the compact layout."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Blocked is a status adjective."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The word Blocked alone gives the status."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "A single Blocked tag means no colour inconsistency."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White text on the solid blue Blocked tag is legible."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
-    "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
-    "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
-    "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
-    "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
-    "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
-      "freshHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
-      "freshHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
-      "freshHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
-      "freshHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
-      "freshHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
-      "freshHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
@@ -732,6 +288,1029 @@
           "rule": "tag-consistent-colour",
           "reasons": ["absence-evidence"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-hydrogen-high"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:1ffb87f7bf4b67f5ce94758040b605ac25a2035ed3e81c6bd3f8ff7e14e5c8ea",
+      "checklist": "sha256:a239df6ab34daf83dee9b76844aa00fea7484a5ef2a5f58d8df5de18e496df8c",
+      "images": {
+        "clinical": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+        "consulting": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+        "editorial": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+        "midnight": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+        "neutral": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+        "technical": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+          "freshHash": "sha256:3c7de1de4349c29dd6db703e0e67ea62135d9234e2dd018971cdfec746e5e138",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+          "freshHash": "sha256:8a9b65f86b6f772e08b03e45a579aa0399e1dfd4f19744bf17181973a2eee77c",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+          "freshHash": "sha256:319bdd89b14fb68e567b32bc4cdc6b62f7ca85bd86d8a46280c2d179932c6d96",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+          "freshHash": "sha256:b0417a7a9f4414b52578ea4c22685736963b4fa50d32edac393d240e3b11c814",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+          "freshHash": "sha256:5abe6ded3bde22482bb0448f4cc37ef586b2f693cf9a2f207898104c54b211f7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
+          "freshHash": "sha256:7e0aa5da65c91b04e967f4c07ef02e9c29733fabca4c290cb65f25e4227832c9",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "kanban-states": {
+            "answer": "yes",
+            "evidence": "Columns read To do, In progress, In review, Done from left to right in workflow order."
+          },
+          "kanban-start-finish": {
+            "answer": "yes",
+            "evidence": "To do is the first column on the left and Done is the last on the right."
+          },
+          "kanban-work-items": {
+            "answer": "yes",
+            "evidence": "All seven cards are verb-first tasks such as Train the store crews and Size demand by city."
+          },
+          "kanban-wip-limit": {
+            "answer": "yes",
+            "evidence": "The In progress header reads 'In progress: 2 of 3' with two cards, and no other column shows a limit."
+          },
+          "kanban-card-content": {
+            "answer": "yes",
+            "evidence": "Each card holds only its task name plus at most an owner (Lea, Ana, Jonas) and one Blocked tag."
+          },
+          "kanban-size": {
+            "answer": "yes",
+            "evidence": "There are four columns and at most two cards in any column."
+          },
+          "kanban-not-roadmap": {
+            "answer": "yes",
+            "evidence": "The columns show the current status of tasks, with no dates, horizons or delivery milestones."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each header names the exact column beneath it, so the labelled state is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers use the plain board terms To do, In progress, In review and Done."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on the white slide and pale gray card fills is far above 4.5:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The only tag reads 'Blocked', seven characters long."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "The Blocked tag fits on a single line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Blocked is a descriptive status adjective."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Blocked states the status without needing the blue fill."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White Blocked text on the solid blue tag fill is clearly legible."
+          }
+        },
+        "consulting": {
+          "kanban-states": {
+            "answer": "yes",
+            "evidence": "The four columns progress To do, In progress, In review, Done from left to right."
+          },
+          "kanban-start-finish": {
+            "answer": "yes",
+            "evidence": "To do starts the board on the left and Done closes it on the right."
+          },
+          "kanban-work-items": {
+            "answer": "yes",
+            "evidence": "Every card is a task in the same imperative form, e.g. Choose the pilot stores and Map the order flow."
+          },
+          "kanban-wip-limit": {
+            "answer": "yes",
+            "evidence": "'In progress: 2 of 3' displays the work-in-progress limit in that column's header."
+          },
+          "kanban-card-content": {
+            "answer": "yes",
+            "evidence": "Cards contain a task name and at most an owner plus the single Blocked tag."
+          },
+          "kanban-size": {
+            "answer": "yes",
+            "evidence": "Four columns, with two cards at most in any one column."
+          },
+          "kanban-not-roadmap": {
+            "answer": "yes",
+            "evidence": "The slide depicts current task states rather than dated deliveries or time horizons."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each column header clearly names the state of the column it heads."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use the same everyday words as the board: To do, In progress, In review, Done."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text against the white slide and light gray cards gives strong contrast."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The tag text 'Blocked' is a single short word."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Blocked appears on one line beside Jonas."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Blocked describes a status with an adjective."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The status is readable from the word Blocked itself."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "There is only one Blocked tag on the board."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White text on the blue Blocked fill is high contrast."
+          }
+        },
+        "editorial": {
+          "kanban-states": {
+            "answer": "yes",
+            "evidence": "The beige-styled board still orders its columns To do, In progress, In review, Done."
+          },
+          "kanban-start-finish": {
+            "answer": "yes",
+            "evidence": "To do is the leftmost column and Done the rightmost."
+          },
+          "kanban-work-items": {
+            "answer": "yes",
+            "evidence": "All cards are tasks phrased as verb-first instructions like Lease the delivery vans."
+          },
+          "kanban-wip-limit": {
+            "answer": "yes",
+            "evidence": "The In progress column header shows '2 of 3', matching its two cards."
+          },
+          "kanban-card-content": {
+            "answer": "yes",
+            "evidence": "Cards carry only a task name plus an owner and, on one card, the Blocked tag."
+          },
+          "kanban-size": {
+            "answer": "yes",
+            "evidence": "Four columns with no more than two cards per column."
+          },
+          "kanban-not-roadmap": {
+            "answer": "yes",
+            "evidence": "It shows where tasks currently sit, not outcomes by quarter or dated milestones."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each beige header names the column below it unambiguously."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers use plain terms To do, In progress, In review and Done."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown text on the cream background and beige card fills is comfortably legible."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The rust tag reads 'Blocked', under twenty characters."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "The Blocked tag renders on one line in the editorial style."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Blocked is a descriptive status word."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Blocked communicates the status without the rust fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only a single Blocked tag exists, with one rust fill."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White text on the rust-brown Blocked fill remains clearly readable."
+          }
+        },
+        "midnight": {
+          "kanban-states": {
+            "answer": "yes",
+            "evidence": "The dark board runs To do, In progress, In review, Done left to right."
+          },
+          "kanban-start-finish": {
+            "answer": "yes",
+            "evidence": "The first column is To do and the final column is Done."
+          },
+          "kanban-work-items": {
+            "answer": "yes",
+            "evidence": "Each card is a task in imperative form, for example Train the store crews."
+          },
+          "kanban-wip-limit": {
+            "answer": "yes",
+            "evidence": "'In progress: 2 of 3' in the header states the WIP limit for that column."
+          },
+          "kanban-card-content": {
+            "answer": "yes",
+            "evidence": "Cards show only the task name, an owner, and at most the one Blocked pill."
+          },
+          "kanban-size": {
+            "answer": "yes",
+            "evidence": "Four columns and a maximum of two cards per column."
+          },
+          "kanban-not-roadmap": {
+            "answer": "yes",
+            "evidence": "The board reports present task status, with no dates or horizon headings."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each white header text names the dark column it belongs to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Column labels are the plain terms To do, In progress, In review and Done."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White card names and headings on the near-black navy background have strong contrast."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The tag is simply 'Blocked'."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "The light-blue Blocked pill sits on one line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Blocked is an adjective describing the card's status."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Blocked conveys status even without its light fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "One Blocked tag only, so no second colour is present."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy lettering on the pale blue pill is high contrast."
+          }
+        },
+        "neutral": {
+          "kanban-states": {
+            "answer": "yes",
+            "evidence": "The rounded columns follow To do, In progress, In review, Done in sequence."
+          },
+          "kanban-start-finish": {
+            "answer": "yes",
+            "evidence": "To do begins the flow and Done ends it."
+          },
+          "kanban-work-items": {
+            "answer": "yes",
+            "evidence": "Every card is a work item phrased as a verb-led task such as Set the pilot budget."
+          },
+          "kanban-wip-limit": {
+            "answer": "yes",
+            "evidence": "The In progress header shows 'In progress: 2 of 3' with two cards beneath."
+          },
+          "kanban-card-content": {
+            "answer": "yes",
+            "evidence": "Cards hold just the task name, an owner and at most one Blocked pill."
+          },
+          "kanban-size": {
+            "answer": "yes",
+            "evidence": "Four columns with two cards at most in any column."
+          },
+          "kanban-not-roadmap": {
+            "answer": "yes",
+            "evidence": "The point is current work status, not roadmap outcomes by date."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each header identifies the rounded column beneath it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers use the plain-language states To do, In progress, In review, Done."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on the white slide and pale gray rounded cards meets AA."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The pill says 'Blocked', a single short word."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "The rounded Blocked pill fits on one line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Blocked is a descriptive status adjective."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The status comes from the word Blocked, not its blue fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Only one Blocked pill is shown."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White Blocked text on the blue pill has clear contrast."
+          }
+        },
+        "technical": {
+          "kanban-states": {
+            "answer": "yes",
+            "evidence": "The compact columns still read To do, In progress, In review, Done in order."
+          },
+          "kanban-start-finish": {
+            "answer": "yes",
+            "evidence": "To do is the first header and Done is the last."
+          },
+          "kanban-work-items": {
+            "answer": "yes",
+            "evidence": "All cards are tasks in the same imperative form, e.g. Hire-style verb-led names like Train the store crews."
+          },
+          "kanban-wip-limit": {
+            "answer": "yes",
+            "evidence": "The header 'In progress: 2 of 3' communicates the limit even in this compact style."
+          },
+          "kanban-card-content": {
+            "answer": "yes",
+            "evidence": "Each card has only a task name plus an owner and at most one tag."
+          },
+          "kanban-size": {
+            "answer": "yes",
+            "evidence": "Four columns with two cards per column at most."
+          },
+          "kanban-not-roadmap": {
+            "answer": "yes",
+            "evidence": "The board captures current status of work items, without dated horizons."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each small header clearly names the column it labels."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels remain plain To do, In progress, In review and Done."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white and pale gray cards remains well contrasted."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "The tag 'Blocked' is short and under twenty characters."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Blocked sits on a single line in the compact layout."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Blocked is a status adjective."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The word Blocked alone gives the status."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "A single Blocked tag means no colour inconsistency."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White text on the solid blue Blocked tag is legible."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "kanban-states",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "kanban-start-finish",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "kanban-work-items",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "kanban-wip-limit",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "kanban-card-content",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "kanban-size",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "kanban-not-roadmap",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "kanban-states",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "kanban-start-finish",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "kanban-work-items",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "kanban-wip-limit",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "kanban-card-content",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "kanban-size",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "kanban-not-roadmap",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "kanban-states",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "kanban-start-finish",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "kanban-work-items",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "kanban-wip-limit",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "kanban-card-content",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "kanban-size",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "kanban-not-roadmap",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "kanban-states",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "kanban-start-finish",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "kanban-work-items",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "kanban-wip-limit",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "kanban-card-content",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "kanban-size",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "kanban-not-roadmap",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "kanban-states",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "kanban-start-finish",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "kanban-work-items",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "kanban-wip-limit",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "kanban-card-content",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "kanban-size",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "kanban-not-roadmap",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "kanban-states",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "kanban-start-finish",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "kanban-work-items",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "kanban-wip-limit",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "kanban-card-content",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "kanban-size",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "kanban-not-roadmap",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
         }
       ]
     }

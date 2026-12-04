@@ -1,466 +1,14 @@
 {
   "block": "maturity-ladder",
-  "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+  "definition": "sha256:e2c9ee51647fb09c805201d714897e122849513a6a0e068a5d89ff23fe6b636f",
   "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
-    "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
-    "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
-    "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
-    "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
-    "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
-  },
-  "answers": {
-    "clinical": {
-      "mat-builds-upward": {
-        "answer": "yes",
-        "evidence": "Four steps climb left to right and upward from Ad hoc to Automated, each higher than the last."
-      },
-      "mat-named-and-numbered": {
-        "answer": "yes",
-        "evidence": "Numbered circles 1 to 4 beside Ad hoc, Repeatable, Defined, Automated, lowest first."
-      },
-      "mat-level-described": {
-        "answer": "yes",
-        "evidence": "Each level has a sentence, e.g. 'Each team keeps its own spreadsheets'."
-      },
-      "mat-what-it-takes": {
-        "answer": "yes",
-        "evidence": "'To move up:' lines above levels 1 to 3 (name an owner, agree one definition, automate checks)."
-      },
-      "mat-level-count": {
-        "answer": "yes",
-        "evidence": "Four levels."
-      },
-      "mat-current-marked": {
-        "answer": "yes",
-        "evidence": "Level 2 has a 'Current' tag and outline; level 3 has a 'Target' tag, both worded."
-      },
-      "mat-equal-steps": {
-        "answer": "yes",
-        "evidence": "All four boxes are the same width and height (about 408x262); only level 2 is outlined as focus."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each name and tag sits inside its box, so the tags clearly name the level."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Terms Current, Target, 'To move up' used consistently."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey boxes and white on blue tags pass 4.5:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Essential text, dark on light grey and white on blue, is well above 4.5:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "Tags read 'Current' and 'Target', single words."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Both tags render on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "'Current' and 'Target' are descriptive status words."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Meaning is in the words Current and Target, not only the fill."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Current and Target use the same blue fill."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark blue tags is clearly above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Four stepped boxes (1 Ad hoc to 4 Automated) rising left to right with 'To move up' notes above; stair blocks hold their own titles, no bars with side labels."
-      }
-    },
-    "consulting": {
-      "mat-builds-upward": {
-        "answer": "yes",
-        "evidence": "Boxes step up in height left to right from Ad hoc to Automated."
-      },
-      "mat-named-and-numbered": {
-        "answer": "yes",
-        "evidence": "Circled 1 to 4 with names Ad hoc, Repeatable, Defined, Automated."
-      },
-      "mat-level-described": {
-        "answer": "yes",
-        "evidence": "Each box has a description such as 'Checks flag bad data within a day'."
-      },
-      "mat-what-it-takes": {
-        "answer": "yes",
-        "evidence": "'To move up:' lines sit above levels 1, 2 and 3."
-      },
-      "mat-level-count": {
-        "answer": "yes",
-        "evidence": "Four levels."
-      },
-      "mat-current-marked": {
-        "answer": "yes",
-        "evidence": "Level 2 tagged 'Current' with a blue outline, level 3 tagged 'Target'; words carry the meaning."
-      },
-      "mat-equal-steps": {
-        "answer": "yes",
-        "evidence": "All four boxes share one size; only level 2 carries an outline as focus."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names and tags sit inside the box they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent Current, Target and 'To move up' wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on light grey and white on bright blue tags pass."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Essential text is dark on pale grey or white on bright blue, above 4.5:1."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "'Current' and 'Target' are one word each."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Both tags on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Descriptive status words."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Text says Current or Target."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Both tags use the same bright blue."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on #2450FF-style blue is about 5.7:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Grey ladder steps with a blue-outlined 'Repeatable' step marked Current and 'Defined' marked Target; the steps are tiles, not bars with labels beside them."
-      }
-    },
-    "editorial": {
-      "mat-builds-upward": {
-        "answer": "yes",
-        "evidence": "Beige boxes rise stepwise from Ad hoc up to Automated."
-      },
-      "mat-named-and-numbered": {
-        "answer": "yes",
-        "evidence": "Numbered circles 1 to 4 next to each name, lowest first."
-      },
-      "mat-level-described": {
-        "answer": "yes",
-        "evidence": "Each level states what is true, e.g. 'Every report uses the same definitions'."
-      },
-      "mat-what-it-takes": {
-        "answer": "yes",
-        "evidence": "'To move up:' lines above the first three levels."
-      },
-      "mat-level-count": {
-        "answer": "yes",
-        "evidence": "Four levels."
-      },
-      "mat-current-marked": {
-        "answer": "yes",
-        "evidence": "Rust 'Current' tag and outline on level 2, 'Target' tag on level 3; words used, not colour alone."
-      },
-      "mat-equal-steps": {
-        "answer": "yes",
-        "evidence": "All four boxes identical in size; only level 2 outlined as focus."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels are inside the boxes they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Same Current, Target and 'To move up' terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige and white on rust tags are above 4.5:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown text on cream and white on rust pass."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One-word tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Tags on one line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Current and Target are status words."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "The words themselves say Current or Target."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Both rust-filled."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark rust about 6:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream staircase of four beige tiles with rust Current/Target tags; no horizontal bar chart."
-      }
-    },
-    "midnight": {
-      "mat-builds-upward": {
-        "answer": "yes",
-        "evidence": "Dark panels climb left to right from Ad hoc to Automated."
-      },
-      "mat-named-and-numbered": {
-        "answer": "yes",
-        "evidence": "White number circles 1 to 4 beside the names."
-      },
-      "mat-level-described": {
-        "answer": "yes",
-        "evidence": "Each level has a descriptive line, e.g. 'Owners update the key data sets monthly'."
-      },
-      "mat-what-it-takes": {
-        "answer": "yes",
-        "evidence": "'To move up:' text above levels 1 to 3."
-      },
-      "mat-level-count": {
-        "answer": "yes",
-        "evidence": "Four levels."
-      },
-      "mat-current-marked": {
-        "answer": "yes",
-        "evidence": "Blue pill 'Current' on level 2 with outline; pill 'Target' on level 3."
-      },
-      "mat-equal-steps": {
-        "answer": "yes",
-        "evidence": "All four panels same size; only level 2 outlined."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names and pills are inside their panel."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent Current, Target and 'To move up'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White and light grey on dark navy panels pass 4.5:1; the grey 'To move up' text on near-black is still legible."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Light text on dark navy has high contrast."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One-word pill tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "One line each."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Status words Current and Target."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Meaning comes from the words."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Both pills use the same blue."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on bright blue pill is above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark staircase with pill tags Current and Target; stages are stacked tiles, no category-label bars."
-      }
-    },
-    "neutral": {
-      "mat-builds-upward": {
-        "answer": "yes",
-        "evidence": "Steps rise left to right from Ad hoc to Automated."
-      },
-      "mat-named-and-numbered": {
-        "answer": "yes",
-        "evidence": "Black numbered circles 1 to 4 and names in order."
-      },
-      "mat-level-described": {
-        "answer": "yes",
-        "evidence": "Every level has a descriptive sentence."
-      },
-      "mat-what-it-takes": {
-        "answer": "yes",
-        "evidence": "'To move up:' above levels 1, 2 and 3."
-      },
-      "mat-level-count": {
-        "answer": "yes",
-        "evidence": "Four levels."
-      },
-      "mat-current-marked": {
-        "answer": "yes",
-        "evidence": "'Current' pill and blue outline on level 2, 'Target' pill on level 3."
-      },
-      "mat-equal-steps": {
-        "answer": "yes",
-        "evidence": "Boxes are identical in size; level 2 only outlined."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit inside their boxes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on pale grey and white on blue pills pass."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light panels is high contrast."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One-word tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Single line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Current and Target."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Words carry meaning."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Same blue fill on both."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on medium blue about 6:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Four rising step tiles with numbered circles and rounded tags; no horizontal bars beside labels."
-      }
-    },
-    "technical": {
-      "mat-builds-upward": {
-        "answer": "yes",
-        "evidence": "Four boxes step upward from Ad hoc to Automated."
-      },
-      "mat-named-and-numbered": {
-        "answer": "yes",
-        "evidence": "Dark circles numbered 1 to 4 with names, lowest first."
-      },
-      "mat-level-described": {
-        "answer": "yes",
-        "evidence": "Each level carries a sentence like 'Checks flag bad data within a day'."
-      },
-      "mat-what-it-takes": {
-        "answer": "yes",
-        "evidence": "'To move up:' lines above levels 1 to 3."
-      },
-      "mat-level-count": {
-        "answer": "yes",
-        "evidence": "Four levels."
-      },
-      "mat-current-marked": {
-        "answer": "yes",
-        "evidence": "Level 2 outlined and tagged 'Current'; level 3 tagged 'Target'."
-      },
-      "mat-equal-steps": {
-        "answer": "yes",
-        "evidence": "All boxes same size, only level 2 outlined."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names and tags are inside their boxes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy on pale blue-grey and white on dark blue tags pass."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light panels high contrast."
-      },
-      "tag-short": {
-        "answer": "yes",
-        "evidence": "One-word tags."
-      },
-      "tag-one-line": {
-        "answer": "yes",
-        "evidence": "Single line."
-      },
-      "tag-status-phrase": {
-        "answer": "yes",
-        "evidence": "Current and Target."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Words carry meaning."
-      },
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "Same dark blue on both."
-      },
-      "tag-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark blue above 7:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Navy-accented ladder with 'To move up' captions over each step; no labelled horizontal bars."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
@@ -843,50 +391,1159 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+        "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+        "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+        "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+        "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+        "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+          "freshHash": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+          "freshHash": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+          "freshHash": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+          "freshHash": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+          "freshHash": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620",
+          "freshHash": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "mat-builds-upward": {
+            "answer": "yes",
+            "evidence": "Four steps climb left to right and upward from Ad hoc to Automated, each higher than the last."
+          },
+          "mat-named-and-numbered": {
+            "answer": "yes",
+            "evidence": "Numbered circles 1 to 4 beside Ad hoc, Repeatable, Defined, Automated, lowest first."
+          },
+          "mat-level-described": {
+            "answer": "yes",
+            "evidence": "Each level has a sentence, e.g. 'Each team keeps its own spreadsheets'."
+          },
+          "mat-what-it-takes": {
+            "answer": "yes",
+            "evidence": "'To move up:' lines above levels 1 to 3 (name an owner, agree one definition, automate checks)."
+          },
+          "mat-level-count": {
+            "answer": "yes",
+            "evidence": "Four levels."
+          },
+          "mat-current-marked": {
+            "answer": "yes",
+            "evidence": "Level 2 has a 'Current' tag and outline; level 3 has a 'Target' tag, both worded."
+          },
+          "mat-equal-steps": {
+            "answer": "yes",
+            "evidence": "All four boxes are the same width and height (about 408x262); only level 2 is outlined as focus."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name and tag sits inside its box, so the tags clearly name the level."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terms Current, Target, 'To move up' used consistently."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey boxes and white on blue tags pass 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Essential text, dark on light grey and white on blue, is well above 4.5:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Tags read 'Current' and 'Target', single words."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Both tags render on one line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "'Current' and 'Target' are descriptive status words."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Meaning is in the words Current and Target, not only the fill."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Current and Target use the same blue fill."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark blue tags is clearly above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four stepped boxes (1 Ad hoc to 4 Automated) rising left to right with 'To move up' notes above; stair blocks hold their own titles, no bars with side labels."
+          }
+        },
+        "consulting": {
+          "mat-builds-upward": {
+            "answer": "yes",
+            "evidence": "Boxes step up in height left to right from Ad hoc to Automated."
+          },
+          "mat-named-and-numbered": {
+            "answer": "yes",
+            "evidence": "Circled 1 to 4 with names Ad hoc, Repeatable, Defined, Automated."
+          },
+          "mat-level-described": {
+            "answer": "yes",
+            "evidence": "Each box has a description such as 'Checks flag bad data within a day'."
+          },
+          "mat-what-it-takes": {
+            "answer": "yes",
+            "evidence": "'To move up:' lines sit above levels 1, 2 and 3."
+          },
+          "mat-level-count": {
+            "answer": "yes",
+            "evidence": "Four levels."
+          },
+          "mat-current-marked": {
+            "answer": "yes",
+            "evidence": "Level 2 tagged 'Current' with a blue outline, level 3 tagged 'Target'; words carry the meaning."
+          },
+          "mat-equal-steps": {
+            "answer": "yes",
+            "evidence": "All four boxes share one size; only level 2 carries an outline as focus."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names and tags sit inside the box they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent Current, Target and 'To move up' wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on light grey and white on bright blue tags pass."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Essential text is dark on pale grey or white on bright blue, above 4.5:1."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "'Current' and 'Target' are one word each."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Both tags on one line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Descriptive status words."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Text says Current or Target."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Both tags use the same bright blue."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White on #2450FF-style blue is about 5.7:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Grey ladder steps with a blue-outlined 'Repeatable' step marked Current and 'Defined' marked Target; the steps are tiles, not bars with labels beside them."
+          }
+        },
+        "editorial": {
+          "mat-builds-upward": {
+            "answer": "yes",
+            "evidence": "Beige boxes rise stepwise from Ad hoc up to Automated."
+          },
+          "mat-named-and-numbered": {
+            "answer": "yes",
+            "evidence": "Numbered circles 1 to 4 next to each name, lowest first."
+          },
+          "mat-level-described": {
+            "answer": "yes",
+            "evidence": "Each level states what is true, e.g. 'Every report uses the same definitions'."
+          },
+          "mat-what-it-takes": {
+            "answer": "yes",
+            "evidence": "'To move up:' lines above the first three levels."
+          },
+          "mat-level-count": {
+            "answer": "yes",
+            "evidence": "Four levels."
+          },
+          "mat-current-marked": {
+            "answer": "yes",
+            "evidence": "Rust 'Current' tag and outline on level 2, 'Target' tag on level 3; words used, not colour alone."
+          },
+          "mat-equal-steps": {
+            "answer": "yes",
+            "evidence": "All four boxes identical in size; only level 2 outlined as focus."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels are inside the boxes they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Same Current, Target and 'To move up' terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on beige and white on rust tags are above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown text on cream and white on rust pass."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "One-word tags."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Tags on one line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Current and Target are status words."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "The words themselves say Current or Target."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Both rust-filled."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark rust about 6:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream staircase of four beige tiles with rust Current/Target tags; no horizontal bar chart."
+          }
+        },
+        "midnight": {
+          "mat-builds-upward": {
+            "answer": "yes",
+            "evidence": "Dark panels climb left to right from Ad hoc to Automated."
+          },
+          "mat-named-and-numbered": {
+            "answer": "yes",
+            "evidence": "White number circles 1 to 4 beside the names."
+          },
+          "mat-level-described": {
+            "answer": "yes",
+            "evidence": "Each level has a descriptive line, e.g. 'Owners update the key data sets monthly'."
+          },
+          "mat-what-it-takes": {
+            "answer": "yes",
+            "evidence": "'To move up:' text above levels 1 to 3."
+          },
+          "mat-level-count": {
+            "answer": "yes",
+            "evidence": "Four levels."
+          },
+          "mat-current-marked": {
+            "answer": "yes",
+            "evidence": "Blue pill 'Current' on level 2 with outline; pill 'Target' on level 3."
+          },
+          "mat-equal-steps": {
+            "answer": "yes",
+            "evidence": "All four panels same size; only level 2 outlined."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names and pills are inside their panel."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent Current, Target and 'To move up'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White and light grey on dark navy panels pass 4.5:1; the grey 'To move up' text on near-black is still legible."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Light text on dark navy has high contrast."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "One-word pill tags."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "One line each."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Status words Current and Target."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Meaning comes from the words."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Both pills use the same blue."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on bright blue pill is above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark staircase with pill tags Current and Target; stages are stacked tiles, no category-label bars."
+          }
+        },
+        "neutral": {
+          "mat-builds-upward": {
+            "answer": "yes",
+            "evidence": "Steps rise left to right from Ad hoc to Automated."
+          },
+          "mat-named-and-numbered": {
+            "answer": "yes",
+            "evidence": "Black numbered circles 1 to 4 and names in order."
+          },
+          "mat-level-described": {
+            "answer": "yes",
+            "evidence": "Every level has a descriptive sentence."
+          },
+          "mat-what-it-takes": {
+            "answer": "yes",
+            "evidence": "'To move up:' above levels 1, 2 and 3."
+          },
+          "mat-level-count": {
+            "answer": "yes",
+            "evidence": "Four levels."
+          },
+          "mat-current-marked": {
+            "answer": "yes",
+            "evidence": "'Current' pill and blue outline on level 2, 'Target' pill on level 3."
+          },
+          "mat-equal-steps": {
+            "answer": "yes",
+            "evidence": "Boxes are identical in size; level 2 only outlined."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit inside their boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on pale grey and white on blue pills pass."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light panels is high contrast."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "One-word tags."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Single line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Current and Target."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Words carry meaning."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Same blue fill on both."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White on medium blue about 6:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four rising step tiles with numbered circles and rounded tags; no horizontal bars beside labels."
+          }
+        },
+        "technical": {
+          "mat-builds-upward": {
+            "answer": "yes",
+            "evidence": "Four boxes step upward from Ad hoc to Automated."
+          },
+          "mat-named-and-numbered": {
+            "answer": "yes",
+            "evidence": "Dark circles numbered 1 to 4 with names, lowest first."
+          },
+          "mat-level-described": {
+            "answer": "yes",
+            "evidence": "Each level carries a sentence like 'Checks flag bad data within a day'."
+          },
+          "mat-what-it-takes": {
+            "answer": "yes",
+            "evidence": "'To move up:' lines above levels 1 to 3."
+          },
+          "mat-level-count": {
+            "answer": "yes",
+            "evidence": "Four levels."
+          },
+          "mat-current-marked": {
+            "answer": "yes",
+            "evidence": "Level 2 outlined and tagged 'Current'; level 3 tagged 'Target'."
+          },
+          "mat-equal-steps": {
+            "answer": "yes",
+            "evidence": "All boxes same size, only level 2 outlined."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names and tags are inside their boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy on pale blue-grey and white on dark blue tags pass."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light panels high contrast."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "One-word tags."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Single line."
+          },
+          "tag-status-phrase": {
+            "answer": "yes",
+            "evidence": "Current and Target."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Words carry meaning."
+          },
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "Same dark blue on both."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark blue above 7:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Navy-accented ladder with 'To move up' captions over each step; no labelled horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "mat-builds-upward",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mat-named-and-numbered",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mat-level-described",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mat-what-it-takes",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mat-level-count",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mat-current-marked",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "mat-equal-steps",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mat-builds-upward",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mat-named-and-numbered",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mat-level-described",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mat-what-it-takes",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mat-level-count",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mat-current-marked",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "mat-equal-steps",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mat-builds-upward",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mat-named-and-numbered",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mat-level-described",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mat-what-it-takes",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mat-level-count",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mat-current-marked",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "mat-equal-steps",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mat-builds-upward",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mat-named-and-numbered",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mat-level-described",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mat-what-it-takes",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mat-level-count",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mat-current-marked",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "mat-equal-steps",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mat-builds-upward",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mat-named-and-numbered",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mat-level-described",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mat-what-it-takes",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mat-level-count",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mat-current-marked",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "mat-equal-steps",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mat-builds-upward",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mat-named-and-numbered",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mat-level-described",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mat-what-it-takes",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mat-level-count",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mat-current-marked",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "mat-equal-steps",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-short",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-one-line",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-status-phrase",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-contrast",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
-      "freshHash": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
-      "freshHash": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
-      "freshHash": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
-      "freshHash": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
-      "freshHash": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620",
-      "freshHash": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

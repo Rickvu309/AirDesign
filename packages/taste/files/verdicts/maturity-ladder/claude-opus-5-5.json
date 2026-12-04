@@ -1,32 +1,493 @@
 {
   "block": "maturity-ladder",
-  "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+  "definition": "sha256:e2c9ee51647fb09c805201d714897e122849513a6a0e068a5d89ff23fe6b636f",
   "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
-    "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018"
+    "clinical": "sha256:3354da0b69a49bd3d703e99aea8edfcb1f1bc0b020dc87b7ed2d57d2c765fad6",
+    "consulting": "sha256:c1ee622d18fdc159b6099a55f9440504cde38068b90e360d73655acfb0225db0",
+    "editorial": "sha256:276fe087cb810cead0586ae92213faba23c14495823003fbb4dc4e23d6fc0b63",
+    "midnight": "sha256:6f5045ea096e69e9343132194de49a74844882238bb5ce4b52410dda419a2fbb",
+    "neutral": "sha256:03f5381d8b439d027c81351541772bf7652914e9730be25827af4217277fea5d",
+    "technical": "sha256:3c76fae218ca3d3ecbc12dd9cc94b51c62670fafff9a2a0b4da18047a32c0490"
   },
   "answers": {
     "clinical": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four grey-blue boxes climb as a staircase from Ad hoc at bottom left to Automated at top right, each box starting where the one below ends."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Dark numbered circles 1 to 4 sit beside the names Ad hoc, Repeatable, Defined and Automated, with 1 on the lowest step."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each box carries a state line under its name, such as 'Each team keeps its own spreadsheets' for Ad hoc and 'Checks flag bad data within a day' for Automated."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Above steps 1, 2 and 3 a 'To move up:' caption names the next move, e.g. 'name an owner for each data set' and 'automate the data quality checks'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Exactly four steps are drawn, inside the 3 to 6 range."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "A blue 'Current' tag sits in Repeatable and a blue 'Target' tag in Defined, so position is stated in words, not colour only."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "All four boxes share one width and height and each rises by the same step; only Repeatable is set apart, by a thin blue outline as the focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each 'To move up' caption sits directly on top of the step it leaves, and each level name sits inside its own box beside its number."
+      },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Stage names match the 'To move up' notes beside them: 'agree one definition per measure' leads to 'Defined' (body 'same definitions'), 'automate the data quality checks' leads to 'Automated'; the 'Current' and 'Target' tags are plain words."
+        "evidence": "Names like 'Defined' and 'Automated' are plain words and the descriptions reuse them, e.g. Defined says 'same definitions'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a four-box staircase with labels inside each box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-grey 'To move up' captions and near-black descriptions read clearly on the white page and pale grey-blue boxes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black level names such as 'Repeatable' stand out strongly against the pale grey-blue box fill."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags read 'Current' and 'Target', single words of seven and six characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both the 'Current' tag under the Repeatable text and the 'Target' tag under Defined render as one-line rectangles."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' are descriptive status words saying where the subject is now and where it aims to be."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Both tags share the same blue fill, so the status is carried entirely by the words 'Current' and 'Target'."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "No repeated status tag: there are two different tags, each used once, 'Current' on step 2 Repeatable and 'Target' on step 3 Defined, both white text on solid blue."
+        "evidence": "No repeated status tag: 'Current' appears once on step 2 and 'Target' once on step 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on the strong medium-blue tag fill is crisp and high contrast."
+      }
+    },
+    "consulting": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Light grey steps rise left to right: step 1's box bottom sits lowest near the slide foot and step 4's top edge is highest near the upper third."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Navy circles numbered 1, 2, 3, 4 head the steps in reading order, paired with Ad hoc, Repeatable, Defined, Automated."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Repeatable says 'Owners update the key data sets monthly' and Defined says 'Every report uses the same definitions', describing the state at each level."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Three grey captions led by bold 'To move up:' float over the first three steps, e.g. 'agree one definition per measure' over Repeatable."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "The ladder has four levels, Ad hoc through Automated."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "The word tags 'Current' (on level 2) and 'Target' (on level 3) mark position in text on bright royal-blue chips."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "The four grey boxes are identical rectangles offset by even rises; the focus level 2 is distinguished by a bright blue border only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The step-2 caption 'agree one definition per measure' sits right above the outlined Repeatable box, so it clearly belongs to that step."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The caption 'agree one definition per measure' matches the next level's text 'same definitions', using the same plain term."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows grey stair boxes, not a bar chart with category labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey caption text on the white background and black body text on light grey boxes are both comfortably legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark navy names like 'Automated' on the light grey fill are high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Each tag is one short word: 'Current' and 'Target'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The royal-blue 'Current' and 'Target' chips each hold a single line of text with no wrap."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags use status wording, 'Current' for the present level and 'Target' for the goal level."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Both chips are the same bright blue, so meaning comes only from their readable words."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: there is one 'Current' chip in Repeatable and one 'Target' chip in Defined."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the saturated royal-blue chip is clearly readable at strong contrast."
       }
     },
     "editorial": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "On a cream page, four beige blocks step up diagonally from Ad hoc at lower left to Automated at upper right."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Black number discs 1-4 precede the names, with the rust-coloured 2 disc on Repeatable, ordered lowest to highest."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Under 'Ad hoc' the block reads 'Each team keeps its own spreadsheets', a statement of what holds at that level; every block has such a line."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Warm grey 'To move up:' notes precede steps 2, 3 and 4, e.g. 'automate the data quality checks' above Defined."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four beige steps are shown, within the allowed 3-6."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Rust tags spell out 'Current' inside Repeatable and 'Target' inside Defined."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "The beige blocks are the same size with equal vertical offsets; Repeatable alone gets a thin rust outline as the focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The caption 'name an owner for each data set' sits just above the Ad hoc block, and each name sits inside its own beige block."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Level names and captions use everyday words; 'owner' in the step-1 caption reappears as 'Owners update' in the Repeatable text."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: beige staircase blocks carry the names inside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-grey caption text on the cream page is lighter but still clearly readable, and the black body text on beige is strong."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black level names such as 'Defined' sit on light beige with strong contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The rust tags are one word each, 'Current' and 'Target'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The square-cornered rust tags each fit their word on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' describe the status of the subject's level rather than naming an object."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Both tags are the same rust colour, so their meaning is read only from the words."
+      },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "No repeated status tag: the rust 'Current' chip appears only under Repeatable, whose box has a rust outline, and the rust 'Target' chip only under Defined."
+        "evidence": "No repeated status tag: 'Current' appears only in the outlined Repeatable block and 'Target' only in Defined."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White letter-spaced text on the dark rust fill reads at high contrast."
+      }
+    },
+    "midnight": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Against the near-black navy page, four slightly lighter navy panels climb in a stair from lower left to upper right."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "White circles with dark numerals 1, 3, 4 and a blue circle with 2 sit beside the white names, in order from the lowest panel up."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Light text in each panel states the condition, e.g. Defined: 'Every report uses the same definitions'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Grey-blue 'To move up:' lines over the first three panels name each requirement, like 'name an owner for each data set'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "Four navy panels make up the ladder."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Pill tags with dark text read 'Current' on Repeatable and 'Target' on Defined."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "The navy panels are equal in size and spaced by equal rises; Repeatable is set apart with a light-blue border as the focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each caption hovers immediately over its own panel's top edge, and the white names sit inside their panels next to the number."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The step-3 caption 'automate the data quality checks' matches the Automated level text 'Checks flag bad data', the same plain terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dark navy stair panels with text inside, not bars with category labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The muted grey-blue captions on the very dark page and near-white body text on navy panels both read clearly."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold names like 'Automated' on the dark navy panels have very high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The two pills say 'Current' and 'Target', one word each."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each rounded periwinkle pill holds its word on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The pills use status words: 'Current' for where the subject is, 'Target' for where it should get to."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Both pills share the same periwinkle fill; only the words tell them apart."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: one 'Current' pill on level 2 and one 'Target' pill on level 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the light periwinkle pill fill is clearly readable."
+      }
+    },
+    "neutral": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "Four pale grey cards form ascending stairs, from card 1 whose base nears the slide bottom to card 4 near the top right."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Numbers 1 through 4 in round badges precede Ad hoc, Repeatable, Defined, Automated, from the lowest card to the highest."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Card 2 explains 'Owners update the key data sets monthly' and card 4 'Checks flag bad data within a day', not just names."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "Captions starting 'To move up:' sit above cards 1-3, giving the action for each climb such as 'agree one definition per measure'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "There are four cards, within 3 to 6."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Rounded blue pills reading 'Current' and 'Target' mark levels 2 and 3 in words."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "The cards are uniform rectangles with uniform rises; card 2 stands out only through its blue outline as the focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The caption over card 3 points to Defined by sitting on its top edge, and names sit inside their own cards."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The words stay plain and consistent, e.g. 'definition' in the caption and 'definitions' in the Defined card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a stair of pale grey cards with names inside."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Medium grey caption text on white and black text on very light grey cards are both clearly legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black bold level names on the pale grey cards have strong contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are the short words 'Current' and 'Target'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "The rounded blue 'Current' and 'Target' pills render on single lines."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The pill words are status descriptors of the level: present ('Current') and goal ('Target')."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "With identical blue pills, the distinction rests on the text 'Current' versus 'Target', which reads plainly."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: one rounded blue 'Current' pill on the outlined Repeatable card and one 'Target' pill on the Defined card."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the medium-strong blue pills is well contrasted."
+      }
+    },
+    "technical": {
+      "mat-builds-upward": {
+        "answer": "yes",
+        "evidence": "On a faint blue-white page, four blue-grey tiles step upward to the right, each tile's top edge higher than the previous one's."
+      },
+      "mat-named-and-numbered": {
+        "answer": "yes",
+        "evidence": "Navy badges 1-4 label the tiles in order, with names Ad hoc, Repeatable, Defined and Automated in a slightly wider sans."
+      },
+      "mat-level-described": {
+        "answer": "yes",
+        "evidence": "Each tile has a description beneath its name; Ad hoc reads 'Each team keeps its own spreadsheets'."
+      },
+      "mat-what-it-takes": {
+        "answer": "yes",
+        "evidence": "'To move up:' captions precede tiles 2-4; the first wraps as 'name an owner for / each data set'."
+      },
+      "mat-level-count": {
+        "answer": "yes",
+        "evidence": "The ladder shows four tiles, an allowed count."
+      },
+      "mat-current-marked": {
+        "answer": "yes",
+        "evidence": "Navy-blue tags with the text 'Current' and 'Target' sit in tiles 2 and 3."
+      },
+      "mat-equal-steps": {
+        "answer": "yes",
+        "evidence": "Tiles are equally sized with even rises; tile 2 alone carries a dark blue outline marking it as the focus."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 'agree one definition per measure' caption rests just above the outlined Repeatable tile, tying it to that step."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions and descriptions share everyday terms: 'data quality checks' in the caption, 'Checks flag bad data' in Automated."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: blue-grey stair tiles with internal text make up the exhibit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate captions on the blue-white page and dark body text on the pale tiles are clearly readable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold names such as 'Repeatable' on the light blue-grey tile fill have strong contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The navy-blue tags contain only 'Current' and 'Target'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both slightly rounded navy-blue tags show their word on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' and 'Target' are status wording describing the subject's present and intended level."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The two tags have the same deep blue fill, so the readable words alone carry the status."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: 'Current' is only on tile 2 and 'Target' only on tile 3."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the deep navy-blue tag fill reads with high contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+        "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stage names match the 'To move up' notes beside them: 'agree one definition per measure' leads to 'Defined' (body 'same definitions'), 'automate the data quality checks' leads to 'Automated'; the 'Current' and 'Target' tags are plain words."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag: there are two different tags, each used once, 'Current' on step 2 Repeatable and 'Target' on step 3 Defined, both white text on solid blue."
+          }
+        },
+        "editorial": {
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag: the rust 'Current' chip appears only under Repeatable, whose box has a rust outline, and the rust 'Target' chip only under Defined."
+          }
+        }
+      }
+    }
+  ]
 }
