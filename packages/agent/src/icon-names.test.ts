@@ -6,6 +6,9 @@ import { describe, expect, it } from "vitest"
 import { callTool, type Session } from "./index.js"
 import { readOf, scriptOf } from "./testing/change-script.js"
 import { memoryDecks } from "./testing/memory-decks.js"
+import { corpusAliases } from "@airdesign/catalog/testing"
+import { isIconName } from "@airdesign/catalog/icon-search"
+import { guide } from "./guides.js"
 
 const names = Object.fromEntries(projectTools(catalog).map((tool) => [tool.op, tool.name])) as Record<string, string>
 
@@ -109,5 +112,44 @@ describe("an icon name no pack holds", () => {
     expect(answer.fields).toMatchObject({ ok: false, refusal: "field", field: "supports.1.icon" })
     expect(suggested(answer.fields.note).some((name) => name.startsWith("aws/") && name !== "aws/nope")).toBe(true)
     expect((await readOf(call, deck)).fields.rev).toBe(rev)
+  })
+})
+
+describe("looking up icons inside a script", () => {
+  const looked = async (fields: Readonly<Record<string, unknown>>) => {
+    const call = agent()
+    const { deck, rev } = await opened(call)
+    const answer = await call("execute", { deck, script: `icons(${JSON.stringify(fields)})` })
+    expect((await readOf(call, deck)).fields.rev).toBe(rev)
+    return answer
+  }
+
+  it.each(Object.entries(corpusAliases))("answers %s with %s in the top three", async (query, expected) => {
+    const answer = await looked({ query })
+    const found = answer.fields.result as { name: string; label: string }[]
+    expect(found.length).toBeLessThanOrEqual(12)
+    expect(found.slice(0, 3).map(({ name }) => name)).toContain(expected)
+    expect(found.every(({ name, label }) => /^[a-z0-9]+\/[a-z0-9-]+$/.test(name) && label.length > 0)).toBe(true)
+  })
+
+  it("keeps to the pack it is given", async () => {
+    const found = (await looked({ query: "queue", pack: "azure" })).fields.result as { name: string }[]
+    expect(found.length).toBeGreaterThan(0)
+    expect(found.every(({ name }) => name.startsWith("azure/"))).toBe(true)
+  })
+
+  it("refuses a pack AirDesign does not hold and names the ones it does", async () => {
+    const answer = await looked({ query: "queue", pack: "oracle" })
+    expect(answer.fields).toMatchObject({ ok: false, refusal: "field", field: "pack", op: 1 })
+    expect(String(answer.fields.note)).toContain("aws, gcp, azure, k8s, tech or lucide")
+  })
+})
+
+describe("the architecture guide's icons", () => {
+  it("names about fifty icons, every one an icon AirDesign holds", () => {
+    const named = [...new Set(guide("kit/architecture")!.markdown.match(/[a-z0-9]+\/[a-z0-9-]+(?=`)/g) ?? [])]
+    expect(named.length).toBeGreaterThanOrEqual(45)
+    expect(named.length).toBeLessThanOrEqual(60)
+    for (const name of named) expect(isIconName(name), name).toBe(true)
   })
 })

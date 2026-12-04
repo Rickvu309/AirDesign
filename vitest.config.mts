@@ -18,6 +18,10 @@ const commit = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "u
 
 const alias = [
   {
+    find: /^@airdesign\/catalog\/testing$/,
+    replacement: path.join(import.meta.dirname, "packages/catalog/src/testing/icon-corpus.ts"),
+  },
+  {
     find: /^@airdesign\/agent\/testing\/evals$/,
     replacement: path.join(import.meta.dirname, "packages/agent/src/testing/evals.ts"),
   },

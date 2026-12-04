@@ -13,6 +13,10 @@
       "types": "./dist/icon-search.d.ts",
       "import": "./dist/icon-search.js"
     },
+    "./testing": {
+      "types": "./dist/testing/icon-corpus.d.ts",
+      "import": "./dist/testing/icon-corpus.js"
+    },
     "./undo-copy": {
       "types": "./dist/undo-copy.d.ts",
       "import": "./dist/undo-copy.js"

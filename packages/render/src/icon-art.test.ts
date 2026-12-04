@@ -4,6 +4,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { loadIcon } from "./icon-nodes.js"
+import { IconPreview } from "./icon-art.js"
 import { NodeArt } from "./node-art.js"
 import { vendor } from "./testing/vendor-colors-art.js"
 
@@ -111,5 +112,32 @@ describe("IconArt for a pack icon", () => {
       expect(html).toContain("data-icon-missing")
       expect(html).not.toContain("<svg")
     }
+  })
+})
+
+describe("IconPreview", () => {
+  const preview = async (name: string) => {
+    await loadIcon(name)
+    return renderToStaticMarkup(createElement(IconPreview, { name, size: 18 }))
+  }
+
+  it("paints a pack icon in its own colours, as the canvas does", async () => {
+    const html = await preview("aws/lambda")
+    expect(html).toContain('viewBox="0 0 80 80"')
+    expect(html).toContain('width="18"')
+    expect(paintsIn(html).length).toBeGreaterThan(0)
+  })
+
+  it("draws a Lucide icon in the text colour at the stroke Lucide draws at that size", async () => {
+    const html = await preview("rocket")
+    expect(html).toContain('viewBox="0 0 24 24"')
+    expect(html).toContain('stroke="currentColor"')
+    expect(html).toContain('stroke-width="2"')
+  })
+
+  it("keeps an empty square of the same size while the icon loads", () => {
+    const html = renderToStaticMarkup(createElement(IconPreview, { name: "gcp/gke", size: 18 }))
+    expect(html).not.toContain("<svg")
+    expect(html).toContain("width:18px")
   })
 })

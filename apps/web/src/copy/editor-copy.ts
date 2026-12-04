@@ -22,6 +22,8 @@ export const editorCopy = {
   placeImage: "Place image",
   iconsGroup: "Icons",
   allIcons: "All icons…",
+  iconPacks: "Icon packs",
+  packTabs: { all: "All", lucide: "Lucide", aws: "AWS", gcp: "GCP", azure: "Azure", k8s: "K8s", tech: "Tech" },
   noActions: "Nothing matches. Try another word.",
   logosGroup: "Logos",
   logoKinds: { logo: "Full logo", mark: "Mark", icon: "Site icon" },

@@ -1,13 +1,14 @@
+import { IconPreview } from "@airdesign/render"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { FileDown, Image, MessageSquare, Search } from "lucide-react"
-import { DynamicIcon, type IconName } from "lucide-react/dynamic"
-import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react"
+import { useEffect, useId, useRef, useState, type ComponentType, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
 import { feedbackCopy } from "@/copy/feedback-copy"
-import { iconMatches, startingIcons } from "@/design/icon-search"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 import { stepHighlight, type HighlightKey } from "./actions-highlight"
+import { iconResults, packTabs, useIconSearch, type PackTab } from "./icon-results"
 import { useLogoSearch, type FoundLogo, type LogoSearch } from "./logo-search"
 import { pickPicture } from "./picture-picker"
 
@@ -101,9 +102,10 @@ export function ActionsPanel(props: {
   const [query, setQuery] = useState("")
   const [all, setAll] = useState(false)
   const [active, setActive] = useState<number | null>(null)
+  const [tab, setTab] = useState<PackTab>("all")
+  const search = useIconSearch()
   const words = query.trim()
-  const names = useMemo(() => (words === "" ? startingIcons.slice(0, 8) : iconMatches(words, 32)), [words])
-  const iconNames = all && words === "" ? iconMatches("", 24) : names
+  const icons = iconResults(search, words, tab, all)
   const sections = all
     ? []
     : actionGroups
@@ -126,11 +128,12 @@ export function ActionsPanel(props: {
     })),
   ]
   const actionCount = rows.length + Number(feedback)
-  const layout = { rows: actionCount, icons: iconNames.length, columns: iconColumns }
+  const layout = { rows: actionCount, icons: icons.length, columns: iconColumns }
   const total = layout.rows + layout.icons
   const highlighted = active !== null && active < total ? active : null
   const optionId = (index: number) => `${id}-option-${index}`
   const listId = `${id}-results`
+  const iconListId = `${id}-icon-results`
 
   const highlightedId = highlighted === null ? null : optionId(highlighted)
   useEffect(() => {
@@ -149,9 +152,9 @@ export function ActionsPanel(props: {
       props.onFeedback()
       return
     }
-    const name = iconNames[index - actionCount]
-    if (name === undefined) return
-    props.run.icon(name)
+    const icon = icons[index - actionCount]
+    if (icon === undefined) return
+    props.run.icon(icon.name)
     props.finish()
   }
 
@@ -178,8 +181,13 @@ export function ActionsPanel(props: {
     onClick: () => choose(index),
   })
 
+  const pick = (next: PackTab) => {
+    setTab(next)
+    setActive(words === "" ? null : actionCount)
+  }
+
   const line = all || total > 0 ? undefined : logoLine[logoSearch.state]
-  const nothing = total === 0 && line === undefined
+  const nothing = total === 0 && line === undefined && (search !== undefined || words === "")
   return (
     <div className="flex flex-col gap-1 text-[length:var(--type-dense)]" data-actions-panel="">
       <label htmlFor={id} className="sr-only">
@@ -195,7 +203,7 @@ export function ActionsPanel(props: {
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={!nothing}
-          aria-controls={listId}
+          aria-controls={highlighted !== null && highlighted >= actionCount ? iconListId : listId}
           {...(highlighted === null ? {} : { "aria-activedescendant": optionId(highlighted) })}
           autoFocus
           placeholder={editorCopy.actionsSearch}
@@ -260,28 +268,59 @@ export function ActionsPanel(props: {
             {feedbackCopy.title}
           </div>
         )}
-        <div role="group" aria-labelledby={`${id}-icons`} data-actions-group="icons">
-          <p id={`${id}-icons`} className="px-2 pt-2 pb-1 text-quiet">
-            {editorCopy.iconsGroup}
-          </p>
-          {iconNames.length === 0 ? null : (
-            <div className="grid gap-0.5 px-1" style={{ gridTemplateColumns: `repeat(${String(iconColumns)}, 1fr)` }}>
-              {iconNames.map((name, index) => (
+      </div>
+      <div
+        role="group"
+        aria-labelledby={`${id}-icons`}
+        data-actions-group="icons"
+        onMouseDown={(event) => event.preventDefault()}
+      >
+        <p id={`${id}-icons`} className="px-2 pt-2 pb-1 text-quiet">
+          {editorCopy.iconsGroup}
+        </p>
+        <div
+          role="group"
+          aria-label={editorCopy.iconPacks}
+          className="mx-1 mb-1 flex h-7 items-center gap-0.5 rounded-[var(--shape-control)] bg-[var(--panel-track)] p-0.5"
+        >
+          {packTabs.map((each) => (
+            <Button
+              key={each}
+              type="button"
+              variant="panel-segment"
+              size={null}
+              aria-pressed={each === tab}
+              onClick={() => pick(each)}
+              className="min-w-0 flex-1"
+            >
+              <span className="px-1">{editorCopy.packTabs[each]}</span>
+            </Button>
+          ))}
+        </div>
+        <div id={iconListId} role="listbox" aria-labelledby={`${id}-icons`}>
+          {icons.length === 0 ? null : (
+            <div
+              data-icon-grid
+              className="grid gap-0.5 px-1"
+              style={{ gridTemplateColumns: `repeat(${String(iconColumns)}, 1fr)` }}
+            >
+              {icons.map((icon, index) => (
                 <div
-                  key={name}
-                  aria-label={name}
-                  title={name}
+                  key={icon.name}
+                  data-icon={icon.name.includes("/") ? icon.name : `lucide/${icon.name}`}
+                  aria-label={icon.label}
+                  title={icon.label}
                   className={cn(optionClass, "flex size-8 items-center justify-center")}
                   {...option(actionCount + index)}
                 >
-                  <DynamicIcon name={name as IconName} size={18} aria-hidden="true" />
+                  <IconPreview name={icon.name} size={18} />
                 </div>
               ))}
             </div>
           )}
         </div>
       </div>
-      {all ? null : (
+      {all || tab !== "all" ? null : (
         <button
           type="button"
           className={cn(rowClass, "-mt-1 text-quiet hover:bg-muted")}

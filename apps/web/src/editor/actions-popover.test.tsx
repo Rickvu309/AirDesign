@@ -46,6 +46,9 @@ async function openPanel() {
   const run = { icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() }
   const finish = vi.fn()
   await act(async () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
+  await act(async () => {
+    await import("@airdesign/catalog/icon-search")
+  })
   const input = host.querySelector("input")
   if (input === null) throw new Error("search")
   const type = (text: string) =>
@@ -82,7 +85,17 @@ async function openPanel() {
     if (button === undefined) throw new Error("all icons")
     return click(button)
   }
-  return { host, root, run, finish, type, press, input, highlighted, option, hover, click, showAllIcons }
+  const pack = (name: string) => {
+    const tabs = host.querySelector(`[role='group'][aria-label='${editorCopy.iconPacks}']`)
+    const button = [...(tabs?.querySelectorAll("button") ?? [])].find((each) => each.textContent === name)
+    if (button === undefined) throw new Error(name)
+    return button
+  }
+  const icons = () =>
+    [...host.querySelectorAll("[data-actions-group='icons'] [role='option']")].map((each) =>
+      each.getAttribute("data-icon"),
+    )
+  return { host, root, run, finish, type, press, input, highlighted, option, hover, click, showAllIcons, pack, icons }
 }
 
 it("runs the top match when Enter is pressed in the search", async () => {
@@ -284,7 +297,7 @@ it("lays the icon grid out in the same number of columns the arrow keys step by"
   const panel = await openPanel()
   try {
     await panel.showAllIcons()
-    const grid = panel.host.querySelector<HTMLElement>("[data-actions-group='icons'] > div")
+    const grid = panel.host.querySelector<HTMLElement>("[data-icon-grid]")
     const columns = Number(/repeat\((\d+)/.exec(grid?.style.gridTemplateColumns ?? "")?.[1])
     expect(grid?.className).not.toMatch(/grid-cols-/)
     const icons = [...panel.host.querySelectorAll("[data-actions-group='icons'] [role='option']")].map((each) =>
@@ -330,5 +343,55 @@ it("opens Send feedback from the editor's Actions panel", async () => {
   } finally {
     await act(async () => root.unmount())
     host.remove()
+  }
+})
+
+it("finds a cloud icon by the word an engineer types and places it under its full name", async () => {
+  const panel = await openPanel()
+  try {
+    await panel.type("alb")
+    expect(panel.icons().slice(0, 3)).toContain("aws/elb")
+    await panel.click(panel.host.querySelector<HTMLElement>("[data-icon='aws/elb']")!)
+    expect(panel.run.icon).toHaveBeenCalledWith("aws/elb")
+  } finally {
+    await act(async () => panel.root.unmount())
+  }
+})
+
+it("keeps the icons to the pack whose tab is pressed, with or without words", async () => {
+  const panel = await openPanel()
+  try {
+    const all = panel.pack(editorCopy.packTabs.all)
+    expect(all.getAttribute("aria-pressed")).toBe("true")
+    await panel.click(panel.pack(editorCopy.packTabs.aws))
+    expect(panel.pack(editorCopy.packTabs.aws).getAttribute("aria-pressed")).toBe("true")
+    expect(all.getAttribute("aria-pressed")).toBe("false")
+    expect(panel.icons().length).toBeGreaterThan(8)
+    expect(panel.icons().every((name) => name?.startsWith("aws/"))).toBe(true)
+    expect([...panel.host.querySelectorAll("button")].some((each) => each.textContent === editorCopy.allIcons)).toBe(
+      false,
+    )
+    await panel.type("queue")
+    expect(panel.icons()[0]).toBe("aws/sqs")
+    expect(panel.icons().every((name) => name?.startsWith("aws/"))).toBe(true)
+    await panel.click(panel.pack(editorCopy.packTabs.lucide))
+    await panel.type("rocket")
+    await panel.press("Enter")
+    expect(panel.run.icon).toHaveBeenCalledWith("rocket")
+  } finally {
+    await act(async () => panel.root.unmount())
+  }
+})
+
+it("names every pack tab in one labelled group, outside the listbox the search controls", async () => {
+  const panel = await openPanel()
+  try {
+    const tabs = panel.host.querySelector(`[role='group'][aria-label='${editorCopy.iconPacks}']`)
+    expect([...(tabs?.querySelectorAll("button") ?? [])].map((each) => each.textContent)).toEqual(
+      Object.values(editorCopy.packTabs),
+    )
+    expect(tabs?.closest("[role='listbox']")).toBeNull()
+  } finally {
+    await act(async () => panel.root.unmount())
   }
 })
