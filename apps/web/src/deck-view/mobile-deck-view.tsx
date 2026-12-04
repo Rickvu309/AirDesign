@@ -106,6 +106,7 @@ function AiraLayout({
   const { size } = doom.deckOf(view)
   const width = room === null ? 0 : fitWidth(room, size, { x: 0, top: 12, bottom: 4 })
   const name = doom.deckName(view)
+  const sideways = canEditSideways()
   const target = useMemo<AiraTarget | undefined>(
     () =>
       shown === undefined ? undefined : { label: airaCopy.targetSlide(slideNumber(at)), slides: [shown], layers: [] },
@@ -170,7 +171,7 @@ function AiraLayout({
             ref={stage}
             className="flex min-w-0 items-end justify-center outline-hidden [touch-action:pan-y_pinch-zoom]"
             style={{
-              height: `max(6rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 1rem), 45dvh, calc(100dvh - 24rem)))`,
+              height: `max(6rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 1rem), ${sideways ? "calc(45dvh - 2rem)" : "45dvh"}, calc(100dvh - 24rem)))`,
             }}
             tabIndex={0}
             aria-label={deckViewCopy.slide}
@@ -238,7 +239,7 @@ function AiraLayout({
           ) : (
             <span className="h-3" />
           )}
-          {canEditSideways() ? (
+          {sideways ? (
             <p
               data-turn-sideways
               className="flex items-center justify-center gap-1.5 pb-3 text-sm text-muted-foreground"

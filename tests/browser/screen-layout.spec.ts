@@ -1,4 +1,5 @@
 import { expect, type BrowserContext, type Page } from "@playwright/test"
+import { airaCopy } from "../../apps/web/src/copy/aira-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { forward, test, type Stack } from "./api-stack"
 import { openEditor } from "./editor-deck"
@@ -84,6 +85,35 @@ for (const device of devices)
       await tab.locator(ready[device.layout]).waitFor()
       await expect(tab.locator(shown[device.layout === "editor" ? "aira" : "editor"])).toHaveCount(0)
       expect(await sidewaysScroll(tab)).toBeLessThanOrEqual(0)
+    } finally {
+      await sized.close()
+    }
+  })
+
+const uprightTouch = devices.filter((device) => device.touch && device.layout === "aira" && device.width >= 340)
+
+for (const device of uprightTouch)
+  test(`${device.name}, ${String(device.width)}x${String(device.height)}, fits the three starters and the Ask Aira field with 8px between them`, async ({
+    page,
+    context,
+    stack,
+  }) => {
+    const address = await deckOnThirdSlide(page, context, stack)
+    const sized = await deviceContext(context, page, device)
+    try {
+      const tab = await openOn(sized, stack, address)
+      const aira = tab.locator("[data-phone-aira]")
+      const starters = airaCopy.starters.selection.map((words) => aira.getByRole("button", { name: words }))
+      for (const starter of starters) await expect(starter).toBeVisible()
+      const field = aira.locator("form").filter({ has: tab.locator("textarea") })
+      const boxes = await Promise.all([...starters, field].map((box) => box.boundingBox()))
+      const edges = boxes.map((box) => {
+        if (box === null) throw new Error("no box")
+        return { top: box.y, bottom: box.y + box.height }
+      })
+      const gaps = edges.slice(1).map((edge, index) => Math.round(edge.top - (edges[index]?.bottom ?? 0)))
+      expect(gaps).toEqual([8, 8, 8])
+      expect(edges.at(-1)?.bottom).toBeLessThanOrEqual(device.height)
     } finally {
       await sized.close()
     }
