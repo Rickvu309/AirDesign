@@ -11,6 +11,7 @@ import { attacks, hostileEscapes, hostileValues, leaks, type Attack } from "./te
 import { badTargets } from "./testing/fuzz-target.js"
 import type { Good } from "./testing/fuzz-good.js"
 import { storageFuzzGood } from "./testing/storage-fuzz.js"
+import { shareFuzzGood } from "./testing/share-fuzz.js"
 import { deckListFuzzGood } from "./testing/deck-list-fuzz.js"
 import { doomFuzzGood } from "./testing/doom-fuzz.js"
 import { ask, askForm, signInByCode, postgresInfo, serve, testResource } from "./testing/harness.js"
@@ -336,6 +337,7 @@ describe("hostile input over every route", () => {
       ...deckListFuzzGood(deck),
       ...storageFuzzGood(deck),
       ...doomFuzzGood(`${deck}doom`),
+      ...shareFuzzGood(deck),
     }
   })
 
