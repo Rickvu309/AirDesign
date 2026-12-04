@@ -33,7 +33,7 @@ import { airaRouteList } from "./aira/aira-route.js"
 import { creditsRouteList } from "./usage/credits-route.js"
 import { airaUsageRoute } from "./aira/aira-usage-route.js"
 import { deckListAnswers } from "./doom/deck-list.js"
-import { grantAgent, readRegistration, registerClient } from "./oauth/clients.js"
+import { readRegistration, registerClient } from "./oauth/clients.js"
 import { ClientDocuments } from "./oauth/cimd.js"
 import { oauthConsentRoutes } from "./oauth-consent-routes.js"
 import { agentHost } from "./doom/agent-host.js"
@@ -170,6 +170,11 @@ async function signedIn({ options, req, res, body }: Visit): Promise<string | un
   return undefined
 }
 
+async function deckLimit({ options, now }: Visit, email: string): Promise<string | undefined> {
+  const admission = await admitCaller(options.session, email, "deck", now())
+  return admission.ok ? undefined : admission.text
+}
+
 type Caller = {
   readonly email: string
   readonly agentKey: string
@@ -201,7 +206,8 @@ async function caller(visit: Visit): Promise<Caller | undefined> {
     return {
       email: bearer.principal,
       agentKey: agentKey("grant", bearer.grant),
-      ...(await grantAgent(options.session, bearer.grant)),
+      agentName: bearer.agentName,
+      client: bearer.client,
       source: "mcp",
     }
   }
@@ -450,6 +456,7 @@ export const routes: readonly Route[] = [
     answerSize,
     parsedJson,
     sendJson,
+    deckLimit,
     people: (visit: Visit) => (emails) => accountPeople(visit.options.session, emails),
     redact: (visit: Visit) =>
       templateRedactor({

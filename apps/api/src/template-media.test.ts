@@ -2,6 +2,7 @@ import { accountRoutes, deckRoutes, shareRoutes, templateRoutes } from "@airdesi
 import { createHash } from "node:crypto"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
+import { drainOriginals } from "./doom/original.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
 let stack: SharingStack
@@ -54,7 +55,7 @@ it("stays listed and usable, images and all, after its source deck is trashed an
   expect((await stack.post(templateRoutes.use.path, { template }, reader)).ok).toBe(true)
   await stack.post(deckRoutes.delete.path, { decks: [deck] }, author)
   await stack.admin.query("update deck.original_delete set expires = now() - interval '1 second'")
-  await stack.post(deckRoutes.list.path, {}, author)
+  await drainOriginals(stack.admin, stack.store, { batch: 1000 })
   expect(await listed()).toContain(template)
   const made = await stack.post(templateRoutes.use.path, { template }, reader)
   const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: sha }, reader)
@@ -117,7 +118,21 @@ it("drops an image from the template when a republished snapshot no longer holds
   expect((await stack.post(templateRoutes.publish.path, { template }, author)).ok).toBe(true)
   expect(await media()).toEqual([])
   expect(await queued(key)).toBe(true)
-  const made = await stack.post(templateRoutes.use.path, { template }, reader)
+  const later = await stack.person("later")
+  const made = await stack.post(templateRoutes.use.path, { template }, later)
   expect(made.ok).toBe(true)
-  expect((await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: sha }, reader)).ok).toBe(false)
+  expect((await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: sha }, later)).ok).toBe(false)
+})
+
+it("refuses a sixth use in one minute the way it refuses an agent, copying no image and counting no use", async () => {
+  const { template } = await published()
+  const eager = await stack.person("eager")
+  for (let made = 0; made < 5; made += 1)
+    expect((await stack.post(templateRoutes.use.path, { template }, eager)).ok).toBe(true)
+  const objects = stack.store.objects.size
+  const refused = await stack.post(templateRoutes.use.path, { template }, eager)
+  expect(refused).toEqual({ ok: false, refusal: "rate", note: expect.stringMatching(/^Five decks in one minute\. /) })
+  expect(await decksOf(eager)).toBe(5)
+  expect(await useCount(template)).toBe(5)
+  expect(stack.store.objects.size).toBe(objects)
 })

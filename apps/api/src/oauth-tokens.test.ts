@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto"
 import { oauthRoutes } from "@airdesign/catalog"
 import type { Pool } from "pg"
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { bearerPrincipal, DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { geminiCallback, geminiRegistration } from "./oauth/testing/gemini-registration.js"
@@ -241,4 +241,19 @@ describe("a Gemini grant keeps its refresh token", () => {
     expect(await grantOf(clientId)).toMatchObject({ generation: 2, revoked: true })
     expect(await works(second.access)).toBe(false)
   })
+})
+
+it("reads an access token's account, grant and agent name in one query", async () => {
+  const { pair } = await connected({ redirect_uris: [loopback], client_name: "Codex" }, loopback)
+  const querying = vi.spyOn(session as Pool, "query")
+  try {
+    expect(await bearerPrincipal(session, pair.access, clock)).toMatchObject({
+      ok: true,
+      agentName: "Codex",
+      client: "Codex",
+    })
+    expect(querying).toHaveBeenCalledTimes(1)
+  } finally {
+    querying.mockRestore()
+  }
 })

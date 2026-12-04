@@ -2,7 +2,7 @@ import type { TokenRequest } from "@airdesign/catalog"
 import { oauth } from "@airdesign/oauth"
 
 import type { Answer } from "../platform/answer.js"
-import { readClient, rotatesRefresh } from "./clients.js"
+import { agentNameOf, readClient, registeredClientName, rotatesRefresh } from "./clients.js"
 import {
   accessLifetime,
   advance,
@@ -14,7 +14,7 @@ import {
 } from "./grants.js"
 import type { Sql } from "../platform/pool.js"
 import { ownResource } from "../platform/resource.js"
-import { challengeOf, sameSecret } from "../platform/secrets.js"
+import { challengeOf, hashSecret, sameSecret } from "../platform/secrets.js"
 
 export type TokenHost = {
   readonly db: Sql
@@ -22,7 +22,15 @@ export type TokenHost = {
   readonly now: number
 }
 
-export type Bearer = { readonly ok: true; readonly principal: string; readonly grant: string } | { readonly ok: false }
+export type Bearer =
+  | {
+      readonly ok: true
+      readonly principal: string
+      readonly grant: string
+      readonly agentName: string
+      readonly client: string
+    }
+  | { readonly ok: false }
 
 const verifierPattern = /^[A-Za-z0-9._~-]{43,128}$/
 
@@ -113,13 +121,50 @@ export async function revokeToken(db: Sql, secret: string | undefined): Promise<
   return { status: 200, body: {} }
 }
 
+const bearerSql = `
+select t.generation as used, t.kind, t.expires, g.id, g.principal, g.code, g.generation, g.revoked, g.rotates,
+  g.redirect_uri, c.name, c.redirect_uris
+from session.oauth_token t
+join session.oauth_grant g on g.id = t.grant_id
+left join session.oauth_client c on c.id = g.client_id
+where t.hash = $1`
+
+type BearerRow = {
+  readonly used: number
+  readonly kind: "access" | "refresh"
+  readonly expires: number | null
+  readonly id: string
+  readonly principal: string
+  readonly code: "open" | "used"
+  readonly generation: number
+  readonly revoked: boolean
+  readonly rotates: boolean
+  readonly redirect_uri: string
+  readonly name: string | null
+  readonly redirect_uris: string[] | null
+}
+
 export async function bearerPrincipal(db: Sql, secret: string, now: number): Promise<Bearer> {
-  const token = await readToken(db, secret)
-  if (token === undefined || token.kind !== "access") return { ok: false }
-  if (token.expires === null || now >= token.expires) return { ok: false }
-  const approval = await readApproval(db, token.grantId)
-  if (approval === undefined) return { ok: false }
-  const result = oauth(approval.grant, { command: "call", generation: token.generation })
+  const row = (await db.query<BearerRow>(bearerSql, [hashSecret(secret)])).rows[0]
+  if (row === undefined || row.kind !== "access") return { ok: false }
+  if (row.expires === null || now >= row.expires) return { ok: false }
+  const grant = {
+    principal: row.principal,
+    code: row.code,
+    generation: row.generation,
+    revoked: row.revoked,
+    rotates: row.rotates,
+  }
+  const result = oauth(grant, { command: "call", generation: row.used })
   if (!result.accepted) return { ok: false }
-  return { ok: true, principal: result.grant.principal, grant: token.grantId }
+  return {
+    ok: true,
+    principal: result.grant.principal,
+    grant: row.id,
+    agentName:
+      row.redirect_uris === null
+        ? ""
+        : agentNameOf({ name: row.name, redirectUris: row.redirect_uris }, row.redirect_uri),
+    client: registeredClientName(row.name),
+  }
 }

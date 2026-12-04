@@ -45,6 +45,7 @@ type ShareHttp<Visit> = {
   readonly sendJson: (res: ServerResponse, status: number, body: unknown) => void
   readonly people: (visit: Visit) => PeopleOf
   readonly redact: (visit: Visit) => RedactTemplate
+  readonly deckLimit: (visit: Visit, email: string) => Promise<string | undefined>
 }
 
 type Route<Visit> = {
@@ -119,9 +120,11 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
     route(templateRoutes.publish, (visit, parsed, email) =>
       publishTemplate(db(visit), parsed, email, http.people(visit), visit.options.originals),
     ),
-    route(templateRoutes.use, (visit, parsed, email) =>
-      useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint),
-    ),
+    route(templateRoutes.use, async (visit, parsed, email) => {
+      const note = await http.deckLimit(visit, email)
+      if (note !== undefined) return { ok: false, refusal: "rate", note }
+      return useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint)
+    }),
     route(templateRoutes.preview, (visit, parsed, email) => previewTemplate(db(visit), parsed, email)),
     {
       method: "GET",
