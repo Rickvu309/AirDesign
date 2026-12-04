@@ -58,7 +58,7 @@ import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
-import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
+import { type InstrumentMcp, refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
 import { crashReportRoute } from "./crash-route.js"
 import { answerThrow, rememberSignedIn } from "./throw-answer.js"
@@ -91,6 +91,7 @@ export type ApiOptions = {
   readonly forwardSecret?: string
   readonly track?: Track
   readonly crash?: ReportCrash
+  readonly instrumentMcp?: InstrumentMcp
   readonly intercom?: IntercomSecrets
 }
 
@@ -409,6 +410,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
           properties: { tool, ok, client: called.client, refusal: refusalOf(ok, code) },
         })
       },
+      instrument: (server) => options.instrumentMcp?.(server, called.email, called.client),
       fail: (error) => answerThrow(visit, name, error),
     },
     req,
