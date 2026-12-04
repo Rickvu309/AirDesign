@@ -202,6 +202,7 @@ function tableFrame(
   { rows, widths, focus, source }: TableProps & { readonly source: string },
   kit: Kit,
   rowLabels: boolean,
+  width: `{${string}}`,
 ): LayoutFrame {
   const { header, body, names, rowNames } = readTable(block, rows, widths)
   const bodyOf = (column: number) => body.map((row) => row[column] ?? "")
@@ -270,7 +271,7 @@ function tableFrame(
   return {
     type: "frame",
     name: root,
-    props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
+    props: { box: { ...bodyBox, w: width }, sizing: { w: "fixed", h: "hug" }, layout: stacked },
     children: [
       ...ruledRows(kit, {
         header: cellsOf(header, "head", () => false, false),
@@ -471,6 +472,7 @@ export function tableBlock(definition: {
   readonly purpose: string
   readonly guidance: string
   readonly minimum: Minimum
+  readonly width: `{${string}}`
   readonly rows: readonly (readonly string[])[]
   readonly rowLabels?: boolean
 }) {
@@ -483,7 +485,8 @@ export function tableBlock(definition: {
     minimum: definition.minimum,
     props: { ...tableProps(definition.rows), source: sourceProperty },
     variants: [],
-    build: (props, kit) => tableFrame(definition.name, definition.root, props, kit, definition.rowLabels ?? false),
+    build: (props, kit) =>
+      tableFrame(definition.name, definition.root, props, kit, definition.rowLabels ?? false, definition.width),
     advice: "Keep the rows the title needs and total the rest in one row, or split the rows across slides.",
   })
 }
@@ -525,13 +528,14 @@ export const table = tableBlock({
   need: "prove",
   purpose: "Look up exact values.",
   minimum: { w: "{sizing.table.minimum.w}" },
+  width: "{layout.region.body.w}",
   guidance:
     "Put the numbers the reader compares down a column. The first row is the header with each column's unit, the first column names the rows, and a last row starting Total becomes the total under a rule. More rows than a slide's body holds are refused: total the rest or split the slide.",
   rows: [
     ["Segment", "FY26 revenue, $M", "Share, %", "Growth, %"],
     ["Enterprise", "18.6", "37", "18"],
     ["Mid-market", "14.9", "30", "14"],
-    ["SMB", "7.9", "16", "4"],
+    ["Small business", "7.9", "16", "4"],
     ["Partners", "3.0", "6", "−6"],
     ["Public sector", "2.9", "6", "21"],
     ["Online", "2.6", "5", "37"],

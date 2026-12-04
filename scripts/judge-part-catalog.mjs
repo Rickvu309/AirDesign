@@ -234,6 +234,10 @@ export async function partCatalog(repo, wanted = []) {
   if (specimens.has("node")) {
     specimens.set("node", nodeSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
+  for (const name of ["header-row", "cell"]) {
+    if (specimens.has(name))
+      specimens.set(name, tableSpecimens(kitFor({ name: "part page" }, { theme, variables }), name))
+  }
   return {
     usage,
     blocks: [...blockDefinitions.keys()],
@@ -268,6 +272,60 @@ function nodeSpecimens(kit) {
       return { props, hard, node }
     }),
   )
+}
+
+function tableSpecimens(kit, name) {
+  const head = name === "header-row"
+  const text = head ? "Segment" : "Enterprise"
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text })),
+    { hard: "Long text", text: "Delivery exceptions that prevent a booked slot" },
+    { hard: "Empty text", text: "" },
+    { hard: "Number text", text: "1,248.75" },
+  ]
+  return cases.map(({ hard, text, emphasis = "default" }) => {
+    const numeric = hard === "Number text"
+    const props = { emphasis, text }
+    const word = kit.part("cell", {
+      ...props,
+      name: "Entry",
+      role: head ? "head" : "body",
+      align: numeric && name === "cell" ? "end" : "start",
+    })
+    const node =
+      name === "cell"
+        ? word
+        : kit.part(
+            name,
+            { emphasis },
+            {
+              sizing: { w: "fill", h: "hug" },
+              layout: {
+                mode: "grid",
+                columns: [{ fr: 1 }, "hug"],
+                rows: ["hug"],
+                gap: "{space.300}",
+                padding: { t: "{space.100}", r: 0, b: "{space.150}", l: 0 },
+              },
+              children: [
+                numeric
+                  ? kit.part("cell", {
+                      name: "Entry",
+                      text: head ? "Revenue" : "Enterprise",
+                      role: head ? "head" : "body",
+                    })
+                  : word,
+                kit.part("cell", {
+                  name: "Second entry",
+                  text: numeric ? text : head ? "Region" : "Europe",
+                  role: head ? "head" : "body",
+                  align: "end",
+                }),
+              ],
+            },
+          )
+    return { hard, props, node, empty: hard === "Empty text" }
+  })
 }
 
 function tickSpecimens(kit) {

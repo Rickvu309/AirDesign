@@ -29,11 +29,12 @@ export function cellText({
   readonly weight: (typeof cellWeights)[number]
 }) {
   const body = role !== "head"
+  const missing = body && text.trim() === ""
   return textLayer(
     {
       name,
-      text: body && text.trim() === "" ? settings.missing : text,
-      emphasis,
+      text: missing ? settings.missing : text,
+      emphasis: missing ? "muted" : emphasis,
       align: align === "end" ? "right" : "left",
     },
     {

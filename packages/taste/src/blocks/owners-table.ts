@@ -115,7 +115,7 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
     ]),
   )
   const task = (said: string, cells: readonly (readonly Letter[])[]) => [
-    kit.part("cell", { name: "Name", text: said }),
+    kit.part("cell", { name: "Name", text: said }, { sizing: { w: "fill", h: "hug" } }),
     ...(cells.some((letters) => letters.includes("A"))
       ? []
       : [kit.part("label", { name: "Missing", text: noAccountable, size: "caption", emphasis: "muted" })]),

@@ -1,340 +1,344 @@
 {
   "block": "resource-plan",
-  "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+  "definition": "sha256:6385eb16dfa7d08a7a3a199aa0b90bd0899994fe8350fcf4771e39043ba3c8d1",
   "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:71044aa52e5b1ab0805a03e6dfab71fea3013bbd87ed99552ce7730f477182ea",
+    "consulting": "sha256:bf91cd4cf0767abfba4d33a1dae4b40aaefc7d121d2073700d7091562e7f8e0a",
+    "editorial": "sha256:4bd9e70048529a5703d88df13f15d939e677b6e9824b2a5c5b979adab2aa87f6",
+    "midnight": "sha256:eba1a761eb8851930ab59ff49e695e6dc8b20bbc4a8330d67fbcbdb0085c3359",
+    "neutral": "sha256:580368b0e614e8e00e944532baf44f9625ed201d82bf1a2a781b7beda7380133",
+    "technical": "sha256:6140e551ebb279a37da38aa96a563ba38c48e60f03727f2ec5dae5105bb48e93"
+  },
   "answers": {
     "clinical": {
       "resource-plan-periods": {
         "answer": "yes",
-        "evidence": "Apr ’27 through Jul ’27 are four readable monthly columns."
+        "evidence": "Apr ’27 through Jul ’27 each head a one-month column, and the three underlying staff-hour requirements can be read month by month."
       },
       "resource-plan-units": {
         "answer": "yes",
-        "evidence": "The top-left header sets staff hours for demand and capacity."
+        "evidence": "The header Resource · staff hours gives the shared measure for Site surveys, Installation, Training, Total demand and Capacity."
       },
       "resource-plan-capacity": {
         "answer": "yes",
-        "evidence": "June shows ↑ 216 demand against 192 capacity, matching the 24-hour headline."
+        "evidence": "The June column displays arrowed demand of 216 immediately above capacity of 192, giving the 24-hour shortfall cited at the top."
       },
       "resource-plan-totals": {
         "answer": "yes",
-        "evidence": "64, 136 and 216 sum the three categories by month, and unknown July is marked."
+        "evidence": "The double-ruled bold Total demand row shows Apr 64 for 48 plus 16 plus 0 in the same staff-hour column."
       },
       "resource-plan-missing": {
         "answer": "yes",
-        "evidence": "April training is 0 and July training uses the dash defined as not yet known."
+        "evidence": "April Training is explicitly 0, while the July Training and Total demand entries are dashes described by the note as not yet known."
       },
       "resource-plan-limits": {
         "answer": "yes",
-        "evidence": "Four periods and three resource categories fit in view."
+        "evidence": "The left column lists Site surveys, Installation and Training, and four individual months fit alongside them with the two summary rows."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The arrow before the June demand figure is explained below."
+        "evidence": "Total demand labels the bold row between dark rules, while Capacity labels the 160, 176, 192 and 144 on its own line."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Staff hours appears in the headline and unit header."
+        "evidence": "The staff hours named in the headline are repeated in the Resource header, and the footer explains the arrow using the row term capacity."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No categories sit beside horizontal bars. Site surveys and the other categories begin at the left edge of ruled staff-hour rows."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Slate headings and footnote text are dark on white."
+        "evidence": "The blue-gray month labels are clearly visible on white, as is the stronger black Total demand label."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and padding space the rows without an empty spacer."
+        "evidence": "Training and its monthly entries sit directly over the full Total demand line, with the rule and padding between them doing the separation."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark values and the blue 216 stand out against white."
+        "evidence": "Dark Installation figures and the highlighted blue June total are clearly visible in their white cells."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue arrow and 216 remain distinct on white, as do the dark 192 directly below."
       }
     },
     "consulting": {
       "resource-plan-periods": {
         "answer": "yes",
-        "evidence": "The named Apr, May, Jun and Jul ’27 columns give monthly requirements."
+        "evidence": "The four month headings partition the plan into calendar months, with Installation values of 16, 48, 112 and 72 under them."
       },
       "resource-plan-units": {
         "answer": "yes",
-        "evidence": "Resource · staff hours covers every series in the table."
+        "evidence": "The written staff hours unit beside Resource applies to both the three allocation rows and the directly comparable demand and capacity lines."
       },
       "resource-plan-capacity": {
         "answer": "yes",
-        "evidence": "Total demand and Capacity align by month, and the blue June 216 exceeds 192."
+        "evidence": "In June the vivid-blue 216 is flagged above the 192 capacity on the same alignment, while April and May demand can be compared in their own columns."
       },
       "resource-plan-totals": {
         "answer": "yes",
-        "evidence": "A dedicated Total demand row gives monthly sums in staff hours and flags unknown July."
+        "evidence": "May's bold 136 gives the total of the 72 survey, 48 installation and 16 training staff hours above it."
       },
       "resource-plan-missing": {
         "answer": "yes",
-        "evidence": "The 0 in April training differs from the dashes, decoded as not yet known."
+        "evidence": "The Training row uses a printed 0 for April and a dash for July, and the footnote spells out the dash and explains why the July total is withheld."
       },
       "resource-plan-limits": {
         "answer": "yes",
-        "evidence": "There are only three resource rows across four months."
+        "evidence": "Only the four month columns Apr, May, Jun and Jul appear, and the resource categories are Site surveys, Installation and Training."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Month and activity headers identify the hours, and the arrow is decoded below."
+        "evidence": "Jun ’27 appears right above the values 56, 112 and 48 and the June demand and capacity figures, all aligned together."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The headline and left header use the same unit words, staff hours."
+        "evidence": "The title and Resource header both say staff hours, and the over-capacity wording in the note matches the Capacity comparison row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no labels alongside horizontal bars. The four monthly Installation figures follow a text label on a single row."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark gray headers and key wording stand out on white."
+        "evidence": "The slate Resource · staff hours header and the darker Capacity label remain legible against the white background."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and row padding provide separation without blank table bands."
+        "evidence": "Thin horizontal rules separate Site surveys and Installation, and the larger gaps between the four populated month tracks form the column spacing."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Navy entries and blue over-capacity text contrast with white."
+        "evidence": "The bold near-black 136 and the bright-blue flagged 216 both read clearly in the white total band."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 176 is sharply drawn against white, and the bold blue June value 216 has clear edges in the cell above its own capacity."
       }
     },
     "editorial": {
       "resource-plan-periods": {
         "answer": "yes",
-        "evidence": "Each of Apr ’27 to Jul ’27 is its own column."
+        "evidence": "The cream table tracks Apr ’27, May ’27, Jun ’27 and Jul ’27 in distinct columns, with the survey row showing a monthly figure under each."
       },
       "resource-plan-units": {
         "answer": "yes",
-        "evidence": "The header specifies staff hours as the single measure."
+        "evidence": "The shared heading says staff hours, and the comparison of June 216 and 192 uses that same measure, reinforced in the headline."
       },
       "resource-plan-capacity": {
         "answer": "yes",
-        "evidence": "June compares 216 demand to 192 capacity and adds an upward indicator."
+        "evidence": "June's rust-colored arrow points out the visible excess of 216 total demand over 192 directly below in Capacity."
       },
       "resource-plan-totals": {
         "answer": "yes",
-        "evidence": "The Total demand row reports 64, 136 and 216 hours and a dash for the incomplete month."
+        "evidence": "The bold Total demand within two strong rules includes June 216, the sum of 56, 112 and 48 staff hours in that column."
       },
       "resource-plan-missing": {
         "answer": "yes",
-        "evidence": "A zero records no April training, and the note explains the July dash."
+        "evidence": "July has a long dash on Training and a heavier one on Total demand, while April Training is numeric 0. The note defines the distinction."
       },
       "resource-plan-limits": {
         "answer": "yes",
-        "evidence": "The table holds four months and three categories."
+        "evidence": "Three distinct resource rows sit under the month header spanning April to July, followed by demand and capacity summaries."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Clearly named rows and months anchor each value."
+        "evidence": "Training aligns to the four figures or symbols on its row, and the note identifies the missing July mark as unknown."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Staff hours is used in both the title and unit header."
+        "evidence": "The column label Jun ’27 refers to June in the headline, and the staff hours unit is worded the same way in both the headline and table header."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no categories labelled beside horizontal bars. The cream exhibit lists Installation above Training in a left text column."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark brown-gray headings and key text contrast with cream."
+        "evidence": "The brown-gray Jun ’27 header and the dark Total demand label are both distinct on cream."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Each row is populated and padding and rules separate them."
+        "evidence": "Capacity follows Total demand directly across a horizontal rule, with four populated monthly positions and room around their figures."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark cells and the rust June total contrast with cream."
+        "evidence": "Near-black Training text and the zero are legible on cream, and the rust highlight used for June demand remains dark on that background."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark rust 216 with its preceding arrow is distinguishable against cream, and 192 under it is almost black."
       }
     },
     "midnight": {
       "resource-plan-periods": {
         "answer": "yes",
-        "evidence": "Four month columns display April through July 2027."
+        "evidence": "The navy slide gives one column to each of four named 2027 months. May, for example, groups the required amounts 72, 48 and 16 under its header."
       },
       "resource-plan-units": {
         "answer": "yes",
-        "evidence": "The resource header says staff hours for allocations and capacity."
+        "evidence": "The light blue-gray header labels the resource values as staff hours, and the headline uses the same unit for the extra 24."
       },
       "resource-plan-capacity": {
         "answer": "yes",
-        "evidence": "The June column marks 216 demand above 192 capacity, with the gap named in the title."
+        "evidence": "Demand and capacity stack by month, with the only displayed overage flagged as blue ↑ 216 over white 192 in June."
       },
       "resource-plan-totals": {
         "answer": "yes",
-        "evidence": "Total demand gives comparable sums and uses a dash where July is incomplete."
+        "evidence": "Between bright rules, the total above capacity adds the category hours for each complete month. April shows 64 under 48, 16 and 0."
       },
       "resource-plan-missing": {
         "answer": "yes",
-        "evidence": "April training reads 0, while July training displays the unknown dash defined beneath the table."
+        "evidence": "A bright 0 for April Training is distinct from the July Training dash, and the note explains that the dash is unknown and prevents a reported total."
       },
       "resource-plan-limits": {
         "answer": "yes",
-        "evidence": "The four-month view has three resource categories."
+        "evidence": "Four month headers run across one dark view above three component lines and the two summary lines."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The row labels, month headers and symbol note point to their values and marks."
+        "evidence": "Capacity is set on the last white data baseline next to 160, 176, 192 and 144, clearly distinguished from Total demand above it."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Staff hours names the unit consistently in heading and table."
+        "evidence": "The headline and header both describe staff hours, while the blue-gray note describes the arrow as over capacity using the label on the last row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The dark display contains no horizontal bars with category labels. The three component names anchor a white staff-hour table."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light slate dates and footnote are readable on navy."
+        "evidence": "The white Installation label is sharp on navy, and the muted Jul ’27 header is light enough to read on the same field."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and uniform padding separate filled rows."
+        "evidence": "Thin dark-gray rules divide the component rows, and the bright rules bound the populated Total demand row without inserting a spare band."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "White cell values and bright blue June total contrast on navy."
+        "evidence": "The white Capacity cell text across April to July and the lighter blue June total above it are distinct against navy."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue ↑ 216 and white 192 can be read together on the dark background in the June column."
       }
     },
     "neutral": {
       "resource-plan-periods": {
         "answer": "yes",
-        "evidence": "The plan gives one column per month from April to July 2027."
+        "evidence": "April, May, June and July are represented by separate month-year headings, with July still showing its two known components and a marked unknown for Training."
       },
       "resource-plan-units": {
         "answer": "yes",
-        "evidence": "The shared header specifies staff hours for all amounts."
+        "evidence": "Resource · staff hours heads the whole table, so the survey row, installation row, training row and the two summaries use one visible unit."
       },
       "resource-plan-capacity": {
         "answer": "yes",
-        "evidence": "June demand 216 is flagged and can be compared to 192 capacity beneath it."
+        "evidence": "The marked June value of 216 appears just one row above its 192 capacity, and the title quantifies their 24-hour difference."
       },
       "resource-plan-totals": {
         "answer": "yes",
-        "evidence": "Monthly totals add the three activities and the missing July total is signaled by a dash."
+        "evidence": "The heavily set Total demand line adds the same-month category allocations, such as May 72 plus 48 plus 16 for 136."
       },
       "resource-plan-missing": {
         "answer": "yes",
-        "evidence": "0 represents no April training and July's dash is defined as not yet known."
+        "evidence": "The visible April 0 denotes no Training hours, while the dash at far right marks the unknown July amount, with its meaning explained below Capacity."
       },
       "resource-plan-limits": {
         "answer": "yes",
-        "evidence": "The exhibit has four periods and three kinds of work."
+        "evidence": "The single white table shows four months and three allocation categories, with room for the total, capacity and explanatory note."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The row names and dates identify each cell, and the symbols are explained."
+        "evidence": "At far right Jul ’27 groups the 16 for Site surveys and 72 for Installation with the Training and total dashes directly underneath."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Staff hours appears in the title and header."
+        "evidence": "The footer uses capacity to explain the arrow tied to the Capacity row, and the header's staff hours matches the headline's measure."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels accompany horizontal bars. Training sits at the left of a table row with 0, 16, 48 and a dash."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark date and unit labels contrast with white."
+        "evidence": "The gray Resource heading and near-black Training row label are both clearly visible on white."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "The table separates rows by rules and space without blank rows or columns."
+        "evidence": "Site surveys and Installation have their own padded rows with a fine separator. A stronger rule follows the Training figures directly."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black entries and bold blue June cell text contrast on white."
+        "evidence": "The black-looking survey figures and blue June demand value are all set on clear white rows without a low-contrast fill."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue 216 and nearby black 136 in the bold total band retain sharply visible strokes on white."
       }
     },
     "technical": {
       "resource-plan-periods": {
         "answer": "yes",
-        "evidence": "Apr ’27 to Jul ’27 are recognizable calendar months."
+        "evidence": "Each of the four named months has a compact numeric column, from April's survey value of 48 to July's 16 in the same row."
       },
       "resource-plan-units": {
         "answer": "yes",
-        "evidence": "Staff hours in the header governs the activities, demand and capacity."
+        "evidence": "The dark blue header identifies the common measure as staff hours directly above the resource labels, covering planned amounts and capacity."
       },
       "resource-plan-capacity": {
         "answer": "yes",
-        "evidence": "June places ↑ 216 directly above 192 capacity and states a 24-hour gap."
+        "evidence": "June is called out with an upward arrow beside total demand of 216 and its capacity of 192 is aligned beneath it."
       },
       "resource-plan-totals": {
         "answer": "yes",
-        "evidence": "A total demand row sums monthly hours and marks the unknown July sum."
+        "evidence": "All three known totals, 64, 136 and 216, appear on a bold staff-hour row separate from Capacity, with a dash retained where July cannot be summed."
       },
       "resource-plan-missing": {
         "answer": "yes",
-        "evidence": "April training has a 0, while unknown July training uses the explained dash."
+        "evidence": "April Training shows a plain numeric 0, but the unknown July Training cell uses a dash. The explanatory line gives the dash's meaning and accounts for the omitted total."
       },
       "resource-plan-limits": {
         "answer": "yes",
-        "evidence": "Four periods by three resource categories are visible."
+        "evidence": "From Apr ’27 to Jul ’27 there are four period headers, and Site surveys, Installation and Training make up the three resource categories."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Headers anchor the rows and months, and the note defines the over-capacity arrow."
+        "evidence": "The bold Total demand label leads directly across to 64, 136 and the arrowed 216 within the navy rules."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The unit wording staff hours matches between headline and header."
+        "evidence": "Staff hours is the same term in Resource · staff hours and the June shortfall headline, and Capacity echoes the explanatory note."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no category labels beside horizontal bars. There is a compact text stub opposite the right-aligned monthly amounts."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark slate labels contrast on pale gray."
+        "evidence": "The blue-gray Apr ’27 heading and dark navy Site surveys label read clearly against the pale cool surface."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Rules and padding space the occupied rows."
+        "evidence": "Fine gray strokes divide the populated component rows, while the stronger navy rule leads into the immediately adjoining bold demand row."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Navy digits and the blue June callout have strong contrast on pale gray."
+        "evidence": "The dark Installation row and the blue June figure in the total band both retain clear contrast on the pale background."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark blue highlighted 216 and the regular navy 192 are legible on the pale surface, with their different treatments still distinct."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
-    "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
-    "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
-    "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
-    "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
-    "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
-      "freshHash": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
-      "freshHash": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:e47db5b410a3f375b4de66cb1bf2307b55fbf3b1e8fc56e054d7e73afa18470e",
-      "freshHash": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 75
-    },
-    "midnight": {
-      "judgedHash": "sha256:542b0958d6483780e8299925a1a7e9ef427c2a9e0e8031b9033d7ca540f383ce",
-      "freshHash": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 93
-    },
-    "neutral": {
-      "judgedHash": "sha256:da89454ddb4d1904ec922311ffd2c435fc87de47ec9b90eac97af8e9c103e819",
-      "freshHash": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00033757716049382714,
-      "maxChannelDelta": 81
-    },
-    "technical": {
-      "judgedHash": "sha256:4d5d348a99fb267faeefa9e08851d4aa124b77487604bfdd3a04059f232ad306",
-      "freshHash": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -911,6 +915,297 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+      "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
+      "images": {
+        "clinical": "sha256:b24331b5a2cd46948a90a6de16e002b8688438981006f7d4ac0981d9e56ac35b",
+        "consulting": "sha256:b0ea28ab05b7649898f41da5edf4430beb3d9a154404422b60c361edf6642dcd",
+        "editorial": "sha256:195912492214ddb0b0aa9e0b51a25ea9a980a3a7e755bab265dfdceec43b36d1",
+        "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2",
+        "neutral": "sha256:6c7ec6fa2c9e185dc6a1095b13e548849f91f35e41d558aa20771b20acbb4f18",
+        "technical": "sha256:b17194737c5eeb1f6068d6ab37e131de1f254afe4a29a5670b74e6b4794444f9"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "resource-plan-periods": {
+            "answer": "yes",
+            "evidence": "Apr ’27 through Jul ’27 are four readable monthly columns."
+          },
+          "resource-plan-units": {
+            "answer": "yes",
+            "evidence": "The top-left header sets staff hours for demand and capacity."
+          },
+          "resource-plan-capacity": {
+            "answer": "yes",
+            "evidence": "June shows ↑ 216 demand against 192 capacity, matching the 24-hour headline."
+          },
+          "resource-plan-totals": {
+            "answer": "yes",
+            "evidence": "64, 136 and 216 sum the three categories by month, and unknown July is marked."
+          },
+          "resource-plan-missing": {
+            "answer": "yes",
+            "evidence": "April training is 0 and July training uses the dash defined as not yet known."
+          },
+          "resource-plan-limits": {
+            "answer": "yes",
+            "evidence": "Four periods and three resource categories fit in view."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The arrow before the June demand figure is explained below."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Staff hours appears in the headline and unit header."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate headings and footnote text are dark on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules and padding space the rows without an empty spacer."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark values and the blue 216 stand out against white."
+          }
+        },
+        "consulting": {
+          "resource-plan-periods": {
+            "answer": "yes",
+            "evidence": "The named Apr, May, Jun and Jul ’27 columns give monthly requirements."
+          },
+          "resource-plan-units": {
+            "answer": "yes",
+            "evidence": "Resource · staff hours covers every series in the table."
+          },
+          "resource-plan-capacity": {
+            "answer": "yes",
+            "evidence": "Total demand and Capacity align by month, and the blue June 216 exceeds 192."
+          },
+          "resource-plan-totals": {
+            "answer": "yes",
+            "evidence": "A dedicated Total demand row gives monthly sums in staff hours and flags unknown July."
+          },
+          "resource-plan-missing": {
+            "answer": "yes",
+            "evidence": "The 0 in April training differs from the dashes, decoded as not yet known."
+          },
+          "resource-plan-limits": {
+            "answer": "yes",
+            "evidence": "There are only three resource rows across four months."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month and activity headers identify the hours, and the arrow is decoded below."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The headline and left header use the same unit words, staff hours."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray headers and key wording stand out on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules and row padding provide separation without blank table bands."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Navy entries and blue over-capacity text contrast with white."
+          }
+        },
+        "editorial": {
+          "resource-plan-periods": {
+            "answer": "yes",
+            "evidence": "Each of Apr ’27 to Jul ’27 is its own column."
+          },
+          "resource-plan-units": {
+            "answer": "yes",
+            "evidence": "The header specifies staff hours as the single measure."
+          },
+          "resource-plan-capacity": {
+            "answer": "yes",
+            "evidence": "June compares 216 demand to 192 capacity and adds an upward indicator."
+          },
+          "resource-plan-totals": {
+            "answer": "yes",
+            "evidence": "The Total demand row reports 64, 136 and 216 hours and a dash for the incomplete month."
+          },
+          "resource-plan-missing": {
+            "answer": "yes",
+            "evidence": "A zero records no April training, and the note explains the July dash."
+          },
+          "resource-plan-limits": {
+            "answer": "yes",
+            "evidence": "The table holds four months and three categories."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Clearly named rows and months anchor each value."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Staff hours is used in both the title and unit header."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-gray headings and key text contrast with cream."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Each row is populated and padding and rules separate them."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark cells and the rust June total contrast with cream."
+          }
+        },
+        "midnight": {
+          "resource-plan-periods": {
+            "answer": "yes",
+            "evidence": "Four month columns display April through July 2027."
+          },
+          "resource-plan-units": {
+            "answer": "yes",
+            "evidence": "The resource header says staff hours for allocations and capacity."
+          },
+          "resource-plan-capacity": {
+            "answer": "yes",
+            "evidence": "The June column marks 216 demand above 192 capacity, with the gap named in the title."
+          },
+          "resource-plan-totals": {
+            "answer": "yes",
+            "evidence": "Total demand gives comparable sums and uses a dash where July is incomplete."
+          },
+          "resource-plan-missing": {
+            "answer": "yes",
+            "evidence": "April training reads 0, while July training displays the unknown dash defined beneath the table."
+          },
+          "resource-plan-limits": {
+            "answer": "yes",
+            "evidence": "The four-month view has three resource categories."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The row labels, month headers and symbol note point to their values and marks."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Staff hours names the unit consistently in heading and table."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light slate dates and footnote are readable on navy."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules and uniform padding separate filled rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "White cell values and bright blue June total contrast on navy."
+          }
+        },
+        "neutral": {
+          "resource-plan-periods": {
+            "answer": "yes",
+            "evidence": "The plan gives one column per month from April to July 2027."
+          },
+          "resource-plan-units": {
+            "answer": "yes",
+            "evidence": "The shared header specifies staff hours for all amounts."
+          },
+          "resource-plan-capacity": {
+            "answer": "yes",
+            "evidence": "June demand 216 is flagged and can be compared to 192 capacity beneath it."
+          },
+          "resource-plan-totals": {
+            "answer": "yes",
+            "evidence": "Monthly totals add the three activities and the missing July total is signaled by a dash."
+          },
+          "resource-plan-missing": {
+            "answer": "yes",
+            "evidence": "0 represents no April training and July's dash is defined as not yet known."
+          },
+          "resource-plan-limits": {
+            "answer": "yes",
+            "evidence": "The exhibit has four periods and three kinds of work."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The row names and dates identify each cell, and the symbols are explained."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Staff hours appears in the title and header."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark date and unit labels contrast with white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "The table separates rows by rules and space without blank rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black entries and bold blue June cell text contrast on white."
+          }
+        },
+        "technical": {
+          "resource-plan-periods": {
+            "answer": "yes",
+            "evidence": "Apr ’27 to Jul ’27 are recognizable calendar months."
+          },
+          "resource-plan-units": {
+            "answer": "yes",
+            "evidence": "Staff hours in the header governs the activities, demand and capacity."
+          },
+          "resource-plan-capacity": {
+            "answer": "yes",
+            "evidence": "June places ↑ 216 directly above 192 capacity and states a 24-hour gap."
+          },
+          "resource-plan-totals": {
+            "answer": "yes",
+            "evidence": "A total demand row sums monthly hours and marks the unknown July sum."
+          },
+          "resource-plan-missing": {
+            "answer": "yes",
+            "evidence": "April training has a 0, while unknown July training uses the explained dash."
+          },
+          "resource-plan-limits": {
+            "answer": "yes",
+            "evidence": "Four periods by three resource categories are visible."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headers anchor the rows and months, and the note defines the over-capacity arrow."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The unit wording staff hours matches between headline and header."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate labels contrast on pale gray."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules and padding space the occupied rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Navy digits and the blue June callout have strong contrast on pale gray."
+          }
+        }
+      }
     }
   ]
 }

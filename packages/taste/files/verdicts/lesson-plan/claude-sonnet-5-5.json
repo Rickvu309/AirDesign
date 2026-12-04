@@ -1,370 +1,14 @@
 {
   "block": "lesson-plan",
-  "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+  "definition": "sha256:11166972aad5d50d7b78505079d889013d8f7be7348b84c44d8b57b6281b824d",
   "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
-    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
-    "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
-    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
-    "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
-    "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
-  },
-  "answers": {
-    "clinical": {
-      "lesson-plan-sequence": {
-        "answer": "yes",
-        "evidence": "Rows run Introduce, Model, Practice in pairs, Submit exit ticket, Recap: intro, main activities, close."
-      },
-      "lesson-plan-duration": {
-        "answer": "yes",
-        "evidence": "Every row has a right-hand Duration (5, 5, 25, 5, 5 min)."
-      },
-      "lesson-plan-activities": {
-        "answer": "yes",
-        "evidence": "Each row is a verb action such as 'Practice a feedback conversation in pairs', not a bare topic."
-      },
-      "lesson-plan-checks": {
-        "answer": "yes",
-        "evidence": "'Submit an exit ticket with feedback for a new case' names what learners do to show understanding."
-      },
-      "lesson-plan-session": {
-        "answer": "n/a",
-        "evidence": "No session length or end time is shown; '45 min total' is only the sum of the rows."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title and slate subtitle on white, both well above 4.5:1."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rows are separated by thin rules and padding, with no empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white; header grey-slate on white is above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Column headings 'Learning activity' and 'Duration' say what each column holds."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Duration', 'min' and 'total' are used consistently with the title's workshop wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Header labels slate on white pass 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Duration values dark on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Two-column table of five learning activities and minute durations (5, 5, 25, 5, 5) with a 45 min total; no bars, durations are plain text."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "Table shows only durations (5, 5, 25, 5, 5 min) and a 45 min total; no clock times or elapsed times appear beside them."
-      }
-    },
-    "consulting": {
-      "lesson-plan-sequence": {
-        "answer": "yes",
-        "evidence": "Introduce, Model, Practice, Submit exit ticket, Recap read in delivery order."
-      },
-      "lesson-plan-duration": {
-        "answer": "yes",
-        "evidence": "Each of five rows shows minutes at the right."
-      },
-      "lesson-plan-activities": {
-        "answer": "yes",
-        "evidence": "Rows are verb activities, e.g. 'Model a feedback conversation'."
-      },
-      "lesson-plan-checks": {
-        "answer": "yes",
-        "evidence": "'Submit an exit ticket with feedback for a new case' is a named learner check."
-      },
-      "lesson-plan-session": {
-        "answer": "n/a",
-        "evidence": "No session length or end time; only a sum '45 min total'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and mid-grey subtitle on white; grey about 5.7:1."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairlines and padding only; no empty spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Black text on white; grey header text about 5.7:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings 'Learning activity' and 'Duration' name the columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain, consistent terms ('min', 'total')."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey header labels on white above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black duration text on white."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "Only activity lengths in minutes and a 45 min total are shown; there are no clock or elapsed-time readings."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Activity names and minute values are plain table text; no horizontal bars."
-      }
-    },
-    "editorial": {
-      "lesson-plan-sequence": {
-        "answer": "yes",
-        "evidence": "Order is intro, model, paired practice, exit ticket, recap."
-      },
-      "lesson-plan-duration": {
-        "answer": "yes",
-        "evidence": "Each row ends with minutes (5, 5, 25, 5, 5)."
-      },
-      "lesson-plan-activities": {
-        "answer": "yes",
-        "evidence": "Verb-led activity rows such as 'Recap the model and name a next step'."
-      },
-      "lesson-plan-checks": {
-        "answer": "yes",
-        "evidence": "Exit ticket row says what learners submit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and brown-grey subtitle on cream; both above 4.5:1."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairline rules only; no empty spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream, headers brown-grey above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings 'Learning activity' and 'Duration'."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Header labels brown-grey on cream above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark durations on cream."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream table of activities with right-aligned durations and a 45 min total; no drawn bars."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "Cream table lists durations only; no clock or elapsed times accompany them."
-      },
-      "lesson-plan-session": {
-        "answer": "yes",
-        "evidence": "The slide states 45 min total and the five activities (5 + 5 + 25 + 5 + 5) add up to exactly 45 minutes, so they fit inside it."
-      }
-    },
-    "midnight": {
-      "lesson-plan-sequence": {
-        "answer": "yes",
-        "evidence": "Introduce, model, practise, exit ticket, recap in order."
-      },
-      "lesson-plan-duration": {
-        "answer": "yes",
-        "evidence": "Minutes shown on every row."
-      },
-      "lesson-plan-activities": {
-        "answer": "yes",
-        "evidence": "Each row names an action, e.g. 'Practice a feedback conversation in pairs'."
-      },
-      "lesson-plan-checks": {
-        "answer": "yes",
-        "evidence": "'Submit an exit ticket with feedback for a new case'."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on near-black navy."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairlines and padding only."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-white text on dark navy, header grey-blue also above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Column headings name the contents."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue headings on dark navy above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White durations on dark navy."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark table of five activities with minute durations; no horizontal bars next to the labels."
-      },
-      "lesson-plan-session": {
-        "answer": "yes",
-        "evidence": "45 min total at the foot matches the sum of the five durations (5, 5, 25, 5, 5), so nothing overruns the session."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "No clock or elapsed times beside activity lengths: the dark table shows only a Duration column of 5 min and 25 min entries ending in a '45 min total' line."
-      }
-    },
-    "neutral": {
-      "lesson-plan-sequence": {
-        "answer": "yes",
-        "evidence": "Intro, model, pair practice, exit ticket, recap."
-      },
-      "lesson-plan-duration": {
-        "answer": "yes",
-        "evidence": "Every row carries a minutes value."
-      },
-      "lesson-plan-activities": {
-        "answer": "yes",
-        "evidence": "Verb-led activities rather than topics."
-      },
-      "lesson-plan-checks": {
-        "answer": "yes",
-        "evidence": "Exit-ticket row names what learners submit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Thin rules only, no spacer rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white; grey headers about 5.7:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Learning activity' and 'Duration' headings."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey headers on white above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark durations on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "White table listing activity names and durations with a bold total; no horizontal bars."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "Neutral table has only a Duration column in minutes; no clock or elapsed times."
-      },
-      "lesson-plan-session": {
-        "answer": "yes",
-        "evidence": "Durations 5, 5, 25, 5 and 5 sum to the stated 45 min total, so the activities fit within it."
-      }
-    },
-    "technical": {
-      "lesson-plan-sequence": {
-        "answer": "yes",
-        "evidence": "Introduce, model, practice, exit ticket, recap in delivery order."
-      },
-      "lesson-plan-duration": {
-        "answer": "yes",
-        "evidence": "Each activity has its minutes at right."
-      },
-      "lesson-plan-activities": {
-        "answer": "yes",
-        "evidence": "Rows start with verbs, e.g. 'Introduce the feedback model'."
-      },
-      "lesson-plan-checks": {
-        "answer": "yes",
-        "evidence": "'Submit an exit ticket with feedback for a new case' is the check."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and slate subtitle on near-white."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Rules and padding only, no empty rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on near-white; slate headers above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings name each column."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate headers on near-white above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark durations on near-white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Pale table of five activities with right-aligned minutes and a 45 min total; no bars."
-      },
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "Technical table shows only minute durations and a 45 min total; no clock or elapsed readings."
-      },
-      "lesson-plan-session": {
-        "answer": "yes",
-        "evidence": "The 45 min total equals the sum of the five listed durations (5 + 5 + 25 + 5 + 5)."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
@@ -1045,50 +689,919 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+      "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
+      "images": {
+        "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+        "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+        "editorial": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+        "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+        "neutral": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+        "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:9001dc9472bfda03c1433bce2197deec0cfb86301d4e38edce03304570af87f9",
+          "freshHash": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 21
+        },
+        "consulting": {
+          "judgedHash": "sha256:284dfc08543aa70b81861287a670074eccaf9d36b7aa22cfaf71340647a74f66",
+          "freshHash": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 16
+        },
+        "editorial": {
+          "judgedHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+          "freshHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+          "freshHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+          "freshHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
+          "freshHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "Rows run Introduce, Model, Practice in pairs, Submit exit ticket, Recap: intro, main activities, close."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "Every row has a right-hand Duration (5, 5, 25, 5, 5 min)."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "Each row is a verb action such as 'Practice a feedback conversation in pairs', not a bare topic."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "'Submit an exit ticket with feedback for a new case' names what learners do to show understanding."
+          },
+          "lesson-plan-session": {
+            "answer": "n/a",
+            "evidence": "No session length or end time is shown; '45 min total' is only the sum of the rows."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and slate subtitle on white, both well above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rows are separated by thin rules and padding, with no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white; header grey-slate on white is above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headings 'Learning activity' and 'Duration' say what each column holds."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Duration', 'min' and 'total' are used consistently with the title's workshop wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Header labels slate on white pass 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Duration values dark on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Two-column table of five learning activities and minute durations (5, 5, 25, 5, 5) with a 45 min total; no bars, durations are plain text."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "Table shows only durations (5, 5, 25, 5, 5 min) and a 45 min total; no clock times or elapsed times appear beside them."
+          }
+        },
+        "consulting": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "Introduce, Model, Practice, Submit exit ticket, Recap read in delivery order."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "Each of five rows shows minutes at the right."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "Rows are verb activities, e.g. 'Model a feedback conversation'."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "'Submit an exit ticket with feedback for a new case' is a named learner check."
+          },
+          "lesson-plan-session": {
+            "answer": "n/a",
+            "evidence": "No session length or end time; only a sum '45 min total'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and mid-grey subtitle on white; grey about 5.7:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairlines and padding only; no empty spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black text on white; grey header text about 5.7:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings 'Learning activity' and 'Duration' name the columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain, consistent terms ('min', 'total')."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey header labels on white above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black duration text on white."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "Only activity lengths in minutes and a 45 min total are shown; there are no clock or elapsed-time readings."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Activity names and minute values are plain table text; no horizontal bars."
+          }
+        },
+        "editorial": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "Order is intro, model, paired practice, exit ticket, recap."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "Each row ends with minutes (5, 5, 25, 5, 5)."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "Verb-led activity rows such as 'Recap the model and name a next step'."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "Exit ticket row says what learners submit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and brown-grey subtitle on cream; both above 4.5:1."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairline rules only; no empty spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream, headers brown-grey above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings 'Learning activity' and 'Duration'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Header labels brown-grey on cream above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark durations on cream."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream table of activities with right-aligned durations and a 45 min total; no drawn bars."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "Cream table lists durations only; no clock or elapsed times accompany them."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "The slide states 45 min total and the five activities (5 + 5 + 25 + 5 + 5) add up to exactly 45 minutes, so they fit inside it."
+          }
+        },
+        "midnight": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "Introduce, model, practise, exit ticket, recap in order."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "Minutes shown on every row."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "Each row names an action, e.g. 'Practice a feedback conversation in pairs'."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "'Submit an exit ticket with feedback for a new case'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey-blue subtitle on near-black navy."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairlines and padding only."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white text on dark navy, header grey-blue also above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headings name the contents."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue headings on dark navy above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White durations on dark navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark table of five activities with minute durations; no horizontal bars next to the labels."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "45 min total at the foot matches the sum of the five durations (5, 5, 25, 5, 5), so nothing overruns the session."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock or elapsed times beside activity lengths: the dark table shows only a Duration column of 5 min and 25 min entries ending in a '45 min total' line."
+          }
+        },
+        "neutral": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "Intro, model, pair practice, exit ticket, recap."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "Every row carries a minutes value."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "Verb-led activities rather than topics."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "Exit-ticket row names what learners submit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Thin rules only, no spacer rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white; grey headers about 5.7:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Learning activity' and 'Duration' headings."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey headers on white above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark durations on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "White table listing activity names and durations with a bold total; no horizontal bars."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "Neutral table has only a Duration column in minutes; no clock or elapsed times."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "Durations 5, 5, 25, 5 and 5 sum to the stated 45 min total, so the activities fit within it."
+          }
+        },
+        "technical": {
+          "lesson-plan-sequence": {
+            "answer": "yes",
+            "evidence": "Introduce, model, practice, exit ticket, recap in delivery order."
+          },
+          "lesson-plan-duration": {
+            "answer": "yes",
+            "evidence": "Each activity has its minutes at right."
+          },
+          "lesson-plan-activities": {
+            "answer": "yes",
+            "evidence": "Rows start with verbs, e.g. 'Introduce the feedback model'."
+          },
+          "lesson-plan-checks": {
+            "answer": "yes",
+            "evidence": "'Submit an exit ticket with feedback for a new case' is the check."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and slate subtitle on near-white."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Rules and padding only, no empty rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on near-white; slate headers above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings name each column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate headers on near-white above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark durations on near-white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Pale table of five activities with right-aligned minutes and a 45 min total; no bars."
+          },
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "Technical table shows only minute durations and a 45 min total; no clock or elapsed readings."
+          },
+          "lesson-plan-session": {
+            "answer": "yes",
+            "evidence": "The 45 min total equals the sum of the five listed durations (5 + 5 + 25 + 5 + 5)."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "lesson-plan-sequence",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "lesson-plan-duration",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "lesson-plan-activities",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "lesson-plan-checks",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "lesson-plan-session",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-spacers",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "lesson-plan-sequence",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "lesson-plan-duration",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "lesson-plan-activities",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "lesson-plan-checks",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "lesson-plan-session",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-spacers",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "lesson-plan-sequence",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "lesson-plan-duration",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "lesson-plan-activities",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "lesson-plan-checks",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-spacers",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "lesson-plan-session",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "lesson-plan-sequence",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "lesson-plan-duration",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "lesson-plan-activities",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "lesson-plan-checks",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-spacers",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "lesson-plan-session",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "lesson-plan-sequence",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "lesson-plan-duration",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "lesson-plan-activities",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "lesson-plan-checks",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-spacers",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "lesson-plan-session",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "lesson-plan-sequence",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "lesson-plan-duration",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "lesson-plan-activities",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "lesson-plan-checks",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-spacers",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "lesson-plan-session",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9001dc9472bfda03c1433bce2197deec0cfb86301d4e38edce03304570af87f9",
-      "freshHash": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 21
-    },
-    "consulting": {
-      "judgedHash": "sha256:284dfc08543aa70b81861287a670074eccaf9d36b7aa22cfaf71340647a74f66",
-      "freshHash": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 16
-    },
-    "editorial": {
-      "judgedHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
-      "freshHash": "sha256:6ec163ca7ea3d2074d911436e5b582566ab7ca0831ab0e94c37b1ccbc602fd43",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
-      "freshHash": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
-      "freshHash": "sha256:6321618827ff8ebf4d6e43bfd155136f107fc56d644f6600c959433ad9f5f2fd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
-      "freshHash": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

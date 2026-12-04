@@ -1,35 +1,64 @@
 {
   "block": "table",
-  "definition": "sha256:140405ad4a11bb88e1d53d793bd9ef84096025d8099412026b153c10b66e7134",
+  "definition": "sha256:1730d536ea2af4a1da34de52a1985d05624ec98e1ca271ad1e55303b336e6a1f",
   "checklist": "sha256:c3252d97bbde5ba4ed59b9aedee319528d6f5661b90dc4e2dd1766e5d626a8d0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:27be5598b14f1aa6365a6533c614e90341bc72993857125dca253962906fd058",
-    "editorial": "sha256:5eeb2252145a75b18724ee20b35e2469d123d56be114e9378655df6a5fe05e58",
-    "technical": "sha256:dc51a2cf0a384359f061b61d935a5cdcbd8f07d76fa438255c5a8dc85de380d1"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the white slide renders a four-column financial table (Segment, FY26 revenue, $M, Share, %, Growth, %) with bold left-aligned segment names from Enterprise (18.6) through Online (2.6) and a Total row (49.9), containing no bars."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the warm-cream exhibit is a tabular breakdown ruled cleanly above and below six segment rows (Enterprise, Mid-market, SMB, Partners at -6% growth, Public sector, Online) with right-aligned figures and a simulated-data source line."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the cool pale-tinted table displays dark-slate numeric columns across six segments plus a bold Total row (49.9, 100, 13) separated by thin horizontal gridlines and no graphical bars."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:140405ad4a11bb88e1d53d793bd9ef84096025d8099412026b153c10b66e7134",
+      "checklist": "sha256:c3252d97bbde5ba4ed59b9aedee319528d6f5661b90dc4e2dd1766e5d626a8d0",
+      "images": {
+        "clinical": "sha256:27be5598b14f1aa6365a6533c614e90341bc72993857125dca253962906fd058",
+        "editorial": "sha256:5eeb2252145a75b18724ee20b35e2469d123d56be114e9378655df6a5fe05e58",
+        "technical": "sha256:dc51a2cf0a384359f061b61d935a5cdcbd8f07d76fa438255c5a8dc85de380d1"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the white slide renders a four-column financial table (Segment, FY26 revenue, $M, Share, %, Growth, %) with bold left-aligned segment names from Enterprise (18.6) through Online (2.6) and a Total row (49.9), containing no bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the warm-cream exhibit is a tabular breakdown ruled cleanly above and below six segment rows (Enterprise, Mid-market, SMB, Partners at -6% growth, Public sector, Online) with right-aligned figures and a simulated-data source line."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the cool pale-tinted table displays dark-slate numeric columns across six segments plus a bold Total row (49.9, 100, 13) separated by thin horizontal gridlines and no graphical bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

@@ -159,7 +159,7 @@ export const resourcePlan = defineBlock({
         box: {
           x: 0,
           y: 0,
-          w: "{layout.region.body.w}",
+          w: "{sizing.resourcePlan.w}",
           h: "{sizing.resourcePlan.minimum.h}",
           rotation: 0,
           flipH: false,
@@ -200,12 +200,22 @@ export const resourcePlan = defineBlock({
           : []),
         ...(notes.length > 0
           ? [
-              kit.part("label", {
-                name: "Table notes",
-                text: notes.join(" "),
-                size: "caption",
-                emphasis: "muted",
-              }),
+              {
+                type: "frame",
+                name: "Notes",
+                props: {
+                  sizing: { w: "fill", h: "hug" },
+                  layout: { mode: "column", gap: 0, padding: { ...none, t: "{space.200}" }, align: "top-left" },
+                },
+                children: [
+                  kit.part("label", {
+                    name: "Table notes",
+                    text: notes.join(" "),
+                    size: "caption",
+                    emphasis: "muted",
+                  }),
+                ],
+              } satisfies Child,
             ]
           : []),
       ],

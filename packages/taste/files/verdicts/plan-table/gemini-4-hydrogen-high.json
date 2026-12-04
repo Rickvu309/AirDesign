@@ -1,80 +1,163 @@
 {
   "block": "plan-table",
-  "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+  "definition": "sha256:03ab4d645dc20a6780677a23026ffe2712953e79fb805742494a22df0991cd28",
   "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
-    "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
-    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
-    "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
-    "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
-    "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
-  },
-  "answers": {
-    "clinical": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On white, the slate column headers Action, Owner, and Due, 2027 match the action sentences, person names, and 2027 dates in the four rows using consistent plain terms."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
       },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "The white table shows only Action, Owner, and Due, 2027 columns across four rows, with no status column."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On white, the slate column headers Action, Owner, and Due, 2027 match the action sentences, person names, and 2027 dates in the four rows using consistent plain terms."
+          },
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "The white table shows only Action, Owner, and Due, 2027 columns across four rows, with no status column."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Four bold action titles align left inside a ruled text table on white, with no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On white, the grey headings Action, Owner, and Due, 2027 align cleanly with the plain-language tasks, owners, and January–February dates."
+          },
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "The consulting table displays Action, Owner, and Due, 2027 columns on white, with no status column."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Row labels in the consulting table sit in a plain text column above thin grey dividers, with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On warm cream, warm-grey headers Action, Owner, and Due, 2027 use the same plain terms reflected in the task descriptions, names, and dates."
+          }
+        },
+        "midnight": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On dark navy, light-slate column labels Action, Owner, and Due, 2027 match the white task, owner, and date entries below them."
+          },
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "On dark navy, the four-row table contains only Action, Owner, and Due, 2027 columns, with no status column."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Left-aligned action text on dark navy sits inside a ruled three-column table, with no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On white, neutral grey headers Action, Owner, and Due, 2027 directly describe the action text, owners, and dates in every row."
+          }
+        },
+        "technical": {
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "On cool off-white, dark-slate labels Action, Owner, and Due, 2027 consistently match the four action rows, owners, and dates."
+          }
+        }
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Four bold action titles align left inside a ruled text table on white, with no horizontal bars."
-      }
-    },
-    "consulting": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On white, the grey headings Action, Owner, and Due, 2027 align cleanly with the plain-language tasks, owners, and January–February dates."
-      },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "The consulting table displays Action, Owner, and Due, 2027 columns on white, with no status column."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Row labels in the consulting table sit in a plain text column above thin grey dividers, with no horizontal bars."
-      }
-    },
-    "editorial": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On warm cream, warm-grey headers Action, Owner, and Due, 2027 use the same plain terms reflected in the task descriptions, names, and dates."
-      }
-    },
-    "midnight": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On dark navy, light-slate column labels Action, Owner, and Due, 2027 match the white task, owner, and date entries below them."
-      },
-      "plan-status-defined": {
-        "answer": "n/a",
-        "evidence": "On dark navy, the four-row table contains only Action, Owner, and Due, 2027 columns, with no status column."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Left-aligned action text on dark navy sits inside a ruled three-column table, with no horizontal bars."
-      }
-    },
-    "neutral": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On white, neutral grey headers Action, Owner, and Due, 2027 directly describe the action text, owners, and dates in every row."
-      }
-    },
-    "technical": {
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "On cool off-white, dark-slate labels Action, Owner, and Due, 2027 consistently match the four action rows, owners, and dates."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "plan-status-defined",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "plan-status-defined",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "plan-status-defined",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

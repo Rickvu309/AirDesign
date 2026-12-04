@@ -1,3 +1,4 @@
 {
-  "part.header-row.weight": "{stroke.thin}"
+  "part.header-row.weight": "{stroke.thin}",
+  "part.header-row.emphasisWeight": "{stroke.heavy}"
 }

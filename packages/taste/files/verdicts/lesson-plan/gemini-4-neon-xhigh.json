@@ -1,42 +1,77 @@
 {
   "block": "lesson-plan",
-  "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+  "definition": "sha256:11166972aad5d50d7b78505079d889013d8f7be7348b84c44d8b57b6281b824d",
   "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
-    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
-    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
-    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d"
-  },
-  "answers": {
-    "clinical": {
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "No clock or elapsed times appear beside activity lengths: under 'Feedback workshop · Toronto · 2026', the two-column table ('Learning activity' and 'Duration') lists only individual activity lengths (5 min, 5 min, 25 min, 5 min, 5 min) summing to bold '45 min total'."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the white slide displays a ruled two-column text timetable ('Learning activity' and 'Duration') with five workshop rows from 'Introduce the feedback model' to 'Recap the model and name a next step' and no graphical bars."
-      }
-    },
-    "midnight": {
-      "lesson-plan-time-scales": {
-        "answer": "n/a",
-        "evidence": "No clock or elapsed timestamps accompany the activity lengths: on the dark navy canvas, the five-row white-text schedule carries only a single right-aligned 'Duration' column (four 5 min segments and one 25 min paired-practice block totaling '45 min total')."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: a two-column workshop schedule table lists five Learning activity rows beside right-aligned minute durations summing to 45 min total."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+      "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
+      "images": {
+        "technical": "sha256:e353d81bcc14297e65009dc9a90116b6985aa12c6dc36b2210ea8f02279e2864",
+        "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+        "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+        "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock or elapsed times appear beside activity lengths: under 'Feedback workshop · Toronto · 2026', the two-column table ('Learning activity' and 'Duration') lists only individual activity lengths (5 min, 5 min, 25 min, 5 min, 5 min) summing to bold '45 min total'."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the white slide displays a ruled two-column text timetable ('Learning activity' and 'Duration') with five workshop rows from 'Introduce the feedback model' to 'Recap the model and name a next step' and no graphical bars."
+          }
+        },
+        "midnight": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock or elapsed timestamps accompany the activity lengths: on the dark navy canvas, the five-row white-text schedule carries only a single right-aligned 'Duration' column (four 5 min segments and one 25 min paired-practice block totaling '45 min total')."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: a two-column workshop schedule table lists five Learning activity rows beside right-aligned minute durations summing to 45 min total."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "lesson-plan-time-scales",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

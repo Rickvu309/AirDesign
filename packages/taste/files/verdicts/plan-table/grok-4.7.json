@@ -1,0 +1,107 @@
+{
+  "block": "plan-table",
+  "definition": "sha256:03ab4d645dc20a6780677a23026ffe2712953e79fb805742494a22df0991cd28",
+  "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:28c181cbfb6ca4978ed522ad1dae0441fe9d3e1fade1ae7dffa22cd1c2c0c673",
+    "consulting": "sha256:163e1606827b622e4f7086f9a3724ec1c874a86afc553feb171811f538f503f1",
+    "editorial": "sha256:7201bc35c6e477f6854545469987079db3afaac430d1e6e51878446bbdedd7c9",
+    "midnight": "sha256:c7561d929adfc5ca77fc84251883fd556afa2e2cb46675ababb30984d7366e69",
+    "neutral": "sha256:5c4ebdedef7286dbcbec3f820be998e97eff44728638ec2295b619ed0bf3a1f9",
+    "technical": "sha256:28e534b275ca40849e162356391105256cd5eb92b4963ebd83e18d150512ea87"
+  },
+  "answers": {
+    "clinical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The column label Action is the plain name for the bold line Sign the two Benelux staffing agencies, Owner for Jonas, and Due, 2027 for 15 Jan."
+      }
+    },
+    "consulting": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Size demand by city and income band sits under the Action label, Ana under Owner, and 29 Jan under Due, 2027, the same everyday words for that task, person, and date."
+      }
+    },
+    "editorial": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Price the first ten store leases is the Action cell, Lea is the Owner cell, and 12 Feb is the Due, 2027 cell, each header using the plain term for that row."
+      }
+    },
+    "midnight": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The last row pairs the Action label with Bring the launch plan to the board, the Owner label with Ana, and the Due, 2027 label with 26 Feb."
+      }
+    },
+    "neutral": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Action heads four plain task sentences, Owner heads Jonas, Ana, Lea, and Ana, and Due, 2027 heads 15 Jan, 29 Jan, 12 Feb, and 26 Feb."
+      }
+    },
+    "technical": {
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Due, 2027 is the plain heading on 15 Jan, 29 Jan, 12 Feb, and 26 Feb, and Owner is the plain heading on Jonas, Ana, Lea, and Ana beside those dates."
+      }
+    }
+  },
+  "imageDiffs": {
+    "clinical": {
+      "judgedHash": "sha256:6dbedd29100a55a059474de2025471bf375d469bb652f7ef0669dc17296beb54",
+      "freshHash": "sha256:28c181cbfb6ca4978ed522ad1dae0441fe9d3e1fade1ae7dffa22cd1c2c0c673",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "consulting": {
+      "judgedHash": "sha256:4c34d8f9e3bf6490ac7cd68ecfa209372e621afc8010f2af6fffa9bec05993e7",
+      "freshHash": "sha256:163e1606827b622e4f7086f9a3724ec1c874a86afc553feb171811f538f503f1",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 16
+    },
+    "editorial": {
+      "judgedHash": "sha256:e130b50e53a8727ac39e581c993a7dad73cf2e09bee952f0462d8076af5d53e2",
+      "freshHash": "sha256:7201bc35c6e477f6854545469987079db3afaac430d1e6e51878446bbdedd7c9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 21
+    },
+    "midnight": {
+      "judgedHash": "sha256:dc8c1ee15588cfb6d8bb1a980364ea01ebc68f756ae81e25875aef6a716bb3b6",
+      "freshHash": "sha256:c7561d929adfc5ca77fc84251883fd556afa2e2cb46675ababb30984d7366e69",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 18
+    },
+    "neutral": {
+      "judgedHash": "sha256:4c069b4003851fbfc57d715db7bdc62445c4a7c59ad86c04bbb6be6037797886",
+      "freshHash": "sha256:5c4ebdedef7286dbcbec3f820be998e97eff44728638ec2295b619ed0bf3a1f9",
+      "channelDelta": 8,
+      "percentOverDelta": 0.000048225308641975306,
+      "maxChannelDelta": 19
+    },
+    "technical": {
+      "judgedHash": "sha256:da082fdb593d08e637323e6e4c9b6cc043a4f8372fca6ba188ccd80363b729b0",
+      "freshHash": "sha256:28e534b275ca40849e162356391105256cd5eb92b4963ebd83e18d150512ea87",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  },
+  "decisions": {
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+      "reason": "third judge on a split"
+    }
+  }
+}

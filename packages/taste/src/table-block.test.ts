@@ -50,7 +50,7 @@ describe("the table blocks", () => {
       "Header",
       "Enterprise",
       "Mid-market",
-      "SMB",
+      "Small business",
       "Partners",
       "Public sector",
       "Online",

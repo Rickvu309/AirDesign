@@ -1,0 +1,368 @@
+{
+  "block": "owners-table",
+  "definition": "sha256:ee9fce64b562c8c4ca19be26e4cd8d49d64af1fde11ab65c3eef4f3ec7508d6b",
+  "checklist": "sha256:c8a89319fa99493d37e673e3659436be298516ea66a315b1b56376208de776b3",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:43862bc0b9182d58c60d36b78783d101f251eefc4fd27f605c98bb9ff38e2b1a",
+    "consulting": "sha256:20d5ead367003ecd90916e40438d1e64ebd868f81f49605bd616a864a405c7bf",
+    "editorial": "sha256:fed86d5f6f6519e15ae399eb9c1b2718358efadfa77299406f675363dc9124bb",
+    "midnight": "sha256:4df026f00b12d1d70d560675e5622f3a58fe64c1ca442c6f124c0261c2ac95db",
+    "neutral": "sha256:df1c4c45cfbbeb759a6c4a92e4a70181f432215cb03fff21c9b2db73273565c7",
+    "technical": "sha256:f79463b99b099907826cf238e4ae3bda2910572e404e18aa46073a77b1adb4a7"
+  },
+  "answers": {
+    "clinical": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "Each row has one blue A-bearing entry, under Finance for budget, Operations for store choice, hiring and reporting, and Technology for app setup."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "The five rows carry R in Operations, Operations as R/A, People, Technology as R/A, and Finance, respectively."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "Above Task and the team headings, the key explicitly expands R as Responsible, A as Accountable, C as Consulted and I as Informed."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "The filled assignments use the four key letters, with a slash pairing R and A where needed. The People cell for store choice is empty."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "The Task entries use command form from Set the pilot budget through Report weekly results, with Choose, Hire and Set up also leading rows."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "Operations, Finance, People and Technology are four distinct functional headings across the top."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "There are five ruled task lines and four team columns under the legend, fitting on a single white slide."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "Set the pilot budget divides the roles into Operations R, Finance A, and C for both People and Technology."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light row rules and open space between the centered role letters separate entries. The isolated empty People and Technology cells sit in occupied rows and columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The blue R/A for the delivery app and the dark C and I on its row all contrast clearly with the white behind them."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The People heading is centered over its own line of assignments, with R clearly paired to hiring and training on that row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label A over the budget row is the same letter that the nearby key expands to Accountable, and the other three letters are likewise expanded in plain words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. Set the pilot budget and the other tasks sit beside centered role assignments."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray Finance and People headings and the darker legend letters are distinct above the matrix on white."
+      }
+    },
+    "consulting": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "The bright blue highlights mark one A per task, including the combined R/A in Operations for choosing stores and in Technology for setting up the app."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "Every action has an R somewhere on its line, with People doing the hiring, Finance reporting, and Operations and Technology covering the remaining assignments."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "The legend before the header rule spells out Responsible, Accountable, Consulted and Informed against bold R, A, C and I."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "R, A, C and I make up all occupied cells, including the paired R/A. Technology stays blank on the hiring task."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "The five rows lead with the imperative Set, Choose, Hire, Set up and Report, with the action's object immediately after."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "The column heading People denotes a team, as do Operations, Finance and Technology alongside it."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Between the budget at the top and weekly results at the bottom are five activities total with four role headings."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "Choosing stores gives Operations the R/A role, Finance C and Technology I, showing how those teams participate together."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The roomy rows remain populated from Set the pilot budget to Report weekly results, and light horizontal separators provide the spacing with no extra grid bands."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The bright blue Operations A and the nearly black People R are both clearly legible on white in the hiring row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Technology heading centers above that team's assignments, including the blue R/A aligned to the delivery app task."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The C in the Finance cell for choosing stores refers directly to Consulted in the key, which also defines the plain terms for the other matrix codes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars carry category labels. The task names are in a left column underneath the responsibility legend."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate Technology heading and the dark Informed legend text read clearly against the white canvas."
+      }
+    },
+    "editorial": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "The rust-colored A or R/A appears exactly once on each of the five task lines, with the budget A in Finance and the next one in Operations."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "The middle of the matrix shows People as R for hiring and Technology as R/A for setup, with the other tasks each carrying one R-bearing entry as well."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "The line above the cream matrix gives the word after each bold letter, from R Responsible at left to I Informed at right."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "The colored R/A uses two letters from the key, and the unassigned People cell on delivery setup is blank with no placeholder."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "The left column uses verb-first wording throughout, including the coordinated Hire and train store crews and the final Report weekly results."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "Four centered headers name Operations, Finance, People and Technology as functions directly over their assignments."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "The warm-toned matrix contains five named tasks in one column and only four responsibility columns."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "The hiring line separates the doer People from accountable Operations and informed Finance using R, A and I on the same task."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The hiring and app setup rows have content on both sides of their shared horizontal separator, with gutters between each occupied team column."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The rust Finance A and near-black Operations R are readable on the warm cream background of the budget row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Finance is centered directly over the A for the budget, and the left task description identifies what that assignment belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The weekly-results row uses I under People, and the printed key above gives that same code the plain-language meaning Informed."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels are positioned next to horizontal bars. Hire and train store crews heads a row in a cream matrix of letter assignments."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray Operations heading and near-black Responsible key entry both read clearly on cream."
+      }
+    },
+    "midnight": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "The light-blue assignments isolate one accountable group for each task, ending with Operations A on weekly reporting and showing Technology R/A above it for setup."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "Operations carries R for the budget and R/A for choosing stores, People has R for crews, Technology R/A for the app, and Finance R for weekly results."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "The light legend stands above the navy grid and writes Responsible, Accountable, Consulted and Informed after their respective bold initials."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Each filled dark-grid cell uses R, A, C or I from the legend, including combined R/A. The Technology column has an empty hiring cell."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "The rows all begin with instructions in the same grammatical form, from Set the pilot budget to Report weekly results."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "The blue-gray headers name four teams. Finance and People sit between Operations and Technology."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "There are five task baselines beneath the bright header line, with four team columns to their right."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "On the delivery app row, Technology is both responsible and accountable, with Operations consulted and Finance informed."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Fine navy-gray rules separate the cost, stores, hiring, app and reporting lines. Blank cells within those lines still sit under occupied team headings."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The light blue R/A for Operations on choosing stores and the white C in Finance are both clear against navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Operations label centers over its vertical series of responsibility codes, from R for setting the budget to A for reporting."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Technology C at the end of the reporting row is named Consulted by the C entry in the light legend."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels next to horizontal bars. The dark block pairs each task line with up to four team assignment cells."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The muted blue-gray People and Technology names are lighter than their navy background and can be read above the bright rule."
+      }
+    },
+    "neutral": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "The five A assignments occupy one cell each, with the mixed R/A entries on only the store selection and delivery app lines."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "From top to bottom the matrix gives R to Operations, Operations, People, Technology and Finance, with the second and fourth combined with A."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "The four-letter key spans the space directly above the headings, explicitly pairing A with Accountable and defining the other three used letters."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "The two R/A assignments combine the key letters and the other filled assignments are single codes. People is empty for store selection and app setup."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "Choosing stores, hiring and training, and setting up the app appear as the imperative phrases Choose, Hire and train, and Set up, in step with the first and last rows."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "The top row apportions columns to Operations, Finance, People and Technology, four named organizational functions."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "One block fits four named roles across and five tasks down, between the budget and reporting entries."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "Report weekly results spreads responsibility across Operations A, Finance R, People I and Technology C."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The four team columns are evenly spread and the thin dividers separate active task rows despite an occasional deliberately empty assignment."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The blue Operations A and the black Finance R on weekly results both stand out on the white row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Task heading aligns over the task names, while Technology centers over the final group of letters including its app setup R/A."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key gives Responsible and Accountable for R and A, the two assignments shown together for Operations on Choose the pilot stores."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars have category labels. The white slide uses a Task stub and columns of letter assignments."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray Task and Operations labels have enough darkness on white to stand out above the table rule."
+      }
+    },
+    "technical": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "The wrapped hiring row has its only blue A under Operations, and every other line likewise has a single A or R/A cell."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "The wrapped task about crews has an R under People. Budget and store choice carry R in Operations, app setup in Technology and reporting in Finance."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "The legend begins on the same left edge as Task and expands all four letters used by the matrix, including I as Informed at the far end."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "The assignments use only the legend's R, A, C and I, sometimes joined as R/A, and the Technology cell opposite the two-line crew task is empty."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "Even the task that breaks after Hire and train begins with an action verb, matching Set, Choose, Set up and Report on the neighboring lines."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "The blue-gray column titles Operations, Finance, People and Technology designate organizational roles over the four assignment columns."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Four team headings serve five tasks. The two-line crew entry shares one row and does not create a sixth task."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "At the center of the wrapped crew row, Operations A, Finance I and People R express three different parts in completing the same task."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The taller crew row accommodates its second line and centers the assignments vertically there. It sits between real task dividers without a blank row."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The dark blue Operations A, navy Finance I and navy People R remain distinct on the pale blue hiring row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The hiring description spans two lines within one ruled row, keeping its A, I and R aligned under their named teams."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The legend's Responsible label defines the R used in the People cell next to Hire and train store crews."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. One wrapped task name and four shorter lines sit next to centered responsibility codes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray Technology header and navy Consulted key entry have clearly visible strokes on the pale cool background."
+      }
+    }
+  }
+}
