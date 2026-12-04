@@ -1,25 +1,40 @@
 import { Target } from "lucide-react"
 import { useId } from "react"
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { Button } from "@/components/ui/button"
 import { selectionColorsCopy } from "@/copy/selection-colors-copy"
 import type { Palette } from "@/design/color-choices"
 import { ColorPicker } from "@/design/color-picker"
 import { ColorField, fieldLook } from "@/design/controls/color"
+import { colorRows, idsWithColor, replaceColorWrites } from "./design-selection-colors"
+import { namedColorRows } from "./design-selection-names"
 import { DesignSection } from "./design-sections"
+import type { Selection } from "./selection"
+import type { EditorClient } from "./use-deck"
 
-export function SelectionColorRows({
-  rows,
+export function SelectionColors({
+  client,
+  view,
+  slide,
+  ids,
   palette,
-  onPick,
-  onSelect,
+  onSelection,
 }: {
-  rows: readonly { readonly hex: string; readonly color: doom.Color; readonly name: string }[]
-  palette: Palette
-  onPick: (hex: string, color: doom.Color) => void
-  onSelect: (hex: string) => void
+  readonly client: EditorClient
+  readonly view: doom.Doom
+  readonly slide: doom.NodeId
+  readonly ids: readonly doom.NodeId[]
+  readonly palette: Palette
+  readonly onSelection: (selection: Selection) => void
 }) {
   const id = useId()
+  const theme = doom.deckOf(view).theme
+  const scope = { slide, ids }
+  const rows = namedColorRows(colorRows(view, theme, scope), palette.templateColors)
+  const onSelect = (hex: string) => {
+    const found = idsWithColor(view, theme, { slide, ids: [] }, hex)
+    if (found.length > 0) onSelection({ ids: found, inside: null })
+  }
   if (rows.length === 0) return null
   return (
     <DesignSection title={selectionColorsCopy.section}>
@@ -30,7 +45,7 @@ export function SelectionColorRows({
               title={selectionColorsCopy.section}
               value={color}
               palette={palette}
-              onPick={(picked) => onPick(hex, picked)}
+              onPick={(picked) => client.push(replaceColorWrites(view, theme, scope, hex, picked))}
               trigger={<Button type="button" variant="ghost" aria-labelledby={`${id}-${hex}`} className={fieldLook} />}
             >
               <ColorField id={`${id}-${hex}`} css={`#${hex}`} name={name} disclosure={false} />

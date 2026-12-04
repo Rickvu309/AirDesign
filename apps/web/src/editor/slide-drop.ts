@@ -1,12 +1,10 @@
 import { slideListCopy } from "@/copy/slide-list-copy"
+import { dragOrder, keptOf } from "@/editor/slide-list-drag"
 
 export function droppedAt(count: number, held: readonly number[], at: number): number | null {
-  const order = Array.from({ length: count }, (_, index) => index)
-  const kept = order.filter((index) => !held.includes(index))
-  const anchor = kept.filter((index) => index < at).at(-1)
-  const place = anchor === undefined ? 0 : kept.indexOf(anchor) + 1
-  const next = [...kept.slice(0, place), ...order.filter((index) => held.includes(index)), ...kept.slice(place)]
-  return next.every((index, position) => index === position) ? null : place
+  const drag = { count, held: held.toSorted((a, b) => a - b) }
+  const place = keptOf(drag).filter((index) => index < at).length
+  return dragOrder(drag, place).every((index, position) => index === position) ? null : place
 }
 
 export function slideMoveMessage(held: readonly number[], at: number): string {

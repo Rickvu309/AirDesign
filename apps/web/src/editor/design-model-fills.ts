@@ -5,7 +5,7 @@ import type { PanelControl, PanelSection } from "@/design/panel"
 import type { PanelKind } from "@/design/panel-order"
 import { arrange } from "@/design/panel-arrangement"
 import { doomControl } from "./design-controls"
-import { shownFill } from "./design-paint-values"
+import { shownFill } from "./design-values"
 import type { ModelInput } from "./design-model"
 import { type Color, lineIcon, propOf } from "@airdesign/doom"
 

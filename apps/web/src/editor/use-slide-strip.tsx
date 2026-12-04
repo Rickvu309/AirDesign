@@ -20,6 +20,8 @@ import { skipSaid, skipWrites } from "./slide-skip"
 import type { EditorClient } from "./use-deck"
 import { useLayoutPictures } from "./use-layout-pictures"
 
+export type EditorStrip = Required<Omit<SlideStrip, "onSelection">>
+
 const layouts = doom.slideStarts.map((part) => ({ part, name: editorCopy.slideStarts[part] }))
 const isStart = (part: string): part is doom.SlideStart => (doom.slideStarts as readonly string[]).includes(part)
 
@@ -32,7 +34,7 @@ export function useSlideStrip(props: {
   readonly onCurrent: (slide: doom.NodeId) => void
   readonly measure: doom.Measure | null
   readonly assetUrl: (asset: string) => string | undefined
-}): SlideStrip {
+}): EditorStrip {
   const { view, typing, client, slides, current, onCurrent, assetUrl } = props
   const layoutPictures = useLayoutPictures(view, current)
   const say = useRef<(text: string) => void>(() => undefined)
@@ -154,11 +156,11 @@ export function useSlideStrip(props: {
   }
 }
 
-export function addAfterKey(event: KeyboardEvent, strip: SlideStrip): void {
+export function addAfterKey(event: KeyboardEvent, strip: EditorStrip): void {
   if (gestureFor(event.nativeEvent, "slides") !== "slide-add") return
   const entry = (event.target as HTMLElement).closest("[data-slide-entry]")?.getAttribute("data-slide-entry")
   if (entry === null || entry === undefined) return
   event.preventDefault()
   event.stopPropagation()
-  strip.onAdd?.(undefined, Number(entry) - 1)
+  strip.onAdd(undefined, Number(entry) - 1)
 }
