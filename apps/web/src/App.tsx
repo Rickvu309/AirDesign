@@ -9,6 +9,8 @@ import { AgentsPage } from "./settings/agents-page"
 import { settingsPaths } from "./account/settings-paths"
 import { UsagePage } from "./settings/usage-page"
 import { CommunityPage } from "./templates/community-page"
+import { CreatorProfilePage } from "./templates/creator-profile-page"
+import { TemplatePreviewPage } from "./templates/template-preview-page"
 import { creatorAt, templateAt, templatePaths } from "./templates/template-routes"
 
 import { AccountProfile } from "./account/account-profile"
@@ -19,12 +21,6 @@ import { useMessenger } from "./account/use-messenger"
 const ScreenRoute = lazy(() => import("./screen-routes"))
 const MobileDeckView = lazy(() =>
   import("./deck-view/deck-view").then((module) => ({ default: module.MobileDeckView })),
-)
-const TemplatePreviewPage = lazy(() =>
-  import("./templates/template-preview-page").then((module) => ({ default: module.TemplatePreviewPage })),
-)
-const CreatorProfilePage = lazy(() =>
-  import("./templates/creator-profile-page").then((module) => ({ default: module.CreatorProfilePage })),
 )
 const Editor = lazy(() => import("./editor/editor").then((module) => ({ default: module.Editor })))
 
@@ -66,19 +62,9 @@ function AppRoutes() {
   if (path === "/aira") return <AiraPage navigate={navigate} />
   if (path === templatePaths.community) return <CommunityPage navigate={navigate} />
   const template = templateAt(path)
-  if (template !== undefined)
-    return (
-      <Suspense>
-        <TemplatePreviewPage key={template} id={template} navigate={navigate} />
-      </Suspense>
-    )
+  if (template !== undefined) return <TemplatePreviewPage key={template} id={template} navigate={navigate} />
   const creator = creatorAt(path)
-  if (creator !== undefined)
-    return (
-      <Suspense>
-        <CreatorProfilePage key={creator} handle={creator} navigate={navigate} />
-      </Suspense>
-    )
+  if (creator !== undefined) return <CreatorProfilePage key={creator} handle={creator} navigate={navigate} />
   if (path === settingsPaths.account) return <AccountPage navigate={navigate} />
   if (path === settingsPaths.agents) return <AgentsPage navigate={navigate} />
   if (path === settingsPaths.usage) return <UsagePage navigate={navigate} />

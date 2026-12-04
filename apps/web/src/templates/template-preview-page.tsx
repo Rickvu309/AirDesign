@@ -1,8 +1,7 @@
 import * as doom from "@airdesign/doom"
-import { styleOf } from "@airdesign/taste"
-import { ArrowLeft } from "lucide-react"
 import { useEffect, useState, type CSSProperties } from "react"
 import { Button } from "@/components/ui/button"
+import { BackArrowIcon } from "@/components/ui/line-icons"
 import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
 import { pageToastWidth, settle, showFailed } from "@/components/ui/page-notice"
 import { Toaster } from "@/components/ui/sonner"
@@ -24,7 +23,8 @@ export type PreviewedTemplate = {
   readonly description: string
   readonly tags: readonly string[]
   readonly author: TemplateAuthor
-  readonly authorTemplates: number
+  readonly authorTemplates: number | undefined
+  readonly styleName: string
   readonly uses: number
   readonly doom: doom.Doom
 }
@@ -67,7 +67,7 @@ export function TemplatePreview({
             href={backHref}
             className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-muted-foreground hover:bg-canvas hover:text-foreground"
           >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            <BackArrowIcon className="size-3.5" />
             <span>{templateCopy.backToCommunity}</span>
           </a>
           <span className="text-faint" aria-hidden="true">
@@ -165,9 +165,11 @@ export function TemplatePreview({
                   @{template.author.handle}
                 </span>
               </div>
-              <p className="truncate text-[length:var(--type-caption)] leading-4 text-muted-foreground tabular-nums">
-                {templateCopy.templatesCount(template.authorTemplates)}
-              </p>
+              {template.authorTemplates === undefined ? null : (
+                <p className="truncate text-[length:var(--type-caption)] leading-4 text-muted-foreground tabular-nums">
+                  {templateCopy.templatesCount(template.authorTemplates)}
+                </p>
+              )}
             </div>
           </a>
 
@@ -182,7 +184,7 @@ export function TemplatePreview({
             </div>
             <div className="flex items-center justify-between">
               <dt className="text-muted-foreground">{templateCopy.styleLabel}</dt>
-              <dd className="font-medium text-foreground">{styleOf(theme)?.style.name ?? templateCopy.customStyle}</dd>
+              <dd className="font-medium text-foreground">{template.styleName}</dd>
             </div>
             <div className="flex items-center justify-between">
               <dt className="text-muted-foreground">{templateCopy.fontsLabel}</dt>
@@ -236,7 +238,8 @@ async function loadPreviewed(id: string): Promise<PreviewedTemplate | undefined>
     description: summary.description,
     tags: summary.tags,
     author: summary.author,
-    authorTemplates: creator?.creator.templates ?? 0,
+    authorTemplates: creator?.creator.templates,
+    styleName: summary.themeSummary.style ?? templateCopy.customStyle,
     uses: summary.useCount,
     doom: fold,
   }

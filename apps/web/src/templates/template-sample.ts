@@ -223,4 +223,5 @@ export const samplePreviewed: PreviewedTemplate = {
   ...growth,
   author: linh,
   authorTemplates: sampleCreator.templates,
+  styleName: "Editorial",
 }

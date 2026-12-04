@@ -1,8 +1,8 @@
-import { Globe, Link2, Lock } from "lucide-react"
 import { useEffect, useState } from "react"
 import { signOut } from "@/account/sign-out"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { GlobeIcon, LinkIcon, LockIcon } from "@/components/ui/line-icons"
 import { Skeleton } from "@/components/ui/skeleton"
 import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
 import { DecksShell } from "@/decks/decks-shell"
@@ -23,7 +23,7 @@ import { templatePaths } from "@/templates/template-routes"
 import { TemplateSlideFrame } from "@/templates/template-slide-frame"
 
 function AccessBadge({ access }: { readonly access: GeneralAccess }) {
-  const Icon = access === "community" ? Globe : access === "everyone" ? Link2 : Lock
+  const Icon = access === "community" ? GlobeIcon : access === "everyone" ? LinkIcon : LockIcon
   return (
     <span
       data-access-badge={access}
@@ -36,7 +36,7 @@ function AccessBadge({ access }: { readonly access: GeneralAccess }) {
             : "bg-white text-quiet shadow-[0_0_0_1px_var(--black-7)]",
       )}
     >
-      <Icon className="size-3" aria-hidden="true" />
+      <Icon className="size-3" />
       {templateCopy.accessLabels[access]}
     </span>
   )

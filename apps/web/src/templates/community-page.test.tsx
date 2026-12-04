@@ -39,6 +39,7 @@ let close: () => void
 const asked: { path: string; body: Record<string, unknown> }[] = []
 const opened: string[] = []
 let useAnswer: object = { ok: true, deck: "new-deck" }
+let creatorAnswers = true
 
 function answer(path: string, body: Record<string, unknown>): object {
   if (path === templateApi.list.path) return { ok: true, templates: lists[String(body.scope)] ?? [] }
@@ -46,6 +47,7 @@ function answer(path: string, body: Record<string, unknown>): object {
     return { ok: true, template: body.template, rev: 1, fold }
   if (path === templateApi.get.path) return { ok: true, template: summary(String(body.template)) }
   if (path === templateApi.use.path) return useAnswer
+  if (path === creatorRoutes.profile.path && !creatorAnswers) return { ok: false, refusal: "missing" }
   if (path === creatorRoutes.profile.path)
     return {
       ok: true,
@@ -95,6 +97,7 @@ afterEach(async () => {
   asked.length = 0
   opened.length = 0
   useAnswer = { ok: true, deck: "new-deck" }
+  creatorAnswers = true
 })
 
 afterAll(() => {
@@ -159,4 +162,12 @@ it("keeps the person on the template when the new deck could not be made", async
   expect(opened).toEqual([])
   expect(use?.textContent).toBe(templateCopy.useTemplate)
   expect(use?.disabled).toBe(false)
+})
+
+it("leaves out the creator's template count when their profile cannot be read, instead of saying 0", async () => {
+  creatorAnswers = false
+  await show(<TemplatePreviewPage id="c1" navigate={(path) => opened.push(path)} />)
+  const card = host.querySelector('a[href="/u/ada-lovelace"]')
+  expect(card?.textContent).toContain("Ada Lovelace")
+  expect(card?.textContent).not.toContain(templateCopy.templatesCount(0))
 })
