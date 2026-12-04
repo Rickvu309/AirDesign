@@ -129,7 +129,7 @@ describe("mcp route", () => {
   }
 
   async function stored(id: string) {
-    const found = await deck.query<{ rev: number; name: string; fold: unknown }>(openSql, [id])
+    const found = await deck.query<{ rev: number; name: string; fold: unknown }>(openSql, [id, ""])
     return found.rows[0]
   }
 

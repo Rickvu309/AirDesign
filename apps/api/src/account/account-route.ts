@@ -246,7 +246,7 @@ export function accountRouteList<Visit extends AccountVisit>(http: AccountHttp<V
     { method: "POST", path: accountRoutes.delete.path, serve: (visit) => deleteAccount(http, visit) },
     { method: "POST", path: accountRoutes.agents.path, serve: (visit) => listAgents(http, visit) },
     { method: "POST", path: accountRoutes.revokeAgent.path, serve: (visit) => revokeAgent(http, visit) },
-    { method: "POST", path: signOutRoutes.session.path, serve: (visit) => signOut(http, visit) },
     { method: "POST", path: creatorRoutes.profile.path, serve: (visit) => creatorProfile(http, visit) },
+    { method: "POST", path: signOutRoutes.session.path, serve: (visit) => signOut(http, visit) },
   ]
 }
