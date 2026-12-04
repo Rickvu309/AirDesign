@@ -1,3 +1,6 @@
+import { activeParts, logoCorpus } from "@airdesign/doom/testing"
+import { inkBox } from "@airdesign/doom"
+import sharp from "sharp"
 import { describe, expect, it } from "vitest"
 import { fetchImage, imageAddress } from "./image-fetch.js"
 import { publicAddress, type PinnedNet, type Resolved } from "./pinned-net.js"
@@ -127,7 +130,7 @@ describe("fetching an image an agent names", () => {
     expect(looped.asked).toHaveLength(4)
   })
 
-  it("refuses a missing page, an unknown host, and bytes that are not a PNG, JPEG or GIF", async () => {
+  it("refuses a missing page, an unknown host, and bytes that are not a whole image", async () => {
     const webp = new TextEncoder().encode("RIFF\u0000\u0000\u0000\u0000WEBPVP8 ")
     const pages = { "https://images.example.com/photo.webp": { status: 200, body: webp } }
     expect(await fetchImage("https://images.example.com/gone.png", net(cdn, pages).shown)).toEqual({
@@ -178,4 +181,70 @@ describe("fetching an image an agent names", () => {
       refusal: "timeout",
     })
   })
+})
+
+const corpus = await logoCorpus()
+const served = (name: string, bytes: Uint8Array) =>
+  net(cdn, { [`https://images.example.com/${name}`]: { status: 200, body: bytes } }).shown
+
+async function inkOf(bytes: Uint8Array) {
+  const { data, info } = await sharp(bytes).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true })
+  return { ink: inkBox(data, info.width, info.height, 1), width: info.width, height: info.height }
+}
+
+describe("the logo corpus fetched by an agent", () => {
+  it.each(corpus.filter((file) => !file.hostile).map((file) => [file.name, file] as const))(
+    "takes %s, cut to its ink",
+    async (name, file) => {
+      const fetched = await fetchImage(`https://images.example.com/${name}`, served(name, file.bytes))
+      if (!fetched.ok) throw new Error(`${name} refused: ${fetched.refusal}`)
+      const ink = file.ink ?? { x: 0, y: 0, w: file.size!.width, h: file.size!.height }
+      expect(Math.abs(fetched.width - ink.w)).toBeLessThanOrEqual(2)
+      expect(Math.abs(fetched.height - ink.h)).toBeLessThanOrEqual(2)
+      expect(activeParts(fetched.bytes)).toEqual([])
+    },
+  )
+
+  it("cuts a see-through margin to within two pixels of the ink, keeping a vector as a vector", async () => {
+    for (const name of ["png-margin-40.png", "webp-vp8x-alpha.webp"]) {
+      const file = corpus.find((each) => each.name === name)!
+      const fetched = await fetchImage(`https://images.example.com/${name}`, served(name, file.bytes))
+      if (!fetched.ok) throw new Error(fetched.refusal)
+      expect(fetched.type).toBe("image/png")
+      const cut = await inkOf(fetched.bytes)
+      expect(cut.ink).not.toBeNull()
+      expect(Math.max(cut.ink!.x, cut.ink!.y, cut.width - cut.ink!.w, cut.height - cut.ink!.h)).toBeLessThanOrEqual(2)
+    }
+    const svg = corpus.find((each) => each.name === "svg-single-path-art.svg")!
+    const fetched = await fetchImage("https://images.example.com/mark.svg", served("mark.svg", svg.bytes))
+    if (!fetched.ok) throw new Error(fetched.refusal)
+    expect(fetched.type).toBe("image/svg+xml")
+    const view = /viewBox="([^"]+)"/.exec(new TextDecoder().decode(fetched.bytes))![1]!.split(" ").map(Number)
+    for (const [at, value] of [30, 30, 40, 40].entries()) expect(Math.abs(view[at]! - value)).toBeLessThanOrEqual(2)
+  })
+
+  it("leaves a JPEG and an image with no see-through pixels byte for byte as sent", async () => {
+    for (const name of ["jpeg-white-box.jpg", "webp-vp8.webp", "png-wordmark-6x1.png"]) {
+      const file = corpus.find((each) => each.name === name)!
+      const fetched = await fetchImage(`https://images.example.com/${name}`, served(name, file.bytes))
+      expect(fetched.ok && fetched.bytes).toEqual(file.bytes)
+    }
+  })
+
+  it("refuses a file that claims see-through pixels but does not decode", async () => {
+    const broken = corpus.find((each) => each.name === "png-margin-40.png")!.bytes.slice(0, 60)
+    expect(await fetchImage("https://images.example.com/broken.png", served("broken.png", broken))).toEqual({
+      ok: false,
+      refusal: "type",
+    })
+  })
+
+  it.each(corpus.filter((file) => file.hostile).map((file) => [file.name, file] as const))(
+    "refuses %s or stores nothing active or outside in it",
+    async (name, file) => {
+      const fetched = await fetchImage(`https://images.example.com/${name}`, served(name, file.bytes))
+      if (fetched.ok) expect(activeParts(fetched.bytes)).toEqual([])
+      else expect(["type", "size"]).toContain(fetched.refusal)
+    },
+  )
 })

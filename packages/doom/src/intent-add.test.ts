@@ -318,7 +318,7 @@ describe("add frame", () => {
 })
 
 describe("add picture and icon", () => {
-  it("makes a picture as a rect shape filled by an image paint", () => {
+  it("makes a picture as a rect shape filled by an image paint that fits whole inside it", () => {
     const made = lastChild(
       build(agentDeck(), {
         op: "insert",
@@ -329,7 +329,7 @@ describe("add picture and icon", () => {
       }),
       slide,
     )
-    expect(propOf(made, "fills")).toEqual([{ kind: "image", asset: "https://x.test/a.png", fit: "fill" }])
+    expect(propOf(made, "fills")).toEqual([{ kind: "image", asset: "https://x.test/a.png", fit: "fit" }])
     expect(propOf(made, "geometry")).toEqual({ kind: "rect" })
   })
 

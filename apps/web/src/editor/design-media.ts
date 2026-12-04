@@ -1,6 +1,7 @@
 import { flushMedia, keepMedia, readMedia } from "@airdesign/live"
 import { useEffect, useState } from "react"
 import { readPicture } from "@/editing/picture-file"
+import { mediaUrl } from "@/editing/use-asset-urls"
 
 const sha = /^[0-9a-f]{64}$/
 
@@ -21,7 +22,7 @@ export function useAssetUrl(deck: string, asset: string | undefined): string | n
     void readMedia(deck, [asset]).then((found) => {
       const bytes = found.get(asset)
       if (!current || bytes === undefined) return
-      made = URL.createObjectURL(new Blob([new Uint8Array(bytes)]))
+      made = mediaUrl(bytes)
       setShown({ asset, url: made })
     })
     return () => {

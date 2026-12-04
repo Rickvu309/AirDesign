@@ -50,11 +50,6 @@ function opened(deck: DeckId, answer: Awaited<ReturnType<typeof openDoom>>) {
 
 type ImageStore = { readonly originals: OriginalStore | undefined; readonly net: PinnedNet | undefined }
 
-const sizeOf = (bytes: Uint8Array) => {
-  const size = doom.mediaSize(bytes)
-  return size === null ? {} : size
-}
-
 async function namedImage(db: Sql, deck: DeckId, email: string, name: string, images: ImageStore): Promise<NamedImage> {
   if (/^[0-9a-f]{64}$/.test(name)) {
     const size = await storedPixelSize(db, deck, name, images.originals)
@@ -64,7 +59,7 @@ async function namedImage(db: Sql, deck: DeckId, email: string, name: string, im
   if (!fetched.ok) return { ok: false, refusal: fetched.refusal }
   const kept = await keepMedia(db, deck, fetched.bytes, email, images.originals)
   if (!kept.ok) return { ok: false, refusal: kept.refusal === "limit" ? "full" : "store" }
-  return { ok: true, asset: kept.sha256, ...sizeOf(fetched.bytes) }
+  return { ok: true, asset: kept.sha256, width: fetched.width, height: fetched.height, alpha: fetched.alpha }
 }
 
 async function storedImages(

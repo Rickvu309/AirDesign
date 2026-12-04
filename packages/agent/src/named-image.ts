@@ -19,7 +19,13 @@ export type ImageRefusal =
   | "store"
 
 export type NamedImage =
-  | { readonly ok: true; readonly asset: string; readonly width?: number; readonly height?: number }
+  | {
+      readonly ok: true
+      readonly asset: string
+      readonly width?: number
+      readonly height?: number
+      readonly alpha?: boolean
+    }
   | { readonly ok: false; readonly refusal: ImageRefusal }
 
 export type NamedImages = ReadonlyMap<string, NamedImage>
@@ -29,8 +35,8 @@ const imageReasons = {
   private: "it leads to a private or local network, which AirDesign never fetches.",
   unreachable: "its server could not be reached, or it redirected more than three times.",
   status: "its server did not answer with the file.",
-  type: "the file is not a PNG, JPEG or GIF. WebP and SVG are not taken yet.",
-  size: "the file is 10 MB or more, or the image is over 40 megapixels.",
+  type: "the file is not a PNG, JPEG, GIF, WebP or SVG that AirDesign can read.",
+  size: "the file is 10 MB or more, the image is over 40 megapixels, or the SVG is over 1 MB or 10,000 elements.",
   timeout: "its server did not send the file within 10 seconds.",
   unknown: "it is neither an https address nor an asset read from this deck.",
   absent: "this deck holds no picture with that hash.",

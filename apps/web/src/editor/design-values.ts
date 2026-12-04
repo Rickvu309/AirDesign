@@ -47,6 +47,6 @@ export function doomPaintOf(value: unknown, kept: doom.Paint | undefined): doom.
   if ("image" in value && typeof value.image === "string")
     return kept?.kind === "image" && kept.asset === value.image
       ? kept
-      : { kind: "image", asset: value.image, fit: "fill", ...extra }
+      : { kind: "image", asset: value.image, fit: "fit", ...extra }
   return null
 }

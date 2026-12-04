@@ -33,7 +33,15 @@ A paint that shows a picture file, an image paint in a layer's `fills`. A photo 
 _Avoid_: picture, image layer
 
 **fill mode**:
-How an image sits in its shape: Fill, Fit, Crop or Tile. The image paint stores it as `fit`.
+How an image sits in its shape: Fill, Fit, Crop or Tile. The image paint stores it as `fit`. A new image fits, so a whole logo shows; a photo that should cover its shape takes Fill.
+
+**ink**:
+The pixels of a picture file a person can see. When a file comes in, AirDesign cuts it to its ink, so a logo lines up by its mark and not by the see-through margin around it. An SVG keeps its vector and moves its `viewBox` to the ink.
+_Avoid_: trim, padding
+
+**clean**:
+What AirDesign does to an SVG before a deck keeps it: it reads the markup strictly and writes it again from shapes, paint and references inside the file alone. A file it cannot read that way is refused.
+_Avoid_: sanitize, strip
 
 **crop**:
 The part of an image a layer shows, stored on the image paint as `crop` with `x`, `y`, `w` and `h` as fractions of the whole image. An agent sends it as the percent cut from each side.

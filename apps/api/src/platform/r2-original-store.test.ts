@@ -30,12 +30,15 @@ it("signs an upload url with the size and no-overwrite headers and a known signa
   expect(signed.expires).toBe("2026-01-02T03:19:05.000Z")
 })
 
-it("signs a download url with a known signature", async () => {
+it("signs a download url that serves the bytes as a file to save, never as an image or a page, with a known signature", async () => {
   const signed = await new R2OriginalStore(settings, now).download(key)
   const url = new URL(signed.url)
+  expect(url.searchParams.get("response-content-type")).toBe("application/octet-stream")
+  expect(url.searchParams.get("response-content-disposition")).toBe("attachment")
+  expect([...url.searchParams.values()].filter((value) => value.includes("svg"))).toEqual([])
   expect(url.searchParams.get("X-Amz-SignedHeaders")).toBe("host")
   expect(url.searchParams.get("X-Amz-Signature")).toBe(
-    "bf07e575c76e59db98af2afa89de4a43031d580e75170470951ec72e3b7327a5",
+    "a04ac175147b7a4230b719f4d342380826805b817308891cce9eab56ed844d54",
   )
   expect(signed.expires).toBe("2026-01-02T03:19:05.000Z")
 })
@@ -51,6 +54,13 @@ it("reads an object's size from storage and treats an absent object as missing",
   expect(await store.size("present")).toBe(21)
   expect(await store.size("absent")).toBeUndefined()
   expect(fetched.mock.calls[0]?.[0].method).toBe("HEAD")
+})
+
+it("writes bytes the server keeps as a file to save, whatever picture they hold", async () => {
+  const fetched = vi.fn(async (_request: Request) => new Response(null, { status: 200 }))
+  vi.stubGlobal("fetch", fetched)
+  await new R2OriginalStore(settings, now).write(key, new TextEncoder().encode("<svg/>"))
+  expect(fetched.mock.calls[0]?.[0].headers.get("content-type")).toBe("application/octet-stream")
 })
 
 it("fails a delete when storage is down so the key stays for a retry", async () => {

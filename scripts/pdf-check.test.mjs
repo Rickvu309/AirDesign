@@ -1,4 +1,4 @@
-import { fontsOf, infoOf, inkReach, pdfFaults } from "./pdf-check.mjs"
+import { fontsOf, infoOf, inkReach, logoFaults, pdfFaults } from "./pdf-check.mjs"
 
 const same = (name, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -60,3 +60,45 @@ same(
 same("names a file with no fonts", pdfFaults({ info, fonts: [], text, lines, reach: 1 }), [
   "no fonts in the file, so its text is not text",
 ])
+
+function logos(width, height, marks) {
+  const head = Buffer.from(`P6\n${String(width)} ${String(height)}\n255\n`, "latin1")
+  const body = Buffer.alloc(width * height * 3, 255)
+  for (const mark of marks)
+    for (let y = mark.y; y < mark.y + mark.h; y += 1)
+      for (let x = mark.x; x < mark.x + mark.w; x += 1) body.fill(30, (y * width + x) * 3, (y * width + x) * 3 + 3)
+  return Buffer.concat([head, body])
+}
+
+const logoBoxes = [
+  { x: 0, y: 0, w: 0.5, h: 0.5, ratio: 1 },
+  { x: 0.5, y: 0.5, w: 0.5, h: 0.25, ratio: 2 },
+]
+
+same(
+  "passes logos that print whole and as large as their boxes allow",
+  logoFaults(
+    logos(200, 200, [
+      { x: 25, y: 0, w: 50, h: 100 },
+      { x: 100, y: 100, w: 100, h: 50 },
+    ]),
+    [{ ...logoBoxes[0], w: 0.5, h: 0.5, ratio: 0.5 }, logoBoxes[1]],
+  ),
+  [],
+)
+
+same(
+  "names a blank logo, a cut or stretched logo and a shrunk one",
+  logoFaults(
+    logos(200, 200, [
+      { x: 0, y: 0, w: 100, h: 100 },
+      { x: 130, y: 110, w: 40, h: 20 },
+    ]),
+    [{ ...logoBoxes[0], ratio: 3 }, logoBoxes[1], { x: 0, y: 0.6, w: 0.2, h: 0.2, ratio: 1 }],
+  ),
+  [
+    "logo 1 prints 1.00:1, not its own 3:1, so it is cut or stretched",
+    "logo 2 prints smaller than its box",
+    "logo 3 prints blank",
+  ],
+)

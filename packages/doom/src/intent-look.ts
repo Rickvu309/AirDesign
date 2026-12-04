@@ -52,7 +52,7 @@ export const solid = (color: IntentColor): Paint => ({ kind: "solid", color: col
 export function paintsOf(fill: IntentFill): readonly Paint[] {
   if (fill === "none") return []
   if (typeof fill !== "object") return [solid(fill)]
-  if ("image" in fill) return [{ kind: "image", asset: fill.image, fit: "fill" }]
+  if ("image" in fill) return [{ kind: "image", asset: fill.image, fit: "fit" }]
   const last = fill.gradient.length - 1
   const shape = fill.radial === true ? ("radial" as const) : ("linear" as const)
   const stops = fill.gradient.map((color, at) => ({ at: at / last, color: colorOf(color) }))

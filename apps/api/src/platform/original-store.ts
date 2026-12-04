@@ -19,3 +19,5 @@ export const originalLifetime = 15 * 60 * 1000
 export function originalHeaders(bytes: number): Readonly<Record<string, string>> {
   return { "content-length": String(bytes), "if-none-match": "*" }
 }
+
+export const savedAsFile = { "content-type": "application/octet-stream", "content-disposition": "attachment" } as const

@@ -43,7 +43,7 @@ const textOf = (node) =>
 const wordsIn = (text) => text.match(/(?<![\w#$-])[A-Za-z]{2,}(?![\w-])/g) ?? []
 const isProse = (text) => {
   const words = wordsIn(text)
-  return words.length >= 3 && words.some((word) => word.length >= 4)
+  return /\s/.test(text) && words.length >= 3 && words.some((word) => word.length >= 4)
 }
 const isTitleWord = (text) => /^[A-Z][a-z]+(?: [a-z]+)*$/.test(text) && !weightNames.has(text) && !(text in globalThis)
 const styleRule = (node) => {

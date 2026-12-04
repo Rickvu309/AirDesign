@@ -42,7 +42,7 @@ describe("adding a picture", () => {
     expect(after.nodes.get(doom.nodeId("m:1"))).toMatchObject({
       type: "shape",
       geometry: { kind: "rect" },
-      fills: [{ kind: "image", asset, fit: "fill" }],
+      fills: [{ kind: "image", asset, fit: "fit" }],
       box: { x: 760, y: 440, w: 400, h: 200, rotation: 0 },
     })
   })

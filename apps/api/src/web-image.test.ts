@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
+import { activeParts, logoCorpus } from "@airdesign/doom/testing"
 import { newDeckTheme } from "@airdesign/taste"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -24,6 +25,8 @@ function png(width: number, height: number): Uint8Array {
 }
 
 const served = png(400, 100)
+const corpus = await logoCorpus()
+const logos = new Map(corpus.map((file) => [`https://images.example.com/${file.name}`, file.bytes]))
 const sha256 = createHash("sha256").update(served).digest("hex")
 const hosts: Readonly<Record<string, readonly string[]>> = {
   "images.example.com": ["93.184.216.34"],
@@ -35,9 +38,9 @@ const net: PinnedNet = {
   resolve: async (host) => (hosts[host] ?? []).map((address): Resolved => ({ address, family: 4 })),
   get: async (url) => {
     fetches.push(url.href)
-    const body = url.href === logo ? served : new Uint8Array()
+    const body = url.href === logo ? served : (logos.get(url.href) ?? new Uint8Array())
     return {
-      status: url.href === logo ? 200 : 404,
+      status: body.byteLength > 0 ? 200 : 404,
       location: undefined,
       length: body.byteLength,
       body: (async function* () {
@@ -149,7 +152,8 @@ describe("an agent adds an image from the web to a Doom deck through the MCP add
     const { client, made } = await opened()
     const codes = (answer: unknown) => (answer as { problems: { code: string }[] }).problems.map(({ code }) => code)
     try {
-      const added = await client.callTool({ name: "airdesign_execute", arguments: add(made, logo) })
+      const large = `insert(${JSON.stringify({ parent: made.slides[0], kind: "picture", fill: { image: logo }, box: { x: 72, y: 72, w: 1200, h: 300 } })})`
+      const added = await client.callTool({ name: "airdesign_execute", arguments: { deck: made.deck, script: large } })
       expect(codes(added.structuredContent)).toEqual(["low-resolution"])
       const slide = made.slides[0]
       const read = await client.callTool({
@@ -177,6 +181,30 @@ describe("an agent adds an image from the web to a Doom deck through the MCP add
       const box = /picture @\d+,\d+ (\d+)x(\d+)/.exec(words)
       expect(box, words).not.toBeNull()
       expect(Number(box?.[1]) / Number(box?.[2])).toBeCloseTo(4, 1)
+    } finally {
+      await client.close()
+    }
+  })
+
+  it("stores a fetched logo cut to its ink, an SVG only as the markup it rebuilt, and sizes each to what it stored", async () => {
+    const { cookie, client, made } = await opened()
+    try {
+      const names = ["png-margin-40.png", "svg-single-path-art.svg", "hostile-onload-art.svg", "png-wordmark-6x1.png"]
+      const script = names
+        .map(
+          (name) =>
+            `insert(${JSON.stringify({ parent: made.slides[0], kind: "picture", fill: { image: `https://images.example.com/${name}` } })})`,
+        )
+        .join("\n")
+      const answer = await client.callTool({ name: "airdesign_execute", arguments: { deck: made.deck, script } })
+      expect(answer.isError, JSON.stringify(answer.content)).not.toBe(true)
+      const words = (await layersOf(client, made.deck)).layers
+      const pictures = [...words.matchAll(/picture @\d+,\d+ (\d+)x(\d+) fill=image:([0-9a-f]{64})/g)]
+      expect(pictures.map((found) => Number(found[1]) / Number(found[2]))).toEqual([1, 1, 1, 6])
+      for (const [, , , asset] of pictures) {
+        const media = await ask(base, "POST", "/decks/media", { deck: made.deck, sha256: asset }, cookie)
+        expect(activeParts(store.get((media.json as { url: string }).url))).toEqual([])
+      }
     } finally {
       await client.close()
     }

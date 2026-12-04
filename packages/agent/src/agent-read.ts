@@ -42,7 +42,7 @@ export const colorWords = (color: Color): string =>
       : `${color.var}${tintWords(color.tint)}`
 
 function fitWords(paint: ImagePaint): string {
-  if (paint.fit === "fill") return ""
+  if (paint.fit === "fit") return ""
   if (paint.fit !== "crop" || paint.crop === undefined) return `/${paint.fit}`
   const { left, top, right, bottom } = cropSides(paint.crop)
   return `/crop(${[left, top, right, bottom].map(num).join(",")})`

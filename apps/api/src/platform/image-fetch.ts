@@ -1,4 +1,5 @@
-import { limits, mediaSize, mediaTypeOf, overPixelLimit, type MediaType } from "@airdesign/doom"
+import { acceptedMedia, limits, mediaTypes, type MediaType } from "@airdesign/doom"
+import { cutToInk } from "./picture-ink.js"
 import { collected, pinnedAddress, pinnedNet, type PinnedNet } from "./pinned-net.js"
 
 export type FetchRefusal = "address" | "private" | "unreachable" | "status" | "type" | "size" | "timeout"
@@ -10,12 +11,13 @@ export type FetchedImage =
       readonly type: MediaType
       readonly width: number
       readonly height: number
+      readonly alpha: boolean
     }
   | { readonly ok: false; readonly refusal: FetchRefusal }
 
 export const imageWait = 10_000
 
-export const nodeNet = pinnedNet("image/png, image/jpeg, image/gif", "AirDesign-image-fetch/1")
+export const nodeNet = pinnedNet(mediaTypes.join(", "), "AirDesign-image-fetch/1")
 
 const longestAddress = 2048
 const redirects = 3
@@ -55,10 +57,11 @@ async function fetched(start: URL, net: PinnedNet, cap: number, signal: AbortSig
     }
     const bytes = await collected(answer, cap)
     if (bytes === null) return refused("size")
-    const type = mediaTypeOf(bytes)
-    const size = mediaSize(bytes)
-    if (type === null || size === null) return refused("type")
-    return overPixelLimit(size) ? refused("size") : { ok: true, bytes, type, ...size }
+    const taken = acceptedMedia(bytes)
+    if (typeof taken === "string") return refused(taken)
+    const cut = await cutToInk(taken).catch(() => null)
+    if (cut === null) return refused("type")
+    return { ok: true, bytes: cut.bytes, type: cut.type, width: cut.width, height: cut.height, alpha: cut.alpha }
   }
   return refused("unreachable")
 }

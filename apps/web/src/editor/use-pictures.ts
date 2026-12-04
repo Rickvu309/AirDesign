@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type DragEvent, type RefObjec
 import { readPicture } from "@/editing/picture-file"
 import type { ThinNotice } from "./thin-notice"
 import { intentWrites } from "./editor-intents"
+import { pastedPicture } from "./pasted-picture"
 import { pictureBox } from "./picture-box"
 import type { Point } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
@@ -72,10 +73,10 @@ export function useDoomPictures(args: {
   useEffect(() => {
     function paste(event: ClipboardEvent) {
       if (typing(event.target)) return
-      const file = event.clipboardData?.files[0]
-      if (file === undefined) return
+      const picture = pastedPicture(event.clipboardData)
+      if (picture === undefined) return
       event.preventDefault()
-      void place(file, null)
+      void place(picture, null)
     }
     document.addEventListener("paste", paste)
     return () => document.removeEventListener("paste", paste)

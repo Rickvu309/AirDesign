@@ -20,7 +20,11 @@ const runsEverything = [
   /^scripts\/(check|check-steps|change-map|browser-change-map|spec-seconds)\.mjs$/,
 ]
 
-const pdfSpecs = ["tests/browser/export-pdf.spec.ts", "tests/browser/path-parity.spec.ts"]
+const pdfSpecs = [
+  "tests/browser/export-pdf.spec.ts",
+  "tests/browser/path-parity.spec.ts",
+  "tests/browser/editor-logo.spec.ts",
+]
 
 const sharedTestSetup = ["vitest.config.mts"]
 

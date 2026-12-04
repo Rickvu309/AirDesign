@@ -3,6 +3,8 @@ export const limits = {
   slides: 50,
   bytes: 70_000_000,
   media: 10_000_000,
+  svgBytes: 1_000_000,
+  svgElements: 10_000,
   pixels: 40_000_000,
   valueBytes: 8_000,
   elements: 5_000,

@@ -1,0 +1,373 @@
+import { limits } from "./limits.js"
+import type { PixelSize } from "./media-bytes.js"
+import { readMarkup, writeMarkup, type MarkupElement, type MarkupNode, type MarkupRefusal } from "./svg-markup.js"
+import { utf8Bytes, utf8Text } from "./utf8.js"
+
+export type CleanSvg =
+  | { readonly ok: true; readonly bytes: Uint8Array; readonly size: PixelSize }
+  | { readonly ok: false; readonly refusal: MarkupRefusal }
+
+type ViewBox = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+const svgSpace = "http://www.w3.org/2000/svg"
+const depth = 256
+
+const shapes = ["path", "rect", "circle", "ellipse", "line", "polyline", "polygon"]
+const holders = ["svg", "g", "defs", "symbol", "use", "clipPath", "mask", "pattern", "marker", "switch"]
+const paints = ["linearGradient", "radialGradient", "stop", "filter"]
+const filterSteps = [
+  "feBlend",
+  "feColorMatrix",
+  "feComponentTransfer",
+  "feComposite",
+  "feDropShadow",
+  "feFlood",
+  "feFuncA",
+  "feFuncB",
+  "feFuncG",
+  "feFuncR",
+  "feGaussianBlur",
+  "feMerge",
+  "feMergeNode",
+  "feMorphology",
+  "feOffset",
+]
+const lettering = ["text", "tspan", "textPath"]
+const elements: ReadonlySet<string> = new Set([
+  ...shapes,
+  ...holders,
+  ...paints,
+  ...filterSteps,
+  ...lettering,
+  "image",
+  "style",
+])
+const worded: ReadonlySet<string> = new Set([...lettering, "style"])
+
+const attributes: ReadonlySet<string> = new Set([
+  "id",
+  "class",
+  "style",
+  "transform",
+  "fill",
+  "fill-opacity",
+  "fill-rule",
+  "stroke",
+  "stroke-width",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "stroke-miterlimit",
+  "stroke-dasharray",
+  "stroke-dashoffset",
+  "stroke-opacity",
+  "opacity",
+  "clip-path",
+  "clip-rule",
+  "clipPathUnits",
+  "mask",
+  "maskUnits",
+  "maskContentUnits",
+  "filter",
+  "filterUnits",
+  "primitiveUnits",
+  "color",
+  "display",
+  "visibility",
+  "overflow",
+  "d",
+  "x",
+  "y",
+  "x1",
+  "y1",
+  "x2",
+  "y2",
+  "cx",
+  "cy",
+  "r",
+  "rx",
+  "ry",
+  "fx",
+  "fy",
+  "fr",
+  "width",
+  "height",
+  "points",
+  "pathLength",
+  "viewBox",
+  "preserveAspectRatio",
+  "gradientUnits",
+  "gradientTransform",
+  "spreadMethod",
+  "offset",
+  "stop-color",
+  "stop-opacity",
+  "patternUnits",
+  "patternContentUnits",
+  "patternTransform",
+  "markerWidth",
+  "markerHeight",
+  "markerUnits",
+  "refX",
+  "refY",
+  "orient",
+  "marker-start",
+  "marker-mid",
+  "marker-end",
+  "href",
+  "font-family",
+  "font-size",
+  "font-weight",
+  "font-style",
+  "font-stretch",
+  "font-variant",
+  "text-anchor",
+  "dominant-baseline",
+  "alignment-baseline",
+  "baseline-shift",
+  "letter-spacing",
+  "word-spacing",
+  "text-decoration",
+  "dx",
+  "dy",
+  "rotate",
+  "textLength",
+  "lengthAdjust",
+  "startOffset",
+  "method",
+  "spacing",
+  "side",
+  "writing-mode",
+  "direction",
+  "unicode-bidi",
+  "in",
+  "in2",
+  "result",
+  "stdDeviation",
+  "flood-color",
+  "flood-opacity",
+  "operator",
+  "k1",
+  "k2",
+  "k3",
+  "k4",
+  "values",
+  "type",
+  "mode",
+  "radius",
+  "tableValues",
+  "slope",
+  "intercept",
+  "amplitude",
+  "exponent",
+  "color-interpolation",
+  "color-interpolation-filters",
+  "mix-blend-mode",
+  "isolation",
+  "paint-order",
+  "vector-effect",
+  "shape-rendering",
+  "text-rendering",
+  "image-rendering",
+  "xml:space",
+])
+const rootSized: ReadonlySet<string> = new Set(["x", "y", "width", "height", "viewBox", "preserveAspectRatio"])
+
+const fragment = /^#[A-Za-z_][\w.:-]*$/
+const raster = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\s]*$/
+const unseen = /[\u0000-\u0020\u007f]/g
+const fragmentRefs = /url\(\s*(['"]?)#[A-Za-z_][\w.:-]*\1\s*\)/gi
+const scripted = /javascript:|vbscript:|data:|expression\(|behaviou?r:|-moz-binding/i
+const calls = /([A-Za-z-]+)\(/g
+const functions: ReadonlySet<string> = new Set([
+  "url",
+  "rgb",
+  "rgba",
+  "hsl",
+  "hsla",
+  "hwb",
+  "lab",
+  "lch",
+  "oklab",
+  "oklch",
+  "color",
+  "calc",
+  "min",
+  "max",
+  "clamp",
+  "var",
+  "matrix",
+  "translate",
+  "translatex",
+  "translatey",
+  "scale",
+  "scalex",
+  "scaley",
+  "rotate",
+  "skewx",
+  "skewy",
+  "blur",
+  "drop-shadow",
+  "brightness",
+  "contrast",
+  "grayscale",
+  "hue-rotate",
+  "invert",
+  "opacity",
+  "saturate",
+  "sepia",
+])
+
+function onlyFragments(value: string): boolean {
+  if (value.includes("\\") || scripted.test(value.replace(unseen, ""))) return false
+  if ([...value.matchAll(calls)].some((found) => !functions.has(found[1]!.toLowerCase()))) return false
+  return !/url\(/i.test(value.replace(fragmentRefs, ""))
+}
+
+function safeSheet(css: string): boolean {
+  if (css.includes("<") || !onlyFragments(css)) return false
+  const rules = [...css.matchAll(/@([\w-]*)/g)].map((found) => found[1]!.toLowerCase())
+  return rules.every((rule) => rule === "media")
+}
+
+function kept(element: string, name: string, value: string): string | undefined {
+  const local = name === "xlink:href" ? "href" : name
+  if (!attributes.has(local)) return undefined
+  if (local === "href") {
+    const target = value.trim()
+    return fragment.test(target) || (element === "image" && raster.test(target)) ? target : undefined
+  }
+  if (local === "style") return safeSheet(value) ? value : undefined
+  return onlyFragments(value) ? value : undefined
+}
+
+class Unsafe extends Error {}
+
+function rebuilt(element: MarkupElement): MarkupElement | undefined {
+  if (!elements.has(element.name)) return undefined
+  const seen = new Set<string>()
+  const attributes = element.attributes.flatMap(([name, value]): (readonly [string, string])[] => {
+    const local = name === "xlink:href" ? "href" : name
+    const clean = seen.has(local) ? undefined : kept(element.name, name, value)
+    if (clean === undefined) return []
+    seen.add(local)
+    return [[local, clean]]
+  })
+  if (element.name === "style") {
+    const sheet = element.children.map((child) => ("text" in child ? child.text : "")).join("")
+    if (element.children.some((child) => !("text" in child)) || !safeSheet(sheet)) throw new Unsafe()
+    return { name: "style", attributes: [], children: sheet === "" ? [] : [{ text: sheet }] }
+  }
+  const children = element.children.flatMap((child): MarkupNode[] => {
+    if ("text" in child) return worded.has(element.name) ? [child] : []
+    const made = rebuilt(child)
+    return made === undefined ? [] : [made]
+  })
+  return { name: element.name, attributes, children }
+}
+
+const units: Readonly<Record<string, number>> = {
+  "": 1,
+  px: 1,
+  pt: 4 / 3,
+  pc: 16,
+  in: 96,
+  cm: 96 / 2.54,
+  mm: 96 / 25.4,
+  q: 96 / 101.6,
+}
+
+function length(value: string | undefined): number | undefined {
+  const found = /^\s*([+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*([a-z]*)\s*$/i.exec(value ?? "")
+  const unit = found === null ? undefined : units[found[2]!.toLowerCase()]
+  const pixels = found === null || unit === undefined ? Number.NaN : Number(found[1]) * unit
+  return Number.isFinite(pixels) && pixels > 0 ? pixels : undefined
+}
+
+function viewBoxOf(value: string | undefined): ViewBox | undefined {
+  const numbers = (value ?? "")
+    .trim()
+    .split(/[\s,]+/)
+    .map(Number)
+  if (numbers.length !== 4 || !numbers.every(Number.isFinite)) return undefined
+  const [x, y, w, h] = numbers as [number, number, number, number]
+  return w > 0 && h > 0 ? { x, y, w, h } : undefined
+}
+
+const attribute = (element: MarkupElement, name: string) => element.attributes.find(([each]) => each === name)?.[1]
+
+function frame(root: MarkupElement): { readonly size: PixelSize; readonly view: ViewBox } | undefined {
+  const asked = viewBoxOf(attribute(root, "viewBox"))
+  const width = length(attribute(root, "width"))
+  const height = length(attribute(root, "height"))
+  const view = asked ?? (width !== undefined && height !== undefined ? { x: 0, y: 0, w: width, h: height } : undefined)
+  if (view === undefined) return undefined
+  const scale =
+    width !== undefined && height !== undefined
+      ? Math.min(width / view.w, height / view.h)
+      : width !== undefined
+        ? width / view.w
+        : height !== undefined
+          ? height / view.h
+          : 1
+  const size = { width: Math.max(1, Math.round(view.w * scale)), height: Math.max(1, Math.round(view.h * scale)) }
+  return { size, view }
+}
+
+const num = (value: number) => String(Math.round(value * 1000) / 1000)
+
+function written(root: MarkupElement, size: PixelSize, view: ViewBox): Uint8Array {
+  const sized: MarkupElement = {
+    name: "svg",
+    attributes: [
+      ["xmlns", svgSpace],
+      ["width", num(size.width)],
+      ["height", num(size.height)],
+      ["viewBox", [view.x, view.y, view.w, view.h].map(num).join(" ")],
+      ...root.attributes.filter(([name]) => !rootSized.has(name) && name !== "xmlns"),
+    ],
+    children: root.children,
+  }
+  return utf8Bytes(writeMarkup(sized))
+}
+
+function parsed(bytes: Uint8Array): MarkupElement | MarkupRefusal {
+  if (bytes.byteLength > limits.svgBytes) return "size"
+  const text = utf8Text(bytes)
+  if (text === null) return "type"
+  const root = readMarkup(text, { elements: limits.svgElements, depth })
+  if (typeof root === "string") return root
+  const space = attribute(root, "xmlns")
+  return root.name === "svg" && (space === undefined || space === svgSpace) ? root : "type"
+}
+
+export function cleanSvg(bytes: Uint8Array): CleanSvg {
+  const root = parsed(bytes)
+  if (typeof root === "string") return { ok: false, refusal: root }
+  let clean: MarkupElement | undefined
+  try {
+    clean = rebuilt(root)
+  } catch (error) {
+    if (error instanceof Unsafe) return { ok: false, refusal: "type" }
+    throw error
+  }
+  const shaped = frame(root)
+  if (clean === undefined || shaped === undefined) return { ok: false, refusal: "type" }
+  return { ok: true, bytes: written(clean, shaped.size, shaped.view), size: shaped.size }
+}
+
+export function svgToInk(
+  bytes: Uint8Array,
+  ink: { readonly x: number; readonly y: number; readonly w: number; readonly h: number },
+  drawn: PixelSize,
+): Uint8Array {
+  const root = parsed(bytes)
+  const shaped = typeof root === "string" ? undefined : frame(root)
+  if (typeof root === "string" || shaped === undefined) return bytes
+  const { size, view } = shaped
+  const across = view.w / drawn.width
+  const down = view.h / drawn.height
+  const cut = { x: view.x + ink.x * across, y: view.y + ink.y * down, w: ink.w * across, h: ink.h * down }
+  const scale = size.width / view.w
+  const fitted = { width: Math.max(1, Math.round(cut.w * scale)), height: Math.max(1, Math.round(cut.h * scale)) }
+  return written(root, fitted, cut)
+}

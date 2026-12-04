@@ -3,6 +3,7 @@ import { AwsClient } from "aws4fetch"
 import {
   originalHeaders,
   originalLifetime,
+  savedAsFile,
   type OriginalStore,
   type OriginalUpload,
   type SignedOriginal,
@@ -37,6 +38,8 @@ export class R2OriginalStore implements OriginalStore {
   ): Promise<SignedOriginal> {
     const now = this.now()
     const url = new URL(this.address(key))
+    if (method === "GET")
+      for (const [name, value] of Object.entries(savedAsFile)) url.searchParams.set(`response-${name}`, value)
     url.searchParams.set("X-Amz-Expires", String(originalLifetime / 1000))
     const request = await this.signer.sign(url, {
       method,
@@ -56,7 +59,7 @@ export class R2OriginalStore implements OriginalStore {
   async write(key: string, bytes: Uint8Array): Promise<void> {
     const response = await this.signer.fetch(this.address(key), {
       method: "PUT",
-      headers: originalHeaders(bytes.length),
+      headers: { ...originalHeaders(bytes.length), "content-type": savedAsFile["content-type"] },
       body: Buffer.from(bytes),
       signal: AbortSignal.timeout(30_000),
     })
