@@ -1,5 +1,5 @@
 import type { ModelMessage } from "@airdesign/catalog"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { airaChat, type AiraChat, type AiraExchange } from "@/aira/aira-loop"
 import {
   chatBytes,
@@ -285,6 +285,25 @@ describe("a saved chat", () => {
     expect(sizeOf(kept)).toBeLessThanOrEqual(chatBytes)
     expect(kept.history[2]?.content).toEqual([{ type: "tool_result", tool_use_id: "t1", content: leftOut }])
     expect(kept.exchanges).toEqual(chat.exchanges)
+  })
+
+  it("serializes a long chat over its bytes a bounded number of times, not once per message", () => {
+    const result = "r".repeat(5_000)
+    const history = Array.from({ length: 240 }, (_, index): ModelMessage =>
+      index % 2 === 0
+        ? { role: "assistant", content: [{ type: "text", text: `step ${String(index)}` }] }
+        : { role: "user", content: [{ type: "tool_result", tool_use_id: `t${String(index)}`, content: result }] },
+    )
+    const chat = { ...doneChat(), history }
+    const stringify = vi.spyOn(JSON, "stringify")
+    try {
+      const kept = saved(chat)
+      const written = stringify.mock.results.reduce((sum, each) => sum + String(each.value).length, 0)
+      expect(sizeOf(kept)).toBeLessThanOrEqual(chatBytes)
+      expect(written).toBeLessThan(6 * sizeOf(chat))
+    } finally {
+      stringify.mockRestore()
+    }
   })
 
   it("keeps the record without the model's messages when its words alone are over the bytes", () => {

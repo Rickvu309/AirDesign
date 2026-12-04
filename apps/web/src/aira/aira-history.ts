@@ -111,21 +111,26 @@ function fitted(chat: SavedChat): SavedChat {
     if (chat.history.length < airaMessageCap) return chat
     return fitModel(chat, airaBodyCap) ?? withoutModel(chat)
   }
-  let history = [...chat.history]
+  const history = [...chat.history]
+  let size = sizeOf(chat)
   for (const [index, message] of history.entries()) {
-    history[index] = withoutResults(message)
-    const next = { ...chat, history }
-    if (sizeOf(next) <= chatBytes) return fitted(next)
+    const lean = withoutResults(message)
+    if (lean === message) continue
+    size += sizeOf(lean) - sizeOf(message)
+    history[index] = lean
+    if (size <= chatBytes) return fitted({ ...chat, history })
   }
   const cap = chatBytes - sizeOf({ ...chat, history: [], answers: [] })
   const compact = cap > 0 ? fitModel({ ...chat, history }, cap) : undefined
   if (compact !== undefined) return compact
   const visible = withoutModel(chat)
-  let exchanges = [...visible.exchanges]
-  while (exchanges.length > 1 && sizeOf({ ...visible, exchanges }) > chatBytes) {
-    exchanges = exchanges.slice(1)
+  let left = sizeOf(visible)
+  let first = 0
+  while (visible.exchanges.length - first > 1 && left > chatBytes) {
+    left -= sizeOf(visible.exchanges[first]) + 1
+    first += 1
   }
-  return { ...visible, exchanges }
+  return { ...visible, exchanges: visible.exchanges.slice(first) }
 }
 
 function withoutModel({ requestAt: _, ...chat }: SavedChat): SavedChat {
