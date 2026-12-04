@@ -16,12 +16,16 @@ const openWith = (onces: string, role: string) => `
 select s.id, s.owner, s.rev, s.name, s.trashed is not null as trashed, ${role} as role,
   jsonb_build_object(
     'rev', s.rev,
-    'nodes', coalesce((select jsonb_object_agg(n.id, n.node) from deck.doom_node n where n.deck = s.id), '{}'::jsonb),
-    'revs', coalesce((select jsonb_object_agg(n.id, n.revs) from deck.doom_node n where n.deck = s.id), '{}'::jsonb),
+    'nodes', coalesce(n.nodes, '{}'::jsonb),
+    'revs', coalesce(n.revs, '{}'::jsonb),
     'onces', ${onces},
     'runs', s.runs
   ) as fold
-from deck.doom s where s.id = $1`
+from deck.doom s cross join lateral (
+  select jsonb_object_agg(r.id, r.node) as nodes, jsonb_object_agg(r.id, r.revs) as revs
+  from deck.doom_node r where r.deck = s.id
+) n
+where s.id = $1`
 
 const allOnces =
   "coalesce((select jsonb_object_agg(e.once, e.rev) from deck.doom_edit e where e.deck = s.id), '{}'::jsonb)"

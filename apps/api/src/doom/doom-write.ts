@@ -18,6 +18,7 @@ export async function runUndoRevs(db: Sql, deck: DeckId, email: string, agent: s
   const { rows } = await db.query<{ rev: number }>(
     `select e.rev from deck.doom_edit e join deck.doom d on e.deck = d.id
       where d.id = $1 and ${editorSql("d.id", "$2")}
+        and e.edit -> 'runUndo' ->> 'run' is not null
         and e.edit -> 'author' ->> 'kind' = 'agent' and e.edit -> 'author' ->> 'id' = $3
         and e.edit -> 'runUndo' -> 'undone' = 'true'::jsonb`,
     [deck, email, agent],
