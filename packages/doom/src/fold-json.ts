@@ -124,8 +124,8 @@ export function readRuns(raw: unknown, nodes?: ReadonlyMap<NodeId, Node>): Map<s
     const guarded = new Set<NodeId>()
     for (const item of run.guarded) {
       const id = readNodeId(item)
-      if (id === undefined || (nodes !== undefined && !nodes.has(id))) return undefined
-      guarded.add(id)
+      if (id === undefined) return undefined
+      if (nodes === undefined || nodes.has(id)) guarded.add(id)
     }
     const started = readRev(run.started ?? 0)
     const wrote = readRev(run.wrote ?? 0)

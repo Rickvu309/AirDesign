@@ -51,6 +51,14 @@ describe("the fold's JSON form", () => {
     expect(read?.runs.get("old")).toMatchObject({ phase: "running", agent: "" })
   })
 
+  it("drops a stored run's guarded id that names no node, so a deck holding one still opens", () => {
+    const read = readFold({
+      ...(wire(foldToJson(sampleDeck())) as object),
+      runs: { old: { phase: "running", guarded: [ids.card, "t:41"], agent: "aira" } },
+    })
+    expect([...(read?.runs.get("old")?.guarded ?? [])]).toEqual([ids.card])
+  })
+
   it("keeps a deleted node out of its parent's children and still holds its props", () => {
     const doom = land(sampleDeck(), [{ node: ids.caption, prop: "parent", value: null }])
     const read = readFold(wire(foldToJson(doom)))!
