@@ -1,6 +1,7 @@
 import { BlockPropertyError, type Item, items, keysOf, names, counts } from "../block-props.js"
 import type { Child } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { architectureIcons } from "./architecture-icons.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ layers: 3, across: 3, elements: 9, links: 12, path: 6, words: 2 })
@@ -76,8 +77,7 @@ export const architecture = defineBlock({
   name: "architecture",
   need: "explain",
   purpose: "Show a system's running parts in layers and the calls between them.",
-  guidance:
-    "Give each part a type, a technology and its job. Label each link with what it does in two words or more and how it travels. A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.",
+  guidance: `Give each part a type, a technology and its job. Label each link with what it does in two words or more and how it travels. A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.\n\n${architectureIcons}`,
   layout: "graph",
   minimum: { w: "{sizing.architecture.minimum.w}" },
   props: {

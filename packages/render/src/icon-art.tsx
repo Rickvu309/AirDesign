@@ -1,6 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import { useId, type CSSProperties, type ReactNode } from "react"
-import type { IconArtwork, IconNode, PackArtwork } from "./icon-nodes.js"
+import { iconNodes, useIcons, type IconArtwork, type IconNode, type PackArtwork } from "./icon-nodes.js"
 
 type Resolved = doom.Resolved
 
@@ -16,12 +16,18 @@ const element = ([tag, attributes, children]: IconNode, key: number): ReactNode 
   )
 }
 
-function LineArt({ node, nodes }: { readonly node: Resolved; readonly nodes: readonly IconNode[] }) {
-  const { w, h } = node.box
-  const paint = node.strokes[0]
-  const weight = node.stroke?.weight ?? 2
+type Line = {
+  readonly w: number
+  readonly h: number
+  readonly color: string
+  readonly opacity: number
+  readonly weight: number
+  readonly nodes: readonly IconNode[]
+  readonly style?: CSSProperties
+}
+
+function LineArt({ w, h, color, opacity, weight, nodes, style }: Line) {
   const side = Math.max(1, Math.min(w, h))
-  if (paint === undefined || paint.kind !== "solid") return null
   return (
     <svg
       width={w}
@@ -29,23 +35,28 @@ function LineArt({ node, nodes }: { readonly node: Resolved; readonly nodes: rea
       viewBox="0 0 24 24"
       preserveAspectRatio="xMidYMid meet"
       fill="none"
-      stroke={paint.color}
-      strokeOpacity={paint.opacity === 1 ? undefined : paint.opacity}
+      stroke={color}
+      strokeOpacity={opacity === 1 ? undefined : opacity}
       strokeWidth={(weight * 24) / side}
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={corner}
+      style={style}
     >
       {nodes.map(element)}
     </svg>
   )
 }
 
-function PackArt({ node, artwork }: { readonly node: Resolved; readonly artwork: PackArtwork }) {
-  const { w, h } = node.box
+type Pack = {
+  readonly w: number
+  readonly h: number
+  readonly tint?: { readonly color: doom.Hex; readonly opacity: number } | undefined
+  readonly artwork: PackArtwork
+  readonly style?: CSSProperties
+}
+
+function PackArt({ w, h, tint, artwork, style }: Pack) {
   const scope = `${useId().replace(/[^\w-]/g, "")}-`
-  const paint = node.strokes[0]
-  const tint = paint?.kind === "solid" ? paint : undefined
   return (
     <svg
       width={w}
@@ -54,7 +65,7 @@ function PackArt({ node, artwork }: { readonly node: Resolved; readonly artwork:
       preserveAspectRatio="xMidYMid meet"
       fill={tint?.color}
       opacity={tint === undefined || tint.opacity === 1 ? undefined : tint.opacity}
-      style={corner}
+      style={style}
     >
       {artwork.paint(artwork.nodes, scope, tint?.color).map(element)}
     </svg>
@@ -64,9 +75,41 @@ function PackArt({ node, artwork }: { readonly node: Resolved; readonly artwork:
 export function IconArt({ node, artwork }: { readonly node: Resolved; readonly artwork: IconArtwork | null }) {
   if (artwork === null)
     return <div data-icon-missing="" style={{ ...corner, width: "100%", height: "100%", background: "var(--line)" }} />
-  return artwork.kind === "line" ? (
-    <LineArt node={node} nodes={artwork.nodes} />
+  const { w, h } = node.box
+  const paint = node.strokes[0]
+  const solid = paint?.kind === "solid" ? paint : undefined
+  if (artwork.kind === "pack") return <PackArt w={w} h={h} tint={solid} artwork={artwork} style={corner} />
+  if (solid === undefined) return null
+  return (
+    <LineArt
+      w={w}
+      h={h}
+      color={solid.color}
+      opacity={solid.opacity}
+      weight={node.stroke?.weight ?? 2}
+      nodes={artwork.nodes}
+      style={corner}
+    />
+  )
+}
+
+const lucideStroke = 2
+
+export function IconPreview({ name, size }: { readonly name: string; readonly size: number }) {
+  useIcons([name])
+  const artwork = iconNodes(name)
+  if (artwork === undefined || artwork === null)
+    return <span aria-hidden="true" style={{ display: "block", width: size, height: size }} />
+  return artwork.kind === "pack" ? (
+    <PackArt w={size} h={size} artwork={artwork} />
   ) : (
-    <PackArt node={node} artwork={artwork} />
+    <LineArt
+      w={size}
+      h={size}
+      color="currentColor"
+      opacity={1}
+      weight={(lucideStroke * size) / 24}
+      nodes={artwork.nodes}
+    />
   )
 }

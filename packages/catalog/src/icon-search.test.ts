@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { closestIcons, findIcons, isIconName } from "./icon-search.js"
+import { closestIcons, findIcons, iconsIn, isIconName } from "./icon-search.js"
 import { iconNames } from "./icon-names.js"
 import { corpusAliases, corpusIcons, corpusInvalid } from "./testing/icon-corpus.js"
 
@@ -65,5 +65,36 @@ describe("closest icons", () => {
   it("looks in every pack for a bare Lucide guess", () => {
     expect(closestIcons("lucide/s3")).toContain("aws/s3")
     expect(closestIcons("lucide/postgres")).toContain("tech/postgresql")
+  })
+})
+
+const { performance } = globalThis as typeof globalThis & { readonly performance: { now: () => number } }
+
+describe("search speed", () => {
+  it("answers each corpus alias over every icon in under 50 ms at the 95th percentile", () => {
+    isIconName("aws/s3")
+    const times: number[] = []
+    for (let round = 0; round < 20; round += 1)
+      for (const query of Object.keys(corpusAliases)) {
+        const start = performance.now()
+        findIcons(query)
+        times.push(performance.now() - start)
+      }
+    times.sort((left, right) => left - right)
+    expect(times[Math.floor(times.length * 0.95)]!).toBeLessThan(50)
+  })
+})
+
+describe("icons in a pack", () => {
+  it("lists a pack's icons in its own order and nothing from another pack", () => {
+    const aws = iconsIn("aws").map(({ name }) => name)
+    expect(aws[0]).toBe("aws/ec2")
+    expect(aws.every((name) => name.startsWith("aws/"))).toBe(true)
+    expect(iconsIn("tech", 5)).toHaveLength(5)
+    expect(iconsIn("lucide", 3).map(({ name }) => name)).toEqual(
+      iconsIn("lucide")
+        .slice(0, 3)
+        .map(({ name }) => name),
+    )
   })
 })

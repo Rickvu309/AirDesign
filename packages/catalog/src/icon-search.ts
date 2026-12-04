@@ -123,6 +123,12 @@ export function findIcons(query: string, pack?: IconPack, most = 20): readonly P
   return ranked.slice(0, most).map(({ entry }) => entry.icon)
 }
 
+export const iconsIn = (pack: IconPack, most = Infinity): readonly PackIcon[] =>
+  index()
+    .entries.filter((entry) => entry.pack === pack)
+    .slice(0, most)
+    .map(({ icon }) => icon)
+
 export function closestIcons(name: string, most = 3): readonly string[] {
   const slash = name.indexOf("/")
   const asked = slash < 0 ? "lucide" : name.slice(0, slash)

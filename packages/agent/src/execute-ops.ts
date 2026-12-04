@@ -17,7 +17,7 @@ import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { readAnswer, themeValues } from "./deck-read.js"
 import { withCatalogFonts } from "./font-names.js"
-import { blockIconRefusal, withKnownIcons } from "./icon-names.js"
+import { blockIconRefusal, iconsFound, withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { listed } from "./problems-answer.js"
@@ -445,6 +445,11 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
       const value = await read(plan, op, verb, fields)
       plan.read = true
       return value
+    }
+    case "icons": {
+      const found = iconsFound(fields)
+      if ("fields" in found) stop(plan, op, verb, found)
+      return found
     }
     case "screenshot": {
       const slide = doom.slideOf(plan.view, nodeOf(plan, op, verb, fields.target, "target").id)

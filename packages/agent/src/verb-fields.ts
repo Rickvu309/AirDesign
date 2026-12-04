@@ -11,6 +11,7 @@ export const verbs = [
   "ungroup",
   "variables",
   "get",
+  "icons",
   "screenshot",
 ] as const
 export type Verb = (typeof verbs)[number]
@@ -29,6 +30,7 @@ export const verbFields: Readonly<Record<Verb, readonly string[]>> = {
   ungroup: ["target"],
   variables: ["style", "variant", "colors", "fonts", "name", "nameFollows", "language", "size"],
   get: ["target", "find", "cursor"],
+  icons: ["query", "pack"],
   screenshot: ["target"],
 }
 

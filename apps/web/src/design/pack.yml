@@ -15,7 +15,6 @@ public:
   - controls/color.tsx
   - controls/union.tsx
   - design-shown.ts
-  - icon-search.tsx
   - layer-kind.ts
   - panel-arrangement.ts
   - panel-folds.ts

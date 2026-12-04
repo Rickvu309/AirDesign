@@ -15,7 +15,8 @@
       "@airdesign/*": ["./packages/*/src/index.ts"],
       "@airdesign/agent/*": ["./packages/agent/src/*.ts"],
       "@airdesign/catalog/*": ["./packages/catalog/src/*.ts"],
-      "@airdesign/doom/testing": ["./packages/doom/src/testing/index.ts"]
+      "@airdesign/doom/testing": ["./packages/doom/src/testing/index.ts"],
+      "@airdesign/catalog/testing": ["./packages/catalog/src/testing/icon-corpus.ts"]
     }
   },
   "include": [
