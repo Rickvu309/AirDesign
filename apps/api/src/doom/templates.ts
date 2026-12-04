@@ -64,13 +64,16 @@ const scopes: Readonly<Record<TemplateScope, string>> = {
     and exists (select 1 from deck.template_share s where s.template_id = t.id and s.email = viewer.email)`,
   community: canListInCommunity("t"),
 }
+const previewFold = "jsonb_set(t.preview_fold, '{revs}', '{}'::jsonb)"
+const listedColumns = `${columns}, ${previewFold} as preview_fold`
+
 const cursorOf = (scope: TemplateScope) => `
 with viewer as (select $1::text as email)
 select ${at} as at, t.id from deck.template t, viewer where t.id = $2 and ${scopes[scope]}`
 
 const listSql = (scope: TemplateScope) => `
 with cursor as (${cursorOf(scope)})
-select ${columns}, t.preview_fold from deck.template t, (select $1::text as email) viewer
+select ${listedColumns} from deck.template t, (select $1::text as email) viewer
 where ${scopes[scope]}
   and ($2::text is null or (${at}, t.id) < (select at, id from cursor))
 order by ${order}
@@ -92,7 +95,7 @@ limit $3`
 const likePattern = (words: string) => `%${words.replace(/[\\%_]/g, (special) => `\\${special}`)}%`
 
 const creatorSql = `
-select ${columns}, t.preview_fold from deck.template t
+select ${listedColumns} from deck.template t
 where t.owner = $1 and ${scopes.community}
 order by ${order}
 limit 200`
@@ -449,8 +452,10 @@ export async function useTemplate(
   )
 }
 
+const shown = { preview_fold: previewFold, published_fold: "t.published_fold" } as const
+
 const foldSql = (column: "preview_fold" | "published_fold") => `
-select t.${column} as fold from deck.template t
+select ${shown[column]} as fold from deck.template t
 where t.id = $1 and deck.can_read_template(t.id, $2) and t.${column} is not null`
 
 async function shownFold(db: Sql, column: "preview_fold" | "published_fold", template: string, email: string) {
