@@ -1,77 +1,154 @@
 {
   "block": "stacked-column",
   "variant": "absolute",
-  "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+  "definition": "sha256:5bd675852e0da8fd4b5435a9c2764bda0bb989e4ab953f978348d1f4938e3114",
   "checklist": "sha256:6571d1b5d8994a122b314622901a7496ac413c47f8889add2f040e91405bdf3e",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
-  },
-  "answers": {
-    "clinical": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: five stacked quarterly columns (1956-1960) with a royal-blue Jul-Sep base and three stepped gray segments holding centered values and totals above."
-      }
-    },
-    "consulting": {
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No outside labels on horizontal bars: the chart draws five vertical stacked columns for 1956-1960 with segment counts centered inside each royal-blue or grey block and totals (3.94 through 5.71) above the tops of the columns."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:6571d1b5d8994a122b314622901a7496ac413c47f8889add2f040e91405bdf3e",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: five vertical stacked columns for 1956 to 1960 on white show raw quarterly airline passenger counts in millions, pairing a royal-blue Jul-Sep base (1.17 to 1.74) with three stacked grey quarters and annual totals 3.94 to 5.71 above each column."
-      }
-    },
-    "editorial": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: warm cream slide showing five terracotta-and-stone stacked passenger columns with totals 3.94 to 5.71 above each bar."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: five stacked quarterly columns (1956-1960) with a royal-blue Jul-Sep base and three stepped gray segments holding centered values and totals above."
+          }
+        },
+        "consulting": {
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside labels on horizontal bars: the chart draws five vertical stacked columns for 1956-1960 with segment counts centered inside each royal-blue or grey block and totals (3.94 through 5.71) above the tops of the columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: five vertical stacked columns for 1956 to 1960 on white show raw quarterly airline passenger counts in millions, pairing a royal-blue Jul-Sep base (1.17 to 1.74) with three stacked grey quarters and annual totals 3.94 to 5.71 above each column."
+          }
+        },
+        "editorial": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: warm cream slide showing five terracotta-and-stone stacked passenger columns with totals 3.94 to 5.71 above each bar."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with outside labels: five vertical stacked columns (1956–1960) rise from a horizontal baseline with quarterly passenger counts inside each terracotta or grey segment and annual totals (3.94 to 5.71) centered above the columns."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative segments: all twenty quarterly airline-passenger blocks across 1956-1960 are strictly positive (0.878 to 1.74 million) and stack upward above the horizontal baseline to annual totals from 3.94 to 5.71."
+          }
+        },
+        "midnight": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: this dark-background slide displays raw stacked totals from 3.94 million in 1956 to 5.71 million in 1960 across four quarterly bands (Oct-Dec down to bold Jul-Sep), with no delta stems or variance indicators."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the bars are five upright stacked columns sitting on a horizontal year axis (1956-1960), with the four quarter names listed vertically to the right of the 1960 stack."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: white neutral chart with five four-tier stacked columns accented in cobalt indigo on Jul-Sep and direct quarter labels on the right."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source line 'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' sits left-aligned beneath the x-axis, sharing the exact left margin of the headline 'July to September was the busiest quarter every year', the subtitle, and the start of the baseline rule."
+          }
+        },
+        "technical": {
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: on the cool pale canvas, each year from 1956 to 1960 stacks four absolute passenger segments (0.878 to 1.74 million, with steel-blue Jul-Sep at the base) and omits any period-change or target-variance marks."
+          }
+        }
       },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with outside labels: five vertical stacked columns (1956–1960) rise from a horizontal baseline with quarterly passenger counts inside each terracotta or grey segment and annual totals (3.94 to 5.71) centered above the columns."
-      },
-      "stack-negative": {
-        "answer": "n/a",
-        "evidence": "No negative segments: all twenty quarterly airline-passenger blocks across 1956-1960 are strictly positive (0.878 to 1.74 million) and stack upward above the horizontal baseline to annual totals from 3.94 to 5.71."
-      }
-    },
-    "midnight": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: this dark-background slide displays raw stacked totals from 3.94 million in 1956 to 5.71 million in 1960 across four quarterly bands (Oct-Dec down to bold Jul-Sep), with no delta stems or variance indicators."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the bars are five upright stacked columns sitting on a horizontal year axis (1956-1960), with the four quarter names listed vertically to the right of the 1960 stack."
-      }
-    },
-    "neutral": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: white neutral chart with five four-tier stacked columns accented in cobalt indigo on Jul-Sep and direct quarter labels on the right."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source line 'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' sits left-aligned beneath the x-axis, sharing the exact left margin of the headline 'July to September was the busiest quarter every year', the subtitle, and the start of the baseline rule."
-      }
-    },
-    "technical": {
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: on the cool pale canvas, each year from 1956 to 1960 stacks four absolute passenger segments (0.878 to 1.74 million, with steel-blue Jul-Sep at the base) and omits any period-change or target-variance marks."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "stack-negative",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

@@ -1,0 +1,464 @@
+{
+  "block": "pareto",
+  "definition": "sha256:ecb91bcd55b8caf2251b3275f07c2cce1fafd45f3a27d482c08aee3fab65eed0",
+  "checklist": "sha256:86c27be073e74ccb38eb2d1f7853924ccea1c15d6d0ae1c02b9d2720861b4d90",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:bae02dd561b996e8f4ee113aa1cf0304ff596e98c5ee5237181bcbd49f87c10c",
+    "consulting": "sha256:adcc44051f40ba0a7bbe9c2ad31672275471a348eda4c300013ed96ad5fabe56",
+    "editorial": "sha256:68f6a213d607e198fc0e606507183fbdcc54e6290d69169112a0c4464590ef74",
+    "midnight": "sha256:a2c5790e6bbeaa404db6ff786fb1ac835bf79c02369f3bcf377eef9ea6799489",
+    "neutral": "sha256:e42e983feb7b61784097b47173dca6c63b490f66a50629e65daab9cf34e7e20a",
+    "technical": "sha256:0ae22f555abff9712d185afdbf6ff6d429ed7aebe65d397f29d3feaf9a45d467"
+  },
+  "answers": {
+    "clinical": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "The six bars fall steadily from Stock shortage (about 72) through Label reprint, Carrier handoff, Late packing and Address check, with a short grey Other bar closing the row."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "A thin dark charcoal line climbs from the left axis through each bar boundary on the clinical white chart, tracking the running share against the right percentage scale."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The charcoal line leaves the origin at 0 under the Stock shortage bar and reaches the 100% gridline at the far right edge beyond the Other bar."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Left scale titled Late dispatches runs 0 to 200, right scale titled Cumulative percentage runs 0% to 100%, and 100% shares the 200 gridline, the sum of the six bars."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "A grey vertical rule after Carrier handoff carries a blue dot on the line at the 74% level and the caption 74% · First 3, matching the plotted cumulative value."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each cause name sits centred under its own bar, and the 74% · First 3 caption sits directly over the rule and dot it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The left axis says Late dispatches, the same wording as the headline and subtitle, and the First 3 note echoes the title's three causes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Cause names, tick numbers 0 to 200 and 0% to 100%, and both axis titles are set flat in the Source Sans style face; none is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest names are two short words such as Carrier handoff and Address check, fitting easily under each blue or grey bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: this pareto uses vertical columns with the cause names printed below each column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Cause names and tick numbers are near-black on plain white, and the axis titles are the same dark grey, all clearly above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The one value label, a bold near-black 74% followed by First 3, sits on white above the plot area with strong contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark headline, Three causes account for 74% of late dispatches, sits top left above a slate-blue subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding that three causes make 74%, which the chart confirms with three blue bars and the 74% marker."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle names the measure (primary cause of each late dispatch), the place (Leeds distribution centre) and the period (July 2026)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Headline is bold near-black on white; the subtitle is a mid slate blue on white that still reads clearly at its larger size."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source line names AirDesign, Leeds dispatch delay classification, July 2026 (illustrative), a specific analysis."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is slate grey-blue on white below the cause names and reads comfortably, darker than the light gridlines."
+      }
+    },
+    "consulting": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "Bright royal blue bars for Stock shortage, Label reprint and Carrier handoff step down, then pale grey Late packing and Address check, with Other smallest at the right end."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "A very dark navy polyline rises across the consulting chart from bottom left, bending at each bar edge as the cumulative share grows."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The navy line begins at the 0 corner where both axes meet and ends exactly on the top 100% / 200 gridline at the right end of the plot."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Late dispatches heads the left 0–200 scale, Cumulative percentage heads the right 0%–100% scale, with 100% on the same gridline as 200, the bar total."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "After the third royal blue bar a grey drop line meets the curve at a bright blue dot near 75%, labelled 74% · First 3 above the plot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names like Stock shortage and Other are centred under their own bars, and the bold 74% note stands at the top of its own drop line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axis title Late dispatches repeats the title's late dispatches wording; First 3 matches the three causes in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on this consulting slide, from category names to the right-hand percentage ticks, sits on a level baseline reading left to right."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the six causes are short, e.g. Late packing and Other, each well inside its bar width."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the causes are vertical columns labelled underneath the baseline."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category names and tick values are dark navy-black on pure white, and the Late dispatches and Cumulative percentage titles are equally dark."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold 74% and plain First 3 text above the drop line are dark navy on white, high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large heavy navy title, Three causes account for 74% of late dispatches, opens the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title gives the takeaway (three causes, 74%) which the three royal blue bars and the 74% marker show."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle gives primary cause of each late dispatch as the measure, Leeds distribution centre as coverage and July 2026 as the period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heavy navy headline on white is very high contrast; the mid-grey subtitle below is large and legible."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Bottom grey line cites AirDesign, Leeds dispatch delay classification, July 2026, marked illustrative."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is a medium grey on pure white, readable at normal size and clearly darker than the gridlines."
+      }
+    },
+    "editorial": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "Rust-brown bars shrink from Stock shortage to Carrier handoff, then warm grey bars continue down to Address check and the lowest Other bar at right."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "A black line on the cream background accumulates the shares from left to right, kinking at the edge of each rust and grey bar."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "On the cream plot the black line starts at the 0 baseline corner and ends at the 100% gridline flush with the right axis."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Left title Late dispatches over a 0–200 count scale; right title Cumulative percentage over 0%–100%, with 100% aligned to 200, the total of the bars."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "A rust dot on the line after the third bar sits just under 75%, and the caption 74% · First 3 heads the thin grey rule."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each rust or warm grey bar has its cause printed directly below, and the 74% caption caps the rule through the rust dot."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Late dispatches on the axis is the same term used in the headline; the note says First 3 in line with three causes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The editorial sans labels, including the 0–200 and 0%–100% ticks, are all upright and horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: names on the cream slide are at most two words, such as Stock shortage, with room to spare."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: rust and grey columns stand vertically with names under them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels are dark brown-black on cream, giving strong contrast; tick numbers are equally dark."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 74% value label is bold near-black on the cream background above the plot, well over 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline, Three causes account for 74% of late dispatches, tops the cream slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names the result, three causes at 74%, which the three rust bars and the rust 74% dot confirm."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm grey subtitle states primary cause of each late dispatch, Leeds distribution centre, July 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title on cream is high contrast; the taupe subtitle is large text and reads clearly."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The taupe source line identifies AirDesign, Leeds dispatch delay classification, July 2026 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source sits in warm taupe on cream; it is lighter than the labels but still clearly legible at normal size."
+      }
+    },
+    "midnight": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide, light periwinkle bars descend from Stock shortage to Carrier handoff and dark slate bars continue down to the shortest, Other."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "A white cumulative line stands out against the near-black background, rising across all six bars from left to right."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The white line starts at 0 at the lower-left corner of the dark plot and ends at 100% at the top right, level with 200."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "White axis titles read Late dispatches (left, 0–200) and Cumulative percentage (right, 0%–100%); 100% shares the 200 gridline, the bar total."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "A periwinkle dot on the white line after Carrier handoff marks about 74%, captioned in white as 74% · First 3."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White cause names sit under each periwinkle or slate bar, and the white 74% caption stands above its own grey rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white axis title Late dispatches matches the headline's late dispatches; First 3 matches three causes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every white label on the midnight slide, including the right-side percentages, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the white names under the dark plot are brief, like Label reprint and Late packing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: periwinkle and slate columns are vertical with names beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels and ticks are white or near-white on the very dark navy background, far above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 74% · First 3 value label is white on the dark navy field above the plot, very high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline, Three causes account for 74% of late dispatches, sits at the top left of the dark slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The white headline states the 74% from three causes, shown by three periwinkle bars and the marked dot."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Blue-grey subtitle gives primary cause of each late dispatch, Leeds distribution centre, July 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title on near-black navy is very high contrast; the blue-grey subtitle is light enough to read clearly."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The light blue-grey source names AirDesign, Leeds dispatch delay classification, July 2026 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is a light blue-grey on dark navy, comfortably readable and well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "Medium cobalt bars for the three biggest causes, then light grey Late packing and Address check, end with Other as the smallest bar at the far right."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "A black line plots the running share from the first cause to the last on this neutral white slide, with corners at each bar edge."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The black line starts at the 0 / 0% corner beside 0 and ends on the 100% line at the right-hand axis."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Late dispatches labels the 0–200 left scale and Cumulative percentage the 0%–100% right scale; 100% sits on the 200 gridline matching the total."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "The cobalt dot after the third bar sits at roughly 74% on the right scale, and the label 74% · First 3 is printed above the grey rule."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Names in a geometric sans sit centred under each cobalt or grey bar; the 74% caption is attached to the drop line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis title Late dispatches uses the headline's own term, and First 3 corresponds to the three causes named in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Cause names, tick values and both axis titles on the neutral slide run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest, Stock shortage and Address check, are two words under cobalt and grey bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the chart uses upright columns with labels on the baseline."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white throughout the plot, very high contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black 74% with First 3 sits on plain white above the chart and is easy to read."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold black title Three causes account for 74% of late dispatches heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title states the share held by three causes, 74%, matching the three cobalt bars before the marker."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Grey subtitle names primary cause of each late dispatch, Leeds distribution centre and July 2026."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headline on white; subtitle in mid grey at large size reads clearly."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Mid-grey source line names AirDesign, Leeds dispatch delay classification, July 2026 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text is a medium grey on white, readable and darker than the faint gridlines."
+      }
+    },
+    "technical": {
+      "pareto-rank": {
+        "answer": "yes",
+        "evidence": "Deep navy-blue bars for Stock shortage, Label reprint and Carrier handoff step down, then blue-grey bars for Late packing and Address check, ending with the smallest Other."
+      },
+      "pareto-running-total": {
+        "answer": "yes",
+        "evidence": "A dark navy line on the pale blue-white background shows the accumulating percentage from the largest cause onward."
+      },
+      "pareto-last": {
+        "answer": "yes",
+        "evidence": "The line rises from the 0 corner at the lower left of the pale plot to the 100% gridline at the upper right."
+      },
+      "pareto-axes": {
+        "answer": "yes",
+        "evidence": "Left title Late dispatches over 0–200, right title Cumulative percentage over 0%–100%, and 100% is level with 200, which equals the bar total."
+      },
+      "pareto-relevance": {
+        "answer": "yes",
+        "evidence": "A navy dot on the line after the third navy bar is marked by a grey rule and the label 74% · First 3, read off the line."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every cause label is centred below its own navy or grey bar, and the 74% note heads the rule it belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axis says Late dispatches like the headline, and First 3 lines up with the three causes in the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels in the wider technical sans, including tick values and axis titles, are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels such as Carrier handoff and Other are short and fully shown under each bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: navy and grey columns are vertical with labels below the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels are dark slate-navy on the pale blue-white background, strong contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark navy 74% value label on the pale background reads with high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark navy headline, Three causes account for 74% of late dispatches, starts the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline reports 74% from three causes, visible as the three navy bars before the marked line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle gives the measure, Leeds distribution centre coverage and the July 2026 period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bold title on pale background is high contrast; the slate-blue subtitle is large and legible."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Slate source line cites AirDesign, Leeds dispatch delay classification, July 2026 (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate-blue source text on the pale blue-white ground reads clearly at normal size."
+      }
+    }
+  }
+}

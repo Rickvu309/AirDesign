@@ -1,682 +1,14 @@
 {
   "block": "target-against-actual",
-  "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+  "definition": "sha256:5b4bde342c6356a68884a9c212026256057e39da31a3156856116cdeb890da78",
   "checklist": "sha256:0efdd39eb5fa999be704c581958b7a013941c3238a0cf89f9159348982d8bac3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-    "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-    "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-    "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-    "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
-  },
-  "answers": {
-    "clinical": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "Each benchmark is a thin black vertical tick across its own row, much narrower than the wide grey or blue actual bar."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "Actual bar and benchmark tick share the same row band for Women, First Nations staff and First language rows."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "Label Benchmark sits above the top row tick and Actual is written on the top bar."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "All bars start from the common zero axis line at x=393."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "The missed row is blue but its bar also stops far short of the tick (3.8 versus about 19) and its value is bold."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No shaded poor, satisfactory or good bands are drawn."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Rows run by gap to benchmark: Women above by about 4.5, First Nations staff slightly above, First language about 15 below."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names sit left of each row, Benchmark and Actual labelled on the marks."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Benchmark and Actual wording matches the title word benchmarks."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Row labels share a right edge at about x=374."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark value labels on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title at top."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Two bars reach their benchmark tick and the blue one falls far short, matching two of three met."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives the Authority, share of staff, 2011, percent."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names Central West Catchment Management Authority 2010-11 Annual Report, p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate grey on white, above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest category 'First language other than English' wraps onto two lines at left and stays complete, so its meaning is intact; Women and First Nations staff are short."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Value labels 54.5, 3.6 and bold 3.8 sit in a fixed right-hand column beyond a bullet-style bar and benchmark tick, not at bar ends, so the bar-end placement rule does not apply."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The marks are horizontal bars rather than vertical columns, and the three labels 54.5, 3.6, 3.8 are outside the bars and positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels use one decimal and at most three digits (54.5, 3.6, 3.8), unscaled but short."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Central West Catchment Management Authority, share of staff, 2011 (%)' names the reporting unit, the measure with its % unit and the year, with Actual and Benchmark labelled in the chart."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All labelled values are positive."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: the grey and blue bars carry actual values with black benchmark ticks and no deviation bars."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: three horizontal bars, with the third in clinical blue, and tick-mark benchmarks."
-      }
-    },
-    "consulting": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "Thin black vertical tick per row, narrower than the grey and blue actual bars."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "Tick sits in the same row band as its actual bar for each item."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "Benchmark label over the top tick, Actual on the top bar."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "Bars begin at the zero axis line."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "Bright blue miss bar stops well short of its tick and carries a bold value."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Ordered by gap to benchmark from above to far below."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names at left of rows; marks labelled."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Benchmark and Actual consistent with title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Row labels right-aligned at x=374."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark value labels on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Visible: two bars pass their ticks, one falls short."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: Authority, share of staff, 2011, percent."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title, grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the Authority 2010-11 Annual Report p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white, about 5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'First language other than English' is wrapped on two lines in full, with no truncation, beside the bright-blue bar."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The values 54.5, 3.6 and 3.8 are aligned in a right-hand column away from the bar ends in this benchmark bar layout, so the bar-end rule is not in play."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "54.5, 3.6 and 3.8 are all positive numbers."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "One-decimal labels such as 54.5 stay within three digits."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The grey subtitle identifies the Central West Catchment Management Authority, share of staff in %, and 2011."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "Gray and bright-blue actual bars with black benchmark ticks sit on a white field; no shaded poor/satisfactory/good bands."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Bars are horizontal; values 54.5, 3.6 and 3.8 sit at the right, not above vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "Labels are the actual shares only; no variance marks versus the benchmark are drawn."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Bars with benchmark ticks only; no line chart."
-      }
-    },
-    "editorial": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "Thin black tick across each row, lighter in width than the grey and rust bars."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "Each tick shares its bar row."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "Benchmark and Actual labels present."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "Bars start at the zero axis."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "Rust miss bar stops far short of its tick; value bold."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Ordered by gap to benchmark, highest to lowest."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names at left, marks labelled."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Benchmark and Actual consistent with title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Row labels share a right edge at x=374."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on cream."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Two bars reach their ticks, the rust bar does not."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: Authority, share of staff, 2011, percent."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title; warm grey subtitle on cream readable."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Authority 2010-11 Annual Report p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream, about 4.7:1 or better."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The long label 'First language other than English' is wrapped fully across two lines and remains clear."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The numbers 54.5, 3.6 and bold 3.8 stand in a right-hand label column rather than at the bar ends, so the exterior bar-end rule does not apply."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All numerals are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels 54.5, 3.6, 3.8 have one decimal and three digits at most."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Warm grey subtitle gives the authority, 'share of staff', year 2011 and the % unit."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "Warm gray bars and a rust highlight with black benchmark ticks; there are no shaded bands behind the bars."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: three horizontal bars in grey and rust with black benchmark ticks and values at the right."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: bars show actuals of 54.5, 3.6 and 3.8 against black benchmark ticks, with no difference bars."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: bars with vertical tick benchmarks on a cream slide."
-      }
-    },
-    "midnight": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "Thin white tick per row, narrower than the dark grey and light blue bars."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "Ticks sit in their own bar rows."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "Benchmark and Actual labels present."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "Bars begin at the zero axis."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "Light blue miss bar stops far short of its tick; bold value."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Ordered by gap to benchmark."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names and mark labels clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent Benchmark and Actual terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Row labels right-aligned at x=374."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on navy."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Values at most three digits."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White value labels on navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold white title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Two bars reach their ticks, one falls short."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives Authority, share of staff, 2011, percent."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey subtitle on navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Authority 2010-11 Annual Report p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue on navy, well above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'First language other than English' wraps to two white lines in full next to the light-blue bar."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The white value labels are set in a right-hand column away from the bar ends, in a benchmark layout, so the bar-end rule is not applicable."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The pale subtitle names the Central West Catchment Management Authority, share of staff, 2011 and the % unit."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "Dark slide with slate actual bars and white benchmark ticks; no shaded bands."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: slate and light blue horizontal bars with white benchmark ticks on a dark slide."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: three horizontal bars compared with white vertical benchmark ticks."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: the labels are 54.5, 3.6 and 3.8, all positive shares of staff."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: grey and blue actual bars are compared with white benchmark ticks, and values 54.5, 3.6 and 3.8 sit in a right-hand column."
-      }
-    },
-    "neutral": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "Thin black ticks narrower than the grey and blue bars."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "Each tick shares its bar row."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "Benchmark and Actual labels present."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "Bars start at zero axis."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "Blue miss bar stops far short of its tick; bold value."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Ordered by gap to benchmark."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names and mark labels clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent Benchmark and Actual terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Row labels right-aligned at x=374."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Two bars reach ticks, one falls short."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: Authority, share of staff, 2011, percent."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title, grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Authority 2010-11 Annual Report p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white, about 5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'First language other than English' is wrapped over two lines in full, so its meaning is preserved."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Values 54.5, 3.6 and 3.8 appear in an aligned column at the right edge rather than at the bar ends, so a bar-end label rule does not apply to this benchmark layout."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Bars are horizontal, not vertical columns, and the labels are outside and positive."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Every number is positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "One-decimal labels (54.5, 3.6, 3.8) have at most three digits."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The grey subtitle gives the reporting authority, share of staff in %, and 2011."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "Light-gray actual bars, a blue highlighted bar and black benchmark ticks on white; no shaded bands behind the bars."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: three bars with 54.5, 3.6 and 3.8 as actuals beside black benchmark ticks, and no delta labels."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: grey and bright blue horizontal bars with vertical benchmark ticks."
-      }
-    },
-    "technical": {
-      "target-marker-form": {
-        "answer": "yes",
-        "evidence": "Thin dark navy ticks narrower than grey and blue bars."
-      },
-      "target-same-position": {
-        "answer": "yes",
-        "evidence": "Each tick shares its bar row."
-      },
-      "target-named": {
-        "answer": "yes",
-        "evidence": "Benchmark and Actual labels present."
-      },
-      "target-zero": {
-        "answer": "yes",
-        "evidence": "Bars start at zero axis."
-      },
-      "target-miss-readable": {
-        "answer": "yes",
-        "evidence": "Blue miss bar stops far short of its tick; bold value."
-      },
-      "target-order": {
-        "answer": "yes",
-        "evidence": "Ordered by gap to benchmark."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names and mark labels clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent Benchmark and Actual terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Row labels right-aligned at x=374."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on near-white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on near-white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Two bars reach ticks, one falls short."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: Authority, share of staff, 2011, percent."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title and slate subtitle on near-white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Authority 2010-11 Annual Report p. 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate grey on near-white, above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "'First language other than English' is wrapped into two complete lines at left; the other names are short."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The numbers 54.5, 3.6 and bold 3.8 sit in a right-hand column unrelated to the bar ends in this benchmark layout, so the rule is not relevant."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "54.5, 3.6 and 3.8 are positive; no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels have one decimal and three digits at most."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The slate subtitle states the authority, share of staff in %, and the year 2011."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars with labels at the right edge; there are no vertical columns."
-      },
-      "target-bands": {
-        "answer": "n/a",
-        "evidence": "No shaded bands behind the bars: three horizontal grey/blue actual bars on a plain pale background, each with a dark vertical benchmark tick and no poor/satisfactory/good shading."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: pale grey and navy bars with dark benchmark ticks show actuals only, with no difference marks."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: three horizontal bars with the Actual and Benchmark labels, and values at the right edge."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
@@ -998,50 +330,1699 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:0efdd39eb5fa999be704c581958b7a013941c3238a0cf89f9159348982d8bac3",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+          "freshHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+          "freshHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+          "freshHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+          "freshHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+          "freshHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
+          "freshHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Each benchmark is a thin black vertical tick across its own row, much narrower than the wide grey or blue actual bar."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Actual bar and benchmark tick share the same row band for Women, First Nations staff and First language rows."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Label Benchmark sits above the top row tick and Actual is written on the top bar."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "All bars start from the common zero axis line at x=393."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The missed row is blue but its bar also stops far short of the tick (3.8 versus about 19) and its value is bold."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No shaded poor, satisfactory or good bands are drawn."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Rows run by gap to benchmark: Women above by about 4.5, First Nations staff slightly above, First language about 15 below."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names sit left of each row, Benchmark and Actual labelled on the marks."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Benchmark and Actual wording matches the title word benchmarks."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Row labels share a right edge at about x=374."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark value labels on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title at top."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Two bars reach their benchmark tick and the blue one falls far short, matching two of three met."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives the Authority, share of staff, 2011, percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names Central West Catchment Management Authority 2010-11 Annual Report, p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate grey on white, above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest category 'First language other than English' wraps onto two lines at left and stays complete, so its meaning is intact; Women and First Nations staff are short."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Value labels 54.5, 3.6 and bold 3.8 sit in a fixed right-hand column beyond a bullet-style bar and benchmark tick, not at bar ends, so the bar-end placement rule does not apply."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The marks are horizontal bars rather than vertical columns, and the three labels 54.5, 3.6, 3.8 are outside the bars and positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels use one decimal and at most three digits (54.5, 3.6, 3.8), unscaled but short."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Central West Catchment Management Authority, share of staff, 2011 (%)' names the reporting unit, the measure with its % unit and the year, with Actual and Benchmark labelled in the chart."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All labelled values are positive."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: the grey and blue bars carry actual values with black benchmark ticks and no deviation bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: three horizontal bars, with the third in clinical blue, and tick-mark benchmarks."
+          }
+        },
+        "consulting": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Thin black vertical tick per row, narrower than the grey and blue actual bars."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Tick sits in the same row band as its actual bar for each item."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark label over the top tick, Actual on the top bar."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "Bars begin at the zero axis line."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "Bright blue miss bar stops well short of its tick and carries a bold value."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Ordered by gap to benchmark from above to far below."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names at left of rows; marks labelled."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Benchmark and Actual consistent with title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Row labels right-aligned at x=374."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark value labels on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Visible: two bars pass their ticks, one falls short."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: Authority, share of staff, 2011, percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title, grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the Authority 2010-11 Annual Report p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white, about 5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "'First language other than English' is wrapped on two lines in full, with no truncation, beside the bright-blue bar."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The values 54.5, 3.6 and 3.8 are aligned in a right-hand column away from the bar ends in this benchmark bar layout, so the bar-end rule is not in play."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "54.5, 3.6 and 3.8 are all positive numbers."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "One-decimal labels such as 54.5 stay within three digits."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The grey subtitle identifies the Central West Catchment Management Authority, share of staff in %, and 2011."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "Gray and bright-blue actual bars with black benchmark ticks sit on a white field; no shaded poor/satisfactory/good bands."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Bars are horizontal; values 54.5, 3.6 and 3.8 sit at the right, not above vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Labels are the actual shares only; no variance marks versus the benchmark are drawn."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Bars with benchmark ticks only; no line chart."
+          }
+        },
+        "editorial": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Thin black tick across each row, lighter in width than the grey and rust bars."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Each tick shares its bar row."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark and Actual labels present."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "Bars start at the zero axis."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "Rust miss bar stops far short of its tick; value bold."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Ordered by gap to benchmark, highest to lowest."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names at left, marks labelled."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Benchmark and Actual consistent with title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Row labels share a right edge at x=374."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on cream."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Two bars reach their ticks, the rust bar does not."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: Authority, share of staff, 2011, percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title; warm grey subtitle on cream readable."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Authority 2010-11 Annual Report p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey on cream, about 4.7:1 or better."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The long label 'First language other than English' is wrapped fully across two lines and remains clear."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The numbers 54.5, 3.6 and bold 3.8 stand in a right-hand label column rather than at the bar ends, so the exterior bar-end rule does not apply."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All numerals are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels 54.5, 3.6, 3.8 have one decimal and three digits at most."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Warm grey subtitle gives the authority, 'share of staff', year 2011 and the % unit."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "Warm gray bars and a rust highlight with black benchmark ticks; there are no shaded bands behind the bars."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: three horizontal bars in grey and rust with black benchmark ticks and values at the right."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: bars show actuals of 54.5, 3.6 and 3.8 against black benchmark ticks, with no difference bars."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: bars with vertical tick benchmarks on a cream slide."
+          }
+        },
+        "midnight": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Thin white tick per row, narrower than the dark grey and light blue bars."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Ticks sit in their own bar rows."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark and Actual labels present."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "Bars begin at the zero axis."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "Light blue miss bar stops far short of its tick; bold value."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Ordered by gap to benchmark."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and mark labels clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent Benchmark and Actual terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Row labels right-aligned at x=374."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on navy."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Values at most three digits."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White value labels on navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Two bars reach their ticks, one falls short."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives Authority, share of staff, 2011, percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey subtitle on navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Authority 2010-11 Annual Report p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue on navy, well above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "'First language other than English' wraps to two white lines in full next to the light-blue bar."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The white value labels are set in a right-hand column away from the bar ends, in a benchmark layout, so the bar-end rule is not applicable."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The pale subtitle names the Central West Catchment Management Authority, share of staff, 2011 and the % unit."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "Dark slide with slate actual bars and white benchmark ticks; no shaded bands."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: slate and light blue horizontal bars with white benchmark ticks on a dark slide."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: three horizontal bars compared with white vertical benchmark ticks."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the labels are 54.5, 3.6 and 3.8, all positive shares of staff."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: grey and blue actual bars are compared with white benchmark ticks, and values 54.5, 3.6 and 3.8 sit in a right-hand column."
+          }
+        },
+        "neutral": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Thin black ticks narrower than the grey and blue bars."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Each tick shares its bar row."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark and Actual labels present."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "Bars start at zero axis."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "Blue miss bar stops far short of its tick; bold value."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Ordered by gap to benchmark."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and mark labels clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent Benchmark and Actual terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Row labels right-aligned at x=374."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Two bars reach ticks, one falls short."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: Authority, share of staff, 2011, percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title, grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Authority 2010-11 Annual Report p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white, about 5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "'First language other than English' is wrapped over two lines in full, so its meaning is preserved."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Values 54.5, 3.6 and 3.8 appear in an aligned column at the right edge rather than at the bar ends, so a bar-end label rule does not apply to this benchmark layout."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Bars are horizontal, not vertical columns, and the labels are outside and positive."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Every number is positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "One-decimal labels (54.5, 3.6, 3.8) have at most three digits."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The grey subtitle gives the reporting authority, share of staff in %, and 2011."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "Light-gray actual bars, a blue highlighted bar and black benchmark ticks on white; no shaded bands behind the bars."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: three bars with 54.5, 3.6 and 3.8 as actuals beside black benchmark ticks, and no delta labels."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: grey and bright blue horizontal bars with vertical benchmark ticks."
+          }
+        },
+        "technical": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Thin dark navy ticks narrower than grey and blue bars."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Each tick shares its bar row."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark and Actual labels present."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "Bars start at zero axis."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "Blue miss bar stops far short of its tick; bold value."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Ordered by gap to benchmark."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and mark labels clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent Benchmark and Actual terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Row labels right-aligned at x=374."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on near-white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on near-white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Two bars reach ticks, one falls short."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: Authority, share of staff, 2011, percent."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title and slate subtitle on near-white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Authority 2010-11 Annual Report p. 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate grey on near-white, above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "'First language other than English' is wrapped into two complete lines at left; the other names are short."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The numbers 54.5, 3.6 and bold 3.8 sit in a right-hand column unrelated to the bar ends in this benchmark layout, so the rule is not relevant."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "54.5, 3.6 and 3.8 are positive; no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels have one decimal and three digits at most."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The slate subtitle states the authority, share of staff in %, and the year 2011."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars with labels at the right edge; there are no vertical columns."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "No shaded bands behind the bars: three horizontal grey/blue actual bars on a plain pale background, each with a dark vertical benchmark tick and no poor/satisfactory/good shading."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: pale grey and navy bars with dark benchmark ticks show actuals only, with no difference marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: three horizontal bars with the Actual and Benchmark labels, and values at the right edge."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "target-marker-form",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-same-position",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-named",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-miss-readable",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-bands",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "target-order",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-marker-form",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-same-position",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-named",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-miss-readable",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-order",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "target-bands",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-marker-form",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-same-position",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-named",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-miss-readable",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-order",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "target-bands",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-marker-form",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-same-position",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-named",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-miss-readable",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-order",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "target-bands",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-marker-form",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-same-position",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-named",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-miss-readable",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-order",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "target-bands",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-marker-form",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-same-position",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-named",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-miss-readable",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-order",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "target-bands",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-      "freshHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-      "freshHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-      "freshHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-      "freshHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-      "freshHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
-      "freshHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

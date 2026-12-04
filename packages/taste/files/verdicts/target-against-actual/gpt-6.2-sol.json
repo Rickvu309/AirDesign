@@ -1,579 +1,679 @@
 {
   "block": "target-against-actual",
-  "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+  "definition": "sha256:5b4bde342c6356a68884a9c212026256057e39da31a3156856116cdeb890da78",
   "checklist": "sha256:0efdd39eb5fa999be704c581958b7a013941c3238a0cf89f9159348982d8bac3",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-    "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-    "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-    "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-    "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-    "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+    "clinical": "sha256:0054430f930ee651c0c3cb5c59e3af4e35d8b29744784d82305ea433b9b776ef",
+    "consulting": "sha256:085f8c5b33af90915743cb32e1278e276ed44cbcea05ee15dd63613af6d81d4f",
+    "editorial": "sha256:5a9315ec9ee84018b3ea0923515abea9528277b1566f9cabc316a6902664c093",
+    "midnight": "sha256:8d55fab48eb54d05689ba4499ab5b213f55efd875141456eea4b1c88ceed183f",
+    "neutral": "sha256:852abe3e0e1a1c3a883b6c143ff8d9b090eed7be281eae2ff6baece699f76f5e",
+    "technical": "sha256:46e11d23743e0b0c319b9a30238b145c0f569bd809dd384be3de16aac691bdb4"
   },
   "answers": {
     "clinical": {
       "target-marker-form": {
         "answer": "yes",
-        "evidence": "Each benchmark is a thin vertical tick spanning its bar height, much narrower than the filled actual mark."
+        "evidence": "A narrow vertical stroke crosses the wide Women bar, and the same slim mark is repeated at the benchmark position on the two lower rows."
       },
       "target-same-position": {
         "answer": "yes",
-        "evidence": "Each tick is centered on the same row as its actual bar, including the distant tick on the last row."
+        "evidence": "The detached bottom benchmark stroke is centered on the blue 3.8 bar's row at the same height."
       },
       "target-named": {
         "answer": "yes",
-        "evidence": "The line above the first tick explicitly labels it Benchmark."
+        "evidence": "Benchmark appears above the dark tick that crosses the top actual, directly naming the target mark."
       },
       "target-zero": {
         "answer": "yes",
-        "evidence": "All three bars start at the common left origin and their lengths are proportional to 54.5, 3.6 and 3.8."
+        "evidence": "The long Women bar and both short bars start flush with the same vertical origin. The first is proportionally much longer than the 3.6 and 3.8 bars."
       },
       "target-miss-readable": {
         "answer": "yes",
-        "evidence": "The blue language row ends well before its marker, making the shortfall visible by position."
+        "evidence": "Only the blue 3.8 row leaves a long white gap from the actual tip to its target, while the two grey bars extend through their ticks."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "There are no shaded performance bands behind the bars. The grey Women actual is a single fill crossed by a dark marker."
       },
       "target-order": {
         "answer": "yes",
-        "evidence": "The women bar is furthest above benchmark, First Nations staff is slightly above, and the language row falls below."
+        "evidence": "The rows run from the larger surplus for Women to the small First Nations surplus and then the large language shortfall."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The words Actual and Benchmark name the first bar and target respectively, and each category and value aligns to its row."
+        "evidence": "Actual sits inside the long bar, Benchmark above its narrow marker, and 54.5 right at the endpoint of the bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The marker label Benchmark repeats the headline's wording."
+        "evidence": "The word Benchmark over the Women mark uses the same term as the headline about benchmarks met."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Category, benchmark, actual and value labels all read horizontally."
+        "evidence": "The bottom category uses two left-to-right lines, and its 3.8 callout is horizontal as well."
       },
       "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest name, First language other than English, is a compact phrase that fits on two short lines."
+        "answer": "no",
+        "evidence": "First language other than English appears in full across two lines in the bottom label gutter. The label wraps the long category instead of shortening it."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "All category labels share a right edge next to the starting line, including both lines of the bottom label."
+        "evidence": "Women, First Nations staff and the two lines ending other and English come to the same right edge just before the origin."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark bar and marker labels appear against pale gray or white, with dark row labels on white."
+        "evidence": "The label Actual reads as dark ink within the light grey top bar and the category names are dark against white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "54.5, 3.6 and bold 3.8 are all printed just outside the right ends of their actual bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no upright columns with external values. 54.5 sits right of a long horizontal mark."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "The right column gives staff shares and the ticks show benchmarks, with no labeled IBCS variance marks."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "All three right-side numbers are dark slate against white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold line about two of three benchmarks heads the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The first two bars extend past their markers and the third stops short, matching the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle states the Central West Catchment Management Authority scope, share of staff in percent and 2011."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate title and subtitle lettering stand out on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names the Central West Catchment Management Authority's 2010–11 Annual Report and page 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The citation uses dark blue-gray text on white."
+        "evidence": "No separate variance bar or pin appears. The language gap is visible as space between its actual and benchmark."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "There is no line chart. A short gray First Nations staff bar crosses its black benchmark tick, with the 3.6 value printed at the far right of the row."
+        "evidence": "The image has no data line. Its narrow vertical strokes are reference markers for the three actual bars."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values are shown. The bold 3.8 labels a positive staff share even though its blue bar falls short of the benchmark."
+        "evidence": "There are no negative values on the chart. The shortfall row prints its positive actual share, 3.8."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No actual-value label uses four or more digits. The only three are 54.5, 3.6 and 3.8."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Small dark 3.6 is clear on the white canvas just beyond the short grey bar, and the heavier 3.8 is clear below."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold statement Two of three staff representation benchmarks were met is the first line above the plot."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline gives the visible two-of-three result. Women and First Nations staff pass their markers and the third row falls short."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names the Central West Catchment Management Authority, share of staff as the measure, and 2011 with percent as the unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The header specifies the reporting authority and staff-share percentages for 2011, with the headline providing the benchmark comparison."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy near-black heading and smaller slate authority line stand apart against the white top margin."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer cites page 25 of the Central West Catchment Management Authority 2010–11 Annual Report."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-grey text below the baseline is clearly legible against the white margin, including the small page citation."
       }
     },
     "consulting": {
       "target-marker-form": {
         "answer": "yes",
-        "evidence": "The three benchmarks use narrow navy ticks across the height of the much thicker solid bars."
+        "evidence": "The First Nations reference is a narrow dark tick extending just above and below the thick grey bar. The other rows use the same slender stroke."
       },
       "target-same-position": {
         "answer": "yes",
-        "evidence": "The target tick for each group lines up with the midpoint of its horizontal bar."
+        "evidence": "The middle tick crosses the First Nations staff bar itself, and the bottom tick is level with the cobalt bar's center."
       },
       "target-named": {
         "answer": "yes",
-        "evidence": "Benchmark sits above the top target tick, and the headline uses the same name."
+        "evidence": "The top-right caption reads Benchmark and is centered directly over the first vertical target tick."
       },
       "target-zero": {
         "answer": "yes",
-        "evidence": "All solid bars start at the same left line, with the 3.6 and 3.8 bars about one-fifteenth the length of the 54.5 bar."
+        "evidence": "The cobalt actual and the two grey actuals all begin at the pale origin rule. The top 54.5 bar is sized against the same origin as 3.6."
       },
       "target-miss-readable": {
         "answer": "yes",
-        "evidence": "The accent-colored bottom bar is shorter than the distance to its target tick, leaving a conspicuous gap."
+        "evidence": "A long clear space follows 3.8 before the bottom benchmark tick, a geometric shortfall that remains apparent without the cobalt hue."
       },
       "target-bands": {
         "answer": "n/a",
-        "evidence": "There are no qualitative bands behind the bars, which sit directly on white."
+        "evidence": "The plot has no shaded bands for performance levels. Whitespace surrounds the isolated benchmark tick in the bottom row."
       },
       "target-order": {
         "answer": "yes",
-        "evidence": "Signed gaps descend from the largest benchmark surplus for women to the smaller surplus for First Nations staff and the language shortfall."
+        "evidence": "The first bar clears its marker substantially, the second clears it narrowly, and the last falls well to the left of its marker."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The first bar carries Actual, Benchmark sits above its tick, and the right-aligned values are on the matching category rows."
+        "evidence": "The 3.6 value sits by the end of the middle bar in line with First Nations staff. Its target is separately marked by a vertical tick."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The chart calls the reference Benchmark, as the headline does."
+        "evidence": "The target caption Benchmark uses the same ordinary term as the title's staff representation benchmarks."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All labels, including both lines of the bottom category, read from left to right."
+        "evidence": "Benchmark is level above the first row and the long bottom category reads horizontally across each of its two lines."
       },
       "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The five-word language category wraps cleanly and has no very long wording that requires a short form."
+        "answer": "no",
+        "evidence": "The two-line caption breaks after First language other and retains than English on line two. The display uses the full long phrase."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The Women, First Nations staff and wrapped language labels align to one right edge."
+        "evidence": "The ends of Women, staff and English align on a single vertical edge before the start of the bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy row and marker text contrast with white, and the same navy is legible on the gray bar."
+        "evidence": "Dark navy lettering remains clear within the grey top bar for Actual and on the white category gutter for First Nations staff."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The three positive actual shares each clear their right bar ends. The bold 3.8 sits just outside the cobalt end cap."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "The visual marks are horizontal bars, with no IBCS columns."
+        "evidence": "No vertical columns carry outside labels. The 3.6 mark is a horizontal grey bar with its number beyond the right edge."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "The bar numbers are actual staff shares and there are no labeled IBCS variance marks."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "These are staff survey-style percentage labels in a statistical benchmark comparison, with no IBCS designation."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The numeric labels are dark navy on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large navy sentence above the subtitle serves as the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Women and First Nations staff reach their benchmarks while the language category misses, supporting two of three."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Central West Catchment Management Authority, percentage share of staff and 2011 appear in the subtitle."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The navy headline and dark gray subtitle sit on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footer specifies the authority's 2010–11 Annual Report and the exact page, 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark gray source lettering stands out against white."
+        "evidence": "No plotted mark measures a variance directly. The 54.5 share extends beyond a separate benchmark tick on the top row."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart is shown. The word Actual is printed within the long horizontal Women bar, and Benchmark sits above the vertical tick near its right end."
+        "evidence": "No line chart is present. The data are three horizontal rectangles and isolated vertical ticks."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative numbers in the bars. Even the below-benchmark cobalt mark prints the positive share 3.8."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The displayed shares use one decimal, with even the largest number 54.5 containing just three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 54.5 label is dark navy against the white area at the far right, and 3.6 and 3.8 use the same clear pairing."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large heavy report of two met benchmarks heads the chart above the authority line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's count of two met benchmarks matches the two short distances past markers on the top and middle rows and the one bottom miss."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Directly below the title, Central West Catchment Management Authority, share of staff, 2011 (%) identifies the scope, measure, time and unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle provides the full reporting-unit name and the 2011 share of staff in percent, under a title about benchmark attainment."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark navy title is visibly distinct on white, with the smaller dark grey authority line also clear beneath it."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "At the foot the text gives the authority's 2010–11 Annual Report and narrows the citation to p. 25."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source text has enough darkness on white to keep the year range and the page number readable."
       }
     },
     "editorial": {
       "target-marker-form": {
         "answer": "yes",
-        "evidence": "Three slim dark vertical ticks show benchmarks while the actuals are substantially thicker solid bars."
+        "evidence": "The long grey actual is crossed near its tip by a thin ink stroke, mirrored by individual slim strokes for First Nations staff and language."
       },
       "target-same-position": {
         "answer": "yes",
-        "evidence": "The two ticks that cross actual bars and the isolated bottom tick each share their bar's centerline."
+        "evidence": "The stroke beyond the rust bar is vertically centered on that bar's row, as the two strokes within grey bars are on theirs."
       },
       "target-named": {
         "answer": "yes",
-        "evidence": "Benchmark appears directly above the tick on the women's bar."
+        "evidence": "The word Benchmark is printed above the upper tick in the open cream area."
       },
       "target-zero": {
         "answer": "yes",
-        "evidence": "The three actuals start from the same left line and their lengths have the ratio implied by the shown values."
+        "evidence": "The three bar starts meet the same grey vertical rule, with the two roughly 4% shares using only a small fraction of the 54.5 bar's length."
       },
       "target-miss-readable": {
         "answer": "yes",
-        "evidence": "The brown bottom bar ends far to the left of the benchmark tick, showing the miss even in grayscale."
+        "evidence": "The rust bar stops just before the bold 3.8 label, well away from the benchmark stroke farther along that same row."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "No shaded performance bands are drawn. The 3.8 row simply has its rust actual and distant black tick on cream."
       },
       "target-order": {
         "answer": "yes",
-        "evidence": "The signed difference goes from the largest excess on Women to a smaller excess on First Nations staff to the language category's deficit."
+        "evidence": "The over-benchmark distance is larger for Women than First Nations staff, followed by the sizeable negative gap on the last row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Actual appears inside the top bar, Benchmark is above its tick and the three values each share their category's row."
+        "evidence": "The Benchmark caption is over the skinny vertical mark, whereas Actual is centered in the thick grey bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The tick annotation uses Benchmark, the term used in the headline."
+        "evidence": "Benchmark above the marker echoes benchmarks in the statement of the finding, with Actual directly identifying the observed measure."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The names, annotation words and three values are all horizontal."
+        "evidence": "The 54.5 top value and the Benchmark caption both sit on horizontal text baselines."
       },
       "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The longest category is a short descriptive phrase that fits in two lines and retains its precise meaning."
+        "answer": "no",
+        "evidence": "The long bottom category occupies two rows of text beside the rust mark. Its complete wording is First language other than English."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The right edges of the category text, including the wrapped final category, sit in one column."
+        "evidence": "The category row endings line up flush right with a uniform cream gutter before the origin, including both lines of the language label."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark text is strong against the cream slide and the pale gray inside the top bar."
+        "evidence": "First Nations staff is nearly black on cream and Actual remains strongly legible inside the warm grey fill."
       },
       "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "The bars compare staff shares with benchmarks and the exhibit shows no IBCS scenario notation."
+        "answer": "yes",
+        "evidence": "3.6 is just past the tip of the short grey actual, and 54.5 and 3.8 likewise follow their respective tips to the right."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "The exhibit contains horizontal bars and no vertical IBCS columns."
+        "evidence": "No outside-labeled vertical columns appear. The rust rectangle extends horizontally with 3.8 beside its tip."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Only actual staff shares are labeled numerically, with no IBCS variance mark."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The three values appear in near-black against cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold two-of-three statement is clearly the chart headline."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The top two fills pass their benchmark and the bottom one falls short, exactly the count in the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the authority, the proportion measured in percent and the year 2011."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The nearly black title and dark taupe subtitle stand out against cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source cites the named authority, the 2010–11 Annual Report and page 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark taupe source text contrasts with the warm cream field."
+        "evidence": "There are no variance marks. The rust fill represents the actual share, with the miss indicated by the unreached standalone benchmark."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "The exhibit has no line chart. Two gray horizontal bars reach past their benchmark ticks, while the rust-colored bottom bar ends before its tick."
+        "evidence": "There is no line series. A baseline and short vertical benchmark ticks accompany the horizontal actuals."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No displayed values are negative. The bottom row's actual is 3.8 despite its visible benchmark miss."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There are no labels over three digits. The plot uses one decimal for its largest actual of 54.5 and for both smaller shares."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold 3.8 and regular 3.6 are dark ink in the blank cream space over their respective rows."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark headline about two of three benchmarks begins at the left margin over the smaller authority text."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The heading matches the chart's two intercepted ticks and one tick to the right of the rust actual."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warmer subtitle supplies the Central West authority, share of staff, percent units and 2011 time point."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title block identifies the authority as the reporting body and frames staff shares in percent for 2011 against benchmarks."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The nearly black heading and darker brown subtitle both read clearly on the cream background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The precise authority report, 2010–11 Annual Report, is named in the footer with the page 25 locator."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Even at its smaller size the brown credit is separated clearly from cream, including the p. 25 at the end."
       }
     },
     "midnight": {
       "target-marker-form": {
         "answer": "yes",
-        "evidence": "Each benchmark is a narrow white vertical tick across the height of its thick horizontal actual bar."
+        "evidence": "The target is a fine white stroke on each row. The upper two strokes cross broad grey actuals and the bottom one uses the same form beyond the bar."
       },
       "target-same-position": {
         "answer": "yes",
-        "evidence": "The three white ticks are vertically centered on the same rows as the three actual bars."
+        "evidence": "The detached white marker sits on the blue language row's centerline, matching the way the white strokes are centered in the upper rows."
       },
       "target-named": {
         "answer": "yes",
-        "evidence": "The light text above the first white tick reads Benchmark."
+        "evidence": "The white Benchmark caption identifies the narrow white mark above the end of the Women bar."
       },
       "target-zero": {
         "answer": "yes",
-        "evidence": "All bars share a left origin and their proportions agree with the three positive staff-share values."
+        "evidence": "The slate and blue bars all have left edges flush with the vertical rule, and their lengths reflect the large difference between 54.5 and the two small values."
       },
       "target-miss-readable": {
         "answer": "yes",
-        "evidence": "The bright bottom bar stops substantially short of the white benchmark marker."
+        "evidence": "A wide navy gap separates the blue 3.8 actual from the isolated white target. The two upper actuals cross their respective white strokes."
       },
       "target-bands": {
         "answer": "n/a",
-        "evidence": "The dark plot area is uniform and contains no shaded performance bands."
+        "evidence": "The chart has no bands for poor, satisfactory or good. The dark field is flat behind the bar ends and lone bottom tick."
       },
       "target-order": {
         "answer": "yes",
-        "evidence": "The first row clears its tick by the most, the middle row clears it by less, and the lowest row misses."
+        "evidence": "The signed gap decreases from the long overage on top to the smaller overage in the middle and the well-short final row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The top gray bar carries Actual, its white tick has Benchmark above it, and each end value stays on its category row."
+        "evidence": "Actual is written in white inside the wide slate bar. Benchmark aligns over the separate white stroke that cuts through the bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The actual mark is named directly and Benchmark repeats the title's reference term."
+        "evidence": "The bright target caption uses Benchmark, matching the term in the large two-of-three headline."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All white label text is horizontal, including the wrapped bottom row name."
+        "evidence": "Both lines of the language category and the bright 3.8 beside its bar read horizontally in the lower chart."
       },
       "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The language category is a compact phrase that fits in two short unambiguous lines."
+        "answer": "no",
+        "evidence": "The white bottom category remains First language other than English in full. It takes up two lines beside the dark origin."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "The row text aligns to one right edge just left of the common origin."
+        "evidence": "The long label's two lines terminate at the same boundary as Women and First Nations staff, immediately left of the grey origin."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The near-white labels contrast with the dark navy field and with the charcoal bar under Actual."
+        "evidence": "White Women and First Nations staff stand against navy. The Actual word is light enough to remain distinct in the slate fill."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "White text sits to the right of each tip, including 54.5 past the slate end and 3.8 past the blue end."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "The plotted staff shares are horizontal bars and there are no IBCS columns."
+        "evidence": "External values do not accompany upright columns. 3.6 sits beside the end of a horizontal slate bar."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "The exhibit shows actual shares and reference ticks with no labeled IBCS variance mark."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "All three value labels are near-white on dark navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large white sentence at the top is the chart title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The top two bars pass their white ticks and the third stays short, as the headline's two of three says."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the reporting authority, the share of staff in percent and 2011."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The headline is white and the subtitle light slate on deep navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footer gives the authority's name, 2010–11 Annual Report and page 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The citation is light slate text against the dark navy field."
+        "evidence": "There is no dedicated variance mark. The blue rectangle labels the 3.8 actual and the threshold is the distant white stroke."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "There is no line chart. Three distinct white benchmark strokes are drawn on a dark field, one per horizontal staff-share bar."
+        "evidence": "There is no plotted line to label selectively. The only bright strokes are isolated benchmarks for the bars."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "There are no negative values. The right edge lists three positive shares of staff (54.5, 3.6 and 3.8 percent), and all three bars extend rightward from the same baseline."
+        "evidence": "No negative figure is shown. The highlighted bottom actual is the positive staff share 3.8."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The white numeric callouts have at most three digits. The longest is 54.5 at the far right."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The white numbers appear on uninterrupted navy outside their fills. Even the regular-weight 3.6 reads clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The upper chart starts with a bolder, larger white line stating that two of three benchmarks were met."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Two slate bars extend beyond their vertical strokes, and the blue bar falls short, exactly the count named by the white headline."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The light slate subtitle gives the full authority name and specifies the 2011 share of staff in percent."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and subtitle together specify the Central West reporting authority, benchmark comparison and 2011 staff percentages."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline text is bright against navy, and the smaller authority line uses a lighter grey with clear edges on that field."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The lower credit names the Central West Catchment Management Authority report for 2010–11 and its specific page 25."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source's light slate lettering stays legible on the dark lower margin through the report date and page citation."
       }
     },
     "neutral": {
       "target-marker-form": {
         "answer": "yes",
-        "evidence": "Each benchmark is shown as a narrow dark tick a little longer than the actual bar's height."
+        "evidence": "Each benchmark uses a narrow black rule, clearly less substantial than the filled bar, including the tick through the middle grey actual."
       },
       "target-same-position": {
         "answer": "yes",
-        "evidence": "Each benchmark is centered on its own actual bar's row, even when positioned beyond the end."
+        "evidence": "The first two rules pierce their bars and the isolated bottom rule is centered at the same vertical position as its own blue actual."
       },
       "target-named": {
         "answer": "yes",
-        "evidence": "The first marker is directly named Benchmark above its tick."
+        "evidence": "A direct Benchmark label is centered above the reference stroke near the top-right of the plot."
       },
       "target-zero": {
         "answer": "yes",
-        "evidence": "The filled bars share the same left starting line and their lengths mirror the ratio of the displayed values."
+        "evidence": "The flat starts of all three horizontal fills share one vertical axis. The short 3.6 and 3.8 bars take up comparable fractions of the 54.5 length."
       },
       "target-miss-readable": {
         "answer": "yes",
-        "evidence": "The blue language bar ends visibly before its benchmark tick, leaving a wide gap."
+        "evidence": "The bottom 3.8 bar ends well to the left of its black tick, unlike the top two bars which continue to the right of theirs."
       },
       "target-bands": {
         "answer": "n/a",
-        "evidence": "The three rows have plain white space behind the marks and no performance bands."
+        "evidence": "No qualitative background bands appear. The lower blue bar and black benchmark sit on a plain white field."
       },
       "target-order": {
         "answer": "yes",
-        "evidence": "The chart descends by signed gap, from the women's surplus through the smaller First Nations surplus to the language deficit."
+        "evidence": "Reading downward, the gap changes from a clear overage for Women to a small overage for First Nations staff and then a large miss."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Category names and percentages align by row, while Actual and Benchmark label the filled bar and reference tick on the first row."
+        "evidence": "54.5 follows the top bar end while Benchmark sits directly above the separate tick near that end."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The direct marker name Benchmark agrees with the headline's use of benchmarks."
+        "evidence": "The headline says the representation benchmarks were met and the label directly names the tick Benchmark."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The category and mark labels and the numbers read horizontally."
+        "evidence": "The labels at the bar starts and the figures at the tips share the same horizontal reading direction, including the split language label."
+      },
+      "label-long-category": {
+        "answer": "no",
+        "evidence": "The blue row's category takes two full lines ending in other and English. No part of First language other than English is condensed."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "Each category label is right-aligned immediately before the common bar origin."
+        "evidence": "Women ends at the same right alignment as First Nations staff and the two lines beside the blue bar."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black category and benchmark labels contrast with white, and Actual is dark on light gray."
+        "evidence": "Benchmark is dark on white, and the nearly black Actual label stands out inside the light grey Women bar."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The 3.8 actual is in the gap just right of its blue end. Both grey actuals also carry their positive value outside the right edge."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "There are no vertical columns with outside values. The 54.5 callout follows the top horizontal rectangle."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "Actual staff shares are labeled, and the benchmark gaps have no IBCS variance marks."
+        "evidence": "The image has no signed variance marks. It shows actual shares and benchmark strokes on the same rows."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "The chart contains horizontal bars and individual reference ticks with no line series."
+        "evidence": "A line series is absent. Benchmark points are represented by separate vertical ticks rather than connected points."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative values. The smallest printed share is 3.6 and all actuals extend right from the origin."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No displayed actual uses more than three digits. The two lower numbers are just 3.6 and 3.8."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The three values are almost black on white."
+        "evidence": "The dark glyphs for 54.5 are clear in the white area beside the top tip, with equally distinct 3.6 and bold 3.8 below."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold headline sits above the authority and measure subtitle."
+        "evidence": "The prominent opening line identifies the chart as a finding about the three staff representation benchmarks."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Two bars clear their benchmark markers and one does not, as the title says."
+        "evidence": "Two bar ends lie to the right of their ticks and one lies to the left, corresponding to the count of successes in the title."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle states the authority's workforce, the percentage share measure and the year 2011."
+        "evidence": "The grey subtitle identifies Central West Catchment Management Authority and describes the plotted data as share of staff, 2011 (%)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The reporting unit, staff share percentage, year and benchmark scenario are all specified in the two-line title block."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The nearly black title and gray subtitle support strong contrast with white."
+        "evidence": "The black finding and grey details both have clear dark strokes on the white header background."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The citation identifies the Central West Catchment Management Authority's 2010–11 Annual Report, page 25."
+        "evidence": "The credit identifies a specific annual report from the authority, dates it 2010–11 and cites p. 25."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The gray source lettering sits against white."
+        "evidence": "The grey source has a clearly defined baseline and legible report title in the white footer area."
       }
     },
     "technical": {
       "target-marker-form": {
         "answer": "yes",
-        "evidence": "A thin navy tick spanning the bar height marks each benchmark, with actuals drawn as thick fills."
+        "evidence": "A slim navy tick crosses the top silver-grey bar with short overhangs. The same thin vertical form marks the two other benchmarks."
       },
       "target-same-position": {
         "answer": "yes",
-        "evidence": "The benchmark marks share their corresponding actual bar's vertical center."
+        "evidence": "The separate lower tick has its center at the level of the 3.8 bar and value, with an equivalent pairing on the middle and top rows."
       },
       "target-named": {
         "answer": "yes",
-        "evidence": "Benchmark appears above the first narrow mark."
+        "evidence": "Benchmark is written above the upper navy stroke, which visually distinguishes the target from the fill labelled Actual."
       },
       "target-zero": {
         "answer": "yes",
-        "evidence": "The bars all begin at the common left origin and scale in proportion to the printed positive values."
+        "evidence": "The starts of the two silver-grey rectangles and the blue rectangle line up with the left-hand rule, and their lengths scale with the printed shares."
       },
       "target-miss-readable": {
         "answer": "yes",
-        "evidence": "The dark blue bottom bar falls substantially short of its own navy tick, so position encodes the miss."
+        "evidence": "The blue actual and its bold number end long before the navy benchmark stroke in the same row. The shape and spacing alone show the miss."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "Shaded performance bands are absent. The short First Nations actual has one silver-grey fill on a pale field with a navy tick."
       },
       "target-order": {
         "answer": "yes",
-        "evidence": "The signed benchmark gaps descend from the large top-row surplus through the small middle-row surplus to the last row's shortfall."
+        "evidence": "The amount by which the bar tip exceeds its target goes from clearly positive at 54.5 to slightly positive at 3.6 and negative at 3.8."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The first row explicitly names both mark types, and the category names and staff-share values line up in their respective rows."
+        "evidence": "The dark Actual text sits inside the upper fill, with its value aligned after the tip and the Benchmark word immediately over the thin stroke."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The tick's label uses the term Benchmark from the headline."
+        "evidence": "The dark marker caption spells out Benchmark from the headline, and Actual is a plain description of the observed staff share."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The three category names, mark labels and values run left to right."
+        "evidence": "The 54.5 figure, the three left labels and Benchmark all use horizontal baselines on the cool field."
       },
       "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The language category fits in two short lines and the other two categories are brief."
+        "answer": "no",
+        "evidence": "The bottom category still spells out First language other than English across a two-line label aligned to the axis. The wording is unshortened."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "All three category label boxes end at the same right edge."
+        "evidence": "Both lines of the bottom name share the same right boundary as the shorter two names just before the origin rule."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text contrasts with the pale blue-gray field and the top bar's light fill."
+        "evidence": "The dark Actual label is clear inside the silvery bar while the navy category names remain distinct over the lighter surrounding field."
       },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "The labels give actual staff shares and the benchmark gap is shown by position without a labeled IBCS variance mark."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "This general staff-share chart uses simple actual and benchmark labels without visible IBCS notation."
-      },
-      "value-label-contrast": {
+      "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "The values at right use dark navy on pale blue-gray."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold result about meeting two benchmarks sits at the head of the exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The first two actuals exceed their markers and the language value misses its marker, matching the title's count."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives Central West Catchment Management Authority, share of staff in percent and 2011."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy and slate header lettering stands out on the pale background."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The bottom citation names the authority, the 2010–11 Annual Report and its page 25."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The dark slate source is clear against pale blue-gray."
+        "evidence": "Each positive value appears in the open area just past its own bar end. The first reads 54.5 and the lower pair read 3.6 and 3.8."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "There are no outside labels on vertical columns. The bars extend horizontally, and 54.5 appears just to the right of the Women bar."
+        "evidence": "No externally labelled vertical columns occur. The 3.8 is beyond a blue horizontal bar's right tip."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "The plot omits independent variance marks. Its narrow rule beyond the blue actual indicates the benchmark level."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "There is no line chart. In the bottom row the bar for staff whose first language is other than English stops well short of a standalone vertical benchmark mark."
+        "evidence": "No line chart is present. The broad grey Women actual has 54.5 after its tip and a thin standalone target tick across the bar."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no signed negative values. The bar with the shortfall still reports a positive staff share of 3.8."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The data labels have no more than three digits. The two-digit whole part in 54.5 is the largest among the three."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 3.6 and 3.8 at the shorter bar ends read in deep navy against the open pale blue-grey area."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The dark heavy line identifying the two-of-three staff benchmark outcome is set above the rest of the exhibit."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title describes the count visible in the plot, with both silver-grey bars reaching past their ticks and the blue one stopping well short."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the Central West authority, share of staff as the statistic and 2011 (%) as period and unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading gives the benchmark scenario and its context line supplies the reporting authority and staff percentages for 2011."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy title and thinner slate-blue subtitle are both clearly distinguishable on the pale field above the bars."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The bottom attribution points to the Central West Catchment Management Authority 2010–11 Annual Report, down to the page number."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footnote is dark slate on the cool light margin, with distinctly readable numerals in 2010–11 and p. 25."
       }
     }
   },
@@ -982,50 +1082,581 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:95fb4900f430b950ccc877029cafa40de24822e053c752756a9949c253c92f79",
+      "checklist": "sha256:0efdd39eb5fa999be704c581958b7a013941c3238a0cf89f9159348982d8bac3",
+      "images": {
+        "clinical": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
+        "consulting": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
+        "editorial": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
+        "midnight": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
+        "neutral": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
+        "technical": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Each benchmark is a thin vertical tick spanning its bar height, much narrower than the filled actual mark."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Each tick is centered on the same row as its actual bar, including the distant tick on the last row."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "The line above the first tick explicitly labels it Benchmark."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "All three bars start at the common left origin and their lengths are proportional to 54.5, 3.6 and 3.8."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The blue language row ends well before its marker, making the shortfall visible by position."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "The women bar is furthest above benchmark, First Nations staff is slightly above, and the language row falls below."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The words Actual and Benchmark name the first bar and target respectively, and each category and value aligns to its row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The marker label Benchmark repeats the headline's wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Category, benchmark, actual and value labels all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest name, First language other than English, is a compact phrase that fits on two short lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "All category labels share a right edge next to the starting line, including both lines of the bottom label."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark bar and marker labels appear against pale gray or white, with dark row labels on white."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The right column gives staff shares and the ticks show benchmarks, with no labeled IBCS variance marks."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "All three right-side numbers are dark slate against white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold line about two of three benchmarks heads the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The first two bars extend past their markers and the third stops short, matching the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle states the Central West Catchment Management Authority scope, share of staff in percent and 2011."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate title and subtitle lettering stand out on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names the Central West Catchment Management Authority's 2010–11 Annual Report and page 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The citation uses dark blue-gray text on white."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart. A short gray First Nations staff bar crosses its black benchmark tick, with the 3.6 value printed at the far right of the row."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values are shown. The bold 3.8 labels a positive staff share even though its blue bar falls short of the benchmark."
+          }
+        },
+        "consulting": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "The three benchmarks use narrow navy ticks across the height of the much thicker solid bars."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The target tick for each group lines up with the midpoint of its horizontal bar."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark sits above the top target tick, and the headline uses the same name."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "All solid bars start at the same left line, with the 3.6 and 3.8 bars about one-fifteenth the length of the 54.5 bar."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The accent-colored bottom bar is shorter than the distance to its target tick, leaving a conspicuous gap."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "There are no qualitative bands behind the bars, which sit directly on white."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "Signed gaps descend from the largest benchmark surplus for women to the smaller surplus for First Nations staff and the language shortfall."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The first bar carries Actual, Benchmark sits above its tick, and the right-aligned values are on the matching category rows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The chart calls the reference Benchmark, as the headline does."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels, including both lines of the bottom category, read from left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The five-word language category wraps cleanly and has no very long wording that requires a short form."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The Women, First Nations staff and wrapped language labels align to one right edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy row and marker text contrast with white, and the same navy is legible on the gray bar."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The visual marks are horizontal bars, with no IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The bar numbers are actual staff shares and there are no labeled IBCS variance marks."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "These are staff survey-style percentage labels in a statistical benchmark comparison, with no IBCS designation."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The numeric labels are dark navy on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large navy sentence above the subtitle serves as the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Women and First Nations staff reach their benchmarks while the language category misses, supporting two of three."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Central West Catchment Management Authority, percentage share of staff and 2011 appear in the subtitle."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The navy headline and dark gray subtitle sit on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer specifies the authority's 2010–11 Annual Report and the exact page, 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gray source lettering stands out against white."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is shown. The word Actual is printed within the long horizontal Women bar, and Benchmark sits above the vertical tick near its right end."
+          }
+        },
+        "editorial": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Three slim dark vertical ticks show benchmarks while the actuals are substantially thicker solid bars."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The two ticks that cross actual bars and the isolated bottom tick each share their bar's centerline."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark appears directly above the tick on the women's bar."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "The three actuals start from the same left line and their lengths have the ratio implied by the shown values."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The brown bottom bar ends far to the left of the benchmark tick, showing the miss even in grayscale."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "The signed difference goes from the largest excess on Women to a smaller excess on First Nations staff to the language category's deficit."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Actual appears inside the top bar, Benchmark is above its tick and the three values each share their category's row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The tick annotation uses Benchmark, the term used in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The names, annotation words and three values are all horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The longest category is a short descriptive phrase that fits in two lines and retains its precise meaning."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The right edges of the category text, including the wrapped final category, sit in one column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark text is strong against the cream slide and the pale gray inside the top bar."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "The bars compare staff shares with benchmarks and the exhibit shows no IBCS scenario notation."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains horizontal bars and no vertical IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Only actual staff shares are labeled numerically, with no IBCS variance mark."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The three values appear in near-black against cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold two-of-three statement is clearly the chart headline."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The top two fills pass their benchmark and the bottom one falls short, exactly the count in the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies the authority, the proportion measured in percent and the year 2011."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The nearly black title and dark taupe subtitle stand out against cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source cites the named authority, the 2010–11 Annual Report and page 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark taupe source text contrasts with the warm cream field."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no line chart. Two gray horizontal bars reach past their benchmark ticks, while the rust-colored bottom bar ends before its tick."
+          }
+        },
+        "midnight": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Each benchmark is a narrow white vertical tick across the height of its thick horizontal actual bar."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The three white ticks are vertically centered on the same rows as the three actual bars."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "The light text above the first white tick reads Benchmark."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "All bars share a left origin and their proportions agree with the three positive staff-share values."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The bright bottom bar stops substantially short of the white benchmark marker."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "The dark plot area is uniform and contains no shaded performance bands."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "The first row clears its tick by the most, the middle row clears it by less, and the lowest row misses."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The top gray bar carries Actual, its white tick has Benchmark above it, and each end value stays on its category row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The actual mark is named directly and Benchmark repeats the title's reference term."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All white label text is horizontal, including the wrapped bottom row name."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The language category is a compact phrase that fits in two short unambiguous lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The row text aligns to one right edge just left of the common origin."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The near-white labels contrast with the dark navy field and with the charcoal bar under Actual."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The plotted staff shares are horizontal bars and there are no IBCS columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The exhibit shows actual shares and reference ticks with no labeled IBCS variance mark."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "All three value labels are near-white on dark navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large white sentence at the top is the chart title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The top two bars pass their white ticks and the third stays short, as the headline's two of three says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the reporting authority, the share of staff in percent and 2011."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is white and the subtitle light slate on deep navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer gives the authority's name, 2010–11 Annual Report and page 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The citation is light slate text against the dark navy field."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart. Three distinct white benchmark strokes are drawn on a dark field, one per horizontal staff-share bar."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative values. The right edge lists three positive shares of staff (54.5, 3.6 and 3.8 percent), and all three bars extend rightward from the same baseline."
+          }
+        },
+        "neutral": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "Each benchmark is shown as a narrow dark tick a little longer than the actual bar's height."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "Each benchmark is centered on its own actual bar's row, even when positioned beyond the end."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "The first marker is directly named Benchmark above its tick."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "The filled bars share the same left starting line and their lengths mirror the ratio of the displayed values."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The blue language bar ends visibly before its benchmark tick, leaving a wide gap."
+          },
+          "target-bands": {
+            "answer": "n/a",
+            "evidence": "The three rows have plain white space behind the marks and no performance bands."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "The chart descends by signed gap, from the women's surplus through the smaller First Nations surplus to the language deficit."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and percentages align by row, while Actual and Benchmark label the filled bar and reference tick on the first row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The direct marker name Benchmark agrees with the headline's use of benchmarks."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The category and mark labels and the numbers read horizontally."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Each category label is right-aligned immediately before the common bar origin."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black category and benchmark labels contrast with white, and Actual is dark on light gray."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "Actual staff shares are labeled, and the benchmark gaps have no IBCS variance marks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart contains horizontal bars and individual reference ticks with no line series."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The three values are almost black on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold headline sits above the authority and measure subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Two bars clear their benchmark markers and one does not, as the title says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle states the authority's workforce, the percentage share measure and the year 2011."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The nearly black title and gray subtitle support strong contrast with white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The citation identifies the Central West Catchment Management Authority's 2010–11 Annual Report, page 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The gray source lettering sits against white."
+          }
+        },
+        "technical": {
+          "target-marker-form": {
+            "answer": "yes",
+            "evidence": "A thin navy tick spanning the bar height marks each benchmark, with actuals drawn as thick fills."
+          },
+          "target-same-position": {
+            "answer": "yes",
+            "evidence": "The benchmark marks share their corresponding actual bar's vertical center."
+          },
+          "target-named": {
+            "answer": "yes",
+            "evidence": "Benchmark appears above the first narrow mark."
+          },
+          "target-zero": {
+            "answer": "yes",
+            "evidence": "The bars all begin at the common left origin and scale in proportion to the printed positive values."
+          },
+          "target-miss-readable": {
+            "answer": "yes",
+            "evidence": "The dark blue bottom bar falls substantially short of its own navy tick, so position encodes the miss."
+          },
+          "target-order": {
+            "answer": "yes",
+            "evidence": "The signed benchmark gaps descend from the large top-row surplus through the small middle-row surplus to the last row's shortfall."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The first row explicitly names both mark types, and the category names and staff-share values line up in their respective rows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The tick's label uses the term Benchmark from the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The three category names, mark labels and values run left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The language category fits in two short lines and the other two categories are brief."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "All three category label boxes end at the same right edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text contrasts with the pale blue-gray field and the top bar's light fill."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The labels give actual staff shares and the benchmark gap is shown by position without a labeled IBCS variance mark."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "This general staff-share chart uses simple actual and benchmark labels without visible IBCS notation."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The values at right use dark navy on pale blue-gray."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold result about meeting two benchmarks sits at the head of the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The first two actuals exceed their markers and the language value misses its marker, matching the title's count."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives Central West Catchment Management Authority, share of staff in percent and 2011."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy and slate header lettering stands out on the pale background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The bottom citation names the authority, the 2010–11 Annual Report and its page 25."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark slate source is clear against pale blue-gray."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "There are no outside labels on vertical columns. The bars extend horizontally, and 54.5 appears just to the right of the Women bar."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart. In the bottom row the bar for staff whose first language is other than English stops well short of a standalone vertical benchmark mark."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-      "freshHash": "sha256:c354525375e4edda50dc3eebd51fa22f2523cf372c3e6c7ebbb722436e306de6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-      "freshHash": "sha256:c9e14887f2fd29d39929dfb909bd90b368a5b847ec212954290fe25eb38021ab",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-      "freshHash": "sha256:6b2f0da82fc883b093fd7051dd14c152fe1f6d30934827560d2c7ae19f868c52",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-      "freshHash": "sha256:f61117a0f27c09ca3469382da6a08d530ad9828e9f930625d035f6936da69e9c",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-      "freshHash": "sha256:e94da8952d6d91e50159c4ea47b558b9c747e05f1f69c5a26c96bceea8fe1ccd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
-      "freshHash": "sha256:fd5b5456b5c87ab41a36948c0fa03a5249e7392675f60ee4c5aeb38d9865f4bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

@@ -6,6 +6,7 @@ import {
   chartFrame,
   zeroAxis,
   conciseValue,
+  digitsOf,
   plotLabelHeight,
   shown,
   subtitleMeaning,
@@ -70,6 +71,11 @@ export const stackedColumn = defineBlock({
     const partKeys = stack.map((each) => keyed[given.indexOf(each)]!)
     const periodKeys = keysOf(periods)
     const amounts = stack.map(([, values]) => values.map((value) => value!))
+    const values = amounts.flat()
+    const magnitude = Math.floor(Math.log10(Math.max(...values)))
+    const digits = Math.min(digitsOf(values), Math.max(0, 2 - magnitude))
+    const segmentValue = (value: number) =>
+      magnitude >= -2 && magnitude <= 2 ? shown(value, digits, suffix) : conciseValue(value, suffix)
     const totals = periods.map((_, i) => amounts.reduce((sum, values) => sum + values[i]!, 0))
     const normalised = variant === "100%"
     if (totals.some((total) => !Number.isFinite(total) || (normalised && total === 0)))
@@ -167,9 +173,10 @@ export const stackedColumn = defineBlock({
                             name: `Value: ${place}`,
                             text: normalised
                               ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, "%")
-                              : conciseValue(value, suffix),
+                              : segmentValue(value),
                             side: "inside",
                             on: lit ? "accent" : "page",
+                            figures: "tabular",
                           },
                           { plot: { x: i, y: (from + to) * half } },
                         ),

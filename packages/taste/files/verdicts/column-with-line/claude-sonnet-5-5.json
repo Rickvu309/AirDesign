@@ -1,706 +1,14 @@
 {
   "block": "column-with-line",
-  "definition": "sha256:e636172fd9b8a2fcb17b9215239237dea448674a95440d222bc7fec844b3c562",
+  "definition": "sha256:27a6dbe9d98fe4b21d0ee7c02982ac539b9265860d8b1e89cc2ceab9f3fbe49e",
   "checklist": "sha256:fce791607a6b86d4d1a8a2571ce12f6291eec8c8edccb75450ea82cda583d1d6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:7d20ab03265b7a6c0e73f2cf5476787247a3a3b81cd2a5e2ce070bf97c8cf94e",
-    "consulting": "sha256:22a6c44f072f9b23206169c7367ce45ff9d46b44e9a8659f0afe101033c17135",
-    "editorial": "sha256:0366cb1b35a0072e52ab87eb87828be700fa68970f44da089e7bcce50455cd9f",
-    "midnight": "sha256:19a3ac82e5d98ab64f8865f09e4d49ba9854d19757c25a21c41caa61063c0a83",
-    "neutral": "sha256:d5e3e2d711e278a098b5bd7b95b667a92c2dd50cefd71c534b7f6285e87376c4",
-    "technical": "sha256:88ce6b9e15abb1890af8fde379ce68e4e33cd98fe9b5aebef5259e5a428f54d0"
-  },
-  "answers": {
-    "clinical": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "Royal-blue columns show passengers in millions (3.94 to 5.71) while the slate line shows annual growth in percent on the same five years, related but different measures."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "Line vertices at x=265, 557, 848, 1140 and 1432 sit exactly over the centres of the five columns, sharing one year axis."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "Right-hand labels name each series with its unit: 'Annual growth, %' beside the black line and 'Passengers, millions' beside the blue columns, so the two measures differ in unit and are identified."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "All five blue columns rise from the grey baseline at y=855 with no axis break; the 5.71 column is about 1.45 times the 3.94 one, matching the values."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "A single dark slate line runs from 1956 to 1960 above the columns."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "Right-hand series labels read 'Passengers, millions' beside the columns and 'Annual growth, %' beside the line, repeated in the subtitle 'millions and %'."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "The line carries 15.6% at its first point (also its high), 3.4% at the 1958 low and 11.2% at the last point."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "Categories are the years 1956, 1957, 1958, 1959 and 1960 along the baseline."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the chart uses five vertical blue columns with a line above."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Positive values 3.94, 4.42, 4.57, 5.14 and 5.71 are printed above their column tops, outside the fill."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear; the slide shows plain columns and a growth line rather than delta bars."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only three of five line points are labelled (15.6%, 3.4%, 11.2%), the start, low and end that support the slowdown message; 1957 and 1959 stay unlabelled."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: every column and every growth rate is positive, from 3.4% to 15.6%."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value labels longer than three digits: columns read 3.94 to 5.71 and the line reads 15.6%, 3.4% and 11.2%, all short figures on a white slide."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black value labels on white sit well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Year labels sit directly beneath each column and the two series labels sit to the right at the line's and columns' heights, so each label's target is clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The series labels 'Passengers, millions' and 'Annual growth, %' repeat the subtitle's 'passengers and annual growth'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All year, value and series labels are set horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: categories are four-digit years such as 1958 along the base."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars; the category labels sit below vertical columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on white, and slate year labels, stay readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold left-aligned title 'Airline traffic rose every year, but growth slowed sharply in 1958' sits above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline states the finding visible in the exhibit: columns climb every year while the line dips to 3.4% in 1958."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Slate subtitle 'International airline passengers and annual growth, 1956–1960, millions and %' names measure, unit, period and the international coverage."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Title plus subtitle let a reader identify international airline traffic, passengers in millions and growth in percent, for 1956 to 1960."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold title and a slate subtitle against white both exceed 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Footer reads 'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)', naming the authors and dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on white reads at roughly 6:1."
-      }
-    },
-    "consulting": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "Electric-blue columns carry passenger volume in millions and a dark navy line carries annual growth percent for the same years, so the two are related but different."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "Each line vertex lines up over its column centre, from x=265 for 1956 to x=1432 for 1960."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "The bright blue columns are tagged 'Passengers, millions' and the dark navy line 'Annual growth, %' at the right edge, so each measure and its different unit is stated directly."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "Bright blue columns all start on the grey baseline near y=855; heights 164 and 232 px keep the proportion of 3.94 to 5.71, with no break."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "Exactly one navy line crosses the chart, dipping at 1958."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "Labels at the right edge say 'Passengers, millions' and 'Annual growth, %' and the grey subtitle repeats 'millions and %'."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "Labels 15.6% at the start and high, 3.4% beneath the 1958 trough and 11.2% at the right end cover first, last, highest and lowest."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "The five categories are consecutive years 1956 to 1960."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are on this slide, which has vertical blue columns instead."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Each passenger value, for example 5.14 over 1959, is placed above its column top and clear of the blue fill."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks exist, only absolute-value columns plus a growth line."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Just the first, lowest and last growth points carry labels, leaving 1957 and 1959 clean so the 1958 dip stands out."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "Every figure is positive, from 3.4% up to 15.6% and 3.94 up to 5.71, so no negative format arises."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value labels longer than three digits appear: the labels are 3.94, 4.42, 4.57, 5.14, 5.71 above columns and three short percentages around the navy line."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black value labels on white have strong contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Years sit under their columns and series names are aligned at the right with the line band and the column band, so it is clear what each names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Passengers' and 'Annual growth' match the subtitle's 'passengers and annual growth'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No rotated text; all labels read left to right."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Categories are short four-digit years, so no category name needs shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear; labels run under vertical columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black series labels and grey year labels on white pass 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold navy title 'Airline traffic rose every year, but growth slowed sharply in 1958' is top-left above the exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title says traffic rose yearly and growth slowed in 1958, which matches the rising columns and the 3.4% dip."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The grey subtitle gives measure (passengers and growth), units (millions and %), period (1956–1960) and coverage (International)."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Between title and subtitle the reader gets the subject (international airline passengers), units and years."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title is very strong on white and the mid-grey subtitle still clears 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The grey footer names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Medium-grey footer text on white is close to 5.5:1, enough for AA."
-      }
-    },
-    "editorial": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "Rust-brown columns give passengers in millions and a near-black line gives annual growth in percent, both across 1956-1960 on the cream slide."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "Line vertices at x=264, 555, 845, 1135 and 1425 are centred above the columns they belong to."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "On the cream slide the rust-brown columns carry the label 'Passengers, millions' and the black line carries 'Annual growth, %', giving two series in different units, each named at the right."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "Rust columns stand on a thin grey baseline at y=852 with no axis break; the tallest is 1.45 times the shortest, matching 5.71 versus 3.94."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "There is one black growth line above the brown columns."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "The right margin reads 'Annual growth, %' and 'Passengers, millions', and the subtitle ends 'millions and %'."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "The line is labelled 15.6% at its first point, 3.4% at the low and 11.2% at the end; the high is the first point."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "The x categories are the years 1956 through 1960."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; the exhibit is made of vertical brown columns."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Values such as 4.42 and 5.71 print just above their brown column tops, outside the fill."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks such as delta bars or pins appear; the black line plots annual growth with its labels above the first point and below the 1958 dip and 1960 end."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Labels appear only on the start, trough and end of the line; the 1957 and 1959 points have none."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values are shown: every column is positive from 3.94 to 5.71 and the growth line stays between 3.4% and 15.6% on the cream slide."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value labels longer than three digits: the rust columns are labelled 3.94 to 5.71 and the line points 15.6%, 3.4% and 11.2%, all compact."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels on cream give very high contrast."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Years sit beneath their columns and the right-margin names line up with the line and column groups, so each label's target is obvious."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The words 'passengers' and 'annual growth' in the series labels echo the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label, including the series names at right, is horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Category names are brief years, none long enough to need shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars exist; labels sit under vertical columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text and brown-grey year labels read well on cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold near-black headline at top-left titles the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "'Airline traffic rose every year, but growth slowed sharply in 1958' is exactly what the columns and the 3.4% trough show."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The brown-grey subtitle spells out passengers and annual growth, 1956–1960, millions and %, for international airlines."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Headline and subtitle together tell the reader what is measured, in which units and for which years."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream and a warm grey subtitle both pass AA."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footer 'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' names the specific dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey footer text on cream measures about 5:1."
-      }
-    },
-    "midnight": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "Light periwinkle columns are passenger counts in millions and a white line is annual growth in percent for the same years, on the dark navy slide."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "The white line's vertices at x=264, 554, 843, 1132 and 1421 sit over the centres of the five columns."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "On the dark slide the pale blue columns are named 'Passengers, millions' and the white line 'Annual growth, %' in right-hand labels, so both measures and their different units are identified."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "Periwinkle columns all start from the thin baseline at y=852 with no break, and relative heights match the values."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "One white line crosses the chart; there is no second line."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "White right-margin labels say 'Passengers, millions' and 'Annual growth, %' and the subtitle repeats the units."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "White labels 15.6% (first and high), 3.4% (low) and 11.2% (last) are on the line."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "The categories along the baseline are consecutive years 1956 to 1960."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: this is a vertical column chart with a line on navy."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "White numbers like 5.14 and 5.71 print above the tops of their periwinkle columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance mark is drawn; the slide has plain columns and a trend line."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only the first, lowest and last growth points are labelled; two middle points are left bare."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative numbers appear; the lowest value is 3.4%."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "All labels are at most three digits, such as 3.94 or 15.6%."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on dark navy exceed 15:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Years sit under each column and the series names in the right margin align with the line and the columns, so labels point at what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Series labels use 'Passengers' and 'Annual growth', matching the subtitle's wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "No rotated text; year labels and series names are horizontal."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Categories are four-digit years, so no long category name exists."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are drawn; categories sit below vertical columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White and light blue-grey text on navy are clearly readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold white title tops the chart at left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The title says traffic rose every year but growth slowed sharply in 1958, which the rising columns and 3.4% dip confirm."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The blue-grey subtitle gives measures, units (millions and %), the 1956–1960 span and international scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Title and subtitle together name the airline traffic subject, its units and the period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title on navy and a lighter blue-grey subtitle both clear AA comfortably."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Footer in blue-grey names Box, Jenkins and Reinsel and the AirPassengers series."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The muted blue-grey footer on navy reads at roughly 6:1."
-      }
-    },
-    "neutral": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "Cobalt columns show passengers in millions and a black line shows percentage growth across the same five years on white."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "Line points at x=264, 555, 845, 1135 and 1425 are centred on the cobalt columns."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "Plain right-hand labels read 'Annual growth, %' for the black line and 'Passengers, millions' for the medium blue columns, so the two series use different units and each says which."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "The cobalt columns stand on the baseline at y=855 and keep proportion, with no axis break."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "One black line connects the five growth values."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "The right margin names 'Annual growth, %' and 'Passengers, millions' and the grey subtitle says 'millions and %'."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "The line shows 15.6% at its first and highest point, 3.4% at the lowest and 11.2% at the last."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "Categories are the years 1956 to 1960."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars appear; the chart has vertical cobalt columns."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Passenger values such as 4.57 are printed above each column rather than inside it."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks are drawn; the black line shows annual growth as a plain polyline, with 3.4% placed below the 1958 low and 11.2% below the 1960 end point."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Line labels are limited to three extremes and endpoints, and the 1957 and 1959 points are unlabelled."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values exist here: the blue columns all rise from 3.94 to 5.71 and the growth line never drops below 3.4%."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value labels longer than three digits appear: 3.94, 4.42, 4.57, 5.14 and 5.71 sit above the blue columns and 15.6%, 3.4% and 11.2% mark the line."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Black labels over white clear AA by a wide margin."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Year labels sit right under their own columns and the right-side series names align with their series, so each label is unambiguous."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Annual growth' and 'Passengers' in the series labels match the subtitle's terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Every label is horizontal, including the series names."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The categories are short years, with no category long enough to shorten."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars; labels are below vertical columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black and grey text on white reads clearly."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold black headline at top-left is the identifiable chart title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "It states that traffic rose each year but growth slowed in 1958, visible as the 3.4% low."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The grey subtitle names the measure, 'millions and %', the 1956–1960 period and the international scope."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The title and subtitle together identify what, in what units and when."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title on white and a mid-grey subtitle both exceed AA."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names Box, Jenkins and Reinsel's AirPassengers series from R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey footer text on white sits near 5:1."
-      }
-    },
-    "technical": {
-      "combo-related-measures": {
-        "answer": "yes",
-        "evidence": "Deep-blue columns carry passengers in millions and a navy line carries annual growth percent for 1956 to 1960 on the pale blue-white slide."
-      },
-      "combo-shared-axis": {
-        "answer": "yes",
-        "evidence": "Line points at x=263, 551, 838, 1126 and 1414 sit above the middles of the five columns."
-      },
-      "combo-second-axis": {
-        "answer": "yes",
-        "evidence": "The deep blue columns on the pale slide are labelled 'Passengers, millions' and the navy line 'Annual growth, %' at the right, so each series names its measure and a different unit."
-      },
-      "combo-zero": {
-        "answer": "yes",
-        "evidence": "The deep-blue columns all rise from the grey axis line at y=857 with no break, and the tallest is about 1.45 times the shortest."
-      },
-      "combo-one-line": {
-        "answer": "yes",
-        "evidence": "A single navy line runs left to right over the columns."
-      },
-      "combo-names-units": {
-        "answer": "yes",
-        "evidence": "Series labels at right read 'Passengers, millions' and 'Annual growth, %', and the subtitle repeats 'millions and %'."
-      },
-      "combo-line-labels": {
-        "answer": "yes",
-        "evidence": "The line has labels 15.6% at start and peak, 3.4% at the 1958 trough and 11.2% at the end."
-      },
-      "combo-time": {
-        "answer": "yes",
-        "evidence": "The five categories are the consecutive years 1956 to 1960."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars are here, only five vertical deep-blue columns and a line."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Values 3.94 through 5.71 are set above the column tops, outside the blue fill."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks appear on this pale slide; the navy line is a growth-rate series with 15.6% above its start and 3.4% beneath the 1958 trough."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only three of the five line points have labels, keeping the dip to 3.4% prominent."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "All displayed values are positive; none carries a minus sign or parentheses."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value labels longer than three digits: the deep blue columns show 3.94 to 5.71 and the navy line shows 15.6%, 3.4% and 11.2%."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy-black labels on the near-white slide exceed 12:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Years sit directly under their columns and the two series names are at the right at the heights of the line and the columns, so each target is obvious."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Series wording 'Passengers' and 'Annual growth' follows the subtitle's phrasing."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels are drawn horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Category labels are four-digit years, so none is long."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "There are no horizontal bars; category labels sit below vertical columns."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate year labels and navy-black series labels on near-white are readable."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold navy title leads the chart at the upper left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline names the finding of yearly rise with a sharp 1958 slowdown, which the 3.4% low supports."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The slate subtitle names passengers and annual growth, 1956–1960, millions and %, for international airlines."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Title with subtitle conveys the subject, units and period so the exhibit is identifiable."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title and slate subtitle on the near-white background both pass AA."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Footer cites Box, Jenkins and Reinsel's AirPassengers series, a specific dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate footer on near-white sits at about 6.5:1."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:5822826f1fd192ff48b1dd5d3c4271af66acacacc1f8c2375f57f7941688a97b",
@@ -1635,6 +943,1715 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:e636172fd9b8a2fcb17b9215239237dea448674a95440d222bc7fec844b3c562",
+      "checklist": "sha256:fce791607a6b86d4d1a8a2571ce12f6291eec8c8edccb75450ea82cda583d1d6",
+      "images": {
+        "clinical": "sha256:7d20ab03265b7a6c0e73f2cf5476787247a3a3b81cd2a5e2ce070bf97c8cf94e",
+        "consulting": "sha256:22a6c44f072f9b23206169c7367ce45ff9d46b44e9a8659f0afe101033c17135",
+        "editorial": "sha256:0366cb1b35a0072e52ab87eb87828be700fa68970f44da089e7bcce50455cd9f",
+        "midnight": "sha256:19a3ac82e5d98ab64f8865f09e4d49ba9854d19757c25a21c41caa61063c0a83",
+        "neutral": "sha256:d5e3e2d711e278a098b5bd7b95b667a92c2dd50cefd71c534b7f6285e87376c4",
+        "technical": "sha256:88ce6b9e15abb1890af8fde379ce68e4e33cd98fe9b5aebef5259e5a428f54d0"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "Royal-blue columns show passengers in millions (3.94 to 5.71) while the slate line shows annual growth in percent on the same five years, related but different measures."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "Line vertices at x=265, 557, 848, 1140 and 1432 sit exactly over the centres of the five columns, sharing one year axis."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "Right-hand labels name each series with its unit: 'Annual growth, %' beside the black line and 'Passengers, millions' beside the blue columns, so the two measures differ in unit and are identified."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "All five blue columns rise from the grey baseline at y=855 with no axis break; the 5.71 column is about 1.45 times the 3.94 one, matching the values."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "A single dark slate line runs from 1956 to 1960 above the columns."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "Right-hand series labels read 'Passengers, millions' beside the columns and 'Annual growth, %' beside the line, repeated in the subtitle 'millions and %'."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "The line carries 15.6% at its first point (also its high), 3.4% at the 1958 low and 11.2% at the last point."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "Categories are the years 1956, 1957, 1958, 1959 and 1960 along the baseline."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the chart uses five vertical blue columns with a line above."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Positive values 3.94, 4.42, 4.57, 5.14 and 5.71 are printed above their column tops, outside the fill."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear; the slide shows plain columns and a growth line rather than delta bars."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Only three of five line points are labelled (15.6%, 3.4%, 11.2%), the start, low and end that support the slowdown message; 1957 and 1959 stay unlabelled."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every column and every growth rate is positive, from 3.4% to 15.6%."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits: columns read 3.94 to 5.71 and the line reads 15.6%, 3.4% and 11.2%, all short figures on a white slide."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black value labels on white sit well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Year labels sit directly beneath each column and the two series labels sit to the right at the line's and columns' heights, so each label's target is clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The series labels 'Passengers, millions' and 'Annual growth, %' repeat the subtitle's 'passengers and annual growth'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All year, value and series labels are set horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: categories are four-digit years such as 1958 along the base."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars; the category labels sit below vertical columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white, and slate year labels, stay readable."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold left-aligned title 'Airline traffic rose every year, but growth slowed sharply in 1958' sits above the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the finding visible in the exhibit: columns climb every year while the line dips to 3.4% in 1958."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Slate subtitle 'International airline passengers and annual growth, 1956–1960, millions and %' names measure, unit, period and the international coverage."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Title plus subtitle let a reader identify international airline traffic, passengers in millions and growth in percent, for 1956 to 1960."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold title and a slate subtitle against white both exceed 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Footer reads 'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)', naming the authors and dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on white reads at roughly 6:1."
+          }
+        },
+        "consulting": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "Electric-blue columns carry passenger volume in millions and a dark navy line carries annual growth percent for the same years, so the two are related but different."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "Each line vertex lines up over its column centre, from x=265 for 1956 to x=1432 for 1960."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "The bright blue columns are tagged 'Passengers, millions' and the dark navy line 'Annual growth, %' at the right edge, so each measure and its different unit is stated directly."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "Bright blue columns all start on the grey baseline near y=855; heights 164 and 232 px keep the proportion of 3.94 to 5.71, with no break."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "Exactly one navy line crosses the chart, dipping at 1958."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "Labels at the right edge say 'Passengers, millions' and 'Annual growth, %' and the grey subtitle repeats 'millions and %'."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "Labels 15.6% at the start and high, 3.4% beneath the 1958 trough and 11.2% at the right end cover first, last, highest and lowest."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "The five categories are consecutive years 1956 to 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are on this slide, which has vertical blue columns instead."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Each passenger value, for example 5.14 over 1959, is placed above its column top and clear of the blue fill."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks exist, only absolute-value columns plus a growth line."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Just the first, lowest and last growth points carry labels, leaving 1957 and 1959 clean so the 1958 dip stands out."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "Every figure is positive, from 3.4% up to 15.6% and 3.94 up to 5.71, so no negative format arises."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits appear: the labels are 3.94, 4.42, 4.57, 5.14, 5.71 above columns and three short percentages around the navy line."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black value labels on white have strong contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Years sit under their columns and series names are aligned at the right with the line band and the column band, so it is clear what each names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Passengers' and 'Annual growth' match the subtitle's 'passengers and annual growth'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No rotated text; all labels read left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Categories are short four-digit years, so no category name needs shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear; labels run under vertical columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black series labels and grey year labels on white pass 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold navy title 'Airline traffic rose every year, but growth slowed sharply in 1958' is top-left above the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title says traffic rose yearly and growth slowed in 1958, which matches the rising columns and the 3.4% dip."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The grey subtitle gives measure (passengers and growth), units (millions and %), period (1956–1960) and coverage (International)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Between title and subtitle the reader gets the subject (international airline passengers), units and years."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title is very strong on white and the mid-grey subtitle still clears 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The grey footer names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Medium-grey footer text on white is close to 5.5:1, enough for AA."
+          }
+        },
+        "editorial": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "Rust-brown columns give passengers in millions and a near-black line gives annual growth in percent, both across 1956-1960 on the cream slide."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "Line vertices at x=264, 555, 845, 1135 and 1425 are centred above the columns they belong to."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "On the cream slide the rust-brown columns carry the label 'Passengers, millions' and the black line carries 'Annual growth, %', giving two series in different units, each named at the right."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "Rust columns stand on a thin grey baseline at y=852 with no axis break; the tallest is 1.45 times the shortest, matching 5.71 versus 3.94."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "There is one black growth line above the brown columns."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "The right margin reads 'Annual growth, %' and 'Passengers, millions', and the subtitle ends 'millions and %'."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "The line is labelled 15.6% at its first point, 3.4% at the low and 11.2% at the end; the high is the first point."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "The x categories are the years 1956 through 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the exhibit is made of vertical brown columns."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Values such as 4.42 and 5.71 print just above their brown column tops, outside the fill."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks such as delta bars or pins appear; the black line plots annual growth with its labels above the first point and below the 1958 dip and 1960 end."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Labels appear only on the start, trough and end of the line; the 1957 and 1959 points have none."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values are shown: every column is positive from 3.94 to 5.71 and the growth line stays between 3.4% and 15.6% on the cream slide."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits: the rust columns are labelled 3.94 to 5.71 and the line points 15.6%, 3.4% and 11.2%, all compact."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on cream give very high contrast."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Years sit beneath their columns and the right-margin names line up with the line and column groups, so each label's target is obvious."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The words 'passengers' and 'annual growth' in the series labels echo the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label, including the series names at right, is horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Category names are brief years, none long enough to need shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars exist; labels sit under vertical columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text and brown-grey year labels read well on cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold near-black headline at top-left titles the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "'Airline traffic rose every year, but growth slowed sharply in 1958' is exactly what the columns and the 3.4% trough show."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The brown-grey subtitle spells out passengers and annual growth, 1956–1960, millions and %, for international airlines."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Headline and subtitle together tell the reader what is measured, in which units and for which years."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on cream and a warm grey subtitle both pass AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer 'Source: Box, Jenkins and Reinsel, AirPassengers series (R datasets)' names the specific dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey footer text on cream measures about 5:1."
+          }
+        },
+        "midnight": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "Light periwinkle columns are passenger counts in millions and a white line is annual growth in percent for the same years, on the dark navy slide."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "The white line's vertices at x=264, 554, 843, 1132 and 1421 sit over the centres of the five columns."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "On the dark slide the pale blue columns are named 'Passengers, millions' and the white line 'Annual growth, %' in right-hand labels, so both measures and their different units are identified."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "Periwinkle columns all start from the thin baseline at y=852 with no break, and relative heights match the values."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "One white line crosses the chart; there is no second line."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "White right-margin labels say 'Passengers, millions' and 'Annual growth, %' and the subtitle repeats the units."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "White labels 15.6% (first and high), 3.4% (low) and 11.2% (last) are on the line."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "The categories along the baseline are consecutive years 1956 to 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: this is a vertical column chart with a line on navy."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "White numbers like 5.14 and 5.71 print above the tops of their periwinkle columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance mark is drawn; the slide has plain columns and a trend line."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Only the first, lowest and last growth points are labelled; two middle points are left bare."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative numbers appear; the lowest value is 3.4%."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "All labels are at most three digits, such as 3.94 or 15.6%."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on dark navy exceed 15:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Years sit under each column and the series names in the right margin align with the line and the columns, so labels point at what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Series labels use 'Passengers' and 'Annual growth', matching the subtitle's wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No rotated text; year labels and series names are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Categories are four-digit years, so no long category name exists."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are drawn; categories sit below vertical columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White and light blue-grey text on navy are clearly readable."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold white title tops the chart at left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title says traffic rose every year but growth slowed sharply in 1958, which the rising columns and 3.4% dip confirm."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The blue-grey subtitle gives measures, units (millions and %), the 1956–1960 span and international scope."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Title and subtitle together name the airline traffic subject, its units and the period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title on navy and a lighter blue-grey subtitle both clear AA comfortably."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Footer in blue-grey names Box, Jenkins and Reinsel and the AirPassengers series."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The muted blue-grey footer on navy reads at roughly 6:1."
+          }
+        },
+        "neutral": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "Cobalt columns show passengers in millions and a black line shows percentage growth across the same five years on white."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "Line points at x=264, 555, 845, 1135 and 1425 are centred on the cobalt columns."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "Plain right-hand labels read 'Annual growth, %' for the black line and 'Passengers, millions' for the medium blue columns, so the two series use different units and each says which."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "The cobalt columns stand on the baseline at y=855 and keep proportion, with no axis break."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "One black line connects the five growth values."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "The right margin names 'Annual growth, %' and 'Passengers, millions' and the grey subtitle says 'millions and %'."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "The line shows 15.6% at its first and highest point, 3.4% at the lowest and 11.2% at the last."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "Categories are the years 1956 to 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars appear; the chart has vertical cobalt columns."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Passenger values such as 4.57 are printed above each column rather than inside it."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks are drawn; the black line shows annual growth as a plain polyline, with 3.4% placed below the 1958 low and 11.2% below the 1960 end point."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Line labels are limited to three extremes and endpoints, and the 1957 and 1959 points are unlabelled."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values exist here: the blue columns all rise from 3.94 to 5.71 and the growth line never drops below 3.4%."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits appear: 3.94, 4.42, 4.57, 5.14 and 5.71 sit above the blue columns and 15.6%, 3.4% and 11.2% mark the line."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Black labels over white clear AA by a wide margin."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Year labels sit right under their own columns and the right-side series names align with their series, so each label is unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Annual growth' and 'Passengers' in the series labels match the subtitle's terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every label is horizontal, including the series names."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The categories are short years, with no category long enough to shorten."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; labels are below vertical columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black and grey text on white reads clearly."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold black headline at top-left is the identifiable chart title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "It states that traffic rose each year but growth slowed in 1958, visible as the 3.4% low."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The grey subtitle names the measure, 'millions and %', the 1956–1960 period and the international scope."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title and subtitle together identify what, in what units and when."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title on white and a mid-grey subtitle both exceed AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names Box, Jenkins and Reinsel's AirPassengers series from R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey footer text on white sits near 5:1."
+          }
+        },
+        "technical": {
+          "combo-related-measures": {
+            "answer": "yes",
+            "evidence": "Deep-blue columns carry passengers in millions and a navy line carries annual growth percent for 1956 to 1960 on the pale blue-white slide."
+          },
+          "combo-shared-axis": {
+            "answer": "yes",
+            "evidence": "Line points at x=263, 551, 838, 1126 and 1414 sit above the middles of the five columns."
+          },
+          "combo-second-axis": {
+            "answer": "yes",
+            "evidence": "The deep blue columns on the pale slide are labelled 'Passengers, millions' and the navy line 'Annual growth, %' at the right, so each series names its measure and a different unit."
+          },
+          "combo-zero": {
+            "answer": "yes",
+            "evidence": "The deep-blue columns all rise from the grey axis line at y=857 with no break, and the tallest is about 1.45 times the shortest."
+          },
+          "combo-one-line": {
+            "answer": "yes",
+            "evidence": "A single navy line runs left to right over the columns."
+          },
+          "combo-names-units": {
+            "answer": "yes",
+            "evidence": "Series labels at right read 'Passengers, millions' and 'Annual growth, %', and the subtitle repeats 'millions and %'."
+          },
+          "combo-line-labels": {
+            "answer": "yes",
+            "evidence": "The line has labels 15.6% at start and peak, 3.4% at the 1958 trough and 11.2% at the end."
+          },
+          "combo-time": {
+            "answer": "yes",
+            "evidence": "The five categories are the consecutive years 1956 to 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are here, only five vertical deep-blue columns and a line."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Values 3.94 through 5.71 are set above the column tops, outside the blue fill."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear on this pale slide; the navy line is a growth-rate series with 15.6% above its start and 3.4% beneath the 1958 trough."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Only three of the five line points have labels, keeping the dip to 3.4% prominent."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "All displayed values are positive; none carries a minus sign or parentheses."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits: the deep blue columns show 3.94 to 5.71 and the navy line shows 15.6%, 3.4% and 11.2%."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy-black labels on the near-white slide exceed 12:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Years sit directly under their columns and the two series names are at the right at the heights of the line and the columns, so each target is obvious."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Series wording 'Passengers' and 'Annual growth' follows the subtitle's phrasing."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels are drawn horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Category labels are four-digit years, so none is long."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars; category labels sit below vertical columns."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate year labels and navy-black series labels on near-white are readable."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold navy title leads the chart at the upper left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline names the finding of yearly rise with a sharp 1958 slowdown, which the 3.4% low supports."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The slate subtitle names passengers and annual growth, 1956–1960, millions and %, for international airlines."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Title with subtitle conveys the subject, units and period so the exhibit is identifiable."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title and slate subtitle on the near-white background both pass AA."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Footer cites Box, Jenkins and Reinsel's AirPassengers series, a specific dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate footer on near-white sits at about 6.5:1."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "combo-related-measures",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-shared-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-second-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-one-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-names-units",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-line-labels",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "combo-time",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-related-measures",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-shared-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-second-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-one-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-names-units",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-line-labels",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "combo-time",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-related-measures",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-shared-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-second-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-one-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-names-units",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-line-labels",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "combo-time",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-related-measures",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-shared-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-second-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-one-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-names-units",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-line-labels",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "combo-time",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-related-measures",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-shared-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-second-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-one-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-names-units",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-line-labels",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "combo-time",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-related-measures",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-shared-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-second-axis",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-zero",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-one-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-names-units",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-line-labels",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "combo-time",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

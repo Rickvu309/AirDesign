@@ -1,204 +1,473 @@
 {
   "block": "variance-chart",
-  "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+  "definition": "sha256:646b621549dd3fa52f27e1c192dbdcb1a88c4c1fb3e7483820bf3a606b310557",
   "checklist": "sha256:906391cd33087e6eef9075716e9e7b74407ba6d71a3c53b8f7008cfa25088358",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
-    "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
-    "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
-    "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
-    "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
-    "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
-  },
-  "answers": {
-    "clinical": {
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Only with variances as percentages of the reference: the bars show absolute differences in arrests per 100,000 residents (+178 to −39) rather than percentage variances."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:40a60b79537ec6709926d649cf2153dfafcb4116c4751d0963af17687e18fc8e",
+      "checklist": "sha256:906391cd33087e6eef9075716e9e7b74407ba6d71a3c53b8f7008cfa25088358",
+      "images": {
+        "clinical": "sha256:19c04b2debdacc610a65bab012cb0f2e4ee9f8014abb8c153df450b7893d57b3",
+        "consulting": "sha256:84aeab3670d6af42164b3ce5a6816c55f247ca4afd89615b844baf476a0242b9",
+        "editorial": "sha256:c3ebd77c622d0a6e967f26306b4270c7bde39e9d015b3e3cbd46433dd2711478",
+        "midnight": "sha256:bff076add3fa1d43d431460c20577f1d3b4ecc667b087a67961ef3a7e7bb928b",
+        "neutral": "sha256:98f1bbcd8b2a0f6dd86103954d10c408b0131a59ed5203899af21c05b851a3a6",
+        "technical": "sha256:bd5fdb4d43185b5b0d95445f4b4d3c8b7dffcad4b682bedb1b46ac1c12995635"
       },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All three negative state variances (Iowa −103, Kansas −44, Ohio −39) consistently use a leading minus sign."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Only with variances as percentages of the reference: the bars show absolute differences in arrests per 100,000 residents (+178 to −39) rather than percentage variances."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All three negative state variances (Iowa −103, Kansas −44, Ohio −39) consistently use a leading minus sign."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all bar variance labels (+178, +176, +141, +117, −103, −44, −39) have two or three digits."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle states scope ('selected US states'), measure with unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and period ('1973')."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive red bars (North Carolina +178 through California +117) place labels to the right of bar ends, and negative dark-green bars (Iowa −103, Kansas −44, Ohio −39) place labels to the left."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Every horizontal variance bar positions its signed label outside the end of the bar in the direction of the variance."
+          }
+        },
+        "consulting": {
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "All seven variance bars place their value labels outside the bar tip in the direction of the change from the median baseline."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: every variance label is 2–3 digits (39 to 178)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle provides reporting scope ('selected US states'), measure and unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and period ('1973')."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive crimson bars (+178 to +117) have labels outside to the right, while negative forest-green bars (−103, −44, −39) have labels outside to the left."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "The negative variances for Iowa (−103), Kansas (−44), and Ohio (−39) all use a leading minus sign uniformly."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Only with outside labels on vertical columns: the consulting variance bars extend horizontally left and right from the median line."
+          }
+        },
+        "editorial": {
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Each variance bar sits with its label outside the bar end in the direction of the variance (right for positive, left for negative)."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all seven state variance labels are 2–3 digit integers."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies 'selected US states', the measure with unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and year ('1973')."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive crimson bars place +178, +176, +141, +117 to the right of their ends; negative olive-green bars place −103, −44, −39 to the left of theirs."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "On the cream background, Iowa (−103), Kansas (−44), and Ohio (−39) all format negative values with a leading minus sign."
+          },
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Only with variances as percentages of the reference: on cream, crimson and olive bars show absolute differences per 100,000 residents (+178 to −39), not percentages."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: the seven US state labels (North Carolina through Ohio) fit cleanly on single lines."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Only with outside labels on vertical columns: the editorial variance chart uses horizontal bars extending left and right, not vertical columns."
+          }
+        },
+        "midnight": {
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all state variance figures are 2–3 digits (from −103 to +178)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies 'selected US states', measure and unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and '1973'."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive coral-red bars place white labels to the right (+178 to +117) and negative mint-green bars place labels to the left (−103, −44, −39)."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Each coral-red or mint-green variance bar places its signed label outside its end in the direction of change."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "On the dark navy canvas, all three negative values (−103, −44, −39) use a consistent leading minus sign."
+          },
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Only with variances as percentages of the reference: on dark navy, coral-red and mint-green bars plot absolute arrest differences (+178 to −39), not percentage variances."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: state names from North Carolina to Ohio are short labels."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Only with outside labels on vertical columns: the midnight variance bars are horizontal rather than vertical columns."
+          }
+        },
+        "neutral": {
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "All seven horizontal variance bars place their labels outside the bar ends in the direction of deviation from the median."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "All negative labels (−103, −44, −39) consistently use a leading minus sign without parentheses."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: all displayed variance values range from 39 to 178 (2–3 digits)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The neutral subtitle specifies 'selected US states' as reporting unit, 'Assault arrests above or below the median state rate ... per 100,000 residents' as measure/unit, and '1973' as period."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive red bars carry labels to the right (+178 to +117) and negative deep-green bars carry labels to the left (−103, −44, −39)."
+          },
+          "variance-percent-pins": {
+            "answer": "n/a",
+            "evidence": "Only with variances as percentages of the reference: red and dark-green bars show absolute rate differences from the 50-state median, not percentage pins."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: all seven state category names are concise."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Only with outside labels on vertical columns: the neutral variance chart arranges bars horizontally, not vertically."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Only with a line chart: the neutral variance exhibit contains horizontal bars and no line series."
+          }
+        },
+        "technical": {
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "On cool grey, Iowa (−103), Kansas (−44), and Ohio (−39) all consistently format negatives with a leading minus sign."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Only with numbers longer than three digits: every variance label is two or three digits (39 to 178)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle names 'selected US states', the measure with unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and '1973'."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive red bars place +178, +176, +141, +117 outside to the right and negative dark-green bars place −103, −44, −39 outside to the left."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Every horizontal variance bar has its signed label outside the tip in the direction of change."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "Only with a line chart: on cool grey, the technical variance chart plots horizontal bars with no line."
+          }
+        }
       },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all bar variance labels (+178, +176, +141, +117, −103, −44, −39) have two or three digits."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle states scope ('selected US states'), measure with unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and period ('1973')."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive red bars (North Carolina +178 through California +117) place labels to the right of bar ends, and negative dark-green bars (Iowa −103, Kansas −44, Ohio −39) place labels to the left."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Every horizontal variance bar positions its signed label outside the end of the bar in the direction of the variance."
-      }
-    },
-    "consulting": {
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "All seven variance bars place their value labels outside the bar tip in the direction of the change from the median baseline."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: every variance label is 2–3 digits (39 to 178)."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle provides reporting scope ('selected US states'), measure and unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and period ('1973')."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive crimson bars (+178 to +117) have labels outside to the right, while negative forest-green bars (−103, −44, −39) have labels outside to the left."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The negative variances for Iowa (−103), Kansas (−44), and Ohio (−39) all use a leading minus sign uniformly."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Only with outside labels on vertical columns: the consulting variance bars extend horizontally left and right from the median line."
-      }
-    },
-    "editorial": {
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Each variance bar sits with its label outside the bar end in the direction of the variance (right for positive, left for negative)."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all seven state variance labels are 2–3 digit integers."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies 'selected US states', the measure with unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and year ('1973')."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive crimson bars place +178, +176, +141, +117 to the right of their ends; negative olive-green bars place −103, −44, −39 to the left of theirs."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "On the cream background, Iowa (−103), Kansas (−44), and Ohio (−39) all format negative values with a leading minus sign."
-      },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Only with variances as percentages of the reference: on cream, crimson and olive bars show absolute differences per 100,000 residents (+178 to −39), not percentages."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: the seven US state labels (North Carolina through Ohio) fit cleanly on single lines."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Only with outside labels on vertical columns: the editorial variance chart uses horizontal bars extending left and right, not vertical columns."
-      }
-    },
-    "midnight": {
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all state variance figures are 2–3 digits (from −103 to +178)."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies 'selected US states', measure and unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and '1973'."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive coral-red bars place white labels to the right (+178 to +117) and negative mint-green bars place labels to the left (−103, −44, −39)."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Each coral-red or mint-green variance bar places its signed label outside its end in the direction of change."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "On the dark navy canvas, all three negative values (−103, −44, −39) use a consistent leading minus sign."
-      },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Only with variances as percentages of the reference: on dark navy, coral-red and mint-green bars plot absolute arrest differences (+178 to −39), not percentage variances."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: state names from North Carolina to Ohio are short labels."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Only with outside labels on vertical columns: the midnight variance bars are horizontal rather than vertical columns."
-      }
-    },
-    "neutral": {
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "All seven horizontal variance bars place their labels outside the bar ends in the direction of deviation from the median."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "All negative labels (−103, −44, −39) consistently use a leading minus sign without parentheses."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: all displayed variance values range from 39 to 178 (2–3 digits)."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The neutral subtitle specifies 'selected US states' as reporting unit, 'Assault arrests above or below the median state rate ... per 100,000 residents' as measure/unit, and '1973' as period."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive red bars carry labels to the right (+178 to +117) and negative deep-green bars carry labels to the left (−103, −44, −39)."
-      },
-      "variance-percent-pins": {
-        "answer": "n/a",
-        "evidence": "Only with variances as percentages of the reference: red and dark-green bars show absolute rate differences from the 50-state median, not percentage pins."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: all seven state category names are concise."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Only with outside labels on vertical columns: the neutral variance chart arranges bars horizontally, not vertically."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Only with a line chart: the neutral variance exhibit contains horizontal bars and no line series."
-      }
-    },
-    "technical": {
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "On cool grey, Iowa (−103), Kansas (−44), and Ohio (−39) all consistently format negatives with a leading minus sign."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Only with numbers longer than three digits: every variance label is two or three digits (39 to 178)."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The subtitle names 'selected US states', the measure with unit ('Assault arrests above or below the median state rate ... per 100,000 residents'), and '1973'."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive red bars place +178, +176, +141, +117 outside to the right and negative dark-green bars place −103, −44, −39 outside to the left."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Every horizontal variance bar has its signed label outside the tip in the direction of change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "Only with a line chart: on cool grey, the technical variance chart plots horizontal bars with no line."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "variance-percent-pins",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "variance-percent-pins",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "variance-percent-pins",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "variance-percent-pins",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

@@ -86,7 +86,7 @@ describe("the stacked column block", () => {
     expect(middle(chart.at("Part: Cloud"))).toBeCloseTo(middle(chart.at("Segment: Cloud in 2026")))
   })
 
-  it("keeps at most three significant digits in values and totals", () => {
+  it("uses consistent precision for comparable segments and keeps totals concise", () => {
     const chart = drawn("stacked-column", {
       periods: ["2025", "2026"],
       parts: [
@@ -95,6 +95,7 @@ describe("the stacked column block", () => {
       ],
     })
     expect(chart.text("Value: Cloud in 2025").chars).toBe("1.17")
+    expect(chart.text("Value: Retail in 2025").chars).toBe("0.88")
     expect(chart.text("Total: 2026").chars).toBe("2.31")
   })
 

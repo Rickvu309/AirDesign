@@ -178,6 +178,11 @@ export const columnWithLine = defineBlock({
             { name: "Line label", text: lineName, size: "caption", side: "right" },
             { plot: { x: "end", y: lineAt(rates[lastPoint]!) }, sizing: { w: "hug", h: "hug" } },
           ),
+          kit.part(
+            "reference-line",
+            { name: "Line label guide", orientation: "horizontal", emphasis: "muted" },
+            { plot: { x: [lastPoint, periods.length - half], y: lineAt(rates[lastPoint]!) } },
+          ),
         ],
       },
       kit,

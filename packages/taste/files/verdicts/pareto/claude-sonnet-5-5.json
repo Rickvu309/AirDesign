@@ -1,466 +1,14 @@
 {
   "block": "pareto",
-  "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+  "definition": "sha256:ecb91bcd55b8caf2251b3275f07c2cce1fafd45f3a27d482c08aee3fab65eed0",
   "checklist": "sha256:86c27be073e74ccb38eb2d1f7853924ccea1c15d6d0ae1c02b9d2720861b4d90",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
-    "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
-    "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
-    "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
-    "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
-    "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
-  },
-  "answers": {
-    "clinical": {
-      "pareto-rank": {
-        "answer": "yes",
-        "evidence": "Bars fall from Stock shortage (~72) to Other (~12), with Other last"
-      },
-      "pareto-running-total": {
-        "answer": "yes",
-        "evidence": "Dark cumulative line rises across all six categories"
-      },
-      "pareto-last": {
-        "answer": "yes",
-        "evidence": "Line starts at 0 at lower left and ends at 100% at upper right"
-      },
-      "pareto-axes": {
-        "answer": "yes",
-        "evidence": "Left titled 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
-      },
-      "pareto-relevance": {
-        "answer": "yes",
-        "evidence": "Marker and rule labelled '74% First 3' with the first three bars in blue"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names under bars, axis titles above each scale"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Late dispatches' on axis matches title and subtitle wording"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate labels on white above 4.5:1"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "'74% First 3' and axis values dark on white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Three causes account for 74% of late dispatches'"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States 74% from three causes, matching the marked point on the line"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: primary cause of each late dispatch, Leeds distribution centre, July 2026"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "'Leeds dispatch delay classification, July 2026' names the dataset"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on white above 4.5:1"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Two-word causes (Stock shortage, Label reprint, Carrier handoff, Late packing, Address check, Other) fit under their cobalt/grey columns in full on one line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Vertical Pareto columns with cause names (Stock shortage ... Other) centred below each; no horizontal bars."
-      }
-    },
-    "consulting": {
-      "pareto-rank": {
-        "answer": "yes",
-        "evidence": "Bars descend from Stock shortage to Other, Other last"
-      },
-      "pareto-running-total": {
-        "answer": "yes",
-        "evidence": "Navy cumulative line across the six categories"
-      },
-      "pareto-last": {
-        "answer": "yes",
-        "evidence": "Line runs from 0 at lower left to 100% at upper right"
-      },
-      "pareto-axes": {
-        "answer": "yes",
-        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
-      },
-      "pareto-relevance": {
-        "answer": "yes",
-        "evidence": "'74% First 3' marker with first three bars in bright blue"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names and axis titles clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Late dispatches' matches title"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy labels on white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "74% from three causes matches the marked point"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title and grey subtitle on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source text on white about 5:1"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The six cause names sit on one line under the bright-blue and grey columns, each fully written with no ellipsis."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the Pareto has vertical blue and grey columns with Stock shortage to Other written beneath them, plus a cumulative line."
-      }
-    },
-    "editorial": {
-      "pareto-rank": {
-        "answer": "yes",
-        "evidence": "Rust bars descend left to right, grey Other last"
-      },
-      "pareto-running-total": {
-        "answer": "yes",
-        "evidence": "Black cumulative line across six categories"
-      },
-      "pareto-last": {
-        "answer": "yes",
-        "evidence": "Line starts at 0 lower left and reaches 100% upper right"
-      },
-      "pareto-axes": {
-        "answer": "yes",
-        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
-      },
-      "pareto-relevance": {
-        "answer": "yes",
-        "evidence": "Rust marker labelled '74% First 3' over the three rust bars"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names and axis titles clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Late dispatches' matches title"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on cream"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on cream"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "74% from three causes matches the marked point"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title on cream; warm grey subtitle about 5:1"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey source text on cream about 5:1"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On cream with rust columns, Stock shortage through Other are short phrases shown whole and horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: rust and grey vertical columns with category names below and a black cumulative line reaching 100%."
-      }
-    },
-    "midnight": {
-      "pareto-rank": {
-        "answer": "yes",
-        "evidence": "Bars descend from Stock shortage to Other, Other last"
-      },
-      "pareto-running-total": {
-        "answer": "yes",
-        "evidence": "White cumulative line across the categories"
-      },
-      "pareto-last": {
-        "answer": "yes",
-        "evidence": "Line runs from 0 at lower left to 100% at upper right"
-      },
-      "pareto-axes": {
-        "answer": "yes",
-        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
-      },
-      "pareto-relevance": {
-        "answer": "yes",
-        "evidence": "'74% First 3' marker with first three bars in bright blue"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names and axis titles clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Late dispatches' matches title"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on navy"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels on navy"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "74% from three causes matches the marked point"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey subtitle on navy"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey source on navy"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On navy with light-blue columns, the white cause names are fully displayed and none is clipped."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark Pareto chart with vertical bars and a cumulative line; categories sit under the columns."
-      }
-    },
-    "neutral": {
-      "pareto-rank": {
-        "answer": "yes",
-        "evidence": "Bars descend from Stock shortage to Other, Other last"
-      },
-      "pareto-running-total": {
-        "answer": "yes",
-        "evidence": "Black cumulative line across the categories"
-      },
-      "pareto-last": {
-        "answer": "yes",
-        "evidence": "Line runs from 0 lower left to 100% upper right"
-      },
-      "pareto-axes": {
-        "answer": "yes",
-        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
-      },
-      "pareto-relevance": {
-        "answer": "yes",
-        "evidence": "'74% First 3' marker with first three bars in blue"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names and axis titles clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Late dispatches' matches title"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "74% from three causes matches the marked point"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and grey subtitle on white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source text on white about 5:1"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The six category names below the blue and grey columns are short two-word labels in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Blue and gray vertical bars with cause labels beneath; no horizontal bars."
-      }
-    },
-    "technical": {
-      "pareto-rank": {
-        "answer": "yes",
-        "evidence": "Bars descend from Stock shortage to Other, Other last"
-      },
-      "pareto-running-total": {
-        "answer": "yes",
-        "evidence": "Navy cumulative line across the categories"
-      },
-      "pareto-last": {
-        "answer": "yes",
-        "evidence": "Line runs from 0 lower left to 100% upper right"
-      },
-      "pareto-axes": {
-        "answer": "yes",
-        "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
-      },
-      "pareto-relevance": {
-        "answer": "yes",
-        "evidence": "'74% First 3' marker with first three bars in deep blue"
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Category names and axis titles clear"
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Late dispatches' matches title"
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal"
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on near-white"
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on near-white"
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title"
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "74% from three causes matches the marked point"
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle on near-white"
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Leeds dispatch delay classification, July 2026"
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on near-white above 4.5:1"
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On the pale lavender slide the navy and grey columns carry whole labels such as Carrier handoff and Address check, none shortened."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Navy vertical bars and a cumulative line with causes along the x-axis; no horizontal bars."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
@@ -981,50 +529,1159 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:713b60f084626da6ea7beb742592d9c224ce7773f0470a83f28ed549278bffd8",
+      "checklist": "sha256:86c27be073e74ccb38eb2d1f7853924ccea1c15d6d0ae1c02b9d2720861b4d90",
+      "images": {
+        "clinical": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+        "consulting": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+        "editorial": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+        "midnight": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+        "neutral": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+        "technical": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+          "freshHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+          "freshHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+          "freshHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+          "freshHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+          "freshHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
+          "freshHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "pareto-rank": {
+            "answer": "yes",
+            "evidence": "Bars fall from Stock shortage (~72) to Other (~12), with Other last"
+          },
+          "pareto-running-total": {
+            "answer": "yes",
+            "evidence": "Dark cumulative line rises across all six categories"
+          },
+          "pareto-last": {
+            "answer": "yes",
+            "evidence": "Line starts at 0 at lower left and ends at 100% at upper right"
+          },
+          "pareto-axes": {
+            "answer": "yes",
+            "evidence": "Left titled 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
+          },
+          "pareto-relevance": {
+            "answer": "yes",
+            "evidence": "Marker and rule labelled '74% First 3' with the first three bars in blue"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names under bars, axis titles above each scale"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Late dispatches' on axis matches title and subtitle wording"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate labels on white above 4.5:1"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "'74% First 3' and axis values dark on white"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Three causes account for 74% of late dispatches'"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States 74% from three causes, matching the marked point on the line"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: primary cause of each late dispatch, Leeds distribution centre, July 2026"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "'Leeds dispatch delay classification, July 2026' names the dataset"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on white above 4.5:1"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Two-word causes (Stock shortage, Label reprint, Carrier handoff, Late packing, Address check, Other) fit under their cobalt/grey columns in full on one line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Vertical Pareto columns with cause names (Stock shortage ... Other) centred below each; no horizontal bars."
+          }
+        },
+        "consulting": {
+          "pareto-rank": {
+            "answer": "yes",
+            "evidence": "Bars descend from Stock shortage to Other, Other last"
+          },
+          "pareto-running-total": {
+            "answer": "yes",
+            "evidence": "Navy cumulative line across the six categories"
+          },
+          "pareto-last": {
+            "answer": "yes",
+            "evidence": "Line runs from 0 at lower left to 100% at upper right"
+          },
+          "pareto-axes": {
+            "answer": "yes",
+            "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
+          },
+          "pareto-relevance": {
+            "answer": "yes",
+            "evidence": "'74% First 3' marker with first three bars in bright blue"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and axis titles clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Late dispatches' matches title"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy labels on white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "74% from three causes matches the marked point"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title and grey subtitle on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Leeds dispatch delay classification, July 2026"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source text on white about 5:1"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The six cause names sit on one line under the bright-blue and grey columns, each fully written with no ellipsis."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the Pareto has vertical blue and grey columns with Stock shortage to Other written beneath them, plus a cumulative line."
+          }
+        },
+        "editorial": {
+          "pareto-rank": {
+            "answer": "yes",
+            "evidence": "Rust bars descend left to right, grey Other last"
+          },
+          "pareto-running-total": {
+            "answer": "yes",
+            "evidence": "Black cumulative line across six categories"
+          },
+          "pareto-last": {
+            "answer": "yes",
+            "evidence": "Line starts at 0 lower left and reaches 100% upper right"
+          },
+          "pareto-axes": {
+            "answer": "yes",
+            "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
+          },
+          "pareto-relevance": {
+            "answer": "yes",
+            "evidence": "Rust marker labelled '74% First 3' over the three rust bars"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and axis titles clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Late dispatches' matches title"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on cream"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on cream"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "74% from three causes matches the marked point"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title on cream; warm grey subtitle about 5:1"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Leeds dispatch delay classification, July 2026"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey source text on cream about 5:1"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On cream with rust columns, Stock shortage through Other are short phrases shown whole and horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rust and grey vertical columns with category names below and a black cumulative line reaching 100%."
+          }
+        },
+        "midnight": {
+          "pareto-rank": {
+            "answer": "yes",
+            "evidence": "Bars descend from Stock shortage to Other, Other last"
+          },
+          "pareto-running-total": {
+            "answer": "yes",
+            "evidence": "White cumulative line across the categories"
+          },
+          "pareto-last": {
+            "answer": "yes",
+            "evidence": "Line runs from 0 at lower left to 100% at upper right"
+          },
+          "pareto-axes": {
+            "answer": "yes",
+            "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
+          },
+          "pareto-relevance": {
+            "answer": "yes",
+            "evidence": "'74% First 3' marker with first three bars in bright blue"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and axis titles clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Late dispatches' matches title"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on navy"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels on navy"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "74% from three causes matches the marked point"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey subtitle on navy"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Leeds dispatch delay classification, July 2026"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey source on navy"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On navy with light-blue columns, the white cause names are fully displayed and none is clipped."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark Pareto chart with vertical bars and a cumulative line; categories sit under the columns."
+          }
+        },
+        "neutral": {
+          "pareto-rank": {
+            "answer": "yes",
+            "evidence": "Bars descend from Stock shortage to Other, Other last"
+          },
+          "pareto-running-total": {
+            "answer": "yes",
+            "evidence": "Black cumulative line across the categories"
+          },
+          "pareto-last": {
+            "answer": "yes",
+            "evidence": "Line runs from 0 lower left to 100% upper right"
+          },
+          "pareto-axes": {
+            "answer": "yes",
+            "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
+          },
+          "pareto-relevance": {
+            "answer": "yes",
+            "evidence": "'74% First 3' marker with first three bars in blue"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and axis titles clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Late dispatches' matches title"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "74% from three causes matches the marked point"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and grey subtitle on white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Leeds dispatch delay classification, July 2026"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source text on white about 5:1"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The six category names below the blue and grey columns are short two-word labels in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Blue and gray vertical bars with cause labels beneath; no horizontal bars."
+          }
+        },
+        "technical": {
+          "pareto-rank": {
+            "answer": "yes",
+            "evidence": "Bars descend from Stock shortage to Other, Other last"
+          },
+          "pareto-running-total": {
+            "answer": "yes",
+            "evidence": "Navy cumulative line across the categories"
+          },
+          "pareto-last": {
+            "answer": "yes",
+            "evidence": "Line runs from 0 lower left to 100% upper right"
+          },
+          "pareto-axes": {
+            "answer": "yes",
+            "evidence": "Left 'Late dispatches' 0-200, right 'Cumulative percentage' 0%-100%, 100% level with 200"
+          },
+          "pareto-relevance": {
+            "answer": "yes",
+            "evidence": "'74% First 3' marker with first three bars in deep blue"
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Category names and axis titles clear"
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Late dispatches' matches title"
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal"
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on near-white"
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on near-white"
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title"
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "74% from three causes matches the marked point"
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, Leeds distribution centre, July 2026"
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle on near-white"
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Leeds dispatch delay classification, July 2026"
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on near-white above 4.5:1"
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On the pale lavender slide the navy and grey columns carry whole labels such as Carrier handoff and Address check, none shortened."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Navy vertical bars and a cumulative line with causes along the x-axis; no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "pareto-rank",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pareto-running-total",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pareto-last",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pareto-axes",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "pareto-relevance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pareto-rank",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pareto-running-total",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pareto-last",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pareto-axes",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "pareto-relevance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pareto-rank",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pareto-running-total",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pareto-last",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pareto-axes",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "pareto-relevance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pareto-rank",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pareto-running-total",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pareto-last",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pareto-axes",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "pareto-relevance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pareto-rank",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pareto-running-total",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pareto-last",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pareto-axes",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "pareto-relevance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pareto-rank",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pareto-running-total",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pareto-last",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pareto-axes",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "pareto-relevance",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the value-label polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
-      "freshHash": "sha256:f31e412781603e1821bff8ed5c1f0d8d3a6aa5be93e6bcc83110ab5eada0d766",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
-      "freshHash": "sha256:dfa3c6f581aa293141427a95ef892916ac63847d7d5c3e2798e382916881022e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
-      "freshHash": "sha256:d6c21ed65836521a89404e43bda5495be72819557501d50fff84fc8fa43faec7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
-      "freshHash": "sha256:57087af8c90d7f6ada15f61ca6ee736547acf812ffbe1b2d2e785f63c672c733",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
-      "freshHash": "sha256:e60bd5cea4c63d0c4bf81ef6a091359a79a8f854d6952796995402bec793e467",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
-      "freshHash": "sha256:9c829d87185c612820a023af03071db7114c7b361dfe47de59c6dfcf46843646",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

@@ -96,7 +96,7 @@ export const varianceChart = defineBlock({
         name: "Chart",
         props: {
           sizing: { w: "fill", h: "fill" },
-          layout: { mode: "grid", columns: ["hug", { fr: 1 }], rows: [{ fr: 1 }], gap: "{gap.group}", padding: none },
+          layout: { mode: "grid", columns: ["hug", { fr: 1 }], rows: [{ fr: 1 }], gap: "{gap.section}", padding: none },
         },
         children: [
           {
