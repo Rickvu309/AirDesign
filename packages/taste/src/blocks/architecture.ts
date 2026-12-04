@@ -7,7 +7,7 @@ import { defineBlock } from "./define-block.js"
 const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, words: 2, zones: 6 })
 
 type Element = Item<"name" | "layer" | "type" | "technology" | "does", "icon">
-type Link = Item<"from" | "to" | "says" | "over">
+type Link = Item<"from" | "to" | "over", "says">
 type Zone = Item<"name" | "icon", "within">
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -35,7 +35,7 @@ function layersOf(elements: readonly Element[], most: number): readonly string[]
   return layers
 }
 
-function checkLinks(links: readonly Link[], rankOf: ReadonlyMap<string, number>): void {
+function checkLinks(links: readonly Link[], rankOf: ReadonlyMap<string, number>, zoned: boolean): void {
   const joined = links.map(({ from, to }) => `${from} to ${to}`)
   const repeated = twice(joined)
   if (repeated !== undefined) refuse("links", `${repeated} is linked twice: say both in one label`)
@@ -45,13 +45,18 @@ function checkLinks(links: readonly Link[], rankOf: ReadonlyMap<string, number>)
       "links",
       `${both.from} and ${both.to} link both ways: keep the link from the part that calls, and say the reply in its label, such as "Charges cards, gets receipts"`,
     )
-  for (const { from, to, says, over } of links) {
+  for (const { from, to, says = "", over } of links) {
     const ranks = [rankOf.get(from), rankOf.get(to)]
     const unknown = [from, to].find((_, at) => ranks[at] === undefined)
     if (unknown !== undefined) refuse("links", `${unknown} is no part: add it to elements, or fix its spelling`)
     if (Math.abs(ranks[0]! - ranks[1]!) !== 1)
       refuse("links", `${from} to ${to} must join neighbouring layers: move a part to the layer next to the other`)
-    if (says.trim().split(/\s+/).length < rules.words)
+    if (zoned && says.trim() !== "")
+      refuse(
+        "links",
+        `with zones a link shows only how it travels: leave says out of ${from} to ${to}, and name the protocol in over`,
+      )
+    if (!zoned && says.trim().split(/\s+/).length < rules.words)
       refuse("links", `${from} to ${to}: say what the link does in two words or more, such as "Places orders"`)
     if (over.trim() === "") refuse("links", `${from} to ${to}: name how it travels, such as HTTPS, SQL or events`)
   }
@@ -197,7 +202,7 @@ export const architecture = defineBlock({
   name: "architecture",
   need: "explain",
   purpose: "Show a system's running parts in layers and the calls between them.",
-  guidance: `Give each part a type, a technology and its job. Label each link with what it does in two words or more and how it travels. A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.\n\n${architectureZones}\n\n${architectureIcons}`,
+  guidance: `Give each part a type, a technology and its job. Without zones, label each link with what it does in two words or more (\`says\`) and how it travels (\`over\`). A link joins neighbouring layers in the direction of the call; draw a reply as its own link. Path lists in order the parts the title follows.\n\n${architectureZones}\n\n${architectureIcons}`,
   layout: "graph",
   minimum: { w: "{sizing.architecture.minimum.w}" },
   props: {
@@ -232,7 +237,7 @@ export const architecture = defineBlock({
       ["icon"],
     ),
     links: items(
-      ["from", "to", "says", "over"],
+      ["from", "to", "over"],
       [
         { from: "Web shop", to: "Orders API", says: "Places orders", over: "HTTPS" },
         { from: "Mobile app", to: "Orders API", says: "Places orders", over: "HTTPS" },
@@ -240,6 +245,8 @@ export const architecture = defineBlock({
         { from: "Orders API", to: "Ledger", says: "Records payments", over: "SQL" },
       ],
       { min: 1, max: rules.links },
+      ["says"],
+      "Give says without zones; leave it out with zones",
     ),
     path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: rules.path }),
     zones: items(["name", "icon"], [], { min: 0, max: rules.zones }, ["within"]),
@@ -249,7 +256,7 @@ export const architecture = defineBlock({
   build: ({ elements, links, path, zones }, kit) => {
     const layers = layersOf(elements, zones.length === 0 ? rules.layers : rules.zoned)
     const rankOf = new Map(elements.map(({ name, layer }) => [name, layers.indexOf(layer.trim())]))
-    checkLinks(links, rankOf)
+    checkLinks(links, rankOf, zones.length > 0)
     checkPath(path, links)
     const parts = elements.map(({ name }) => name.trim())
     const zoned = zones.length === 0 ? undefined : zonesOf(zones, layers, parts)
@@ -307,7 +314,7 @@ export const architecture = defineBlock({
         { sizing: { w: "fill", h: "hug" }, graph: { rank }, children: cardsIn(layer) },
       ),
     )
-    const lines = links.map(({ from, to, says, over }) =>
+    const lines = links.map(({ from, to, says = "", over }) =>
       kit.part("arrow", {
         name: `${keyFor(from)} to ${keyFor(to)}`,
         from: keyFor(from),

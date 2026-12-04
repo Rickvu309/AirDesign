@@ -192,6 +192,9 @@ describe("the architecture block", () => {
     expect(await said({ links: [link("Web shop", "Orders API", "Uses")] })).toContain(
       "say what the link does in two words or more",
     )
+    expect(await said({ links: [{ from: "Web shop", to: "Orders API", over: "HTTPS" } as Link] })).toContain(
+      "say what the link does in two words or more",
+    )
     expect(await said({ links: [link("Web shop", "Orders API", "Places orders", "")] })).toContain(
       "name how it travels",
     )
@@ -223,7 +226,8 @@ describe("the architecture block", () => {
   })
 })
 
-type Zoned = System & {
+type Zoned = Omit<System, "links"> & {
+  readonly links: readonly (Omit<Link, "says"> & { readonly says?: string })[]
   readonly elements: readonly (Element & { readonly icon: string })[]
   readonly zones: readonly { readonly name: string; readonly icon: string; readonly within?: string }[]
 }
@@ -242,10 +246,10 @@ const cloud: Zoned = {
     served("Orders DB", "Data subnet", "aws/aurora", "Aurora"),
   ],
   links: [
-    link("Shoppers", "Load balancer", "Sends orders", "HTTPS"),
-    link("Load balancer", "Orders", "Routes orders", "HTTP"),
-    link("Load balancer", "Payments", "Routes payments", "HTTP"),
-    link("Orders", "Orders DB", "Writes orders", "SQL"),
+    { from: "Shoppers", to: "Load balancer", over: "HTTPS" },
+    { from: "Load balancer", to: "Orders", over: "HTTP" },
+    { from: "Load balancer", to: "Payments", over: "HTTP" },
+    { from: "Orders", to: "Orders DB", over: "SQL" },
   ],
   path: [],
   zones: [
@@ -334,5 +338,9 @@ describe("the architecture block with zones", () => {
     expect(
       await said([...cloud.zones.slice(0, 2), { ...cloud.zones[2]!, icon: "aws/nope" }, ...cloud.zones.slice(3)]),
     ).toContain("aws/nope is not an icon AirDesign holds")
+    const saying = { ...cloud, links: [{ ...cloud.links[0]!, says: "Sends orders" }, ...cloud.links.slice(1)] }
+    expect(await refused(blockScript("architecture", saying))).toContain(
+      "with zones a link shows only how it travels: leave says out of Shoppers to Load balancer",
+    )
   })
 })
