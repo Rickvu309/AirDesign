@@ -1,5 +1,5 @@
 import type { Doom, Node, Write } from "./doom.js"
-import { onDeck, parentOf, propOf, zeroBox } from "./doom-walk.js"
+import { onDeck, parentOf, propOf, upFrom, zeroBox } from "./doom-walk.js"
 import type { End, Geometry } from "./geometry.js"
 import type { NodeId } from "./ids.js"
 import { lineRoute } from "./line-ends.js"
@@ -91,11 +91,10 @@ export function deadLines(before: Nodes, after: Nodes, writes: readonly Write[])
 function storedBoxes(nodes: Nodes, ids: readonly (NodeId | undefined)[]): ReadonlyMap<NodeId, Box> {
   const boxes = new Map<NodeId, Box>()
   for (const id of ids) {
-    let at = id === undefined ? undefined : nodes.get(id)
-    for (let hops = 0; at !== undefined && at.type !== "slide" && hops <= nodes.size; hops += 1) {
+    if (id === undefined) continue
+    for (const at of upFrom(nodes, id)) {
+      if (at.type === "slide") break
       boxes.set(at.id, propOf(at, "box") ?? zeroBox)
-      const parent = parentOf(at)
-      at = parent == null ? undefined : nodes.get(parent.id)
     }
   }
   return boxes

@@ -1,4 +1,5 @@
 import type { Doom, Landed, Node, Write } from "./doom.js"
+import { parentOf } from "./doom-walk.js"
 import { readLanded } from "./fold-json.js"
 import { type NodeId, type Rev, readNodeId, readRev } from "./ids.js"
 import { changedBlockLayers, keepInsertedRoots, linkedInserts } from "./inserted-roots.js"
@@ -28,7 +29,7 @@ type Restore = { readonly cell: Cell; readonly value: unknown; readonly base: Re
 
 const cellName = ({ node, key }: Cell) => `${node}\u0000${key}`
 
-function cellsOf(edit: Pick<Landed, "writes">): readonly Cell[] {
+export function cellsOf(edit: Pick<Landed, "writes">): readonly Cell[] {
   const cells = new Map<string, Cell>()
   for (const { node, prop } of edit.writes) {
     if (prop === "type") continue
@@ -37,7 +38,7 @@ function cellsOf(edit: Pick<Landed, "writes">): readonly Cell[] {
   return [...cells.values()]
 }
 
-function valueIn(node: Node | undefined, key: WriteKey): unknown {
+export function valueIn(node: Node | undefined, key: WriteKey): unknown {
   if (node === undefined) return null
   const value = key.startsWith("theme.")
     ? themeValueAt((node as { theme: Theme }).theme, key as ThemeKey)
@@ -56,11 +57,7 @@ export function replacedBy(before: Doom, edit: Pick<Landed, "writes">): readonly
     }))
 }
 
-const parentIn = (doom: Doom, node: NodeId): NodeId | null =>
-  (doom.nodes.get(node) as { parent?: { readonly id: NodeId } | null } | undefined)?.parent?.id ?? null
-
-const deleted = (doom: Doom, node: NodeId) =>
-  (doom.nodes.get(node) as { parent?: unknown } | undefined)?.parent === null
+const deleted = (doom: Doom, node: NodeId) => parentOf(doom.nodes.get(node)) === null
 
 function keptOf(now: Doom, edits: readonly Landed[], mine: ReadonlySet<Rev>): ReadonlySet<NodeId> {
   const since = edits[0]?.rev ?? now.rev
@@ -84,7 +81,7 @@ function ordered(now: Doom, writes: readonly Write[]): readonly Write[] {
   const depth = (node: NodeId): number => {
     let at = node
     for (let hops = 0; hops <= now.nodes.size; hops += 1) {
-      const next = movedTo.has(at) ? movedTo.get(at)! : parentIn(now, at)
+      const next = movedTo.has(at) ? movedTo.get(at)! : (parentOf(now.nodes.get(at))?.id ?? null)
       if (next === null) return movedTo.has(at) ? now.nodes.size : hops
       at = next
     }
@@ -102,10 +99,7 @@ function unshownOf(now: Doom, standing: readonly Write[], moved: readonly NodeId
   const landed = new Map(
     standing.flatMap((each) => (each.prop === "parent" ? [[each.node, each.value as { id: NodeId } | null]] : [])),
   )
-  const above = (node: NodeId) =>
-    landed.has(node)
-      ? landed.get(node)
-      : (now.nodes.get(node) as { parent?: { readonly id: NodeId } | null } | undefined)?.parent
+  const above = (node: NodeId) => (landed.has(node) ? landed.get(node) : parentOf(now.nodes.get(node)))
   const chain = (node: NodeId): NodeId[] | undefined => {
     const frames: NodeId[] = []
     let parent = above(node)
@@ -138,7 +132,7 @@ function settle(
   const writes = restored
     .filter(({ cell }) => cell.key === "parent" || !gone(cell.node))
     .map(({ cell, value, base }) => ({ node: cell.node, prop: cell.key, value, base }))
-  const roots = [...kept].filter((node) => !kept.has(parentIn(now, node) as NodeId))
+  const roots = [...kept].filter((node) => !kept.has(parentOf(now.nodes.get(node))?.id as NodeId))
   const measuredIn = new Map<NodeId, NodeId | null>()
   for (const edit of edits)
     for (const was of edit.replaced)

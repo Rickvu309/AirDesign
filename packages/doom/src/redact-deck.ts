@@ -1,6 +1,6 @@
 import { applyEdit } from "./apply-edit.js"
 import { deckOf as deckLook } from "./deck-of.js"
-import { deckOf, descendantsOf, parentOf, propOf, slidesOf } from "./doom-walk.js"
+import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "./doom-walk.js"
 import { type Author, type Doom, type Node, type Write, emptyDoom } from "./doom.js"
 import { type NodeId, readNodeId, rev } from "./ids.js"
 import { type LayoutProblem, type ProblemRules, layoutProblems } from "./layout-problems.js"
@@ -124,7 +124,7 @@ function composed(text: Text, paragraphs: Paragraphs, live: ReadonlySet<NodeId>)
 }
 
 function liveTree(doom: Doom): readonly Node[] {
-  const deck = deckOf(doom)
+  const deck = deckNode(doom)
   return deck === undefined ? [] : [deck, ...descendantsOf(doom, deck.id)]
 }
 
@@ -155,7 +155,7 @@ export function redactable(doom: Doom): Redactable {
     if (name !== undefined && node.type !== "deck") names.push({ node: node.id, kind: node.type, slide, name })
   }
   return {
-    deck: propOf(deckOf(doom), "name") ?? "",
+    deck: propOf(deckNode(doom), "name") ?? "",
     slides: slidesOf(doom).map((slide) => titleOf(doom, slide.id)),
     texts,
     names,

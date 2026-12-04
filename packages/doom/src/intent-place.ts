@@ -4,7 +4,7 @@ import type { NodeId } from "./ids.js"
 import type { Px } from "./paint.js"
 import type { LayoutBox } from "./resolved.js"
 import type { Doom, Node } from "./doom.js"
-import { boxOf, childrenOf, deckOf, descendantsOf, isLaidOut, propOf } from "./doom-walk.js"
+import { boxOf, childrenOf, deckNode, descendantsOf, isLaidOut, propOf } from "./doom-walk.js"
 import { measureWith } from "./measure.js"
 import type { Defaults, PlacementRules } from "./placement-rules.js"
 import { solveLayout } from "./solve-layout.js"
@@ -16,12 +16,12 @@ export type Region = "margins" | "body"
 const estimate = measureWith({})
 
 export function themeOf(draft: Draft): Theme {
-  const deck = deckOf(draft.doom)
+  const deck = deckNode(draft.doom)
   return (deck === undefined ? undefined : propOf(deck, "theme")) ?? stop("missing")
 }
 
 export function slideSize(draft: Draft): { readonly w: Px; readonly h: Px } {
-  const deck = deckOf(draft.doom)
+  const deck = deckNode(draft.doom)
   return (deck === undefined ? undefined : propOf(deck, "size")) ?? stop("missing")
 }
 

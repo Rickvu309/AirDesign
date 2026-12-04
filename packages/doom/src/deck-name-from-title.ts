@@ -1,7 +1,7 @@
 import { limits } from "./limits.js"
 import { applyBeforeFreeing } from "./apply-edit.js"
 import type { Author, Doom, Node, Write } from "./doom.js"
-import { descendantsOf, propOf, slidesOf } from "./doom-walk.js"
+import { deckNode, descendantsOf, propOf, slidesOf } from "./doom-walk.js"
 import { rev, type NodeId } from "./ids.js"
 import { isRefusal } from "./refusal.js"
 import type { StartRules } from "./start-rules.js"
@@ -39,7 +39,7 @@ export function nameFromTitleWrites(
   starts: StartRules,
   applied?: Doom,
 ): readonly Write[] {
-  const deck = [...doom.nodes.values()].find((node) => node.type === "deck")
+  const deck = deckNode(doom)
   if (deck === undefined) return []
   const ownWrites = writes.filter((write) => write.node === deck.id)
   const renamed = ownWrites.findLast((write) => write.prop === "name")
@@ -69,6 +69,6 @@ export function nameFromTitleWrites(
 }
 
 export function deckNameFollows(doom: Doom, starts: StartRules): boolean {
-  const deck = [...doom.nodes.values()].find((node) => node.type === "deck")
+  const deck = deckNode(doom)
   return deck !== undefined && nameFollowsTitle(deck, starts)
 }

@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { foldToJson } from "@airdesign/doom/testing"
+import { foldToJson, freeLineEnds } from "@airdesign/doom/testing"
 import type { Pool } from "pg"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
@@ -74,7 +74,7 @@ it("lands a line end on a shape the edit does not touch, and keeps the end the l
   ])
   await send(deck, [{ node: line, prop: "geometry", value: lineOf(onTarget) }])
   expect(doom.propOf((await stored(deck)).nodes.get(line), "geometry")).toEqual(lineOf(onTarget))
-  await send(deck, doom.freeLineEnds(await stored(deck), [gone(target)], measure))
+  await send(deck, freeLineEnds(await stored(deck), [gone(target)], measure))
   await send(deck, [{ node: line, prop: "geometry", value: lineOf(onTarget, { x: 40, y: 10 }) }])
   const fold = await stored(deck)
   expect(doom.propOf(fold.nodes.get(line), "geometry")).toEqual(lineOf({ x: 400, y: 225 }, { x: 40, y: 10 }))
@@ -139,7 +139,7 @@ it("lands a freed end read before another tab moved its shape, where the deletin
     { node: line, prop: "parent", value: { id: startIds.slide, at: orderKeyBetween(first, null) } },
     { node: line, prop: "geometry", value: lineOf(onTarget) },
   ])
-  const late = doom.freeLineEnds(await stored(deck), [gone(target)], measure)
+  const late = freeLineEnds(await stored(deck), [gone(target)], measure)
   await send(deck, [{ node: target, prop: "box", value: placed(550, 200) }])
   await send(deck, late)
   expect(await startOf(deck)).toEqual(lineOf({ x: 400, y: 225 }))

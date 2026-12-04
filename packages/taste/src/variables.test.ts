@@ -1,4 +1,5 @@
-import { oldVariableNames, resolveVariables, variableCategories } from "@airdesign/doom"
+import { oldVariableNames, resolveVariables } from "@airdesign/doom"
+import { variableCategories } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 
 import renamed from "../files/variables/renamed.json" with { type: "json" }

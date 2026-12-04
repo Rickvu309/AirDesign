@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { notesText } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 import { intentWrites, madeOf, removeIntents } from "./editor-intents"
 import { grow, landed, spot } from "./testing/doom-fixtures"
@@ -26,8 +27,8 @@ describe("deck name", () => {
 
 describe("presenter notes", () => {
   it("keeps one paragraph per line", () => {
-    expect(doom.notesText("one\ntwo").paras).toHaveLength(2)
-    expect(doom.notesText("").paras).toHaveLength(1)
+    expect(notesText("one\ntwo").paras).toHaveLength(2)
+    expect(notesText("").paras).toHaveLength(1)
   })
 
   it("writes a slide's notes, and replaces them the second time", () => {

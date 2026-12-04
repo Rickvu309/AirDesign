@@ -17,7 +17,7 @@ import {
   type Doom,
   type NodeId,
 } from "./index.js"
-import { deckOf } from "./doom-walk.js"
+import { deckNode } from "./doom-walk.js"
 import { richDeck } from "./testing/rich-deck.js"
 import { tryLand } from "./sample-deck.js"
 
@@ -29,7 +29,7 @@ function reachable(doom: Doom): ReadonlySet<NodeId> {
     seen.add(id)
     for (const child of childrenOf(doom, id)) walk(child.id)
   }
-  const deck = deckOf(doom)
+  const deck = deckNode(doom)
   if (deck !== undefined) walk(deck.id)
   return seen
 }

@@ -7,14 +7,12 @@ export {
   type Matrix,
   apply as applyMatrix,
   artMatrix,
-  boxMatrix,
-  contentMatrix,
   fitShift,
   identity as identityMatrix,
   invert as invertMatrix,
   unfittedBox,
 } from "./matrix.js"
-export { type Bounds, type Corners, type PlacedBox, placeBox, placeSlide } from "./place-slide.js"
+export { type Bounds, type Corners, type PlacedBox, placeBox } from "./place-slide.js"
 export { refitBox } from "./refit-box.js"
 export { pictureFit } from "./picture-fit.js"
 export type { Natural } from "./intent-draft.js"
@@ -69,7 +67,6 @@ export {
 } from "./doom.js"
 export type { Para, Span, Text, TextStyleName } from "./text.js"
 export { paragraphAligns, textLimits } from "./text.js"
-export { notesText } from "./notes-text.js"
 export { type TextPatch, lookWrite, paraWrite, styleWrite } from "./text-writes.js"
 export type { Theme } from "./theme.js"
 export { onTop, viewOf } from "./view-of.js"
@@ -99,7 +96,7 @@ export {
 export { readLinkAddress } from "./link.js"
 export { routeDistance, routeSpots } from "./line-ends.js"
 export { labelStyle, spotAlong } from "./line-label.js"
-export { freedEnds, freeLineEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
+export { freedEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
 export { leavingRoots, returningRoots } from "./lost-ends.js"
 export { holdsLineEnd } from "./line-end-holder.js"
 export { parseTheme, textFont } from "./theme.js"
@@ -116,7 +113,6 @@ export {
   oldVariableNames,
   resolveVariables,
   themeVariables,
-  variableCategories,
 } from "./variables.js"
 export { type StaleBinding, staleBindings } from "./bound.js"
 export { type Grown, type TreeNode, TreeRefused, type TreeSlide, doomFromTree } from "./doom-tree.js"
@@ -133,6 +129,7 @@ export {
   onDeck,
   parentOf,
   propOf,
+  siblingOrder,
   slideOf,
   slidesOf,
 } from "./doom-walk.js"
@@ -155,7 +152,6 @@ export {
   mediaSize,
   mediaTypeOf,
   mediaTypes,
-  overPixelLimit,
 } from "./media-bytes.js"
 export { inkBox, inkDrawSize } from "./ink-box.js"
 export { svgToInk } from "./svg-clean.js"

@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { compileIntent, placement, starts } from "@airdesign/doom/testing"
+import { compileIntent, placeSlide, placement, starts } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 import { geometryOf } from "@/editing/slide-geometry"
 import { ungrouped, wrapped } from "./arrange-intents"
@@ -106,7 +106,7 @@ describe("an agent's wrap and unwrap land the editor's arrangement", () => {
 describe("Doom places a slide the way the editor does", () => {
   it("gives every layer the editor's matrix, corners and turn", () => {
     const { view, geometry, slides, measure } = grow(tree)
-    const placed = doom.placeSlide(view, slides[0]!, measure)
+    const placed = placeSlide(view, slides[0]!, measure)
     expect([...placed.keys()]).toEqual([...geometry.byId.keys()])
     for (const [id, editor] of geometry.byId) {
       const { box: _box, ...own } = placed.get(id)!

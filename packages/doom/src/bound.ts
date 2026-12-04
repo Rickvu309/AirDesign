@@ -1,6 +1,6 @@
 import { sameValue } from "./changing-writes.js"
 import { deckOf } from "./deck-of.js"
-import { deckOf as deckNodeOf, descendantsOf, propOf } from "./doom-walk.js"
+import { deckNode, descendantsOf, propOf } from "./doom-walk.js"
 import type { Doom, Node, Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
 import { type Bound, type PropName, props } from "./props.js"
@@ -42,7 +42,7 @@ function withValueAt(value: unknown, path: readonly string[], next: unknown): un
 const boundOf = (node: Node): Bound => propOf(node, "bound") ?? {}
 
 function placedNodes(doom: Doom): readonly Node[] {
-  const deck = deckNodeOf(doom)
+  const deck = deckNode(doom)
   return deck === undefined ? [] : descendantsOf(doom, deck.id)
 }
 

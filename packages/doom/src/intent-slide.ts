@@ -3,7 +3,7 @@ import { type Draft, fitKind, living, onwards, put, stop } from "./intent-draft.
 import { compileSet } from "./intent-set.js"
 import type { NodeId } from "./ids.js"
 import type { Node } from "./doom.js"
-import { childrenOf, deckOf, isLive, parentOf, rowsOf, slideRowAt, slidesOf } from "./doom-walk.js"
+import { childrenOf, deckNode, isLive, parentOf, rowsOf, slideRowAt, slidesOf } from "./doom-walk.js"
 import { slideGroups, slidePlacementWrites } from "./slide-placement.js"
 
 type InsertSlide = Extract<Intent, { op: "insert"; kind: "slide" }>
@@ -34,7 +34,7 @@ function groupAnchor(draft: Draft, id: NodeId | null, field: string): NodeId | n
 function addSlide(draft: Draft, { group, after }: InsertSlide): NodeId {
   const { doom } = draft
   if (group === undefined && after === null) stop("shape", undefined, "after", "form", { code: "first-in-group" })
-  if (deckOf(doom) === undefined) stop("missing")
+  if (deckNode(doom) === undefined) stop("missing")
   const slide = draft.mint()
   draft.writes.push({ node: slide, prop: "type", value: "slide" })
   if (group === "new") {

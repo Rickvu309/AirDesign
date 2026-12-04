@@ -22,13 +22,31 @@ export function childrenOf(doom: Doom, id: NodeId): readonly Node[] {
   })
 }
 
-export function deckOf(doom: Doom): Node | undefined {
+export function deckNode(doom: Doom): Extract<Node, { readonly type: "deck" }> | undefined {
   for (const node of doom.nodes.values()) if (node.type === "deck") return node
   return undefined
 }
 
+export function* upFrom(nodes: ReadonlyMap<NodeId, Node>, id: NodeId): Iterable<Node> {
+  let at = nodes.get(id)
+  for (let hops = 0; at !== undefined && hops <= nodes.size; hops += 1) {
+    yield at
+    const parent = parentOf(at)
+    at = parent == null ? undefined : nodes.get(parent.id)
+  }
+}
+
+export function siblingOrder(nodes: ReadonlyMap<NodeId, Node>): (left: NodeId, right: NodeId) => number {
+  return (left, right) => {
+    const first = parentOf(nodes.get(left))?.at ?? ""
+    const second = parentOf(nodes.get(right))?.at ?? ""
+    if (first !== second) return first < second ? -1 : 1
+    return left === right ? 0 : left < right ? -1 : 1
+  }
+}
+
 export function rowsOf(doom: Doom, hidden: boolean): readonly Node[] {
-  const deck = deckOf(doom)
+  const deck = deckNode(doom)
   if (deck === undefined) return []
   return childrenOf(doom, deck.id).filter(
     (row) => row.type === "slideRow" && (propOf(row, "hidden") === true) === hidden,
