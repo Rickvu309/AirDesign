@@ -78,7 +78,7 @@ function systemDrawn(drawing: Drawing, system: System) {
   const entries = drawing.layers.filter((layer) => layer.name.startsWith("Key: ") && layer.text !== "")
   expect(entries.map((entry) => entry.text)).toEqual([
     "Call or data flow: what [how]",
-    ...(system.path.length > 1 ? ["Part on the path the title follows"] : []),
+    ...(system.path.length > 1 ? ["Highlighted path"] : []),
     "Layer",
   ])
 }

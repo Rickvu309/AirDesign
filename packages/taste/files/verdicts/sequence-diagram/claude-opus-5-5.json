@@ -1,42 +1,503 @@
 {
   "block": "sequence-diagram",
-  "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+  "definition": "sha256:90edb564b4371054aefcb340228d7b0c7676fe63fd8224a166f887e6de950be3",
   "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
-    "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
-    "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
-    "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+    "clinical": "sha256:87d1d39f52d8fe412d4814480b4c7c5d56b3b0bacdc866ca816c274940b8b7fb",
+    "consulting": "sha256:d32cac9b245943a6bf05711b05eb5bc5268dae84c3f0467798dfa695ce81013b",
+    "editorial": "sha256:eb4d56c734e55f75cce63803e3d29992ccc259ab0328a0bfc0f12f932f27a67d",
+    "midnight": "sha256:7b6bc2f30a8049bbf5d007240cdac5bd4379b91253bf985f9d8842e913fae556",
+    "neutral": "sha256:fa60bb33324f2b506084e83706b97d359e7821742e6c47d5060073786f0992d3",
+    "technical": "sha256:304f0144d3b5f5be5264243469d4bd3dab96c27682bbe03ef5cc61f6212e4ba8"
   },
   "answers": {
-    "consulting": {
+    "clinical": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Resident, Portal and Card service each have one grey header box with a single dashed lifeline dropping from its centre."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "The four messages descend in order from 'Pay permit fee' to 'Email receipt', with no durations implied by the spacing."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Every message is a horizontal line from one dashed lifeline to another, e.g. 'Charge card' from Portal to Card service."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "'Pay permit fee' and 'Charge card' have filled heads, 'Email receipt' an open head, and 'Payment cleared' is a dashed reply."
+      },
       "sequence-diagram-fragments": {
         "answer": "n/a",
-        "evidence": "No alt, opt or loop frame: four plain messages (Pay permit fee, Charge card, dashed Payment cleared reply, Email receipt) between Resident, Portal and Card service lifelines."
+        "evidence": "No alt, opt or loop frames: the slide shows four plain messages between three lifelines."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The title names one payment-and-receipt interaction shown with three participants and four messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each message label sits directly above its own arrow, e.g. 'Payment cleared' over the dashed return line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'emails the receipt' and 'payment clears' match the message labels 'Email receipt' and 'Payment cleared'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a sequence diagram with lifelines and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are written out in full words such as 'Card service' and 'Pay permit fee', with nothing abbreviated."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark slate message labels on white read with high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black bold title and slate subtitle 'Online permit payment' are clear on white."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark participant names sit on pale grey header boxes with strong contrast."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key only decodes arrow kinds (synchronous, asynchronous, reply); each message is still labelled directly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: three lifelines with four horizontal messages."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three key entries sit in a free row just under the lifelines with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by arrowhead shape (filled versus open) and line pattern (solid versus dashed), not by colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text such as 'Asynchronous message' is dark slate on white."
+      }
+    },
+    "consulting": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Three light grey header boxes sit above their single dashed lifelines, with Card service at the far right."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Messages read top to bottom: payment request, card charge, cleared reply, then emailed receipt; no timing is drawn from gaps."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "The dashed 'Payment cleared' reply runs level from Card service's lifeline back to Portal's; the other three are equally horizontal."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Synchronous calls use filled heads, the 'Email receipt' message an open chevron head, and the reply a dashed grey line."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frames: only four grey messages between the lifelines."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "A single interaction, online permit payment, uses three participants and four arrows, well within limits."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Charge card' is centred over the arrow from Portal to Card service, leaving no doubt which message it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heavy navy headline uses 'portal', 'receipt' and 'payment', the same plain words as the Portal box and the message labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: light grey Resident, Portal and Card service boxes with dashed lifelines and message arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every label is spelled out ('Synchronous call', 'Card service'), so no abbreviation has been invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black message labels on white have strong contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy navy headline is very dark on white; the grey subtitle is lighter but readable."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black participant names on light grey boxes read clearly."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Messages carry their own labels, and the key is kept to the three arrow conventions that labels do not explain."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: a three-participant sequence diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key line under the diagram has no frame around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key samples a filled-head line, an open-head line and a dashed line, so form alone matches them to the messages."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Synchronous call, Asynchronous message and Reply in the bottom row are near-black against white, comfortably legible."
+      }
+    },
+    "editorial": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Beige participant boxes for Resident, Portal and Card service each head one dashed brown lifeline."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "On the cream slide the brown messages step down in sequence, and no duration labels or timing claims appear."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "'Email receipt' runs horizontally from Portal's lifeline back to Resident's, ending exactly on it."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Brown filled heads mark the two calls, an open head marks 'Email receipt', and the 'Payment cleared' reply is dashed."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frames: four brown messages across three beige-headed lifelines."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The title describes one receipt flow; three participants and four messages are drawn."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Pay permit fee' sits right above the first brown arrow from Resident to Portal."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Payment cleared' and 'Email receipt' echo the headline's 'payment clears' and 'emails the receipt'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: beige participant boxes over dashed brown lifelines with labelled arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels on the cream slide use complete words, e.g. 'Charge card', with no shortened forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Message wording like Charge card is printed in near-black above the thin brown arrows on cream, reading easily."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black headline and warm grey subtitle are both legible on cream."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold names on beige participant boxes read clearly."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The brown key only explains the three arrow kinds; every message is named in place."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: a sequence of brown messages between lifelines."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits as loose text and arrow samples on the cream ground."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The brown samples differ in head shape and dashing, matching the drawn messages by form."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is near-black on cream."
       }
     },
     "midnight": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Rounded navy header boxes each drop one pale dashed lifeline on the dark slide."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "The pale grey messages run downward in order and no timing is drawn or implied beyond sequence."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Each light grey message is a horizontal line between two lifelines, e.g. 'Pay permit fee' from Resident to Portal."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Pale filled heads on the two calls, an open head on 'Email receipt' and a dashed pale line for the reply follow the convention."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frames: four pale messages on a navy slide."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "One interaction across three rounded participant boxes and four messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White labels sit just above their pale arrows, e.g. 'Email receipt' over the line ending at Resident."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "White message labels reuse the headline's plain words for the receipt and the cleared payment."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the participants are rounded header boxes across the top and the only horizontal marks are message arrows with their labels centred above."
+        "evidence": "No horizontal bars: a dark-themed sequence diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "White labels spell everything out, e.g. 'Asynchronous message' in the key and 'Card service' as a participant."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White labels on near-black navy have very high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white bold title and light grey subtitle stand out clearly on navy."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White participant names on dark navy rounded boxes read clearly."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key explains arrow conventions only; each message has its own white label."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: three navy-headed lifelines with arrows."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key floats on the navy ground without a box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key samples differ by filled versus open head and solid versus dashed stroke, matching messages by form."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key wording Synchronous call to Reply is white on the dark slide beside pale grey arrow samples, plainly legible."
       }
     },
     "neutral": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Rounded pale grey boxes head each of the three dashed grey lifelines."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Reading down Portal's lifeline: receive payment, charge card, get reply, send receipt, in top-to-bottom order without timing marks."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "'Charge card' runs level from Portal's lifeline and ends at Card service's lifeline; all four messages do likewise."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Grey filled arrowheads on the two calls, an open head on 'Email receipt' and a dashed reply line separate the kinds."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frames: plain grey messages between rounded boxes."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Three participants and four messages show the single online permit payment interaction."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 'Payment cleared' label is centred above the dashed reply, tied to that line alone."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle's 'payment' and the title's 'receipt' reappear unchanged in the message labels."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bar chart: three pale-grey rounded participant boxes over dashed lifelines, plus a bottom key of Synchronous call, Asynchronous message and Reply arrows."
+        "evidence": "No category labels beside horizontal bars: rounded grey boxes with dashed lifelines and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All labels use full words, such as 'Pay permit fee' and 'Reply'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black message text on white is high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black title and grey subtitle on white are clearly legible."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black participant names on very light grey rounded boxes contrast well."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Direct labels name every message; the key adds only the meaning of the three arrow styles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: a sequence diagram with grey arrows."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row stands free beneath the lifelines, unframed."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Head shape and dash pattern in each grey key sample match the messages without any colour coding."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The neutral key row, from Synchronous call to Reply, uses black text on a pure white slide that passes easily."
       }
     },
     "technical": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey header boxes each sit above one dashed slate lifeline."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Slate messages read top to bottom with no duration labels and no timing implied by spacing."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "'Pay permit fee' is a level slate line from Resident's lifeline to Portal's, as are the other three."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Filled slate heads for the calls, an open head for 'Email receipt' and a dashed line for 'Payment cleared' match the convention."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frames: four slate messages between three lifelines."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "The title names one interaction, drawn with three participants and four messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels in the wide technical face sit directly above their own arrows, e.g. 'Charge card'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels 'Email receipt' and 'Payment cleared' reuse the title's plain wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: slate lifelines and arrows on a pale ground."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels in the wide face are full words, e.g. 'Synchronous call', with no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Pay permit fee and the other message captions, in the wide face, are dark navy over a near-white field and stay crisp."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy title and slate subtitle read clearly on the pale ground."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Navy bold names on pale blue-grey participant boxes are clearly legible."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The slate key covers only the arrow kinds; messages are labelled directly."
+      },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack: the only key explains arrow types (filled-head synchronous call, open-head asynchronous message, dashed reply), not stacked segments."
+        "evidence": "No stack with a key: a three-lifeline slate sequence diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits as a free row on the pale slide, without a frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Filled head, open head and dashed stroke in the key let the reader match messages by shape and pattern."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Navy key text on the near-white ground reads clearly."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:8cdc6480ecf5b577a589317a81899c301ed7820250661539934cd85e83bff949",
+      "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
+      "images": {
+        "consulting": "sha256:10c45154bee75119642b12d9e4b85fdb0cc14b703ae8424af6a444381f2ec292",
+        "midnight": "sha256:15541e885b575511fe21fd78d3aea932742ff94de663c4d043d2a35a3f9dcabe",
+        "neutral": "sha256:f9a35f35477a9cf51c8af8b76d199b6386b483817819bfc3626ef7d41edb2d52",
+        "technical": "sha256:1e41becef2a39a0a0a322f57b3f27f1862f4c88d01f1128b89d78a134d517138"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "consulting": {
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No alt, opt or loop frame: four plain messages (Pay permit fee, Charge card, dashed Payment cleared reply, Email receipt) between Resident, Portal and Card service lifelines."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the participants are rounded header boxes across the top and the only horizontal marks are message arrows with their labels centred above."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar chart: three pale-grey rounded participant boxes over dashed lifelines, plus a bottom key of Synchronous call, Asynchronous message and Reply arrows."
+          }
+        },
+        "technical": {
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the only key explains arrow types (filled-head synchronous call, open-head asynchronous message, dashed reply), not stacked segments."
+          }
+        }
+      }
+    }
+  ]
 }

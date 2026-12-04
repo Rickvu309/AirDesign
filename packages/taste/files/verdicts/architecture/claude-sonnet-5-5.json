@@ -1,394 +1,14 @@
 {
   "block": "architecture",
-  "definition": "sha256:bbfd5f562305dcc2d4e4a0c24cd96372380b91bd107fd4d4e59e091aaced4444",
+  "definition": "sha256:9d0d9051f2a6b1b6673d6a8a91a16e8fd4373710e35c5e487d54f07c61b19bb8",
   "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
-    "consulting": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
-    "editorial": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
-    "midnight": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
-    "neutral": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
-    "technical": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed"
-  },
-  "answers": {
-    "clinical": {
-      "architecture-key": {
-        "answer": "yes",
-        "evidence": "Key row under the Data band shows a slate arrow ('Call or data flow: what [how]'), a blue-bordered swatch ('Part on the path the title follows') and a dashed swatch ('Layer'), covering the only line, arrowhead and border styles drawn."
-      },
-      "architecture-one-way-lines": {
-        "answer": "yes",
-        "evidence": "All four slate lines have a single arrowhead at the dependency end (both Places orders lines end at Orders API, the two SQL lines end at Orders DB and Ledger), and the API initiates both SQL calls so one line each is right."
-      },
-      "architecture-line-labels": {
-        "answer": "yes",
-        "evidence": "Each line is labelled with a specific intent that reads with the arrow: 'Places orders', 'Reads and writes orders', 'Records payments', none is a bare 'Uses'."
-      },
-      "architecture-protocol": {
-        "answer": "yes",
-        "evidence": "Every line between separate containers names its protocol in brackets: [HTTPS] on both client lines and [SQL] on both database lines."
-      },
-      "architecture-one-level": {
-        "answer": "yes",
-        "evidence": "All five nodes are containers (Web app, Mobile app, API, two Databases); no components or code-level parts are mixed in."
-      },
-      "architecture-group-named": {
-        "answer": "yes",
-        "evidence": "The three dashed bands carry the names Clients, Services and Data at their left edge."
-      },
-      "architecture-consistent-lines": {
-        "answer": "yes",
-        "evidence": "All four connectors are the same solid slate stroke with the same small filled arrowhead; only the band borders are dashed, and the key shows that."
-      },
-      "architecture-group-enclosure": {
-        "answer": "yes",
-        "evidence": "Web shop and Mobile app sit inside the Clients dashed box, Orders API inside Services, Orders DB and Ledger inside Data; grouping is by boundary, not by colour."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node opens with a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy node and label text on pale fill or white, and slate band names on white, are all clearly above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "There is no data series to name; the key is needed because the highlighted border is not directly labelled, while bands and lines already carry direct text."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is a plain row of swatches and text under the diagram with no enclosing box or panel."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key entries match marks by form, not hue alone: arrow versus outlined box versus dashed box, and the highlight is a heavy outline against borderless nodes."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text is dark slate on a white background, well above 4.5:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Three dashed layer bands (Clients, Services, Data) are labelled in place at their left edge; the bottom key lists only arrow, highlighted box and dashed layer symbols, not stack segments."
-      }
-    },
-    "consulting": {
-      "architecture-key": {
-        "answer": "yes",
-        "evidence": "Key under the diagram lists the grey arrow ('Call or data flow: what [how]'), the blue-outlined box ('Part on the path the title follows') and the dashed box ('Layer'), which are all the line, arrowhead and border styles in use."
-      },
-      "architecture-one-way-lines": {
-        "answer": "yes",
-        "evidence": "Each grey connector has exactly one arrowhead, pointing from caller to callee: clients to Orders API, Orders API to Orders DB and to Ledger; no line has two heads."
-      },
-      "architecture-line-labels": {
-        "answer": "yes",
-        "evidence": "Labels are specific and read forward along the arrows: 'Places orders', 'Reads and writes orders', 'Records payments'."
-      },
-      "architecture-protocol": {
-        "answer": "yes",
-        "evidence": "Both client lines say [HTTPS] and both database lines say [SQL], so each container-to-container line names its protocol."
-      },
-      "architecture-one-level": {
-        "answer": "yes",
-        "evidence": "Only containers are drawn (two apps, an API, two databases); no internals of any container appear."
-      },
-      "architecture-group-named": {
-        "answer": "yes",
-        "evidence": "Clients, Services and Data are written at the left of their dashed bands."
-      },
-      "architecture-consistent-lines": {
-        "answer": "yes",
-        "evidence": "All four connectors share one grey weight, solid style and arrowhead shape; dashed strokes are used only for the layer bands."
-      },
-      "architecture-group-enclosure": {
-        "answer": "yes",
-        "evidence": "Nodes lie wholly inside their dashed band: two in Clients, one in Services, two in Data."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each box has a bold name on its first line (Web shop, Mobile app, Orders API, Orders DB, Ledger)."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black node text on light grey and mid-grey band names on white are legible and above the AA thresholds."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No series exists to label directly; the key is the only place the blue outline is explained, while lines and bands are labelled in place."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is three swatch-and-text pairs in a row with no surrounding frame or fill."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Entries are told apart by shape and outline weight (arrow, thick outlined box, dashed box), not by colour alone."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey key text on white has ample contrast."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Layers are labelled directly on the dashed bands in grey; the bottom key explains flow arrow, blue-outlined path part and layer, with no stack segments to order."
-      }
-    },
-    "editorial": {
-      "architecture-key": {
-        "answer": "yes",
-        "evidence": "The key row has a brown arrow ('Call or data flow: what [how]'), a rust-outlined swatch ('Part on the path the title follows') and a dashed swatch ('Layer'), covering every line, arrowhead and border style drawn on the cream slide."
-      },
-      "architecture-one-way-lines": {
-        "answer": "yes",
-        "evidence": "Every brown connector ends in a single arrowhead at the dependency (Orders API, Orders DB, Ledger) with none at the starting end; the API starts both SQL calls."
-      },
-      "architecture-line-labels": {
-        "answer": "yes",
-        "evidence": "Each connector has a descriptive verb phrase in the arrow's direction: 'Places orders', 'Reads and writes orders', 'Records payments'."
-      },
-      "architecture-protocol": {
-        "answer": "yes",
-        "evidence": "[HTTPS] follows both 'Places orders' labels and [SQL] follows both database labels."
-      },
-      "architecture-one-level": {
-        "answer": "yes",
-        "evidence": "All nodes are containers at the same grain; nothing finer such as a component or class is drawn inside them."
-      },
-      "architecture-group-named": {
-        "answer": "yes",
-        "evidence": "The three dashed bands are named Clients, Services and Data in brown-grey at their left edge."
-      },
-      "architecture-consistent-lines": {
-        "answer": "yes",
-        "evidence": "All four connectors use one brown solid stroke with the same arrowhead; only band borders differ, being dashed."
-      },
-      "architecture-group-enclosure": {
-        "answer": "yes",
-        "evidence": "Each pair or single node is enclosed by its dashed band: Web shop and Mobile app in Clients, Orders API in Services, Orders DB and Ledger in Data."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Bold names head each beige box: Web shop, Mobile app, Orders API, Orders DB, Ledger."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-black text on beige boxes and on the cream page; the brown-grey band names are also clearly legible against cream."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No data series to label directly; the key exists to explain the highlighted outline that has no direct label, while bands and lines are named in place."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key sits as an open row of swatches and words with no border or panel around it."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The key marks differ in form (arrow, outlined box, dashed box), and the highlight is a heavy outline versus no outline, so colour is not the only cue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown key text on the cream background is high contrast."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Cream slide with rust-outlined path boxes; the bottom key only explains the arrow, outlined box and dashed layer, and there is no stacked chart."
-      }
-    },
-    "midnight": {
-      "architecture-key": {
-        "answer": "yes",
-        "evidence": "On the dark slide the key row shows a pale arrow ('Call or data flow: what [how]'), a blue-outlined swatch ('Part on the path the title follows') and a dashed swatch ('Layer'), which cover every line, arrowhead and border style used."
-      },
-      "architecture-one-way-lines": {
-        "answer": "yes",
-        "evidence": "Each pale blue-grey connector has a single arrowhead at the callee end (Orders API, Orders DB, Ledger) and none at the caller; no line is double-headed."
-      },
-      "architecture-line-labels": {
-        "answer": "yes",
-        "evidence": "White labels name the intent in the arrow's direction: 'Places orders', 'Reads and writes orders', 'Records payments'."
-      },
-      "architecture-protocol": {
-        "answer": "yes",
-        "evidence": "[HTTPS] is on both client-to-API labels and [SQL] on both API-to-database labels."
-      },
-      "architecture-one-level": {
-        "answer": "yes",
-        "evidence": "Only five container-level boxes are drawn and no sub-parts of any container appear."
-      },
-      "architecture-group-named": {
-        "answer": "yes",
-        "evidence": "Clients, Services and Data are written in grey-blue at the left of the three dashed bands."
-      },
-      "architecture-consistent-lines": {
-        "answer": "yes",
-        "evidence": "All four connectors have the same pale solid stroke, thickness and arrowhead; only the layer borders are dashed."
-      },
-      "architecture-group-enclosure": {
-        "answer": "yes",
-        "evidence": "The dashed bands fully enclose their nodes: two in Clients, one in Services, two in Data."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each navy box starts with a bold white name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "White node and label text on dark navy, and light grey-blue band names on the near-black page, read clearly well above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "There is no series to name directly; the key is needed for the highlight outline, and everything else is labelled in place."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is an open row of swatches and text on the page background with no enclosing box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key marks differ by form (arrow, outlined box, dashed box), and the highlighted nodes are told apart by an outline, not hue alone."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "White key text on the dark navy slide is very high contrast."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Dark slide with three dashed layer bands named at their left edge; the key row shows three symbol meanings, not category entries of a stack."
-      }
-    },
-    "neutral": {
-      "architecture-key": {
-        "answer": "yes",
-        "evidence": "The key below the Data band explains the grey arrow ('Call or data flow: what [how]'), the blue-outlined box ('Part on the path the title follows') and the dashed box ('Layer'), matching the styles used in the diagram."
-      },
-      "architecture-one-way-lines": {
-        "answer": "yes",
-        "evidence": "Every grey connector carries one arrowhead at the dependency end (Orders API, Orders DB, Ledger), with the starting end plain."
-      },
-      "architecture-line-labels": {
-        "answer": "yes",
-        "evidence": "'Places orders', 'Reads and writes orders' and 'Records payments' are specific, directional and none is a single word like 'Uses'."
-      },
-      "architecture-protocol": {
-        "answer": "yes",
-        "evidence": "All four lines between containers name a protocol: [HTTPS] twice and [SQL] twice."
-      },
-      "architecture-one-level": {
-        "answer": "yes",
-        "evidence": "All five boxes are containers of the same grain, with no internal components drawn."
-      },
-      "architecture-group-named": {
-        "answer": "yes",
-        "evidence": "The dashed bands are labelled Clients, Services and Data."
-      },
-      "architecture-consistent-lines": {
-        "answer": "yes",
-        "evidence": "The four connectors share the same grey solid line, weight and arrowhead; dashes belong only to the layer bands."
-      },
-      "architecture-group-enclosure": {
-        "answer": "yes",
-        "evidence": "Each node sits inside the dashed band of its layer, so grouping is by enclosure."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Bold names appear on every box: Web shop, Mobile app, Orders API, Orders DB, Ledger."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on pale fill and grey band names on white are comfortably legible, above AA."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No series exists to be labelled directly; the key covers the unlabelled highlight outline only alongside the in-place labels on lines and bands."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is an unframed row of swatches and words."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Entries are distinguishable by arrow, solid box and dashed box shapes, and the highlight is a heavy outline against borderless nodes."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey key text on white is well above 4.5:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Layer names sit on the dashed bands themselves; the key row is a symbol legend (call flow, path part, layer), not a stack key."
-      }
-    },
-    "technical": {
-      "architecture-key": {
-        "answer": "yes",
-        "evidence": "The key shows a dark slate arrow ('Call or data flow: what [how]'), a navy-outlined swatch ('Part on the path the title follows') and a dashed swatch ('Layer'), so every line, arrowhead and border style on the slide is explained."
-      },
-      "architecture-one-way-lines": {
-        "answer": "yes",
-        "evidence": "Each of the four heavier slate connectors has one arrowhead at the callee (Orders API, Orders DB, Ledger) and none at the other end."
-      },
-      "architecture-line-labels": {
-        "answer": "yes",
-        "evidence": "Labels state intent and read with the arrow: 'Places orders', 'Reads and writes orders', 'Records payments'."
-      },
-      "architecture-protocol": {
-        "answer": "yes",
-        "evidence": "The labels carry [HTTPS] on both client lines and [SQL] on both database lines."
-      },
-      "architecture-one-level": {
-        "answer": "yes",
-        "evidence": "Only container-level boxes are shown; no inner components or code parts appear."
-      },
-      "architecture-group-named": {
-        "answer": "yes",
-        "evidence": "The three dashed bands are named Clients, Services and Data at the left."
-      },
-      "architecture-consistent-lines": {
-        "answer": "yes",
-        "evidence": "All connectors share the same solid slate stroke weight and arrowhead; the dashed stroke is used only for bands."
-      },
-      "architecture-group-enclosure": {
-        "answer": "yes",
-        "evidence": "The dashed bands wholly contain their nodes: Web shop and Mobile app, Orders API, then Orders DB and Ledger."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each node begins with a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on pale blue boxes and slate band names on the very pale page clear 4.5:1 comfortably."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "No data series is present to label directly; the key serves the unlabelled highlight, with all lines and bands labelled in place."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is an open line of swatches and labels with no box around it."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The key uses distinct forms (arrow, outlined box, dashed box), and the highlight is a heavier outline rather than only a different hue."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate key text on the near-white background has strong contrast."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Dashed layer frames carry their own names; the key explains arrow, path box and layer symbol only, so no stack with a separate key exists."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:bbfd5f562305dcc2d4e4a0c24cd96372380b91bd107fd4d4e59e091aaced4444",
@@ -651,50 +271,979 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:bbfd5f562305dcc2d4e4a0c24cd96372380b91bd107fd4d4e59e091aaced4444",
+      "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+      "images": {
+        "clinical": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+        "consulting": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+        "editorial": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+        "midnight": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+        "neutral": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+        "technical": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:db5122cfd65cdee0967e7724bf5fac165dfd58f2854027020ab8ecc48f4d985d",
+          "freshHash": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
+          "channelDelta": 8,
+          "percentOverDelta": 0.021122685185185185,
+          "maxChannelDelta": 180
+        },
+        "consulting": {
+          "judgedHash": "sha256:feffd024f155ecf62deb6ea7d7b7aaed48200c396dd1b1505131c5832d064b31",
+          "freshHash": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
+          "channelDelta": 8,
+          "percentOverDelta": 0.020640432098765434,
+          "maxChannelDelta": 155
+        },
+        "editorial": {
+          "judgedHash": "sha256:9416a421a5bdbc35ebc293c5c06ed2647752a032fca6f349dbd048c8172f5503",
+          "freshHash": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
+          "channelDelta": 8,
+          "percentOverDelta": 0.021026234567901234,
+          "maxChannelDelta": 162
+        },
+        "midnight": {
+          "judgedHash": "sha256:bd7228b542bfb6a112ba59a5da2295f687229a7d9112fca654e1bfad3f7b59d2",
+          "freshHash": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
+          "channelDelta": 8,
+          "percentOverDelta": 0.020881558641975308,
+          "maxChannelDelta": 148
+        },
+        "neutral": {
+          "judgedHash": "sha256:bd53df4d88464ce1055f37e93a197740a7f6b73587371b3d7eafe5197d577777",
+          "freshHash": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
+          "channelDelta": 8,
+          "percentOverDelta": 0.020881558641975308,
+          "maxChannelDelta": 161
+        },
+        "technical": {
+          "judgedHash": "sha256:e032cd8eb4f49ec359d6ab435dbbe04f2978cd1675623b78d071b68b556a2901",
+          "freshHash": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed",
+          "channelDelta": 8,
+          "percentOverDelta": 0.021701388888888888,
+          "maxChannelDelta": 179
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Key row under the Data band shows a slate arrow ('Call or data flow: what [how]'), a blue-bordered swatch ('Part on the path the title follows') and a dashed swatch ('Layer'), covering the only line, arrowhead and border styles drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "All four slate lines have a single arrowhead at the dependency end (both Places orders lines end at Orders API, the two SQL lines end at Orders DB and Ledger), and the API initiates both SQL calls so one line each is right."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Each line is labelled with a specific intent that reads with the arrow: 'Places orders', 'Reads and writes orders', 'Records payments', none is a bare 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Every line between separate containers names its protocol in brackets: [HTTPS] on both client lines and [SQL] on both database lines."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five nodes are containers (Web app, Mobile app, API, two Databases); no components or code-level parts are mixed in."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The three dashed bands carry the names Clients, Services and Data at their left edge."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All four connectors are the same solid slate stroke with the same small filled arrowhead; only the band borders are dashed, and the key shows that."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Web shop and Mobile app sit inside the Clients dashed box, Orders API inside Services, Orders DB and Ledger inside Data; grouping is by boundary, not by colour."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node opens with a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy node and label text on pale fill or white, and slate band names on white, are all clearly above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "There is no data series to name; the key is needed because the highlighted border is not directly labelled, while bands and lines already carry direct text."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a plain row of swatches and text under the diagram with no enclosing box or panel."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries match marks by form, not hue alone: arrow versus outlined box versus dashed box, and the highlight is a heavy outline against borderless nodes."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark slate on a white background, well above 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Three dashed layer bands (Clients, Services, Data) are labelled in place at their left edge; the bottom key lists only arrow, highlighted box and dashed layer symbols, not stack segments."
+          }
+        },
+        "consulting": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Key under the diagram lists the grey arrow ('Call or data flow: what [how]'), the blue-outlined box ('Part on the path the title follows') and the dashed box ('Layer'), which are all the line, arrowhead and border styles in use."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each grey connector has exactly one arrowhead, pointing from caller to callee: clients to Orders API, Orders API to Orders DB and to Ledger; no line has two heads."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Labels are specific and read forward along the arrows: 'Places orders', 'Reads and writes orders', 'Records payments'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both client lines say [HTTPS] and both database lines say [SQL], so each container-to-container line names its protocol."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Only containers are drawn (two apps, an API, two databases); no internals of any container appear."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Clients, Services and Data are written at the left of their dashed bands."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All four connectors share one grey weight, solid style and arrowhead shape; dashed strokes are used only for the layer bands."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Nodes lie wholly inside their dashed band: two in Clients, one in Services, two in Data."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each box has a bold name on its first line (Web shop, Mobile app, Orders API, Orders DB, Ledger)."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black node text on light grey and mid-grey band names on white are legible and above the AA thresholds."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No series exists to label directly; the key is the only place the blue outline is explained, while lines and bands are labelled in place."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is three swatch-and-text pairs in a row with no surrounding frame or fill."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries are told apart by shape and outline weight (arrow, thick outlined box, dashed box), not by colour alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey key text on white has ample contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Layers are labelled directly on the dashed bands in grey; the bottom key explains flow arrow, blue-outlined path part and layer, with no stack segments to order."
+          }
+        },
+        "editorial": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The key row has a brown arrow ('Call or data flow: what [how]'), a rust-outlined swatch ('Part on the path the title follows') and a dashed swatch ('Layer'), covering every line, arrowhead and border style drawn on the cream slide."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Every brown connector ends in a single arrowhead at the dependency (Orders API, Orders DB, Ledger) with none at the starting end; the API starts both SQL calls."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Each connector has a descriptive verb phrase in the arrow's direction: 'Places orders', 'Reads and writes orders', 'Records payments'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "[HTTPS] follows both 'Places orders' labels and [SQL] follows both database labels."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All nodes are containers at the same grain; nothing finer such as a component or class is drawn inside them."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The three dashed bands are named Clients, Services and Data in brown-grey at their left edge."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All four connectors use one brown solid stroke with the same arrowhead; only band borders differ, being dashed."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Each pair or single node is enclosed by its dashed band: Web shop and Mobile app in Clients, Orders API in Services, Orders DB and Ledger in Data."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Bold names head each beige box: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black text on beige boxes and on the cream page; the brown-grey band names are also clearly legible against cream."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No data series to label directly; the key exists to explain the highlighted outline that has no direct label, while bands and lines are named in place."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits as an open row of swatches and words with no border or panel around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key marks differ in form (arrow, outlined box, dashed box), and the highlight is a heavy outline versus no outline, so colour is not the only cue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown key text on the cream background is high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Cream slide with rust-outlined path boxes; the bottom key only explains the arrow, outlined box and dashed layer, and there is no stacked chart."
+          }
+        },
+        "midnight": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "On the dark slide the key row shows a pale arrow ('Call or data flow: what [how]'), a blue-outlined swatch ('Part on the path the title follows') and a dashed swatch ('Layer'), which cover every line, arrowhead and border style used."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each pale blue-grey connector has a single arrowhead at the callee end (Orders API, Orders DB, Ledger) and none at the caller; no line is double-headed."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "White labels name the intent in the arrow's direction: 'Places orders', 'Reads and writes orders', 'Records payments'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "[HTTPS] is on both client-to-API labels and [SQL] on both API-to-database labels."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Only five container-level boxes are drawn and no sub-parts of any container appear."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Clients, Services and Data are written in grey-blue at the left of the three dashed bands."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All four connectors have the same pale solid stroke, thickness and arrowhead; only the layer borders are dashed."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "The dashed bands fully enclose their nodes: two in Clients, one in Services, two in Data."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each navy box starts with a bold white name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White node and label text on dark navy, and light grey-blue band names on the near-black page, read clearly well above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "There is no series to name directly; the key is needed for the highlight outline, and everything else is labelled in place."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is an open row of swatches and text on the page background with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key marks differ by form (arrow, outlined box, dashed box), and the highlighted nodes are told apart by an outline, not hue alone."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "White key text on the dark navy slide is very high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Dark slide with three dashed layer bands named at their left edge; the key row shows three symbol meanings, not category entries of a stack."
+          }
+        },
+        "neutral": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The key below the Data band explains the grey arrow ('Call or data flow: what [how]'), the blue-outlined box ('Part on the path the title follows') and the dashed box ('Layer'), matching the styles used in the diagram."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Every grey connector carries one arrowhead at the dependency end (Orders API, Orders DB, Ledger), with the starting end plain."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "'Places orders', 'Reads and writes orders' and 'Records payments' are specific, directional and none is a single word like 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "All four lines between containers name a protocol: [HTTPS] twice and [SQL] twice."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five boxes are containers of the same grain, with no internal components drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The dashed bands are labelled Clients, Services and Data."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "The four connectors share the same grey solid line, weight and arrowhead; dashes belong only to the layer bands."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Each node sits inside the dashed band of its layer, so grouping is by enclosure."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Bold names appear on every box: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on pale fill and grey band names on white are comfortably legible, above AA."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No series exists to be labelled directly; the key covers the unlabelled highlight outline only alongside the in-place labels on lines and bands."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is an unframed row of swatches and words."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries are distinguishable by arrow, solid box and dashed box shapes, and the highlight is a heavy outline against borderless nodes."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey key text on white is well above 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Layer names sit on the dashed bands themselves; the key row is a symbol legend (call flow, path part, layer), not a stack key."
+          }
+        },
+        "technical": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The key shows a dark slate arrow ('Call or data flow: what [how]'), a navy-outlined swatch ('Part on the path the title follows') and a dashed swatch ('Layer'), so every line, arrowhead and border style on the slide is explained."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four heavier slate connectors has one arrowhead at the callee (Orders API, Orders DB, Ledger) and none at the other end."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Labels state intent and read with the arrow: 'Places orders', 'Reads and writes orders', 'Records payments'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "The labels carry [HTTPS] on both client lines and [SQL] on both database lines."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Only container-level boxes are shown; no inner components or code parts appear."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The three dashed bands are named Clients, Services and Data at the left."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All connectors share the same solid slate stroke weight and arrowhead; the dashed stroke is used only for bands."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "The dashed bands wholly contain their nodes: Web shop and Mobile app, Orders API, then Orders DB and Ledger."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node begins with a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on pale blue boxes and slate band names on the very pale page clear 4.5:1 comfortably."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "No data series is present to label directly; the key serves the unlabelled highlight, with all lines and bands labelled in place."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is an open line of swatches and labels with no box around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key uses distinct forms (arrow, outlined box, dashed box), and the highlight is a heavier outline rather than only a different hue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate key text on the near-white background has strong contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Dashed layer frames carry their own names; the key explains arrow, path box and layer symbol only, so no stack with a separate key exists."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "architecture-key",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "architecture-one-way-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "architecture-line-labels",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "architecture-protocol",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "architecture-one-level",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "architecture-group-named",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "architecture-consistent-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "architecture-group-enclosure",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-name",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "architecture-key",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "architecture-one-way-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "architecture-line-labels",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "architecture-protocol",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "architecture-one-level",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "architecture-group-named",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "architecture-consistent-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "architecture-group-enclosure",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-name",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "architecture-key",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "architecture-one-way-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "architecture-line-labels",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "architecture-protocol",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "architecture-one-level",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "architecture-group-named",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "architecture-consistent-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "architecture-group-enclosure",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-name",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "architecture-key",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "architecture-one-way-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "architecture-line-labels",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "architecture-protocol",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "architecture-one-level",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "architecture-group-named",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "architecture-consistent-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "architecture-group-enclosure",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-name",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "architecture-key",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "architecture-one-way-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "architecture-line-labels",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "architecture-protocol",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "architecture-one-level",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "architecture-group-named",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "architecture-consistent-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "architecture-group-enclosure",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-name",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "architecture-key",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "architecture-one-way-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "architecture-line-labels",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "architecture-protocol",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "architecture-one-level",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "architecture-group-named",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "architecture-consistent-lines",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "architecture-group-enclosure",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-name",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "node-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-second-cue",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:db5122cfd65cdee0967e7724bf5fac165dfd58f2854027020ab8ecc48f4d985d",
-      "freshHash": "sha256:d8e9863a9b201390ab106bfb2caf9620bf4acabde1700593dc14fff104c91369",
-      "channelDelta": 8,
-      "percentOverDelta": 0.021122685185185185,
-      "maxChannelDelta": 180
-    },
-    "consulting": {
-      "judgedHash": "sha256:feffd024f155ecf62deb6ea7d7b7aaed48200c396dd1b1505131c5832d064b31",
-      "freshHash": "sha256:2bceb91009d636c5a6a2d7cc9effb50d1f0cec4d808290e936ece06ba8b946ec",
-      "channelDelta": 8,
-      "percentOverDelta": 0.020640432098765434,
-      "maxChannelDelta": 155
-    },
-    "editorial": {
-      "judgedHash": "sha256:9416a421a5bdbc35ebc293c5c06ed2647752a032fca6f349dbd048c8172f5503",
-      "freshHash": "sha256:54214a216295202f5b3771cc3636e1b8a124473dbf69dbecf79a1a039c010c67",
-      "channelDelta": 8,
-      "percentOverDelta": 0.021026234567901234,
-      "maxChannelDelta": 162
-    },
-    "midnight": {
-      "judgedHash": "sha256:bd7228b542bfb6a112ba59a5da2295f687229a7d9112fca654e1bfad3f7b59d2",
-      "freshHash": "sha256:d48a8dcb490d65f854068bbbedff41f77e397565da59bfa07987e2c7920e2051",
-      "channelDelta": 8,
-      "percentOverDelta": 0.020881558641975308,
-      "maxChannelDelta": 148
-    },
-    "neutral": {
-      "judgedHash": "sha256:bd53df4d88464ce1055f37e93a197740a7f6b73587371b3d7eafe5197d577777",
-      "freshHash": "sha256:cf2b4eadd159f86d942a91fef568ea500ac1747ec543dffce120d44b33cedffa",
-      "channelDelta": 8,
-      "percentOverDelta": 0.020881558641975308,
-      "maxChannelDelta": 161
-    },
-    "technical": {
-      "judgedHash": "sha256:e032cd8eb4f49ec359d6ab435dbbe04f2978cd1675623b78d071b68b556a2901",
-      "freshHash": "sha256:71776f04b6f1d5f9cb889cd27941214e59d91d5f677a5d03bc28acae6f4371ed",
-      "channelDelta": 8,
-      "percentOverDelta": 0.021701388888888888,
-      "maxChannelDelta": 179
-    }
-  }
+  ]
 }

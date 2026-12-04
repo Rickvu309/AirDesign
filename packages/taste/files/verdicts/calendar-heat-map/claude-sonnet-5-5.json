@@ -1,538 +1,14 @@
 {
   "block": "calendar-heat-map",
-  "definition": "sha256:0c75b4316d2a806eda81627dd070d3c2fb1c65ad9555dc50e86d0a7800de224b",
+  "definition": "sha256:34830575dfd042f804da3c8b2cc2922485feb3cc86502310095c972b86ae4ae2",
   "checklist": "sha256:d32ff2e63492b05f81a511f37e685b5bea484011f0b35b6ff734ece0155db0ef",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:31070558e0a38ae13782314910df85f1baf7e15014b35a3b6a6286e1ddf140f7",
-    "consulting": "sha256:63447b59ff24c639541c9e84239c25902af3b342c48b084fc5b9c6f5184b3243",
-    "editorial": "sha256:5585cdd1d924c26d281e89aab2bc289bf2aea08299e23e4d0d41a0c2afb5f81b",
-    "midnight": "sha256:01fdd9b6213d91c6fd6ba1b63a7851e115b30cfa3207a5674671bf82afd2199b",
-    "neutral": "sha256:132b5077b527b18e7596f70a689953aab70e102bf91f5ae5ab6a30ad35bcdf28",
-    "technical": "sha256:d73778ec50cfeb691af7764a970e2f8c8ae2a99ce5749ae769d19ba8b69b76df"
-  },
-  "answers": {
-    "clinical": {
-      "calendar-heat-map-dates": {
-        "answer": "yes",
-        "evidence": "Each small square is one day in 7-row weekday columns, consecutive weeks left to right; Jan 1, 2024 sits on the Mon row and the ends run to December."
-      },
-      "calendar-heat-map-year": {
-        "answer": "yes",
-        "evidence": "Bold 2024 and 2025 labels head each strip and Jan to Dec labels sit above the week columns."
-      },
-      "calendar-heat-map-missing": {
-        "answer": "yes",
-        "evidence": "Five white outlined squares in May 2024 are keyed by the 'No record' swatch and differ from the pale blue low end of the 0-100 ramp."
-      },
-      "calendar-heat-map-consistent": {
-        "answer": "yes",
-        "evidence": "Both year strips use one blue ramp and one 0 to 100 key, so the same value gets the same colour in 2024 and 2025."
-      },
-      "calendar-heat-map-purpose": {
-        "answer": "yes",
-        "evidence": "Headline and layout ask for the weekend and summer pattern in the dense dark cells, with no cell values printed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Months, years, weekdays, 'rentals a day' and 'No record' each sit next to the thing they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Key says 'rentals a day' and the subtitle says 'Daily bike rentals', the same plain term."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All month, year, weekday and key text runs horizontally."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate and mid-grey labels on white are well above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source reads 'AirDesign simulation: Riverside bike rental counts, 2024-2025', naming the dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source text on white reads clearly, about 6:1 or better."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "One compact colour-ramp key with No record swatch; a continuous colour scale cannot be direct-labelled and no series key is repeated."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart; the key is a single ramp."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Ramp, 0/100 labels and No record swatch sit free with no enclosing frame."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text is dark and grey on white, comfortably over 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Bike rentals peak on summer weekends' above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the finding, and the darkest cells cluster in the Sun and Sat rows from May to August."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Daily bike rentals, Riverside station, 2024 and 2025' gives measure, place and period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on white have strong contrast."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Only short labels appear: Jan to Dec month names, Mon/Wed/Fri row labels and 2024/2025 in cobalt-blue-ramp heatmap; nothing long needing shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Two-year calendar grid in blue with Mon/Wed/Fri labels; no horizontal bars."
-      }
-    },
-    "consulting": {
-      "calendar-heat-map-dates": {
-        "answer": "yes",
-        "evidence": "One square per day, seven weekday rows, consecutive week columns across each year strip."
-      },
-      "calendar-heat-map-year": {
-        "answer": "yes",
-        "evidence": "Bold 2024 and 2025 strip labels and Jan to Dec month labels over the columns."
-      },
-      "calendar-heat-map-missing": {
-        "answer": "yes",
-        "evidence": "White outlined squares in May 2024 match the 'No record' swatch and are clearly unlike the pale periwinkle low end."
-      },
-      "calendar-heat-map-consistent": {
-        "answer": "yes",
-        "evidence": "Both strips share one blue ramp and a single 0 to 100 key."
-      },
-      "calendar-heat-map-purpose": {
-        "answer": "yes",
-        "evidence": "The slide asks for a weekend and summer pattern in the dark clusters, not exact values."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Month, year, weekday and key labels are each placed against what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'rentals a day' in the key and 'Daily bike rentals' in the subtitle use the same plain wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey and black text on white, labels around 5:1 or higher."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "'Source: AirDesign simulation: Riverside bike rental counts, 2024-2025' names the dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey source text on white passes 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only the colour-ramp key and No record swatch; the scale cannot be direct-labelled."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key elements float without a surrounding box."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key labels are dark grey and black on white; 'No record' is grey but above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Bike rentals peak on summer weekends'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The darkest blue squares sit in Sat and Sun rows in summer, matching the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names daily bike rentals, Riverside station, 2024 and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Calendar grid of small cells with Mon/Wed/Fri row labels; no horizontal bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: a day-by-week grid for 2024 and 2025 in blue shades, with a five-step 0 to 100 colour scale and a No record swatch."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the labels are three-letter months (Jan to Dec) and weekdays (Mon, Wed, Fri) beside the 2024 and 2025 blue grids."
-      }
-    },
-    "editorial": {
-      "calendar-heat-map-dates": {
-        "answer": "yes",
-        "evidence": "One square per day in seven-row weekday columns, consecutive weeks, two year strips."
-      },
-      "calendar-heat-map-year": {
-        "answer": "yes",
-        "evidence": "2024 and 2025 are labelled in bold and every strip has Jan to Dec above its columns."
-      },
-      "calendar-heat-map-missing": {
-        "answer": "yes",
-        "evidence": "White squares with dark outline in May 2024 and 'No record' swatch, distinct from the pale tan low end."
-      },
-      "calendar-heat-map-consistent": {
-        "answer": "yes",
-        "evidence": "Both strips use one tan-to-brown ramp and one 0 to 100 key."
-      },
-      "calendar-heat-map-purpose": {
-        "answer": "yes",
-        "evidence": "The reader is asked to see the summer weekend cluster of dark brown cells, no values printed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Months, years, weekdays and key text sit by what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Key 'rentals a day' and subtitle 'Daily bike rentals' agree."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey and black text on cream, well above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names AirDesign simulation: Riverside bike rental counts, 2024-2025."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source text on cream reads clearly, above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "A single ramp key only, needed to decode colour; no redundant series key."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key is unframed."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text is black and grey on cream, passing 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Bike rentals peak on summer weekends'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Darkest brown cells fall on Sat and Sun in May to August, as the headline says."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure (daily bike rentals), place (Riverside station) and years."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and dark grey subtitle on cream."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On the rust-brown ramp on cream, labels are three-letter months and Mon, Wed, Fri, already compact and fully visible."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Terracotta calendar grid with Mon/Wed/Fri row labels; no horizontal bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Key is a five-step 0-100 sequential scale and a No record swatch; no stack with a key."
-      }
-    },
-    "midnight": {
-      "calendar-heat-map-dates": {
-        "answer": "yes",
-        "evidence": "Each square is one day in weekday rows and consecutive week columns across both year strips."
-      },
-      "calendar-heat-map-year": {
-        "answer": "yes",
-        "evidence": "White 2024 and 2025 labels and Jan to Dec month labels above the columns."
-      },
-      "calendar-heat-map-missing": {
-        "answer": "yes",
-        "evidence": "May 2024 squares are near-background with a grey outline and match the No record swatch; the low end is a filled navy, so they are distinguishable though subtle."
-      },
-      "calendar-heat-map-consistent": {
-        "answer": "yes",
-        "evidence": "Both strips use the same navy-to-pale-blue ramp and one 0 to 100 key."
-      },
-      "calendar-heat-map-purpose": {
-        "answer": "yes",
-        "evidence": "The bright clusters in summer Sat and Sun rows invite a pattern read, not value reading."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Months, years, weekdays and key labels name what they sit beside."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'rentals a day' key matches 'Daily bike rentals' subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey and white text on near-black navy, above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the AirDesign simulation of Riverside bike rental counts, 2024-2025."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey source text on dark navy reads clearly, above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only a colour-ramp key and No record swatch are shown."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key has no surrounding box."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "White and light grey key text on dark navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title 'Bike rentals peak on summer weekends'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Brightest cells cluster on Sat and Sun in summer, matching the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives daily bike rentals, Riverside station, 2024 and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey subtitle on dark navy."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On navy with a blue-to-pale ramp, labels are abbreviated months and Mon/Wed/Fri, all short and untruncated."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark calendar of daily cells with weekday labels at left; no bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: on the dark slide, weekday-by-week cells for 2024 and 2025 run dark to pale blue, with a 0 to 100 gradient scale key."
-      }
-    },
-    "neutral": {
-      "calendar-heat-map-dates": {
-        "answer": "yes",
-        "evidence": "One square per day, seven weekday rows, consecutive week columns for each year."
-      },
-      "calendar-heat-map-year": {
-        "answer": "yes",
-        "evidence": "Bold 2024 and 2025 labels plus Jan to Dec month labels above each strip."
-      },
-      "calendar-heat-map-missing": {
-        "answer": "yes",
-        "evidence": "White outlined squares in May 2024, keyed as 'No record', differ from the pale blue low end."
-      },
-      "calendar-heat-map-consistent": {
-        "answer": "yes",
-        "evidence": "Both strips share one blue ramp and the single 0 to 100 key."
-      },
-      "calendar-heat-map-purpose": {
-        "answer": "yes",
-        "evidence": "Slide points the reader to the weekend and summer pattern in darker cells, with no values in cells."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Month, year, weekday and key labels each sit by what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'rentals a day' in the key and 'Daily bike rentals' in the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey and black text on white, above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source line names AirDesign simulation: Riverside bike rental counts, 2024-2025."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey on white, above 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only one ramp key and a No record swatch, needed to decode colour."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "No box around the key."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text dark on white; 'No record' grey still above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Bike rentals peak on summer weekends'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Darkest blue cells sit in Sat and Sun rows in summer, supporting the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, Riverside station and 2024 and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and grey subtitle on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cell grid with weekday labels at left; no horizontal bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Colour-scale key (0 to 100, five bins) and a No record box; not a stack with a separate key."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: only abbreviated month names and Mon/Wed/Fri row labels appear, plus the short legend text rentals a day and No record."
-      }
-    },
-    "technical": {
-      "calendar-heat-map-dates": {
-        "answer": "yes",
-        "evidence": "One square per day, seven weekday rows, consecutive week columns for 2024 and 2025."
-      },
-      "calendar-heat-map-year": {
-        "answer": "yes",
-        "evidence": "Bold 2024 and 2025 labels and Jan to Dec labels over columns."
-      },
-      "calendar-heat-map-missing": {
-        "answer": "yes",
-        "evidence": "White outlined squares in May 2024 match the 'No record' swatch and differ from the pale blue-grey low end."
-      },
-      "calendar-heat-map-consistent": {
-        "answer": "yes",
-        "evidence": "Both strips share one blue ramp and one 0 to 100 key."
-      },
-      "calendar-heat-map-purpose": {
-        "answer": "yes",
-        "evidence": "Reader is asked to see the summer weekend cluster of dark cells, not read values."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Months, years, weekdays and key labels are placed beside what they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'rentals a day' key and 'Daily bike rentals' subtitle use the same term."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on near-white, above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names AirDesign simulation: Riverside bike rental counts, 2024-2025."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey source text on near-white passes 4.5:1."
-      },
-      "legend-only-if-needed": {
-        "answer": "yes",
-        "evidence": "Only one colour-ramp key with No record swatch."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key has no enclosing box."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key text dark and grey on near-white, above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Bike rentals peak on summer weekends'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Darkest cells cluster in Sat and Sun rows through summer."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives daily bike rentals, Riverside station, 2024 and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and slate subtitle on near-white."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On pale lavender with navy-blue ramp, labels are three-letter months and Mon/Wed/Fri, short and complete."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Blue calendar grid; Mon/Wed/Fri labels label cell rows, not bars."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "Five-bin colour scale legend and No record box; no stack."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:0c75b4316d2a806eda81627dd070d3c2fb1c65ad9555dc50e86d0a7800de224b",
@@ -689,50 +165,1339 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0c75b4316d2a806eda81627dd070d3c2fb1c65ad9555dc50e86d0a7800de224b",
+      "checklist": "sha256:d32ff2e63492b05f81a511f37e685b5bea484011f0b35b6ff734ece0155db0ef",
+      "images": {
+        "clinical": "sha256:31070558e0a38ae13782314910df85f1baf7e15014b35a3b6a6286e1ddf140f7",
+        "consulting": "sha256:63447b59ff24c639541c9e84239c25902af3b342c48b084fc5b9c6f5184b3243",
+        "editorial": "sha256:5585cdd1d924c26d281e89aab2bc289bf2aea08299e23e4d0d41a0c2afb5f81b",
+        "midnight": "sha256:01fdd9b6213d91c6fd6ba1b63a7851e115b30cfa3207a5674671bf82afd2199b",
+        "neutral": "sha256:132b5077b527b18e7596f70a689953aab70e102bf91f5ae5ab6a30ad35bcdf28",
+        "technical": "sha256:d73778ec50cfeb691af7764a970e2f8c8ae2a99ce5749ae769d19ba8b69b76df"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:31070558e0a38ae13782314910df85f1baf7e15014b35a3b6a6286e1ddf140f7",
+          "freshHash": "sha256:31070558e0a38ae13782314910df85f1baf7e15014b35a3b6a6286e1ddf140f7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:63447b59ff24c639541c9e84239c25902af3b342c48b084fc5b9c6f5184b3243",
+          "freshHash": "sha256:63447b59ff24c639541c9e84239c25902af3b342c48b084fc5b9c6f5184b3243",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:5585cdd1d924c26d281e89aab2bc289bf2aea08299e23e4d0d41a0c2afb5f81b",
+          "freshHash": "sha256:5585cdd1d924c26d281e89aab2bc289bf2aea08299e23e4d0d41a0c2afb5f81b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:01fdd9b6213d91c6fd6ba1b63a7851e115b30cfa3207a5674671bf82afd2199b",
+          "freshHash": "sha256:01fdd9b6213d91c6fd6ba1b63a7851e115b30cfa3207a5674671bf82afd2199b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:132b5077b527b18e7596f70a689953aab70e102bf91f5ae5ab6a30ad35bcdf28",
+          "freshHash": "sha256:132b5077b527b18e7596f70a689953aab70e102bf91f5ae5ab6a30ad35bcdf28",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:d73778ec50cfeb691af7764a970e2f8c8ae2a99ce5749ae769d19ba8b69b76df",
+          "freshHash": "sha256:d73778ec50cfeb691af7764a970e2f8c8ae2a99ce5749ae769d19ba8b69b76df",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "Each small square is one day in 7-row weekday columns, consecutive weeks left to right; Jan 1, 2024 sits on the Mon row and the ends run to December."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "Bold 2024 and 2025 labels head each strip and Jan to Dec labels sit above the week columns."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "Five white outlined squares in May 2024 are keyed by the 'No record' swatch and differ from the pale blue low end of the 0-100 ramp."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "Both year strips use one blue ramp and one 0 to 100 key, so the same value gets the same colour in 2024 and 2025."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "Headline and layout ask for the weekend and summer pattern in the dense dark cells, with no cell values printed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Months, years, weekdays, 'rentals a day' and 'No record' each sit next to the thing they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key says 'rentals a day' and the subtitle says 'Daily bike rentals', the same plain term."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All month, year, weekday and key text runs horizontally."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate and mid-grey labels on white are well above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source reads 'AirDesign simulation: Riverside bike rental counts, 2024-2025', naming the dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source text on white reads clearly, about 6:1 or better."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "One compact colour-ramp key with No record swatch; a continuous colour scale cannot be direct-labelled and no series key is repeated."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key is a single ramp."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Ramp, 0/100 labels and No record swatch sit free with no enclosing frame."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is dark and grey on white, comfortably over 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Bike rentals peak on summer weekends' above the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the finding, and the darkest cells cluster in the Sun and Sat rows from May to August."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Daily bike rentals, Riverside station, 2024 and 2025' gives measure, place and period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on white have strong contrast."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Only short labels appear: Jan to Dec month names, Mon/Wed/Fri row labels and 2024/2025 in cobalt-blue-ramp heatmap; nothing long needing shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Two-year calendar grid in blue with Mon/Wed/Fri labels; no horizontal bars."
+          }
+        },
+        "consulting": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "One square per day, seven weekday rows, consecutive week columns across each year strip."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "Bold 2024 and 2025 strip labels and Jan to Dec month labels over the columns."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "White outlined squares in May 2024 match the 'No record' swatch and are clearly unlike the pale periwinkle low end."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "Both strips share one blue ramp and a single 0 to 100 key."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "The slide asks for a weekend and summer pattern in the dark clusters, not exact values."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month, year, weekday and key labels are each placed against what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'rentals a day' in the key and 'Daily bike rentals' in the subtitle use the same plain wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey and black text on white, labels around 5:1 or higher."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "'Source: AirDesign simulation: Riverside bike rental counts, 2024-2025' names the dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source text on white passes 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only the colour-ramp key and No record swatch; the scale cannot be direct-labelled."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key elements float without a surrounding box."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels are dark grey and black on white; 'No record' is grey but above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Bike rentals peak on summer weekends'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The darkest blue squares sit in Sat and Sun rows in summer, matching the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names daily bike rentals, Riverside station, 2024 and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Calendar grid of small cells with Mon/Wed/Fri row labels; no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: a day-by-week grid for 2024 and 2025 in blue shades, with a five-step 0 to 100 colour scale and a No record swatch."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the labels are three-letter months (Jan to Dec) and weekdays (Mon, Wed, Fri) beside the 2024 and 2025 blue grids."
+          }
+        },
+        "editorial": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "One square per day in seven-row weekday columns, consecutive weeks, two year strips."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "2024 and 2025 are labelled in bold and every strip has Jan to Dec above its columns."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "White squares with dark outline in May 2024 and 'No record' swatch, distinct from the pale tan low end."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "Both strips use one tan-to-brown ramp and one 0 to 100 key."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "The reader is asked to see the summer weekend cluster of dark brown cells, no values printed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Months, years, weekdays and key text sit by what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key 'rentals a day' and subtitle 'Daily bike rentals' agree."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey and black text on cream, well above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names AirDesign simulation: Riverside bike rental counts, 2024-2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source text on cream reads clearly, above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "A single ramp key only, needed to decode colour; no redundant series key."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key is unframed."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text is black and grey on cream, passing 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Bike rentals peak on summer weekends'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Darkest brown cells fall on Sat and Sun in May to August, as the headline says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure (daily bike rentals), place (Riverside station) and years."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and dark grey subtitle on cream."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On the rust-brown ramp on cream, labels are three-letter months and Mon, Wed, Fri, already compact and fully visible."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Terracotta calendar grid with Mon/Wed/Fri row labels; no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Key is a five-step 0-100 sequential scale and a No record swatch; no stack with a key."
+          }
+        },
+        "midnight": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "Each square is one day in weekday rows and consecutive week columns across both year strips."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "White 2024 and 2025 labels and Jan to Dec month labels above the columns."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "May 2024 squares are near-background with a grey outline and match the No record swatch; the low end is a filled navy, so they are distinguishable though subtle."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "Both strips use the same navy-to-pale-blue ramp and one 0 to 100 key."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "The bright clusters in summer Sat and Sun rows invite a pattern read, not value reading."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Months, years, weekdays and key labels name what they sit beside."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'rentals a day' key matches 'Daily bike rentals' subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey and white text on near-black navy, above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the AirDesign simulation of Riverside bike rental counts, 2024-2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey source text on dark navy reads clearly, above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only a colour-ramp key and No record swatch are shown."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key has no surrounding box."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "White and light grey key text on dark navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title 'Bike rentals peak on summer weekends'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Brightest cells cluster on Sat and Sun in summer, matching the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives daily bike rentals, Riverside station, 2024 and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey subtitle on dark navy."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On navy with a blue-to-pale ramp, labels are abbreviated months and Mon/Wed/Fri, all short and untruncated."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark calendar of daily cells with weekday labels at left; no bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: on the dark slide, weekday-by-week cells for 2024 and 2025 run dark to pale blue, with a 0 to 100 gradient scale key."
+          }
+        },
+        "neutral": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "One square per day, seven weekday rows, consecutive week columns for each year."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "Bold 2024 and 2025 labels plus Jan to Dec month labels above each strip."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "White outlined squares in May 2024, keyed as 'No record', differ from the pale blue low end."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "Both strips share one blue ramp and the single 0 to 100 key."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "Slide points the reader to the weekend and summer pattern in darker cells, with no values in cells."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month, year, weekday and key labels each sit by what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'rentals a day' in the key and 'Daily bike rentals' in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey and black text on white, above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source line names AirDesign simulation: Riverside bike rental counts, 2024-2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey on white, above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only one ramp key and a No record swatch, needed to decode colour."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "No box around the key."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text dark on white; 'No record' grey still above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Bike rentals peak on summer weekends'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Darkest blue cells sit in Sat and Sun rows in summer, supporting the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, Riverside station and 2024 and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and grey subtitle on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cell grid with weekday labels at left; no horizontal bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Colour-scale key (0 to 100, five bins) and a No record box; not a stack with a separate key."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: only abbreviated month names and Mon/Wed/Fri row labels appear, plus the short legend text rentals a day and No record."
+          }
+        },
+        "technical": {
+          "calendar-heat-map-dates": {
+            "answer": "yes",
+            "evidence": "One square per day, seven weekday rows, consecutive week columns for 2024 and 2025."
+          },
+          "calendar-heat-map-year": {
+            "answer": "yes",
+            "evidence": "Bold 2024 and 2025 labels and Jan to Dec labels over columns."
+          },
+          "calendar-heat-map-missing": {
+            "answer": "yes",
+            "evidence": "White outlined squares in May 2024 match the 'No record' swatch and differ from the pale blue-grey low end."
+          },
+          "calendar-heat-map-consistent": {
+            "answer": "yes",
+            "evidence": "Both strips share one blue ramp and one 0 to 100 key."
+          },
+          "calendar-heat-map-purpose": {
+            "answer": "yes",
+            "evidence": "Reader is asked to see the summer weekend cluster of dark cells, not read values."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Months, years, weekdays and key labels are placed beside what they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'rentals a day' key and 'Daily bike rentals' subtitle use the same term."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on near-white, above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names AirDesign simulation: Riverside bike rental counts, 2024-2025."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey source text on near-white passes 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Only one colour-ramp key with No record swatch."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key has no enclosing box."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key text dark and grey on near-white, above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Bike rentals peak on summer weekends'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Darkest cells cluster in Sat and Sun rows through summer."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives daily bike rentals, Riverside station, 2024 and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and slate subtitle on near-white."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On pale lavender with navy-blue ramp, labels are three-letter months and Mon/Wed/Fri, short and complete."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Blue calendar grid; Mon/Wed/Fri labels label cell rows, not bars."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "Five-bin colour scale legend and No record box; no stack."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "calendar-heat-map-dates",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "calendar-heat-map-year",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "calendar-heat-map-missing",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "calendar-heat-map-consistent",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "calendar-heat-map-purpose",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "calendar-heat-map-dates",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "calendar-heat-map-year",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "calendar-heat-map-missing",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "calendar-heat-map-consistent",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "calendar-heat-map-purpose",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "calendar-heat-map-dates",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "calendar-heat-map-year",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "calendar-heat-map-missing",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "calendar-heat-map-consistent",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "calendar-heat-map-purpose",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "calendar-heat-map-dates",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "calendar-heat-map-year",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "calendar-heat-map-missing",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "calendar-heat-map-consistent",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "calendar-heat-map-purpose",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "calendar-heat-map-dates",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "calendar-heat-map-year",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "calendar-heat-map-missing",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "calendar-heat-map-consistent",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "calendar-heat-map-purpose",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "calendar-heat-map-dates",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "calendar-heat-map-year",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "calendar-heat-map-missing",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "calendar-heat-map-consistent",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "calendar-heat-map-purpose",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-only-if-needed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-unboxed",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "legend-stack-order",
+          "reasons": ["drawing changed by the legend polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:31070558e0a38ae13782314910df85f1baf7e15014b35a3b6a6286e1ddf140f7",
-      "freshHash": "sha256:31070558e0a38ae13782314910df85f1baf7e15014b35a3b6a6286e1ddf140f7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:63447b59ff24c639541c9e84239c25902af3b342c48b084fc5b9c6f5184b3243",
-      "freshHash": "sha256:63447b59ff24c639541c9e84239c25902af3b342c48b084fc5b9c6f5184b3243",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:5585cdd1d924c26d281e89aab2bc289bf2aea08299e23e4d0d41a0c2afb5f81b",
-      "freshHash": "sha256:5585cdd1d924c26d281e89aab2bc289bf2aea08299e23e4d0d41a0c2afb5f81b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:01fdd9b6213d91c6fd6ba1b63a7851e115b30cfa3207a5674671bf82afd2199b",
-      "freshHash": "sha256:01fdd9b6213d91c6fd6ba1b63a7851e115b30cfa3207a5674671bf82afd2199b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:132b5077b527b18e7596f70a689953aab70e102bf91f5ae5ab6a30ad35bcdf28",
-      "freshHash": "sha256:132b5077b527b18e7596f70a689953aab70e102bf91f5ae5ab6a30ad35bcdf28",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:d73778ec50cfeb691af7764a970e2f8c8ae2a99ce5749ae769d19ba8b69b76df",
-      "freshHash": "sha256:d73778ec50cfeb691af7764a970e2f8c8ae2a99ce5749ae769d19ba8b69b76df",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

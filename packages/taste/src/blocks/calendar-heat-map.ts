@@ -274,11 +274,21 @@ export const calendarHeatMap = defineBlock({
       name: "Calendar key",
       props: {
         sizing: { w: "hug", h: "hug" },
-        layout: { mode: "row", gap: "{space.150}", padding: none, align: "center-left" },
+        layout: { mode: "row", gap: "{gap.group}", padding: none, align: "bottom-left" },
       },
       children: [
-        kit.part("color-scale", { low: format.format(low), high: format.format(high) }),
-        kit.part("label", { name: "Key unit", text: unit, size: "caption", fit: "hug" }),
+        {
+          type: "frame",
+          name: "Scale with unit",
+          props: {
+            sizing: { w: "hug", h: "hug" },
+            layout: { mode: "row", gap: "{gap.related}", padding: none, align: "bottom-left" },
+          },
+          children: [
+            kit.part("color-scale", { low: format.format(low), high: format.format(high) }),
+            kit.part("label", { name: "Key unit", text: unit, size: "caption", fit: "hug" }),
+          ],
+        },
         kit.part(
           "legend",
           {
