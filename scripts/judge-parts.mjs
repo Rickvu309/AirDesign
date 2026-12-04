@@ -161,6 +161,8 @@ function pictureBehind(anchor, picture, boxes, x, y) {
 function contents(name, sample, catalog, column, width, height, checkFit = true) {
   const { node, plot, root } = sample
   const columnLayout = { mode: "column", gap: 0, align: "center-center", padding: padding(0, 12) }
+  if (name === "source-line")
+    return { width, height, layout: { ...columnLayout, padding: padding(0) }, children: [node] }
   if (root === undefined) return { width, height, layout: columnLayout, children: [node] }
   const boxes = roomFor(sample, (checkFit && catalog.fit) || catalog.measure, column)
   if (!boxes) return undefined
