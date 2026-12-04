@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest"
 
-import { scriptLimits } from "./budget.js"
+import { resultChars, scriptLimits } from "./budget.js"
 import { scriptPool, type Operation } from "./script-pool.js"
 
 const echo: Operation = async (verb, fields) =>
@@ -44,6 +44,24 @@ describe("script pool", () => {
     expect(thrown).toMatchObject({ ok: false, stop: "threw", message: "Operation 1 (refuse): no.", line: 2 })
     const caught = await runScript(`try { refuse({}) } catch (e) { print(e.message) }; "on"`)
     expect(caught).toEqual({ ok: true, result: "on", logs: ["Operation 1 (refuse): no."] })
+  })
+
+  it("cuts long logs and a long thrown message inside the sandbox and says where", async () => {
+    const long = await runScript(`const s = "x".repeat(1024 * 1024); for (let i = 0; i < 50; i++) print(s)`)
+    expect(long).toEqual({
+      ok: true,
+      logs: [`${"x".repeat(resultChars)}…`, "Logs were cut at 20,000 characters: print less."],
+    })
+    const many = await runScript(`for (let i = 0; i < 60; i++) print(i)`)
+    expect(many.logs).toEqual([...Array(50).keys()].map(String).concat("Logs were cut at 50 prints: print less."))
+    const thrown = await runScript(`throw new Error("y".repeat(1024 * 1024))`)
+    expect(thrown).toMatchObject({
+      ok: false,
+      stop: "threw",
+      message: `${"y".repeat(resultChars)}… (cut at 20,000 characters)`,
+    })
+    const named = await runScript(`throw { name: "z".repeat(1024 * 1024), message: "no" }`)
+    expect(named).toMatchObject({ ok: false, name: `${"z".repeat(resultChars)}… (cut at 20,000 characters)` })
   })
 
   it("stops a busy script at the time cap while the event loop and a second script keep answering", async () => {

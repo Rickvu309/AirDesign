@@ -81,6 +81,36 @@ describe("catching up from a revision under load", () => {
     expect(one.times("")).toBe(1)
   })
 
+  it("cuts a catch-up at the body limit in Postgres, never gathering the edits past it", async () => {
+    const deck = await made()
+    const big = (rev: number) =>
+      JSON.stringify({ once: `big-${String(rev)}`, writes: [], pad: "x".repeat(rev === 2 ? 1_100_000 : 400_000) })
+    for (const rev of [2, 3, 4, 5, 6])
+      await admin.query("insert into deck.doom_edit (deck, rev, once, edit) values ($1, $2, $3, $4::jsonb)", [
+        deck,
+        rev,
+        `big-${String(rev)}`,
+        big(rev),
+      ])
+    await admin.query("update deck.doom set rev = 6 where id = $1", [deck])
+    const gathered: number[] = []
+    const watched = new Proxy(decks, {
+      get(inner, key) {
+        if (key !== "query") return Reflect.get(inner, key) as unknown
+        return async (text: string, values: unknown[]) => {
+          const answer = await inner.query<{ edits: unknown[] }>(text, values)
+          gathered.push(...answer.rows.map((row) => row.edits.length))
+          return answer
+        }
+      },
+    })
+    const alone = await sinceDoom(watched, { deck: deck as never, rev: 1 }, owner.email)
+    expect(alone).toMatchObject({ ok: true, rev: 6, edits: [{ rev: 2 }] })
+    const caught = await sinceDoom(watched, { deck: deck as never, rev: 2 }, owner.email)
+    expect(caught).toMatchObject({ ok: true, rev: 6, edits: [{ rev: 3 }, { rev: 4 }] })
+    expect(gathered).toEqual([1, 2])
+  })
+
   it("answers a catch-up while two slow reads hold deck connections", async () => {
     const deck = await made()
     const lock = Number.parseInt(randomBytes(4).toString("hex"), 16)

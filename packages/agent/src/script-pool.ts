@@ -3,7 +3,7 @@ import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
 import { MessageChannel, Worker } from "node:worker_threads"
 
-import { scriptLimits } from "./budget.js"
+import { resultChars, scriptLimits } from "./budget.js"
 import type { FromScript, OpReply, ScriptJob, ScriptStart } from "./script-worker.js"
 
 export type ScriptEnd =
@@ -44,7 +44,13 @@ export function scriptPool(verbs: readonly string[]) {
     const worker = new Worker(workerFile)
     const start: ScriptStart = {
       verbs,
-      limits: { memory: scriptLimits.memory, stack: scriptLimits.stack, logs: scriptLimits.logs, spinMs },
+      limits: {
+        memory: scriptLimits.memory,
+        stack: scriptLimits.stack,
+        logs: scriptLimits.logs,
+        chars: resultChars,
+        spinMs,
+      },
     }
     worker.postMessage(start)
     worker.unref()

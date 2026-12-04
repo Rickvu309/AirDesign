@@ -63,8 +63,11 @@ from logged`
 const sinceSql = `
 select deck.deck_role(s.id, $4) as role, s.rev, s.trashed is not null as trashed,
   case when deck.deck_role(s.id, $4) is not null and s.trashed is null then coalesce(
-    (select jsonb_agg(jsonb_build_object('rev', e.rev, 'edit', e.edit, 'bytes', octet_length(e.edit::text)) order by e.rev)
-     from (select rev, edit from deck.doom_edit where deck = s.id and rev > $2 order by rev limit $3) e),
+    (select jsonb_agg(jsonb_build_object('rev', e.rev, 'edit', e.edit) order by e.rev)
+     from (select rev, edit, bytes, sum(bytes) over (order by rev) as upto
+       from (select rev, edit, octet_length(edit::text) as bytes
+         from deck.doom_edit where deck = s.id and rev > $2 order by rev limit $3) page) e
+     where e.upto <= $5 or e.upto = e.bytes),
     '[]'::jsonb
   ) else '[]'::jsonb end as edits
 from deck.doom s where s.id = $1`
@@ -231,21 +234,15 @@ export async function editDoom(
 }
 
 type Caught = Omit<Stored, "id"> & {
-  readonly edits: readonly { readonly rev: number; readonly edit: object; readonly bytes: number }[]
+  readonly edits: readonly { readonly rev: number; readonly edit: object }[]
 }
 
 export async function sinceDoom(db: Sql, parsed: { readonly deck: DeckId; readonly rev: number }, email: string) {
-  const stored = (await db.query<Caught>(sinceSql, [parsed.deck, parsed.rev, answerEdits, email])).rows[0]
+  const stored = (await db.query<Caught>(sinceSql, [parsed.deck, parsed.rev, answerEdits, email, limits.body])).rows[0]
   const refused = unreadable(stored)
   if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
   if (parsed.rev > stored.rev) return refusal("cursor")
-  const edits: unknown[] = []
-  let bytes = 0
-  for (const row of stored.edits) {
-    bytes += row.bytes
-    if (edits.length > 0 && bytes > limits.body) break
-    edits.push({ ...row.edit, rev: row.rev })
-  }
+  const edits = stored.edits.map((row) => ({ ...row.edit, rev: row.rev }))
   return { ok: true, deck: parsed.deck, rev: stored.rev, role: stored.role ?? undefined, edits } as const
 }
 
