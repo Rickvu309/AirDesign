@@ -1,0 +1,61 @@
+import { execFileSync } from "node:child_process"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import { checkJobsFor } from "./change-map.mjs"
+
+const same = (name, actual, expected) => {
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    throw new Error(`${name}\n${JSON.stringify(actual)}\n${JSON.stringify(expected)}`)
+  }
+}
+
+const timedRepo = (seconds) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "change-map-shards-"))
+  for (const file of Object.keys(seconds)) {
+    fs.mkdirSync(path.join(dir, path.dirname(file)), { recursive: true })
+    fs.writeFileSync(path.join(dir, file), "")
+  }
+  fs.mkdirSync(path.join(dir, "tests"), { recursive: true })
+  fs.writeFileSync(path.join(dir, "tests/unit-seconds.json"), JSON.stringify(seconds))
+  execFileSync("git", ["init", "-q"], { cwd: dir })
+  return dir
+}
+
+const sourceShards = [1, 2, 3].map((n) => ({
+  part: "source",
+  shard: `${n}/3`,
+  ...(n === 1 ? { specCache: true } : {}),
+}))
+const scripts = { part: "scripts" }
+const oauthChange = {
+  parts: { source: true, scripts: false },
+  unitTests: ["packages/oauth/", "apps/api/"],
+  browserSpecs: [],
+}
+const small = timedRepo({ "packages/oauth/src/grant.test.ts": 4, "apps/api/src/grant-route.test.ts": 300 })
+const large = timedRepo({
+  "packages/oauth/src/grant.test.ts": 4,
+  "apps/api/src/a.test.ts": 700,
+  "apps/api/src/b.test.ts": 700,
+})
+
+try {
+  same(
+    "a unit test selection within one shard's seconds runs one source job with every step and no shard",
+    checkJobsFor(oauthChange, [...sourceShards, scripts], small),
+    [{ part: "source", specCache: true }],
+  )
+  same(
+    "a unit test selection over one shard's seconds splits into timed shards beside one source job with no unit test",
+    checkJobsFor(oauthChange, [...sourceShards, scripts], large),
+    [
+      { part: "source", specCache: true, unitTests: "[]" },
+      { part: "source", shard: "1/2" },
+      { part: "source", shard: "2/2" },
+    ],
+  )
+} finally {
+  fs.rmSync(small, { recursive: true, force: true })
+  fs.rmSync(large, { recursive: true, force: true })
+}
