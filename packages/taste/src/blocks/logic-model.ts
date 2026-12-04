@@ -120,8 +120,8 @@ export const logicModel = defineBlock({
         ...active.slice(1).map(([, title], at) =>
           kit.part("flow-arrow", {
             name: `${active[at]![1]} → ${title}`,
-            from: `Stage: ${active[at]![1]}`,
-            to: `Stage: ${title}`,
+            from: `Stage: ${active[at]![1]} title`,
+            to: `Stage: ${title} title`,
           }),
         ),
         ...(assumptions === ""

@@ -110,7 +110,7 @@ export const framework = defineBlock({
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
       children: [
-        kit.part("header", { size: "eyebrow", name: "Model", text: model }),
+        kit.part("header", { name: "Model", text: model }),
         {
           type: "frame",
           name: "Elements",

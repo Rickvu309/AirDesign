@@ -1,28 +1,51 @@
 {
   "block": "takeaways",
-  "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+  "definition": "sha256:d961c7db6e21913726a99790302b770fa06626fa238b122d18d729aaa5f44ff9",
   "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "neutral": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
-    "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78"
-  },
-  "answers": {
-    "midnight": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons on list items): the four takeaways on the dark navy slide use plain white circular bullet dots, with no icons."
-      }
-    },
-    "neutral": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Condition absent (items in a sequence or rank order): the four bulleted findings supporting Benelux expansion (demand, net costs, market leaders, payback) are parallel arguments with no sequential or rank order."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+      "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+      "images": {
+        "neutral": "sha256:cf5994dcdfd4a25b641e1a831ec7caa62684a95f03ecaabd6e620b02a1039a24",
+        "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons on list items): the four takeaways on the dark navy slide use plain white circular bullet dots, with no icons."
+          }
+        },
+        "neutral": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Condition absent (items in a sequence or rank order): the four bulleted findings supporting Benelux expansion (demand, net costs, market leaders, payback) are parallel arguments with no sequential or rank order."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

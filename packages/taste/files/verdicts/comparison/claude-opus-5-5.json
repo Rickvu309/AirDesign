@@ -1,50 +1,463 @@
 {
   "block": "comparison",
-  "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+  "definition": "sha256:8ff896f3f19006278a48f9edfeaa241dfa4a66d3670a904d512c7ac6d41c2db5",
   "checklist": "sha256:e7f2248aa2b914201a956617f513b5bf574406fedf60d4b7926e7cb32ff483d5",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
-    "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
-    "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
-    "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa"
+    "clinical": "sha256:ec120f7a3ad82c42b63beaebeb8671ed0f77a55fa982051204b64887d18e73fe",
+    "consulting": "sha256:4c2c6a9d984990078538d7481ab0b685aaf5e4f06b9f34ad11bba87289961a7c",
+    "editorial": "sha256:6e53b65101ac3cc693cd8ce3e271ae89bef0671d10f050a8ded51d23a8144543",
+    "midnight": "sha256:b53c77e86c654bafdf926e0436bfc5835e68ee55119cc36980079a5c71a83318",
+    "neutral": "sha256:39ca9a033fe2f8502daa6e6589ad525ccb525f4d18544ef63b90a19a985ccf4c",
+    "technical": "sha256:5e80ec61802e3eeb328fa740a845775c7033a0b4cac00d63181194ec5db06b96"
   },
   "answers": {
     "clinical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Only two subjects, Build on the left half and Buy on the right half, sit under the headline."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Bold 'Build' opens the left column and bold 'Buy' opens the right, each directly above its three bullets."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Row one is duration (14 vs 5 months), row two is three-year cost ($6.2M vs $8.9M), row three is roadmap ownership in house vs vendor."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Both halves start at matching rules near y=352 and their bullet rows line up across the gutter as one open grid."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Each half has a top rule, a bold one-word heading and three small-dot bullets, with nothing extra on either side."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "'Build' and 'Buy' both sit around y=404 below rules at the same height, so 'Takes 14 months' and 'Takes 5 months' start level."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The headline favours building, and only Build's rule is the thick blue accent; Buy gets a thin pale grey rule."
+      },
       "comparison-versus-order": {
         "answer": "n/a",
-        "evidence": "No current and proposed state: the columns are two options, 'Build' (left, blue rule) and 'Buy' (right, grey rule), under the headline 'Building saves $2.7M over three years'."
-      }
-    },
-    "consulting": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not ordered: under the serif 'Build' and 'Buy' headings, three bullet facts per side (e.g. 'Shares the roadmap with the vendor') are attributes, not steps or ranks."
-      }
-    },
-    "editorial": {
-      "comparison-versus-order": {
-        "answer": "n/a",
-        "evidence": "No current/proposed pair: the serif headings 'Build' and 'Buy' name two alternatives. Build is highlighted with a rust rule and Buy has a thin grey rule."
+        "evidence": "No current and proposed state: Build and Buy are two alternative options, labelled only by their option names."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet opens with a present-tense verb: Takes, Costs, Keeps on the left and Takes, Costs, Shares on the right."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not ordered: the bullets list parallel facts about each option ('Takes 14 months', 'Costs $6.2M over three years', 'Keeps the roadmap in house') with no rank or sequence."
+        "evidence": "Not ordered: the three facts (time, cost, roadmap) carry no sequence or rank and are shown with round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked facts under Build and Buy each carry a small round bullet dot at x≈125 and x≈1013."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold 'Build' and 'Buy' labels introduce each set of bullets, under the headline 'Building saves $2.7M over three years'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end on bare words such as 'months', 'years', 'house' and 'vendor' with no semicolons, commas or 'and'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: each fact is led by a plain round black bullet on the cream background."
+        "evidence": "No icons on list items: each point is led by a plain small dark dot, the same glyph in both columns."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bullet text is near-black charcoal on a plain white slide, far above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark charcoal sans headline and the bold column labels sit on pure white with very high contrast."
+      }
+    },
+    "consulting": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "The slide holds two option columns, Build and Buy, and no third subject."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Heavy navy 'Build' and 'Buy' labels head the columns above the serif-free bullet lists."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Both columns list months to deliver first, three-year cost second and what happens to the roadmap third, each paired across."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The two halves are open columns under rules at y≈350, with bullets on shared rows at about 475, 537 and 599."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Rule, bold label and three bullets appear in both halves in that order; neither has a box or picture."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The labels share a baseline near y=404 and both first bullets sit near y=475."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "The bright royal-blue rule runs only over Build, the option the serif headline backs; Buy's rule is light grey."
+      },
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "No current versus proposed pairing here: the columns are the Build option and the Buy option with no state wording."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All six bullets are verb-first predicates of the option (Takes…, Costs…, Keeps…/Shares…)."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the bullets compare attributes with no ranking, using dot bullets rather than numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each attribute line starts with a solid black dot set well left of the larger body text."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by its option label, and the serif headline above frames both."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "No line carries trailing punctuation; 'Shares the roadmap with the vendor' simply ends."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: the lists use only black round bullet dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black body text on white background gives contrast well above AA."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif headline 'Building saves $2.7M over three years' on white is strongly legible."
+      }
+    },
+    "editorial": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "Two subjects only appear on the cream page: Build at left, Buy at right."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "A bold sans 'Build' and 'Buy' label each column, placed just under its rule and above the list."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Points pair line for line: 14 vs 5 months, $6.2M vs $8.9M, roadmap kept in house vs shared with vendor."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two aligned text columns on the cream page share one rule height, one label row and three bullet rows."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both columns carry a rule, a label and three dot bullets; no column adds a box or image."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "'Build' and 'Buy' are level at about y=407 and the first bullets both sit near y=473."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "A rust-brown rule marks Build alone, matching the headline's pick; Buy's rule is a faint warm grey."
+      },
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "No current and proposed state: the headings are the two options 'Build' and 'Buy' under a headline about savings."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The bullets are all short verb phrases in third person: Takes, Costs, Keeps and Takes, Costs, Shares."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the three attributes (months, cost, roadmap) are parallel facts, each led by a large round dot."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Larger solid round dots lead each unranked fact in both columns."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The 'Build' and 'Buy' labels introduce their lists beneath the serif headline."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each of the six bullet lines finishes on its final word, e.g. 'over three years' and 'in house'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No item icons: every line uses the same solid dark dot on the cream ground."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black sans body text on the off-white cream background is comfortably above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif headline reads with high contrast against the cream page."
       }
     },
     "midnight": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide only Build and Buy columns appear, two subjects."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "White bold 'Build' and 'Buy' sit at the top of each column above their light bullets."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Each column lists duration, three-year cost and roadmap ownership in the same three rows."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Two open columns on the dark ground share rules at y≈352 and bullet rows near 470, 528 and 584."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Left and right each have rule, white label, three white-dot bullets, with no extra element."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both white labels rest near y=405, so the first lines 'Takes 14 months' and 'Takes 5 months' align."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Build's rule is the periwinkle accent; Buy's divider is a dim slate line on the navy."
+      },
       "comparison-versus-order": {
         "answer": "n/a",
-        "evidence": "No current and proposed state: on dark navy, 'Build' (periwinkle rule) and 'Buy' (grey rule) are two choices, compared on time, cost and roadmap ownership."
+        "evidence": "No current and proposed state: the white headings simply read 'Build' and 'Buy' as two options."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All bullets in white text begin with a verb (Takes, Costs, Keeps, Shares) in the same form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the white lists give three parallel facts per option, each led by a white dot."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Every unranked point is led by a white round dot on the dark background."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "White 'Build' and 'Buy' labels lead in to the lists under the white headline."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Lines like 'Keeps the roadmap in house' end bare, with no trailing comma or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: only white dots lead the bullets in both columns."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Off-white body text on the very dark navy background gives contrast well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white headline on near-black navy is high contrast."
+      }
+    },
+    "neutral": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "There are exactly two subjects, Build and Buy, in side-by-side columns."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Each column starts with a short bold name, 'Build' or 'Buy', above its points."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Time, cost and roadmap rows appear in the same order on both sides with a counterpart for each."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "Both columns hang from rules at the same height and their bullets share rows near 469, 524 and 580."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "The two columns are built identically from a rule, a bold label and three bulleted lines."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "The labels align near y=406 and the bullet lists start on the same line."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "A medium-blue rule sits over Build, the headline's recommended option, while Buy has a light grey hairline."
+      },
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "No current and proposed state: the two columns are Build and Buy alternatives, not before and after."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The six points are matching verb-led clauses, e.g. 'Costs $6.2M over three years' and 'Costs $8.9M over three years'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: no sequence is implied; the points use round black dots."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Round black dots mark each of the unranked points in the plain sans lists."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold option names introduce each list, below the headline 'Building saves $2.7M over three years'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every bullet stops cleanly on its last word, such as 'months' or 'with the vendor'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons: the lists use identical black round dots throughout."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black sans text on a pure white background passes AA easily."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large bold near-black sans headline on white has very high contrast."
+      }
+    },
+    "technical": {
+      "comparison-subject-count": {
+        "answer": "yes",
+        "evidence": "The pale blue-white slide compares two subjects, Build and Buy."
+      },
+      "comparison-column-heading": {
+        "answer": "yes",
+        "evidence": "Dark navy bold 'Build' and 'Buy' head the columns, placed above the bullet lists at about y=396."
+      },
+      "comparison-matching-points": {
+        "answer": "yes",
+        "evidence": "Rows pair the same facts across: delivery months, three-year cost and roadmap ownership."
+      },
+      "comparison-shared-columns": {
+        "answer": "yes",
+        "evidence": "The columns share rules at about y=346 and tightly spaced bullet rows near 457, 510 and 563, without card frames."
+      },
+      "comparison-same-parts": {
+        "answer": "yes",
+        "evidence": "Both halves have the same parts in order: rule, navy label, three small-dot bullets."
+      },
+      "comparison-heading-band": {
+        "answer": "yes",
+        "evidence": "Both labels sit at about y=396 and the first bullets align near y=457."
+      },
+      "comparison-one-accent": {
+        "answer": "yes",
+        "evidence": "Only Build carries the deep navy-blue accent rule; the Buy rule is a light grey line."
+      },
+      "comparison-versus-order": {
+        "answer": "n/a",
+        "evidence": "No current or proposed state appears: the headings are just the options Build and Buy."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each tightly set bullet is a verb phrase: Takes / Costs / Keeps and Takes / Costs / Shares."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the attributes are listed with small dots, not ranked numbers."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Small navy dots precede each unranked attribute line in both columns."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The navy 'Build' and 'Buy' headings introduce their lists under the headline."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each tight bullet line ends directly on its last word, like 'Takes 5 months'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on the items: small uniform navy dots lead every line."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the very light blue-white background is well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy bold headline on the pale background is clearly above AA."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:c5fae97ab65021f70f210800f5f6609953b5da17cd4da0ca103534e1f1e3e07e",
+      "checklist": "sha256:e7f2248aa2b914201a956617f513b5bf574406fedf60d4b7926e7cb32ff483d5",
+      "images": {
+        "clinical": "sha256:3be570b80c743da3bc4d378565cd1a063beb0e0b6ea27e664343a53a100a3a03",
+        "editorial": "sha256:71b0f39d346fde7a60cd018354ad426eccfa2b60281649896e0ab5bca3d74c14",
+        "midnight": "sha256:af62019f26ada08251cad2caf60cefcfeda347a4ec784149188b346fa4c380cb",
+        "consulting": "sha256:c9c7bdee8144e5145fb16c0924ad1796cf173903251bdd64134e1c4f0d78f6aa"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "No current and proposed state: the columns are two options, 'Build' (left, blue rule) and 'Buy' (right, grey rule), under the headline 'Building saves $2.7M over three years'."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered: under the serif 'Build' and 'Buy' headings, three bullet facts per side (e.g. 'Shares the roadmap with the vendor') are attributes, not steps or ranks."
+          }
+        },
+        "editorial": {
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "No current/proposed pair: the serif headings 'Build' and 'Buy' name two alternatives. Build is highlighted with a rust rule and Buy has a thin grey rule."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered: the bullets list parallel facts about each option ('Takes 14 months', 'Costs $6.2M over three years', 'Keeps the roadmap in house') with no rank or sequence."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each fact is led by a plain round black bullet on the cream background."
+          }
+        },
+        "midnight": {
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "No current and proposed state: on dark navy, 'Build' (periwinkle rule) and 'Buy' (grey rule) are two choices, compared on time, cost and roadmap ownership."
+          }
+        }
+      }
+    }
+  ]
 }

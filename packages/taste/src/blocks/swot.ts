@@ -49,9 +49,12 @@ export const swot = defineBlock({
     ),
     opportunities: groupProperty(
       "Opportunities",
-      "Port volume up 6% a year\nTwo rivals up for sale\nGrants for new trucks",
+      "Port volume growth of 6% a year\nTwo rivals for sale\nGrants for new trucks",
     ),
-    threats: groupProperty("Threats", "Diesel up 18% this year\nA national rival nearby\nA 7,000-driver shortage"),
+    threats: groupProperty(
+      "Threats",
+      "An 18% diesel price rise this year\nA national rival nearby\nA 7,000-driver shortage",
+    ),
     marker: itemOrder(),
   },
   variants: [],
@@ -79,12 +82,23 @@ export const swot = defineBlock({
       props: {
         box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+        layout: {
+          mode: "column",
+          gap: form === "compact" ? "{gap.group}" : "{space.075}",
+          padding: flat,
+          align: "top-left",
+        },
       },
       children: [
         ...(props.subject === ""
           ? []
-          : [kit.part("header", { size: "eyebrow", name: "Subject", text: props.subject })]),
+          : [
+              kit.part("header", {
+                name: "Subject",
+                text: props.subject,
+                size: form === "compact" ? "eyebrow" : "regular",
+              }),
+            ]),
         {
           type: "frame",
           name: "Groups",

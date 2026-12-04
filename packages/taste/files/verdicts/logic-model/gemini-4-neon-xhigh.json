@@ -1,49 +1,90 @@
 {
   "block": "logic-model",
-  "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+  "definition": "sha256:9f0cca0efec50901fda9e9aaf15d98913c4fe53a33a072b0831d0528b9e22c1a",
   "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
-    "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
-    "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6",
-    "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
-    "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7"
-  },
-  "answers": {
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: five vertical stage boxes (Inputs, Activities, Outputs, Outcomes, Impact) linked left-to-right by arrows sit above a single-sentence Assumptions banner with no bar chart."
-      }
-    },
-    "editorial": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered list: beneath 'Retrofit grants aim to cut fuel poverty', five arrow-linked logic-model columns hold unordered parallel bullets—such as Energy advisers and Retrofit grants under Inputs, and Less heat loss and Lower heating bills under Outcomes—above a full-width Assumptions strip."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or beside-bar labels: the 'Retrofit grants aim to cut fuel poverty' diagram connects five bulleted logic-model cards under Planned work and Intended results horizontally with arrows over a bottom Assumptions card."
-      }
-    },
-    "neutral": {
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "Across the five arrow-linked cards (light-gray Inputs and Activities, royal-blue Outputs, Outcomes, and Impact), all nine bullet items ('Energy advisers', 'Retrofit grants', 'Advise owners', 'Fund insulation', 'Home energy plans', 'Insulated homes', 'Less heat loss', 'Lower heating bills', 'Less fuel poverty') end cleanly without trailing semicolons, commas, or conjunctions."
-      }
-    },
-    "technical": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered items: the five rounded stage boxes grouped under Planned work and Intended results carry one or two unordered peer bullets per column (e.g., Advise owners and Fund insulation; Home energy plans and Insulated homes) rather than a numbered sequence."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:b2bd813b693da2f5fab0aa57d53a152cdd566d1767b7f7763323d5e1285a73d4",
+      "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
+      "images": {
+        "neutral": "sha256:87e99fb23ddb85e010a4d228dce0a39f68e12748df5cc8a1444e766a44fc354c",
+        "editorial": "sha256:d8476ffc9debd5147e6b92af60d3ed8cbfdcfcceeb9c797c05fb93a8a7eb3541",
+        "technical": "sha256:5633af35da65b92dfbdb4a799665b9d3a961249e6a2bb5ba0bfb4eed390bd5e6",
+        "consulting": "sha256:71cfb8251f99cace806e175746dc25f73717b2aa74c5f757f8c92a6a5799074b",
+        "midnight": "sha256:f4b277364b68ef3e87aaeb7f7ac0303d9d04fc2eb3e8567adc2b8abb004737c7"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: five vertical stage boxes (Inputs, Activities, Outputs, Outcomes, Impact) linked left-to-right by arrows sit above a single-sentence Assumptions banner with no bar chart."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered list: beneath 'Retrofit grants aim to cut fuel poverty', five arrow-linked logic-model columns hold unordered parallel bullets—such as Energy advisers and Retrofit grants under Inputs, and Less heat loss and Lower heating bills under Outcomes—above a full-width Assumptions strip."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or beside-bar labels: the 'Retrofit grants aim to cut fuel poverty' diagram connects five bulleted logic-model cards under Planned work and Intended results horizontally with arrows over a bottom Assumptions card."
+          }
+        },
+        "neutral": {
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Across the five arrow-linked cards (light-gray Inputs and Activities, royal-blue Outputs, Outcomes, and Impact), all nine bullet items ('Energy advisers', 'Retrofit grants', 'Advise owners', 'Fund insulation', 'Home energy plans', 'Insulated homes', 'Less heat loss', 'Lower heating bills', 'Less fuel poverty') end cleanly without trailing semicolons, commas, or conjunctions."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered items: the five rounded stage boxes grouped under Planned work and Intended results carry one or two unordered peer bullets per column (e.g., Advise owners and Fund insulation; Home energy plans and Insulated homes) rather than a numbered sequence."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

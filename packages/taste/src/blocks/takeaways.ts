@@ -137,7 +137,7 @@ export const takeaways = defineBlock({
         layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
       },
       children: [
-        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim(), size: "small" })]),
+        ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim() })]),
         ...points.map(({ lead, support }, at) =>
           kit.part(
             "rule",

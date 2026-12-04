@@ -1,59 +1,100 @@
 {
   "block": "takeaways",
   "variant": "number",
-  "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+  "definition": "sha256:d9f73ee2f798eb413a7c67b9f1d82d6ae4f1e90391ee02e5a8d1447313b7bfc5",
   "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
-    "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
-    "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
-    "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25",
-    "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
-  },
-  "answers": {
-    "clinical": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons on list items): the four items use dark circular number badges (1, 2, 3, 4) rather than pictorial icons."
-      }
-    },
-    "consulting": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons on list items): the four rows start with solid dark-navy numbered circles (1-4) and no icons."
-      }
-    },
-    "editorial": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons on list items): on the cream slide, each takeaway starts with a dark numbered circle (1, 2, 3, 4) rather than an icon."
-      }
-    },
-    "midnight": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons on list items): on the dark navy slide, each takeaway starts with a white circular number badge (1, 2, 3, 4) and no icons."
-      }
-    },
-    "technical": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons on list items): on the cool off-white slide, the four takeaways use dark-navy circular number badges (1-4) and no icons."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+      "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+      "images": {
+        "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
+        "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
+        "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+        "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25",
+        "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad"
+      },
+      "imageDiffs": {
+        "editorial": {
+          "judgedHash": "sha256:c791c8360e574400f368bb046c824c0f812e3433901861c3f60170cd6379d6b5",
+          "freshHash": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 7
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons on list items): the four items use dark circular number badges (1, 2, 3, 4) rather than pictorial icons."
+          }
+        },
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons on list items): the four rows start with solid dark-navy numbered circles (1-4) and no icons."
+          }
+        },
+        "editorial": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons on list items): on the cream slide, each takeaway starts with a dark numbered circle (1, 2, 3, 4) rather than an icon."
+          }
+        },
+        "midnight": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons on list items): on the dark navy slide, each takeaway starts with a white circular number badge (1, 2, 3, 4) and no icons."
+          }
+        },
+        "technical": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons on list items): on the cool off-white slide, the four takeaways use dark-navy circular number badges (1-4) and no icons."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "imageDiffs": {
-    "editorial": {
-      "judgedHash": "sha256:c791c8360e574400f368bb046c824c0f812e3433901861c3f60170cd6379d6b5",
-      "freshHash": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    }
-  }
+  ]
 }

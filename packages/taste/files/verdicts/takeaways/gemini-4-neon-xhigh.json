@@ -1,53 +1,100 @@
 {
   "block": "takeaways",
-  "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+  "definition": "sha256:d961c7db6e21913726a99790302b770fa06626fa238b122d18d729aaa5f44ff9",
   "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
-    "consulting": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
-    "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
-    "editorial": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
-    "technical": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633"
-  },
-  "answers": {
-    "clinical": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "No ordered sequence appears: beneath the humanist sans-serif heading 'Four findings support opening 40 stores in Benelux', hairline-divided rows use small circular bullets for separate demand, cost, competitor-channel, and 26-month payback evidence."
-      }
-    },
-    "consulting": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not ordered steps or priority ranks; four full-width rows in heavy deep-navy sans-serif carry plain circular bullets to present unrelated supporting facts (40-store demand, 2-point cost gap, 61% leader share, $6.5M yearly store profit)."
-      }
-    },
-    "editorial": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not an ordered list: 'Four findings support opening 40 stores in Benelux' groups four independent, unranked arguments on warm cream paper (city footfall, Nordic cost parity, 61% store-only leaders, and 26-month payback) led by solid round bullets."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:9e0e29ad0bf84701d30003232115408e946d32b65141bb13bba3fd20320a1df8",
+      "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+      "images": {
+        "clinical": "sha256:9ce1f27fd6c35da0f88d7e571faac0a25f87f42e0222c3c014cedeb8d60cb247",
+        "consulting": "sha256:c8bcedc27c848ad1baf23ec05126310d434e852e71ce92b6acaae6f29856f147",
+        "midnight": "sha256:56080839421b52f18aea360c9b8a7bf5fb0ae99e2659af0a798e1ffcb343dc78",
+        "editorial": "sha256:3074ca258d2148064ec984b3dbc73245a9df37377d0636a878928353e7940aeb",
+        "technical": "sha256:55814cd744500a997058be7435c5324ba8f008f005b6b5d836e14504067f3633"
       },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: each of the four hairline-separated Benelux takeaways (from 'Demand in Benelux can carry 40 stores' to 'The stores pay back in 26 months, inside the 36-month limit') uses a plain solid circular bullet dot rather than a graphic icon."
-      }
-    },
-    "midnight": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not an ordered list: on the deep navy canvas, crisp white dot bullets introduce four independent expansion findings across slate-ruled bands, pairing bright white headlines with subdued slate subtitles."
-      }
-    },
-    "technical": {
-      "list-item-numbering": {
-        "answer": "n/a",
-        "evidence": "Not a ranked or sequential list: on an ice-tinted canvas divided by cool slate rules, four small dark bullets introduce parallel non-ordered expansion points covering 12-city demand, +18% rent / -9% staff costs, two store-only rivals, and $6.5M annual profit on a $14M outlay."
-      }
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "No ordered sequence appears: beneath the humanist sans-serif heading 'Four findings support opening 40 stores in Benelux', hairline-divided rows use small circular bullets for separate demand, cost, competitor-channel, and 26-month payback evidence."
+          }
+        },
+        "consulting": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered steps or priority ranks; four full-width rows in heavy deep-navy sans-serif carry plain circular bullets to present unrelated supporting facts (40-store demand, 2-point cost gap, 61% leader share, $6.5M yearly store profit)."
+          }
+        },
+        "editorial": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not an ordered list: 'Four findings support opening 40 stores in Benelux' groups four independent, unranked arguments on warm cream paper (city footfall, Nordic cost parity, 61% store-only leaders, and 26-month payback) led by solid round bullets."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each of the four hairline-separated Benelux takeaways (from 'Demand in Benelux can carry 40 stores' to 'The stores pay back in 26 months, inside the 36-month limit') uses a plain solid circular bullet dot rather than a graphic icon."
+          }
+        },
+        "midnight": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not an ordered list: on the deep navy canvas, crisp white dot bullets introduce four independent expansion findings across slate-ruled bands, pairing bright white headlines with subdued slate subtitles."
+          }
+        },
+        "technical": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not a ranked or sequential list: on an ice-tinted canvas divided by cool slate rules, four small dark bullets introduce parallel non-ordered expansion points covering 12-city demand, +18% rent / -9% staff costs, two store-only rivals, and $6.5M annual profit on a $14M outlay."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

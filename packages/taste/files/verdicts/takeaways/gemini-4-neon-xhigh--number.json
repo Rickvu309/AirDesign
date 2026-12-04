@@ -1,65 +1,124 @@
 {
   "block": "takeaways",
   "variant": "number",
-  "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+  "definition": "sha256:d9f73ee2f798eb413a7c67b9f1d82d6ae4f1e90391ee02e5a8d1447313b7bfc5",
   "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
-    "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
-    "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
-    "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad",
-    "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
-    "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25"
-  },
-  "answers": {
-    "clinical": {
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list: 'Four Benelux markets beat the payback target, fastest first' explicitly ranks four cities in ascending payback duration with solid dark circular numerals 1 through 4 (Antwerp 20 months, Rotterdam 24, Brussels 28, Utrecht 32)."
-      }
-    },
-    "consulting": {
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list; the bold navy title explicitly specifies 'fastest first', and solid navy circular badges 1 through 4 rank Antwerp (20 months), Rotterdam (24 months), Brussels (28 months), and Utrecht (32 months) between horizontal hairlines."
-      }
-    },
-    "editorial": {
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list; on warm cream with taupe row dividers, charcoal numbered discs 1 to 4 deliberately sequence the four Benelux cities in ascending payback duration from 20 to 32 months as announced by 'fastest first'."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+      "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+      "images": {
+        "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9",
+        "editorial": "sha256:3447ba9bec499e05b812a2863f78aea98aa7d90fa63d7b28b852fdd48dfcc360",
+        "neutral": "sha256:a370b6467cbf8a969e383fea23075d879f66e7d08de5f618394172ffbea9dd62",
+        "technical": "sha256:2944b0dd7639e27926a96dd76e645282c293b83567a55dc0e1f13a4b8d6e97ad",
+        "clinical": "sha256:adc6efaa4f1ae172122dbe9b1b35758d0742db903f67c299f948fc18575867f6",
+        "midnight": "sha256:613d9d3079db3917e734340aceff3b67190d7438e5d978585a75bfa2b2da3f25"
       },
-      "list-item-terminators": {
-        "answer": "n/a",
-        "evidence": "No bullet items: on warm cream paper separated by tan hairlines, the four Benelux payback rows use solid dark circular numbered badges 1 through 4 (Antwerp 20 months through Utrecht 32 months) rather than bullet markers."
-      }
-    },
-    "midnight": {
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list: set on deep navy with white circular badges 1–4 and muted slate rules, this slide orders four Benelux expansion markets strictly fastest-first from Antwerp's 20-month payback down to Utrecht's 32 months within the 36-month limit."
-      }
-    },
-    "neutral": {
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: four Benelux payback rows use solid black circular numeral badges (1 to 4) separated by thin horizontal rules rather than pictorial icons."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list: 'Four Benelux markets beat the payback target, fastest first' explicitly ranks four cities in ascending payback duration with solid dark circular numerals 1 through 4 (Antwerp 20 months, Rotterdam 24, Brussels 28, Utrecht 32)."
+          }
+        },
+        "consulting": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list; the bold navy title explicitly specifies 'fastest first', and solid navy circular badges 1 through 4 rank Antwerp (20 months), Rotterdam (24 months), Brussels (28 months), and Utrecht (32 months) between horizontal hairlines."
+          }
+        },
+        "editorial": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list; on warm cream with taupe row dividers, charcoal numbered discs 1 to 4 deliberately sequence the four Benelux cities in ascending payback duration from 20 to 32 months as announced by 'fastest first'."
+          },
+          "list-item-terminators": {
+            "answer": "n/a",
+            "evidence": "No bullet items: on warm cream paper separated by tan hairlines, the four Benelux payback rows use solid dark circular numbered badges 1 through 4 (Antwerp 20 months through Utrecht 32 months) rather than bullet markers."
+          }
+        },
+        "midnight": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list: set on deep navy with white circular badges 1–4 and muted slate rules, this slide orders four Benelux expansion markets strictly fastest-first from Antwerp's 20-month payback down to Utrecht's 32 months within the 36-month limit."
+          }
+        },
+        "neutral": {
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: four Benelux payback rows use solid black circular numeral badges (1 to 4) separated by thin horizontal rules rather than pictorial icons."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list; solid black numbered circles 1–4 order the four Benelux markets strictly by shortest payback period (20, 24, 28, and 32 months) beneath a neo-grotesque heading promising 'fastest first'."
+          }
+        },
+        "technical": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "Not an unordered list; on the pale cool-grey canvas, dark-slate circular badges 1 through 4 enforce a fastest-first ranking across Antwerp, Rotterdam, Brussels, and Utrecht from 20 months up to 32 months."
+          }
+        }
       },
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list; solid black numbered circles 1–4 order the four Benelux markets strictly by shortest payback period (20, 24, 28, and 32 months) beneath a neo-grotesque heading promising 'fastest first'."
-      }
-    },
-    "technical": {
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "Not an unordered list; on the pale cool-grey canvas, dark-slate circular badges 1 through 4 enforce a fastest-first ranking across Antwerp, Rotterdam, Brussels, and Utrecht from 20 months up to 32 months."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

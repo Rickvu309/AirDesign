@@ -152,7 +152,12 @@ export function chartHeader(header: { readonly title: string; readonly subtitle:
   }
 }
 
-export function withTitle(kit: Kit, title: string, body: LayoutFrame): LayoutFrame {
+export function withTitle(
+  kit: Kit,
+  title: string,
+  body: LayoutFrame,
+  size: "small" | "regular" = "small",
+): LayoutFrame {
   if (title.trim() === "") return body
   const { box, layout, ...props } = body.props ?? {}
   return {
@@ -164,7 +169,7 @@ export function withTitle(kit: Kit, title: string, body: LayoutFrame): LayoutFra
       layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
     },
     children: [
-      kit.part("header", { name: "Title", text: title, size: "small" }),
+      kit.part("header", { name: "Title", text: title, size }),
       {
         ...body,
         name: "Contents",

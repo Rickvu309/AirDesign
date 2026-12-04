@@ -1,22 +1,39 @@
 {
   "block": "takeaways",
   "variant": "number",
-  "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+  "definition": "sha256:d9f73ee2f798eb413a7c67b9f1d82d6ae4f1e90391ee02e5a8d1447313b7bfc5",
   "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-12-03",
-  "images": {
-    "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9"
-  },
-  "answers": {
-    "consulting": {
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Four dark navy circular badges carry white numerals 1, 2, 3 and 4; the change tracks the ranking stated in the heading 'fastest first', with Antwerp at 20 months marked 1 and Utrecht at 32 months marked 4, so each icon change conveys order."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:35b3eaa757ba76606e2aa56505b9d8a672bf7f1dd47a994ed0fbc3a41364b5a8",
+      "checklist": "sha256:47a7e598ae62a70a97ea72f96ed576f8f3888ecc345a768dc35b25efbcd938e0",
+      "images": {
+        "consulting": "sha256:68e136216bea75e25d43fce2c393ec814c2e9620aff12205cc8aa65cdd309aa9"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "consulting": {
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Four dark navy circular badges carry white numerals 1, 2, 3 and 4; the change tracks the ranking stated in the heading 'fastest first', with Antwerp at 20 months marked 1 and Utrecht at 32 months marked 4, so each icon change conveys order."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the list-item polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

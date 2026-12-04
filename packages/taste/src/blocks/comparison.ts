@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, focusIn, itemOrder, items, text, keysOf } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import type { Child, LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning, withTitle } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -29,7 +29,7 @@ function optionHeading(
           "titled-box",
           { name: "Option contents", treatment: "ruled" },
           {
-            children: [kit.part("header", { name: "Heading", text: heading }), ...children],
+            children: [kit.part("header", { name: "Heading", text: heading, size: "small" }), ...children],
           },
         ),
       ],
@@ -78,8 +78,9 @@ export const comparison = defineBlock({
       options.map(({ heading }) => heading),
     )
     const keys = keysOf(options.map(({ heading }) => heading))
+    const titled = (body: LayoutFrame) => withTitle(kit, title, body, "regular")
     if (variant === "columns")
-      return withTitle(kit, title, {
+      return titled({
         type: "frame",
         name: "Comparison",
         props: {
@@ -102,7 +103,7 @@ export const comparison = defineBlock({
     )
     const count = Math.max(...points.map((lines) => lines.length))
     const rows = Array.from({ length: count }, (_, index) => index)
-    return withTitle(kit, title, {
+    return titled({
       type: "frame",
       name: "Comparison",
       props: {
