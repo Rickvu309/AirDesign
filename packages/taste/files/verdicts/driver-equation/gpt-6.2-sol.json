@@ -1,327 +1,343 @@
 {
   "block": "driver-equation",
-  "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+  "definition": "sha256:f2c9ba945f94429a021b37d2bb3f2fbfddc6a456d0e24bcecaa20d5f98059b6b",
   "checklist": "sha256:33d7c07e7369c65ca264b4032140d69470222418311d17850a063b70d3aeea02",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-    "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-    "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-    "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-    "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-    "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+    "clinical": "sha256:d74c71c06501cf8fe330f2e7b316c7c5c2712e9880464b05bd13161d41c975cb",
+    "consulting": "sha256:1ac890ebc4696bf44165e31651c56bd52eecb2b903ac0510fe9343c3efd66043",
+    "editorial": "sha256:1d34867edcd13d2b183e4d1c898618a7d73801cdeb4bd9979dac3c8c78323691",
+    "midnight": "sha256:8941c350ad101f0f8ae0d25bac8fa516e754529690bf0089e37f8142a14bdc2f",
+    "neutral": "sha256:caa172354d42622b4743ce555ce5b9f068c1465683cf8a4bc7cd6cfcebf46044",
+    "technical": "sha256:d1744b6c10f04817891c4d88b395ac2b35a9973bc091a7b3e49194c40cde1c65"
   },
   "answers": {
     "clinical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "One equals sign precedes Revenue."
+        "evidence": "There is one equals sign in the gap between the Spend panel and the single, narrower Revenue panel."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Both input joins are multiplication signs."
+        "evidence": "A thick × follows Stores and another thick × follows the outlined Visits term, marking both input joins as multiplication."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both × signs and = sit midway through the boxes' height."
+        "evidence": "The two crosses and the equals sign run between the heading and detail lines, well within the shared top and bottom edges of the panels."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue is to the right of = on the input row."
+        "evidence": "Follow the equals sign to the right to reach the blue Revenue heading and the $96M figure on the same row."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Each input card has a bold name above a value and change note in matching sizes."
+        "evidence": "Each of the three equal-width input panels starts with a bold sans-serif name and has one smaller line starting with its value."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores names 120, Visits names 40K per store and Spend names $20 per visit."
+        "evidence": "Stores sits over 120, the outlined Visits panel puts its heading above 40K a store each year, and Spend sits directly over $20 a visit."
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "There is no rounding mismatch. The 40K per-store figure in the bordered panel gives 4.8M visits across 120 stores, which at $20 each reaches exactly $96M."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × $20 yields $96 million."
+        "evidence": "The two multiplication signs give 120 × 40,000 × $20 = $96,000,000, matching the figure in the far-right box."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each heading sits immediately above its number, including Revenue above $96M."
+        "evidence": "Each label shares a panel with its own figure. The Visits outline encloses both its heading and its annual per-store count."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Stores and Visits use the same words as their per-store and per-visit details."
+        "evidence": "The labels use the same store and visit language as the detail lines. The Spend detail says '$20 a visit,' carrying the Visits term into the rate."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The labels are top-left headings inside the pale equation panels, including the outlined Visits panel."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark headings and slate values sit on white or pale blue-gray."
+        "evidence": "The charcoal input headings measure 13.02:1 and the blue Revenue heading measures 5.76:1 against the pale panel fill."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The names and values inside the three pale cards are dark."
-      },
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The blue-framed Visits factor is 40K per store, and the flanking 120 stores and $20 per visit give the displayed $96M exactly."
+        "evidence": "The smaller blue-gray detail text, including '120, nine opened this year,' measures 5.75:1 on the panels. The signs measure 6.37:1 on the white gaps."
       }
     },
     "consulting": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "A single equals sign leads to the Revenue group."
+        "evidence": "The only double horizontal stroke comes after the $20 Spend term and leads to one blue serif Revenue heading over $96M."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "There is a multiplication cross in each of the two input gaps."
+        "evidence": "The slim gray strokes cross as × to the left and right of the bordered Visits box. Those are the two joins among the inputs."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The two crosses and equals are centered in the height of the terms."
+        "evidence": "The three sign centers line up around the halfway point of the gray rectangles, at the level between the serif headings and numeric details."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue aligns with the terms on the far side of =."
+        "evidence": "Scanning from left to right past the equals sign reaches the compact $96M, up 15% box before the row ends."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend repeat a serif heading over a same-size value line."
+        "evidence": "Stores, Visits and Spend use equally sized serif headings and equally sized sans-serif details, with the title above the number and its qualifier in every input."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "The three factor names accompany 120, 40K per store per year and $20 per visit."
+        "evidence": "The serif labels name 120 as Stores, 40K per store as Visits and the $20-per-visit rate as Spend, each inside the same rectangle as its value."
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "None of the displayed factors creates a rounding difference. The gray cards show 120 stores and 40K visits per store, and the $20 rate takes their product to the displayed $96M."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 multiplied by 40K and then by $20 is $96M."
+        "evidence": "Multiplying the leftmost 120 by the second card's 40K gives 4.8M, then the second × applies $20 to give the Revenue card's $96M."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The serif names each sit alongside one value group."
+        "evidence": "The in-card serif headings sit immediately above their own details, including Spend above the rate and Revenue above the total on opposite sides of the equals sign."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Visits is paired with a visits-per-store value and Spend with dollars a visit."
+        "evidence": "The Stores heading uses the same term as 'a store each year' under Visits. That heading also matches the visit unit written out in the Spend detail."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The equation has three gray cards and zero bars."
+        "evidence": "No category labels sit beside horizontal bars. The serif card headings start at the same inset within their respective cards and the gaps contain equation signs."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark serif names and gray value text stand against the white and pale gray backgrounds."
+        "evidence": "The dark serif input labels measure 15.24:1 on light gray, and the blue serif result label measures 5.00:1 on the same fill."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The type inside each light-gray factor card is dark."
-      },
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "Across the serif labels, Stores (120) times Visits (40K) makes 4.8 million visits, which at $20 gives the displayed $96M."
+        "evidence": "The gray details below the serif titles, such as '$20 a visit, up 6%,' measure 5.11:1 against the card fill. The thin multiplication and equals strokes measure 5.83:1 on white."
       }
     },
     "editorial": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "There is one = between Spend and Revenue."
+        "evidence": "The row uses × for both input links and changes to its sole equals sign just before the rust-colored Revenue title and its $96M result."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Stores to Visits and Visits to Spend are joined by ×."
+        "evidence": "Both gaps flanking the Visits card carry a freestanding diagonal cross, giving Stores × Visits × Spend."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "All three symbols sit within the shared card band."
+        "evidence": "The brown sign strokes occupy the middle of the beige card band, below the tops of the serif titles and above the detail baselines."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "The result occupies the same row immediately right of =."
+        "evidence": "The rust Revenue title and '$96M, up 15%' sit together on the right of the equals sign, in a card flush with the tops and bottoms of the inputs."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "The three beige input cards share serif names, smaller values and the same part order."
+        "evidence": "The three inputs share a two-line hierarchy with large serif headings and smaller value-first details. The rust outline changes the edge of Visits while preserving that hierarchy."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend are placed above their corresponding inputs."
+        "evidence": "The beige panels pair their first-line names with 120 stores, 40K visits a store each year, and $20 of spend a visit on their second lines."
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "The rendered equation has no input-rounding shortfall. Across the beige row, the 120 stores and 40K annual visits each produce 4.8M visits, and $20 per visit makes $96M exactly."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40K × $20 gives the $96M listed under Revenue."
+        "evidence": "The two thin crosses multiply the 120 store count and the 40K annual visit rate by the $20 spend rate. That is $96 million, the amount under the rust Revenue heading."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names and values are grouped tightly, with Spend over $20 a visit."
+        "evidence": "A tight label-detail stack in every beige rectangle ties each title to its number. The Visits border groups only the 40K annual rate with Visits."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The stores and visits named in the headings are also the units named in the details."
+        "evidence": "'40K a store each year, flat' uses the plain store term from Stores, while '$20 a visit, up 6%' uses the visit term from Visits."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with side labels. The beige rectangles enclose names and values as terms, and a multiplication glyph separates adjacent inputs."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names and dark brown figures stand out on beige and cream."
+        "evidence": "The nearly black serif headings measure 13.44:1 on beige. Even the rust Revenue heading measures 4.62:1 on its beige rectangle."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark names and brown detail text are distinct on each pale beige term card."
-      },
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The rust border frames 40K visits, which at the $20 shown in the beige Spend box is $800,000 per store. Across 120 stores that is the stated $96M."
+        "evidence": "The warm gray value and qualifier text measures 5.21:1 in the beige cards, including the '$96M, up 15%' line. The signs measure 5.98:1 against the cream canvas."
       }
     },
     "midnight": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "The only equals sign introduces Revenue."
+        "evidence": "One pale equals sign separates the end of the three white-heading inputs from one blue-heading output with the $96M amount."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "Two slate multiplication signs join the three factors."
+        "evidence": "Each of the dark gaps beside the highlighted Visits panel contains a bold ×, linking it to Stores on one side and Spend on the other."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The crosses and equals align near the vertical center of the navy card strip."
+        "evidence": "Both pale × signs and the = sit near the centerline of the navy panels, sharing the vertical space between the white headings and light-gray details."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue follows = at the right end of the horizontal equation."
+        "evidence": "The far-right navy rectangle is the Revenue output. Its blue heading and gray $96M detail are both to the right of the equals sign."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Each input has a large white name over a smaller gray value and note."
+        "evidence": "The inputs all use large white sans-serif headings at the top left and matching smaller gray number-first lines directly below at the same inset."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "The Stores, Visits and Spend headings directly identify their numbers."
+        "evidence": "Three white names anchor the gray figures directly below them. 120 belongs to Stores, 40K a store each year to Visits, and $20 a visit to Spend."
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "There is no mismatch from rounding in the dark exhibit. Applying the two × signs to 120, 40K and $20 lands on the $96M printed below the blue heading."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 stores times 40K visits per store times $20 a visit equals $96M."
+        "evidence": "The gray figures yield 4.8 million annual visits for 120 stores at 40K each. At the shown $20 a visit, the product is exactly the $96M on the Revenue panel."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each white heading sits directly above one gray value line."
+        "evidence": "The three white input headings appear above the figures they describe, and the blue Revenue heading groups with the $96M total in the separate rightmost panel."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Visits and Spend correspond to the ordinary store and visit units beneath them."
+        "evidence": "The bright Stores and Visits headers name the same units used in the lighter detail phrases 'a store each year' and 'a visit.'"
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The dark exhibit has no bars with category labels at their sides. The headings sit above values inside navy cards, with Visits highlighted by a rectangular border."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White headings and light slate values are distinct on navy."
+        "evidence": "White Stores, Visits and Spend labels measure 14.34:1 on navy, and the lighter blue Revenue label measures 5.73:1 on navy."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White names and light blue-gray values stand on dark navy cards."
-      },
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The small slate figures under the white driver headings are 120, 40K and $20. Their product matches the $96M at far right."
+        "evidence": "Light gray value text, including the 40K line, measures 6.31:1 on the navy panels. The pale signs achieve 7.35:1 on the darker canvas."
       }
     },
     "neutral": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "The single equals sign separates Spend from Revenue."
+        "evidence": "Only the dark gray symbol immediately before the narrow $96M card is an equals sign. The two preceding signs are crosses."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "A × separates each adjacent pair of input cards."
+        "evidence": "A dark gray × stands in each white gutter between the three same-width inputs, first between Stores and Visits and then between Visits and Spend."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "Both crosses and equals are bracketed vertically by the card edges."
+        "evidence": "The thick symbols all follow the card row around its midpoint, with the equals strokes between the vertical levels of 'Spend' and '$20 a visit.'"
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "Revenue sits to the right of the equals and shares the row."
+        "evidence": "The narrower card at the right edge of the row holds both 'Revenue' and '$96M, up 15%' after the equals sign."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "All three inputs show a bold label above equal-sized supporting text."
+        "evidence": "The three input names align across the top in bold sans-serif, and 120, 40K and $20 each start a uniformly sized second line underneath."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "Each factor is labeled Stores, Visits or Spend immediately above its value."
+        "evidence": "The stacked text marks 120 as the store count, 40K as the visits per store and $20 as the spend per visit inside the three input cards."
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "The displayed factors produce the printed result without a rounding gap. The boxed 40K and leftmost 120 give 4.8M visits, and the spend card's $20 gives $96M."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "120 × 40,000 × 20 = 96,000,000 dollars."
+        "evidence": "Reading the bold × signs left to right gives 120 times 40,000 times $20. The resulting $96,000,000 is the $96M figure under Revenue."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Spend clearly names $20 a visit and the other headings sit above their values."
+        "evidence": "Each heading is aligned with the left edge of its own detail. That places Spend over '$20 a visit' and the blue Revenue label over '$96M, up 15%'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The Visits label and the visit units in Spend use the same plain wording."
+        "evidence": "The input captions write the units out in ordinary language. The Visits caption refers to a 'store' and the Spend caption to a 'visit,' matching the neighboring headings."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are arithmetic term cards and zero horizontal bars."
+        "evidence": "The slide has no category labels beside bars. The three broad gray rectangles are text-bearing operands of equal width, and Revenue is a narrower result rectangle."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black headings and dark gray figures are against white or pale gray."
+        "evidence": "The black sans-serif input labels measure 16.00:1 on their cool gray fill. The blue Revenue label measures 5.36:1 on that fill."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark terms and supporting figures are clear inside the light gray boxes."
-      },
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "The numeral below the plain Revenue heading is $96M, the exact product of the three light-gray driver boxes' 120, 40K and $20."
+        "evidence": "The ordinary gray detail lines, including '40K a store each year, flat,' measure 5.41:1 on the gray panels, and the signs measure 5.96:1 against the white gutters."
       }
     },
     "technical": {
       "de-single-result": {
         "answer": "yes",
-        "evidence": "Exactly one = leads to the Revenue value."
+        "evidence": "The one equals sign sits between Spend and a single Revenue box, whose one-line detail contains the $96M amount and growth qualifier."
       },
       "de-arithmetic-signs": {
         "answer": "yes",
-        "evidence": "The two slate input joins both show ×."
+        "evidence": "The operator after the two-line Stores description is ×, and another × after the wrapped Visits description joins it to Spend."
       },
       "de-sign-in-band": {
         "answer": "yes",
-        "evidence": "The three symbols are level and inside the vertical span of the input boxes."
+        "evidence": "The sign row is centered around the level of the first detail line, within the shared tall card band even where Stores and Visits wrap to a second detail line."
       },
       "de-result-after": {
         "answer": "yes",
-        "evidence": "The rightmost group is the result, positioned after =."
+        "evidence": "The compact Revenue box follows the equals sign on the same card row, with its amount beginning at the same height as the $20 Spend amount."
       },
       "de-term-same-form": {
         "answer": "yes",
-        "evidence": "Each blue-gray card repeats the same term-name and smaller value layout."
+        "evidence": "Every input starts with the same size bold name and then matching smaller value-first text. The extra lines in Stores and Visits are wraps of that detail text."
       },
       "de-term-named": {
         "answer": "yes",
-        "evidence": "120, 40K and $20 are each placed beneath their driver names."
+        "evidence": "Stores precedes the wrapped 120 detail, Visits precedes '40K a store each / year, flat,' and Spend precedes the unwrapped '$20 a visit, up 6%'."
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "No displayed rounding causes a discrepancy. The wrapped details still give 120 and 40K per store each year, and applying the unwrapped $20 value yields exactly $96M."
       },
       "de-computes": {
         "answer": "yes",
-        "evidence": "The two multiplications give 96 million dollars, as shown."
+        "evidence": "The first two cards' wrapped values supply 120 × 40,000 = 4,800,000 visits. Multiplying by the third card's $20 gives the displayed $96M."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every heading sits directly above its related number."
+        "evidence": "The second detail lines 'this year' and 'year, flat' remain indented with the first lines in their own cards, so Stores and Visits each name the complete detail immediately underneath."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Stores, Visits and Spend agree with the count and rate language under them."
+        "evidence": "The wrapped Visits detail uses 'a store each year' across two lines, reusing the Stores term, and the one-line Spend detail uses 'a visit' in agreement with Visits."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels next to horizontal bars. The tall shaded rectangles are equation cards, with the first two containing wrapped value descriptions."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Navy names and dark slate detail contrast with the pale surfaces."
+        "evidence": "The dark navy Stores, Visits and Spend titles measure 14.79:1 on their fill, and the darker blue Revenue title measures 6.94:1."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark blue headings and slate numbers stand on the pale blue cards."
-      },
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "On the pale blue slide, the displayed $20 spend times 40K annual visits and 120 stores lands exactly on the amount under Revenue, $96M."
+        "evidence": "The slate value lines, including the wrapped lower line in the Stores card, measure 6.71:1 on the light blue-gray fill, and the signs measure 7.22:1 on the canvas."
       }
     }
   },
@@ -741,50 +757,329 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+      "checklist": "sha256:33d7c07e7369c65ca264b4032140d69470222418311d17850a063b70d3aeea02",
+      "images": {
+        "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+        "consulting": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
+        "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+        "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+        "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+        "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "de-single-result": {
+            "answer": "yes",
+            "evidence": "One equals sign precedes Revenue."
+          },
+          "de-arithmetic-signs": {
+            "answer": "yes",
+            "evidence": "Both input joins are multiplication signs."
+          },
+          "de-sign-in-band": {
+            "answer": "yes",
+            "evidence": "Both × signs and = sit midway through the boxes' height."
+          },
+          "de-result-after": {
+            "answer": "yes",
+            "evidence": "Revenue is to the right of = on the input row."
+          },
+          "de-term-same-form": {
+            "answer": "yes",
+            "evidence": "Each input card has a bold name above a value and change note in matching sizes."
+          },
+          "de-term-named": {
+            "answer": "yes",
+            "evidence": "Stores names 120, Visits names 40K per store and Spend names $20 per visit."
+          },
+          "de-computes": {
+            "answer": "yes",
+            "evidence": "120 × 40,000 × $20 yields $96 million."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each heading sits immediately above its number, including Revenue above $96M."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stores and Visits use the same words as their per-store and per-visit details."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark headings and slate values sit on white or pale blue-gray."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The names and values inside the three pale cards are dark."
+          },
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "The blue-framed Visits factor is 40K per store, and the flanking 120 stores and $20 per visit give the displayed $96M exactly."
+          }
+        },
+        "consulting": {
+          "de-single-result": {
+            "answer": "yes",
+            "evidence": "A single equals sign leads to the Revenue group."
+          },
+          "de-arithmetic-signs": {
+            "answer": "yes",
+            "evidence": "There is a multiplication cross in each of the two input gaps."
+          },
+          "de-sign-in-band": {
+            "answer": "yes",
+            "evidence": "The two crosses and equals are centered in the height of the terms."
+          },
+          "de-result-after": {
+            "answer": "yes",
+            "evidence": "Revenue aligns with the terms on the far side of =."
+          },
+          "de-term-same-form": {
+            "answer": "yes",
+            "evidence": "Stores, Visits and Spend repeat a serif heading over a same-size value line."
+          },
+          "de-term-named": {
+            "answer": "yes",
+            "evidence": "The three factor names accompany 120, 40K per store per year and $20 per visit."
+          },
+          "de-computes": {
+            "answer": "yes",
+            "evidence": "120 multiplied by 40K and then by $20 is $96M."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The serif names each sit alongside one value group."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Visits is paired with a visits-per-store value and Spend with dollars a visit."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The equation has three gray cards and zero bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark serif names and gray value text stand against the white and pale gray backgrounds."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The type inside each light-gray factor card is dark."
+          },
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "Across the serif labels, Stores (120) times Visits (40K) makes 4.8 million visits, which at $20 gives the displayed $96M."
+          }
+        },
+        "editorial": {
+          "de-single-result": {
+            "answer": "yes",
+            "evidence": "There is one = between Spend and Revenue."
+          },
+          "de-arithmetic-signs": {
+            "answer": "yes",
+            "evidence": "Stores to Visits and Visits to Spend are joined by ×."
+          },
+          "de-sign-in-band": {
+            "answer": "yes",
+            "evidence": "All three symbols sit within the shared card band."
+          },
+          "de-result-after": {
+            "answer": "yes",
+            "evidence": "The result occupies the same row immediately right of =."
+          },
+          "de-term-same-form": {
+            "answer": "yes",
+            "evidence": "The three beige input cards share serif names, smaller values and the same part order."
+          },
+          "de-term-named": {
+            "answer": "yes",
+            "evidence": "Stores, Visits and Spend are placed above their corresponding inputs."
+          },
+          "de-computes": {
+            "answer": "yes",
+            "evidence": "120 × 40K × $20 gives the $96M listed under Revenue."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names and values are grouped tightly, with Spend over $20 a visit."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The stores and visits named in the headings are also the units named in the details."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names and dark brown figures stand out on beige and cream."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark names and brown detail text are distinct on each pale beige term card."
+          },
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "The rust border frames 40K visits, which at the $20 shown in the beige Spend box is $800,000 per store. Across 120 stores that is the stated $96M."
+          }
+        },
+        "midnight": {
+          "de-single-result": {
+            "answer": "yes",
+            "evidence": "The only equals sign introduces Revenue."
+          },
+          "de-arithmetic-signs": {
+            "answer": "yes",
+            "evidence": "Two slate multiplication signs join the three factors."
+          },
+          "de-sign-in-band": {
+            "answer": "yes",
+            "evidence": "The crosses and equals align near the vertical center of the navy card strip."
+          },
+          "de-result-after": {
+            "answer": "yes",
+            "evidence": "Revenue follows = at the right end of the horizontal equation."
+          },
+          "de-term-same-form": {
+            "answer": "yes",
+            "evidence": "Each input has a large white name over a smaller gray value and note."
+          },
+          "de-term-named": {
+            "answer": "yes",
+            "evidence": "The Stores, Visits and Spend headings directly identify their numbers."
+          },
+          "de-computes": {
+            "answer": "yes",
+            "evidence": "120 stores times 40K visits per store times $20 a visit equals $96M."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each white heading sits directly above one gray value line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Visits and Spend correspond to the ordinary store and visit units beneath them."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White headings and light slate values are distinct on navy."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White names and light blue-gray values stand on dark navy cards."
+          },
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "The small slate figures under the white driver headings are 120, 40K and $20. Their product matches the $96M at far right."
+          }
+        },
+        "neutral": {
+          "de-single-result": {
+            "answer": "yes",
+            "evidence": "The single equals sign separates Spend from Revenue."
+          },
+          "de-arithmetic-signs": {
+            "answer": "yes",
+            "evidence": "A × separates each adjacent pair of input cards."
+          },
+          "de-sign-in-band": {
+            "answer": "yes",
+            "evidence": "Both crosses and equals are bracketed vertically by the card edges."
+          },
+          "de-result-after": {
+            "answer": "yes",
+            "evidence": "Revenue sits to the right of the equals and shares the row."
+          },
+          "de-term-same-form": {
+            "answer": "yes",
+            "evidence": "All three inputs show a bold label above equal-sized supporting text."
+          },
+          "de-term-named": {
+            "answer": "yes",
+            "evidence": "Each factor is labeled Stores, Visits or Spend immediately above its value."
+          },
+          "de-computes": {
+            "answer": "yes",
+            "evidence": "120 × 40,000 × 20 = 96,000,000 dollars."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Spend clearly names $20 a visit and the other headings sit above their values."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The Visits label and the visit units in Spend use the same plain wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are arithmetic term cards and zero horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black headings and dark gray figures are against white or pale gray."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark terms and supporting figures are clear inside the light gray boxes."
+          },
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "The numeral below the plain Revenue heading is $96M, the exact product of the three light-gray driver boxes' 120, 40K and $20."
+          }
+        },
+        "technical": {
+          "de-single-result": {
+            "answer": "yes",
+            "evidence": "Exactly one = leads to the Revenue value."
+          },
+          "de-arithmetic-signs": {
+            "answer": "yes",
+            "evidence": "The two slate input joins both show ×."
+          },
+          "de-sign-in-band": {
+            "answer": "yes",
+            "evidence": "The three symbols are level and inside the vertical span of the input boxes."
+          },
+          "de-result-after": {
+            "answer": "yes",
+            "evidence": "The rightmost group is the result, positioned after =."
+          },
+          "de-term-same-form": {
+            "answer": "yes",
+            "evidence": "Each blue-gray card repeats the same term-name and smaller value layout."
+          },
+          "de-term-named": {
+            "answer": "yes",
+            "evidence": "120, 40K and $20 are each placed beneath their driver names."
+          },
+          "de-computes": {
+            "answer": "yes",
+            "evidence": "The two multiplications give 96 million dollars, as shown."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Every heading sits directly above its related number."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Stores, Visits and Spend agree with the count and rate language under them."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Navy names and dark slate detail contrast with the pale surfaces."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark blue headings and slate numbers stand on the pale blue cards."
+          },
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "On the pale blue slide, the displayed $20 spend times 40K annual visits and 120 stores lands exactly on the amount under Revenue, $96M."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-      "freshHash": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-      "freshHash": "sha256:72bc317bfeec1ea8a746dc90d7cefded09650da50a2495445cf2623d9030ea25",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-      "freshHash": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-      "freshHash": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-      "freshHash": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
-      "freshHash": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

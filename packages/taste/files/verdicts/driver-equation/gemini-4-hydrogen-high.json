@@ -1,53 +1,100 @@
 {
   "block": "driver-equation",
-  "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+  "definition": "sha256:f2c9ba945f94429a021b37d2bb3f2fbfddc6a456d0e24bcecaa20d5f98059b6b",
   "checklist": "sha256:33d7c07e7369c65ca264b4032140d69470222418311d17850a063b70d3aeea02",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
-    "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
-    "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
-    "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
-    "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
-  },
-  "answers": {
-    "clinical": {
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "With a sky-blue border around Visits and pale cool-grey boxes on white, the displayed inputs (120 x 40K x $20) multiply to $96M exactly, matching the Revenue total shown."
-      }
-    },
-    "editorial": {
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "On the cream canvas with beige cards and a rust-bordered Visits box, the shown driver values (120 x 40K x $20) reproduce $96M Revenue exactly."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:87cda10a886f46c294a8dc3d24d1d6ef7983c8edaca27942341cc268e547cdce",
+      "checklist": "sha256:33d7c07e7369c65ca264b4032140d69470222418311d17850a063b70d3aeea02",
+      "images": {
+        "clinical": "sha256:adc63e364ad00b6fb4867d620f642adb7a3560026b8745579cca227160456697",
+        "editorial": "sha256:f612c35862805a755690ee8ab939db5d60ee54bdfade1d4b20882453b7cc03dc",
+        "midnight": "sha256:953fbbc393e90f16b1386a68d49d656760133178b3d2c3864c8bdb4e554005e2",
+        "neutral": "sha256:9ce29801b595a2514723a683ad85289fd31dc87c1abff17959948934d8d0985d",
+        "technical": "sha256:10cf41ee69f405dd2e0ccd85cffcfa6da5ce422359b2ce72acf0eccd5747e2ed"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the warm-cream slide renders the horizontal equation `Stores × Visits × Spend = Revenue` using three warm-tan boxes (`Visits` bordered in terracotta) and `=` text."
-      }
-    },
-    "midnight": {
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "On the midnight-navy background with dark slate cards and a bright blue Visits outline, 120 x 40K x $20 yields $96M Revenue with exact arithmetic."
-      }
-    },
-    "neutral": {
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "With sans-serif black headings, off-white cards, and a medium-blue Visits border, 120 x 40K x $20 reproduces the $96M Revenue figure exactly."
-      }
-    },
-    "technical": {
-      "de-rounding-stated": {
-        "answer": "yes",
-        "evidence": "On the pale cool-white slide with ice-grey cards and a deep-navy Visits outline, the rounded inputs 120 x 40K x $20 compute directly to $96M."
-      }
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "With a sky-blue border around Visits and pale cool-grey boxes on white, the displayed inputs (120 x 40K x $20) multiply to $96M exactly, matching the Revenue total shown."
+          }
+        },
+        "editorial": {
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "On the cream canvas with beige cards and a rust-bordered Visits box, the shown driver values (120 x 40K x $20) reproduce $96M Revenue exactly."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the warm-cream slide renders the horizontal equation `Stores × Visits × Spend = Revenue` using three warm-tan boxes (`Visits` bordered in terracotta) and `=` text."
+          }
+        },
+        "midnight": {
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "On the midnight-navy background with dark slate cards and a bright blue Visits outline, 120 x 40K x $20 yields $96M Revenue with exact arithmetic."
+          }
+        },
+        "neutral": {
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "With sans-serif black headings, off-white cards, and a medium-blue Visits border, 120 x 40K x $20 reproduces the $96M Revenue figure exactly."
+          }
+        },
+        "technical": {
+          "de-rounding-stated": {
+            "answer": "yes",
+            "evidence": "On the pale cool-white slide with ice-grey cards and a deep-navy Visits outline, the rounded inputs 120 x 40K x $20 compute directly to $96M."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "de-rounding-stated",
+          "reasons": ["big-number polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "de-rounding-stated",
+          "reasons": ["big-number polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["big-number polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "de-rounding-stated",
+          "reasons": ["big-number polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "de-rounding-stated",
+          "reasons": ["big-number polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "de-rounding-stated",
+          "reasons": ["big-number polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

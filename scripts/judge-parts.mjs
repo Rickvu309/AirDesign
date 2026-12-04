@@ -3,6 +3,7 @@ import { numberText, textCases, widths } from "./judge-part-catalog.mjs"
 export { partCatalog, specimenWidth } from "./judge-part-catalog.mjs"
 
 const sizes = ["Small", "Default", "Large"]
+const bigNumberSizes = ["small", "medium", "regular"]
 const columns = [234, 627, 1132]
 const padding = (t, r = t, b = t, l = r) => ({ t, r, b, l })
 const box = (x, y, w, h) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
@@ -292,6 +293,7 @@ function sampleFor(part, catalog, samples, height) {
 }
 
 const treatmentFor = ({ name, props }, samples, base, column) => {
+  if (name === "big-number") return samples.find((sample) => sample.props.size === bigNumberSizes[column]) ?? base
   if (name === "marker-number") {
     const treatment = column === 0 ? "axis" : "badge"
     const size = column === 2 ? "large" : "regular"
@@ -342,7 +344,9 @@ export function partPage(catalog, name) {
         ? ["Small", "Regular", "Regular (wide)"]
         : name === "marker-number"
           ? ["Plain number", "Regular badge", "Large badge"]
-          : sizes
+          : name === "big-number"
+            ? bigNumberSizes.map(titleOf)
+            : sizes
   const equalColumns = name === "caption" || name === "tag"
   const pageColumns = equalColumns ? [234, 772, 1310] : columns
   const pageWidths = equalColumns ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths
@@ -366,8 +370,12 @@ export function partPage(catalog, name) {
       name: `${caption} size`,
     })),
   ]
-  const allowance = Math.floor((size.h - 150) / cases.length) - 17
+  const compactEmptyRow = name === "big-number" && cases.length > 1 && cases.some(({ title }) => title === "Empty text")
+  const emptyHeight = 64
+  const heightFor = (count) =>
+    compactEmptyRow ? Math.floor((size.h - 150 - emptyHeight) / (count - 1)) : Math.floor((size.h - 150) / count)
   const rows = cases.flatMap(({ title, samples }) => {
+    const allowance = (compactEmptyRow && title === "Empty text" ? emptyHeight : heightFor(cases.length)) - 17
     const base = sampleFor(part, catalog, samples, allowance)
     const examples = pageWidths.map((width, column) =>
       fittedSpecimen(part, catalog, samples, base, column, width, allowance),
@@ -375,9 +383,9 @@ export function partPage(catalog, name) {
     return examples.every(Boolean) ? [{ title, examples }] : []
   })
   if (!rows.length) throw new Error(`No block samples fit for ${name}.`)
-  const rowHeight = Math.floor((size.h - 150) / rows.length)
+  const rowHeight = heightFor(rows.length)
+  let y = 127
   for (const [row, { title: caption, examples }] of rows.entries()) {
-    const y = 127 + row * rowHeight
     children.push(label(caption, 72, y + 16, 158, "label"))
     children.push({
       type: "shape",
@@ -388,7 +396,8 @@ export function partPage(catalog, name) {
         fills: [{ kind: "solid", color: { var: "text2" }, opacity: 0.28 }],
       },
     })
-    const height = rowHeight - 17
+    const band = compactEmptyRow && caption === "Empty text" ? emptyHeight : rowHeight
+    const height = band - 17
     examples.forEach((sample, column) => {
       const width = pageWidths[column]
       const cell = `Cell ${row + 1}.${column + 1}`
@@ -402,6 +411,7 @@ export function partPage(catalog, name) {
         ]),
       )
     })
+    y += band
   }
   return resolvedTree(title, frame(title, { box: box(0, 0, size.w, size.h), sizing: fixed }, children), { theme, size })
 }
