@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { act, createElement } from "react"
 import { createRoot } from "react-dom/client"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { deckLocale, DoomSlide, SlidePaint, useDoomSlide } from "./index.js"
+import { deckLocale, DoomSlide, SlidePaint, useDoomSlide, useSlideViews } from "./index.js"
 import { testTheme } from "@airdesign/doom/testing"
 
 const roots: ReturnType<typeof createRoot>[] = []
@@ -137,5 +137,40 @@ describe("useDoomSlide", () => {
     const deck = [...view.nodes.values()].find((node) => node.type === "deck")!.id
     expect(await solved([view, edited(view, ids.b!, "parent", null)], slides[1]!)).toBe(2)
     expect(await solved([view, edited(view, deck, "size", { w: 1280, h: 720 })], slides[1]!)).toBe(2)
+  })
+})
+
+describe("useSlideViews", () => {
+  it("hands each slide a new view only when an edit changes what that slide paints", async () => {
+    const fill = [{ kind: "solid", color: { var: "accent1" } }] as const
+    const {
+      doom: view,
+      slides,
+      ids,
+    } = doom.doomFromTree({
+      theme: testTheme,
+      slides: [
+        { children: [{ type: "shape", name: "a", props: { box: spot(0, 0, 10, 10), fills: fill } }] },
+        { children: [{ type: "shape", name: "b", props: { box: spot(0, 0, 10, 10), fills: fill } }] },
+      ],
+    })
+    const moved = doom.viewOf(view, [
+      {
+        once: "edit",
+        author: { kind: "person", id: "t" },
+        writes: [{ node: ids.a!, prop: "box", value: spot(5, 5, 10, 10) }],
+      },
+    ])
+    const seen: (readonly doom.Doom[])[] = []
+    function Probe(props: { readonly view: doom.Doom }) {
+      seen.push(useSlideViews(props.view, slides))
+      return null
+    }
+    const root = createRoot(document.body.appendChild(document.createElement("div")))
+    roots.push(root)
+    for (const each of [view, moved]) await act(async () => root.render(createElement(Probe, { view: each })))
+    const [before, after] = [seen[0]!, seen.at(-1)!]
+    expect(after[0]).toBe(moved)
+    expect(after[1]).toBe(before[1])
   })
 })

@@ -1,6 +1,6 @@
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
-import { nodeId } from "@airdesign/doom"
+import { emptyDoom, nodeId } from "@airdesign/doom"
 import type { SlideStrip } from "./slide-sidebar"
 
 const module = "jsdom"
@@ -31,6 +31,7 @@ const strip: SlideStrip = {
   current: 1,
   onSelect: () => undefined,
   thumbHeight: 101,
+  slideViews: Array.from({ length: 3 }, () => emptyDoom),
   thumb: () => null,
 }
 

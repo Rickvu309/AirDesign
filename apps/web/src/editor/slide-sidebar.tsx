@@ -2,15 +2,17 @@ import { SlideItem } from "@/editor/slide-list-item"
 import { Filmstrip } from "@airdesign/render"
 import { gestureFor } from "@/lib/gestures"
 import { slideNumber } from "@/lib/slide-numbering"
-import type { NodeId } from "@airdesign/doom"
+import type { Doom, NodeId } from "@airdesign/doom"
 import type { GridMoveSide } from "@/editor/grid-move"
 import {
+  memo,
   useCallback,
   useLayoutEffect,
   useRef,
   useState,
   type FocusEvent,
   type KeyboardEvent,
+  type PointerEvent,
   type ReactNode,
 } from "react"
 import { Announcer, type Announcement } from "@/components/ui/announcer"
@@ -30,6 +32,9 @@ import { useSlideListDrag } from "@/editor/use-slide-list-drag"
 import { useSlideListSet } from "@/editor/use-slide-list-set"
 import { useThumbArrival, type StripArrival } from "@/editor/agent-arrival"
 import { useCompactEditor } from "@/editor/screen-fit"
+import type { SlidePress } from "@/editor/slide-list-pick"
+import type { SlideMenuSet } from "@/editor/slide-menu"
+import { useLatestCallback } from "@/editor/use-latest-callback"
 
 export const slideThumbWidth = 197
 const compactThumbWidth = 86
@@ -69,7 +74,8 @@ export type SlideStrip = {
   readonly onMove?: (from: number, to: number) => void
   readonly say?: { current: (text: string) => void }
   readonly thumbHeight: number
-  readonly thumb: (index: number, width: number) => ReactNode
+  readonly slideViews: readonly Doom[]
+  readonly thumb: (slide: NodeId, view: Doom, width: number) => ReactNode
 }
 
 export function useSlideSay(say: SlideStrip["say"], announce: (text: string) => void) {
@@ -213,49 +219,49 @@ function DeckStrip({
       strip.onMove?.(drop.grabbed, drop.place)
     },
   )
-  const item = (index: number) => (
-    <SlideItem
-      key={strip.slideIds[index] ?? index}
-      index={slideNumber(index)}
-      count={strip.count}
-      active={index === strip.current}
-      picked={inSet(index)}
-      menuSet={inSet(index) ? menuSet : undefined}
-      skipped={strip.skipped?.[index] === true}
-      markWidth={thumb.width}
-      onSkip={
-        strip.onSkip === undefined ? undefined : (skipped) => strip.onSkip?.(inSet(index) ? held : [index], skipped)
-      }
-      reachable={reachable === `slide:${String(index)}`}
-      onSelect={(how) => press(index, how)}
-      onKeyDown={(event) => onSlideKey(strip, index, event, announce, setChange(index))}
-      onChoose={
-        !changesSlides(strip)
-          ? undefined
-          : (change) => {
-              following.current = true
-              const onSet = setChange(index)
-              if (onSet === null) runSlideChange(strip, index, change, announce)
-              else onSet(change)
-            }
-      }
-      onPointerDown={strip.onMove === undefined ? undefined : (event) => onPointerDown(index, event)}
-    >
-      <span className="relative block shrink-0">
-        <Filmstrip
-          className={thumbCard}
-          height={thumb.height}
-          paint={() => strip.thumb(index, thumb.width)}
-          width={thumb.width}
-        />
-        <span
-          aria-hidden="true"
-          data-thumb-arrival={strip.slideIds[index]}
-          className="pointer-events-none absolute inset-0"
-        />
-      </span>
-    </SlideItem>
+  const onRowSelect = useLatestCallback((index: number, how: SlidePress) => press(index, how))
+  const onRowKey = useLatestCallback((index: number, event: KeyboardEvent<HTMLButtonElement>) =>
+    onSlideKey(strip, index, event, announce, setChange(index)),
   )
+  const onRowChoose = useLatestCallback((index: number, change: SlideKey) => {
+    following.current = true
+    const onSet = setChange(index)
+    if (onSet === null) runSlideChange(strip, index, change, announce)
+    else onSet(change)
+  })
+  const onRowSkip = useLatestCallback((index: number, skipped: boolean) =>
+    strip.onSkip?.(inSet(index) ? held : [index], skipped),
+  )
+  const onRowPointerDown = useLatestCallback((index: number, event: PointerEvent<HTMLButtonElement>) =>
+    onPointerDown(index, event),
+  )
+  const chooses = changesSlides(strip)
+  const item = (index: number) => {
+    const id = strip.slideIds[index]
+    const view = strip.slideViews[index]
+    return id === undefined || view === undefined ? null : (
+      <SlideRow
+        key={id}
+        id={id}
+        index={index}
+        count={strip.count}
+        active={index === strip.current}
+        picked={inSet(index)}
+        menuSet={inSet(index) ? menuSet : undefined}
+        skipped={strip.skipped?.[index] === true}
+        reachable={reachable === `slide:${String(index)}`}
+        view={view}
+        thumb={strip.thumb}
+        width={thumb.width}
+        height={thumb.height}
+        onSelect={onRowSelect}
+        onKey={onRowKey}
+        onChoose={chooses ? onRowChoose : undefined}
+        onSkip={strip.onSkip === undefined ? undefined : onRowSkip}
+        onPointerDown={strip.onMove === undefined ? undefined : onRowPointerDown}
+      />
+    )
+  }
   const stopAt = stop === null ? -1 : strip.slideIds.findIndex((id) => id === stop)
   const reachable = `slide:${String(stopAt === -1 ? strip.current : stopAt)}`
   const listProps = {
@@ -312,6 +318,67 @@ function DeckStrip({
     </>
   )
 }
+
+const SlideRow = memo(function SlideRow({
+  id,
+  index,
+  count,
+  active,
+  picked,
+  menuSet,
+  skipped,
+  reachable,
+  view,
+  thumb,
+  width,
+  height,
+  onSelect,
+  onKey,
+  onChoose,
+  onSkip,
+  onPointerDown,
+}: {
+  readonly id: NodeId
+  readonly index: number
+  readonly count: number
+  readonly active: boolean
+  readonly picked: boolean
+  readonly menuSet: SlideMenuSet | undefined
+  readonly skipped: boolean
+  readonly reachable: boolean
+  readonly view: Doom
+  readonly thumb: SlideStrip["thumb"]
+  readonly width: number
+  readonly height: number
+  readonly onSelect: (index: number, how: SlidePress) => void
+  readonly onKey: (index: number, event: KeyboardEvent<HTMLButtonElement>) => void
+  readonly onChoose: ((index: number, change: SlideKey) => void) | undefined
+  readonly onSkip: ((index: number, skipped: boolean) => void) | undefined
+  readonly onPointerDown: ((index: number, event: PointerEvent<HTMLButtonElement>) => void) | undefined
+}) {
+  return (
+    <SlideItem
+      index={slideNumber(index)}
+      count={count}
+      active={active}
+      picked={picked}
+      menuSet={menuSet}
+      skipped={skipped}
+      markWidth={width}
+      onSkip={onSkip === undefined ? undefined : (next) => onSkip(index, next)}
+      reachable={reachable}
+      onSelect={(how) => onSelect(index, how)}
+      onKeyDown={(event) => onKey(index, event)}
+      onChoose={onChoose === undefined ? undefined : (change) => onChoose(index, change)}
+      onPointerDown={onPointerDown === undefined ? undefined : (event) => onPointerDown(index, event)}
+    >
+      <span className="relative block shrink-0">
+        <Filmstrip className={thumbCard} height={height} paint={() => thumb(id, view, width)} width={width} />
+        <span aria-hidden="true" data-thumb-arrival={id} className="pointer-events-none absolute inset-0" />
+      </span>
+    </SlideItem>
+  )
+})
 
 const changesSlides = (strip: SlideStrip) =>
   [strip.onAdd, strip.onClone, strip.onRemove, strip.onMove, strip.onSkip, strip.onChangeSet].some(

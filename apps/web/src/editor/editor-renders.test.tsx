@@ -1,0 +1,217 @@
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { memoryDoomRemote, memoryStorage } from "@airdesign/live"
+import { Profiler, act } from "react"
+import { createRoot, type Root } from "react-dom/client"
+import { afterAll, beforeAll, expect, it, vi } from "vitest"
+import { airaChat } from "@/aira/aira-loop"
+
+const deck = "renders"
+const box = (x: number) => ({ x, y: 40, w: 200, h: 120, rotation: 0, flipH: false, flipV: false })
+const shape = (x: number) =>
+  ({
+    type: "shape",
+    props: {
+      box: box(x),
+      geometry: { kind: "preset", name: "rect" },
+      fills: [{ kind: "solid", color: { var: "accent1" } }],
+    },
+  }) as const
+const grown = doom.doomFromTree({
+  theme: testTheme,
+  slides: Array.from({ length: 40 }, () => ({ children: [shape(40), shape(400)] })),
+})
+const replied = (asked: string) => ({
+  asked,
+  steps: [{ kind: "text" as const, text: `Done: **${asked}**, with a [source](https://example.com).` }],
+  end: "done" as const,
+  runs: [],
+})
+const chat = { ...airaChat(deck), exchanges: [replied("Tighten the title"), replied("Add a chart")] }
+
+type Fiber = {
+  readonly tag: number
+  readonly type: unknown
+  readonly flags: number
+  readonly child: Fiber | null
+  readonly sibling: Fiber | null
+  readonly alternate: Fiber | null
+}
+
+const functionTag = 0
+const simpleMemoTag = 15
+const performedWork = 1
+const watched = new Set(["SlideItem", "SlideNotes", "AiraDeckPanel", "DesignPanel", "MessageResponse"])
+
+function counted(fiber: Fiber, counts: Map<string, number>): void {
+  const name =
+    (fiber.tag === functionTag || fiber.tag === simpleMemoTag) && typeof fiber.type === "function"
+      ? fiber.type.name
+      : ""
+  const rendered = fiber.alternate === null || (fiber.flags & performedWork) !== 0
+  if (watched.has(name) && rendered) counts.set(name, (counts.get(name) ?? 0) + 1)
+  if (fiber.alternate !== null && fiber.child === fiber.alternate.child) return
+  for (let child = fiber.child; child !== null; child = child.sibling) counted(child, counts)
+}
+
+let browser: Window & typeof globalThis
+let host: HTMLDivElement
+let root: Root | undefined
+let counts = new Map<string, number>()
+let canvasWidth = 900
+const resized = new Set<() => void>()
+
+function rootFiber(): Fiber {
+  const key = Object.keys(host).find((name) => name.startsWith("__reactContainer$")) ?? ""
+  return (host as unknown as Record<string, { stateNode: { current: Fiber } }>)[key]!.stateNode.current
+}
+
+async function settle() {
+  for (let round = 0; round < 10; round += 1) await act(async () => new Promise((done) => setTimeout(done, 5)))
+}
+
+async function rendersOf(event: () => unknown) {
+  counts = new Map()
+  await act(async () => {
+    await event()
+  })
+  await settle()
+  return Object.fromEntries([...watched].map((name) => [name, counts.get(name) ?? 0]))
+}
+
+function press(key: string, options: KeyboardEventInit = {}) {
+  browser.dispatchEvent(new browser.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...options }))
+}
+
+beforeAll(async () => {
+  const name = "jsdom"
+  const { JSDOM } = (await import(name)) as {
+    JSDOM: new (html: string, options: object) => { window: Window & typeof globalThis }
+  }
+  browser = new JSDOM("<!doctype html><html><body></body></html>", {
+    url: `http://localhost/s/${deck}`,
+    pretendToBeVisual: true,
+  }).window
+  Object.defineProperties(browser.HTMLElement.prototype, {
+    clientWidth: { configurable: true, get: () => canvasWidth },
+    clientHeight: { configurable: true, get: () => 700 },
+    offsetWidth: { configurable: true, get: () => canvasWidth },
+    offsetHeight: { configurable: true, get: () => 700 },
+    scrollIntoView: { value: () => undefined },
+    scrollTo: { value: () => undefined },
+    setPointerCapture: { value: () => undefined },
+  })
+  Object.defineProperty(browser, "matchMedia", {
+    value: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+  })
+  for (const [key, value] of Object.entries({
+    window: browser,
+    location: browser.location,
+    history: browser.history,
+    navigator: browser.navigator,
+    document: browser.document,
+    localStorage: browser.localStorage,
+    sessionStorage: browser.sessionStorage,
+    HTMLElement: browser.HTMLElement,
+    HTMLInputElement: browser.HTMLInputElement,
+    HTMLTextAreaElement: browser.HTMLTextAreaElement,
+    HTMLButtonElement: browser.HTMLButtonElement,
+    SVGElement: browser.SVGElement,
+    Element: browser.Element,
+    Node: browser.Node,
+    Text: browser.Text,
+    KeyboardEvent: browser.KeyboardEvent,
+    MouseEvent: browser.MouseEvent,
+    PointerEvent: browser.MouseEvent,
+    FocusEvent: browser.FocusEvent,
+    MutationObserver: browser.MutationObserver,
+    DOMRect: browser.DOMRect,
+    getComputedStyle: browser.getComputedStyle.bind(browser),
+    ResizeObserver: class {
+      readonly changed: () => void
+      constructor(changed: () => void) {
+        this.changed = changed
+      }
+      observe() {
+        resized.add(this.changed)
+      }
+      disconnect() {
+        resized.delete(this.changed)
+      }
+    },
+    IntersectionObserver: class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+    IS_REACT_ACT_ENVIRONMENT: true,
+    requestAnimationFrame: (paint: FrameRequestCallback) => setTimeout(() => paint(performance.now()), 0),
+    cancelAnimationFrame: (handle: number) => clearTimeout(handle),
+  }))
+    vi.stubGlobal(key, value)
+})
+
+afterAll(async () => {
+  await act(async () => root?.unmount())
+  vi.unstubAllGlobals()
+  browser.close()
+})
+
+it("renders only the rows and panels a selection, an agent write, a nudge or a resize changes on 40 slides", async () => {
+  const remote = memoryDoomRemote(grown.edit)
+  expect((await remote.create({ deck })).ok).toBe(true)
+  const { Editor } = await import("./editor")
+  host = browser.document.createElement("div")
+  browser.document.body.append(host)
+  const shown = createRoot(host)
+  root = shown
+  await rendersOf(() =>
+    shown.render(
+      <Profiler id="editor" onRender={() => counted(rootFiber(), counts)}>
+        <Editor id={deck} open={{ remote, storage: memoryStorage() }} start={{ panel: "design", aira: { chat } }} />
+      </Profiler>,
+    ),
+  )
+  expect(host.querySelectorAll("[data-slide-item]")).toHaveLength(40)
+  expect(host.querySelectorAll(".message-response")).toHaveLength(2)
+
+  expect(await rendersOf(() => press("a", { code: "KeyA", ctrlKey: true }))).toEqual({
+    SlideItem: 0,
+    SlideNotes: 0,
+    AiraDeckPanel: 1,
+    DesignPanel: 1,
+    MessageResponse: 0,
+  })
+
+  const [, sixth] = doom.slidesOf(grown.doom).slice(4)
+  const [moved] = doom.childrenOf(grown.doom, sixth!.id)
+  const agentWrite = await rendersOf(() =>
+    remote.edit({
+      deck,
+      edit: {
+        once: "agent-box",
+        author: { kind: "agent", id: "aira", run: "r1" },
+        phase: "start",
+        writes: [{ node: moved!.id, prop: "box", value: box(60) }],
+      },
+    }),
+  )
+  expect(agentWrite).toMatchObject({ SlideItem: 1, MessageResponse: 0 })
+
+  expect(await rendersOf(() => press("ArrowRight"))).toEqual({
+    SlideItem: 1,
+    SlideNotes: 1,
+    AiraDeckPanel: 1,
+    DesignPanel: 1,
+    MessageResponse: 0,
+  })
+
+  canvasWidth = 700
+  expect(await rendersOf(() => resized.forEach((changed) => changed()))).toEqual({
+    SlideItem: 0,
+    SlideNotes: 0,
+    AiraDeckPanel: 0,
+    DesignPanel: 0,
+    MessageResponse: 0,
+  })
+}, 60_000)

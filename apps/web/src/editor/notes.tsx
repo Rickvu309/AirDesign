@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { useEffect, useRef, useState } from "react"
+import { memo, useEffect, useRef, useState } from "react"
 import { NotesBar } from "@/editor/notes-bar"
 import { intentWrites } from "./editor-intents"
 import type { EditorClient } from "./use-deck"
@@ -69,7 +69,7 @@ export function DoomNotes(props: {
   )
 }
 
-export function SlideNotes(props: {
+export const SlideNotes = memo(function SlideNotes(props: {
   readonly client: EditorClient
   readonly view: doom.Doom
   readonly slide: doom.NodeId
@@ -86,4 +86,4 @@ export function SlideNotes(props: {
       <span className="block h-3" />
     </>
   )
-}
+})

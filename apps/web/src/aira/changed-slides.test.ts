@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it, vi } from "vitest"
-import { slidesChangedByRuns, viewAtRev } from "./changed-slides"
+import { slideIdsChangedByRuns, slidesChangedByRuns, viewAtRev } from "./changed-slides"
 
 function agentEdit(
   view: doom.Doom,
@@ -38,6 +38,7 @@ describe("the slides an exchange's runs changed", () => {
     expect([...slidesChangedByRuns(view, ["run-a"]).keys()]).toEqual([first, third])
     expect([...slidesChangedByRuns(view, ["run-a", "run-b"]).keys()]).toEqual([first, second, third])
     expect([...slidesChangedByRuns(view, ["elsewhere"]).keys()]).toEqual([])
+    expect(slideIdsChangedByRuns(view, ["run-a", "run-b"])).toEqual([first, second, third])
   })
 
   it("marks each slide so any later write or removal inside it shows", () => {

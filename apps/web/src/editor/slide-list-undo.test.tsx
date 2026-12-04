@@ -2,7 +2,7 @@ import { act, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { SlideSidebar, type SlideStrip } from "@/editor/slide-sidebar"
-import { nodeId, type NodeId } from "@airdesign/doom"
+import { emptyDoom, nodeId, type NodeId } from "@airdesign/doom"
 
 let window: Window & typeof globalThis
 
@@ -66,6 +66,7 @@ function Harness({ deck }: { deck: Deck }) {
       return { picked: copies, order }
     },
     thumbHeight: 101,
+    slideViews: ids.map(() => emptyDoom),
     thumb: () => null,
   }
   return <SlideSidebar title="Deck" strip={strip} />

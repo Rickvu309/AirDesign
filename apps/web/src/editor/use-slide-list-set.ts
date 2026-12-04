@@ -1,5 +1,5 @@
 import { limits } from "@airdesign/doom"
-import { useLayoutEffect, useRef, useState, type RefObject } from "react"
+import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { droppedAt, slideMoveMessage } from "@/editor/slide-drop"
 import { pickedSlides, type GridPick } from "@/editor/grid-selection"
@@ -86,19 +86,24 @@ export function useSlideListSet(
   })
   const inSet = (index: number) => live !== null && held.includes(index)
   const setChange = (index: number): ((change: SlideKey) => void) | null => (inSet(index) ? actOnSet : null)
-  const menuSet: SlideMenuSet | undefined =
-    live === null
-      ? undefined
-      : {
-          size: held.length,
-          skipped: held.every((index) => strip.skipped?.[index] === true),
-          allowed: (change) => {
-            if (change === "up" || change === "down")
-              return strip.onMoveMany !== undefined && setMoveAt(held, strip.count, change) !== null
-            if (strip.onChangeSet === undefined) return false
-            return change === "remove" ? held.length < strip.count : held.length + strip.count <= limits.slides
-          },
-        }
+  const picking = live !== null
+  const heldSkipped = held.every((index) => strip.skipped?.[index] === true)
+  const movesMany = strip.onMoveMany !== undefined
+  const changesSet = strip.onChangeSet !== undefined
+  const { count } = strip
+  const menuSet = useMemo((): SlideMenuSet | undefined => {
+    if (!picking) return undefined
+    const set = heldKey.split(",").map(Number)
+    return {
+      size: set.length,
+      skipped: heldSkipped,
+      allowed: (change) => {
+        if (change === "up" || change === "down") return movesMany && setMoveAt(set, count, change) !== null
+        if (!changesSet) return false
+        return change === "remove" ? set.length < count : set.length + count <= limits.slides
+      },
+    }
+  }, [picking, heldKey, heldSkipped, movesMany, changesSet, count])
   const drop = () => setPicked(null)
   return { held, press, moveSlides, inSet, setChange, menuSet, drop }
 }

@@ -46,7 +46,7 @@ export function ViewedSidebar({
     const slide = slides[index]
     if (slide !== undefined) onSlide(slide)
   }
-  const { count, slideIds, current, skipped, thumbHeight, thumb, say } = strip
+  const { count, slideIds, current, skipped, thumbHeight, slideViews, thumb, say } = strip
   return (
     <SlideSidebar
       title={title}
@@ -56,6 +56,7 @@ export function ViewedSidebar({
         current,
         onSelect,
         thumbHeight,
+        slideViews,
         thumb,
         ...(skipped === undefined ? {} : { skipped }),
         ...(say === undefined ? {} : { say }),

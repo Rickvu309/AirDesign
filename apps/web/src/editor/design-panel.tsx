@@ -3,7 +3,7 @@ import { toast } from "@/components/ui/toast"
 import * as doom from "@airdesign/doom"
 import { style } from "@airdesign/taste"
 import { useDoomSlide } from "@airdesign/render"
-import { useMemo } from "react"
+import { memo, useMemo } from "react"
 import { designCopy } from "@/copy/design-copy"
 import { editorCopy } from "@/copy/editor-copy"
 import { panelOfMany, type PanelModel, type PanelPaint } from "@/design/panel"
@@ -54,7 +54,7 @@ function isImagePick(value: unknown): boolean {
   return typeof value === "object" && value !== null && "image" in value && value.image === true
 }
 
-export function DesignPanel(props: Props) {
+export const DesignPanel = memo(function DesignPanel(props: Props) {
   useServedFaces()
   const { deck, client, view, slide, selection, onSelection } = props
   const ids = selection.ids.filter((id) => view.nodes.has(id))
@@ -223,4 +223,4 @@ export function DesignPanel(props: Props) {
       }}
     />
   )
-}
+})

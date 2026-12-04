@@ -88,17 +88,34 @@ function slideSignature(value: doom.Doom, slide: doom.NodeId): readonly unknown[
   return signature
 }
 
-function useSlideView(value: doom.Doom, slide: doom.NodeId): doom.Doom {
-  const held = useRef<{ view: doom.Doom; slide: doom.NodeId; signature: readonly unknown[] } | null>(null)
+type HeldView = { readonly view: doom.Doom; readonly slide: doom.NodeId; readonly signature: readonly unknown[] }
+
+function keptView(held: HeldView | null | undefined, value: doom.Doom, slide: doom.NodeId): HeldView {
   const signature = slideSignature(value, slide)
   if (
-    held.current === null ||
-    held.current.slide !== slide ||
-    held.current.signature.length !== signature.length ||
-    held.current.signature.some((each, at) => each !== signature[at])
+    held === null ||
+    held === undefined ||
+    held.slide !== slide ||
+    held.signature.length !== signature.length ||
+    held.signature.some((each, at) => each !== signature[at])
   )
-    held.current = { view: value, slide, signature }
+    return { view: value, slide, signature }
+  return held
+}
+
+function useSlideView(value: doom.Doom, slide: doom.NodeId): doom.Doom {
+  const held = useRef<HeldView | null>(null)
+  held.current = keptView(held.current, value, slide)
   return held.current.view
+}
+
+export function useSlideViews(value: doom.Doom, slides: readonly doom.NodeId[]): readonly doom.Doom[] {
+  const held = useRef(new Map<doom.NodeId, HeldView>())
+  return useMemo(() => {
+    const kept = slides.map((slide) => keptView(held.current.get(slide), value, slide))
+    held.current = new Map(kept.map((each) => [each.slide, each]))
+    return kept.map((each) => each.view)
+  }, [value, slides])
 }
 
 export function useDoomSlide(

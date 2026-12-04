@@ -1,5 +1,5 @@
 import type { Doom, NodeId } from "@airdesign/doom"
-import { useCallback, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import { hasSlideContent, resolveAiraTarget } from "./aira-target"
 
 function sameSlides(left: readonly NodeId[], right: readonly NodeId[]): boolean {
@@ -32,19 +32,21 @@ export function useAiraTarget({
   const reportGridPicks = useCallback((ids: readonly NodeId[]) => {
     setGridPicks((held) => (sameSlides(held, ids) ? held : ids))
   }, [])
-  const targetSlides =
-    layers.length > 0
-      ? slide === undefined
-        ? []
-        : [slide]
-      : grid
-        ? gridPicks
-        : stripPicks.length > 0
-          ? stripPicks
-          : pickedSlide === undefined
-            ? []
-            : [pickedSlide]
-  const target = resolveAiraTarget(view, slides, targetSlides, layers)
-  const hasSlides = hasSlideContent(view, slides)
+  const target = useMemo(() => {
+    const targetSlides =
+      layers.length > 0
+        ? slide === undefined
+          ? []
+          : [slide]
+        : grid
+          ? gridPicks
+          : stripPicks.length > 0
+            ? stripPicks
+            : pickedSlide === undefined
+              ? []
+              : [pickedSlide]
+    return resolveAiraTarget(view, slides, targetSlides, layers)
+  }, [view, slides, layers, slide, grid, gridPicks, stripPicks, pickedSlide])
+  const hasSlides = useMemo(() => hasSlideContent(view, slides), [view, slides])
   return { target, hasSlides, pickSlide, onGridPicks: reportGridPicks, onStripPicks: reportStripPicks }
 }
