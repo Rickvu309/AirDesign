@@ -19,7 +19,13 @@ export function useSlideArrival(layer: RefObject<HTMLElement | null>, view: doom
     const before = seen.current
     seen.current = view
     const host = layer.current
-    if (before === null || host === null || reducedMotion().matches) return
+    if (before === null || host === null) return
+    for (const [id, each] of playing.current)
+      if (view.revs.get(id) !== before.revs.get(id)) {
+        each.stop()
+        playing.current.delete(id)
+      }
+    if (reducedMotion().matches) return
     const arrivals = agentArrivals(before, view, caught())
     if (arrivals.size === 0) return
     let order = 0
