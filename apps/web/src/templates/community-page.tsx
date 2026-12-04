@@ -120,31 +120,32 @@ export function TemplateGridSkeleton({ className }: { readonly className?: strin
   )
 }
 
-export type CommunityPools = Readonly<Record<CommunityTab, readonly ListedTemplate[]>>
+export type CommunityPools = Readonly<Partial<Record<CommunityTab, readonly ListedTemplate[]>>>
 
 export function CommunityView({
-  initialTab = "explore",
+  tab,
+  onTab,
   pools,
+  failed = false,
   previews,
   tabHref,
-  onTab,
   shell,
   onRetry,
 }: {
-  readonly initialTab?: CommunityTab
-  readonly pools: CommunityPools | "loading" | "failed"
+  readonly tab: CommunityTab
+  readonly onTab: (tab: CommunityTab) => void
+  readonly pools: CommunityPools
+  readonly failed?: boolean
   readonly previews: ReadonlyMap<string, SlidePreview>
   readonly tabHref: (tab: CommunityTab) => string
-  readonly onTab?: (tab: CommunityTab) => void
   readonly shell?: { readonly account: ShellAccount; readonly onNavigate: (path: string) => void }
   readonly onRetry?: () => void
 }) {
-  const [tab, setTab] = useState<CommunityTab>(initialTab)
   const [category, setCategory] = useState<string>(templateCopy.allCategories)
   const [query, setQuery] = useState("")
 
-  const loaded = typeof pools === "object" ? pools : undefined
-  const pool = loaded?.[tab] ?? []
+  const pool = pools[tab] ?? []
+  const loading = pools[tab] === undefined && !failed
   const categories = categoriesIn(pool)
   const visible = templatesMatching(pool, category, query)
   const filtered = query.trim() !== "" || category !== templateCopy.allCategories
@@ -156,8 +157,8 @@ export function CommunityView({
     readonly count?: number
   }[] = [
     { id: "explore", label: templateCopy.explore, href: tabHref("explore") },
-    { id: "shared", label: templateCopy.sharedWithYou, href: tabHref("shared"), count: loaded?.shared.length },
-    { id: "mine", label: templateCopy.yourTemplates, href: tabHref("mine"), count: loaded?.mine.length },
+    { id: "shared", label: templateCopy.sharedWithYou, href: tabHref("shared"), count: pools.shared?.length },
+    { id: "mine", label: templateCopy.yourTemplates, href: tabHref("mine"), count: pools.mine?.length },
   ]
 
   const shellProps =
@@ -192,8 +193,7 @@ export function CommunityView({
                     data-community-tab={item.id}
                     onClick={(event) => {
                       event.preventDefault()
-                      setTab(item.id)
-                      onTab?.(item.id)
+                      onTab(item.id)
                       setCategory(templateCopy.allCategories)
                     }}
                     className={cn(
@@ -239,9 +239,9 @@ export function CommunityView({
             </div>
           ) : null}
 
-          {pools === "loading" ? (
+          {loading ? (
             <TemplateGridSkeleton className="mt-6 pb-10" />
-          ) : pools === "failed" ? (
+          ) : failed && pools[tab] === undefined ? (
             <div className="mt-8">
               <Card
                 className="w-full"
@@ -293,16 +293,6 @@ export function CommunityView({
 
 const emptyPool: readonly ListedTemplate[] = []
 
-async function loadPools(): Promise<CommunityPools | "failed"> {
-  const [explore, shared, mine] = await Promise.all([
-    listTemplates("explore"),
-    listTemplates("shared"),
-    listTemplates("mine"),
-  ])
-  if (explore === undefined || shared === undefined || mine === undefined) return "failed"
-  return { explore, shared, mine }
-}
-
 const communityTabs: readonly CommunityTab[] = ["explore", "shared", "mine"]
 
 export function communityTabAt(search: string): CommunityTab {
@@ -316,26 +306,32 @@ export function communityTabPath(tab: CommunityTab): string {
 
 export function CommunityPage({ navigate }: { readonly navigate: (path: string) => void }) {
   const account = useShellAccount()
-  const [pools, setPools] = useState<CommunityPools | "loading" | "failed">("loading")
+  const [tab, setTab] = useState(() => communityTabAt(window.location.search))
+  const [pools, setPools] = useState<CommunityPools>({})
+  const [failed, setFailed] = useState(false)
   const load = () => {
-    void loadPools().then(setPools)
+    for (const each of communityTabs)
+      void listTemplates(each).then((listed) => {
+        if (listed === undefined) setFailed(true)
+        else setPools((was) => ({ ...was, [each]: listed }))
+      })
   }
   useEffect(load, [])
-  const loaded = typeof pools === "object" ? pools : undefined
-  const explore = useSlidePreviews(loaded?.explore ?? emptyPool)
-  const shared = useSlidePreviews(loaded?.shared ?? emptyPool)
-  const mine = useSlidePreviews(loaded?.mine ?? emptyPool)
-  const previews = new Map([...explore, ...shared, ...mine])
+  const previews = useSlidePreviews(pools[tab] ?? emptyPool)
   return (
     <CommunityView
-      initialTab={communityTabAt(window.location.search)}
+      tab={tab}
+      onTab={(next) => {
+        setTab(next)
+        window.history.replaceState(window.history.state, "", communityTabPath(next))
+      }}
       tabHref={communityTabPath}
-      onTab={(tab) => window.history.replaceState(window.history.state, "", communityTabPath(tab))}
       pools={pools}
+      failed={failed}
       previews={previews}
       shell={{ account, onNavigate: navigate }}
       onRetry={() => {
-        setPools("loading")
+        setFailed(false)
         load()
       }}
     />

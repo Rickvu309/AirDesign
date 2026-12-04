@@ -1,4 +1,6 @@
+import { useState } from "react"
 import { CommunityView } from "@/templates/community-page"
+import type { CommunityTab } from "@/templates/listed-template"
 import { CreatorProfile } from "@/templates/creator-profile-page"
 import {
   sampleCreator,
@@ -16,20 +18,19 @@ const tabScreens = {
   mine: templateRoutes.communityMine,
 } as const
 
-const tabHref = (tab: keyof typeof tabScreens) => tabScreens[tab]
+const tabHref = (tab: CommunityTab) => tabScreens[tab]
+
+function SampleCommunity({ start }: { readonly start: CommunityTab }) {
+  const [tab, setTab] = useState(start)
+  return <CommunityView tab={tab} onTab={setTab} pools={samplePools} previews={samplePreviews} tabHref={tabHref} />
+}
 
 const sampleLink = "https://studio.airdesign.app/t/strategy-growth"
 
 export const screens = {
-  [templateRoutes.communityExplore]: () => (
-    <CommunityView initialTab="explore" pools={samplePools} previews={samplePreviews} tabHref={tabHref} />
-  ),
-  [templateRoutes.communityShared]: () => (
-    <CommunityView initialTab="shared" pools={samplePools} previews={samplePreviews} tabHref={tabHref} />
-  ),
-  [templateRoutes.communityMine]: () => (
-    <CommunityView initialTab="mine" pools={samplePools} previews={samplePreviews} tabHref={tabHref} />
-  ),
+  [templateRoutes.communityExplore]: () => <SampleCommunity start="explore" />,
+  [templateRoutes.communityShared]: () => <SampleCommunity start="shared" />,
+  [templateRoutes.communityMine]: () => <SampleCommunity start="mine" />,
   [templateRoutes.templatePreview]: () => (
     <TemplatePreview
       template={samplePreviewed}
