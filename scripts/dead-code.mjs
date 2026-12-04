@@ -40,7 +40,16 @@ const ruleTestsOf = (root) => {
   return tests
 }
 
-export const roles = (ruleTests) => {
+const pageScriptsOf = (root) =>
+  new Set(
+    git(root, ["ls-files", "--cached", "--others", "--exclude-standard", "apps/*/*.html"]).flatMap((page) =>
+      [...fs.readFileSync(path.join(root, page), "utf8").matchAll(/<script[^>]*\ssrc="\/([^"]+)"/g)].map(
+        ([, source]) => `${path.dirname(page)}/${source}`,
+      ),
+    ),
+  )
+
+export const roles = (ruleTests, pageScripts = new Set()) => {
   const isTest = (file) =>
     !file.startsWith("tests/browser/") &&
     !ruleTests.has(file) &&
@@ -54,7 +63,7 @@ export const roles = (ruleTests) => {
     !isTest(file) &&
     (!isProduct(file) ||
       ruleTests.has(file) ||
-      file === "apps/web/src/main.tsx" ||
+      pageScripts.has(file) ||
       file.endsWith("-screens.tsx") ||
       file.startsWith("apps/web/worker/") ||
       file === "apps/web/vite.config.ts" ||
@@ -112,9 +121,11 @@ const isDeclaration = (statement) =>
   ts.isInterfaceDeclaration(statement) ||
   ts.isEnumDeclaration(statement) ||
   ts.isVariableStatement(statement) ||
-  ts.isModuleDeclaration(statement)
+  ts.isModuleDeclaration(statement) ||
+  (ts.isExportAssignment(statement) && !statement.isExportEquals)
 
 const namesOf = (statement) => {
+  if (ts.isExportAssignment(statement)) return ["default"]
   if (ts.isVariableStatement(statement))
     return statement.declarationList.declarations.flatMap((each) =>
       ts.isIdentifier(each.name) ? [each.name.text] : [],
@@ -137,7 +148,9 @@ const statementsOf = (program, root, files) => {
         source,
         names: namesOf(node),
         declaration: isDeclaration(node),
-        exported: (ts.getModifiers?.(node) ?? []).some((each) => each.kind === ts.SyntaxKind.ExportKeyword),
+        exported:
+          ts.isExportAssignment(node) ||
+          (ts.getModifiers?.(node) ?? []).some((each) => each.kind === ts.SyntaxKind.ExportKeyword),
         edges: new Set(),
       }
       units.set(unit.id, unit)
@@ -188,13 +201,13 @@ const loadedPaths = (root, file, written, folderLoads) => {
   return []
 }
 
-const isBody = (node) => !ts.isImportDeclaration(node) && !ts.isExportDeclaration(node) && !ts.isExportAssignment(node)
+const isBody = (node) => !ts.isImportDeclaration(node) && !ts.isExportDeclaration(node)
 
 const link = ({ checker, root, units, byFile, unitOf }) => {
-  const linkTo = (unit, symbol, crossFileOnly) => {
+  const linkTo = (unit, symbol) => {
     for (const declaration of symbol?.declarations ?? []) {
       const target = unitOf(declaration)
-      if (target && target !== unit && (!crossFileOnly || target.file !== unit.file)) unit.edges.add(target.id)
+      if (target && target !== unit && !ts.isImportDeclaration(target.node)) unit.edges.add(target.id)
     }
   }
   for (const unit of units.values()) {
@@ -205,8 +218,8 @@ const link = ({ checker, root, units, byFile, unitOf }) => {
         if (ts.isShorthandPropertyAssignment(node.parent) && node.parent.name === node)
           symbol = checker.getShorthandAssignmentValueSymbol(node.parent) ?? symbol
         const followed = followAlias(checker, symbol)
-        linkTo(unit, followed, false)
-        if (symbol && symbol !== followed) linkTo(unit, symbol, true)
+        linkTo(unit, followed)
+        if (symbol !== followed) linkTo(unit, symbol)
       }
       const urlOf = ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "URL"
       const written = (ts.isCallExpression(node) || urlOf) && node.arguments?.[0]
@@ -289,7 +302,7 @@ export const deadCopy = (root, files = scannedFiles(root)) => {
 }
 
 export const deadCode = (root, files = scannedFiles(root)) => {
-  const { isTest, isProduct, isRoot } = roles(ruleTestsOf(root))
+  const { isTest, isProduct, isRoot } = roles(ruleTestsOf(root), pageScriptsOf(root))
   const { program, checker, units, byFile, unitOf } = loadSources(root, files)
   link({ checker, root, units, byFile, unitOf })
   const isScript = (file) => !isTest(file) && !isProduct(file)

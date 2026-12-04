@@ -16,6 +16,7 @@ const write = (file, text) => {
   fs.writeFileSync(path.join(repo, file), text)
 }
 
+write("apps/web/index.html", `<body><script type="module" src="/src/main.tsx"></script></body>\n`)
 write(
   "apps/web/src/main.tsx",
   `import { used } from "@airdesign/shapes"\nimport { marks } from "@airdesign/shapes/marks"\nimport { words } from "./copy/words.ts"\nused()\nmarks()\nwords.dotted\n`,
@@ -81,6 +82,29 @@ write(
   "apps/site/src/sign-in.astro",
   `---\nimport { siteCopy as words } from "./sign-in-copy"\n---\n<p>{words.send}</p>\n`,
 )
+write("apps/web/viewer.html", `<body><script type="module" src="/src/viewer-main.tsx"></script></body>\n`)
+write("apps/web/src/viewer-main.tsx", `import { viewer } from "./viewer.ts"\nviewer()\n`)
+write("apps/web/src/viewer.ts", `export const viewer = () => 11\n`)
+write("apps/web/src/kinds.ts", `export type Opener = () => number\n`)
+write(
+  "apps/web/src/screen.ts",
+  `import { type Opener } from "./kinds.ts"\nconst opener: Opener = () => 12\nfunction Opener() {\n  return opener()\n}\nexport const screen = () => Opener()\n`,
+)
+write("apps/web/worker/screen-use.ts", `import { screen } from "../src/screen.ts"\nscreen()\n`)
+write(
+  "apps/web/worker/forward.ts",
+  `import { forwarded } from "../src/forwarded.ts"\nexport default { fetch: () => forwarded() }\n`,
+)
+write("apps/web/src/forwarded.ts", `export const forwarded = () => 13\n`)
+write("apps/web/src/picked.ts", `export default function picked() {\n  return 14\n}\n`)
+write(
+  "apps/web/src/unpicked.ts",
+  `const unpicked = { value: 15 }\nexport default unpicked\nexport const kept = () => 16\n`,
+)
+write(
+  "apps/web/worker/pick.ts",
+  `import picked from "../src/picked.ts"\nimport { kept } from "../src/unpicked.ts"\npicked()\nkept()\n`,
+)
 execFileSync("git", ["init", "-q"], { cwd: repo })
 
 try {
@@ -122,6 +146,8 @@ try {
     "a declaration no root reaches is dead inside a live file",
     dead.deadUnits.map((each) => [each.file, each.names, each.line]),
     [
+      ["apps/web/src/unpicked.ts", ["unpicked"], 1],
+      ["apps/web/src/unpicked.ts", ["default"], 2],
       ["packages/shapes/src/export.ts", ["unread"], 2],
       ["packages/shapes/src/used.ts", ["unused"], 2],
     ],
@@ -172,13 +198,32 @@ try {
     dead.deadFiles.some((each) => each.file === "packages/shapes/src/connector.ts"),
     true,
   )
+  same("a page's module script is a root", dead.chainTo("apps/web/src/viewer.ts", "viewer"), [
+    "apps/web/src/viewer-main.tsx:line 2",
+    "apps/web/src/viewer.ts:viewer",
+  ])
+  same(
+    "a local value that shares its name with an imported type is reached by its own file",
+    dead.chainTo("apps/web/src/screen.ts", "Opener").length > 0,
+    true,
+  )
+  same("a root's default export keeps what it uses", dead.chainTo("apps/web/src/forwarded.ts", "forwarded"), [
+    "apps/web/worker/forward.ts:default",
+    "apps/web/src/forwarded.ts:forwarded",
+  ])
+  same("an imported default function is alive", dead.chainTo("apps/web/src/picked.ts", "picked").length > 0, true)
+  same(
+    "a default export no file imports is dead",
+    dead.deadUnits.filter((each) => each.file === "apps/web/src/unpicked.ts").map((each) => each.names),
+    [["unpicked"], ["default"]],
+  )
   same("a dead declaration has no chain", dead.chainTo("packages/shapes/src/only-tested.ts", "onlyTested"), [])
   same(
     "a name the file does not declare has no answer",
     dead.chainTo("packages/shapes/src/used.ts", "missing"),
     undefined,
   )
-  same("the report ends with the counts", report(dead).split("\n").at(-1), "3 dead files, 2 dead declarations")
+  same("the report ends with the counts", report(dead).split("\n").at(-1), "3 dead files, 4 dead declarations")
 } finally {
   fs.rmSync(repo, { recursive: true, force: true })
 }
