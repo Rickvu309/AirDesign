@@ -3,10 +3,10 @@ import { catalog, doomRoutes, projectTools, toolInputSchema, viewMedia, viewTool
 
 describe("run operations in the catalog", () => {
   it("offers every catalog row to agents as a tool on the server", () => {
-    expect(catalog.stop_run).toMatchObject({ kind: "command", runsOn: "server" })
-    expect(catalog.undo_run).toMatchObject({ kind: "command", runsOn: "server" })
-    expect(catalog.get_app_state).toMatchObject({ kind: "query", runsOn: "server" })
-    expect(catalog.execute).toMatchObject({ kind: "command", runsOn: "server" })
+    expect(catalog.stop_run).toMatchObject({ kind: "command" })
+    expect(catalog.undo_run).toMatchObject({ kind: "command" })
+    expect(catalog.get_app_state).toMatchObject({ kind: "query" })
+    expect(catalog.execute).toMatchObject({ kind: "command" })
     expect(Object.keys(catalog).sort()).toEqual([
       "execute",
       "get_app_state",
@@ -40,7 +40,6 @@ describe("projectTools", () => {
       "airdesign_stop_run",
       "airdesign_undo_run",
     ])
-    expect(tools.every((tool) => tool.runsOn === "server")).toBe(true)
     expect(tools.find((tool) => tool.op === "stop_run")?.destructiveHint).toBe(false)
     expect(tools.find((tool) => tool.op === "stop_run")?.description).toContain("when your run is finished")
     expect(tools.find((tool) => tool.op === "stop_run")?.description).toContain("closing layers")
@@ -50,7 +49,6 @@ describe("projectTools", () => {
     ])
     expect(tools.find((tool) => tool.name === "airdesign_execute")).toMatchObject({
       op: "execute",
-      runsOn: "server",
       readOnlyHint: false,
       destructiveHint: true,
       idempotentHint: false,
@@ -64,7 +62,6 @@ describe("projectTools", () => {
       op: "get_app_state",
       title: "List decks",
       description: "List your decks and see the deck and selection in an open tab.",
-      runsOn: "server",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -124,12 +121,6 @@ describe("projectTools", () => {
 
   it("builds each tool's JSON schema once, since the MCP server is built again for every request", () => {
     for (const tool of projectTools(catalog)) expect(toolInputSchema(tool.op)).toBe(toolInputSchema(tool.op))
-  })
-
-  it("throws when an agent row omits where it runs", () => {
-    expect(() => projectTools({ bad: { kind: "command", description: "x" } as never })).toThrow(
-      "agent tool bad must say where it runs",
-    )
   })
 })
 

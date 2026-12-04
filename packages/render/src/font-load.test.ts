@@ -47,7 +47,7 @@ it("waits for the requested face and shares one load across case variants", asyn
   }
   const loader = new FontLoader(document, network, async () => installed)
   let heard = 0
-  loader.subscribe(() => {
+  const stop = loader.subscribe(() => {
     heard += 1
   })
   const loaded = loader.load("Montserrat")
@@ -60,6 +60,9 @@ it("waits for the requested face and shares one load across case variants", asyn
   expect([heard, loader.settledCount()]).toEqual([2, 1])
   expect(loader.faces("montserrat")).toEqual([{ style: "normal", weight: "100 900" }])
   expect(requests).toEqual(["/fonts/family?family=Montserrat"])
+  stop()
+  await loader.load("Lato")
+  expect(heard).toBe(2)
 })
 
 it("permits fallback for unknown names and retries unavailable loads", async () => {
