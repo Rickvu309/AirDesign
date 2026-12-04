@@ -25,6 +25,7 @@ import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 import { slideAddressOf, slideAddressRead } from "@/lib/slide-address"
+import { canEditSideways } from "@/lib/screen-layout"
 import { slideNumber } from "@/lib/slide-numbering"
 import { DeckSaveLine } from "./deck-save-line"
 import { PhoneSlideGrid } from "./phone-slide-grid"
@@ -79,13 +80,11 @@ function AiraLayout({
   chosen,
   onChoose,
   focusOnOpen,
-  sideways,
 }: {
   readonly client: DoomDeck
   readonly chosen: string | null
   readonly onChoose: (slide: doom.NodeId) => void
   readonly focusOnOpen: boolean
-  readonly sideways: boolean
 }) {
   const view = useSyncExternalStore(client.subscribe, client.view)
   const { assetUrl } = useAssetUrls(client.deck, view)
@@ -239,7 +238,7 @@ function AiraLayout({
           ) : (
             <span className="h-3" />
           )}
-          {sideways ? (
+          {canEditSideways() ? (
             <p
               data-turn-sideways
               className="flex items-center justify-center gap-1.5 pb-3 text-sm text-muted-foreground"
@@ -292,7 +291,6 @@ function OpenDeck({
   onRetry,
   onSignIn,
   retried,
-  sideways,
 }: {
   readonly id: string
   readonly remote: DoomRemote
@@ -301,7 +299,6 @@ function OpenDeck({
   readonly onRetry: () => void
   readonly onSignIn: () => void
   readonly retried: boolean
-  readonly sideways: boolean
 }) {
   const opening = useViewDeck(id, remote, openEditable, { recover: true })
   const retry = useRef<HTMLButtonElement>(null)
@@ -312,9 +309,7 @@ function OpenDeck({
     if (opening.status === "missing" && retried) missing.current?.focus({ preventScroll: true })
   }, [opening.status, retried, onSignIn])
   if (opening.status === "ready")
-    return (
-      <AiraLayout client={opening.deck} focusOnOpen={retried} chosen={chosen} onChoose={onChoose} sideways={sideways} />
-    )
+    return <AiraLayout client={opening.deck} focusOnOpen={retried} chosen={chosen} onChoose={onChoose} />
   if (opening.status === "loading" || opening.status === "signed-out")
     return (
       <>
@@ -349,12 +344,10 @@ function OpenDeck({
 export default function MobileDeckView({
   id,
   onSignIn,
-  sideways = false,
   remote = sharedRemote,
 }: {
   readonly id: string
   readonly onSignIn: () => void
-  readonly sideways?: boolean
   readonly remote?: DoomRemote
 }) {
   const [chosen, setChosen] = useState(() => slideAddressRead(window.location.search))
@@ -368,7 +361,6 @@ export default function MobileDeckView({
         retried={attempt > 0}
         onSignIn={onSignIn}
         chosen={chosen}
-        sideways={sideways}
         onRetry={() => setAttempt((current) => current + 1)}
         onChoose={(slide) => {
           window.history.replaceState(window.history.state, "", slideAddressOf(window.location, slide))

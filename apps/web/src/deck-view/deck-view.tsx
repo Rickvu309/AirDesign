@@ -1,15 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { openDoomView, type DoomRemote, type DoomView } from "@airdesign/live"
-import {
-  lazy,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ComponentProps,
-  type KeyboardEvent,
-} from "react"
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -381,10 +372,4 @@ export function DeckView({
   if (opening.status === "loading")
     return <OpeningDeck insets={shell.displayMode === "fullscreen" ? shell.safeAreaInsets : undefined} />
   return <Missing shell={shell} />
-}
-
-const PhoneDeckView = lazy(() => import("./mobile-deck-view"))
-
-export function MobileDeckView(props: ComponentProps<typeof PhoneDeckView>) {
-  return <PhoneDeckView {...props} />
 }
