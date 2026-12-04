@@ -1,4 +1,4 @@
-import { askedOncesLimit, readDeckId, runUndoStays, type DeckId } from "@airdesign/catalog"
+import { readDeckId, runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { startRules, variablesOf } from "@airdesign/taste"
 import {
@@ -33,6 +33,7 @@ import { dropNotices } from "./doom-set-aside.js"
 import { forgetSteps, recordStep, relaySteps, type Step } from "./doom-steps.js"
 import { statusOf, type DeckStatus, type Reach } from "./doom-status.js"
 import { deviceStorage, keepDoom, type DoomStorage } from "./doom-storage.js"
+import { openAsk } from "./open-ask.js"
 import { runInLog } from "./run-log.js"
 import { watchedRunsOf } from "./watched-runs.js"
 import { catchingUpResolves, onStanding, pressedOn, remember, type Pressed } from "./turn-replay.js"
@@ -47,17 +48,6 @@ export async function createDoomDeck(remote: DoomRemote, deck: string, options: 
 
 export async function openDoomDeck(remote: DoomRemote, deck: string, options: DoomOptions = {}): Promise<Opened> {
   return start(remote, deck, "open", options)
-}
-
-function askedOnces(
-  queue: readonly Queued[],
-  after?: doom.Rev,
-): { readonly onces?: string[]; readonly after?: number } {
-  const names = new Set<string>()
-  for (const { edit, after: bases, afterRead } of queue)
-    for (const once of [edit.once, ...bases, ...(afterRead ?? [])]) if (once !== null) names.add(once)
-  if (names.size > askedOncesLimit) return {}
-  return { onces: [...names], ...(after === undefined ? {} : { after }) }
 }
 
 async function start(remote: DoomRemote, raw: string, how: "create" | "open", options: DoomOptions): Promise<Opened> {
@@ -80,7 +70,7 @@ async function start(remote: DoomRemote, raw: string, how: "create" | "open", op
     }
   const answer =
     how === "open"
-      ? await remote.open({ deck: id.deck, ...askedOnces(kept?.queue ?? []) })
+      ? await remote.open({ deck: id.deck, ...openAsk(kept?.queue ?? []) })
       : await remote.create({ deck: id.deck, ...(options.source === undefined ? {} : { source: options.source }) })
   if (!answer.ok && answer.refusal === "deck") await storage.drop().catch(() => undefined)
   if (!answer.ok) return answer.refusal === "edit" ? { ok: false, refusal: "payload" } : answer
@@ -172,9 +162,9 @@ function connected(
     tell()
   }
 
-  async function resync(): Promise<boolean> {
+  async function resync(extra: readonly string[] = []): Promise<boolean> {
     const asked = server
-    const answer = await remote.open({ deck, ...askedOnces(queue, first.rev) })
+    const answer = await remote.open({ deck, ...openAsk(queue, { fold: server, after: first.rev, extra }) })
     if (!answer.ok) return false
     if (server !== asked && answer.fold.rev < server.rev) return true
     watched.clear()
@@ -441,7 +431,7 @@ function connected(
     try {
       if (!(await catchUp()).ok) return { ok: false, reason: "offline" }
       started = watched.get(run)?.started
-      edits = watched.get(run)?.edits ?? (await runInLog(remote, deck, view(), run))
+      edits = watched.get(run)?.edits ?? (await runInLog(remote, deck, view, run, resync))
     } catch {
       return { ok: false, reason: "offline" }
     }

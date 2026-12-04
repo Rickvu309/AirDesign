@@ -19,6 +19,7 @@ export type DoomRemote = {
     readonly trashed?: true
     readonly onces?: readonly string[]
     readonly after?: number
+    readonly held?: readonly string[]
   }): Promise<DoomOpened>
   edit(body: { readonly deck: string; readonly edit: doom.Edit }): Promise<DoomLanded>
   since(
@@ -83,11 +84,19 @@ export function memoryDoomRemote(start: doom.Edit): DoomRemote {
     return { ok: true, deck: id, rev: fold.rev, fold, role: "owner" }
   }
 
-  function asked(fold: doom.Doom, { onces, after }: Parameters<DoomRemote["open"]>[0]): doom.Doom {
-    if (onces === undefined && after === undefined) return fold
+  function shipped(fold: doom.Doom, held: readonly string[] | undefined): doom.Doom {
+    if (held === undefined) return fold
+    const named = new Set(held)
+    const nodes = [...fold.nodes].filter(([node, value]) => doom.isLive(value) || named.has(node))
+    const revs = [...fold.revs].filter(([node]) => doom.isLive(fold.nodes.get(node)) || named.has(node))
+    return { ...fold, nodes: new Map(nodes), revs: new Map(revs) }
+  }
+
+  function asked(fold: doom.Doom, { onces, after, held }: Parameters<DoomRemote["open"]>[0]): doom.Doom {
+    if (onces === undefined && after === undefined) return shipped(fold, held)
     const named = new Set(onces)
     const kept = [...fold.onces].filter(([once, rev]) => named.has(once) || (after !== undefined && rev > after))
-    return { ...fold, onces: new Map(kept) }
+    return { ...shipped(fold, held), onces: new Map(kept) }
   }
 
   function wake(stored: Stored) {
