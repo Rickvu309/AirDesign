@@ -1,7 +1,7 @@
 import { doomFromTree } from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { memoryDoomRemote, type DeckStatus } from "@airdesign/live"
-import { act } from "react"
+import { act, lazy, Suspense } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
 import { airaCopy } from "@/copy/aira-copy"
@@ -9,7 +9,6 @@ import { deckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { DeckSaveLine, saveShown } from "./deck-save-line"
-import MobileDeckView from "./mobile-deck-view"
 
 const id = "quarterly"
 const grown = doomFromTree({
@@ -33,6 +32,8 @@ const grown = doomFromTree({
     { children: [] },
   ],
 })
+
+const MobileDeckView = lazy(() => import("./deck-view").then((module) => ({ default: module.MobileDeckView })))
 
 let host: HTMLDivElement
 let root: Root
@@ -95,15 +96,23 @@ async function open(sideways?: boolean) {
   expect((await remote.create({ deck: id })).ok).toBe(true)
   await act(async () =>
     root.render(
-      <MobileDeckView
-        id={id}
-        remote={remote}
-        onSignIn={() => undefined}
-        {...(sideways === undefined ? {} : { sideways })}
-      />,
+      <Suspense>
+        <MobileDeckView
+          id={id}
+          remote={remote}
+          onSignIn={() => undefined}
+          {...(sideways === undefined ? {} : { sideways })}
+        />
+      </Suspense>,
     ),
   )
-  await act(async () => new Promise((resolve) => setTimeout(resolve, 20)))
+  await vi.waitFor(
+    async () => {
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 20)))
+      expect(host.querySelector("[data-phone-slide] [data-view-slide]")).not.toBeNull()
+    },
+    { timeout: 10_000 },
+  )
 }
 
 it("opens the deck with its name, save status, slide and the Ask Aira field sent the slide", async () => {
