@@ -64,6 +64,7 @@ export const swimlaneFlow = defineBlock({
     const first = given[0]!.lane.trim()
     const last = given.at(-1)!.lane.trim()
     const columns = given.length + 2
+    const sizing = { w: "fill", h: "fill" } as const
     const content = (owner: string, at: number): LayoutFrame => ({
       type: "frame",
       name: `Steps: ${laneKeys[at]!}`,
@@ -88,7 +89,7 @@ export const swimlaneFlow = defineBlock({
               kit.part(
                 "node",
                 { name: "Start", text: "Start", textPart: "label", kind: "start", size: "detail", align: "center" },
-                { sizing: { w: "fill", h: "hug" }, cell: { row: 0, col: 0 } },
+                { sizing, cell: { row: 0, col: 0 } },
               ),
             ]
           : []),
@@ -98,7 +99,7 @@ export const swimlaneFlow = defineBlock({
                 kit.part(
                   "node",
                   { name: keys[order]!, text: step, textPart: "label", size: "detail" },
-                  { sizing: { w: "fill", h: "hug" }, cell: { row: 0, col: order + 1 } },
+                  { sizing, cell: { row: 0, col: order + 1 } },
                 ),
               ]
             : [],
@@ -108,7 +109,7 @@ export const swimlaneFlow = defineBlock({
               kit.part(
                 "node",
                 { name: "End", text: "End", textPart: "label", kind: "end", size: "detail", align: "center" },
-                { sizing: { w: "fill", h: "hug" }, cell: { row: 0, col: columns - 1 } },
+                { sizing, cell: { row: 0, col: columns - 1 } },
               ),
             ]
           : []),

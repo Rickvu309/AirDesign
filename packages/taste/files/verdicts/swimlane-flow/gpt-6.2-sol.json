@@ -1,239 +1,247 @@
 {
   "block": "swimlane-flow",
-  "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+  "definition": "sha256:0514d4ac01fabebfcd5af1b1fb711306118106843a8c8e0ceed9ad8ff644c895",
   "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
-    "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
-    "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
-    "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
-    "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
-    "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
+    "clinical": "sha256:8da1256aa841c448a06e90c32dd1412a940679916e394f2f6efd85b59c297493",
+    "consulting": "sha256:7fd7655fb5bb113c5298be0d10e8439e8cffa6dcc5698bce159ef2592526ecdb",
+    "editorial": "sha256:c64afcd02d053b5c0fadcfc48777aef4c161b2c0f006eb182e94f2cc2206246c",
+    "midnight": "sha256:21fa365f8df3baaca96a1bf5002b0bfdae816eb3b399069f2d2a707924aeba9a",
+    "neutral": "sha256:581db4e39c1753977ebc97531c0b45cf294a258a716456d2a3dcf5c60e363ca6",
+    "technical": "sha256:126f54031411ba5d26ab3fe954d596574e610858bd9949abe4fae75696811773"
   },
   "answers": {
     "clinical": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Customer, Store team and Finance are each named once at the left."
+        "evidence": "Customer, Store team and Finance each appear once at the left of their own row, with card refunding in the Finance row."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "All three rows span the same width from the owner band to the far right."
+        "evidence": "The rules beneath Customer and Store team reach the same right edge as the bottom Finance rule, starting flush at the owner band."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Every card stays between its row dividers, including Refunds the card."
+        "evidence": "The return and refund-viewing boxes are above the first rule, check and log sit between the rules, and the Finance refund box sits wholly below the second."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "The role names appear in a single tinted left band."
+        "evidence": "The three owner names are stacked on a pale strip at the far left. The Start oval sits just to the right of the strip with a white gap."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "All arrows progress rightward, and bent hand-off arrows cross the relevant lane lines."
+        "evidence": "The return drops into Store team, logging drops into Finance, and the refund line rises into Customer. Each of those elbows ends in a right-facing tip."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "One Start and one End oval bound the single connected path."
+        "evidence": "The only Start is the thin oval in Customer, and the one route through the refund passes through Sees the refund into the thick End oval."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "There are no decision steps. Checks the item is a rectangle with one outgoing connector to Logs the return."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "There are no marked action steps. Returns the item and Refunds the card have matching plain fills, with outlined ovals reserved for Start and End."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text contrasts with pale grey step and endpoint fills."
-      },
-      "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "The pale action boxes share the same unmarked treatment. The two outlined ovals identify themselves as Start and End."
+        "evidence": "The dark Store team label stands out on the pale name band, and the same dark lettering reads clearly on the light check, log and refund boxes."
       }
     },
     "consulting": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "The three rows separately name Customer, Store team and Finance."
+        "evidence": "One owner is named at the head of each lane: Customer for returning and seeing the refund, Store team for checking and logging, Finance for refunding."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The row rules start together at the band and end together beyond End."
+        "evidence": "The middle and bottom lanes extend across empty space under End, with their separator lines reaching the same far-right position as the Customer boundary."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Start, End and all five action cards stay wholly within a row."
+        "evidence": "The two Store team boxes leave a white gap to both lane edges. The Finance step stays in the lowest row, and the Customer boxes and ovals fit above the top separator."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "All owner labels align inside the grey strip at the left."
+        "evidence": "Customer and Finance align with Store team in the same gray left column, apart from even the nearest flow node, Start."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "The right-pointing path crosses into Store team, then Finance, then Customer."
+        "evidence": "Every successive action is to the right. The elbows cross into Store team for checking, Finance for refunding, and Customer for seeing the refund."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "The visible Start oval leads through all actions to the visible End oval."
+        "evidence": "A single Start oval leads to Returns the item. Following the arrows through checking, logging and refunding brings the path back to Customer and into End."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "There are no decision steps. Logging the return leads straight to the Finance refund over a single descending connector."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "There are no marked steps. The store check and log use identical gray rectangles, and the customer and finance actions repeat that treatment."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Navy task and endpoint names appear on light grey."
-      },
-      "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "The gray arrow from Logs the return drops directly into Refunds the card. Every intermediate action likewise has just one exit."
-      },
-      "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "The refund box has the same gray fill as the return and logging steps. The thicker outline is on the terminal oval labeled End."
+        "evidence": "The owner labels and step names use a strong dark navy against light gray, including the two-line Refunds the card and the text in the terminal ovals."
       }
     },
     "editorial": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Customer, Store team and Finance each appear once beside a row."
+        "evidence": "The beige cells at the row origins name Customer, Store team and Finance once each, next to the rows containing their own actions."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The horizontal separators all span from the left band to the same far-right position."
+        "evidence": "All the lane rules start on the beige band's left edge and end just past the End oval's right edge, even below the mostly empty Finance row."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Both Store team cards and all other steps sit fully inside their rows."
+        "evidence": "The wrapped return and refund-viewing cards stay in Customer. The wrapped check and log stay in Store team, and the card refund clears the Finance lane boundaries."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "The three names share the tan strip left of the Start oval."
+        "evidence": "A single beige band stacks the owner names at the head of the rows, with Start and the beige action boxes placed to its right."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "All arrowheads point right and the vertical hand-off segments cross the receiving lanes."
+        "evidence": "The brown line from Returns the item steps down and right to Checks the item, then handoffs continue right into Finance and up into Sees the refund."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "The single arrow route runs from a labelled Start oval to a labelled End oval."
+        "evidence": "The Customer lane contains the lone Start on the left. After the lower refund step, the line rises back to Sees the refund and enters the outlined End."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "There are no decision steps. The two-line ‘Logs the return’ box has a single arrow leaving for Refunds the card."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "There are no marked steps. The beige blocks for viewing and issuing the refund match, without a badge or a special border on either."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black action and endpoint text stands out on pale tan."
-      },
-      "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "A single brown arrow links Checks the item to Logs the return. The beige diagram never forks between Start and End."
-      },
-      "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "The beige process rectangles lack special marks, including the two-line Logs the return and Sees the refund boxes. The brown ovals say Start and End."
+        "evidence": "The near-black headings, including the stacked Logs the return and Sees the refund, stay clearly visible against their light beige boxes and the pale owner cells."
       }
     },
     "midnight": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "The three dark rows each display one owner at the left."
+        "evidence": "The upper owner cell says Customer, the middle says Store team and the lower says Finance, with one name per lane head."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The separators share a left edge and extend uniformly past End."
+        "evidence": "The dim horizontal boundaries run across the dark sheet from the name band's left edge to the same point beyond the upper End oval."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "All cards and ovals stay within their lane. Only connectors cross the separators."
+        "evidence": "The navy refund rectangle fits between the bottom two rules, the store rectangles fit between the next pair, and Customer's four nodes stay above the first rule."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "The owner names align in one dark-blue band on the left."
+        "evidence": "A continuous lighter navy column groups Customer, Store team and Finance on the left. The terminal and task panels start beyond it."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "The pale arrows move rightward through three cross-lane hand-offs."
+        "evidence": "The pale arrows advance toward the right from Start to End. Two elbows descend into lower lanes, and the long upward elbow enters Customer at Sees the refund."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "Start and End are clearly labelled ovals joined by one unbroken route."
+        "evidence": "Start is visible just after the Customer name, and the single chain ends at the second oval after the refund becomes visible to the customer."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "There are no decision steps. The two dark Store team cards form a linear check-to-log sequence with one arrow between them."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "There are no marked steps. Each action uses a plain navy rectangle, including the bottom refund step. The outlined shapes are the terminal ovals."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White action and endpoint labels sit on dark navy."
-      },
-      "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "One light line leaves the Finance refund box and turns up into Sees the refund. No dark action box has alternative exits."
-      },
-      "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "Returns the item and Refunds the card have the same navy fill and lack badges. Pale outlines identify only the explicitly named endpoints."
+        "evidence": "Bright white text stands apart from the navy fills in the owner column, in the lower Refunds the card panel and in both terminal ovals."
       }
     },
     "neutral": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "Customer, Store team and Finance label the three separate lanes once each."
+        "evidence": "The left column labels the lane that receives the item Customer, the checking and logging lane Store team, and the refund lane Finance, each once."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "The lane dividers use the same width alongside all three owners."
+        "evidence": "The gray rules continue through the blank area to the right of the Finance step and finish at the same edge, while all three rows begin at the left label column."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Every step is contained by the dividers of just one row."
+        "evidence": "Only the arrow elbows cross the separators. The five rectangular actions and the two Customer ovals have space between their edges and the lane rules."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "The three lane names make one separate pale left column."
+        "evidence": "The pale gray cells bearing the three lane names form a separate left strip, ending before even the Start oval."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "The arrows progress right, crossing the lane boundaries at hand-offs."
+        "evidence": "The path from return to check to log to refund moves rightward. The cross-lane arrow out of Finance rises and then points right into Sees the refund."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "The only path begins at Start and reaches End after Sees the refund."
+        "evidence": "The route begins at the left Customer oval and goes down through store and finance, then back to the rightmost Customer oval labelled End."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "There are no decision steps. The wrapped ‘Checks the item’ action points solely to ‘Logs the return’ in its own lane."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "There are no marked action steps. The Returns the item and Sees the refund cards use the same plain rectangles as the store and finance cards."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Charcoal step and endpoint labels contrast with light grey."
-      },
-      "swim-decision-exits": {
-        "answer": "yes",
-        "evidence": "The Customer, Store team and Finance lanes follow one gray route, with a single connector leading from Checks the item to Logs the return."
-      },
-      "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "All five process actions use plain light-gray rectangles. The heavy outline appears around the oval explicitly labeled End."
+        "evidence": "The black owner labels contrast with the light-gray band, and the same dark text remains distinct in the pale check, log and refund rectangles."
       }
     },
     "technical": {
       "swim-lane-per-owner": {
         "answer": "yes",
-        "evidence": "A single name identifies each of the Customer, Store team and Finance lanes."
+        "evidence": "Customer labels the row with both endpoints, Store team labels the two-action middle row, and Finance labels the refund row, once each at the left."
       },
       "swim-lane-full-length": {
         "answer": "yes",
-        "evidence": "All three horizontal lanes span the same region from left band through the End column."
+        "evidence": "The three gray rules all start flush with the blue-gray header band's outer edge and extend past the rightmost oval to a common endpoint."
       },
       "swim-step-in-one-lane": {
         "answer": "yes",
-        "evidence": "Each pale step card is fully between its own row boundaries."
+        "evidence": "There is pale space above and below the Customer nodes, around each of the two Store team boxes, and on both sides of the Finance box vertically."
       },
       "swim-names-in-a-band": {
         "answer": "yes",
-        "evidence": "The owner names occupy a separate tinted band on the far left."
+        "evidence": "The lane titles line up inside one blue-gray strip that occupies the left edge. It stops before the Start oval and the staggered action sequence."
       },
       "swim-one-direction": {
         "answer": "yes",
-        "evidence": "Each crossing points into the receiving lane and all arrowheads face right."
+        "evidence": "The arrow from the customer return crosses down into checking, the log crosses into refunding, and the final handoff crosses back up, with each next box farther right."
       },
       "swim-start-and-end": {
         "answer": "yes",
-        "evidence": "A labelled Start and a labelled End are linked by the complete action sequence."
+        "evidence": "The thin Start oval on the upper left has one outbound arrow. The return and refund sequence leads back into Customer and terminates at the heavier End oval."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "There are no decision steps. The Finance rectangle sends one elbow to the two-line customer action Sees the refund."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "There are no marked actions. The two-line Store team boxes and the Finance card have the same flat light fill and carry only their action names."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Navy task and endpoint lettering stands out on pale blue-grey."
-      },
-      "swim-marks-explained": {
-        "answer": "yes",
-        "evidence": "Sees the refund and Checks the item use the same pale blue rectangle, with no separate marker on either action. The endpoints are labeled inside their ovals."
+        "evidence": "The deep navy lettering has a light blue-gray background in both the role cells and the step boxes, including the wrapped wording in the refund step."
       }
     }
   },
@@ -741,50 +749,241 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:5a95706e99dba02664ae83b8f7830b05bb16a2d290369d2c5824e3fd15fd62ad",
+      "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
+      "images": {
+        "clinical": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
+        "consulting": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
+        "editorial": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
+        "midnight": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
+        "neutral": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
+        "technical": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "swim-lane-per-owner": {
+            "answer": "yes",
+            "evidence": "Customer, Store team and Finance are each named once at the left."
+          },
+          "swim-lane-full-length": {
+            "answer": "yes",
+            "evidence": "All three rows span the same width from the owner band to the far right."
+          },
+          "swim-step-in-one-lane": {
+            "answer": "yes",
+            "evidence": "Every card stays between its row dividers, including Refunds the card."
+          },
+          "swim-names-in-a-band": {
+            "answer": "yes",
+            "evidence": "The role names appear in a single tinted left band."
+          },
+          "swim-one-direction": {
+            "answer": "yes",
+            "evidence": "All arrows progress rightward, and bent hand-off arrows cross the relevant lane lines."
+          },
+          "swim-start-and-end": {
+            "answer": "yes",
+            "evidence": "One Start and one End oval bound the single connected path."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text contrasts with pale grey step and endpoint fills."
+          },
+          "swim-marks-explained": {
+            "answer": "yes",
+            "evidence": "The pale action boxes share the same unmarked treatment. The two outlined ovals identify themselves as Start and End."
+          }
+        },
+        "consulting": {
+          "swim-lane-per-owner": {
+            "answer": "yes",
+            "evidence": "The three rows separately name Customer, Store team and Finance."
+          },
+          "swim-lane-full-length": {
+            "answer": "yes",
+            "evidence": "The row rules start together at the band and end together beyond End."
+          },
+          "swim-step-in-one-lane": {
+            "answer": "yes",
+            "evidence": "Start, End and all five action cards stay wholly within a row."
+          },
+          "swim-names-in-a-band": {
+            "answer": "yes",
+            "evidence": "All owner labels align inside the grey strip at the left."
+          },
+          "swim-one-direction": {
+            "answer": "yes",
+            "evidence": "The right-pointing path crosses into Store team, then Finance, then Customer."
+          },
+          "swim-start-and-end": {
+            "answer": "yes",
+            "evidence": "The visible Start oval leads through all actions to the visible End oval."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Navy task and endpoint names appear on light grey."
+          },
+          "swim-decision-exits": {
+            "answer": "yes",
+            "evidence": "The gray arrow from Logs the return drops directly into Refunds the card. Every intermediate action likewise has just one exit."
+          },
+          "swim-marks-explained": {
+            "answer": "yes",
+            "evidence": "The refund box has the same gray fill as the return and logging steps. The thicker outline is on the terminal oval labeled End."
+          }
+        },
+        "editorial": {
+          "swim-lane-per-owner": {
+            "answer": "yes",
+            "evidence": "Customer, Store team and Finance each appear once beside a row."
+          },
+          "swim-lane-full-length": {
+            "answer": "yes",
+            "evidence": "The horizontal separators all span from the left band to the same far-right position."
+          },
+          "swim-step-in-one-lane": {
+            "answer": "yes",
+            "evidence": "Both Store team cards and all other steps sit fully inside their rows."
+          },
+          "swim-names-in-a-band": {
+            "answer": "yes",
+            "evidence": "The three names share the tan strip left of the Start oval."
+          },
+          "swim-one-direction": {
+            "answer": "yes",
+            "evidence": "All arrowheads point right and the vertical hand-off segments cross the receiving lanes."
+          },
+          "swim-start-and-end": {
+            "answer": "yes",
+            "evidence": "The single arrow route runs from a labelled Start oval to a labelled End oval."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black action and endpoint text stands out on pale tan."
+          },
+          "swim-decision-exits": {
+            "answer": "yes",
+            "evidence": "A single brown arrow links Checks the item to Logs the return. The beige diagram never forks between Start and End."
+          },
+          "swim-marks-explained": {
+            "answer": "yes",
+            "evidence": "The beige process rectangles lack special marks, including the two-line Logs the return and Sees the refund boxes. The brown ovals say Start and End."
+          }
+        },
+        "midnight": {
+          "swim-lane-per-owner": {
+            "answer": "yes",
+            "evidence": "The three dark rows each display one owner at the left."
+          },
+          "swim-lane-full-length": {
+            "answer": "yes",
+            "evidence": "The separators share a left edge and extend uniformly past End."
+          },
+          "swim-step-in-one-lane": {
+            "answer": "yes",
+            "evidence": "All cards and ovals stay within their lane. Only connectors cross the separators."
+          },
+          "swim-names-in-a-band": {
+            "answer": "yes",
+            "evidence": "The owner names align in one dark-blue band on the left."
+          },
+          "swim-one-direction": {
+            "answer": "yes",
+            "evidence": "The pale arrows move rightward through three cross-lane hand-offs."
+          },
+          "swim-start-and-end": {
+            "answer": "yes",
+            "evidence": "Start and End are clearly labelled ovals joined by one unbroken route."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White action and endpoint labels sit on dark navy."
+          },
+          "swim-decision-exits": {
+            "answer": "yes",
+            "evidence": "One light line leaves the Finance refund box and turns up into Sees the refund. No dark action box has alternative exits."
+          },
+          "swim-marks-explained": {
+            "answer": "yes",
+            "evidence": "Returns the item and Refunds the card have the same navy fill and lack badges. Pale outlines identify only the explicitly named endpoints."
+          }
+        },
+        "neutral": {
+          "swim-lane-per-owner": {
+            "answer": "yes",
+            "evidence": "Customer, Store team and Finance label the three separate lanes once each."
+          },
+          "swim-lane-full-length": {
+            "answer": "yes",
+            "evidence": "The lane dividers use the same width alongside all three owners."
+          },
+          "swim-step-in-one-lane": {
+            "answer": "yes",
+            "evidence": "Every step is contained by the dividers of just one row."
+          },
+          "swim-names-in-a-band": {
+            "answer": "yes",
+            "evidence": "The three lane names make one separate pale left column."
+          },
+          "swim-one-direction": {
+            "answer": "yes",
+            "evidence": "The arrows progress right, crossing the lane boundaries at hand-offs."
+          },
+          "swim-start-and-end": {
+            "answer": "yes",
+            "evidence": "The only path begins at Start and reaches End after Sees the refund."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Charcoal step and endpoint labels contrast with light grey."
+          },
+          "swim-decision-exits": {
+            "answer": "yes",
+            "evidence": "The Customer, Store team and Finance lanes follow one gray route, with a single connector leading from Checks the item to Logs the return."
+          },
+          "swim-marks-explained": {
+            "answer": "yes",
+            "evidence": "All five process actions use plain light-gray rectangles. The heavy outline appears around the oval explicitly labeled End."
+          }
+        },
+        "technical": {
+          "swim-lane-per-owner": {
+            "answer": "yes",
+            "evidence": "A single name identifies each of the Customer, Store team and Finance lanes."
+          },
+          "swim-lane-full-length": {
+            "answer": "yes",
+            "evidence": "All three horizontal lanes span the same region from left band through the End column."
+          },
+          "swim-step-in-one-lane": {
+            "answer": "yes",
+            "evidence": "Each pale step card is fully between its own row boundaries."
+          },
+          "swim-names-in-a-band": {
+            "answer": "yes",
+            "evidence": "The owner names occupy a separate tinted band on the far left."
+          },
+          "swim-one-direction": {
+            "answer": "yes",
+            "evidence": "Each crossing points into the receiving lane and all arrowheads face right."
+          },
+          "swim-start-and-end": {
+            "answer": "yes",
+            "evidence": "A labelled Start and a labelled End are linked by the complete action sequence."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Navy task and endpoint lettering stands out on pale blue-grey."
+          },
+          "swim-marks-explained": {
+            "answer": "yes",
+            "evidence": "Sees the refund and Checks the item use the same pale blue rectangle, with no separate marker on either action. The endpoints are labeled inside their ovals."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
-      "freshHash": "sha256:df36ff7675fab2f1597c4dadbfb9ed4cf4304c7b574d6feb62ffbb45e9f596e6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
-      "freshHash": "sha256:b1fd315b6b266e3ae5ded247e88a014e758baf0b14246a3549ee9c46d5e182ca",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
-      "freshHash": "sha256:6a5ac9bb6681453d4e04559d9c47910f00c1f5f1f4ede65a159b4573a31cbd5a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
-      "freshHash": "sha256:9aa770821b1f8dc363611743b745ae9114fd0f397989703557c28eb278046a2e",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
-      "freshHash": "sha256:9bcff86988cbace56bcaca3421ab7b21d79f532cbf0ad4b1c7b7c81c7bb0ca82",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
-      "freshHash": "sha256:9bbad9d8c47b6390d7b96328affd7d99b871a47bbbe79a8312132d4b35d9e500",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

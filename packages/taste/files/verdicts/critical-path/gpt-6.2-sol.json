@@ -1,49 +1,486 @@
 {
   "block": "critical-path",
-  "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+  "definition": "sha256:198597fe045c2aae5f324b3330cbac85b2382b051c25ffb07c01c4017118654c",
   "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
-    "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
-    "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
-    "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
-    "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+    "clinical": "sha256:b8e46e47569c8ae4914671f9d3af23a956b4658de7095473c611648c923d6f90",
+    "consulting": "sha256:148403d5f0181fbeb7b8f1d36a555ffeed320fe7b73767c2e36a7574b988c700",
+    "editorial": "sha256:dca04c74e277f5e3f31db269ead648a1fe7b1d3500d3a501766c0461b8d27669",
+    "midnight": "sha256:e48559979843a24c8d7a4e6b926305ee0731033e5b104ba289d46dd16519b9ce",
+    "neutral": "sha256:51bfdddd23d090fc8a4a61c60295097d2b982ee625cf74c0c4a17a80d448f909",
+    "technical": "sha256:654c3414da5cd0785d17aa9177dece05582034e329bce35fd0e72c12fd81a596"
   },
   "answers": {
     "clinical": {
-      "critical-path-schedule-basis": {
+      "critical-path-continuous": {
         "answer": "yes",
-        "evidence": "Below the light-blue path, the right-hand note reads 'From start · Working days (Mon–Fri)'. The highlighted 4-, 8-, 7- and 5-day tasks sum to the 24-day finish."
+        "evidence": "A blue arrow climbs from Survey site into Order switchgear, goes across to Fit switchgear, and descends into Commission plant, whose arrow reaches Plant ready for service."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "The cards distinguish tasks by IDs and names, such as A1 Survey site at 4 days and B1 Order switchgear at 8 days. The bottom note sets working days (Mon–Fri)."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "Survey, order, fit and commissioning take 4 + 8 + 7 + 5 = 24 days. The training and drill branch substitutes 7 + 4 for 8 + 7, yielding 20 days through the same endpoints."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars are shown. The lower right says ‘From start · Working days (Mon–Fri)’ and the blue dependencies carry no delay labels."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "The blue outlined order and fit cards sit above the two plain gray alternatives. The lower-left Critical path swatch repeats their blue fill and outline."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "There are six task cards. The switchgear and training routes both enter F1 and continue to the single Plant ready for service card."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark slate headline about the 24-day finish sits on a clear near-white background above the diagram."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The black-slate 8 days and 7 days labels are clear inside the light blue switchgear cards, and the finish name is dark against pale gray."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The lone swatch defines the meaning of the blue outlined chain. The gray training and drill tasks are already named directly and have no redundant key entry."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The key has one Critical path swatch for connected task cards arranged on two routes."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "At bottom left the small outlined rectangle and the words Critical path sit directly on the canvas with open space around both."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The swatch shows a visible frame, repeated on Survey site, the switchgear pair and Commission plant. The lower training and drill cards are borderless."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The text ‘Critical path’ is dark slate on near-white and sits to the right of the blue sample."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The ID B1, the name Order switchgear and its 8-day duration all sit inside the same card. The 24-day total is inside the smaller Finish card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's ‘switchgear’ reappears in ‘Order switchgear’ and ‘Fit switchgear’, and its 24-day finish matches the Finish card's 24 days."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. A1 and ‘Survey site’ are printed inside a task card joined to other cards by arrows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The lower-right working-days note is dark on white, and the C1 and E1 identifiers are dark on their pale fills."
+      }
+    },
+    "consulting": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "The bright connector leaving A1 follows the upper fork through B1 and D1. It joins F1 at the upper entry and continues into the right-hand Finish box."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "D1 Fit switchgear and C1 Train operators each say 7 days but have distinct IDs and labels. The footer sets the common Monday-to-Friday basis."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The upper fork adds 8 days of ordering and 7 of fitting before the 5-day commission, after 4 days of surveying. The lower fork takes only 7 plus 4 days between those shared tasks."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars are indicated. The two arrows into commissioning are unlabelled dependencies, with a single working-days note below the network."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "The emphasized departure from Survey site goes to the two periwinkle upper cards and on to commissioning. The blue-framed Critical path sample labels that treatment."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "The two forks within A1 through F1 reunite at Commission plant, making six task cards feeding one smaller card headed Finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark serif sentence ‘Switchgear sets the 24-day finish’ is printed against a clean white field."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy task text reads on the light periwinkle fill, including Commission plant. The unaccented finish card retains dark lettering on gray."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The single lower-left entry names the shared styling for a path that spans four individually named tasks and passes a competing route. No key repeats task names."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. A lone swatch describes the outlined route through the branching dependency cards."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Only the periwinkle sample itself has a border. Its Critical path label sits immediately beside it on the white background."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The framed key sample matches the framed upper switchgear tasks. The training boxes under them have no frame, and the upper arrows are heavier."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The single key phrase is deep navy on the white slide, outside the colored swatch."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Train operators and its 7 days sit together inside C1 just below the order card. The schedule caption sits separately at the bottom right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heading talks about a 24-day finish, and the rightmost card says Finish and ‘24 days’ under the plain milestone name ‘Plant ready for service’."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. Names like ‘Train operators’ and ‘Run safety drills’ sit within connected activity boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The regular-weight D1 and its 7 days read in dark navy over pale periwinkle, and the schedule-basis wording is dark against white."
       }
     },
     "editorial": {
-      "critical-path-schedule-basis": {
+      "critical-path-continuous": {
         "answer": "yes",
-        "evidence": "The rust-highlighted switchgear route leads to '24 days', and the bottom-right note on the cream canvas defines those as Monday-to-Friday working days counted from start."
+        "evidence": "Rust arrows rise from the survey to the order card, cross to fitting and angle down to commissioning. The last rust arrow lands on Plant ready for service."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "All tasks have a code, a name and a duration in days, including F1 Commission plant at 5 days. The note beneath Finish specifies working days from start."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The peach switchgear boxes contribute 15 working days between the 4-day survey and 5-day commission. The cream training and safety boxes contribute 11 days at that fork, so only the peach route totals the stated 24."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No differing work calendars or lags are shown. Order switchgear leads directly into Fit switchgear and the bottom right gives one Mon–Fri convention."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "A framed peach chain crosses the upper switchgear fork over cream training and safety cards. The Critical path sample repeats the peach card and rust border."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six named activity boxes split after Survey site and come back together at Commission plant. Both routes therefore lead to the only stated finish, Plant ready for service."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large dark serif headline is clearly distinct from the cream canvas behind the whole line."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black writing inside the peach boxes stays clear for both the bold task names and finer duration lines, and the cream alternative cards remain equally readable."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The only entry explains why the switchgear, survey and commission cards share a frame. Each individual card already supplies its own plain-language name."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The rust-bordered swatch keys a chain of cards, with the training fork drawn as separate boxes underneath."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The words Critical path and the peach sample rest on the cream lower-left canvas with no outer panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The sample has a closed rectangular outline, repeated on the survey, switchgear and commissioning boxes. The lower cream branch has flat, unframed boxes."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key's dark lettering sits on light cream with a clear gap from the rust-outlined sample."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The E1 label and 4 days belong to the cream Run safety drills rectangle, while the adjacent F1 label and 5 days sit within the framed Commission plant card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The headline's common term ‘switchgear’ is used again verbatim in both upper task names, which spell out ordering and fitting."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The captions sit inside peach and cream nodes arranged as an arrow-linked dependency network."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slim A1 code and its 4-day annotation use dark ink on peach, and the working-days wording is dark on cream."
       }
     },
     "midnight": {
-      "critical-path-schedule-basis": {
+      "critical-path-continuous": {
         "answer": "yes",
-        "evidence": "The white footer on navy specifies 'From start · Working days (Mon–Fri)'. The blue switchgear path feeds directly into the 5-day Commission plant box."
+        "evidence": "The brighter arrows run uninterrupted from the left Survey site panel through both top switchgear panels to the taller commissioning panel and on to the named finish."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "The light text separates B1 Order switchgear at 8 days from D1 Fit switchgear at 7 days, and the footer identifies those days as Mon–Fri working days."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The highlighted panels read 4, 8, 7 and 5 days from left to right, totaling the displayed 24. Replacing the upper two with Train operators and Run safety drills would shorten the middle to 11 days."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars appear. The highlighted and gray arrows meet Commission plant directly and share the single working-days note below."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "The luminous outline ties Survey site and Commission plant to the two switchgear panels that sit above the dark training route. The key calls that outline and fill Critical path."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "A1, B1, C1, D1, E1 and F1 are the only task panels. Both the pale gray and highlighted routes feed F1, which points to the one Finish panel."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The single-line headline is bright white against the deep navy field, with no objects behind the characters."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White wording is visible in the medium-blue critical cards as well as the dark Train operators and Finish cards."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key names the common bright frame across several tasks, while the visible names inside the dark panels already identify the individual actions."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. One sample names the framed route through the dark dependency diagram and there are no stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The small framed sample and its white text sit free on the navy background below Survey site."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The bright rectangular stroke in the key is repeated around each critical task. The lower task panels lack that edge and their branch uses thinner arrows."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The Critical path lettering is near white on the same deep navy that sits behind the heading."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The lower branch's C1, Train operators and 7 days share one dark panel, and the readiness label is centered in the isolated panel at the final arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The slide calls the outcome a ‘finish’ in the heading and repeats ‘Finish’ on the right card, with ‘24 days’ shown in both places."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. ‘Commission plant’ and ‘5 days’ are inside a navy task box between the incoming elbows and the finish arrow."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The regular white IDs and durations read clearly inside the darker task panels, and the white timing note stands out on the dark canvas."
       }
     },
     "neutral": {
-      "critical-path-schedule-basis": {
+      "critical-path-continuous": {
         "answer": "yes",
-        "evidence": "The footer on the white slide sets one Monday-to-Friday calendar. The grey training and safety branch and blue switchgear branch show only task durations before they join."
+        "evidence": "The colored connector rises from the leftmost 4-day card, passes through Order switchgear and Fit switchgear, then drops into Commission plant before reaching the Finish label."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Each rectangle gives an ID, action and number of days, from A1 Survey site to F1 Commission plant. The lower-right note states the same working-days basis for the network."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The upper 8-day and 7-day cards take four days longer than the lower 7-day and 4-day cards. With the shared 4-day start and 5-day commission, that places the highlighted route at 24 days."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars are drawn. The task arrows carry no timing annotations, and the single footer says ‘From start · Working days (Mon–Fri)’."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "The periwinkle order and fit rectangles are one row above the pale gray training and drill rectangles. The Critical path key displays the same blue-bordered box as the upper route."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "The six task rectangles include a two-card fork on each route. Their arrows meet at F1 before the single 24-day finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black heading at upper left stands clearly against the white space above the cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black names and smaller day counts are clear on the periwinkle critical cards, the softer gray branches and the light finish panel."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "A single sample explains which visual treatment marks the whole route. The finish and all activity cards carry their own labels, so the key adds no duplicates."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The cards branch from one survey node and rejoin at commissioning, with only one outline sample beneath the network."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The blue-framed swatch has no surrounding panel enclosing it together with the adjacent Critical path label."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key depicts a box with a visible border, which distinguishes the Survey site and switchgear route from the unbordered training and safety cards independently of fill."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Critical path label stands out on the white canvas independently of the periwinkle square beside it."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 7 days under Fit switchgear is enclosed in D1's blue box, and the 4 days under Run safety drills is confined to E1's gray box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "‘Order switchgear’ and ‘Fit switchgear’ use the same plain equipment name as the headline, and the finish repeats the same 24-day figure."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The label and duration for each task are grouped inside its own rectangle at a point in the arrow network."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Finish and 24 days lines are readable on the pale-gray milestone card, and the similarly dark Mon–Fri note is clear on white."
       }
     },
     "technical": {
-      "critical-path-schedule-basis": {
+      "critical-path-continuous": {
         "answer": "yes",
-        "evidence": "The slate-blue diagram places 'From start · Working days (Mon–Fri)' directly below the Finish side, where the pale finish card gives 24 days."
+        "evidence": "The navy-edged survey box points up to the order-and-fit pair. The upper line then points into F1 and its outgoing blue arrow goes directly into Plant ready for service."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "B1 and D1 each carry their unique task name and 8-day or 7-day duration. C1 and E1 do the same below them, under one working-days convention stated at lower right."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "Following the emphasized arrows gives Survey site 4, Order switchgear 8, Fit switchgear 7 and Commission plant 5, matching the 24 days at Finish. The alternative with C1 and E1 adds up to 20."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars are shown. The unlabelled arrows into F1 are direct, and the lower-right note gives one Mon–Fri working calendar from start."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "The dark frames make the upper order and fit boxes stand apart from the lower pair. The rectangular sample labelled Critical path matches those frames and the survey and commission cards."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "The network contains six coded activity cards. The two incoming connectors at Commission plant merge before the arrow to the single milestone card."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy 24-day headline sits on the pale blue-white canvas with a distinct difference in lightness."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Deep navy type reads clearly across the blue-gray highlighted nodes, the lighter safety and training nodes, and the tighter two-line finish name."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key uses one swatch to explain a route that has several separate card names. It does not repeat the names or durations already printed directly on the diagram."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack with a separate key. The rectangular sample below the survey refers to an outlined dependency chain that passes above the training route."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The open lower-left area contains the sample and its label directly on the pale canvas, without a container around the pair."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key sample has a distinct outline, visible again on B1 and D1 above the flat-edged C1 and E1 boxes. Thicker arrows connect those framed units."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key wording uses deep navy on the near-white slide outside the small filled box."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Survey site and its 4 days sit below A1 inside the first box, and the centered ‘24 days’ is grouped with the named readiness milestone at the final arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Both switchgear labels reuse the headline's equipment name and clarify the work with ‘Order’ and ‘Fit’."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. ‘Fit switchgear’ is set inside a wide task node along with its ID and duration."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The smaller navy duration lines remain distinct on the blue-gray cards, and the dark working-days note has a very pale background."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:1130abafae496d2f33686c33edc77b3d25b2f08a764799150ba36760d605cad2",
+      "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
+      "images": {
+        "clinical": "sha256:f328e0dd754076df656882911072e5f45d7bf04d6e76b3bef6928aecbc458250",
+        "editorial": "sha256:db58030217e5f10aac22c3735f65d406748729f40abf5551a9f5ee76182906a4",
+        "midnight": "sha256:71c8617acb701a76625386fbe80a70041bbcb152cd773a7d65f556ea8076f94b",
+        "neutral": "sha256:09dc36deffbbef65cc1966399860e5c2f1881a4379d8cda98b8fff798b223430",
+        "technical": "sha256:6a3dc691c4b928a2670d538b9589bc1899be38f0b65d61b4a7e6ece5d2945591"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "critical-path-schedule-basis": {
+            "answer": "yes",
+            "evidence": "Below the light-blue path, the right-hand note reads 'From start · Working days (Mon–Fri)'. The highlighted 4-, 8-, 7- and 5-day tasks sum to the 24-day finish."
+          }
+        },
+        "editorial": {
+          "critical-path-schedule-basis": {
+            "answer": "yes",
+            "evidence": "The rust-highlighted switchgear route leads to '24 days', and the bottom-right note on the cream canvas defines those as Monday-to-Friday working days counted from start."
+          }
+        },
+        "midnight": {
+          "critical-path-schedule-basis": {
+            "answer": "yes",
+            "evidence": "The white footer on navy specifies 'From start · Working days (Mon–Fri)'. The blue switchgear path feeds directly into the 5-day Commission plant box."
+          }
+        },
+        "neutral": {
+          "critical-path-schedule-basis": {
+            "answer": "yes",
+            "evidence": "The footer on the white slide sets one Monday-to-Friday calendar. The grey training and safety branch and blue switchgear branch show only task durations before they join."
+          }
+        },
+        "technical": {
+          "critical-path-schedule-basis": {
+            "answer": "yes",
+            "evidence": "The slate-blue diagram places 'From start · Working days (Mon–Fri)' directly below the Finish side, where the pale finish card gives 24 days."
+          }
+        }
+      }
+    }
+  ]
 }

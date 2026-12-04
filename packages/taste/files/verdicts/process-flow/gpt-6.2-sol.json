@@ -1,292 +1,248 @@
 {
   "block": "process-flow",
-  "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
+  "definition": "sha256:131c74d175dad714be27b153ae3e1a8248557c4f37e359600210fd35b23772a7",
   "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:f28fb858a401a4389baffb13ea2f82c1309f5ba487b0f7e6946934de529fdffc",
+    "consulting": "sha256:6ceb8e74109e2b5321346abbff4f044f3481ecfd2c221aa189b8cb3be3f47b96",
+    "editorial": "sha256:be5eb0234f1a6845ac03d455d8021a8417f63e6bcb58b7f264ebe101f7543fe4",
+    "midnight": "sha256:32367ca13e35242f38d9ccb9becc606dfee80c37f70630f48e66e3241d0dbd35",
+    "neutral": "sha256:b4e93e0a3ae426d4ce5492ec22bdd80cf452839c89845ba28cc6ebb49a1d95df",
+    "technical": "sha256:a2bd652f1976db232df54c77d987181ec19820f4adc082decdb523756345fbd2"
+  },
   "answers": {
     "clinical": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four action boxes appear."
+        "evidence": "Four step blocks are visible: Take the order, Pick and pack, Hand to carrier and Deliver."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Intake, packing, handoff and delivery form one fixed path."
+        "evidence": "The single queue feeds order intake before the warehouse packs it, and the arrows require carrier handoff before delivery."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "Three arrows point right."
+        "evidence": "Every arrowhead points right along the level row from the blue intake box to the pale Deliver box."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "Take, Pick, Hand and Deliver start one-line commands."
+        "evidence": "Take, Pick and pack, Hand and Deliver all use imperative verbs, with even ‘Hand to carrier’ fitting unbroken inside its box."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Pick and pack is outlined, intake is filled blue and pending text stays dark."
+        "evidence": "Pick and pack gets the stronger blue fill and outline. Take the order retains a pale blue completion fill, and the two light-gray future steps keep dark bold type."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "The three arrows use one solid style."
+        "evidence": "There is no second link style. Both arrows flanking the outlined packing step and the last arrow into Deliver are solid slate with the same triangular tips."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four equal-height boxes share one row and arrows connect consecutive boxes."
+        "evidence": "The top and bottom edges of all four cards line up, and arrows join the midpoints of neighboring cards across each gap."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "All four notes start directly below and stay within their step widths."
+        "evidence": "The queue explanation wraps at the left card, the warehouse note sits under packing, and the next-day percentage fits under Deliver on one line."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark headings stand out on the blue and pale gray boxes."
+        "evidence": "The packing heading is dark on medium-light blue. The slate warehouse and carrier notes are legible on white, with darker labels inside the pale pending cards."
       }
     },
     "consulting": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "There are four steps from order to delivery."
+        "evidence": "The order intake and packing cards plus Hand to carrier and Deliver make a row of four steps."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Packing follows intake and precedes the handoff and final delivery."
+        "evidence": "The arrows connect the queue intake to the warehouse step, then the packed order moves through carrier pickup to the rightmost delivery step."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "The links form one left-to-right chain."
+        "evidence": "The three gray connectors run straight right from the lavender first card to the gray last card without turning."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All four short headings use imperatives and fit on one line."
+        "evidence": "The row uses short commands. ‘Take the order’ and ‘Hand to carrier’ fit on one line just as ‘Pick and pack’ and ‘Deliver’ do."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Packing has a blue border, intake is tinted and both pending labels keep dark text."
+        "evidence": "The second card has a vivid blue stroke and the strongest lavender fill. Intake is lightly tinted, and the gray carrier and delivery boxes still use full-weight dark headings."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "All three gray arrows use the same style."
+        "evidence": "There is no second arrow style. Each white gap contains the same plain gray line ending at the following card with a filled point."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Equal-height steps share a row and each connects to the next."
+        "evidence": "The outlined packing block fills the same height as intake, carrier handoff and delivery, with a midpoint arrow between each successive pair."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "The queue, facility, pickup and delivery notes stay within their step columns."
+        "evidence": "‘Stores, web and app feed’ wraps to ‘one queue’ beneath intake, and the one-line delivery percentage stays within the rightmost column."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headings contrast with gray and lilac."
+        "evidence": "The assembly step uses a deep navy heading against light lavender blue, and the pickup and delivery notes use distinct dark gray on white."
       }
     },
     "editorial": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four cream or rust step blocks are visible."
+        "evidence": "There are four rectangles above the detail text, beginning at Take the order and ending at Deliver."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Taking the order leads to packing, handoff and delivery without a branch."
+        "evidence": "The order-taking card feeds the warehouse packing card, which feeds the carrier card. The only arrow into Deliver comes from that handoff."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "All brown arrows point right."
+        "evidence": "The brown arrow from intake to packing and both links after it point straight to the right on the same horizontal line."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "Take, Pick, Hand and Deliver open single-line verb phrases."
+        "evidence": "‘Pick and pack’ uses the same command form as ‘Take the order’, ‘Hand to carrier’ and ‘Deliver’, and all four titles are single-line."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "The rust outline highlights packing, the first step is tinted and pending text stays dark."
+        "evidence": "A rust outline and stronger peach fill pick out packing, the completed intake is lightly peach, and the two beige future steps retain dark text."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "The three links use one brown solid arrow style."
+        "evidence": "There is no second link style. The route leaving the rust-bordered card has the same solid brown line and filled arrowhead as the route entering Deliver."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four blocks align at common top and bottom edges with arrows between."
+        "evidence": "Each block, including the far-right Deliver, matches the height of the first block. Three short arrows span the intervening horizontal spaces."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each two-line note stays in its block's column."
+        "evidence": "‘Two carriers, one pickup’ wraps above ‘a day’ in the third column, while the fourth column holds both lines of the next-day parcel note."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Near-black names read clearly on cream and muted rust."
+        "evidence": "The near-black headings have light peach or beige behind them, and the brown body type is distinct on the warm off-white background."
       }
     },
     "midnight": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four dark step cards are present."
+        "evidence": "The intake, packing, carrier and delivery headings occupy four separate dark panels."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "One route takes the order through packing and handoff to delivery."
+        "evidence": "The warehouse receives the order after intake, as shown by the first arrow. The outbound path then requires handing the parcel to the carrier before delivery."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "The three pale arrows point right."
+        "evidence": "All three pale shafts lie on one horizontal axis and terminate with right-facing points against the next panel."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "The four labels are short one-line imperatives."
+        "evidence": "The bright headings are imperative actions from Take through Deliver. Neither ‘Pick and pack’ nor the longer ‘Hand to carrier’ wraps."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "A bright outline marks Pick and pack, the previous step is blue and pending headings remain white."
+        "evidence": "Pick and pack has the brightest blue panel and the only border, with a subtler blue on intake and equally white headings on the two darker pending panels."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "The three arrows share the same solid style."
+        "evidence": "There is no second link style. The pale arrow toward packing matches the arrow between handoff and delivery in line weight and filled tip."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "The boxes share one row and height, with arrows between neighbors."
+        "evidence": "The four panels have aligned upper and lower edges, with the outlined second panel joined on both sides at mid-height."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Every note sits under its own box and wraps within its width."
+        "evidence": "The two-hour warehouse note begins under Pick and pack, while ‘of parcels’ wraps under the 94% figure within the delivery column."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "White titles contrast with dark navy and blue."
+        "evidence": "The headings are near white even on the brighter packing fill, and the light slate descriptions are visible against the deep navy canvas."
       }
     },
     "neutral": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four named fulfillment blocks appear."
+        "evidence": "Four labeled boxes span the process, with packing and carrier handoff between the intake and delivery endpoints."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Intake, packing, handoff and delivery occur in the single depicted order."
+        "evidence": "The row starts with taking the order and runs through packing and pickup to delivery. Every intermediate card points only to the following one in that dependency chain."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "Every arrow goes right."
+        "evidence": "Take the order points right into Pick and pack, and the two arrows beyond the highlighted card continue horizontally toward Deliver."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "The four brief commands each occupy one line."
+        "evidence": "The verb-first titles give commands to take, pick and pack, hand over and deliver. Each sits on one line at the card's left inset."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Only Pick and pack is bordered, the first stage is tinted and pending headings remain dark."
+        "evidence": "The blue outline and denser periwinkle fill single out packing. The earlier order step has a lighter accent, and the two pale future cards keep bold black text."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "The three gray arrows have one style."
+        "evidence": "There is no second link style. The charcoal connectors through all three gaps end in identical filled arrow points, including the link leaving the colored card."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four equal-height boxes are aligned and linked to adjacent boxes."
+        "evidence": "The order and delivery cards bookend the same-height packing and carrier cards, with a level arrow crossing each gap."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "The four captions each stay in their corresponding box column."
+        "evidence": "The queue note stays under Take the order. Both the carrier pickup note and the two-line parcel statistic begin at the left edge of their own boxes."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Black headings contrast with periwinkle and pale gray."
+        "evidence": "Black headings separate clearly from the periwinkle and pale gray card fills. The two-line delivery statistic uses dark gray on white."
       }
     },
     "technical": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "The chain includes four named boxes."
+        "evidence": "The row shows one panel each for order intake, picking and packing, handing to the carrier, and delivering, for four steps."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "Each fulfillment action has a single successor through delivery."
+        "evidence": "The warehouse card comes directly after the intake queue, and the arrows put the carrier pickup between packing the parcel and delivering it."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "The slate arrows point left to right."
+        "evidence": "Each blue-gray arrow goes from the right edge of one block into the left edge of the next, including the last arrow into Deliver."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "The four one-line headings start with verbs in the same command form."
+        "evidence": "Take the order and Hand to carrier are both single-line directives, matching the verb-led Pick and pack and Deliver headings."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Packing has a strong outline, the prior step has a finish tint and pending labels stay dark."
+        "evidence": "The packing step carries a dark blue frame and a stronger blue fill. Prior intake has a quieter blue tint, and the remaining headings read clearly on their nearly white panels."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "Each link is a solid slate arrow."
+        "evidence": "There is no second link style. The links out of intake, packing and handoff each use the same unbroken blue-gray shaft and triangular head."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "Four aligned boxes share one height with arrows between neighbors."
+        "evidence": "The solid intake block and the outlined packing block share top and bottom edges with both pending cards, and the arrows meet the cards halfway down."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each note wraps within its own step width."
+        "evidence": "The wide first line about stores, web and app ends before the first card's right edge. The warehouse, pickup and delivery notes each wrap inside their respective columns."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Navy headings are clear on pale blue and gray fills."
+        "evidence": "The navy headings read strongly against the light panel fills, including the darker packing panel. The slate pickup note remains clear against the pale canvas."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
-    "consulting": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
-    "editorial": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
-    "midnight": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
-    "neutral": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
-    "technical": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
-      "freshHash": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
-      "freshHash": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:1b97cb57add74270da5a5e35cc9128e3bb1fcb154ec9d53f7bc10050f4c71952",
-      "freshHash": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 34
-    },
-    "midnight": {
-      "judgedHash": "sha256:a8ecc719700593444538ac56ae837496b1071d5c5d6971bbe7b285e0d944d59d",
-      "freshHash": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 39
-    },
-    "neutral": {
-      "judgedHash": "sha256:b0599957a35543ef53ba83e9a588f50b51bbd53ea2a82f761f06bd265de8e39e",
-      "freshHash": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 36
-    },
-    "technical": {
-      "judgedHash": "sha256:22c76d0db808a2a3bf52fcfa7d47a21314f1f52f907627cd120b4db941708b1b",
-      "freshHash": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -665,6 +621,249 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Navy titles and dark slate captions contrast with pale backgrounds."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:027e360ec1ead4ab33c68b41274819db9a9e8d7c01adae6b025746fe2005e906",
+      "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
+      "images": {
+        "clinical": "sha256:1f1c2eb75154899ab25a016f2ac127a885a78f507257cf39596d0bf5e43dacc7",
+        "consulting": "sha256:acc6af8863038a86cf11d7379583e7cf2157aa01c87ba249864249eec95ecf8f",
+        "editorial": "sha256:7247a0c3e9523a11c366b1e986c9e4480ad9337343471e18a14118287e9b81c9",
+        "midnight": "sha256:f91661e3c401363989078758869d7bcf33bcd21547444736d772eef7ebaf13d9",
+        "neutral": "sha256:6fd035541bcfd0a5f6e1ccd05a1455185b8b4329cd94e8870184920f99656b34",
+        "technical": "sha256:2f435ec9d566c66cb431d21542b01f1be8314f016811e3d75a23ad683c99bb3b"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Four action boxes appear."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "Intake, packing, handoff and delivery form one fixed path."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "Three arrows point right."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "Take, Pick, Hand and Deliver start one-line commands."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "Pick and pack is outlined, intake is filled blue and pending text stays dark."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "The three arrows use one solid style."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "Four equal-height boxes share one row and arrows connect consecutive boxes."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "All four notes start directly below and stay within their step widths."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark headings stand out on the blue and pale gray boxes."
+          }
+        },
+        "consulting": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "There are four steps from order to delivery."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "Packing follows intake and precedes the handoff and final delivery."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "The links form one left-to-right chain."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "All four short headings use imperatives and fit on one line."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "Packing has a blue border, intake is tinted and both pending labels keep dark text."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "All three gray arrows use the same style."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "Equal-height steps share a row and each connects to the next."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "The queue, facility, pickup and delivery notes stay within their step columns."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headings contrast with gray and lilac."
+          }
+        },
+        "editorial": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Four cream or rust step blocks are visible."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "Taking the order leads to packing, handoff and delivery without a branch."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "All brown arrows point right."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "Take, Pick, Hand and Deliver open single-line verb phrases."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "The rust outline highlights packing, the first step is tinted and pending text stays dark."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "The three links use one brown solid arrow style."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "Four blocks align at common top and bottom edges with arrows between."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Each two-line note stays in its block's column."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names read clearly on cream and muted rust."
+          }
+        },
+        "midnight": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Four dark step cards are present."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "One route takes the order through packing and handoff to delivery."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "The three pale arrows point right."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "The four labels are short one-line imperatives."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "A bright outline marks Pick and pack, the previous step is blue and pending headings remain white."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "The three arrows share the same solid style."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "The boxes share one row and height, with arrows between neighbors."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Every note sits under its own box and wraps within its width."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "White titles contrast with dark navy and blue."
+          }
+        },
+        "neutral": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Four named fulfillment blocks appear."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "Intake, packing, handoff and delivery occur in the single depicted order."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "Every arrow goes right."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "The four brief commands each occupy one line."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "Only Pick and pack is bordered, the first stage is tinted and pending headings remain dark."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "The three gray arrows have one style."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "Four equal-height boxes are aligned and linked to adjacent boxes."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "The four captions each stay in their corresponding box column."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Black headings contrast with periwinkle and pale gray."
+          }
+        },
+        "technical": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "The chain includes four named boxes."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "Each fulfillment action has a single successor through delivery."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "The slate arrows point left to right."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "The four one-line headings start with verbs in the same command form."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "Packing has a strong outline, the prior step has a finish tint and pending labels stay dark."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "Each link is a solid slate arrow."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "Four aligned boxes share one height with arrows between neighbors."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Each note wraps within its own step width."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Navy headings are clear on pale blue and gray fills."
           }
         }
       }
