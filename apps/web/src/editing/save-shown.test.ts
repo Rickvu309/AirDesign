@@ -19,6 +19,10 @@ describe("what the editor shows for a deck's status", () => {
     })
   })
 
+  it("says the deck is kept on the device while the browser is offline and nothing waits", () => {
+    expect(saveShown({ status: { kind: "saved" }, online: false })).toEqual({ notice: null, save: "offline" })
+  })
+
   it("says edits are at risk while the device cannot keep them", () => {
     expect(saveShown({ status: { kind: "storage-failed" }, online: true })).toEqual({
       notice: "storage-failed",
