@@ -2,7 +2,7 @@ import { readDeckId, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { blocks, formats, pieces, problemRules, styles, type Need } from "@airdesign/taste"
-import { afterAll, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
 import { worded } from "../problem-words.js"
@@ -80,25 +80,30 @@ function testWide(drawings: readonly Drawing[], sourceLooks: readonly Look[]) {
   for (const look of sourceLooks)
     for (const drawing of drawings)
       describe(`${drawing.name} · ${look.label}`, { concurrent: false }, () => {
-        let placed: ReturnType<typeof drawn> | undefined
-        const place = () => (placed ??= drawn(look, drawing, wide))
+        let placed: Awaited<ReturnType<typeof drawn>> | undefined
+        beforeAll(async () => {
+          placed = await drawn(look, drawing, wide)
+        })
         afterAll(() => {
           placed = undefined
         })
 
-        it(`${drawing.name} in ${look.label}`, async () => {
-          expect((await place()).problems()).toEqual([])
+        it(`${drawing.name} in ${look.label}`, () => {
+          expect(placed!.problems()).toEqual([])
         })
 
         if (look.changesTextSizes)
-          it(`${drawing.name} drawn in ${look.label}`, async () => {
-            const { restyled } = await place()
+          describe("after switching styles", () => {
             const found: Record<string, readonly string[]> = {}
             for (const target of sizedLooks.filter((target) => target !== look)) {
-              const problems = await restyled(target)
-              if (problems.length > 0) found[target.label] = problems
+              beforeAll(async () => {
+                const problems = await placed!.restyled(target)
+                if (problems.length > 0) found[target.label] = problems
+              })
             }
-            expect(found).toEqual({})
+            it(`${drawing.name} drawn in ${look.label}`, () => {
+              expect(found).toEqual({})
+            })
           })
       })
 }
