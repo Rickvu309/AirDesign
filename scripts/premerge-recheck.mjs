@@ -10,7 +10,7 @@ import { readPull } from "./merge-queue.mjs"
 
 const short = (sha) => sha.slice(0, 8)
 const listed = 8
-const gateNotes = /^(?:gate|affected report): /
+const gateNotes = /^gate: /
 const pathPattern = /(?:[\w@.-]+\/)*[\w@-]+\.(?:tsx?|mts|mjs|cjs|jsx?|json|css|md|ya?ml|sql|astro)\b/g
 
 const newestRunOn = ({ gh, repository, head }) => {

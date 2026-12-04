@@ -98,7 +98,7 @@ same(
 )
 same(
   "it leaves out the gate's own planning notes",
-  caught.lines.some((line) => /: (?:gate|affected report): /.test(line)),
+  caught.lines.some((line) => /: gate: /.test(line)),
   false,
 )
 same(

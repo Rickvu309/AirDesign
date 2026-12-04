@@ -9,16 +9,17 @@ import { requirePinnedNode } from "./node-version.cjs"
 import { changeMap, readChangeGraph } from "./change-map.mjs"
 import { run, runCheck, spawnGroup, stopEveryGroup } from "./check.mjs"
 import { checkSteps } from "./check-steps.mjs"
+import { changedFiles, worktreeFiles } from "./git-files.mjs"
 import { stampChecked, workingTree } from "./checked.mjs"
 import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "./gate-block-scope.mjs"
 import { timeMetric } from "./metrics.mjs"
 import { unrecordedSeconds } from "./spec-seconds.mjs"
 import { firstUnitTimings } from "./timings.mjs"
+import { importGraph, scriptTestsReached } from "./reached-script-tests.mjs"
 import { readUnitSeconds, unitSecondsFile, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const prove = ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs"
 export const unitSecondsBudget = 15
 const secondsPerFile = 1
 
@@ -109,7 +110,7 @@ export const recordedSeconds = (folder) => {
 
 export const estimatedSeconds = (folder) => ({ ...readUnitSeconds(folder), ...recordedSeconds(folder) })
 
-const runGateChecks = async ({ later, run: runStep, all, cheap, report }) => {
+const runGateChecks = async ({ later, run: runStep, all, cheap }) => {
   const choosing = later().then(
     (chosen) => ({ chosen }),
     (error) => ({ error }),
@@ -117,25 +118,13 @@ const runGateChecks = async ({ later, run: runStep, all, cheap, report }) => {
   const first = await runCheck({ chosen: cheap, run: runStep, all })
   const picked = await choosing
   if (picked.error !== undefined) throw picked.error
-  try {
-    await report()
-  } catch (error) {
-    console.error(`affected report incomplete: ${error.message}`)
-  }
   const second = await runCheck({ chosen: picked.chosen, run: runStep, all })
   return { failed: [...first.failed, ...second.failed], ranSteps: first.ranSteps && second.ranSteps }
 }
 
 class GateFailure extends Error {}
 
-export const runGate = async ({
-  later,
-  run: runStep,
-  stamp,
-  all = false,
-  cheap = checkSteps.cheapGateStages(),
-  report = async () => {},
-}) => {
+export const runGate = async ({ later, run: runStep, stamp, all = false, cheap = checkSteps.cheapGateStages() }) => {
   const failedAlone = []
   const runGateStep = async (step) => {
     const status = await runStep(step)
@@ -146,7 +135,7 @@ export const runGate = async ({
     return status
   }
   try {
-    const { failed, ranSteps } = await runGateChecks({ later, run: runGateStep, all, cheap, report })
+    const { failed, ranSteps } = await runGateChecks({ later, run: runGateStep, all, cheap })
     if (checkSteps.stampable(failed, ranSteps)) stamp()
     return { failed, ranSteps }
   } catch (error) {
@@ -275,7 +264,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   process.env.TMPDIR = ownTemp
   let left
   let result
-  let selection
   try {
     result = await runGate({
       all: process.argv.includes("--all"),
@@ -283,43 +271,20 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       later: async () => {
         const base = execFileSync("git", ["merge-base", against, "HEAD"], { cwd: root, encoding: "utf8" }).trim()
         const graph = readChangeGraph(root)
-        const reads = path.join(ownTemp, "reads.json")
-        fs.writeFileSync(reads, JSON.stringify(graph.reads))
-        const plan = JSON.parse(await node([prove, "prove", "--plan", "--base", against, "--reads", reads]))
+        const changed = changedFiles(root, base, { untracked: true })
         const {
           map,
-          blockScope,
-          related,
           files: tests,
           reach,
-        } = await selectLocalUnitTests({ folderRoot: root, base, changed: plan.changed, tempDir: ownTemp, graph })
+        } = await selectLocalUnitTests({ folderRoot: root, base, changed, tempDir: ownTemp, graph })
         left = ciAlsoRuns(map, tests.length, reach)
-        const tooling = map.parts.scripts ? (plan.steps.find((step) => step.kind === "script-tests")?.files ?? []) : []
-        const packages = packagesFor(plan.changed)
+        const scripts = importGraph(root, new Set(worktreeFiles(root)), "scripts", /\.mjs$/)
+        const tooling = map.parts.scripts ? scriptTestsReached(changed, scripts, graph.reads).files : []
+        const packages = packagesFor(changed)
         console.log(
-          `gate: ${String(plan.changed.length)} changed files against ${against}, chosen in ${((Date.now() - started) / 1000).toFixed(1)}s by scripts/change-map.mjs, the map ci uses, nearest pack first by ts-packwerk affected: ${String(tests.length)} of the ${String(reach)} unit test files the change reaches, ${String(tooling.length)} script test files, ${packages.length > 0 ? `the build of ${packages.join(", ")} and what depends on them` : "no build, since nothing under apps or packages changed"}`,
+          `gate: ${String(changed.length)} changed files against ${against}, chosen in ${((Date.now() - started) / 1000).toFixed(1)}s by scripts/change-map.mjs, the map ci uses, nearest pack first by ts-packwerk affected: ${String(tests.length)} of the ${String(reach)} unit test files the change reaches, ${String(tooling.length)} script test files, ${packages.length > 0 ? `the build of ${packages.join(", ")} and what depends on them` : "no build, since nothing under apps or packages changed"}`,
         )
-        selection = { base, plan, related, tests, tooling, scopedUnitTests: blockScope && map.unitTests }
         return checkSteps.affectedGateStages({ tests, tooling, packages })
-      },
-      report: async () => {
-        const started = performance.now()
-        const { affectedReport } = await import("./affected-report.mjs")
-        const { base, ...gate } = selection
-        const report = await affectedReport({ root, base, gate })
-        const folder = path.resolve(
-          root,
-          execFileSync("git", ["rev-parse", "--git-common-dir"], { cwd: root, encoding: "utf8" }).trim(),
-          "airdesign-checked",
-        )
-        fs.mkdirSync(folder, { recursive: true })
-        fs.writeFileSync(path.join(folder, `${tree}.affected-report.json`), `${JSON.stringify(report)}\n`)
-        console.log(
-          `affected report: possible unit reach ${report.unit.files?.length ?? "unknown (all)"}, gate plans ${gate.tests.length}, outside gate ${report.unit.leftOut?.length ?? "unknown"}; recorded left-out seconds ${report.unit.seconds?.leftOut.seconds.toFixed(3) ?? "unknown"} (${report.unit.seconds?.leftOut.missing ?? "unknown"} files untimed)`,
-        )
-        console.log(
-          `affected report: added ${((performance.now() - started) / 1000).toFixed(3)}s; browser and design computed only on ci; ${report.complete ? "complete" : "incomplete"}`,
-        )
       },
       stamp: () => {
         stampChecked(root, tree)

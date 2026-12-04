@@ -24,8 +24,6 @@ tests/browser/layer-duplicate.spec.ts:53: "Alt" is product copy. Import shortcut
 tests/browser/layer-duplicate.spec.ts:59: "Alt" is product copy. Import shortcutCopy.chord.other.alt from apps/web/src/copy/shortcut-copy.ts, so the test follows a change of words.
 fail copy-in-tests 24.1s
 ok sweep-list 29.1s
-affected report: possible unit reach 782, gate plans 8, outside gate 774; recorded left-out seconds 0.000 (774 files untimed)
-affected report: added 0.786s; browser and design computed only on ci; incomplete
 ok script-tests 0.3s
 ok unit-tests 9.9s
 Scope: 11 of 20 workspace projects

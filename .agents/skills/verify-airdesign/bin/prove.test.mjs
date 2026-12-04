@@ -41,7 +41,7 @@ const facts = {
   },
   reads: {
     "scripts/rule-table.test.mjs": ["AGENTS.md", "COMMANDS.md"],
-    "scripts/affected-report.test.mjs": [".github/workflows/ci.yml"],
+    "scripts/ci-parts.test.mjs": [".github/workflows/ci.yml"],
     "scripts/ci-queued.test.mjs": [".github/workflows/ci.yml", ".github/actions/queued/action.yml"],
     "scripts/check-specs.test.mjs": ["specs/edit/"],
     ".agents/skills/verify-airdesign/features/features.test.mjs": [".agents/skills/verify-airdesign/journeys/"],
@@ -101,7 +101,7 @@ describe("proofPlan", () => {
   it("plans each script test that reads a changed file, though no script changed", () => {
     expect(step(["AGENTS.md"], "script-tests").files).toEqual(["scripts/rule-table.test.mjs"])
     expect(step([".github/workflows/ci.yml"], "script-tests").files).toEqual([
-      "scripts/affected-report.test.mjs",
+      "scripts/ci-parts.test.mjs",
       "scripts/ci-queued.test.mjs",
     ])
     expect(step(["specs/edit/Edit.tla"], "script-tests").files).toEqual(["scripts/check-specs.test.mjs"])
@@ -176,7 +176,7 @@ describe("proofPlan", () => {
 })
 
 describe("readFacts", () => {
-  it("takes the reads the gate already scanned, so one gate run scans the tests once", async ({ onTestFinished }) => {
+  it("graphs the script imports of tracked and unignored files", async ({ onTestFinished }) => {
     const repo = mkdtempSync(path.join(tmpdir(), "proof-facts-"))
     onTestFinished(() => rmSync(repo, { recursive: true, force: true }))
     for (const dir of ["apps/web/src", "apps/api", "scripts", "specs"])
@@ -191,20 +191,15 @@ describe("readFacts", () => {
     writeFileSync(path.join(repo, ".gitignore"), "/scripts/generated.test.mjs\n")
     writeFileSync(path.join(repo, "scripts/generated.test.mjs"), 'import { changed } from "./changed.mjs"')
     writeFileSync(path.join(repo, "scripts/source.test.mjs"), 'import { changed } from "./changed.mjs"')
-    writeFileSync(
-      path.join(repo, "scripts/test-reads.mjs"),
-      'export const testReads = () => { throw new Error("already scanned") }',
-    )
+    writeFileSync(path.join(repo, "scripts/test-reads.mjs"), "export const testReads = () => ({})")
     const git = (...args) => execFileSync("git", args, { cwd: repo, stdio: "pipe" })
     git("init", "-q")
     git("-c", "user.name=proof", "-c", "user.email=proof@example.com", "commit", "-qm", "base", "--allow-empty")
-    const reads = { "scripts/rule-table.test.mjs": ["AGENTS.md"] }
-    const facts = await readFacts(repo, "HEAD", { reads })
-    expect(facts.reads).toBe(reads)
+    const facts = await readFacts(repo, "HEAD")
     expect(facts.scripts).toHaveProperty(["scripts/source.test.mjs"], ["scripts/changed.mjs"])
     expect(facts.scripts).not.toHaveProperty(["scripts/generated.test.mjs"])
     git("add", "-f", "scripts/generated.test.mjs")
-    expect((await readFacts(repo, "HEAD", { reads })).scripts).toHaveProperty(
+    expect((await readFacts(repo, "HEAD")).scripts).toHaveProperty(
       ["scripts/generated.test.mjs"],
       ["scripts/changed.mjs"],
     )

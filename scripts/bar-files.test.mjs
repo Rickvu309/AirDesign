@@ -92,7 +92,7 @@ for (const file of [
   "scripts/metrics.mjs",
   "scripts/pdf-check.mjs",
   "scripts/pr-body.mjs",
-  ".github/actions/affected-report/action.yml",
+  ".github/actions/postgres/action.yml",
   ".github/pull_request_template.md",
   "tooling/oxlint-plugin-airdesign/glossary.json",
   "packages/render/tsconfig.json",
