@@ -4,9 +4,11 @@ import "./index.css"
 import App from "./App.tsx"
 import { watchCrashes } from "./crash-report"
 import { quietFocusUntilTab } from "./lib/quiet-focus"
+import { startReplay } from "./replay"
 import { startSentry, withSentry } from "./sentry"
 
 startSentry(import.meta.env, navigator, location)
+void startReplay(import.meta.env, navigator, location)
 quietFocusUntilTab(document.documentElement)
 
 createRoot(document.getElementById("root")!, withSentry(watchCrashes(window))).render(

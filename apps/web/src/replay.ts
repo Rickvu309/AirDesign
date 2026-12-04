@@ -1,0 +1,59 @@
+import * as Sentry from "@sentry/react"
+import type { PostHogConfig } from "posthog-js"
+
+type Settings = { readonly MODE: string; readonly VITE_POSTHOG_KEY?: string | undefined }
+
+const productionHost = "studio.airdesign.app"
+const media = ["img", "image", "picture", "svg", "video", "audio", "canvas", "object", "embed", "iframe"]
+const wordAttributes = new Set(["title", "placeholder", "alt", "value", "label", "content"])
+
+const maskWords = (name: string, value: string) =>
+  wordAttributes.has(name) || name.startsWith("aria-") || name.startsWith("data-") ? "*".repeat(value.length) : value
+
+export const replayOptions = {
+  api_host: "https://e.airdesign.app",
+  ui_host: "https://us.posthog.com",
+  persistence: "sessionStorage",
+  person_profiles: "identified_only",
+  loaded: (client) => client.register({ $geoip_disable: true }),
+  before_send: (event) => (event?.event === "$snapshot" ? event : null),
+  disable_session_recording: false,
+  disable_external_dependency_loading: true,
+  advanced_disable_feature_flags: true,
+  autocapture: false,
+  capture_pageview: false,
+  capture_pageleave: false,
+  capture_exceptions: false,
+  capture_heatmaps: false,
+  capture_dead_clicks: false,
+  capture_performance: false,
+  disable_surveys: true,
+  disable_product_tours: true,
+  disable_conversations: true,
+  save_referrer: false,
+  save_campaign_params: false,
+  enable_recording_console_log: false,
+  session_recording: {
+    maskAllInputs: true,
+    maskTextSelector: "*",
+    maskAttributeFn: maskWords,
+    blockSelector: media.join(", "),
+    recordHeaders: false,
+    recordBody: false,
+    recordCrossOriginIframes: false,
+  },
+} satisfies Partial<PostHogConfig>
+
+export async function startReplay(
+  { MODE, VITE_POSTHOG_KEY }: Settings,
+  browser: Pick<Navigator, "webdriver">,
+  page: Pick<Location, "hostname">,
+): Promise<void> {
+  if (!VITE_POSTHOG_KEY || MODE !== "production" || browser.webdriver || page.hostname !== productionHost) return
+  const [{ default: posthog }] = await Promise.all([import("posthog-js"), import("posthog-js/dist/posthog-recorder")])
+  posthog.init(VITE_POSTHOG_KEY, replayOptions)
+  Sentry.getGlobalScope().addEventProcessor((event) => ({
+    ...event,
+    tags: { ...event.tags, posthog_replay: posthog.get_session_replay_url({ withTimestamp: true }) },
+  }))
+}

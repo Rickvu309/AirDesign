@@ -9,7 +9,7 @@ vi.mock("@sentry/react", async (actual) => {
     ...real,
     init: vi.fn(real.init),
     addIntegration: vi.fn(real.addIntegration),
-    lazyLoadIntegration: vi.fn(async () => real.replayIntegration),
+    lazyLoadIntegration: vi.fn(real.lazyLoadIntegration),
   }
 })
 
@@ -69,7 +69,7 @@ it("starts on the production host for an automated browser and tags it automated
   expect(started()).toMatchObject({ dsn, initialScope: { tags: { automated: "true" } } })
 })
 
-it("starts in production with a tenth of traces and replays, every replay with an error", async () => {
+it("starts in production with a tenth of traces and records no replay", () => {
   vi.mocked(Sentry.init).mockImplementation(() => undefined)
   startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, person, production)
   expect(Sentry.init).toHaveBeenCalledOnce()
@@ -79,17 +79,16 @@ it("starts in production with a tenth of traces and replays, every replay with a
     environment: "production",
     tracesSampleRate: 0.1,
     tracePropagationTargets: [/^\//],
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1,
   })
+  expect(started()).not.toHaveProperty("replaysSessionSampleRate")
+  expect(started()).not.toHaveProperty("replaysOnErrorSampleRate")
   expect(started()).not.toHaveProperty("release")
   expect(started()).not.toHaveProperty("dataCollection")
   const integrations = started().integrations
   if (!Array.isArray(integrations)) throw new Error("integrations must be a list")
   expect(integrations.map(({ name }) => name)).toEqual(["BrowserTracing"])
-  expect(Sentry.lazyLoadIntegration).toHaveBeenCalledExactlyOnceWith("replayIntegration")
-  await vi.waitFor(() => expect(Sentry.addIntegration).toHaveBeenCalledOnce())
-  expect(vi.mocked(Sentry.addIntegration).mock.calls[0]?.[0].name).toBe("Replay")
+  expect(Sentry.lazyLoadIntegration).not.toHaveBeenCalled()
+  expect(Sentry.addIntegration).not.toHaveBeenCalled()
 })
 
 it("traces every development page load", () => {

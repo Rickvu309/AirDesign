@@ -8,8 +8,7 @@ it("lists Sentry as a subprocessor and says what it receives", () => {
   const row = cell("Sentry")
   expect(row).toContain("Error monitoring")
   expect(row).toContain("error messages and stack traces, performance traces, and logs")
-  expect(row).toContain("For a sample of editor sessions, and for every session with an error")
-  expect(row).toContain("a replay of the page with text and media masked")
+  expect(row).not.toContain("replay")
   expect(row).toContain("your IP address, your browser and device details")
   expect(row).toContain("If you are signed in, it also receives your email address and your name if you set one.")
   expect(row).toContain("deck content when an error or request carries it")
@@ -17,7 +16,8 @@ it("lists Sentry as a subprocessor and says what it receives", () => {
 
 it("tells people in the policy text what Sentry receives", () => {
   expect(policy).toContain("We use Sentry to find and fix errors in the editor and on our server.")
-  expect(policy).toContain("records a replay of the page with all text and media masked")
+  expect(policy).toContain("Sentry does not record replays.")
+  expect(policy).toContain("the Sentry report links to the replay of that session")
   expect(policy).toContain(
     "If you are signed in, Sentry also receives your email address and your name if you set one, so we can tell who hit an error.",
   )
@@ -30,6 +30,6 @@ it("scopes the promise to leave out the error message to PostHog", () => {
 
 it("lists Sentry's reports among what keeps the service up", () => {
   expect(cell("Keep the service up, stop abuse, and fix a break")).toContain(
-    "error reports, traces, logs, and replays in Sentry",
+    "error reports, traces, and logs in Sentry, and masked editor replays in PostHog",
   )
 })

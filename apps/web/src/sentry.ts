@@ -20,13 +20,7 @@ export function startSentry(
     integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: MODE === "production" ? 0.1 : 1,
     tracePropagationTargets: [/^\//],
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1,
   })
-  void Sentry.lazyLoadIntegration("replayIntegration").then(
-    (replay) => Sentry.addIntegration(replay()),
-    () => undefined,
-  )
 }
 
 export function withSentry({ onUncaughtError, onCaughtError, onRecoverableError }: Reports): ErrorOptions {
