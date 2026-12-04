@@ -1,6 +1,6 @@
 {
   "block": "picture-with-caption",
-  "definition": "sha256:dabc736ddcb2a1692a8489858582a3019e07bc39bb740806c9ffd1cf638deff8",
+  "definition": "sha256:38a08f48258d5ed6f943c9bf418d02d57b85e8de953dd9451f6d005aa9d2fc26",
   "checklist": "sha256:352da12e4906f1630ce14d5c76b7431a999eb901058654981ef44eb6f0b89125",
   "judge": {
     "vendor": "anthropic",

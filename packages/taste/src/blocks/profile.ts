@@ -61,8 +61,8 @@ export const profile = defineBlock({
       ["label", "value"],
       [
         { label: "Longest single flight", value: "328 days" },
-        { label: "Spacewalks", value: "6, for 42 h 15 min in all" },
-        { label: "Time in space", value: "338 days over two flights" },
+        { label: "Spacewalks", value: "6, 42 h 15 min (as of Apr 2026)" },
+        { label: "Time in space", value: "338 days, 2 flights (as of Apr 2026)" },
         { label: "Farthest from Earth", value: "252,756 miles, on Artemis II" },
         { label: "Selected by NASA", value: "2013" },
       ],

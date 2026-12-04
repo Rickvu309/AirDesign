@@ -20,7 +20,7 @@ export const learningObjectives = defineBlock({
     objectives: list(
       text(""),
       [
-        "Find duplicate invoices in the sales file",
+        "Find every duplicate invoice in the sales file",
         "Calculate net sales within 5% of the ledger total",
         "Explain two causes of a revenue variance using the sales file",
       ],

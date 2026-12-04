@@ -5,8 +5,47 @@ import { styles } from "./styles.js"
 import { drawnPart, looks } from "./testing/drawn-part.js"
 
 const minorOf = (id: string) => (id === "technical" ? 24 : 28)
+const wide = looks.find(({ id, format }) => id === "consulting" && format.name === "wide")!
 
 describe("the header part", () => {
+  it("keeps display titles large and compact headings at body leading", () => {
+    const title = (size: "small" | "regular" | "large") =>
+      drawnPart(
+        (kit) => kit.part("header", { name: "Heading", text: "Pilot stores lead\nby 1.2 points", size }),
+        wide,
+      ).layer("Heading")
+    const sizes = ["small", "regular", "large"] as const
+    expect(sizes.map((size) => title(size).resolved.text?.lines[0]?.runs[0]?.size)).toEqual([36, 44, 88])
+    expect(title("small").box.h).toBeCloseTo(2 * 36 * 1.4)
+    expect(title("large").box.w).toBe(1680)
+  })
+
+  it("keeps short connecting words and the last pair together in consulting titles", () => {
+    const plain = "Invest in **Benelux** this year"
+    const title = (lastWords?: string) =>
+      drawnPart(
+        (kit) =>
+          kit.part("header", {
+            name: "Heading",
+            text: plain,
+            size: "large",
+            ...(lastWords === undefined ? {} : { lastWords }),
+          }),
+        wide,
+      ).layer("Heading").stored
+    expect(doom.propOf(title(), "text")?.chars).toBe("Invest in\u00a0Benelux this\u00a0year")
+    expect(doom.propOf(title("apart"), "text")?.chars).toBe("Invest in Benelux this year")
+    expect(doom.propOf(title("together"), "text")?.chars).toBe("Invest in\u00a0Benelux this\u00a0year")
+  })
+
+  it("allows compact headings to wrap within narrow columns", () => {
+    const title = drawnPart(
+      (kit) => kit.part("header", { name: "Heading", text: "Pilot in two regions", size: "small" }),
+      wide,
+    ).layer("Heading")
+    expect(doom.propOf(title.stored, "text")?.chars).toBe("Pilot in two regions")
+  })
+
   for (const look of looks)
     it(`sets a minor header in bold at the style's own minor size in ${look.label}`, () => {
       const drawn = drawnPart(

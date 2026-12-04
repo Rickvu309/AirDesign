@@ -1,3 +1,5 @@
 {
-  "part.header.minor": "{size.28}"
+  "part.header.minor": "{size.28}",
+  "part.header.action": 0,
+  "part.header.regular": 44
 }

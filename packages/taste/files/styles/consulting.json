@@ -132,11 +132,13 @@
     "font.mono": "Source Code Pro",
     "part.tick-box.size": "{space.300}",
     "part.tick-box.glyph": "{space.200}",
-    "part.big-number.medium": "{size.64}"
+    "part.big-number.medium": "{size.64}",
+    "part.header.action": 1
   },
   "variants": {
     "dense": {
       "variables": {
+        "part.header.action": 0,
         "part.header.minor": "{size.24}",
         "part.label.minor": "{size.24}"
       },

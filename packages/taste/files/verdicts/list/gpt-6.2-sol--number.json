@@ -1,7 +1,7 @@
 {
   "block": "list",
   "variant": "number",
-  "definition": "sha256:c1f4da71f20c6a7016d266c5a4c96a201889a4ee6b06f26a51301f10cb27ce1f",
+  "definition": "sha256:0e5883b4988392763cbc8df8fa406293226778f4a28e1dd62571b90bcc1376bd",
   "checklist": "sha256:29390ebdf368e3847ab6d87f30fd89a48fb94e9f0251e255dc046b65e3b09734",
   "judge": {
     "vendor": "openai",

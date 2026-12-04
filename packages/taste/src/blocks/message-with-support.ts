@@ -23,7 +23,7 @@ export const messageWithSupport = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.messageWithSupport.minimum.w}" },
   props: {
-    message: text("Benelux is the right market for our next 40 stores"),
+    message: text("Benelux is the right market for our next stores"),
     supports: items(
       ["heading", "body", "icon"],
       [
