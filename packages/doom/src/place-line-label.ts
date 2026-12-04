@@ -1,14 +1,23 @@
 import { arrowLabelClearance, type PlacedArrowhead } from "./layout-arrowheads.js"
 import { strokeRoute, windowOn } from "./layout-line-crossing.js"
+import type { Rect } from "./layout-problems.js"
 import { plateOf, shareAlong } from "./line-label.js"
 import type { Point } from "./resolved.js"
 
-export function clearLabel(
+const boxLabelClearance = 8
+const solid = () => true
+
+const grown = ({ x, y, w, h }: Rect, by: number): PlacedArrowhead => ({
+  box: { x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by },
+  overlaps: solid,
+})
+
+function nearestClear(
   words: { readonly w: number; readonly h: number },
   preferred: Point,
   points: readonly Point[],
   heads: readonly PlacedArrowhead[],
-): Point {
+): Point | null {
   const { w, h } = plateOf(words, preferred)
   const clear = (at: Point) => {
     const x = at.x - w / 2 - arrowLabelClearance
@@ -30,7 +39,7 @@ export function clearLabel(
     w: box.w + w + 2 * arrowLabelClearance,
     h: box.h + h + 2 * arrowLabelClearance,
   }))
-  let best = { distance: Infinity, at: preferred }
+  let best: { distance: number; at: Point | null } = { distance: Infinity, at: null }
   for (const { from, to, offset, length } of segments) {
     const dx = to.x - from.x
     const dy = to.y - from.y
@@ -51,4 +60,20 @@ export function clearLabel(
     }
   }
   return best.at
+}
+
+export function clearLabel(
+  words: { readonly w: number; readonly h: number },
+  preferred: Point,
+  points: readonly Point[],
+  arrowheads: readonly PlacedArrowhead[],
+  boxes: readonly Rect[] = [],
+): Point {
+  const roomy = [...arrowheads, ...boxes.map((box) => grown(box, boxLabelClearance - arrowLabelClearance))]
+  const snug = [...arrowheads, ...boxes.map((box) => grown(box, 0))]
+  return (
+    nearestClear(words, preferred, points, roomy) ??
+    (boxes.length === 0 ? null : nearestClear(words, preferred, points, snug)) ??
+    preferred
+  )
 }

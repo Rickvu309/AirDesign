@@ -6,6 +6,8 @@ import { PNG } from "pngjs"
 import { cardinalityFaults, differences, measure, parityFaults } from "../tests/browser/path-parity-score.ts"
 import { iconFaults } from "../tests/browser/icon-paint-score.ts"
 import {
+  connectorLabelPages,
+  connectorLabelPdf,
   foundLogoBoxes,
   foundLogoPdf,
   iconPages,
@@ -177,6 +179,93 @@ export function pdfFaults({ info, fonts, text, lines, reach }) {
   return faults
 }
 
+const darkAt = (png, x, y) => {
+  const at = (Math.round(y) * png.width + Math.round(x)) * 4
+  return png.data[at] + png.data[at + 1] + png.data[at + 2] < 600
+}
+
+const colourAt = (png, x, y) => {
+  const at = (Math.round(y) * png.width + Math.round(x)) * 4
+  return [png.data[at], png.data[at + 1], png.data[at + 2]]
+}
+
+const apart = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+const meets = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
+function crossings(route, plate) {
+  const center = { x: plate.x + plate.w / 2, y: plate.y + plate.h / 2 }
+  const inside = ({ x, y }) => x > plate.x && x < plate.x + plate.w && y > plate.y && y < plate.y + plate.h
+  const found = []
+  for (const [at, to] of route.slice(1).entries()) {
+    const from = route[at]
+    const length = Math.hypot(to.x - from.x, to.y - from.y)
+    if (length === 0) continue
+    const step = { x: (to.x - from.x) / length, y: (to.y - from.y) / length }
+    for (let walked = 0; walked < length; walked += 0.25) {
+      const here = { x: from.x + step.x * walked, y: from.y + step.y * walked }
+      const next = { x: here.x + step.x * 0.25, y: here.y + step.y * 0.25 }
+      if (inside(here) !== inside(next))
+        found.push({ at: inside(here) ? next : here, out: inside(here) ? step : { x: -step.x, y: -step.y } })
+    }
+  }
+  return { center, found }
+}
+
+export function connectorLabelFaults(png, page) {
+  const background = colourAt(png, 2, 2)
+  const onCard = (point) => page.cards.some((card) => meets({ x: point.x - 2, y: point.y - 2, w: 4, h: 4 }, card))
+  return page.labels.flatMap(({ name, plate, route }) => {
+    const faults = []
+    const where = `${page.name}: ${name}`
+    for (const card of page.cards) if (meets(plate, card)) faults.push(`${where} sits on a card`)
+    let letters = 0
+    for (let y = Math.ceil(plate.y + 2); y < plate.y + plate.h - 2; y += 1)
+      for (let x = Math.ceil(plate.x + 2); x < plate.x + plate.w - 2; x += 1) if (darkAt(png, x, y)) letters += 1
+    if (letters < 10) faults.push(`${where} prints no words`)
+    const corners = [
+      [plate.x + 1, plate.y + 1],
+      [plate.x + plate.w - 1, plate.y + 1],
+      [plate.x + 1, plate.y + plate.h - 1],
+      [plate.x + plate.w - 1, plate.y + plate.h - 1],
+    ]
+    if (corners.some(([x, y]) => apart(colourAt(png, x, y), background) > 24))
+      faults.push(`${where} prints its plate on something other than the slide`)
+    const { found } = crossings(route, plate)
+    if (found.length < 2) faults.push(`${where} is not on its connector`)
+    for (const { at, out } of found) {
+      const beyond = { x: at.x + out.x * 3, y: at.y + out.y * 3 }
+      const within = { x: at.x - out.x * 2, y: at.y - out.y * 2 }
+      const stroke = [-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => darkAt(png, beyond.x + dx, beyond.y + dy)))
+      if (!stroke && !onCard(beyond)) faults.push(`${where}: its connector stops short of the plate`)
+      if (darkAt(png, within.x, within.y)) faults.push(`${where}: its connector runs into the plate`)
+    }
+    return faults
+  })
+}
+
+export function connectorLabelPdfFaults(pages, scratch) {
+  return pages.flatMap((page, at) => {
+    const raster = path.join(scratch, `connectors-${String(at + 1)}`)
+    const number = String(at + 1)
+    poppler("pdftoppm", [
+      "-f",
+      number,
+      "-l",
+      number,
+      "-scale-to-x",
+      "1920",
+      "-scale-to-y",
+      "1080",
+      "-png",
+      "-singlefile",
+      connectorLabelPdf,
+      raster,
+    ])
+    return connectorLabelFaults(PNG.sync.read(fs.readFileSync(`${raster}.png`)), page)
+  })
+}
+
 export function iconPdfFaults(pages, scratch) {
   return Object.entries(pages).flatMap(([style, page]) => {
     const raster = path.join(scratch, `icons-${style}`)
@@ -222,6 +311,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       iconPages,
       iconPdf("technical"),
       iconPdf("midnight"),
+      connectorLabelPdf,
+      connectorLabelPages,
     ])
       fs.rmSync(stale, { force: true })
     execFileSync(
@@ -235,6 +326,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         "tests/browser/editor-logo-recolor.spec.ts",
         "tests/browser/editor-logo-layouts.spec.ts",
         "tests/browser/editor-tech-icons.spec.ts",
+        "tests/browser/connector-labels.spec.ts",
         "--grep",
         "@pdf",
         "--workers=1",
@@ -279,12 +371,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     )
   }
   faults.push(...iconPdfFaults(JSON.parse(fs.readFileSync(iconPages, "utf8")), scratch))
+  faults.push(...connectorLabelPdfFaults(JSON.parse(fs.readFileSync(connectorLabelPages, "utf8")), scratch))
   fs.rmSync(scratch, { recursive: true, force: true })
   if (faults.length > 0) {
     console.error(["The PDF export is wrong:", ...faults.map((fault) => `- ${fault}`)].join("\n"))
     process.exit(1)
   }
   console.log(
-    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo and each logo found by brand prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, an agent's partner wall on consulting and logo strip on midnight print every logo whole, in its own ratio and in text2, and the 30 corpus icons print in their own colours and in accent1 on a light and a dark style.",
+    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo and each logo found by brand prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, an agent's partner wall on consulting and logo strip on midnight print every logo whole, in its own ratio and in text2, the 30 corpus icons print in their own colours and in accent1 on a light and a dark style, and every connector label in the six Corpus 2 diagrams prints its words on a plate cut into its own connector, clear of every card.",
   )
 }

@@ -1,6 +1,7 @@
 import { deckOf } from "./deck-of.js"
 import type { NodeId } from "./ids.js"
 import { childrenOf, parentOf } from "./doom-walk.js"
+import type { Rect } from "./layout-problems.js"
 import { placeArrowheads, type PlacedArrowhead } from "./layout-arrowheads.js"
 import { apply, artMatrix, boxMatrix, contentMatrix, identity, invert, multiply, type Matrix } from "./matrix.js"
 import { lineRoute, routeSpots, type LineRoute } from "./line-ends.js"
@@ -13,7 +14,7 @@ import { resolveEffects, resolvePaints, resolveRadius } from "./resolve-paint.js
 import { resolveText } from "./resolve-text.js"
 import { labelText, plateOf } from "./line-label.js"
 import { clearLabel } from "./place-line-label.js"
-import type { Box, LayoutBox, Resolved, ResolvedGeometry, ResolvedPaint, ResolvedText } from "./resolved.js"
+import type { Box, LayoutBox, Point, Resolved, ResolvedGeometry, ResolvedPaint, ResolvedText } from "./resolved.js"
 import type { Node, Doom } from "./doom.js"
 import { solveLayout } from "./solve-layout.js"
 import type { Theme } from "./theme.js"
@@ -25,7 +26,11 @@ type Context = {
   readonly boxes: ReadonlyMap<NodeId, LayoutBox>
   readonly routes: Map<NodeId, LineRoute>
   readonly heads: (unturn: Matrix) => readonly PlacedArrowhead[]
+  readonly blocks: () => readonly Block[]
+  readonly plates: Block[]
 }
+
+type Block = { readonly id: string; readonly corners: readonly Point[] }
 
 const prop = <K extends PropName>(node: Node, key: K): Props[K] | undefined => (node as Partial<Props>)[key]
 const plainStroke: StrokeStyle = { weight: 1, align: "inside", dash: "solid" }
@@ -65,11 +70,61 @@ function headSources(context: Context, parent: NodeId, content: Matrix): HeadSou
   })
 }
 
+const shows = (context: Context, node: Node) =>
+  resolvePaints(prop(node, "fills"), context.theme).length > 0 ||
+  resolvePaints(prop(node, "strokes"), context.theme).length > 0 ||
+  (prop(node, "text")?.chars ?? "") !== "" ||
+  prop(node, "geometry")?.kind === "icon"
+
+function blockSources(context: Context, parent: NodeId, content: Matrix): Block[] {
+  return childrenOf(context.doom, parent).flatMap((node) => {
+    const box = context.boxes.get(node.id)
+    if (box === undefined || prop(node, "hidden") === true || prop(node, "opacity") === 0) return []
+    const frame = boxMatrix(content, box)
+    const nested = blockSources(context, node.id, contentMatrix(frame, box))
+    if (prop(node, "geometry")?.kind === "line" || !shows(context, node)) return nested
+    const corners = [
+      { x: 0, y: 0 },
+      { x: box.w, y: 0 },
+      { x: box.w, y: box.h },
+      { x: 0, y: box.h },
+    ].map((corner) => apply(frame, corner))
+    return [{ id: node.id, corners }, ...nested]
+  })
+}
+
+function rectAround(corners: readonly Point[]): Rect {
+  const xs = corners.map(({ x }) => x)
+  const ys = corners.map(({ y }) => y)
+  const x = Math.min(...xs)
+  const y = Math.min(...ys)
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
+}
+
+const holds = (rect: Rect, { x, y }: Point) =>
+  x > rect.x + 1 && x < rect.x + rect.w - 1 && y > rect.y + 1 && y < rect.y + rect.h - 1
+
+const meets = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
+function blocksFor(context: Context, line: Node, geometry: Line, unturn: Matrix, spots: readonly Point[]) {
+  const ends = new Set([geometry.start, geometry.end].flatMap((end) => ("node" in end ? [end.node as string] : [])))
+  const above = new Set<string>()
+  for (let at = parentOf(line)?.id; at !== undefined; at = parentOf(context.doom.nodes.get(at))?.id) above.add(at)
+  const outer = [spots[0]!, spots.at(-1)!]
+  const boxes = [...context.blocks(), ...context.plates].flatMap(({ id, corners }) => {
+    const box = rectAround(corners.map((corner) => apply(unturn, corner)))
+    if (above.has(id) || (!ends.has(id) && outer.some((end) => holds(box, end)))) return []
+    return [{ id, box }]
+  })
+  return boxes
+}
+
 function labelSpot(
   context: Context,
+  node: Node,
+  geometry: Line,
   box: Box,
   parent: Matrix,
-  curved: boolean,
   route: LineRoute,
   words: Pick<ReturnType<Measure>, "w" | "h">,
 ) {
@@ -79,9 +134,32 @@ function labelSpot(
   const labelFrame = multiply(unturn, frame)
   const pathFrame = multiply(unturn, artMatrix(parent, box))
   const preferred = apply(labelFrame, local(route.label))
-  const spots = routeSpots(route.points, curved).map((point) => apply(pathFrame, local(point)))
-  const clear = clearLabel(words, preferred, spots, context.heads(unturn))
-  return clear === preferred ? local(route.label) : apply(invert(labelFrame), clear)
+  const spots = routeSpots(route.points, geometry.route === "curve").map((point) => apply(pathFrame, local(point)))
+  const blocks = blocksFor(context, node, geometry, unturn, spots)
+  const heads = context.heads(unturn)
+  const clear = clearLabel(
+    words,
+    preferred,
+    spots,
+    heads,
+    blocks.map(({ box: each }) => each),
+  )
+  const plate = plateOf(words, clear)
+  const turnBack = invert(unturn)
+  context.plates.push({
+    id: node.id,
+    corners: [
+      { x: plate.x, y: plate.y },
+      { x: plate.x + plate.w, y: plate.y },
+      { x: plate.x + plate.w, y: plate.y + plate.h },
+      { x: plate.x, y: plate.y + plate.h },
+    ].map((corner) => apply(turnBack, corner)),
+  })
+  const over = blocks.find((block) => meets(block.box, plate))?.id
+  return {
+    at: clear === preferred ? local(route.label) : apply(invert(labelFrame), clear),
+    ...(over === undefined ? {} : { over }),
+  }
 }
 
 function drawnOf(context: Context, node: Node, box: Box, parent: Matrix): Drawn {
@@ -101,10 +179,8 @@ function drawnOf(context: Context, node: Node, box: Box, parent: Matrix): Drawn 
   const local = (point: LineRoute["label"]) => ({ x: point.x - box.x, y: point.y - box.y })
   const hasLength = points.some((point) => point.x !== from.x || point.y !== from.y)
   const measured = words === undefined ? undefined : context.measure(words, context.theme, null)
-  const plate =
-    measured === undefined
-      ? undefined
-      : plateOf(measured, labelSpot(context, box, parent, geometry.route === "curve", route, measured))
+  const spot = measured === undefined ? undefined : labelSpot(context, node, geometry, box, parent, route, measured)
+  const plate = measured === undefined || spot === undefined ? undefined : plateOf(measured, spot.at)
   return {
     geometry: {
       kind: "line",
@@ -114,6 +190,7 @@ function drawnOf(context: Context, node: Node, box: Box, parent: Matrix): Drawn 
       route: geometry.route,
       arrows: hasLength ? geometry.arrows : ["none", "none"],
       ...(plate === undefined ? {} : { label: plate }),
+      ...(spot?.over === undefined ? {} : { over: spot.over }),
     },
     text: words === undefined || plate === undefined ? null : labelText(words, context.theme, plate, context.measure),
   }
@@ -215,6 +292,7 @@ function nodesOf(context: Context, parent: NodeId, matrix: Matrix): readonly Res
 export function resolveSlide(doom: Doom, slide: NodeId, measure: Measure): readonly Resolved[] {
   const { theme } = deckOf(doom)
   let sources: HeadSource[] | undefined
+  let blocks: Block[] | undefined
   const byAngle = new Map<string, readonly PlacedArrowhead[]>()
   const context: Context = {
     doom,
@@ -222,6 +300,8 @@ export function resolveSlide(doom: Doom, slide: NodeId, measure: Measure): reado
     measure,
     boxes: solveLayout(doom, slide, measure),
     routes: new Map(),
+    plates: [],
+    blocks: () => (blocks ??= blockSources(context, slide, identity)),
     heads: (unturn) => {
       const key = unturn.join(",")
       const previous = byAngle.get(key)

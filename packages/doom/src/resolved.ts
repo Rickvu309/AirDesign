@@ -94,6 +94,7 @@ export type ResolvedGeometry =
       readonly route: "straight" | "elbow" | "curve"
       readonly arrows: readonly [Arrow, Arrow]
       readonly label?: Plate
+      readonly over?: string
     }
 
 export type Resolved = {

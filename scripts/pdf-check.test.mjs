@@ -1,4 +1,4 @@
-import { fontsOf, infoOf, inkReach, logoFaults, pdfFaults, tintFaults } from "./pdf-check.mjs"
+import { connectorLabelFaults, fontsOf, infoOf, inkReach, logoFaults, pdfFaults, tintFaults } from "./pdf-check.mjs"
 import { tintColors } from "./pdf-tint-art.mjs"
 
 const same = (name, actual, expected) => {
@@ -146,4 +146,56 @@ same(
   "names a balanced logo that prints cut or squashed",
   tintFaults(painted(100, 100, [14, 22, 38], [{ x: 10, y: 10, w: 20, h: 20, color: [244, 246, 250] }]), wall),
   ["logo 1 prints 1.00:1, not its own 2:1, so it is cut or stretched"],
+)
+
+function printedConnector({ knockout, card }) {
+  const width = 200
+  const height = 100
+  const data = Buffer.alloc(width * height * 4, 255)
+  const paint = (x, y, value) => {
+    const at = (y * width + x) * 4
+    data[at] = value
+    data[at + 1] = value
+    data[at + 2] = value
+  }
+  if (card !== undefined)
+    for (let y = card.y; y < card.y + card.h; y += 1) for (let x = card.x; x < card.x + card.w; x += 1) paint(x, y, 238)
+  for (let x = 10; x < 190; x += 1)
+    if (x < knockout.x || x >= knockout.x + knockout.w) for (const y of [49, 50]) paint(x, y, 20)
+  for (let x = knockout.x + 6; x < knockout.x + knockout.w - 6; x += 2) for (let y = 44; y < 56; y += 1) paint(x, y, 20)
+  return { width, height, data }
+}
+
+const recorded = { x: 80, y: 38, w: 40, h: 24 }
+const connectorPage = (cards) => ({
+  name: "pair",
+  cards,
+  labels: [
+    {
+      name: "HTTPS",
+      plate: recorded,
+      route: [
+        { x: 10, y: 50 },
+        { x: 190, y: 50 },
+      ],
+    },
+  ],
+})
+same(
+  "a plate cut into its connector, clear of every card, passes",
+  connectorLabelFaults(printedConnector({ knockout: recorded }), connectorPage([{ x: 150, y: 30, w: 40, h: 40 }])),
+  [],
+)
+same(
+  "a plate printed on a card is named",
+  connectorLabelFaults(
+    printedConnector({ knockout: recorded, card: { x: 70, y: 30, w: 40, h: 40 } }),
+    connectorPage([{ x: 70, y: 30, w: 40, h: 40 }]),
+  ),
+  ["pair: HTTPS sits on a card", "pair: HTTPS prints its plate on something other than the slide"],
+)
+same(
+  "a plate printed 4 px along its connector from where the editor placed it is named",
+  connectorLabelFaults(printedConnector({ knockout: { ...recorded, x: 84 } }), connectorPage([])),
+  ["pair: HTTPS: its connector runs into the plate"],
 )
