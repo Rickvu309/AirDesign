@@ -3,7 +3,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { memoryDoomRemote, type DeckStatus } from "@airdesign/live"
 import { act, lazy, Suspense } from "react"
 import { createRoot, type Root } from "react-dom/client"
-import { afterEach, beforeEach, expect, it, vi } from "vitest"
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, onTestFinished, vi } from "vitest"
 import { airaCopy } from "@/copy/aira-copy"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
@@ -39,7 +39,7 @@ let host: HTMLDivElement
 let root: Root
 let browser: Window & typeof globalThis
 
-beforeEach(async () => {
+beforeAll(async () => {
   const name = "jsdom"
   const { JSDOM } = (await import(name)) as {
     JSDOM: new (html: string, options: { url: string }) => { window: Window & typeof globalThis }
@@ -70,6 +70,10 @@ beforeEach(async () => {
     fetch: vi.fn<typeof fetch>(async () => new Response("{}", { status: 500 })),
   }))
     vi.stubGlobal(key, value)
+  await import("./mobile-deck-view")
+})
+
+beforeEach(() => {
   host = document.createElement("div")
   document.body.append(host)
   root = createRoot(host)
@@ -77,6 +81,10 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await act(async () => root.unmount())
+  host.remove()
+})
+
+afterAll(() => {
   browser.close()
   vi.unstubAllGlobals()
 })
@@ -164,6 +172,9 @@ it("says how to edit by hand only where turning the screen sideways gives the ed
 
 it("shows offline saving with an icon as well as words", async () => {
   Object.defineProperty(browser.navigator, "onLine", { value: false, configurable: true })
+  onTestFinished(() => {
+    Reflect.deleteProperty(browser.navigator, "onLine")
+  })
   const status: DeckStatus = { kind: "offline" }
   await act(async () =>
     root.render(<DeckSaveLine client={{ status: () => status, subscribe: () => () => undefined }} />),
