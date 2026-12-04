@@ -117,6 +117,7 @@ async function deployedStack(production: Production): Promise<Stack> {
     toolBlocks: toolBlocker(production.web, mcpRoutes.mcp.path),
     signIn: async () => cookie,
     emailOf: localOnly("emailOf"),
+    seedTemplate: localOnly("seedTemplate"),
     aira: localOnly("aira"),
     hold: localOnly("hold"),
     release: localOnly("release"),
