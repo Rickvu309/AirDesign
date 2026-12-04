@@ -86,7 +86,7 @@ function Editing({
   const [selection, setSelection] = useState<Selection>(noSelection)
   const [cropping, setCropping] = useState<doom.NodeId | null>(null)
   const [tool, setTool] = useState<Tool>(start.tool ?? "move")
-  const [panel, setPanel] = useKeptPanel(id, start.panel)
+  const [panel, setPanel] = useKeptPanel(id, start.panel ?? (start.fromAira === true ? "agent" : undefined))
   const [zoom, setZoom] = useState<Zoom>("fit")
   const [grid, setGrid] = useState(start.grid !== undefined)
   const aira = useAiraTarget({ view, slides, slide, grid, layers: selection.ids })
@@ -126,7 +126,10 @@ function Editing({
   }, [])
   const compact = useCompactEditor()
   const finger = useFingerPointer()
-  const [open, setOpen] = useKeptOpen(grid ? "grid" : "slides", compact && start.aira?.request === undefined)
+  const [open, setOpen] = useKeptOpen(
+    grid ? "grid" : "slides",
+    compact && start.aira?.request === undefined && start.fromAira !== true,
+  )
   const [airaWorking, setAiraWorking] = useState(false)
   const toggleHeld = useRef(false)
   const openPanel = (next: boolean) => {
