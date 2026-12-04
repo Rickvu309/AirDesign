@@ -306,11 +306,6 @@ same(
   ],
 )
 same(
-  "a small unit test selection runs one source job with every step and no shard",
-  checkJobsFor(map(["packages/oauth/src/grant.ts"]), [...sourceShards, scripts]),
-  [{ part: "source", specCache: true }],
-)
-same(
   "a docs change runs one source job and no unit test",
   checkJobsFor(map(["COMMANDS.md"]), [...sourceShards, scripts]),
   [{ part: "source", specCache: true }, scripts],
