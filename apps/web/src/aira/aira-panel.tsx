@@ -19,7 +19,7 @@ import { ExchangeView, UsagePop, retryable } from "@/aira/aira-reply"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import { UsageRing } from "@/aira/usage-ring"
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
-import { AiraWelcome } from "@/aira/aira-welcome"
+import { AiraWelcome, type WelcomePlace } from "@/aira/aira-welcome"
 import { chatTitle } from "@/aira/aira-history"
 import { deviceChats, useChatHistory, type ChatStore } from "@/aira/aira-history-hook"
 import { AiraHistoryMenu } from "@/aira/aira-history-menu"
@@ -65,6 +65,7 @@ export function AiraPanel({
   onWorking,
   target: selected,
   hasSlides = false,
+  welcome = "centered",
   onFinishedAway,
 }: {
   deck: string
@@ -84,6 +85,7 @@ export function AiraPanel({
   onWorking?: (working: boolean) => void
   target?: AiraTarget | undefined
   hasSlides?: boolean
+  welcome?: WelcomePlace
   onFinishedAway?: () => void
 }) {
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
@@ -431,6 +433,7 @@ export function AiraPanel({
         <AiraWelcome
           notOffered={notOffered}
           context={target !== undefined ? "selection" : hasSlides ? "deck" : "empty"}
+          place={welcome}
           onStarter={(text) => {
             setDraft(text)
             field.current?.focus()

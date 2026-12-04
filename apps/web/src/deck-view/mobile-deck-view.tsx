@@ -106,7 +106,7 @@ function AiraLayout({
   )
   const shown = slides[at]
   const { size } = doom.deckOf(view)
-  const width = room === null ? 0 : fitWidth(room, size, { x: 16, top: 12, bottom: 4 })
+  const width = room === null ? 0 : fitWidth(room, size, { x: 0, top: 12, bottom: 4 })
   const name = doom.deckName(view)
   const target = useMemo<AiraTarget | undefined>(
     () =>
@@ -260,6 +260,7 @@ function AiraLayout({
               kindOf={layerKindOf}
               target={target}
               hasSlides={slides.length > 0}
+              welcome="docked"
               slides={slides}
               onSlide={(slide) => {
                 setGrid(false)
