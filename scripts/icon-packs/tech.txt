@@ -7,7 +7,6 @@ clickhouse | logos:clickhouse-icon | ClickHouse | olap, analytics database, colu
 elasticsearch | logos:elasticsearch | Elasticsearch | search, elastic, logs
 influxdb | logos:influxdb-icon | InfluxDB | time series, metrics database
 memcached | logos:memcached | Memcached | cache, in memory
-sqlite | logos:sqlite | SQLite | embedded database, sql, database
 kafka | logos:kafka-icon | Apache Kafka | stream, streaming, event log, topic, broker
 rabbitmq | logos:rabbitmq-icon | RabbitMQ | queue, message broker, amqp
 nats | logos:nats-icon | NATS | messaging, pub sub
