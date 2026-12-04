@@ -77,7 +77,7 @@ export const noPlaceholders: Placeholders = { texts: new Map(), names: new Map()
 export const placeholderSurface: Paint = { kind: "solid", color: { var: "background2" } }
 
 const shares = [1, 0.8, 0.6, 0.4, 0.2, 0]
-const redraws = 20
+const redraws = 10
 const slack = 0.5
 
 function cutsOf(text: Text): readonly number[] {
@@ -180,7 +180,7 @@ function fallbackParts(plan: Plan, node: NodeId, paragraphs: Paragraphs, share: 
     parts.map((part) => {
       index += 1
       if (!needsPlaceholder(part)) return part
-      const words = plan.fallback(`${node}/${String(index)}`, part)
+      const words = plan.fallback(node, index, part)
       return share >= 1 ? words : shortened(words, share)
     }),
   )
@@ -216,7 +216,7 @@ type Plan = {
   readonly draw: Draw
   readonly variables: ReadonlySet<string>
   readonly fonts: RedactFonts
-  readonly fallback: (key: string, chars: string) => string
+  readonly fallback: (node: NodeId, index: number, chars: string) => string
   readonly forget: (node: NodeId) => void
   readonly axes: (frame: NodeId) => Axes
   readonly kit: ReadonlySet<NodeId>
@@ -253,7 +253,9 @@ const textRule = (text: Text, { plan, node, stage, live }: Field): Text => {
   const offered = stage === 0 && plan.accepted.has(node.id)
   const fallback = () => fallbackParts(plan, node.id, source, shares[Math.max(0, stage - 1)] ?? 0)
   let chosen = offered ? plan.offered.texts.get(node.id)! : fallback()
-  for (let tries = 0; !offered && tries < redraws && leaks(chosen.flat().join(""), plan.secrets); tries += 1) {
+  const joined = () => chosen.flat().join("")
+  const parts = source.flat().length
+  for (let tries = 0; !offered && parts > 1 && tries < redraws && leaks(joined(), plan.secrets); tries += 1) {
     plan.forget(node.id)
     chosen = fallback()
   }
@@ -369,7 +371,7 @@ function planOf(
   options: RedactOptions,
 ): Plan {
   const make = placeholderMaker(options.vocabulary, options.draw)
-  const words = new Map<string, string>()
+  const words = new Map<NodeId, Map<number, string>>()
   const axes = new Map<NodeId, Axes>()
   const paths = new Map<NodeId, string>()
   return {
@@ -383,16 +385,18 @@ function planOf(
     draw: options.draw,
     variables: options.variables,
     fonts: options.fonts,
-    fallback: (key, chars) => {
-      if (!words.has(key)) {
+    fallback: (node, index, chars) => {
+      const held = words.get(node) ?? new Map<number, string>()
+      words.set(node, held)
+      if (!held.has(index)) {
         let made = make(chars)
         for (let tries = 0; tries < redraws && leaks(made, secrets); tries += 1) made = make(chars)
-        words.set(key, made)
+        held.set(index, made)
       }
-      return words.get(key)!
+      return held.get(index)!
     },
     forget: (node) => {
-      for (const key of [...words.keys()]) if (key.startsWith(`${node}/`)) words.delete(key)
+      words.delete(node)
     },
     axes: (frame) => {
       if (!axes.has(frame)) {
