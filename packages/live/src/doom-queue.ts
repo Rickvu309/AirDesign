@@ -13,14 +13,44 @@ export function readGap(fold: doom.Doom, { edit, afterRead }: Queued): string | 
   return afterRead.find((once, index) => fold.onces.get(once) !== base + index + 1)
 }
 
-export function shown(server: doom.Doom, queue: readonly Queued[], provisional?: Map<doom.Rev, string>): doom.Doom {
+export function shown(
+  server: doom.Doom,
+  queue: readonly Queued[],
+  provisional?: Map<doom.Rev, string>,
+  steps?: doom.Doom[],
+): doom.Doom {
   let view = server
   for (const each of queue) {
     const next = shownAfter(view, each)
     if (next !== view) provisional?.set(next.rev, each.edit.once)
+    steps?.push(next)
     view = next
   }
   return view
+}
+
+function sameEntries<K, V>(one: ReadonlyMap<K, V>, two: ReadonlyMap<K, V>, same: (one: V, two: V) => boolean): boolean {
+  if (one === two) return true
+  if (one.size !== two.size) return false
+  for (const [key, value] of one) {
+    const other = two.get(key)
+    if (other !== value && (other === undefined || !same(value, other))) return false
+  }
+  return true
+}
+
+const differ = () => false
+
+export function sameFold(one: doom.Doom, two: doom.Doom): boolean {
+  return (
+    one === two ||
+    (one.rev === two.rev &&
+      sameEntries(one.onces, two.onces, differ) &&
+      sameEntries(one.nodes, two.nodes, doom.sameValue) &&
+      sameEntries(one.children, two.children, doom.sameValue) &&
+      sameEntries(one.revs, two.revs, (mine, theirs) => sameEntries(mine, theirs, differ)) &&
+      (one.runs === two.runs || doom.sameValue(doom.runsToJson(one.runs), doom.runsToJson(two.runs))))
+  )
 }
 
 export function followedEdit(view: doom.Doom, each: Queued): doom.Edit {
@@ -47,13 +77,32 @@ export function queueProjection() {
     readonly queue: readonly Queued[]
     readonly view: doom.Doom
     readonly provisional: Map<doom.Rev, string>
+    readonly steps?: doom.Doom[]
   }
   let memo: Projection | undefined
+
+  function advanced(was: Projection, server: doom.Doom, queue: readonly Queued[]): Projection | undefined {
+    const { steps } = was
+    if (steps === undefined) return undefined
+    const landedCount = was.queue.length - queue.length
+    if (landedCount < 1) return undefined
+    if (was.queue.slice(0, landedCount).some((each) => !server.onces.has(each.edit.once))) return undefined
+    if (queue.some((each, index) => each.edit.once !== was.queue[landedCount + index]!.edit.once)) return undefined
+    if (!sameFold(steps[landedCount - 1]!, server)) return undefined
+    const provisional = new Map([...was.provisional].filter(([rev]) => rev > server.rev))
+    return { server, queue, view: was.view, provisional, steps: steps.slice(landedCount) }
+  }
+
   return {
     read(server: doom.Doom, queue: readonly Queued[]): Projection {
       if (memo?.server !== server || memo.queue !== queue) {
-        const provisional = new Map<doom.Rev, string>()
-        memo = { server, queue, view: shown(server, queue, provisional), provisional }
+        const kept = memo === undefined ? undefined : advanced(memo, server, queue)
+        if (kept !== undefined) memo = kept
+        else {
+          const provisional = new Map<doom.Rev, string>()
+          const steps: doom.Doom[] = []
+          memo = { server, queue, view: shown(server, queue, provisional, steps), provisional, steps }
+        }
       }
       return memo
     },
@@ -62,9 +111,10 @@ export function queueProjection() {
     },
     append(server: doom.Doom, queue: readonly Queued[], view: doom.Doom, once: string) {
       if (memo === undefined) return
-      const { provisional } = memo
+      const { provisional, steps } = memo
       if (view !== memo.view) provisional.set(view.rev, once)
-      memo = { server, queue, view, provisional }
+      steps?.push(view)
+      memo = { server, queue, view, provisional, ...(steps === undefined ? {} : { steps }) }
     },
   }
 }
