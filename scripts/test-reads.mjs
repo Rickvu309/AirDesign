@@ -61,16 +61,25 @@ const linesBefore = 3
 
 const namesIn = (text) => {
   const lines = text.split("\n")
-  const offsets = lines.reduce((starts, line) => [...starts, starts.at(-1) + line.length + 1], [0])
-  const lineOf = (at) => offsets.findLastIndex((start) => start <= at)
+  const offsets = [0]
+  for (const line of lines) offsets.push(offsets.at(-1) + line.length + 1)
+  const lineOf = (at) => {
+    let low = 0
+    let high = offsets.length - 1
+    while (low < high) {
+      const middle = (low + high + 1) >> 1
+      if (offsets[middle] <= at) low = middle
+      else high = middle - 1
+    }
+    return low
+  }
+  const readingLines = lines.flatMap((line, number) => (readsAFile.test(line) ? [number] : []))
   const usedInARead = (at) => {
     const name = /(?:const|let|var)\s+(\w+)\s*=\s*$/.exec(text.slice(Math.max(0, at - 80), at))?.[1]
-    return (
-      name !== undefined &&
-      lines.some(
-        (line, number) => number !== lineOf(at) && readsAFile.test(line) && new RegExp(`\\b${name}\\b`).test(line),
-      )
-    )
+    if (name === undefined) return false
+    const own = lineOf(at)
+    const mention = new RegExp(`\\b${name}\\b`)
+    return readingLines.some((number) => number !== own && mention.test(lines[number]))
   }
   const nearARead = (at) =>
     readsAFile.test(lines.slice(Math.max(0, lineOf(at) - linesBefore), lineOf(at) + 1).join("\n")) || usedInARead(at)

@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
-import { ciParts } from "./change-map.mjs"
+import { changeMap, ciParts, githubOutput, readChangeGraph } from "./change-map.mjs"
 import { weightedShares } from "./spec-seconds.mjs"
 import { readUnitSeconds, unitTestsIn } from "./unit-test-files.mjs"
 
@@ -48,6 +48,9 @@ const touch = (files, edit = (before) => `${before}\n`) => {
   git(repo, "commit", "-q", "--allow-empty", "-m", "change")
 }
 
+const outputOf = (lines) =>
+  Object.fromEntries(lines.map((line) => [line.slice(0, line.indexOf("=")), line.slice(line.indexOf("=") + 1)]))
+
 const step = (event, actionName = "opened") => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-ci-changes-run-"))
   try {
@@ -65,22 +68,22 @@ const step = (event, actionName = "opened") => {
       },
     })
     assert.equal(result.status, 0, result.stderr)
-    return Object.fromEntries(
-      fs
-        .readFileSync(output, "utf8")
-        .trim()
-        .split("\n")
-        .map((line) => [line.slice(0, line.indexOf("=")), line.slice(line.indexOf("=") + 1)]),
-    )
+    return outputOf(fs.readFileSync(output, "utf8").trim().split("\n"))
   } finally {
     fs.rmSync(temp, { recursive: true, force: true })
   }
 }
 
-const pullRequest = (files, edit) => {
+const pullRequestStep = (files) => {
   git(repo, "checkout", "-q", "--detach", start)
-  touch(files, edit)
+  touch(files)
   return step("pull_request")
+}
+
+let graph
+const pullRequest = (files) => {
+  graph ??= readChangeGraph(repo)
+  return outputOf(githubOutput(changeMap([...files].sort(), graph), checkJobs, repo))
 }
 
 const partsOn = (said) => ciParts.filter((part) => said[part] === "true")
@@ -88,15 +91,17 @@ const jobsOf = (said) => JSON.parse(said.check).map((job) => [job.part, job.shar
 const everyJob = checkJobs.map((job) => [job.part, job.shard ?? ""].join(" ").trim())
 
 try {
-  const docs = pullRequest(["GLOSSARY.md"])
+  const docs = pullRequestStep(["GLOSSARY.md"])
+  same("the step and the map agree on a glossary row", pullRequest(["GLOSSARY.md"]), docs)
   same(
     "895aee5b4, a glossary row, runs only source and scripts, with no unit test folder and no model check",
     [partsOn(docs), jobsOf(docs), docs["unit-tests"], docs["model-check"]],
     [["source", "scripts"], ["source", "scripts"], "[]", "false"],
   )
+  const reopened = step("pull_request", "reopened")
   same(
     "reopening that docs pull request runs every part so the fresh run can test the original failure",
-    [partsOn(step("pull_request", "reopened")), jobsOf(step("pull_request", "reopened"))],
+    [partsOn(reopened), jobsOf(reopened)],
     [ciParts, everyJob],
   )
 
