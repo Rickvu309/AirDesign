@@ -196,7 +196,7 @@ same(
 )
 same(
   "a doc is inert to every test part; source and scripts still run, since file-growth, rule-rows and the script tests read docs",
-  [on(map(["GLOSSARY.md"])), on(map(["scripts/land.rule.md"])), on(map(["packages/doom/README.md"]))],
+  [on(map(["COMMANDS.md"])), on(map(["scripts/land.rule.md"])), on(map(["packages/doom/README.md"]))],
   [
     ["source", "scripts"],
     ["source", "scripts"],
@@ -230,7 +230,7 @@ everything("this map runs everything, since it decides what runs", ["scripts/cha
 everything("a file the unit test setup reaches runs everything", ["scripts/longest-first.mjs"])
 everything("a path nobody owns runs everything", ["newfolder/thing.ts"])
 everything("a diff that cannot be read runs everything", null)
-everything("--full runs everything, for pushes to main", ["GLOSSARY.md"], { full: true })
+everything("--full runs everything, for pushes to main", ["COMMANDS.md"], { full: true })
 same("a run of everything runs every unit test", map(null).unitTests, "all")
 
 const scope = (changed) =>
@@ -305,7 +305,7 @@ same(
 )
 same(
   "a docs change runs one source job and no unit test",
-  checkJobsFor(map(["GLOSSARY.md"]), [...sourceShards, scripts]),
+  checkJobsFor(map(["COMMANDS.md"]), [...sourceShards, scripts]),
   [{ part: "source", specCache: true }, scripts],
 )
 
@@ -415,12 +415,12 @@ same(
 )
 same(
   "a docs change keeps only the source job",
-  said(["--paths", listedIn(["GLOSSARY.md"])]).check,
+  said(["--paths", listedIn(["COMMANDS.md"])]).check,
   JSON.stringify([{ part: "source" }]),
 )
 for (const [name, argv] of [
   ["no list of paths, which is what an unreadable diff gives", []],
-  ["--full", ["--full", "--paths", listedIn(["GLOSSARY.md"])]],
+  ["--full", ["--full", "--paths", listedIn(["COMMANDS.md"])]],
   ["a list that cannot be read", ["--paths", "/nowhere/paths"]],
 ]) {
   const out = said(argv)

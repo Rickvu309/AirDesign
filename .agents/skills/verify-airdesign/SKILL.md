@@ -1,6 +1,7 @@
 ---
 name: verify-airdesign
 description: "Prove an AirDesign change is right before you hand it over. Drive the real app, attack bad timing, and check the TLA+ rules and replays, the PDF, the design and the editor's speed. Use for any change a person sees or the API answers, and when a change touches edit order, undo, saving or the save status, offline replay, two tabs, agent turns and runs, slides and elements, usage, OAuth or deck ownership, or when a spec or replay fails."
+disable-model-invocation: true
 ---
 
 # Verify AirDesign

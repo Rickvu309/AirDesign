@@ -62,7 +62,7 @@ same(
 )
 same(
   "a change no unit test folder reaches runs no unit test",
-  testsFor({ map: mapOf([]), related: [], inventory, changed: ["GLOSSARY.md"] }),
+  testsFor({ map: mapOf([]), related: [], inventory, changed: ["COMMANDS.md"] }),
   { files: [], reach: 0 },
 )
 const wide = testsFor({
