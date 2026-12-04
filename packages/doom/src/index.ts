@@ -157,3 +157,15 @@ export { deckTexts } from "./deck-of.js"
 export { strokeDash } from "./stroke-dash.js"
 export { arrowhead, isCardinality, type Arrowhead } from "./arrowhead.js"
 export { placeArrowheads } from "./layout-arrowheads.js"
+export {
+  type Paragraphs,
+  type Placeholders,
+  type RedactName,
+  type Redactable,
+  type RedactText,
+  noPlaceholders,
+  redactDeck,
+  redactable,
+  untitledTemplate,
+} from "./redact-deck.js"
+export { type Secrets, leaks } from "./redact-secrets.js"

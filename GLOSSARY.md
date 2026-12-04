@@ -204,6 +204,10 @@ _Avoid_: balance, funds
 How a failure's title starts: what did not happen, then the next step in the body.
 _Avoid_: "Failed to", "Error", "Oops", "Something went wrong"
 
+**redact**:
+Replacing what a deck says with placeholders as it becomes a template: its words, names, numbers, notes, outside links and uploaded pictures. Links between its slides stay, and the placeholders keep each text's length so the layout does not grow.
+_Avoid_: scrub (that is dragging a number label), sanitize, anonymize
+
 ## Model words
 
 **intent**:
