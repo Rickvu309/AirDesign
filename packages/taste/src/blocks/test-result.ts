@@ -42,6 +42,12 @@ function intervalOf(kit: Kit, [lower, upper]: Point, effect: number): Child {
   const largest = Math.max(upper, 0)
   const pad = (largest - smallest) * kit.number("{layout.region.testResult.scaleRoom}")
   const digits = Math.min(fixedFacts.testResultFractionDigits, digitsOf([lower, upper]))
+  const lowerLabel = signed(lower, digits, "")
+  const upperLabel = signed(upper, digits, "")
+  const inset = kit.number("{space.200}")
+  const plotWidth = kit.number("{layout.region.testResult.interval.w}") - 2 * inset
+  const span = ((upper - lower) / (largest - smallest + 2 * pad)) * plotWidth
+  const labelsFit = span >= (kit.labelSize(lowerLabel).w + kit.labelSize(upperLabel).w) / 2 + inset
   return {
     type: "frame",
     name: "Effect plot",
@@ -86,12 +92,12 @@ function intervalOf(kit: Kit, [lower, upper]: Point, effect: number): Child {
       ),
       kit.part(
         "value-label",
-        { name: "Lower bound", text: signed(lower, digits, ""), side: "left" },
+        { name: "Lower bound", text: lowerLabel, side: labelsFit ? "inside" : "left" },
         { plot: { x: lower, y: boundsLine } },
       ),
       kit.part(
         "value-label",
-        { name: "Upper bound", text: signed(upper, digits, ""), side: "right" },
+        { name: "Upper bound", text: upperLabel, side: labelsFit ? "inside" : "right" },
         { plot: { x: upper, y: boundsLine } },
       ),
     ],

@@ -71,6 +71,10 @@ it("draws the reported interval and suppresses a winner when assignment is suspe
   const zeroX = zeroLine!.box.x + zeroLine!.box.w / 2
   expect(zeroLabel!.box.x + zeroLabel!.box.w / 2).toBeCloseTo(zeroX)
   expect((interval!.box.x - zeroX) / interval!.box.w).toBeCloseTo(1.2 / (4 - 1.2))
+  const low = layers.find(({ name }) => name === "Lower bound")!.box
+  const high = layers.find(({ name }) => name === "Upper bound")!.box
+  expect(low.x + low.w / 2).toBeCloseTo(interval!.box.x)
+  expect(high.x + high.w / 2).toBeCloseTo(interval!.box.x + interval!.box.w)
   expect(effect?.box.x).toBeGreaterThan(interval!.box.x + interval!.box.w)
   const words = wordsOf("test-result", { title: "One step wins", sampleRatioMismatch: "yes" })
   expect(words).toContain("Sample ratio mismatch")

@@ -184,6 +184,24 @@ export async function partCatalog(repo, wanted = []) {
       ),
     )
   }
+  if (specimens.has("value-label")) {
+    const kit = kitFor({ name: "part page" }, { theme, variables })
+    const cases = [
+      ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "+12.4 pts", emphasis })),
+      { hard: "Long text", text: "£1,248.75 per household per year" },
+      { hard: "Empty text", text: "" },
+      { hard: "Number text", text: "1,248.75" },
+    ]
+    specimens.set(
+      "value-label",
+      cases.flatMap(({ hard, ...sample }) =>
+        ["regular", "large", "headline"].map((size) => {
+          const props = { ...sample, size, side: "none", align: "center", ink: "accent", figures: "tabular" }
+          return { props, hard, node: kit.part("value-label", props) }
+        }),
+      ),
+    )
+  }
   return {
     usage,
     blocks: [...blockDefinitions.keys()],

@@ -1,492 +1,800 @@
 {
   "block": "stacked-column",
   "variant": "absolute",
-  "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+  "definition": "sha256:5d12556f145ed10b89764e8ada79ec9a287272befa3bce7fbb7d6edd30a894b1",
   "checklist": "sha256:6571d1b5d8994a122b314622901a7496ac413c47f8889add2f040e91405bdf3e",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-    "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-    "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-    "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-    "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-    "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+    "clinical": "sha256:c133d9b0bf0f23ee407bf3e7b0cc9cd47f886b93ab6f3e13a44e19f13586e97e",
+    "consulting": "sha256:d8ce7ea64e9dce3c9f9bb968dc1600c39864404b8fb7a204de8eb5d45b16d9a6",
+    "editorial": "sha256:e35585119aa6664e0eba2638b0cea1d7175d72b50257f03d3dc318a5f5343bf1",
+    "midnight": "sha256:9203a2e15fc8c640fbecadaffa9478751667f010d0fcef4c06f3ea6bdf08c8d2",
+    "neutral": "sha256:dd46662c46b1eda96f4f46518805c13c3c9a257b84b8001cb395acea5724bffb",
+    "technical": "sha256:9a5327eeff4e8d51c0a17e12032fa833b2d560af41db2f22b11a0a36330585e4"
   },
   "answers": {
     "clinical": {
       "stack-parts": {
         "answer": "yes",
-        "evidence": "Four distinct calendar quarters contribute passenger counts to each annual total."
+        "evidence": "The 1982 stack splits one year of UK gas consumption into four consecutive, nonoverlapping quarters, measured in billion therms."
       },
       "stack-several-totals": {
         "answer": "yes",
-        "evidence": "Five annual columns are labeled from 1956 to 1960."
+        "evidence": "Five equal-width columns each have their own year underneath, from 1982 at the left to 1986 at the right."
       },
       "stack-segments": {
         "answer": "yes",
-        "evidence": "Each of the five columns contains exactly four quarter segments."
+        "evidence": "There are four named slices per stack. The slim slice marked 0.21 in 1982 is one of the four quarters, Jul–Sep."
       },
       "stack-key-on-base": {
         "answer": "yes",
-        "evidence": "The Jul–Sep blue segment starts at the shared baseline throughout, followed by Jan–Mar, Apr–Jun and Oct–Dec."
+        "evidence": "All five blue Jan–Mar blocks share the bottom line, followed upward in each by Apr–Jun, Jul–Sep and Oct–Dec."
       },
       "stack-totals-above": {
         "answer": "yes",
-        "evidence": "Totals 3.94, 4.42, 4.57, 5.14 and 5.71 sit above the stacks."
+        "evidence": "I see 2.27, 2.35, 2.43, 2.69 and 2.91 centered in the white space above their respective tops."
       },
       "stack-part-names": {
         "answer": "yes",
-        "evidence": "Quarter names are on the right, level with the 1960 segments."
+        "evidence": "The quarter names sit outside the right edge of 1986 at the level of the relevant block, with Oct–Dec straight across from 0.78."
       },
       "stack-negative": {
         "answer": "n/a",
-        "evidence": "All 20 segments are positive passenger counts."
+        "evidence": "There are no negative segments. Even the shallow 0.21 band in the first column is stacked well above the common bottom line."
       },
       "stack-hundred": {
         "answer": "n/a",
-        "evidence": "The chart shows annual counts in millions, with varying totals."
+        "evidence": "This is an absolute consumption chart, with the top climbing from 2.27 billion therms in 1982 to 2.91 in 1986, so the stacks are not normalized to 100%."
       },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White values sit on deep blue, dark values on grey and totals on white."
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with outside values. The 2.43 total is centered above the upright column for 1984."
       },
-      "label-identifies-target": {
+      "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Years are centered below stacks and quarter names align with the last stack's parts."
+        "evidence": "The positive outside numbers clear the top edges. For example, 2.35 sits in the gap directly above the second column."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Jul–Sep is visibly the abbreviated form of July to September in the title."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Years, quarters and numbers are horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark quarter text and slate years stand on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold line above the subtitle names the busiest quarter."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The blue Jul–Sep value is largest in every annual column."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives international airline passengers by quarter, 1956–1960, in millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and slate subtitle sit on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The source is dark slate on white."
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance mark is drawn. The 0.54 sits inside a solid quarterly block for 1985 and represents the quarter's consumption."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "There is no line chart. The 1958 stack has four filled segments with their own numbers, and the 4.57 total sits by itself above the column."
+        "evidence": "There is no data line joining the values. The 2.69 and 2.91 labels belong to separate upright stacks."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values are shown. The 1959 column's four labels read 1.57, 1.11, 1.29 and 1.17 from bottom to top, all above the shared baseline."
+        "evidence": "There are no negative values. The 1983 column has a positive 0.92 in the blue base, positive 0.52, 0.22 and 0.69 above it, and a positive 2.35 over the top."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label has more than three digits. The 1986 stack shows values such as 0.78 and 1.16 and a total of 2.91."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 1984 stack uses white for 0.99 on deep blue and dark ink for 0.48 on mid-gray. The 2.43 total is dark on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The year 1985 is centered under the column with 2.69 above it, and the four names at the far right line up with the colored bands in the final stack."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The bold Jan–Mar beside the blue base uses familiar month abbreviations for the headline's January to March."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The 1982 tick label, the 0.44 on its second tier and Apr–Jun beside the last column all read left to right on level baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category has a very long name. Column labels are four-digit years and the edge uses short month ranges such as Jul–Sep."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no categories beside horizontal bars. The years sit under vertical stacks and Apr–Jun is aligned with a tier of the rightmost stack."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The right-hand quarter names are dark on white and the muted blue 1985 label remains distinct against the white below the axis."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A prominent bold sentence starting January to March occupies the top-left line directly above the smaller UK gas consumption line."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says January to March was the peak quarter every year. In 1982, its 0.93 exceeds 0.44, 0.21 and 0.68, and the blue band's lead holds across the remaining years."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The bold line from January through year counts nine words, within the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "January to March opens the headline and is immediately described as the peak quarter. The broader UK series details sit below."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies quarterly gas consumption, UK coverage, 1982–1986 and billion therms."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The second line of the title block gives the reporting unit as the UK and the measure as quarterly gas consumption in billion therms for 1982–1986."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline is near black and the thinner subtitle is dark slate blue, both on a white field."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit identifies the UKgas series in R datasets and gives Durbin and Koopman with the year 2001."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source is the first line of text below the row of annual labels, with open space underneath."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts at the same left edge as the header and the horizontal baseline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray credit has dark letter strokes on plain white, including the small text in the closing R datasets parenthesis."
       }
     },
     "consulting": {
       "stack-parts": {
         "answer": "yes",
-        "evidence": "The four nonoverlapping quarters form each year's passenger count."
+        "evidence": "For 1983, the 0.92, 0.52, 0.22 and 0.69 slices are volumes for successive three-month periods of the same year."
       },
       "stack-several-totals": {
         "answer": "yes",
-        "evidence": "The chart compares totals for five years."
+        "evidence": "The plot compares five annual totals. The middle column is 1984 with 2.43, flanked by 2.35 and 2.69 for its neighboring years."
       },
       "stack-segments": {
         "answer": "yes",
-        "evidence": "Every column has one blue segment and three grey segments."
+        "evidence": "The bright base plus three layers of gray make four quarters per year. Even the thinnest layer has a distinct place in the annual calendar."
       },
       "stack-key-on-base": {
         "answer": "yes",
-        "evidence": "Bright blue Jul–Sep is first in all columns, and the three grey quarters keep the same order."
+        "evidence": "The cobalt 0.92 and 1.16 blocks, like the other three blue blocks, start at the baseline for Jan–Mar. The three grays repeat in one order above them."
       },
       "stack-totals-above": {
         "answer": "yes",
-        "evidence": "Each column has a centered total above its upper edge, from 3.94 to 5.71."
+        "evidence": "Over each cap there is a total, down to the shortest 1982 stack with 2.27. The tallest cap carries 2.91."
       },
       "stack-part-names": {
         "answer": "yes",
-        "evidence": "Direct labels from Oct–Dec to Jul–Sep align with the rightmost stack's segment centers."
+        "evidence": "On the right, Jul–Sep lines up with the narrow 0.35 band while bold Jan–Mar sits opposite the cobalt 1.16 band of the final stack. All four names are placed this way."
       },
       "stack-negative": {
         "answer": "n/a",
-        "evidence": "All segment amounts are above zero."
+        "evidence": "There are no negative slices. The 1983 column starts with positive 0.92 at the bottom and all its other volumes build upward."
       },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "The white numbers contrast with bright blue and near-black numbers with greys and white."
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "This is not a 100% stacked chart. The columns are unequal in height and display annual totals in billion therms, including 2.35 for 1983 and 2.69 for 1985."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each year labels one stack and each quarter is level with its matching rightmost segment."
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no outside labels on horizontal bars. The upright 1985 stack has its 2.69 printed over the cap."
       },
-      "label-plain-terms": {
+      "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "The bold Jul–Sep label matches the named headline quarter."
+        "evidence": "Each outside value is above its own column's upper edge, with 2.91 centered over the tallest one at the far right."
       },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The printed labels are all horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black quarter and dark-grey year labels are on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold top line titles the chart with the quarter finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The blue Jul–Sep segment has the highest count in all five years."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "International airline passengers by quarter, 1956–1960 and millions are specified."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark headline and deep grey subtitle use white as their background."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The attribution names the AirPassengers series, R datasets and Box, Jenkins and Reinsel."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey citation text sits on white."
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks appear. The 2.35 by 1983 is a full-year total and the four printed numbers below it belong to filled quarter segments."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "The figure has no line chart. It shows Jul–Sep as a vivid blue block at the base of each annual stack, with quarter names aligned to the last column."
+        "evidence": "This is not a line chart. The highlight is a row of five filled bases, each with a printed value inside its own rectangle."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "There are no negative values in the passenger counts. The 1957 stack contains positive values including 0.972 and 0.988 and has a 4.42 total above it."
+        "evidence": "No negative values appear. The middle stack contains four positive quantities from 0.23 through 0.99 and carries a positive 2.43 total."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "None of the plotted amounts exceeds three digits. The labels in and above the first stack include 0.93, 0.21 and 2.27."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White 1.09 is clearly readable inside the saturated blue fourth base. The overlying 0.54 is dark on gray and 2.69 is dark on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 0.61 is inside its own gray band and Apr–Jun sits straight across from that band. The 1986 centered underneath identifies the column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The exhibit describes the series as 'by quarter' and the side labels spell out those periods with month ranges, starting with Jan–Mar for the quarter named in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The totals over the columns, the year row under the baseline and the four month ranges along the right edge are all set straight across."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no long category name to shorten. The final column is captioned 1986 and the longest quarter names fit on short single lines beside it."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The figure has no horizontal-bar category labels. The 1983 caption is centered below its stack, and the quarter labels sit beyond the last stack."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray-brown year row is legible on white, and the bolder Jan–Mar and regular Oct–Dec at the right use dark navy ink on that same field."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The title is the largest heavy line at upper left, spanning well over the first three columns and sitting above the statistical subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The main sentence calls out the peak quarter. The repeated cobalt base is visibly the tallest band in each stack, even in 1983 when its value falls to 0.92."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Counting the three opening words January to March and the six that follow gives nine words in the large heading."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The first phrase identifies the winning quarter and the verb phrase immediately says it was the peak. The every-year scope completes the line."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Immediately below the finding, a single subtitle gives the place as UK, the measure as gas consumption by quarter, the years 1982–1986 and the units billion therms."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading block pairs the peak-quarter finding with the subtitle naming UK gas consumption and specifying both billion therms and 1982–1986."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heading has heavy strokes on white. The gray subtitle stays visibly dark enough to make out the date range and unit at the end."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source text narrows the attribution to UKgas within R datasets and credits Durbin and Koopman's 2001 work."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The credit follows the year captions in the next row below the blue-and-gray plot and its baseline."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The S in Source sits flush with the left end of the plot baseline and the start of the UK subtitle."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The small gray text shows solid dark strokes against the white footer, from Source through the authors and the dataset credit."
       }
     },
     "editorial": {
       "stack-parts": {
         "answer": "yes",
-        "evidence": "Jan–Mar, Apr–Jun, Jul–Sep and Oct–Dec contribute separate counts."
+        "evidence": "The 1984 stack allocates gas volume to Jan–Mar, Apr–Jun, Jul–Sep and Oct–Dec, partitioning the calendar year into four disjoint periods."
       },
       "stack-several-totals": {
         "answer": "yes",
-        "evidence": "There is a separate column for every year 1956 through 1960."
+        "evidence": "Five stacks stand along the same line, with separate annual labels under them and a progression of totals from 2.27 on the left to 2.91 on the right."
       },
       "stack-segments": {
         "answer": "yes",
-        "evidence": "All five annual stacks have four quarter segments."
+        "evidence": "Three thin dividing rules make four slices in each column. The 1984 column, for example, has four labeled amounts from 0.99 at the foot to 0.73 at the top."
       },
       "stack-key-on-base": {
         "answer": "yes",
-        "evidence": "The focal rust Jul–Sep quarter forms the bottom segment for all years, with the rest in the same order."
+        "evidence": "The rust-colored quarter cited in the headline is grounded in each year, and above it the gray tiers consistently move through the rest of the year in calendar order."
       },
       "stack-totals-above": {
         "answer": "yes",
-        "evidence": "One annual total is printed above each column, including 5.14 above 1959."
+        "evidence": "Each unequal stack has a number just beyond its top edge. The middle two steps from 2.43 to 2.69 have their numbers placed over the respective gray caps."
       },
       "stack-part-names": {
         "answer": "yes",
-        "evidence": "Each quarter name sits at the height of its 1960 segment on the right."
+        "evidence": "Apr–Jun appears beside 0.61 in the last stack and Jan–Mar beside its rust 1.16 section. The two upper names follow that same tier-by-tier placement."
       },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White values appear on rust, dark values on grey and annual totals on cream."
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "There is no negative segment. The lowest plotted band is the positive rust tier sitting on the baseline, and all three gray layers rise above it."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Quarter captions align with the colored segments in the rightmost column."
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "The bars show absolute gas volumes, including a 2.43 total at a visibly lower height than 2.69. They are not equal-height 100% stacks."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Jul–Sep abbreviates July to September as used in the headline."
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside numeric labels accompany horizontal bars. The 2.27 is readable above the top of a freestanding vertical stack at the left."
       },
-      "label-horizontal": {
+      "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Year and quarter names and numerical labels are horizontal."
+        "evidence": "All positive exterior totals sit above their caps. The first three, 2.27, 2.35 and 2.43, follow the rising stair of the three tops."
       },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Quarter labels are dark and the year labels brown-grey on pale cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The prominent July to September line serves as the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The rust segment has the highest numeric value in each of the five annual stacks."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle specifies international airline passengers, quarterly timing during 1956–1960 and millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark headline and brown-grey subtitle contrast with cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The citation identifies the AirPassengers series in R and names the three authors."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The citation uses dark brown-grey on cream."
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "There are no variance marks. In 1984, the printed 0.99 is inside the rust segment for that quarter's volume."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "There is no line chart. The rust-colored July–September segments sit on a single baseline with three separate gray rectangles stacked above each one."
+        "evidence": "There is no series line with plotted points. The rectangular 1982 to 1986 stacks have figures centered in the filled bands."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No amounts are negative. The 1984 column prints ordinary positive decimals including 0.23 in its narrow slice and 2.43 over its top."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The value labels use at most three digits, as with 1.09 in the 1985 base and 2.69 above it. The four-digit entries underneath are year categories."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 0.93 is white against the rust base and the 0.44 directly above it is near black against the gray tier. The year total is dark against cream."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 0.35 is centered within its narrow 1986 slice, and Jul–Sep is printed at the same height out to the right."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Jan–Mar, attached to the rust block, is a compact rendering of the same three months specified in the headline. The other labels also use ordinary month names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The labels 1982, 2.27 and 0.93 all have level text across the first stack's centerline, as do the names outside the opposite end of the plot."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category runs long. The x labels are single years, and the quarter runs are compact enough for even Oct–Dec to fit in one short line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no row of horizontal bars with side captions. Instead, 1984 is placed under an upright stack and the month ranges form a column beyond 1986."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold Jan–Mar and the regular quarter names have strong, dark strokes on the warm paper color. The gray-brown year numerals are also distinct below the line."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "At the head of the cream image, the first line in heavier black type reads January to March was the peak quarter every year."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's peak-quarter claim is illustrated by the rust tier leading in each annual stack. In the middle stack it is 0.99, ahead of 0.73, 0.48 and 0.23."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The finding is a single nine-word sentence ending in every year, within the requested headline length."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts the highlighted period January to March in the opening position and announces its peak status before the timeframe qualifier."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The smaller line on cream names the geographic scope and measure together as UK gas consumption, followed by the quarterly breakdown, 1982–1986 and billion therms."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "UK identifies the reporting entity in the heading area. The rest of the subtitle supplies quarterly gas consumption, billion therms and the five-year period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline reads in almost black on cream, with the darker brown-gray subtitle still clear in the fine strokes of billion therms."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names a particular series, UKgas, and identifies the R datasets collection together with Durbin and Koopman (2001)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source is set below the 1982–1986 label row, with a narrow band of cream between them and no intervening text."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The credit begins at the left end of the thin baseline, aligned with the headline rather than the center of the stack group."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray citation is distinctly darker than the cream immediately behind it. Both the parenthesized year and the series name are legible."
       }
     },
     "midnight": {
       "stack-parts": {
         "answer": "yes",
-        "evidence": "Each passenger count covers a distinct three-month block of the year."
+        "evidence": "The 1985 column is divided into separate calendar-quarter amounts, with 1.09 first-quarter consumption and 0.54, 0.28 and 0.79 for the subsequent quarters."
       },
       "stack-several-totals": {
         "answer": "yes",
-        "evidence": "Five stacks compare annual passenger totals."
+        "evidence": "Against the navy background there are five separately labeled columns. The 1984, 1985 and 1986 totals alone give three distinct heights to compare."
       },
       "stack-segments": {
         "answer": "yes",
-        "evidence": "Each stack comprises one light blue and three slate parts."
+        "evidence": "Dark separators mark four bands per stack. The bright blue base and three gray bands of 1985 each carry a quarter's value."
       },
       "stack-key-on-base": {
         "answer": "yes",
-        "evidence": "Jul–Sep begins at the shared zero under the same three grey layers in every stack."
+        "evidence": "The highlighted pale-blue blocks touching the baseline are Jan–Mar in all five columns, with the lightest gray above them and the darkest gray always at the cap."
       },
       "stack-totals-above": {
         "answer": "yes",
-        "evidence": "White totals sit above all five stacks, from 3.94 above 1956 through 5.71 above 1960."
+        "evidence": "The white totals all sit above the tops in the navy field, including 2.69 above the charcoal cap of the fourth stack."
       },
       "stack-part-names": {
         "answer": "yes",
-        "evidence": "The labels at right align vertically with the segments of the last column."
+        "evidence": "The names are printed in white to the right of the final stack. Oct–Dec is level with 0.78 at the top, and bold Jan–Mar is level with 1.16 at the foot."
       },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Values use near-black on light blue and white on slate segments and navy."
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No segment extends below zero. The navy strip below the shared baseline contains the muted year captions and the source line."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The date text beneath columns and quarter text at the right assign both dimensions directly."
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "This is not a percent-of-total chart. The annual tops mark different volumes, and the leftmost cap at 2.27 is much lower than the rightmost at 2.91."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Jul–Sep is the same period the headline spells out."
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no horizontally oriented bars with outside values. The 2.35 appears above the charcoal top of the second vertical stack."
       },
-      "label-horizontal": {
+      "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "Quarter and year labels read left to right on horizontal baselines."
+        "evidence": "Each positive total sits above its own end in the dark background, with a clear gap between 2.43 and the third stack's top."
       },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White quarter names and light slate years stand on navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The top bold white line identifies the busiest quarter."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Light blue Jul–Sep values 1.17, 1.34, 1.4, 1.57 and 1.74 are the largest within their columns."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle states international airline passengers by quarter, 1956–1960 and millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light slate subtitle use dark navy behind them."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The line names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The light slate source stands out on navy."
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance mark is visible. The labels 0.78 and 0.35 inside 1986 describe levels of quarterly consumption in two solid bands."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "The exhibit contains no line chart. White totals sit above five separate stacks on the dark background, and black numerals sit inside the light blue bottom blocks."
+        "evidence": "No line series connects data points. The ascending white totals are individually attached to five columns, and the only long line is the baseline."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "There are no negative amounts. The dark 1.16 and the white 0.61 within the final stack are both positive decimals."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There are no values longer than three digits. The fourth column's 1.09 and 2.69 each use just one digit before the decimal and two after."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 1.16 is drawn in near-black on the bright blue base. The 0.61 above it is nearly white against gray, and white 2.91 stands out against the navy around the stack."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The pale 1983 sits directly under the stack with 0.92 in its blue base and 2.35 above it, so the three labels map to their respective year, segment and total."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The white Jan–Mar at lower right names the same calendar period as January to March in the headline using standard abbreviated months."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The bright 0.78, 0.35 and 0.61 figures are horizontal, as are the side labels facing them and the 1986 under their parent stack."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no very long category. The chart uses four-digit years and single-line quarter names, including the short Apr–Jun beside the second tier."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no side captions for horizontal bars. The pale years form a horizontal row below upright columns, while the quarter names mark layers of the final stack."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white side labels stand apart from navy, including the regular-weight Jul–Sep. The less prominent blue-gray year labels remain readable beneath the baseline."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large, bold, nearly white title begins at the upper left. The blue-gray UK gas consumption line immediately below has a clearly secondary treatment."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The claim of a first-quarter peak is visible in the tall blue tiers. For example, 1985 shows 1.09 at the base and all three other quarterly labels are below 0.80."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The white finding line contains nine words and fits on one line above the longer statistical description."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The bright heading leads with January to March and states its rank before the last two words, every year."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle places UK and gas consumption together, specifies by quarter, and closes with the dates 1982–1986 and the measurement in billion therms."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle of the dark title block supplies UK as the unit being reported, quarterly gas use in billion therms as the measure and 1982–1986 as the period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The white bold first line and the lighter blue-gray subtitle stand out against the deep navy ground. The smaller subtitle stays readable across its full width."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The blue-gray credit identifies the UKgas series and R datasets in addition to naming Durbin and Koopman and the 2001 date."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The citation is in the navy strip below the annual captions and immediately follows them in reading order."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The credit's starting edge is flush with the title's starting edge and the left tip of the baseline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The pale blue-gray letterforms of Durbin and Koopman and the following dataset text are easy to distinguish from the near-black navy footer."
       }
     },
     "neutral": {
       "stack-parts": {
         "answer": "yes",
-        "evidence": "Each stack contains the four distinct calendar-quarter passenger volumes."
+        "evidence": "The final column allocates 1986 UK consumption across four mutually exclusive quarter bands, from 1.16 for Jan–Mar to 0.78 for Oct–Dec."
       },
       "stack-several-totals": {
         "answer": "yes",
-        "evidence": "1956, 1957, 1958, 1959 and 1960 have their own totals."
+        "evidence": "The year captions run from 1982 to 1986 below five separate stacks, with each year's consumption total printed over its own gray cap."
       },
       "stack-segments": {
         "answer": "yes",
-        "evidence": "There are four segments in every column."
+        "evidence": "All five columns have one blue and three gray parts. The slim Jul–Sep part is still one of the four quarters, visible as 0.28 in the 1985 stack."
       },
       "stack-key-on-base": {
         "answer": "yes",
-        "evidence": "Blue Jul–Sep anchors every stack and the other three quarters keep the same relative position."
+        "evidence": "The quarter highlighted in the title is the blue base everywhere. Each stack then repeats the darker Apr–Jun gray, the Jul–Sep band and the pale Oct–Dec cap."
       },
       "stack-totals-above": {
         "answer": "yes",
-        "evidence": "Annual numbers 3.94, 4.42, 4.57, 5.14 and 5.71 are above the columns."
+        "evidence": "The totals stand above all five column ends in open space. Over the two at the right, 2.69 and 2.91 follow the stepped rise of the top edges."
       },
       "stack-part-names": {
         "answer": "yes",
-        "evidence": "The four names sit to the right at the heights of their 1960 segments."
+        "evidence": "The four right-edge captions trace the tiers of 1986, with Apr–Jun beside 0.61 and Jul–Sep beside 0.35."
       },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White values are on blue and dark values are on lighter grey or white."
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "There are no negative segments. Both 0.99 for the 1984 base and the higher 1.09 for the next year rise from the same line."
       },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The years align with the stacks and the names align with the rightmost segments."
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "These are absolute gas totals, not 100% stacks. The 1983 top reads 2.35 and stops well below the 1986 top marked 2.91."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The main label Jul–Sep matches the July to September title language."
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars have outside labels. The values above the stacks, such as 2.27, sit on vertical centerlines over the bars."
       },
-      "label-horizontal": {
+      "value-label-exterior-column": {
         "answer": "yes",
-        "evidence": "All text labels have horizontal baselines."
+        "evidence": "The positive totals are outside their vertical stacks on the upper side, including 2.69 in the white gap above 1985."
       },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark quarter and grey year labels appear on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold finding introduces the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "July to September is the largest displayed quarter in each annual stack."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the international passenger measure, date range, quarterly breakdown and millions unit."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black title and deep grey subtitle contrast with white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names AirPassengers (R datasets) and Box, Jenkins and Reinsel."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "The attribution is dark grey against white."
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance mark appears. The 0.28 is centered in the third band of the 1985 column as an amount for Jul–Sep."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart is present. At the right edge of the 1960 stack, Jan–Mar aligns with the 1.23 rectangle and Apr–Jun aligns with 1.47."
+        "evidence": "There is no line series. Each of the quarter amounts, including the 0.69 in the second cap, belongs to a discrete filled rectangle."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "The plotted passenger counts include no negative values. The shortest stack is 1956, which still totals 3.94 million and includes a positive 0.878 segment."
+        "evidence": "No negative values are printed. The 1982 column starts at positive 0.93 and all three gray layers above it carry positive decimals."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "There are no value labels over three digits. In 1983, the base reads 0.92 and the total reads 2.35, both using two decimal places."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Inside 1983, the 0.92 stands out in white on blue and 0.52 is dark on gray. The black-toned 2.35 is separately legible on the white field above."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 2.43 is centered over the 1984 stack, while 0.73 is centered within its top band. Their vertical placement distinguishes the total from the quarter."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The bold side label Jan–Mar keeps the same endpoints as the full January to March phrasing in the finding above the plot."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The number 1.16 in the blue block and Jan–Mar beside it are level, as are the annual captions and the totals over the gray caps."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no very long category name. The five annual labels are brief numerals, and the names beside the right stack fit as short month pairs."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The year labels belong to upright stacked columns, not to the sides of horizontal bars. The text Jul–Sep identifies a layer in 1986."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The thinner 1982 year label is dark gray-blue on white, as are the other years. The right-hand names use an even darker ink on the same background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Above both the subtitle and the plot is a distinct bold header in larger type, beginning January to March and ending every year."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's claim is borne out by the blue band being tallest in every year. The final stack makes the comparison especially clear with 1.16 against 0.61, 0.35 and 0.78."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The nine words of the bold January to March finding end before the smaller subtitle starts on the next line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key quarter is named at the very start of the title. The description of it as the peak quarter follows before the general every-year qualifier."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The smaller line identifies the data as UK gas consumption by quarter, then supplies 1982–1986 for coverage in time and billion therms as units."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title and subtitle present the quarterly finding with its subject, UK gas consumption, and explicitly identify the period and measurement as 1982–1986 and billion therms."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large headline has dense black strokes on white and the subtitle's dark blue-gray makes the slimmer lettering and numerals easy to distinguish."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source text gives both the authors and year and the UKgas identifier, which singles out the gas series within R datasets."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The next line below the 1982 to 1986 captions is the source credit, beginning under the left side of the plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The first letter of the credit starts in line with the left margin of the subtitle and baseline, while 1982 is centered farther to the right."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The footer's dark slate ink is clear on white across the full citation, including UKgas and its R datasets qualifier."
       }
     },
     "technical": {
       "stack-parts": {
         "answer": "yes",
-        "evidence": "Every year consists of counts for four separate quarters."
+        "evidence": "Under a billion-therm measure, the 1982 stack lays out 0.93, 0.44, 0.21 and 0.68 for four successive quarters that do not overlap."
       },
       "stack-several-totals": {
         "answer": "yes",
-        "evidence": "The five year labels along the bottom correspond to five totals."
+        "evidence": "The five columns can be compared against one baseline. The second stack shows 2.35 and the fourth shows 2.69 as distinct annual totals."
       },
       "stack-segments": {
         "answer": "yes",
-        "evidence": "There are exactly four filled layers in each stack."
+        "evidence": "Each stack has one labeled band for each of the four quarter names. In the last stack, even the small 0.35 band is a complete named quarter."
       },
       "stack-key-on-base": {
         "answer": "yes",
-        "evidence": "Jul–Sep is the dark blue baseline layer in all five columns and the rest have consistent order."
+        "evidence": "The deepest blue bands start from the shared baseline and are identified by bold Jan–Mar at the right. All five stack the other quarters in unchanged sequence from there."
       },
       "stack-totals-above": {
         "answer": "yes",
-        "evidence": "The totals are individually printed above the tops, including 4.57 for 1958."
+        "evidence": "A row of five totals steps up with the chart. In the center, 2.43 sits above 1984 and 2.69 above 1985 with each label outside its upper edge."
       },
       "stack-part-names": {
         "answer": "yes",
-        "evidence": "Oct–Dec, Apr–Jun, Jan–Mar and Jul–Sep sit level with the corresponding final segments."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "The marks do not form an IBCS line series."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White values contrast with dark blue and navy values with grey segments and pale ground."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each year is centered below its stack and each quarter name is level with its segment in 1960."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The title's July to September corresponds directly to Jul–Sep at the right."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Year names, ranges and figures are all horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark quarter and year labels sit on pale grey."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold July to September headline titles the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The navy segment has the highest passenger count of the four quarters in all five years."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives international airline passengers by quarter for 1956–1960 in millions."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy headline and slate subtitle on pale grey are strongly separated."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The attribution identifies the authors and the AirPassengers series in R datasets."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate citation text sits on pale grey."
+        "evidence": "On the right of 1986 the text runs from Oct–Dec at the top through Jul–Sep and Apr–Jun to bold Jan–Mar, each across from the appropriate band."
       },
       "stack-negative": {
         "answer": "n/a",
-        "evidence": "There are no negative segments. All stacks rise from the baseline, including the 1956 stack with 1.17 at the base and 0.883 in the top segment."
+        "evidence": "There are no negative components. The positive blue portions begin at the baseline and the region below the line holds the dates and the citation."
+      },
+      "stack-hundred": {
+        "answer": "n/a",
+        "evidence": "The chart is in billion therms, not percentage shares. The 1986 stack peaks at 2.91 while 1984 stops lower at 2.43."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "There are no labeled horizontal bars. The shortest stack is upright and its outside 2.27 appears above the top rather than at a side."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "All five exterior values are positive and positioned over the caps. In particular, 2.91 clears the highest gray band at the right."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "There are no variance symbols or labels for changes. The printed 0.52 in 1983 belongs to a solid block for that year's Apr–Jun amount."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "The amounts appear inside stacked rectangles and above their tops, with no plotted line connecting years or values."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "None of the amounts is negative. For instance, 0.54 in the gray 1985 band and 1.09 in blue below it are both positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "The amount labels are no longer than three digits. On the left 0.68 is inside the cap and 2.27 is above it, each with the same compact decimal format."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "In the last stack the white 1.16 is clear against deep blue. Its dark 0.61 on gray and the dark 2.91 against the pale backdrop are also clear."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 1985 label sits under the fourth column's midpoint and the 0.79 inside that column is centered in the pale cap it describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Jan–Mar caption and the headline's January to March both refer to the same three calendar months, using familiar terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The 2.91 above the right stack, the quarter ranges beside it and 1986 below it are all set along horizontal text baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no lengthy category names. The plot uses short annual labels like 1985 and brief calendar ranges such as Oct–Dec."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no labels beside horizontal bars. Category years are centered under the stacks, and Apr–Jun appears next to a vertical stack segment."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The side captions including Oct–Dec use dark ink on the very pale blue field, and the thinner 1986 below the baseline remains clearly legible in slate."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large dark headline is set above the left edge of the chart with the softer statistical description underneath it."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The blue first-quarter segment supports the headline in every column. Even in the 1982 stack the 0.93 blue segment exceeds the other three quarter amounts."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The line reading January to March was the peak quarter every year has nine words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The opening clause starts with the quarter singled out by the dark-blue highlight and immediately says it was the peak quarter."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle supplies the metric and geography in UK gas consumption, the quarterly basis, the date span and the billion-therm units."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The heading's second line locates the measure in the UK, names gas consumption in billion therms and gives the quarterly period from 1982 through 1986."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The thick near-black headline and the slimmer dark blue subtitle both read cleanly on the lightly tinted blue background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The credit under the chart names the UKgas series in R datasets and attributes it to Durbin and Koopman (2001)."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source begins directly beneath the row with 1982 through 1986, in the open area following the plot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source begins at the same left margin as UK gas consumption above and the baseline that runs underneath the columns."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The dark slate letters of the source stand out on the pale blue footer, keeping the author names, year and R dataset credit readable."
       }
     }
   },
@@ -1589,50 +1897,1288 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5d5770130e1e6444e5f6d82d1c5b81470264e8d2753600b0cdad2810a347ae26",
+      "checklist": "sha256:6571d1b5d8994a122b314622901a7496ac413c47f8889add2f040e91405bdf3e",
+      "images": {
+        "clinical": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
+        "consulting": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
+        "editorial": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
+        "midnight": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
+        "neutral": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
+        "technical": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Four distinct calendar quarters contribute passenger counts to each annual total."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Five annual columns are labeled from 1956 to 1960."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Each of the five columns contains exactly four quarter segments."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "The Jul–Sep blue segment starts at the shared baseline throughout, followed by Jan–Mar, Apr–Jun and Oct–Dec."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "Totals 3.94, 4.42, 4.57, 5.14 and 5.71 sit above the stacks."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Quarter names are on the right, level with the 1960 segments."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "All 20 segments are positive passenger counts."
+          },
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "The chart shows annual counts in millions, with varying totals."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White values sit on deep blue, dark values on grey and totals on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Years are centered below stacks and quarter names align with the last stack's parts."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Jul–Sep is visibly the abbreviated form of July to September in the title."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Years, quarters and numbers are horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark quarter text and slate years stand on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold line above the subtitle names the busiest quarter."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The blue Jul–Sep value is largest in every annual column."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives international airline passengers by quarter, 1956–1960, in millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and slate subtitle sit on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source is dark slate on white."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart. The 1958 stack has four filled segments with their own numbers, and the 4.57 total sits by itself above the column."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values are shown. The 1959 column's four labels read 1.57, 1.11, 1.29 and 1.17 from bottom to top, all above the shared baseline."
+          }
+        },
+        "consulting": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "The four nonoverlapping quarters form each year's passenger count."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "The chart compares totals for five years."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Every column has one blue segment and three grey segments."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Bright blue Jul–Sep is first in all columns, and the three grey quarters keep the same order."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "Each column has a centered total above its upper edge, from 3.94 to 5.71."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Direct labels from Oct–Dec to Jul–Sep align with the rightmost stack's segment centers."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "All segment amounts are above zero."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white numbers contrast with bright blue and near-black numbers with greys and white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each year labels one stack and each quarter is level with its matching rightmost segment."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The bold Jul–Sep label matches the named headline quarter."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The printed labels are all horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black quarter and dark-grey year labels are on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold top line titles the chart with the quarter finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The blue Jul–Sep segment has the highest count in all five years."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "International airline passengers by quarter, 1956–1960 and millions are specified."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark headline and deep grey subtitle use white as their background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The attribution names the AirPassengers series, R datasets and Box, Jenkins and Reinsel."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey citation text sits on white."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The figure has no line chart. It shows Jul–Sep as a vivid blue block at the base of each annual stack, with quarter names aligned to the last column."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative values in the passenger counts. The 1957 stack contains positive values including 0.972 and 0.988 and has a 4.42 total above it."
+          }
+        },
+        "editorial": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Jan–Mar, Apr–Jun, Jul–Sep and Oct–Dec contribute separate counts."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "There is a separate column for every year 1956 through 1960."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "All five annual stacks have four quarter segments."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "The focal rust Jul–Sep quarter forms the bottom segment for all years, with the rest in the same order."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "One annual total is printed above each column, including 5.14 above 1959."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Each quarter name sits at the height of its 1960 segment on the right."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White values appear on rust, dark values on grey and annual totals on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Quarter captions align with the colored segments in the rightmost column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Jul–Sep abbreviates July to September as used in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Year and quarter names and numerical labels are horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Quarter labels are dark and the year labels brown-grey on pale cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The prominent July to September line serves as the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The rust segment has the highest numeric value in each of the five annual stacks."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies international airline passengers, quarterly timing during 1956–1960 and millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark headline and brown-grey subtitle contrast with cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The citation identifies the AirPassengers series in R and names the three authors."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The citation uses dark brown-grey on cream."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart. The rust-colored July–September segments sit on a single baseline with three separate gray rectangles stacked above each one."
+          }
+        },
+        "midnight": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Each passenger count covers a distinct three-month block of the year."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Five stacks compare annual passenger totals."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Each stack comprises one light blue and three slate parts."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Jul–Sep begins at the shared zero under the same three grey layers in every stack."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "White totals sit above all five stacks, from 3.94 above 1956 through 5.71 above 1960."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "The labels at right align vertically with the segments of the last column."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values use near-black on light blue and white on slate segments and navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The date text beneath columns and quarter text at the right assign both dimensions directly."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Jul–Sep is the same period the headline spells out."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Quarter and year labels read left to right on horizontal baselines."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White quarter names and light slate years stand on navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The top bold white line identifies the busiest quarter."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Light blue Jul–Sep values 1.17, 1.34, 1.4, 1.57 and 1.74 are the largest within their columns."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle states international airline passengers by quarter, 1956–1960 and millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light slate subtitle use dark navy behind them."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line names Box, Jenkins and Reinsel and the AirPassengers series in R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The light slate source stands out on navy."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains no line chart. White totals sit above five separate stacks on the dark background, and black numerals sit inside the light blue bottom blocks."
+          }
+        },
+        "neutral": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Each stack contains the four distinct calendar-quarter passenger volumes."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "1956, 1957, 1958, 1959 and 1960 have their own totals."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "There are four segments in every column."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Blue Jul–Sep anchors every stack and the other three quarters keep the same relative position."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "Annual numbers 3.94, 4.42, 4.57, 5.14 and 5.71 are above the columns."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "The four names sit to the right at the heights of their 1960 segments."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White values are on blue and dark values are on lighter grey or white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The years align with the stacks and the names align with the rightmost segments."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The main label Jul–Sep matches the July to September title language."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text labels have horizontal baselines."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark quarter and grey year labels appear on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold finding introduces the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "July to September is the largest displayed quarter in each annual stack."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies the international passenger measure, date range, quarterly breakdown and millions unit."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black title and deep grey subtitle contrast with white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names AirPassengers (R datasets) and Box, Jenkins and Reinsel."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The attribution is dark grey against white."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is present. At the right edge of the 1960 stack, Jan–Mar aligns with the 1.23 rectangle and Apr–Jun aligns with 1.47."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The plotted passenger counts include no negative values. The shortest stack is 1956, which still totals 3.94 million and includes a positive 0.878 segment."
+          }
+        },
+        "technical": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Every year consists of counts for four separate quarters."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "The five year labels along the bottom correspond to five totals."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "There are exactly four filled layers in each stack."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Jul–Sep is the dark blue baseline layer in all five columns and the rest have consistent order."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "The totals are individually printed above the tops, including 4.57 for 1958."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Oct–Dec, Apr–Jun, Jan–Mar and Jul–Sep sit level with the corresponding final segments."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The marks do not form an IBCS line series."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White values contrast with dark blue and navy values with grey segments and pale ground."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each year is centered below its stack and each quarter name is level with its segment in 1960."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's July to September corresponds directly to Jul–Sep at the right."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Year names, ranges and figures are all horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark quarter and year labels sit on pale grey."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold July to September headline titles the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The navy segment has the highest passenger count of the four quarters in all five years."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives international airline passengers by quarter for 1956–1960 in millions."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy headline and slate subtitle on pale grey are strongly separated."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The attribution identifies the authors and the AirPassengers series in R datasets."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate citation text sits on pale grey."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "There are no negative segments. All stacks rise from the baseline, including the 1956 stack with 1.17 at the base and 0.883 in the top segment."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5bd675852e0da8fd4b5435a9c2764bda0bb989e4ab953f978348d1f4938e3114",
+      "checklist": "sha256:6571d1b5d8994a122b314622901a7496ac413c47f8889add2f040e91405bdf3e",
+      "images": {
+        "clinical": "sha256:398f685fb865e6bc3b09ebb6d6454c63c19a4263b6ce955fb1caa209098c3ae5",
+        "consulting": "sha256:63308e85b4f1d80dd8d202ee57d59dbe3e52644e014d5fcc5fdc458da24a50b7",
+        "editorial": "sha256:a9e8e7a8ec0017ae21e7cda7875bbc4c800ee8bdde75fc55ff83d23ece1b3cf0",
+        "midnight": "sha256:2c17a9ed8850322f06b1858bc52f59bc8cb3727c4e6bdaaf21618d14e6c58e6a",
+        "neutral": "sha256:9bf43762979dd1f9f7ee40c779b486087d21fd69994418f5b9146f90bcadaae7",
+        "technical": "sha256:165111f70fde7ebe515afab92a2c960a008f2ac9570e4fde6bdb4c638f3ce694"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Each year is divided into passenger counts for four distinct quarters, with 1960 showing 1.74, 1.23, 1.47 and 1.28 million."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Five separate stacks rise from the same line, starting at 1956 and ending at 1960."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Each column has one blue base and three gray sections, corresponding to the four named quarters."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "The emphasized Jul–Sep part touches the baseline of each year and the other layers repeat Jan–Mar, Apr–Jun and Oct–Dec above it."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "All five tops have a separate total above them, from 3.94 over 1956 to 5.71 above 1960."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "The four quarter names sit beside the 1960 column, with Apr–Jun at the height of the 1.47 section and bold Jul–Sep at 1.74."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "There are no negative segments. The 1956 column starts with positive 1.17 and its three remaining sections build upward."
+          },
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "No 100% normalization applies. The subtitle uses millions and the unequal stack tops are labeled 3.94 for 1956 and 5.71 for 1960."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside labels on horizontal bars appear. The total of 4.42 is over the upright 1957 stack."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The positive outside label 4.57 sits above the 1958 stack, like each of the other four totals."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks. The gaps between the blue bases separate years, with values inside the quarter blocks."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no line series. It places passenger values in filled rectangular segments and totals above them."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values are shown. The two 0.88 labels in 1956 are both above the baseline in positive segments."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No printed data value exceeds three digits. In millions the highest total fits as 5.71, and segment examples include 1.28 and 1.74."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The in-bar 1.74 is white on deep blue, while the 1.23 immediately above it is dark on gray and the 5.71 total is dark on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 1959 year is centered under its stack and the right-hand Jan–Mar label is level with the matching 1960 segment."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Jul–Sep is the same quarter called July to September in the headline, expressed with familiar month abbreviations."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The year labels and the quarter labels all stand upright, including Oct–Dec beside the top of the last stack."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no very long categories. The axis uses four-digit years and Apr–Jun fits on a single line beside the last bar."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside horizontal bars. The dates center beneath vertical stacks and quarter names sit at right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray years and dark quarter names have a white background, including the bold label beside the blue base."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold line beginning July to September is clearly set off as the title above the passenger subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title names July to September as busiest each year, and the highlighted bottom segment is largest in all five stacks."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline runs from July through every year in nine words on one line."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with July to September and immediately calls it the busiest quarter."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies passengers in millions, the international air travel scope, and the quarterly breakdown for 1956–1960."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The heading block gives millions of international airline passengers for 1956–1960 but names no reporting carrier or aggregate reporting entity."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark bold finding and the slate passenger subtitle are distinct against the white area above the chart."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source credits Box, Jenkins and Reinsel and names the AirPassengers series in R datasets."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source occupies the first line below the 1956–1960 tick labels."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The S in Source lines up under the start of the baseline and the left edge of the title block."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The AirPassengers attribution stays dark blue-gray against plain white, including its short closing parenthetical."
+          }
+        },
+        "consulting": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "The four slices give quarterly passenger volumes. The 1957 stack separates 1.34, 0.97, 1.13 and 0.99 million by quarter."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "The side-by-side year stacks include a shorter 1956 column, three intermediate years, and the highest column at 1960."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "There are four bands per year. Three boundaries divide the 1960 stack into the bright base and three named gray quarters."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "The vivid base is Jul–Sep in each column, directly under the Jan–Mar layer with Apr–Jun and Oct–Dec higher up."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "The 4.42, 4.57 and 5.14 labels climb over the middle three stack tops, with the first and last also labeled."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Oct–Dec and Apr–Jun sit level with the upper two sections of the rightmost column in the open margin."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No segment goes below zero. Even the smallest upper block of the first column carries a positive 0.88."
+          },
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "The stacks carry absolute passenger counts in millions rather than 100% shares, so the 5.71 stack is taller than the 3.94 one."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars have outside labels. The separate 5.14 number floats above a vertical stack for 1959."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The outer totals run just above each gray cap, including 3.94 at the left and the highest 5.71 on the right."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks appear. The chart shows separate passenger totals such as 4.42 and 4.57 for adjacent years."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart is present. The blue 1.57 and gray 1.29 for 1959 are labeled rectangles within one column."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values are visible. The small Jan–Mar layer of 1957 reads 0.97 and rises above a positive base."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "The passenger value labels are already three digits or fewer, including the 4.42 total and 0.99 in the cap below it."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White numerals read clearly on the saturated blue base, and the dark 0.97 remains clear even on the darkest gray tier."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 1960 label centers below the rightmost stack while the bold Jul–Sep label aligns with the bright 1.74 block."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The short Jul–Sep label translates directly to the headline's July to September, which the subtitle calls a quarter."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The numeric totals and bottom year labels read across, as do the quarter names outside the last column."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category name is long. The quarter labels are compact pairs of months and the x axis just shows years."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category captions accompany horizontal bars. The time labels sit below vertical columns such as the leftmost 1956 stack."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark-navy quarter names at right and dark-gray years beneath the baseline sit on unobstructed white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The biggest dark navy text is the single-line title stating the busiest quarter."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The finding names the blue baseline quarter as busiest, and even at the left 1.17 exceeds 1.00 and both 0.88 labels."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The bold title uses nine words, with every year closing the line."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with the relevant months and the busiest-quarter finding. The period and unit go on the second line."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies the international traffic scope, millions of airline passengers broken down by quarter, and the five years from 1956 to 1960."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The gray subtitle identifies the passenger measure, millions and 1956–1960. It leaves the reporting carrier or aggregate entity unnamed."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The large navy heading and smaller dark-gray context both retain strong contrast on white in the area above the stacks."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer refers to the AirPassengers series in R datasets and credits it to Box, Jenkins and Reinsel."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Right under the dates, the next text line is the source credit."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The left edge of the source line lines up with the heading and the left endpoint of the thin gray baseline."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The medium-dark gray credit stays legible through the author names and the R datasets text on white."
+          }
+        },
+        "editorial": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "The warm stack shows four separate time periods per year. For 1958 the blocks are Jul–Sep 1.40, Jan–Mar 1.02, Apr–Jun 1.15 and Oct–Dec 1.01 million."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "The progression from 3.94 to 5.71 is shown as five columns, with 4.57 roughly in the middle of the run."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "The 1959 column has a rust base and three gray tiers, and the same four-part division appears throughout."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "The rust Jul–Sep sections all end at the shared bottom line and carry the Jan–Mar, Apr–Jun and Oct–Dec layers in that order."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "The tops carry their totals at different heights, with 3.94 over the smallest stack, 5.14 over the next-to-last, and 5.71 over the tallest."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "The bold Jul–Sep name lines up with the rust base of 1960 and the three remaining quarter captions align with its gray tiers."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "There are no negative segments. The rust 1.40 block begins at the bottom line and all 1958 blocks are above it."
+          },
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "There is no 100% normalization. Annual totals in millions are printed as amounts, such as 4.57 and 5.14, above different-height stacks."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "There are no outside labels for horizontal bars. The values that sit outside their marks, such as 3.94, are above upright stacks."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The positive year totals sit over the caps with a cream gap, including 4.57 centered above the middle cap."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks are shown. The rust 1.34 and 1.40 occupy their own yearly stacks and the chart draws no change between them."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "The chart has no line series. Each data label sits in or immediately above a rectangular stack."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "There are no negative values. The fourth column prints positive numbers from 1.57 in the rust base to 1.17 in the upper gray tier."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label has over three digits. The labels above the final two stacks read 5.14 and 5.71 in millions."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white 1.40 stands out on rust, and the dark 1.02 above it has clear strokes on the darker gray tier."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Apr–Jun is positioned alongside the 1.47 band of the 1960 stack, and 1960 is centered below the same stack."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The abbreviated Jul–Sep repeats the full month range in the title using customary month names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The strip of year labels reads across the bottom, and Jan–Mar and the other quarter names read across at right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The chart has no very long categories. Four-digit years and short labels such as Oct–Dec fill each category slot comfortably."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels to the side of horizontal bars. The five year captions sit under vertical stacks with quarter names beside the last one."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Quarter names are near-black on cream and the warm-gray dates are well defined below the baseline."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold single-line title about the busiest quarter starts the text block above the cream plot."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title claims that Jul–Sep leads every year. At 1959 the rust base reads 1.57 against gray values of 1.11, 1.29 and 1.17, and the same pattern holds across the chart."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is a nine-word sentence that opens with July to September."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "July to September and busiest quarter come before the scope and dating information in the second line."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The context line calls out international airline travel and reports passengers by quarter in millions over 1956–1960."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "International airline passengers by quarter in millions and the period are given, with no named carrier, network or reporting entity in either heading line."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The warm near-black headline and darker tan subtitle both have good separation from the cream background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line below the years names the AirPassengers series, its R datasets collection, and Box, Jenkins and Reinsel."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution sits beneath the horizontal date row without intervening chart content."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source starts at the left margin shared by the heading rather than following the indent of the first rust stack."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The credit text is dark enough against cream to distinguish the dataset name and all three surnames."
+          }
+        },
+        "midnight": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "The midnight chart partitions each annual passenger count by four non-overlapping month ranges. For 1959 the light-blue 1.57 is one of four counts in millions."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "Five stacks from 1956 through 1960 are visible against the dark field, with totals from 3.94 to 5.71."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Dark dividers define four parts in each year. Above the blue 1.74 in 1960 are exactly three gray parts."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "The lightest color picks out Jul–Sep at the axis in each stack, with Jan–Mar, Apr–Jun and Oct–Dec taking the same positions above it."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "Five white totals are suspended over the slate caps, including 5.14 just left of 5.71."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Next to the 1960 stack, Jan–Mar is level with 1.23 and Oct–Dec is level with 1.28. The other two captions follow that alignment."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No negative sections appear. Every blue base grows up from the horizontal line, with gray quarters stacked higher."
+          },
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "No common 100% height is used. The 1957 and 1960 stacks top out at 4.42 and 5.71 million respectively."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars carry outside values. For example the freestanding 5.71 sits vertically above 1960."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "All the exterior white figures clear their stack tops. The 4.42 appears in the navy gap directly over the 1957 cap."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "The plot lacks variance marks. It shows separate annual columns with figures like 5.14 over 1959 and 5.71 over 1960."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series with points. The horizontal rule supports upright stacks, and quarterly figures such as 1.57 sit inside them."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values appear. The two positive 0.88 entries in 1956 are light text in gray layers above the blue base."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No data label exceeds three digits. The in-stack 1.40 and the above-stack 4.57 already use the subtitle's millions scale."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "In 1960 the dark 1.74 is clearly visible on light blue, while 1.23 changes to pale text on the darker slate tier."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 1958 caption is directly beneath the middle column, and the bold Jul–Sep label sits level with the rightmost blue section."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The bold Jul–Sep at the side is the ordinary abbreviation of the same months written out at the start of the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The column dates, right-side month ranges and centered numbers all read across on horizontal lines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "There are no very long categories. Jan–Mar and Oct–Dec are short month spans, and the baseline has years only."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no labels alongside horizontal bars. The pale year captions sit below the upright stacks, with the quarter names beside the last stack."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The muted pale years are readable on navy below the baseline, and the quarter names are brighter still in the right margin."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The title is a heavy white line above a lighter-weight slate subtitle in the upper-left corner of the content area."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The chart highlights the largest segment on every stack in blue, matching the heading about July to September leading in each year."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The single bold line begins with the month range and fits the entire finding in nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first words name the quarter and the rest of that line says what distinguishes it, before the finer-grained context underneath."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The line under the finding gives a quarterly count of international airline passengers in millions and the time span 1956–1960."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The slate subtitle supplies the unit and dates, but the two header lines identify only international airline traffic broadly, with no named reporting entity."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline's bright white and the subtitle's light blue-gray are both visibly distinct from the matte navy backdrop."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line beneath the chart identifies the AirPassengers series in R datasets and gives its three credited authors."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution is the first text row underneath the five year labels and occupies the open bottom of the chart area."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The pale source line is aligned to the same left start as the headline and plot baseline."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The light slate letters in AirPassengers series hold their shape on the dark background below the baseline."
+          }
+        },
+        "neutral": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "The passenger volumes are assigned once to distinct quarters, for example 1960 breaks into 1.74 at bottom, then 1.23, 1.47 and 1.28 million."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "The chart places the five annual totals side by side so the short 3.94 and tall 5.71 can be compared directly."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "The five stacks share a four-part structure, with one highlighted section plus the three quarter names mapped to gray."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "The blue band is consistently the Jul–Sep band at zero, with three increasingly light tiers in the Jan–Mar to Oct–Dec order above it."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "A distinct black number tops each stack, with 4.57 directly over 1958 and 5.71 directly over 1960."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "Four names are printed down the right margin, with Oct–Dec beside 1.28 and Jul–Sep next to 1.74."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No segment is negative. The 1.74 segment in 1960 rises from the baseline and its three gray parts extend the column upward."
+          },
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "No 100% normalization is used. The 4.42 million stack for 1957 is visibly below the 5.14 million stack for 1959."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No outside labels on horizontal bars are present. The 1958 total 4.57 sits above the stack cap on white."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The positive totals occupy the open space above the five column ends, including 5.14 centered over 1959."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance symbols appear. A white gap separates each upright column, with its own total above and no delta displayed."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line plot. The figure puts values such as 1.13 in the middle of filled quarterly bands."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "The image presents no negative values. The 1958 labels from 1.01 to 1.40 are positive passenger counts in the stack."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No data value needs more than three digits. The stack for 1959 prints 1.57 inside its base and 5.14 above its cap."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 1.57 on the blue 1959 base is white. The dark labels on the grays and the white area above the stacks are clear as well."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 1957 date sits under the second stack and the four captions at right sit level with the parts of the fifth."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The highlight is named Jul–Sep, using the same month names as the headline's July to September with the usual short forms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The Oct–Dec and Jul–Sep names beside the stack are horizontal, as are the dates under it."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No category wording runs long. The closely neighboring year captions are just 1956 through 1960, and none of the month pairs needs a second line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars have side captions. There is a centered row of years under upright marks and a separate column of quarter captions at right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The year row is gray and the quarter names black against white. The bold Jul–Sep stays plainly distinct in the margin."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The plot has a clearly identifiable bold heading before the smaller line specifying the measure and units."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The title's busiest-quarter claim matches the higher values in blue. In 1960 its 1.74 exceeds 1.47, 1.28 and 1.23."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "From the opening July to the closing year, the title fits all nine words above the subtitle."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The subject July to September opens the title and leads straight into the finding that this was the busiest quarter."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle says international airline passengers, the quarterly grouping, 1956–1960, and millions."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The subtitle ends in 1956–1960, millions and identifies the traffic as international, but neither title line identifies a reporting carrier or aggregate entity."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black heading and dark-gray subtitle are readable as separate lines on the white field."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The attribution gives both the named AirPassengers series and its location in R datasets, following Box, Jenkins and Reinsel."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source follows immediately below the date captions and runs through the open area underneath the stacks."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The footer is flush left with the title and the baseline's left endpoint, just to the left of 1956."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The dark-gray footer on white clearly renders the small R datasets text and the preceding attribution."
+          }
+        },
+        "technical": {
+          "stack-parts": {
+            "answer": "yes",
+            "evidence": "Airline passengers are split among discrete calendar quarters. The 1959 column adds the Jul–Sep 1.57 and three separate gray quarterly counts."
+          },
+          "stack-several-totals": {
+            "answer": "yes",
+            "evidence": "The leftmost 1956 stack and rightmost 1960 stack bookend three more annual totals on the same baseline."
+          },
+          "stack-segments": {
+            "answer": "yes",
+            "evidence": "Each of the five stacks is divided into the four quarters shown at right, including the dark-blue base and exactly three gray sections."
+          },
+          "stack-key-on-base": {
+            "answer": "yes",
+            "evidence": "Jul–Sep is the dark-blue band at zero all the way across, and the right-side captions identify the repeating order above it."
+          },
+          "stack-totals-above": {
+            "answer": "yes",
+            "evidence": "All five totals are printed beyond the column ends. The middle 4.57 is distinctly above its top block labeled 1.01."
+          },
+          "stack-part-names": {
+            "answer": "yes",
+            "evidence": "The quarter names sit right of 1960 with Apr–Jun centered at 1.47, Jan–Mar at 1.23 and the two outer names at their corresponding layers."
+          },
+          "stack-negative": {
+            "answer": "n/a",
+            "evidence": "No quarterly segment is negative. The deep-blue 1957 base starts at the bottom line and is topped by three positive counts."
+          },
+          "stack-hundred": {
+            "answer": "n/a",
+            "evidence": "There is no 100% variant in this image. It uses actual passenger totals in millions, so the stack for 1960 visibly clears the one for 1958."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with outside values appear. The 4.42 total is centered in the gap above a vertical 1957 stack."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The dark positive totals rise over the columns from 3.94 at left to 5.71 at right, each separated from its column by a pale gap."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "There are no variance marks or their labels. A direct stack shows the 1960 quarter values and the single total 5.71."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line series. The only horizontal line at the base is an axis, and values are placed inside the rectangles or above their tops."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative value is printed. The 1960 stack shows positive 1.74, 1.23, 1.47 and 1.28."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value label is longer than three digits. The figure uses the millions unit so the highest total can appear as 5.71."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white 1.17 stands out on the navy base of 1956, with dark 0.88 labels visible on both gray sections that carry that value."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The four side captions match the segment heights in 1960, with Oct–Dec level with the top section and Jul–Sep centered at the base."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Jul–Sep beside the dark-blue tier abbreviates July to September from the finding using recognizable month names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The year 1960 is horizontal under the right stack and its four quarter names are horizontal outside it."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category appears. Jul–Sep and the other month spans are brief, and dates like 1958 are just four characters."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No categories are beside horizontal bars. The years are centered beneath the upright stacks, including 1959 under the fourth column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The slate years and navy quarter captions read clearly on the blue-white sheet outside the colored bars."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The prominent dark sentence about July to September is visually the chart title, above the slightly smaller passenger context."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline points to the busiest quarter every year, and across the blue base the values 1.17, 1.34, 1.40, 1.57 and 1.74 lead their respective stacks."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The one-line heading contains nine words, counting July to September as the first three."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The heading places July to September right at the start and calls it the busiest quarter before the separate line of statistics context."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The blue-gray context line states international traffic coverage and measures passengers by quarter in millions from 1956–1960."
+          },
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The heading specifies millions of international airline passengers by quarter and dates the series, but leaves the reporting carrier or aggregate entity unspecified."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The pale cool background provides clear contrast for the bold navy finding and the smaller dark slate text under it."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The attribution identifies the AirPassengers series in the R datasets collection as well as Box, Jenkins and Reinsel."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source sits under the five calendar years, with just white space below it."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The line runs from the same left margin as the title, to the left of the edge of the first stack."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The slate attribution remains distinct from the pale background through the AirPassengers series and its parenthetical collection name."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-      "freshHash": "sha256:56275248e20609a0affa3712e62238111348b655c2f76a18620d9a0cec358203",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-      "freshHash": "sha256:4052a91ca877ea9099409765a458a9198882c149c891fb2773b1d19993834f28",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-      "freshHash": "sha256:8d13ae1fc5b55364cd0565df0764860a879c88ae754df8b5f3329095f651945a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-      "freshHash": "sha256:f74244ccf0a0f4a1dc5440740329d5f29ece8e90891f34fa5abad1b4851d0a94",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-      "freshHash": "sha256:572570dbd3c494a9b505e4bd5ce7c34fc313f032b150770ff00672c16674586b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
-      "freshHash": "sha256:c7bdd5fcfb7e75bda05d927e319b14186b2539838da57b1b234e0641a34c6f3a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

@@ -111,6 +111,19 @@ export const targetAgainstActual = defineBlock({
     const markMax = (2 * reach * barMax) / barShare
     const labelReach = Math.min(reach, markMax / (2 * pitch))
     const targetWords = shared === null ? target : `${target} (${said(shared)})`
+    const valueGap = kit.number("{part.value-label.gap}")
+    const nameRoom = Math.min(
+      kit.number("{layout.region.barNames.w}"),
+      Math.max(...rows.map(([name]) => kit.labelSize(name).w)),
+    )
+    const valueRoom = Math.max(
+      ...rows.map(
+        ([, value, aim]) =>
+          kit.labelSize(value === null ? noValue : aim === null ? `${said(value)}, ${noTarget}` : said(value)).w,
+      ),
+    )
+    const plotRoom =
+      kit.number("{sizing.targetAgainstActual.minimum.w}") - nameRoom - valueRoom - kit.number("{gap.group}")
     const { key: legend, labels } = kit.legendNames(
       [
         {
@@ -147,6 +160,12 @@ export const targetAgainstActual = defineBlock({
     )
     const marks: readonly Child[] = rows.flatMap(([name, value, aim], i) => {
       const key = keyAt(i)
+      const valueText = value === null ? noValue : aim === null ? `${said(value)}, ${noTarget}` : said(value)
+      const coversTarget =
+        value !== null &&
+        aim !== null &&
+        aim > value &&
+        ((aim - value) / domain) * plotRoom <= kit.labelSize(valueText).w + 2 * valueGap
       return [
         kit.part(
           "label",
@@ -175,11 +194,11 @@ export const targetAgainstActual = defineBlock({
           "value-label",
           {
             name: `Value: ${key}`,
-            text: value === null ? noValue : aim === null ? `${said(value)}, ${noTarget}` : said(value),
+            text: valueText,
             emphasis: light.value([name, value]),
             side: "right",
           },
-          { plot: { x: "end", y: i } },
+          { plot: { x: coversTarget ? aim : (value ?? aim ?? 0), y: i } },
         ),
       ]
     })

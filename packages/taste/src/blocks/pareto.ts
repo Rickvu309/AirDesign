@@ -141,7 +141,7 @@ export const pareto = defineBlock({
         kit.part(
           "reference-line",
           { name: "Leading causes guide", orientation: "vertical" },
-          { plot: { x: vital - half, y: [0, at] } },
+          { plot: { x: vital - half, y: [0, total] } },
         ),
         kit.part("point", { name: "Vital marker" }, { plot: { x: vital - half, y: at } }),
         kit.part(

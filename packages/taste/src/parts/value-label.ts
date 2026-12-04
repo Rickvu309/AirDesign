@@ -88,7 +88,7 @@ export const valueLabel = definePart({
     const look = {
       style: styles[size],
       bold: size !== "headline" && emphasis === "emphasised",
-      ...(size === "headline" ? { figures: "tabular" as const } : {}),
+      ...(size === "headline" || figures === "tabular" ? { figures: "tabular" as const } : {}),
       ...(on === "accent" ? { color: onAccent } : {}),
     }
     return side === "none"

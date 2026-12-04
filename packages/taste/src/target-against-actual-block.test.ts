@@ -49,17 +49,17 @@ describe("the target against actual block", () => {
     expect(downward(given, regions)).toEqual(["South", "North", "Central", "East", "West", "Coast"])
   })
 
-  it("prints every actual in one column after the bars", () => {
+  it("labels short and long actual bars beside their ends", () => {
     const chart = drawn("target-against-actual", {})
-    const column = chart.at("Value: North").x
     regions.forEach((region, i) => {
       const value = chart.at(`Value: ${region}`)
       expect(chart.text(`Value: ${region}`).chars).toBe(String(actuals[i]))
-      expect(value.x).toBeCloseTo(column)
       expect(middle(value)).toBeCloseTo(middle(chart.at(`Bar: ${region}`)))
       expect(value.x).toBeGreaterThanOrEqual(right(chart.at(`Bar: ${region}`)) - 0.01)
-      expect(value.x).toBeGreaterThanOrEqual(right(chart.at(`Target: ${region}`)) - 0.01)
     })
+    expect(chart.at("Value: North").x).toBeCloseTo(right(chart.at("Bar: North")))
+    expect(chart.at("Value: South").x).toBeCloseTo(right(chart.at("Bar: South")))
+    expect(chart.problems()).toEqual([])
   })
 
   it("draws the mark alone with n/a for a missing actual, and the bar alone with no target for a missing target", () => {
