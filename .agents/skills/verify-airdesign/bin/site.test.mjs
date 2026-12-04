@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { appPlaceholder, fakeOrigins, moveLocation, siteFile, siteKey, withAppOrigin } from "./site.mjs"
+import { appPlaceholder, builtSite, fakeOrigins, moveLocation, siteFile, siteKey, withAppOrigin } from "./site.mjs"
 
 function dist() {
   const root = mkdtempSync(path.join(os.tmpdir(), "site-dist-"))
@@ -63,5 +63,44 @@ describe("siteKey", () => {
     expect(siteKey(repo)).toBe(first)
     writeFileSync(path.join(repo, "apps/site/src/a.astro"), "two")
     expect(siteKey(repo)).not.toBe(first)
+  })
+})
+
+describe("builtSite", () => {
+  function repoWithSite() {
+    const repo = mkdtempSync(path.join(os.tmpdir(), "site-repo-"))
+    mkdirSync(path.join(repo, "apps/site/src"), { recursive: true })
+    writeFileSync(path.join(repo, "apps/site/src/a.astro"), "one")
+    return repo
+  }
+
+  it("builds on the repo's own disk, copies the result to the cache and leaves no build folder", () => {
+    const repo = repoWithSite()
+    const root = mkdtempSync(path.join(os.tmpdir(), "site-cache-"))
+    let outDir = ""
+    const build = (_repo, out) => {
+      outDir = out
+      mkdirSync(path.join(out, "sign-in"), { recursive: true })
+      writeFileSync(path.join(out, "index.html"), "<p>home</p>")
+    }
+    const site = builtSite(repo, root, build)
+    expect(outDir.startsWith(path.join(repo, "apps/site") + path.sep)).toBe(true)
+    expect(existsSync(outDir)).toBe(false)
+    expect(site.built).toBe(true)
+    expect(readFileSync(path.join(site.dist, "index.html"), "utf8")).toBe("<p>home</p>")
+    expect(builtSite(repo, root, build).built).toBe(false)
+  })
+
+  it("removes the build folder when the build fails", () => {
+    const repo = repoWithSite()
+    const root = mkdtempSync(path.join(os.tmpdir(), "site-cache-"))
+    let outDir = ""
+    const build = (_repo, out) => {
+      outDir = out
+      mkdirSync(out, { recursive: true })
+      throw new Error("astro failed")
+    }
+    expect(() => builtSite(repo, root, build)).toThrow("astro failed")
+    expect(existsSync(outDir)).toBe(false)
   })
 })
