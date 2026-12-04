@@ -108,6 +108,7 @@ function connected(
   const projection = queueProjection()
   let running: Promise<Synced> | undefined
   let wanted = false
+  let halted = false
   const listeners = new Set<() => void>()
   let role = firstRole
   let lost = 0
@@ -308,7 +309,7 @@ function connected(
         })
       } else if (refusal === "size" || refusal === "field") {
         drop(once, { refused: refusal === "size" ? "limit" : "shape" })
-      } else if (refusal === "stale") return offline
+      } else if (refusal === "stale" || refusal === "server") return offline
       else if (refusal === "owner") {
         const access = await since({ deck, rev: server.rev }).catch(() => undefined)
         if (access?.ok === false && (access.refusal === "owner" || access.refusal === "deck")) {
@@ -336,11 +337,12 @@ function connected(
           wanted = false
           result = await drain()
           link = result.ok ? "reached" : result.reason
+          halted = !result.ok && result.reason === "blocked" && result.refusal !== "session"
           if (!result.ok && !wanted) break
         }
       } finally {
         running = undefined
-        if (link !== "reached") following.wake()
+        if (link === "offline") following.wake()
         tell()
       }
       return result
@@ -518,7 +520,7 @@ function connected(
     pause: options.pause,
     role: () => role,
     send: () => {
-      if (queue.length > 0) void sync()
+      if (queue.length > 0 && !halted) void sync()
     },
   })
 

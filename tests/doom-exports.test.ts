@@ -40,7 +40,7 @@ it("hands other packs only the Doom names they import", () => {
     paletteColorVars paraWrite paragraphAligns parentOf parseTheme pasteWrites pictureFit pictureProblems
     placeArrowheads placeBox placeSlide presetHolds presetOutline propOf props readColor readEdit readFold
     readIntent readLanded readLinkAddress readNodeId readRunEdit readRuns readStoredNode redactDeck redactable
-    refitBox reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots
+    refitBox refusalKinds reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveVariables returningRoots
     rev revsToJson routeDistance routeSpots runsToJson sameColor sameValue shapeNames siteSpot slideBackground
     slideClone slideGroups slideKeyText slideLayoutProblems slideOf slideStartWrites slideStarts slidesOf
     solveLayout spotAlong staleBindings storedFace strokeDash styleWrite svgToInk textArea textFont

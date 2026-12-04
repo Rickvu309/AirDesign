@@ -82,8 +82,19 @@ it("decodes the revision an edit landed at, or the doom's own refusal with the n
     refusal: "edit",
     refused: "cycle",
   })
-  expect(doomRoutes.edit.result({ ok: false, refusal: "edit", refused: "unknown" })).toEqual(payload)
-  expect(doomRoutes.edit.result({ ok: false, refusal: "nonsense" })).toEqual(payload)
+})
+
+it("decodes every kind doom refuses with, and reads a refusal it does not know as one worth trying again", () => {
+  for (const refused of doom.refusalKinds)
+    expect(doomRoutes.edit.result({ ok: false, refusal: "edit", refused })).toEqual({
+      ok: false,
+      refusal: "edit",
+      refused,
+    })
+  const again = { ok: false, refusal: "server" }
+  expect(doomRoutes.edit.result({ ok: false, refusal: "edit", refused: "text-limit" })).toEqual(again)
+  expect(doomRoutes.edit.result({ ok: false, refusal: "nonsense" })).toEqual(again)
+  expect(doomRoutes.edit.result({ ok: false })).toEqual(again)
 })
 
 it("decodes a catch-up into the head and the landed edits as sent, left for the reader of the doom they land on", () => {

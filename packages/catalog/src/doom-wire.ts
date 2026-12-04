@@ -63,16 +63,8 @@ export type DoomRan = DoomResult<{
 export const screenshotsWantedMilliseconds = 120_000
 
 const payload: DoomRefusal = { ok: false, refusal: "payload" }
-const refusedKinds: readonly string[] = [
-  "shape",
-  "limit",
-  "cycle",
-  "person",
-  "missing",
-  "stale",
-  "run-fenced",
-  "last-slide",
-]
+const again: DoomRefusal = { ok: false, refusal: "server" }
+const refusedKinds: readonly string[] = doom.refusalKinds
 
 export const readDoomEdit = readInput(
   z.strictObject({ deck: deckInput, edit: z.record(z.string(), z.unknown()) }),
@@ -136,7 +128,7 @@ function refusalOf(body: Record<string, unknown>): DoomRefusal {
   const { refusal } = body
   if (refusal === "edit") {
     const { refused, node, prop } = body
-    if (typeof refused !== "string" || !refusedKinds.includes(refused)) return payload
+    if (typeof refused !== "string" || !refusedKinds.includes(refused)) return again
     return {
       ok: false,
       refusal: "edit",
@@ -147,7 +139,7 @@ function refusalOf(body: Record<string, unknown>): DoomRefusal {
   }
   return typeof refusal === "string" && (doomRefusals as readonly string[]).includes(refusal)
     ? { ok: false, refusal: refusal as (typeof doomRefusals)[number] }
-    : payload
+    : again
 }
 
 function decode<Value>(

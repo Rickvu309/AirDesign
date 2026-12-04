@@ -47,8 +47,7 @@ export async function post(path: string, body: unknown, signal?: AbortSignal): P
   if (response.status >= 500) throw new TypeError(`AirDesign did not answer: ${String(response.status)}`)
   const answer: unknown = await response.json().catch(() => undefined)
   if (answer !== undefined) return answer
-  if (response.ok) throw new TypeError(`AirDesign's answer was cut off: ${String(response.status)}`)
-  return null
+  throw new TypeError(`AirDesign's answer was unreadable: ${String(response.status)}`)
 }
 
 export function httpDoomRemote(): DoomRemote {

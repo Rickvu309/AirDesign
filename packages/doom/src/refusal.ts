@@ -75,8 +75,19 @@ export type Expectation =
   | { readonly code: "one-of"; readonly options: readonly string[] }
   | { readonly code: "path-length"; readonly max: number }
 
+export const refusalKinds = [
+  "shape",
+  "limit",
+  "cycle",
+  "person",
+  "missing",
+  "stale",
+  "run-fenced",
+  "last-slide",
+] as const
+
 export type Refusal = {
-  readonly refused: "shape" | "limit" | "cycle" | "person" | "missing" | "stale" | "run-fenced" | "last-slide"
+  readonly refused: (typeof refusalKinds)[number]
   readonly node?: NodeId
   readonly prop?: WriteKey
   readonly field?: string
