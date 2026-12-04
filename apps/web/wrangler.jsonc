@@ -24,6 +24,8 @@
       "/account/agents/revoke",
       "/decks/*",
       "/doom/*",
+      "/templates/*",
+      "/creators/profile",
       "/feedback",
       "/crash",
       "/intercom/token",

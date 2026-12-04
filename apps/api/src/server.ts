@@ -1,5 +1,4 @@
 import { fontRouteList } from "./platform/font-route.js"
-import type { LayoutComparison } from "@airdesign/fonts"
 import { servedFontMetrics } from "./platform/font-metrics.js"
 import { FontSource } from "./platform/font-source.js"
 import { randomUUID } from "node:crypto"
@@ -25,12 +24,10 @@ import {
 import { acceptCode, acceptLink, accountPeople, findAccess, issueMail, openSmokeSession } from "./account/account.js"
 import { agentKey, airaName } from "./oauth/agent-key.js"
 import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
-import type { FeedbackSender } from "./account/linear-feedback.js"
 import { accountRouteList } from "./account/account-route.js"
-import { intercomTokenHttp, type IntercomSecrets } from "./account/intercom-token.js"
+import { intercomTokenHttp } from "./account/intercom-token.js"
 import { admitCaller } from "./account/caller-log.js"
 import { accountCookie, clearSessionCookie, keptSeconds, signedInCookies } from "./account/session-cookie.js"
-import type { AiraSettings } from "./aira/aira.js"
 import { Closing } from "./aira/aira-closing.js"
 import { airaRouteList } from "./aira/aira-route.js"
 import { creditsRouteList } from "./usage/credits-route.js"
@@ -42,14 +39,11 @@ import { oauthConsentRoutes } from "./oauth-consent-routes.js"
 import { agentHost } from "./doom/agent-host.js"
 import { DeckScreenshots } from "./doom/deck-screenshots.js"
 import { DeckFollowers } from "./doom/deck-followers.js"
-import { DeckListen } from "./platform/listen.js"
 import { answeredDeckRoutes, type DeckAnswers } from "./platform/deck-answer.js"
-import type { Sender } from "./platform/mail.js"
 import { serveMcp, serveServerCard } from "./mcp/mcp.js"
 import type { Sql } from "./platform/pool.js"
 import { mediaAnswers } from "./doom/media.js"
 import type { OriginalStore } from "./platform/original-store.js"
-import type { PinnedNet } from "./platform/pinned-net.js"
 import { sameSecret } from "./platform/secrets.js"
 import { checkedResource, readUrl } from "./platform/resource.js"
 import { requireDomain, requireOrigin } from "./platform/start-origins.js"
@@ -59,42 +53,12 @@ import { shareRouteList } from "./doom/share-route.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
-import { type InstrumentMcp, refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
+import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
 import { crashReportRoute } from "./crash-route.js"
 import { answerThrow, rememberSignedIn } from "./throw-answer.js"
 import { startBackgroundJobs } from "./background-jobs.js"
-
-export type ApiOptions = {
-  readonly session: Sql
-  readonly deck: Sql
-  readonly listen: DeckListen
-  readonly forwardFeedback?: FeedbackSender
-  readonly send: Sender
-  readonly publicOrigin: string
-  readonly siteOrigin: string
-  readonly cookieDomain?: string
-  readonly now?: () => number
-  readonly mint?: () => string
-  readonly hosts?: readonly string[]
-  readonly resource: string
-  readonly commit?: string
-  readonly smokeToken?: string
-  readonly originals?: OriginalStore
-  readonly fonts?: FontSource
-  readonly recordFontComparison?: (result: LayoutComparison) => void
-  readonly imageNet?: PinnedNet
-  readonly clientNet?: PinnedNet
-  readonly screenshotWait?: number
-  readonly viewHold?: number
-  readonly aira?: AiraSettings
-  readonly closing?: Closing
-  readonly forwardSecret?: string
-  readonly track?: Track
-  readonly crash?: ReportCrash
-  readonly instrumentMcp?: InstrumentMcp
-  readonly intercom?: IntercomSecrets
-}
+import type { ApiOptions } from "./api-options.js"
 
 type ServedOptions = ApiOptions & {
   readonly reports: FeedbackReports
