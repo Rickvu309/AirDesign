@@ -7,7 +7,7 @@ import type { PropName, Props } from "./props.js"
 import { type Keyed, siblingKeys } from "./sibling-keys.js"
 
 type Slot = NonNullable<Props["parent"]>
-type Mint = () => NodeId
+type Mint = (source: NodeId) => NodeId
 
 const skipped = new Set(["id", "rev", "type", "parent"])
 
@@ -33,7 +33,7 @@ function remapped(end: End, map: ReadonlyMap<NodeId, NodeId>): End {
 function copyTree(view: Doom, root: NodeId, slot: Slot, mint: Mint, map: Map<NodeId, NodeId>, writes: Write[]): void {
   const node = view.nodes.get(root)
   if (node === undefined) return
-  const id = mint()
+  const id = mint(root)
   map.set(root, id)
   writes.push({ node: id, prop: "type", value: node.type }, { node: id, prop: "parent", value: slot })
   for (const [key, value] of Object.entries(node)) {

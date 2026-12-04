@@ -37,7 +37,12 @@ export type DoomRefusal =
     }
 
 export type DoomResult<Value> = ({ readonly ok: true } & Value) | DoomRefusal
-export type DoomOpened = DoomResult<{ readonly deck: DeckId; readonly rev: number; readonly fold: doom.Doom }>
+export type DoomOpened = DoomResult<{
+  readonly deck: DeckId
+  readonly rev: number
+  readonly fold: doom.Doom
+  readonly role?: "owner" | "can-edit" | "can-view"
+}>
 export type DoomLanded = DoomResult<{ readonly deck: DeckId; readonly rev: number }>
 export type DoomScreenshotsKept = DoomResult<{ readonly deck: DeckId; readonly missing: readonly doom.NodeId[] }>
 export type DoomCaught = DoomResult<{
@@ -152,9 +157,13 @@ function decode<Value>(
   }
 }
 
+const openRoles = ["owner", "can-edit", "can-view"] as const
+
 const opened = decode((body, deck) => {
   const fold = doom.readFold(body.fold)
-  return whole(body.rev) && fold !== undefined && fold.rev === body.rev ? { deck, rev: body.rev, fold } : undefined
+  if (!whole(body.rev) || fold === undefined || fold.rev !== body.rev) return undefined
+  const role = openRoles.find((known) => known === body.role)
+  return role === undefined ? { deck, rev: body.rev, fold } : { deck, rev: body.rev, fold, role }
 })
 
 const landed = decode((body, deck) => (whole(body.rev) ? { deck, rev: body.rev } : undefined))

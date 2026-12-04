@@ -22,7 +22,7 @@ import {
   readTokenRequest,
   type FormPairs,
 } from "@airdesign/catalog"
-import { acceptCode, acceptLink, findAccess, issueMail, openSmokeSession } from "./account/account.js"
+import { acceptCode, acceptLink, accountPeople, findAccess, issueMail, openSmokeSession } from "./account/account.js"
 import { agentKey, airaName } from "./oauth/agent-key.js"
 import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
 import type { FeedbackSender } from "./account/linear-feedback.js"
@@ -55,6 +55,7 @@ import { checkedResource, readUrl } from "./platform/resource.js"
 import { requireDomain, requireOrigin } from "./platform/start-origins.js"
 import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
+import { shareRouteList } from "./doom/share-route.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
@@ -474,6 +475,13 @@ export const routes: readonly Route[] = [
   crashReportRoute({ signedIn, parsedJson, answerSize }),
   intercomTokenHttp({ signedIn, sendJson, notFound }),
   ...doomRouteList(deckHttp),
+  ...shareRouteList({
+    signedIn,
+    answerSize,
+    parsedJson,
+    sendJson,
+    people: (visit: Visit) => (emails) => accountPeople(visit.options.session, emails),
+  }),
   ...accountRouteList({ signedIn, answerSize, parsedJson, sendJson, clearSessionCookie }),
 ]
 

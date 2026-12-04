@@ -1,3 +1,4 @@
+import type { DeckRole } from "./deck-access.js"
 import * as doom from "@airdesign/doom"
 
 export const partSql = `
@@ -52,7 +53,7 @@ wanted as (
   select n.id from deck.doom_node n join chain on n.parent = chain.id
   where n.deck = $1 and chain.id = any($4::text[]) and chain.type = 'slideRow' and n.type = 'slide'
 )
-select s.owner, s.rev, s.runs, s.elements, s.slides, s.trashed is not null as trashed,
+select deck.deck_role(s.id, $7) as role, s.rev, s.runs, s.elements, s.slides, s.trashed is not null as trashed,
   exists (select 1 from deck.doom_node d where d.deck = s.id and d.type = 'deck') as has_deck,
   (select e.rev from deck.doom_edit e where e.deck = s.id and e.once = $3) as landed,
   coalesce(
@@ -63,7 +64,7 @@ select s.owner, s.rev, s.runs, s.elements, s.slides, s.trashed is not null as tr
 from deck.doom s where s.id = $1`
 
 export type Part = {
-  readonly owner: string
+  readonly role: DeckRole | null
   readonly trashed: boolean
   readonly rev: number
   readonly runs: unknown

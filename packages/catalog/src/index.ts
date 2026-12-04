@@ -109,6 +109,24 @@ export {
   type TokenRequest,
 } from "./wire.js"
 
+export {
+  creatorRoutes,
+  deckRoles,
+  linkAccesses,
+  shareRoutes,
+  templateLimits,
+  templateRoutes,
+  templateScopes,
+  templateVisibilities,
+  type CreatorProfile,
+  type DeckPeople,
+  type DeckRole,
+  type SharedDecks,
+  type TemplatePeople,
+  type TemplateScope,
+  type TemplateSummary,
+  type TemplateVisibility,
+} from "./share-wire.js"
 export { readExecute } from "./execute-wire.js"
 export { readAppState } from "./read-wire.js"
 export { screenshotBytes, screenshotType, type SlideScreenshots } from "./slide-screenshots-wire.js"

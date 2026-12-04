@@ -155,12 +155,15 @@ describe("database migrations", () => {
     ]
     const deckRights = [
       ["account_format", noDelete],
+      ["deck_share", full],
       ["doom", full],
       ["doom_agent_read", noDelete],
       ["doom_edit", "INSERT SELECT"],
       ["doom_node", noDelete],
       ["media", "DELETE INSERT SELECT"],
       ["original_delete", full],
+      ["template", full],
+      ["template_share", full],
     ] as const
     const tables = await admin.query<{ name: string; tableowner: string }>(
       `select schemaname || '.' || tablename as name, tableowner from pg_tables

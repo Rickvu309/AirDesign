@@ -187,6 +187,13 @@ function readAddress(raw: unknown): string | undefined {
   return email
 }
 
+export const emailInput = z.string().transform((raw, ctx) => {
+  const email = readAddress(raw)
+  if (email !== undefined) return email
+  ctx.issues.push({ code: "custom", message: "email", input: raw })
+  return z.NEVER
+})
+
 export function readEmail(raw: unknown): { ok: true; email: string } | FieldRefusal {
   const body = recordOf(raw)
   if (body === undefined || !exactKeys(body, ["email"])) return fieldRefusal

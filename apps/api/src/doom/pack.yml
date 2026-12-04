@@ -18,10 +18,15 @@ public:
   - idle-runs.ts
   - media.ts
   - original.ts
+  - share-route.ts
+  - templates.ts
 owns_tables:
+  - deck.deck_share
   - deck.doom
   - deck.doom_agent_read
   - deck.doom_edit
   - deck.doom_node
   - deck.media
   - deck.original_delete
+  - deck.template
+  - deck.template_share

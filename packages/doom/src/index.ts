@@ -42,7 +42,7 @@ export { type PictureProblem, pictureProblems } from "./picture-problems.js"
 export { kindOf as layerKind } from "./layer-kind.js"
 export { uniformAlign, uniformColor } from "./intent-look.js"
 export { applyEdit, countsOf, hasDeck, landEdit } from "./apply-edit.js"
-export { readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson } from "./fold-json.js"
+export { foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson } from "./fold-json.js"
 export { type End, type Geometry, lineArrowheads } from "./geometry.js"
 export { type NodeId, type Rev, nodeId, readNodeId, rev } from "./ids.js"
 export { sameValue } from "./changing-writes.js"
@@ -120,6 +120,7 @@ export {
 export { type StaleBinding, staleBindings } from "./bound.js"
 export { type Grown, type TreeNode, type TreeSlide, doomFromTree } from "./doom-tree.js"
 export { deckName, deckOf } from "./deck-of.js"
+export { imageAssets, liveClone, slideClone } from "./live-clone.js"
 export {
   childrenOf,
   descendantsOf,
