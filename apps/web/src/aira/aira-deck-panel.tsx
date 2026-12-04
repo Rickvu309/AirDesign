@@ -1,18 +1,27 @@
 import * as doom from "@airdesign/doom"
+import type { DoomDeck } from "@airdesign/live"
 import { pendingDoomFonts } from "@airdesign/render"
-import { useMemo } from "react"
+import { useMemo, type ComponentType } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel, type AiraStart } from "@/aira/aira-panel"
 import { captureReviewSlides } from "@/editing/slide-capture"
 import { undoAgentRun } from "./agent-undo"
 import { slidesChangedByRuns, viewAtRev } from "./changed-slides"
-import { Thumb } from "./thumb"
-import type { EditorClient } from "./use-deck"
+import type { KindOf } from "./layer-label"
 
-export function AgentPanel({
+export type SlidePicture = ComponentType<{
+  readonly view: doom.Doom
+  readonly slide: doom.NodeId
+  readonly width: number
+  readonly assetUrl: (asset: string) => string | undefined
+}>
+
+export function AiraDeckPanel({
   deck,
   view,
   assetUrl,
+  Slide,
+  kindOf,
   start,
   target,
   hasSlides,
@@ -21,9 +30,11 @@ export function AgentPanel({
   slides = [],
   onSlide,
 }: {
-  readonly deck: Pick<EditorClient, "deck" | "undoRun" | "view" | "server" | "subscribe">
+  readonly deck: Pick<DoomDeck, "deck" | "undoRun" | "view" | "server" | "subscribe">
   readonly view: doom.Doom
   readonly assetUrl: (asset: string) => string | undefined
+  readonly Slide: SlidePicture
+  readonly kindOf: KindOf
   readonly start?: AiraStart
   readonly target?: AiraTarget | undefined
   readonly hasSlides?: boolean | undefined
@@ -32,7 +43,7 @@ export function AgentPanel({
   readonly slides?: readonly doom.NodeId[]
   readonly onSlide?: (slide: doom.NodeId) => void
 }) {
-  const undo = useMemo(() => undoAgentRun(deck), [deck])
+  const undo = useMemo(() => undoAgentRun(deck, kindOf), [deck, kindOf])
   const byId = new Map(slides.map((slide, at) => [String(slide), { slide, number: at + 1 }]))
   return (
     <AiraPanel
@@ -64,7 +75,7 @@ export function AgentPanel({
         },
         paint: (id, width) => {
           const slide = byId.get(id)?.slide
-          return slide === undefined ? null : <Thumb view={view} slide={slide} width={width} assetUrl={assetUrl} />
+          return slide === undefined ? null : <Slide view={view} slide={slide} width={width} assetUrl={assetUrl} />
         },
         select: (id) => {
           const slide = byId.get(id)?.slide

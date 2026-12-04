@@ -1,13 +1,13 @@
 import type * as doom from "@airdesign/doom"
+import type { DoomDeck } from "@airdesign/live"
 import type { UndoRun } from "@/aira/aira-undo"
-import { layerLabel } from "./layer-label"
-import type { EditorClient } from "./use-deck"
+import { layerLabel, type KindOf } from "./layer-label"
 
-export function undoAgentRun(client: Pick<EditorClient, "undoRun" | "view">): UndoRun {
+export function undoAgentRun(client: Pick<DoomDeck, "undoRun" | "view">, kindOf: KindOf): UndoRun {
   return async (_deck, run) => {
     if (client.view().runs.get(run)?.undone === true) return { kept: [], left: [], waiting: [], undone: true }
     const turned = await client.undoRun(run)
-    const named = (ids: readonly doom.NodeId[]) => ids.map((id) => layerLabel(client.view(), id))
+    const named = (ids: readonly doom.NodeId[]) => ids.map((id) => layerLabel(client.view(), id, kindOf))
     if (turned.ok || turned.reason === "left")
       return {
         kept: named(turned.kept.filter((id) => !turned.later?.includes(id))),

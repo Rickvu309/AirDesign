@@ -3,7 +3,8 @@ import * as doom from "@airdesign/doom"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { airaCopy } from "@/copy/aira-copy"
-import { AgentPanel } from "./agent-panel"
+import { AiraDeckPanel } from "./aira-deck-panel"
+import { layerKindOf } from "./layer-label"
 import { testTheme } from "@airdesign/doom/testing"
 
 const named = readDeckId("deck-1")
@@ -16,10 +17,13 @@ const deck = {
   undoRun: async () => ({ ok: false, reason: "nothing" }) as const,
 }
 const assetUrl = () => undefined
+const NoSlide = () => null
 
 describe("the Agent side of the Doom editor", () => {
   it("is today's Aira panel: the empty state and the Ask Aira composer, with no column of its own", () => {
-    const markup = renderToStaticMarkup(<AgentPanel deck={deck} view={doom.emptyDoom} assetUrl={assetUrl} />)
+    const markup = renderToStaticMarkup(
+      <AiraDeckPanel deck={deck} view={doom.emptyDoom} assetUrl={assetUrl} Slide={NoSlide} kindOf={layerKindOf} />,
+    )
     expect(markup).toContain("data-aira-panel")
     expect(markup).toContain("data-aira-welcome")
     expect(markup).toContain(airaCopy.askAira)
@@ -38,7 +42,13 @@ describe("the Agent side of the Doom editor", () => {
     })
     if (doom.isRefusal(edited)) throw new Error(edited.refused)
     const markup = renderToStaticMarkup(
-      <AgentPanel deck={{ ...deck, view: () => edited }} view={edited} assetUrl={assetUrl} />,
+      <AiraDeckPanel
+        deck={{ ...deck, view: () => edited }}
+        view={edited}
+        assetUrl={assetUrl}
+        Slide={NoSlide}
+        kindOf={layerKindOf}
+      />,
     )
     expect(markup).not.toContain("Claude Code")
     expect(markup).toContain("data-aira-welcome")
