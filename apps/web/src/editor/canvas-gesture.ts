@@ -1,10 +1,10 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import type { Lift } from "./canvas-carry"
 import type { CropGrip } from "./crop-drag"
 import type { CropTarget } from "./crop-handles"
 import type { EndGrip } from "./line-end-drag"
 import type { Selection } from "./selection"
-import type { Placed, Point, SlideGeometry } from "@/editing/slide-geometry"
+import { geometryOf, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 import type { TransformGrip } from "./transform-math"
 
 export type CanvasGesture =
@@ -13,8 +13,8 @@ export type CanvasGesture =
       readonly kind: "move"
       readonly origin: Point
       readonly ids: readonly doom.NodeId[]
-      readonly view: doom.Doom
-      readonly geometry: SlideGeometry
+      view: doom.Doom
+      geometry: SlideGeometry
       readonly alone: Selection | null
       readonly selected: Selection
       copies: doom.Copies | null
@@ -28,8 +28,8 @@ export type CanvasGesture =
       readonly grip: TransformGrip
       readonly origin: Point
       readonly ids: readonly doom.NodeId[]
-      readonly view: doom.Doom
-      readonly geometry: SlideGeometry
+      view: doom.Doom
+      geometry: SlideGeometry
       moved: boolean
     }
   | {
@@ -37,8 +37,8 @@ export type CanvasGesture =
       readonly grip: EndGrip
       readonly origin: Point
       readonly line: doom.NodeId
-      readonly view: doom.Doom
-      readonly geometry: SlideGeometry
+      view: doom.Doom
+      geometry: SlideGeometry
       moved: boolean
     }
   | {
@@ -46,8 +46,8 @@ export type CanvasGesture =
       readonly grip: CropGrip
       readonly origin: Point
       readonly target: CropTarget
-      readonly view: doom.Doom
-      readonly geometry: SlideGeometry
+      view: doom.Doom
+      geometry: SlideGeometry
       moved: boolean
     }
   | {
@@ -69,3 +69,9 @@ export type CanvasGesture =
     }
 
 export type Moving = Extract<CanvasGesture, { kind: "move" }>
+
+export type GestureBase = { readonly view: doom.Doom; readonly geometry: SlideGeometry }
+
+export function rebased(base: GestureBase, now: doom.Doom, slide: doom.NodeId, measure: doom.Measure): GestureBase {
+  return base.view === now ? base : { view: now, geometry: geometryOf(doom.resolveSlide(now, slide, measure)) }
+}
