@@ -39,8 +39,9 @@ async function fakeWindow(width: number, height: number) {
   const { JSDOM } = (await import(module)) as { JSDOM: new (html: string) => { window: Window & typeof globalThis } }
   const { window } = new JSDOM("")
   const size = { width, height }
-  Object.defineProperty(window, "innerWidth", { get: () => size.width })
-  Object.defineProperty(window, "innerHeight", { get: () => size.height })
+  const root = window.document.documentElement
+  Object.defineProperty(root, "clientWidth", { get: () => size.width })
+  Object.defineProperty(root, "clientHeight", { get: () => size.height })
   window.matchMedia = (query: string) =>
     ({ matches: query === "(pointer: coarse)", addEventListener() {}, removeEventListener() {} }) as never
   const turn = (nextWidth: number, nextHeight: number) => {
@@ -78,4 +79,27 @@ it("switches as the window turns, and holds the layout while a pointer is down",
   stop()
   turn(860, 744)
   expect(seen).toEqual(["aira", "editor", "aira"])
+})
+
+it("holds the editor while the keyboard shortens the window under a text field, and still turns with the device", async () => {
+  const { window, turn } = await fakeWindow(1024, 768)
+  const field = window.document.createElement("div")
+  field.setAttribute("contenteditable", "true")
+  field.tabIndex = 0
+  window.document.body.append(field)
+  const seen: string[] = []
+  const stop = watchScreenLayout(window, (layout) => seen.push(layout))
+
+  field.focus()
+  turn(1024, 440)
+  expect(seen).toEqual([])
+  field.blur()
+  expect(seen).toEqual(["aira"])
+
+  turn(1024, 768)
+  expect(seen).toEqual(["aira", "editor"])
+  field.focus()
+  turn(768, 1024)
+  expect(seen).toEqual(["aira", "editor", "aira"])
+  stop()
 })

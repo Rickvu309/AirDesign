@@ -2,7 +2,7 @@ import { expect } from "@playwright/test"
 import { test } from "./api-stack"
 import { openEditor, savedNode } from "./editor-deck"
 
-test("presenter notes wrap long text on desktop and phone", async ({ page, context, stack }) => {
+test("presenter notes wrap long text on a wide and the narrowest editor window", async ({ page, context, stack }) => {
   const opened = await openEditor(page, context, stack)
   const text = `Read https://example.com/${"quarterlyreview".repeat(18)}\nThen pause.`
   await page.locator("[data-notes-bar] textarea").fill(text)
@@ -11,7 +11,7 @@ test("presenter notes wrap long text on desktop and phone", async ({ page, conte
 
   for (const viewport of [
     { width: 1470, height: 923 },
-    { width: 390, height: 844 },
+    { width: 840, height: 844 },
   ]) {
     await page.setViewportSize(viewport)
     await page.keyboard.press("Shift+F5")
