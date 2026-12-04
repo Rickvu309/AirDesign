@@ -79,8 +79,15 @@ export const readDoomEdit = readInput(
   inputRefusal,
 )
 
+const askedOncesLimit = 10_000
+
 export const readDoomOpen = readInput(
-  z.strictObject({ deck: deckInput, trashed: z.literal(true).optional() }),
+  z.strictObject({
+    deck: deckInput,
+    trashed: z.literal(true).optional(),
+    onces: z.array(z.string().min(1).max(limits.clientName)).max(askedOncesLimit).readonly().optional(),
+    after: wholeInput.optional(),
+  }),
   inputRefusal,
 )
 

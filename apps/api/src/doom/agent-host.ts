@@ -14,6 +14,7 @@ import { viewOpening, type DeckScreenshots } from "./deck-screenshots.js"
 import {
   createDoom,
   editDoom,
+  landedAt,
   lastAgentRead,
   listDoom,
   openDoom,
@@ -135,9 +136,9 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         return refusal("server")
       }
     }
-  const on = (client: Sql, forUndo = false): UndoHost => ({
+  const on = (client: Sql): UndoHost => ({
     measure: (folds, layers, extraTexts) => servedFontMetrics(fonts).measure(folds, measureBudget, layers, extraTexts),
-    open: guarded(async (deck) => opened(deck, await openDoom(client, { deck, forUndo }, email))),
+    open: guarded(async (deck) => opened(deck, await openDoom(client, { deck, onces: [] }, email))),
     edit: guarded(async (deck, edit) => {
       const landed = await editDoom(client, { deck, edit: edit as unknown as Readonly<Record<string, unknown>> }, email)
       return decoded(landed) ?? (landed.ok ? ({ ok: true, deck, rev: landed.rev } as const) : refusal("server"))
@@ -196,8 +197,9 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       }
       if (!used.ok && used.refusal !== "present") return refusal(used.refusal === "storage" ? "server" : "payload")
       if (used.ok) deps.deckCreated?.()
-      return opened(id.deck, await openDoom(db, { deck: id.deck }, email))
+      return opened(id.deck, await openDoom(db, { deck: id.deck, onces: [] }, email))
     }),
+    landedAt: (deck, once) => landedAt(db, deck, once),
     agentReads: {
       last: (deck, agent) => lastAgentRead(db, deck, agent),
       remember: (deck, agent, rev) => rememberAgentRead(db, deck, agent, rev),
@@ -223,7 +225,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         id.deck,
         await createDoom(
           db,
-          { deck: id.deck },
+          { deck: id.deck, onces: [] },
           email,
           {
             ...(name === undefined ? {} : { name }),
@@ -248,6 +250,6 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             ),
         }),
     ...on(db),
-    withUndo: (deck, undo) => guarded(() => withDoomWrite(db, deck, email, (client) => undo(on(client, true))))(),
+    withUndo: (deck, undo) => guarded(() => withDoomWrite(db, deck, email, (client) => undo(on(client))))(),
   }
 }

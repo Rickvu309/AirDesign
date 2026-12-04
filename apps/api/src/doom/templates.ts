@@ -201,7 +201,7 @@ export async function makeTemplate(
     readonly redact: RedactTemplate
   },
 ) {
-  const opened = await openDoom(db, { deck: parsed.deck }, email)
+  const opened = await openDoom(db, { deck: parsed.deck, onces: [] }, email)
   if (!opened.ok) return refused("missing")
   if (opened.role !== "owner") return refused("owner")
   const source = doom.readFold(opened.fold)
