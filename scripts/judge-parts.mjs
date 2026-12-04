@@ -296,8 +296,9 @@ export function partPage(catalog, name) {
       : name === "note"
         ? ["Small", "Regular", "Regular (wide)"]
         : sizes
-  const pageColumns = name === "caption" ? [234, 772, 1310] : columns
-  const pageWidths = name === "caption" ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths
+  const equalColumns = name === "caption" || name === "tag"
+  const pageColumns = equalColumns ? [234, 772, 1310] : columns
+  const pageWidths = equalColumns ? [488, 488, 488] : name === "note" ? [320, 416, 620] : widths
   if (!cases.length) throw new Error(`No block samples for ${name}.`)
   const label = (text, x, y, w, style, align = "left") => {
     const words = textFromMarkdown(text, style)

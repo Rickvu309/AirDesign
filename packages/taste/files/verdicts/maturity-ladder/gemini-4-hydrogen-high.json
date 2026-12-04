@@ -1,80 +1,163 @@
 {
   "block": "maturity-ladder",
-  "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+  "definition": "sha256:e2c9ee51647fb09c805201d714897e122849513a6a0e068a5d89ff23fe6b636f",
   "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
-    "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
-    "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
-    "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
-    "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
-    "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels appear; the white slide ascends diagonally across four pale-blue-gray stepped cards (`1 Ad hoc` to `4 Automated`) with `Current` and `Target` clinical-blue tags."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:eea910f9f07375eb74152b57291a3832e8679db8b38e195d3513b48e73fa8479",
+      "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
+      "images": {
+        "clinical": "sha256:d26df2f167e78f3b790d545cb65512dbda638957c412f82bdb1c25dc29c0e54b",
+        "consulting": "sha256:5d6b0a4c284b82a08151c8600c4e0d4160cd9f1f6013d35313f7932476fef52a",
+        "editorial": "sha256:f01e36503c9bb671fbcb138acebef5b003bcde87bc8df89af6c7dafc13c28018",
+        "midnight": "sha256:17cac24f61681dad7f2b4a2b056105442cd7a642381e65cb8dddd2793448009f",
+        "neutral": "sha256:0553bd627dc4581b12caae21990a46df2591f8776799c40cd4aebc4a73259bc6",
+        "technical": "sha256:13ee35ecb6f94decc54963acfe4cd98832183c809a6734d6234eeb5ce2880620"
       },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No status tag is repeated; `Current` appears once as a blue rounded rectangle on step 2 (`Repeatable`) and `Target` appears once in the same blue on step 3 (`Defined`)."
-      }
-    },
-    "consulting": {
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "On the white slide with light-grey stepped cards and a royal-blue border on step 2, the two distinct status tags Current (step 2) and Target (step 3) each appear once in royal blue."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels appear; the white slide ascends diagonally across four pale-blue-gray stepped cards (`1 Ad hoc` to `4 Automated`) with `Current` and `Target` clinical-blue tags."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No status tag is repeated; `Current` appears once as a blue rounded rectangle on step 2 (`Repeatable`) and `Target` appears once in the same blue on step 3 (`Defined`)."
+          }
+        },
+        "consulting": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "On the white slide with light-grey stepped cards and a royal-blue border on step 2, the two distinct status tags Current (step 2) and Target (step 3) each appear once in royal blue."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or beside-bar category labels are present; the white consulting slide arranges four sharp-cornered gray step cards ascending right (`Repeatable` outlined in vivid blue)."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the warm-cream slide steps four warm-tan maturity cards upward (`Repeatable` bordered in terracotta) with `To move up` captions."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No status tag is repeated; `Current` appears once as a terracotta rectangle on step 2 (`Repeatable`) and `Target` appears once on step 3 (`Defined`) on warm-tan stepped cards."
+          }
+        },
+        "midnight": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "On the dark navy slide with dark slate stepped cards, the distinct Current and Target pills each appear once and share the same bright sky-blue pill fill."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels appear; the deep-navy slide ascends across four dark-slate step cards (`Current` and `Target` shown as periwinkle pills)."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Both periwinkle pill tags inside the dark-slate steps explicitly name their status in dark legible text—`Current` on step 2 (`Repeatable`) and `Target` on step 3 (`Defined`)—independent of fill colour."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels are drawn; the white slide displays four light-gray stepped cards (`1 Ad hoc` to `4 Automated`) with royal-blue `Current` and `Target` pills."
+          }
+        },
+        "technical": {
+          "tag-consistent-colour": {
+            "answer": "yes",
+            "evidence": "On the pale cool-white slide with ice-grey stepped cards, Current and Target each appear once with the same deep cobalt-blue pill fill and white text."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide ascends through four icy-gray step cards with deep-navy `Current` and `Target` badges."
+          }
+        }
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or beside-bar category labels are present; the white consulting slide arranges four sharp-cornered gray step cards ascending right (`Repeatable` outlined in vivid blue)."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the warm-cream slide steps four warm-tan maturity cards upward (`Repeatable` bordered in terracotta) with `To move up` captions."
-      },
-      "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No status tag is repeated; `Current` appears once as a terracotta rectangle on step 2 (`Repeatable`) and `Target` appears once on step 3 (`Defined`) on warm-tan stepped cards."
-      }
-    },
-    "midnight": {
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "On the dark navy slide with dark slate stepped cards, the distinct Current and Target pills each appear once and share the same bright sky-blue pill fill."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels appear; the deep-navy slide ascends across four dark-slate step cards (`Current` and `Target` shown as periwinkle pills)."
-      },
-      "tag-visible-meaning": {
-        "answer": "yes",
-        "evidence": "Both periwinkle pill tags inside the dark-slate steps explicitly name their status in dark legible text—`Current` on step 2 (`Repeatable`) and `Target` on step 3 (`Defined`)—independent of fill colour."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels are drawn; the white slide displays four light-gray stepped cards (`1 Ad hoc` to `4 Automated`) with royal-blue `Current` and `Target` pills."
-      }
-    },
-    "technical": {
-      "tag-consistent-colour": {
-        "answer": "yes",
-        "evidence": "On the pale cool-white slide with ice-grey stepped cards, Current and Target each appear once with the same deep cobalt-blue pill fill and white text."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars with category labels exist; the pale cool-gray slide ascends through four icy-gray step cards with deep-navy `Current` and `Target` badges."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tag-visible-meaning",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tag-consistent-colour",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the tag polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

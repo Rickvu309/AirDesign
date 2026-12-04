@@ -85,7 +85,7 @@ function step(
         props: {
           sizing: { w: "fill", h: "fill" },
           cell: { row: 0, col: 0 },
-          layout: { mode: "column", gap: "{gap.related}", padding: inset, align: "center-left" },
+          layout: { mode: "column", gap: "{gap.related}", padding: inset, align: "top-left" },
         },
         children: [
           {

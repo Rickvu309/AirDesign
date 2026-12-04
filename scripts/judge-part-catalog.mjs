@@ -263,6 +263,21 @@ export async function partCatalog(repo, wanted = []) {
   if (specimens.has("tick")) {
     specimens.set("tick", tickSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
+  if (specimens.has("tag")) {
+    const kit = kitFor({ name: "part page" }, { theme, variables })
+    const samples = [
+      { text: "Commercial" },
+      { text: "Recommended", emphasis: "emphasised" },
+      { text: "25% likely", emphasis: "muted" },
+      { hard: "Long text", text: "Commercial operations review" },
+      { hard: "Empty text", text: "" },
+      { hard: "Number text", text: "1,248.75", emphasis: "emphasised" },
+    ]
+    specimens.set(
+      "tag",
+      samples.map(({ hard, ...props }) => ({ props, hard, node: kit.part("tag", props) })),
+    )
+  }
   if (specimens.has("node")) {
     specimens.set("node", nodeSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }

@@ -20,7 +20,7 @@ const loaded = (box) =>
   ).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
 
 const fitSpecimens = (slide, { specimens, part }) => {
-  for (const [cell, sample] of specimens) {
+  for (const [cell, sample, column] of specimens) {
     const viewport = slide.querySelector(`[data-node="${cell}"]`).getBoundingClientRect()
     const art = slide.querySelector(`[data-node="${sample}"]`)
     const origin = art.getBoundingClientRect()
@@ -32,7 +32,8 @@ const fitSpecimens = (slide, { specimens, part }) => {
     const top = Math.min(...ink.map(({ top }) => top))
     const width = Math.max(...ink.map(({ right }) => right)) - left
     const height = Math.max(...ink.map(({ bottom }) => bottom)) - top
-    const scale = Math.min(1, (viewport.width - 12) / width, (viewport.height - 12) / height)
+    const specimenScale = part === "tag" ? [0.75, 1, 1.35][column] : 1
+    const scale = Math.min(specimenScale, (viewport.width - 12) / width, (viewport.height - 12) / height)
     const x = (viewport.width - width * scale) / 2 - (left - origin.left) * scale
     let y = (viewport.height - height * scale) / 2 - (top - origin.top) * scale
     if (part === "header-row" || part === "cell") {
@@ -124,8 +125,8 @@ async function storePart({ post, doomRoutes, cookie, deck, doom, opened, catalog
   if (!landed.json.ok)
     throw new Error(`${tree.name}: part page edit refused ${JSON.stringify(landed.json).slice(0, 500)}`)
   const specimens = Object.entries(ids).flatMap(([name, id]) => {
-    const match = /^Specimen (\d+\.\d+)$/.exec(name)
-    return match ? [[mint(ids[`Cell ${match[1]}`]), mint(id)]] : []
+    const match = /^Specimen (\d+\.(\d+))$/.exec(name)
+    return match ? [[mint(ids[`Cell ${match[1]}`]), mint(id), Number(match[2]) - 1]] : []
   })
   return { slide: mint(slide), specimens }
 }

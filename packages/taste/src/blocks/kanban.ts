@@ -33,7 +33,11 @@ function cardFrame(work: Work, key: string, kit: Kit): Child {
             type: "frame",
             name: "Details",
             props: {
-              sizing: { w: "fill", h: "hug" },
+              sizing: {
+                w: "fill",
+                h: "hug",
+                minH: kit.labelSize("Ag", "label").h + 2 * kit.number("{part.tag.inset.y}"),
+              },
               layout: { mode: "row", gap: "{space.150}", padding: flat, align: "center-left", wrap: true },
             },
             children: [
