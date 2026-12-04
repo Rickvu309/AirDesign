@@ -1,5 +1,6 @@
 import { creatorRoutes, templateRoutes as templateApi, type TemplateScope } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { fontsFor } from "@airdesign/render"
 import { useEffect, useState } from "react"
 import { post } from "@/decks/deck-request"
 import {
@@ -61,6 +62,8 @@ export function useSlidePreviews(templates: readonly ListedTemplate[]): Readonly
   const [shown, setShown] = useState<ReadonlyMap<string, SlidePreview>>(new Map())
   useEffect(() => {
     let live = true
+    const loader = fontsFor(document)
+    for (const font of new Set(templates.flatMap((template) => template.fonts))) void loader?.load(font)
     for (const template of templates)
       void readPreview(template.id, template.publishedRev).then((preview) => {
         if (!live || preview === undefined) return

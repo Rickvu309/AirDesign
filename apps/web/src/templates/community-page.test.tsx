@@ -114,13 +114,13 @@ const cards = () =>
   [...host.querySelectorAll<HTMLElement>("[data-template-card]")].map((card) => card.dataset.templateCard)
 const tab = (id: string) => host.querySelector<HTMLButtonElement>(`[data-community-tab="${id}"]`)
 
-it("lists Community templates, counts the other tabs, and asks for each published card's slide 1 alone", async () => {
+it("lists Community templates, counts the other tabs, and asks only for the open tab's slide 1 previews", async () => {
   await show(<CommunityPage navigate={(path) => opened.push(path)} />)
   expect(cards()).toEqual(["c1", "c2"])
   expect(tab("shared")?.textContent).toBe(`${templateCopy.sharedWithYou}1`)
   expect(tab("mine")?.textContent).toBe(`${templateCopy.yourTemplates}1`)
   const previewed = asked.filter((each) => each.path === templateApi.preview.path).map((each) => each.body.template)
-  expect(previewed.sort()).toEqual(["c1", "c2", "s1"])
+  expect(previewed.sort()).toEqual(["c1", "c2"])
   expect(asked.some((each) => each.path === templateApi.published.path)).toBe(false)
   const chips = [...host.querySelectorAll('[aria-label="Categories"] button')].map((chip) => chip.textContent)
   expect(chips).toEqual([templateCopy.allCategories, "Sales", "Strategy"])
@@ -130,7 +130,10 @@ it("lists Community templates, counts the other tabs, and asks for each publishe
 it("says who shared a template, and opens the owner's own templates in the editor", async () => {
   await show(<CommunityPage navigate={(path) => opened.push(path)} />)
   await act(async () => tab("shared")?.click())
+  await act(async () => new Promise((settled) => setTimeout(settled, 20)))
   expect(host.querySelector('[data-template-card="s1"]')?.textContent).toContain(templateCopy.sharedBy("Ada Lovelace"))
+  expect(asked.some((each) => each.path === templateApi.preview.path && each.body.template === "s1")).toBe(true)
+  expect(window.location.search).toBe("?tab=shared")
   await act(async () => tab("mine")?.click())
   expect(host.querySelector('[data-template-card="m1"] a')?.getAttribute("href")).toBe("/s/source-deck")
   expect(host.querySelector('[data-template-card="m1"] [data-access-badge="community"]')).not.toBeNull()
