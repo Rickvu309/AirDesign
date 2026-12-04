@@ -89,7 +89,7 @@ for (const device of devices)
     }
   })
 
-test("folding and unfolding switches the layout in place on the same deck and slide", async ({
+test("folding and unfolding switches the layout in place on the same deck and slide, with the Agent panel open after", async ({
   page,
   context,
   stack,
@@ -102,6 +102,7 @@ test("folding and unfolding switches the layout in place on the same deck and sl
     const tab = await openOn(sized, stack, address)
     await expect(tab.locator(shown.editor)).toBeVisible()
     await expect(entry(tab, 3)).toHaveAttribute("aria-current", "true")
+    await expect(tab.locator("[data-editor-panel]")).toBeHidden()
     const reloads = await tab.evaluate(() => performance.getEntriesByType("navigation").length)
 
     await tab.setViewportSize({ width: 744, height: 860 })
@@ -111,6 +112,7 @@ test("folding and unfolding switches the layout in place on the same deck and sl
     await tab.setViewportSize({ width: 860, height: 744 })
     await expect(tab.locator(shown.editor)).toBeVisible()
     await expect(entry(tab, 3)).toHaveAttribute("aria-current", "true")
+    await expect(tab.locator("[data-editor-panel] textarea")).toBeVisible()
     expect(new URL(tab.url()).pathname + new URL(tab.url()).search).toBe(address)
     expect(await tab.evaluate(() => performance.getEntriesByType("navigation").length)).toBe(reloads)
   } finally {

@@ -33,15 +33,17 @@ function currentPath(): string {
 
 function AppRoutes() {
   const layout = useScreenLayout()
-  const [route, setRoute] = useState(() => ({ path: currentPath(), layout }))
-  const requestedPath = route.layout === layout ? route.path : currentPath()
+  const [route, setRoute] = useState(() => ({ path: currentPath(), layout, fromAira: false }))
+  const switched = route.layout !== layout
+  const requestedPath = switched ? currentPath() : route.path
+  const fromAira = switched ? route.layout === "aira" && layout === "editor" : route.fromAira
   const aira = layout === "aira"
   const path =
     aira && (requestedPath === "/s" || requestedPath === "/trash" || requestedPath === "/aira") ? "/" : requestedPath
   useEffect(() => {
     if (path !== requestedPath) window.history.replaceState(window.history.state, "", path)
-    if (path !== route.path || layout !== route.layout) setRoute({ path, layout })
-  }, [path, requestedPath, layout, route])
+    if (path !== route.path || layout !== route.layout) setRoute({ path, layout, fromAira })
+  }, [path, requestedPath, layout, route, fromAira])
   useEffect(() => {
     const reload = () => window.location.reload()
     window.addEventListener("popstate", reload)
@@ -50,7 +52,7 @@ function AppRoutes() {
   useMessenger(path, messengerRoute(path, layout) && !isOAuthConsentPath(window.location.pathname))
   function navigate(next: string) {
     window.history.pushState(null, "", next)
-    setRoute({ path: next, layout })
+    setRoute({ path: next, layout, fromAira: false })
   }
   if (path === "/" || path === "/all" || path === "/trash")
     return <Home key={layout} mobile={aira} section={homeSection(path)} navigate={navigate} />
@@ -74,7 +76,7 @@ function AppRoutes() {
   if (editorPath !== null)
     return (
       <Suspense>
-        <Editor id={editorPath[1] ?? null} />
+        <Editor id={editorPath[1] ?? null} start={fromAira ? { fromAira } : undefined} />
       </Suspense>
     )
   if (isOAuthConsentPath(window.location.pathname)) return <OAuthAuthorize />
