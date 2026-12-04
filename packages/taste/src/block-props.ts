@@ -158,6 +158,11 @@ export function itemOrder(fallback: ListMarker = "bullet"): Property<ListMarker>
 
 export type Row = readonly [name: string, value: number | null]
 
+export const plottable = (value: unknown): value is number =>
+  typeof value === "number" && Math.abs(value) <= fixedFacts.chartAxisLimit
+export const plotLimit =
+  ". Keep each value within ±1e15; for larger figures use a larger unit, such as trillions, and name it in the subtitle"
+
 export function rows(fallback: readonly Row[]): Property<readonly Row[]> {
   const name = text("")
   const isRow = (value: unknown): value is Row =>
@@ -165,9 +170,9 @@ export function rows(fallback: readonly Row[]): Property<readonly Row[]> {
     value.length === 2 &&
     name.accepts(value[0]) &&
     value[0].trim() !== "" &&
-    (value[1] === null || (typeof value[1] === "number" && Number.isFinite(value[1])))
+    (value[1] === null || plottable(value[1]))
   return {
-    type: "a list of [name, value] rows with different names, value a number or null when there is no data",
+    type: `a list of [name, value] rows with different names, value a number or null when there is no data${plotLimit}`,
     default: fallback,
     accepts: (value): value is readonly Row[] =>
       Array.isArray(value) &&
@@ -251,9 +256,9 @@ export function series(
     value.length === 2 &&
     isFilled(value[0]) &&
     Array.isArray(value[1]) &&
-    value[1].every((each) => each === null || finite(each))
+    value[1].every((each) => each === null || plottable(each))
   return {
-    type: meaning,
+    type: `${meaning}${plotLimit}`,
     default: fallback,
     accepts: (value): value is readonly Series[] =>
       Array.isArray(value) && between(value, count) && value.every(isSeries) && distinct(value.map(([name]) => name)),

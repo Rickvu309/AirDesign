@@ -21,11 +21,7 @@ const axisMeaning = `a list of two to seven numeric assumptions in strictly incr
 const ordered = (values: readonly number[]) =>
   values.length >= rules.fewest && values.every((value, at) => at === 0 || value > values[at - 1]!)
 function assumptionNumbers(values: readonly number[]) {
-  const places = values.map((value) => {
-    const [mantissa = "", exponent = "0"] = String(value).split("e")
-    return (mantissa.split(".")[1]?.length ?? 0) - Number(exponent)
-  })
-  const digits = Math.max(0, ...places)
+  const digits = digitsOf(values)
   if (digits > fixedFacts.numberFormatMaxFractionDigits)
     throw new BlockPropertyError("outcomes", "Use units that let the assumptions fit as decimals.")
   return new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })

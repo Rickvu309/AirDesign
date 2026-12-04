@@ -54,6 +54,12 @@ function readRows(periods: readonly string[], given: readonly Series[], focus: r
       "rows",
       "bump-chart: a rank is a whole number from 1; for values over time use the line block.",
     )
+  const unranked = given.find(([, ranks]) => ranks.every((rank) => rank === null))
+  if (unranked !== undefined)
+    throw new BlockPropertyError(
+      "rows",
+      `bump-chart: give ${JSON.stringify(unranked[0])} a rank in at least one period, or leave it out`,
+    )
   const unknown = focus.find((name) => !given.some(([each]) => each === name))
   if (unknown !== undefined)
     throw new BlockPropertyError("focus", `bump-chart: focus names ${JSON.stringify(unknown)}, which is not an item`)

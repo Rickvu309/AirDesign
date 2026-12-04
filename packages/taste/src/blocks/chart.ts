@@ -1,5 +1,6 @@
 import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../block-props.js"
 import type { Child, LayoutFrame } from "../block-tree.js"
+import { decimalPlaces } from "../decimal-places.js"
 import type { Ticks } from "../nice-ticks.js"
 import type { Kit } from "../parts/define-part.js"
 import { sourceLine } from "./source-line.js"
@@ -89,10 +90,8 @@ export function valueScale(rows: readonly Row[]) {
 }
 
 const minus = "−"
-const places = (value: number) => String(Math.abs(value)).split(".")[1]?.length ?? 0
-
 export const digitsOf = (values: readonly (number | null)[]) =>
-  Math.max(0, ...values.map((value) => (value === null ? 0 : places(value))))
+  Math.max(0, ...values.map((value) => (value === null ? 0 : decimalPlaces(value))))
 
 export const shown = (value: number, digits: number, suffix: string) =>
   `${value < 0 ? minus : ""}${Math.abs(value).toFixed(digits)}${suffix}`

@@ -34,13 +34,14 @@ function checked(given: readonly Stage[]): readonly Stage[] {
     refuse(
       `"${first.name}" is the first stage and loses nothing, so it takes no reason; add the stage it narrows from, or leave its reason empty`,
     )
-  given.forEach(({ name, count }, at) => {
-    const before = given[at - 1]?.count
-    if (typeof count === "number" && typeof before === "number" && count > before)
+  given.reduce<number | undefined>((before, { name, count }) => {
+    if (typeof count !== "number") return before
+    if (before !== undefined && count > before)
       refuse(
-        `"${name}" holds more than the stage before it; a funnel only narrows, so show a rise with a column chart or a waterfall`,
+        `"${name}" holds more than a stage before it; a funnel only narrows, so show a rise with a column chart or a waterfall`,
       )
-  })
+    return count
+  }, undefined)
   return given
 }
 
