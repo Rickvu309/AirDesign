@@ -32,8 +32,9 @@ export function useTemplateMode(
   }
 }
 
-export function useTemplateStart(deck: string | null, start: EditorStart): EditorStart {
-  return { ...start, ...useDeckTemplate(deck, start.templateAccess) }
+export function useTemplateStart(deck: string | null, start: EditorStart, request: string | undefined): EditorStart {
+  const asked = request === undefined ? start : { ...start, aira: { ...start.aira, request } }
+  return { ...asked, ...useDeckTemplate(deck, start.templateAccess) }
 }
 
 export function TemplateOverlays({ mode, exporting }: { readonly mode: TemplateMode; readonly exporting: ExportFlow }) {
