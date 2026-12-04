@@ -27,8 +27,6 @@ const devices: readonly Device[] = [
   { name: "desktop 1470", width: 1470, height: 830, touch: false, layout: "editor" },
 ]
 
-const compactEditorPending = new Set(["Fold 6 unfolded sideways", "iPad mini sideways", "desktop half window"])
-
 const shown = {
   editor: "[data-editor-ready]",
   aira: "[data-mobile-deck]",
@@ -85,7 +83,7 @@ for (const device of devices)
       const tab = await openOn(sized, stack, `/s/${opened.deck}`)
       await tab.locator(ready[device.layout]).waitFor()
       await expect(tab.locator(shown[device.layout === "editor" ? "aira" : "editor"])).toHaveCount(0)
-      if (!compactEditorPending.has(device.name)) expect(await sidewaysScroll(tab)).toBeLessThanOrEqual(0)
+      expect(await sidewaysScroll(tab)).toBeLessThanOrEqual(0)
     } finally {
       await sized.close()
     }
