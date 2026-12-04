@@ -41,6 +41,10 @@ export function useCanvasPinch({
   return {
     down(event: PointerEvent<HTMLElement>): boolean {
       if (event.pointerType !== "touch") return false
+      if (event.isPrimary) {
+        touches.current.clear()
+        pinching.current.clear()
+      }
       touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
       const now = pair()
       if (now === null) return false

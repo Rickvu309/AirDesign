@@ -158,7 +158,7 @@ export function SidebarHead({
         <DeckTitle
           title={title}
           className="min-w-0 flex-1"
-          fieldClassName="max-xl:absolute max-xl:inset-y-0 max-xl:left-0 max-xl:z-30 max-xl:w-72 max-xl:items-center"
+          fieldClassName="max-xl:absolute max-xl:inset-y-0 max-xl:left-0 max-xl:z-30 max-xl:w-[calc(100vw-1rem)] max-xl:max-w-xl max-xl:items-center"
           {...(onRename === undefined ? {} : { onRename })}
           {...(onTrash === undefined ? {} : { onTrash })}
         />
