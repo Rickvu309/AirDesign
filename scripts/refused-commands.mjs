@@ -181,7 +181,33 @@ const gitRefusal = (args) => {
   return undefined
 }
 
+const killsByName = new Set(["pkill", "killall"])
+const findsByName = new Set(["pgrep", "pidof"])
+const bodyFlags = new Set(["--body", "--body-file", "-b", "-F"])
+const bodyField = /^body=/
+
+const ghRefusal = (args) => {
+  const [group, action] = args
+  if (group === "pr" && action === "edit" && args.some((arg) => bodyFlags.has(arg.split("=")[0]))) return refusals.body
+  if (group !== "api") return undefined
+  const pull = args.some((arg) => /\/pulls\/\d+$/.test(arg))
+  const body = args.some(
+    (arg, at) => ["-f", "-F", "--field", "--raw-field"].includes(args[at - 1] ?? "") && bodyField.test(arg),
+  )
+  return pull && body ? refusals.body : undefined
+}
+
 const refusals = {
+  kill: {
+    kind: "kill",
+    message:
+      "Refused: agents share this machine, so a kill by name can stop another agent's server, browser or database. Stop only what you started: `node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs stop` stops this worktree's runs, and `kill <pid>` stops a process whose pid you started.",
+  },
+  body: {
+    kind: "body",
+    message:
+      "Refused: a pull request body changed by hand skips the checks `bar` runs on it. Write the body to a file and run `pnpm pr-body <number> <file>`.",
+  },
   commit: {
     kind: "commit",
     message:
@@ -199,21 +225,27 @@ const refusals = {
   },
 }
 
-export const refusedGit = (line) => {
+export const refusedCommand = (line) => {
+  const programs = []
   for (const words of simpleCommands(line)) {
     const [program, ...args] = withoutWrappers(words)
     if (program === undefined) continue
     const name = path.basename(program)
-    if (shells.has(name)) {
+    programs.push(name === "xargs" ? path.basename(args.find((arg) => !arg.startsWith("-")) ?? name) : name)
+    if (killsByName.has(name)) return refusals.kill
+    if (name === "gh") {
+      const refusal = ghRefusal(args)
+      if (refusal) return refusal
+    } else if (shells.has(name)) {
       const script = args.findIndex((arg) => /^-[a-z]*c[a-z]*$/.test(arg))
-      const refusal = script === -1 ? undefined : refusedGit(args[script + 1] ?? "")
+      const refusal = script === -1 ? undefined : refusedCommand(args[script + 1] ?? "")
       if (refusal) return refusal
     } else if (name === "git") {
       const refusal = gitRefusal(args)
       if (refusal) return refusal
     }
   }
-  return undefined
+  return programs.includes("kill") && programs.some((name) => findsByName.has(name)) ? refusals.kill : undefined
 }
 
 const readStdin = async () => {
@@ -225,7 +257,7 @@ const readStdin = async () => {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const input = JSON.parse((await readStdin()) || "{}")
   const command = input.tool_input?.command
-  const refusal = typeof command === "string" ? refusedGit(command) : undefined
+  const refusal = typeof command === "string" ? refusedCommand(command) : undefined
   if (refusal) {
     process.stderr.write(`${refusal.message}\n`)
     process.exitCode = 2

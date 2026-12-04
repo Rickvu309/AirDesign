@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { workingTree } from "./checked.mjs"
 import { ruleFileSuffix } from "./rules.mjs"
 
-const tableHeader = /^\|\s*Rule\s*\|\s*Enforced by\s*\|/
+const tableHeader = /^\|\s*Rules?\s*\|\s*(?:Enforced by|Enforcement|Enforcer|Held by|Checked by)\s*\|/i
 const separator = /^\|\s*:?-/
 
 export const ruleRows = (source) => {
