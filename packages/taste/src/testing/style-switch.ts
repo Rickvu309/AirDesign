@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { describe, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { blocksByNeed } from "../blocks/block-list.js"
 import type { Need } from "../blocks/needs.js"
@@ -77,15 +77,19 @@ function treeOf(fold: doom.Doom, node: doom.Node): Readonly<Record<string, unkno
   }
 }
 
-function rebuilt(fold: doom.Doom, name: string, rebuilds: Map<string, Rebuild>): doom.Doom {
+function rebuildFor(fold: doom.Doom, root: doom.Node, rebuilds: Map<string, Rebuild>): Rebuild {
   const { theme, size } = doom.deckOf(fold)
-  const root = rootOf(fold, name)
   const { w, h } = doom.propOf(root, "box")!
   const origin = doom.propOf(root, "origin")!
   const room = { w, h }
-  const { base, next } = remembered(rebuilds, JSON.stringify([origin, theme, size, room]), () =>
+  return remembered(rebuilds, JSON.stringify([origin, theme, size, room]), () =>
     rebuildOf(origin, {}, { theme, size, room }),
   )
+}
+
+function rebuilt(fold: doom.Doom, name: string, rebuilds: Map<string, Rebuild>): doom.Doom {
+  const root = rootOf(fold, name)
+  const { base, next } = rebuildFor(fold, root, rebuilds)
   let minted = 0
   const compiled = doom.intentWrites(fold, [{ op: "rebuild", target: root.id, base, next }], {
     mint: () => doom.nodeId(`rebuilt${String((minted += 1))}`),
@@ -122,15 +126,29 @@ function testBlockSwitches(names: readonly string[]) {
     const placements = new Map<string, Placed>()
     const rebuilds = new Map<string, Rebuild>()
 
-    const placed = ({ id, theme }: Look, size: doom.Props["size"]) =>
-      remembered(placements, `${id} ${String(size.w)}x${String(size.h)}`, () => {
-        const fold = doom.doomFromTree({
-          theme,
-          size,
-          slides: [{ name, children: [block(name, sample, { theme, size })] }],
-        }).doom
-        return { fold, painted: paintedOf(fold, name) }
-      })
+    const placementKey = ({ id }: Look, size: doom.Props["size"]) => `${id} ${String(size.w)}x${String(size.h)}`
+    const placed = (look: Look, size: doom.Props["size"]) => placements.get(placementKey(look, size))!
+
+    for (const format of formats) {
+      const { size } = format
+      for (const look of looks) {
+        beforeAll(() => {
+          const { theme } = look
+          const fold = doom.doomFromTree({
+            theme,
+            size,
+            slides: [{ name, children: [block(name, sample, { theme, size })] }],
+          }).doom
+          placements.set(placementKey(look, size), { fold, painted: paintedOf(fold, name) })
+          rebuildFor(fold, rootOf(fold, name), rebuilds)
+        })
+      }
+    }
+
+    afterAll(() => {
+      placements.clear()
+      rebuilds.clear()
+    })
 
     const expectSwitched = (from: Placed, after: doom.Doom, fresh: Placed, label: string) => {
       expectPainted(after, fresh, from, name, label)
@@ -140,31 +158,47 @@ function testBlockSwitches(names: readonly string[]) {
 
     for (const format of formats) {
       const { name: formatName, size } = format
-      const expectLook = (from: Look, to: Look) =>
-        expectSwitched(
-          placed(from, size),
-          switchStyle(placed(from, size).fold, to.theme).after,
-          placed(to, size),
-          `${from.id} to ${to.id} / ${formatName}`,
-        )
+      const switchLook = (from: Look, to: Look) => {
+        const before = placed(from, size)
+        return {
+          before,
+          after: switchStyle(before.fold, to.theme).after,
+          fresh: placed(to, size),
+          label: `${from.id} to ${to.id} / ${formatName}`,
+        }
+      }
+      const expectLook = ({ before, after, fresh, label }: ReturnType<typeof switchLook>) =>
+        expectSwitched(before, after, fresh, label)
 
       describe(formatName, () => {
+        const baseSwitches = new Map<Look, ReturnType<typeof switchLook>[]>()
+        afterAll(() => baseSwitches.clear())
+
         for (const from of baseLooks) {
           const destinations = baseLooks.filter((to) => to !== from)
           if (blocksWithSeparateSwitchTests.has(name)) {
             for (const to of destinations)
-              it(`matches fresh placement after ${from.id} switches to ${to.id}`, () => expectLook(from, to))
+              it(`matches fresh placement after ${from.id} switches to ${to.id}`, () =>
+                expectLook(switchLook(from, to)))
           } else {
+            beforeAll(() => {
+              baseSwitches.set(
+                from,
+                destinations.map((to) => switchLook(from, to)),
+              )
+            })
             it(`matches fresh placement after ${from.id} switches to every other base style`, () => {
-              for (const to of destinations) expectLook(from, to)
+              for (const switched of baseSwitches.get(from)!) expectLook(switched)
             })
           }
         }
 
         for (const { base, variants } of families)
           for (const variant of variants) {
-            it(`matches fresh placement after ${base.id} switches to ${variant.id}`, () => expectLook(base, variant))
-            it(`matches fresh placement after ${variant.id} switches to ${base.id}`, () => expectLook(variant, base))
+            it(`matches fresh placement after ${base.id} switches to ${variant.id}`, () =>
+              expectLook(switchLook(base, variant)))
+            it(`matches fresh placement after ${variant.id} switches to ${base.id}`, () =>
+              expectLook(switchLook(variant, base)))
           }
       })
 
