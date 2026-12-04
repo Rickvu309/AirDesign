@@ -24,7 +24,6 @@ export async function startOwnedEmptyCluster({ dir, signal }) {
     }
     rmSync(dir, { recursive: true, force: true })
   }
-  if (process.env.FAKE_PG_START_MS) await pause(Number(process.env.FAKE_PG_START_MS))
   if (signal.aborted || process.env.FAKE_STACK === "postgres-starting") {
     if (!signal.aborted) await new Promise((resolve) => signal.addEventListener("abort", resolve, { once: true }))
     const gate = process.env.FAKE_PG_ABORT_GATE
