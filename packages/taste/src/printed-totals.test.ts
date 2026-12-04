@@ -273,7 +273,7 @@ const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
       ["Net income", "Operating profit", "Income tax"],
     ]
     for (const period of ["FY23", "FY24", "FY25"]) {
-      const amount = (name: string) => value(child(child(statement, name), `${period}: ${name}`))
+      const amount = (name: string) => value(named(descendants(child(statement, name)), `${period}: ${name}`))
       for (const [total, ...parts] of subtotals) expectSum(amount(total!), parts.map(amount))
     }
   },

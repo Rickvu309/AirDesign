@@ -102,15 +102,19 @@ export const lessonPlan = defineBlock({
               kit.part("cell", { name: "Activity header", text: "Learning activity", role: "head" }),
               kit.part("cell", { name: "Duration header", text: "Duration", role: "head", align: "end" }),
             ],
-            body: activities.map(({ activity, minutes }) => [
-              kit.part("label", { name: "Activity", text: activity, table: "body" }),
-              kit.part("value-label", {
-                name: "Duration",
-                text: minutes === null ? "Time TBD" : `${minutes} min`,
-                align: "right",
-                table: "body",
-              }),
-            ]),
+            body: activities.map(({ activity, minutes }) => {
+              const weight = complete && minutes !== null && minutes > total / 2 ? "bold" : "regular"
+              return [
+                kit.part("label", { name: "Activity", text: activity, table: "body", weight }),
+                kit.part("value-label", {
+                  name: "Duration",
+                  text: minutes === null ? "Time TBD" : `${minutes} min`,
+                  align: "right",
+                  table: "body",
+                  weight,
+                }),
+              ]
+            }),
             rowNames: keysOf(activities.map(({ activity }) => `Lesson: ${activity}`)),
             total: false,
             grid,

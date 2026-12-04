@@ -1,320 +1,344 @@
 {
   "block": "plan-table",
-  "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+  "definition": "sha256:03ab4d645dc20a6780677a23026ffe2712953e79fb805742494a22df0991cd28",
   "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:28c181cbfb6ca4978ed522ad1dae0441fe9d3e1fade1ae7dffa22cd1c2c0c673",
+    "consulting": "sha256:163e1606827b622e4f7086f9a3724ec1c874a86afc553feb171811f538f503f1",
+    "editorial": "sha256:7201bc35c6e477f6854545469987079db3afaac430d1e6e51878446bbdedd7c9",
+    "midnight": "sha256:c7561d929adfc5ca77fc84251883fd556afa2e2cb46675ababb30984d7366e69",
+    "neutral": "sha256:5c4ebdedef7286dbcbec3f820be998e97eff44728638ec2295b619ed0bf3a1f9",
+    "technical": "sha256:28e534b275ca40849e162356391105256cd5eb92b4963ebd83e18d150512ea87"
+  },
   "answers": {
     "clinical": {
       "plan-row-per-action": {
         "answer": "yes",
-        "evidence": "All four rows pair one action with a named owner and a date on the same line."
+        "evidence": "The staffing agency action shares its row with Jonas and 15 Jan, and the next three rows likewise pair a single action with its owner and due date."
       },
       "plan-verb-first": {
         "answer": "yes",
-        "evidence": "The actions start with Sign, Size, Price and Bring."
+        "evidence": "The bold lines begin with Sign, Size, Price and Bring in that order."
       },
       "plan-action-count": {
         "answer": "yes",
-        "evidence": "Four actions are shown."
+        "evidence": "The grid contains four action rows, beginning with the Benelux agencies and ending with taking the launch plan to the board."
       },
       "plan-column-headings": {
         "answer": "yes",
-        "evidence": "The three headings are Action, Owner and Due, 2027."
+        "evidence": "The header lists Action, Owner and Due, 2027 immediately above their respective entries."
       },
       "plan-row-order": {
         "answer": "yes",
-        "evidence": "The dates progress from 15 Jan to 29 Jan, 12 Feb and 26 Feb."
-      },
-      "plan-action-widest": {
-        "answer": "yes",
-        "evidence": "Action extends over well over half the table, wider than Owner or Due."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Fine divider lines and padding separate occupied rows without empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark action, owner and due text are distinct against white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The three headings sit immediately above tasks, names and due dates respectively."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The dark blue-gray column headings have strong contrast on white."
-      }
-    },
-    "consulting": {
-      "plan-row-per-action": {
-        "answer": "yes",
-        "evidence": "Each action has an owner and due date horizontally aligned with it, such as the staffing agencies action for Jonas by 15 Jan."
-      },
-      "plan-verb-first": {
-        "answer": "yes",
-        "evidence": "Sign, Size, Price and Bring each introduce the corresponding action."
-      },
-      "plan-action-count": {
-        "answer": "yes",
-        "evidence": "There are four distinct actions below the header."
-      },
-      "plan-column-headings": {
-        "answer": "yes",
-        "evidence": "Action, Owner and Due, 2027 identify the displayed fields."
-      },
-      "plan-row-order": {
-        "answer": "yes",
-        "evidence": "The January dates come first and the February dates follow in ascending order."
-      },
-      "plan-action-widest": {
-        "answer": "yes",
-        "evidence": "The space for the action text is roughly three times the width of the owner field."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Dividers separate rows, and all rows and columns show content."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Deep navy text appears on white in each row."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Owner is just above the names and Due, 2027 just above the dates."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The medium-dark gray column headings stand out against white."
-      }
-    },
-    "editorial": {
-      "plan-row-per-action": {
-        "answer": "yes",
-        "evidence": "Every bold action aligns with one owner and one date, including pricing leases with Lea and 12 Feb."
-      },
-      "plan-verb-first": {
-        "answer": "yes",
-        "evidence": "All four rows begin with an action verb."
-      },
-      "plan-action-count": {
-        "answer": "yes",
-        "evidence": "The table lists four actions, below the cap of seven."
-      },
-      "plan-column-headings": {
-        "answer": "yes",
-        "evidence": "The action, owner and due date each have an explicit header."
-      },
-      "plan-row-order": {
-        "answer": "yes",
-        "evidence": "The due dates ascend through January and February 2027."
-      },
-      "plan-action-widest": {
-        "answer": "yes",
-        "evidence": "The first column takes most of the table width and exceeds the other columns individually."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Thin rules and padding separate the four populated action rows."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Black text stands out against the cream row backgrounds."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each brown-gray heading aligns with its field below."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-gray headings contrast with the ivory background."
-      }
-    },
-    "midnight": {
-      "plan-row-per-action": {
-        "answer": "yes",
-        "evidence": "One task, one owner and one due date appear together across each of the four rows."
-      },
-      "plan-verb-first": {
-        "answer": "yes",
-        "evidence": "Sign, Size, Price and Bring lead the four action phrases."
-      },
-      "plan-action-count": {
-        "answer": "yes",
-        "evidence": "Four rows of actions appear."
-      },
-      "plan-column-headings": {
-        "answer": "yes",
-        "evidence": "Action, Owner and Due, 2027 name all three columns."
-      },
-      "plan-row-order": {
-        "answer": "yes",
-        "evidence": "Dates are arranged earliest to latest, ending 26 Feb."
-      },
-      "plan-action-widest": {
-        "answer": "yes",
-        "evidence": "The Action field occupies the broad left side while Owner and Due are narrower fields."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Thin dark rules distinguish successive action rows and each column is used."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "White tasks, owners and dates are high contrast on navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The three headings align directly with the task, name and date entries."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The slate-blue column labels stand out against the near-black background."
-      }
-    },
-    "neutral": {
-      "plan-row-per-action": {
-        "answer": "yes",
-        "evidence": "The four rows each pair a single action with a name and applicable date."
-      },
-      "plan-verb-first": {
-        "answer": "yes",
-        "evidence": "All action phrases begin with imperative verbs."
-      },
-      "plan-action-count": {
-        "answer": "yes",
-        "evidence": "There are four tasks in the table."
-      },
-      "plan-column-headings": {
-        "answer": "yes",
-        "evidence": "There are headings for the action, owner and 2027 due date."
-      },
-      "plan-row-order": {
-        "answer": "yes",
-        "evidence": "The Due column reads 15 Jan, 29 Jan, 12 Feb and 26 Feb in order."
+        "evidence": "The right column orders the dates 15 Jan, 29 Jan, 12 Feb and 26 Feb under the shared year 2027."
       },
       "plan-status-defined": {
         "answer": "n/a",
-        "evidence": "The table contains three columns and none is Status."
+        "evidence": "There is no Status column. The rightmost heading is Due, 2027 and its four cells contain dates."
       },
       "plan-action-widest": {
         "answer": "yes",
-        "evidence": "The task field spans about three fifths of the table before Owner begins."
+        "evidence": "The first column spans most of the table before Owner starts, leaving individually narrower regions for the names and dates."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Faint dividers and row padding separate four populated rows."
+        "evidence": "The filled sizing and leases rows are split by a fine rule, and the gap before Jonas, Ana and Lea provides space within the three-column layout."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Black cell text and medium-dark header labels stand out against white."
+        "evidence": "The dark bold agency action and the regular Jonas and 15 Jan have strong contrast against white."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The headings line up with their particular data fields."
+        "evidence": "Due, 2027 sits directly on the same left alignment as the Jan and Feb dates, identifying the deadline column."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "Action, Owner and Due, 2027 are visible over the four rows, but the slide has no accompanying prose or key that names those fields for a wording comparison."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No labels are beside horizontal bars. The left side contains bold actions such as Sign the two Benelux staffing agencies."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The dark gray column headings are distinct on white."
+        "evidence": "The blue-gray Action and Due, 2027 headings are easy to distinguish from the white field above the rule."
+      }
+    },
+    "consulting": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "The size-demand row lines up with Ana and 29 Jan, and the other three action rows each have their own aligned name and date."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Each directive starts with a bold verb, with Size leading the demand line and Price leading the store-lease line between Sign and Bring."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "There are four bold directives beneath the rule, covering staffing, demand sizing, leases and the board presentation."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The slate Action label tops the long commands, Owner labels Jonas through Ana, and Due, 2027 heads the short date strings."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The January rows come first in increasing date order, followed by 12 Feb for leases then 26 Feb for the board."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "The table has no status column. After the bold action text it shows one owner and a January or February deadline per row."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The broad left column accommodates Size demand by city and income band on one line with room left before the much narrower Owner column."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The four complete entries use open column gutters and fine row separators, including the line between the staffing and demand entries."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Lea, 12 Feb and the matching dark lease-pricing instruction are distinct against the white row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Owner sits on the same left edge as Jonas, Ana and Lea below, so the middle set of cells is clearly identified."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The exhibit ends with the line due 26 Feb and contains no title, note or key referring back to the fields labelled Action, Owner or Due, 2027."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels at horizontal bars. The named actions occupy a wide table stub left of the names and deadlines."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The slate Owner heading over the center track is clearly visible on white above the dark header underline."
+      }
+    },
+    "editorial": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Price the first ten store leases has Lea and 12 Feb on the same cream row, just as its neighboring actions each have one name and deadline."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The first words down the bold action column are Sign, Size, Price and Bring, each functioning as an instruction."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "The space under the dark header rule contains four action lines, with the final one about bringing the launch plan to the board."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The top band labels all three tracks Action, Owner and Due, 2027, separating the description, responsible person and deadline."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The listed dates progress through 15 and 29 January before 12 and 26 February, making the row sequence chronological."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column appears in the cream table. Due, 2027 heads the final column and 26 Feb is its last entry."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The gap from Action to Owner is markedly greater than from Owner to Due, and even the long Benelux directive fits the left column."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The warm light space around the cell text separates the columns, and the line above the board action divides two populated rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black Ana and 29 Jan are clearly legible on the cream background of the demand-sizing row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Action appears flush with the four bold directives, and the other two headings align above the names and dates on every row."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The cream slide shows only the three headings and their entries. There is no accompanying text naming the action, owner or deadline fields."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category names sit beside horizontal bars. The cream slide presents Price the first ten store leases as the third row of text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The brown-gray Action and Owner headings stand apart from the warm light background even in their smaller header size."
+      }
+    },
+    "midnight": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "The last line places the board action, Ana and 26 Feb on one baseline, and there is one such action-owner-date triplet per row above it."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "The bright bold command text begins with Sign and Size for January, then Price and Bring in the February rows."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "Four light action lines appear in total, bracketed by signing the agencies at the top and taking the plan to the board at the bottom."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "Three blue-gray headers above the bright rule identify the action, the named owner and the 2027 due date."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "Under Due, 2027, earlier deadlines appear above later ones, beginning with 15 Jan and ending with 26 Feb."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "There is no status column on the navy slide. The short entries at the right are deadlines, while the middle cells list owners."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The long stretch of dark table from Action to Owner is much wider than either of the two tracks holding short names or dates."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The four filled rows are split by muted horizontal lines. Open navy space separates the text tracks without an empty grid column."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The bright Sign line, Jonas and 15 Jan stand out together on the dark first body row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The muted Due, 2027 label aligns with the light deadline values, starting at 15 Jan in the first row."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The blue-gray headings above the white rule label the three columns, but the navy canvas has no accompanying title or note restating any of those terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels are placed beside horizontal bars. The left edge holds white directive text such as Bring the launch plan to the board."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue-gray Due, 2027 remains distinct from navy above the white header line."
+      }
+    },
+    "neutral": {
+      "plan-row-per-action": {
+        "answer": "yes",
+        "evidence": "Ana's two responsibilities appear on separate lines, demand sizing with 29 Jan and bringing the plan to the board with 26 Feb, like the other action-owner-date pairs."
+      },
+      "plan-verb-first": {
+        "answer": "yes",
+        "evidence": "Sign leads the staffing action, Size leads demand, Price leads leases, and Bring leads the board action."
+      },
+      "plan-action-count": {
+        "answer": "yes",
+        "evidence": "The entire white table contains four action rows for agencies, demand, leases and the board."
+      },
+      "plan-column-headings": {
+        "answer": "yes",
+        "evidence": "The headings are Action above the bold tasks, Owner above the first names and Due, 2027 above the dates."
+      },
+      "plan-row-order": {
+        "answer": "yes",
+        "evidence": "The chronology is visible in two January dates followed by two February dates, each pair sorted from earlier to later."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "No status column is shown. The only fields alongside the action are the owner name and the date under Due, 2027."
+      },
+      "plan-action-widest": {
+        "answer": "yes",
+        "evidence": "The action track takes well over half the ruled width, with the much shorter tracks beginning at Owner and Due, 2027."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The 29 Jan and 12 Feb rows are both complete and separated by a slim gray line, with padding providing the rest of the breathing room."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The demand-sizing action, Ana and 29 Jan all read in dark text on the white middle row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Action label is directly above the column of bold verbs, and the Owner label lines up with the repeated Ana entries."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "There is no prose outside the four-row table to refer to the same fields in plain language. The only wording naming the fields is the header row itself."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars with category labels. The exhibit uses bold action lines and two columns of ordinary text."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The gray Action and Owner labels are clearly outlined against white at the left and middle of the header."
       }
     },
     "technical": {
       "plan-row-per-action": {
         "answer": "yes",
-        "evidence": "Each bold action is followed on the same row by a single owner and due date."
+        "evidence": "The compact first row gives the staffing action next to Jonas and 15 Jan, and the other action lines also each have one name and one deadline."
       },
       "plan-verb-first": {
         "answer": "yes",
-        "evidence": "The four opening words are Sign, Size, Price and Bring."
+        "evidence": "The heavy text starts with Sign, Size, Price and Bring, four verbs preceding the objectives in the left column."
       },
       "plan-action-count": {
         "answer": "yes",
-        "evidence": "The plan presents just four action rows."
+        "evidence": "The compact pale table contains four action lines from the Benelux staffing agencies to the launch plan for the board."
       },
       "plan-column-headings": {
         "answer": "yes",
-        "evidence": "Action, Owner and Due, 2027 name what each column holds."
+        "evidence": "Action and Owner mark the two text columns, while Due, 2027 identifies the date column and establishes its year."
       },
       "plan-row-order": {
         "answer": "yes",
-        "evidence": "The displayed 2027 deadlines run from 15 Jan through 26 Feb in ascending order."
+        "evidence": "The compact lines put the 15 Jan action first and the 26 Feb action last, with 29 Jan before 12 Feb between them."
+      },
+      "plan-status-defined": {
+        "answer": "n/a",
+        "evidence": "There is no status column. At the right, the only displayed entries range from 15 Jan to 26 Feb under Due, 2027."
       },
       "plan-action-widest": {
         "answer": "yes",
-        "evidence": "The left action column spans far more horizontal space than Owner or Due."
+        "evidence": "The width from the start of the navy directives to the Owner track fits the long agency action with ample space, while names and dates have smaller allocations."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Light horizontal separators and padding divide filled rows without empty spacer rows or columns."
+        "evidence": "Fine rules separate the compact occupied lines, and the distance between Lea and 12 Feb comes from ordinary column space."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy action text and dates stand out on cool near-white."
+        "evidence": "The last dark action line and its Ana and 26 Feb cells contrast clearly with the pale blue-white behind them."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The labels point to the text beneath, including Due, 2027 over January and February dates."
+        "evidence": "The blue-gray Owner heading sits over the aligned first names and the due-date heading sits above the dates to their right."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The labels Action, Owner and Due, 2027 are clear in the pale table, yet no accompanying slide text refers to those same fields in words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit at horizontal bars. Size demand by city and income band heads a case of one text action with a named owner and date."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Deep slate headings contrast with the pale blue-white page."
+        "evidence": "The blue-gray Due, 2027 and Action headings are both distinctly darker than the pale cool canvas."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
-    "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
-    "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
-    "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
-    "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
-    "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
-      "freshHash": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
-      "freshHash": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:ed0a534ce5955f8c9269ec272907aadc6e81d52737f5f5caaa3d10088a5730c8",
-      "freshHash": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "midnight": {
-      "judgedHash": "sha256:af5973a3b3ccc3373af9557d14b84fbcd7d5f317fc455edd1432662c7c40f635",
-      "freshHash": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 4
-    },
-    "neutral": {
-      "judgedHash": "sha256:fa65d5151892566cd9b7352e1361bb8ecde3980b22e75bc456c5dab89bc8e7e5",
-      "freshHash": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    },
-    "technical": {
-      "judgedHash": "sha256:b41b31126457393e12ce504a09b4ab77a935c5bea74ea8aa99ca4c009856ee4f",
-      "freshHash": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
     }
   },
   "history": [
@@ -839,6 +863,277 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:e10ddb71cc074cf7d994baaab6c4ee96587355867687ae1589c37f71716bcd59",
+      "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
+      "images": {
+        "clinical": "sha256:29c4eadbae81050715b256a93dd3006b535f182e17804798d5cd8e1b82385f28",
+        "consulting": "sha256:7a1ea4aa76e7439cdcb72f8dacf70487df0a29064562c859c545cc32001f8775",
+        "editorial": "sha256:cfca782a33ea6e695fd3c6e333b7a087bed8ea19415207dbaa2485cfee57e47d",
+        "midnight": "sha256:5f19b51f5b0801d33f7c974e1e2c96093cba9944c9a183d26f265a85973a64db",
+        "neutral": "sha256:f42ef7706d84df69935b90a628114afaa040c90802dcdd792604d1b8a8388392",
+        "technical": "sha256:cf8760bf16254bcfc6ec0835b26614c0f5b8be7870f86059f86b187d0acd49a0"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "plan-row-per-action": {
+            "answer": "yes",
+            "evidence": "All four rows pair one action with a named owner and a date on the same line."
+          },
+          "plan-verb-first": {
+            "answer": "yes",
+            "evidence": "The actions start with Sign, Size, Price and Bring."
+          },
+          "plan-action-count": {
+            "answer": "yes",
+            "evidence": "Four actions are shown."
+          },
+          "plan-column-headings": {
+            "answer": "yes",
+            "evidence": "The three headings are Action, Owner and Due, 2027."
+          },
+          "plan-row-order": {
+            "answer": "yes",
+            "evidence": "The dates progress from 15 Jan to 29 Jan, 12 Feb and 26 Feb."
+          },
+          "plan-action-widest": {
+            "answer": "yes",
+            "evidence": "Action extends over well over half the table, wider than Owner or Due."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Fine divider lines and padding separate occupied rows without empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark action, owner and due text are distinct against white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The three headings sit immediately above tasks, names and due dates respectively."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark blue-gray column headings have strong contrast on white."
+          }
+        },
+        "consulting": {
+          "plan-row-per-action": {
+            "answer": "yes",
+            "evidence": "Each action has an owner and due date horizontally aligned with it, such as the staffing agencies action for Jonas by 15 Jan."
+          },
+          "plan-verb-first": {
+            "answer": "yes",
+            "evidence": "Sign, Size, Price and Bring each introduce the corresponding action."
+          },
+          "plan-action-count": {
+            "answer": "yes",
+            "evidence": "There are four distinct actions below the header."
+          },
+          "plan-column-headings": {
+            "answer": "yes",
+            "evidence": "Action, Owner and Due, 2027 identify the displayed fields."
+          },
+          "plan-row-order": {
+            "answer": "yes",
+            "evidence": "The January dates come first and the February dates follow in ascending order."
+          },
+          "plan-action-widest": {
+            "answer": "yes",
+            "evidence": "The space for the action text is roughly three times the width of the owner field."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Dividers separate rows, and all rows and columns show content."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Deep navy text appears on white in each row."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Owner is just above the names and Due, 2027 just above the dates."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The medium-dark gray column headings stand out against white."
+          }
+        },
+        "editorial": {
+          "plan-row-per-action": {
+            "answer": "yes",
+            "evidence": "Every bold action aligns with one owner and one date, including pricing leases with Lea and 12 Feb."
+          },
+          "plan-verb-first": {
+            "answer": "yes",
+            "evidence": "All four rows begin with an action verb."
+          },
+          "plan-action-count": {
+            "answer": "yes",
+            "evidence": "The table lists four actions, below the cap of seven."
+          },
+          "plan-column-headings": {
+            "answer": "yes",
+            "evidence": "The action, owner and due date each have an explicit header."
+          },
+          "plan-row-order": {
+            "answer": "yes",
+            "evidence": "The due dates ascend through January and February 2027."
+          },
+          "plan-action-widest": {
+            "answer": "yes",
+            "evidence": "The first column takes most of the table width and exceeds the other columns individually."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Thin rules and padding separate the four populated action rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black text stands out against the cream row backgrounds."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each brown-gray heading aligns with its field below."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-gray headings contrast with the ivory background."
+          }
+        },
+        "midnight": {
+          "plan-row-per-action": {
+            "answer": "yes",
+            "evidence": "One task, one owner and one due date appear together across each of the four rows."
+          },
+          "plan-verb-first": {
+            "answer": "yes",
+            "evidence": "Sign, Size, Price and Bring lead the four action phrases."
+          },
+          "plan-action-count": {
+            "answer": "yes",
+            "evidence": "Four rows of actions appear."
+          },
+          "plan-column-headings": {
+            "answer": "yes",
+            "evidence": "Action, Owner and Due, 2027 name all three columns."
+          },
+          "plan-row-order": {
+            "answer": "yes",
+            "evidence": "Dates are arranged earliest to latest, ending 26 Feb."
+          },
+          "plan-action-widest": {
+            "answer": "yes",
+            "evidence": "The Action field occupies the broad left side while Owner and Due are narrower fields."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Thin dark rules distinguish successive action rows and each column is used."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "White tasks, owners and dates are high contrast on navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The three headings align directly with the task, name and date entries."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The slate-blue column labels stand out against the near-black background."
+          }
+        },
+        "neutral": {
+          "plan-row-per-action": {
+            "answer": "yes",
+            "evidence": "The four rows each pair a single action with a name and applicable date."
+          },
+          "plan-verb-first": {
+            "answer": "yes",
+            "evidence": "All action phrases begin with imperative verbs."
+          },
+          "plan-action-count": {
+            "answer": "yes",
+            "evidence": "There are four tasks in the table."
+          },
+          "plan-column-headings": {
+            "answer": "yes",
+            "evidence": "There are headings for the action, owner and 2027 due date."
+          },
+          "plan-row-order": {
+            "answer": "yes",
+            "evidence": "The Due column reads 15 Jan, 29 Jan, 12 Feb and 26 Feb in order."
+          },
+          "plan-status-defined": {
+            "answer": "n/a",
+            "evidence": "The table contains three columns and none is Status."
+          },
+          "plan-action-widest": {
+            "answer": "yes",
+            "evidence": "The task field spans about three fifths of the table before Owner begins."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Faint dividers and row padding separate four populated rows."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Black cell text and medium-dark header labels stand out against white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The headings line up with their particular data fields."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark gray column headings are distinct on white."
+          }
+        },
+        "technical": {
+          "plan-row-per-action": {
+            "answer": "yes",
+            "evidence": "Each bold action is followed on the same row by a single owner and due date."
+          },
+          "plan-verb-first": {
+            "answer": "yes",
+            "evidence": "The four opening words are Sign, Size, Price and Bring."
+          },
+          "plan-action-count": {
+            "answer": "yes",
+            "evidence": "The plan presents just four action rows."
+          },
+          "plan-column-headings": {
+            "answer": "yes",
+            "evidence": "Action, Owner and Due, 2027 name what each column holds."
+          },
+          "plan-row-order": {
+            "answer": "yes",
+            "evidence": "The displayed 2027 deadlines run from 15 Jan through 26 Feb in ascending order."
+          },
+          "plan-action-widest": {
+            "answer": "yes",
+            "evidence": "The left action column spans far more horizontal space than Owner or Due."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Light horizontal separators and padding divide filled rows without empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy action text and dates stand out on cool near-white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The labels point to the text beneath, including Due, 2027 over January and February dates."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Deep slate headings contrast with the pale blue-white page."
+          }
+        }
+      }
     }
   ]
 }

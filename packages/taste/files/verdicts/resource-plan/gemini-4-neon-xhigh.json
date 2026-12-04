@@ -1,21 +1,38 @@
 {
   "block": "resource-plan",
-  "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+  "definition": "sha256:6385eb16dfa7d08a7a3a199aa0b90bd0899994fe8350fcf4771e39043ba3c8d1",
   "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2"
-  },
-  "answers": {
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or beside-bar labels: displays a five-row numeric staff-hours table titled 'June needs 24 more staff hours' on dark navy, listing 'Site surveys', 'Installation', 'Training', bold 'Total demand', and 'Capacity' against Apr '27–Jul '27 columns including a blue '↑ 216' over-capacity value in Jun '27."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:49a00376ad1f4a40a6ccb8bdc226bb729b554ca969828e9bf57a94629f879f00",
+      "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
+      "images": {
+        "midnight": "sha256:b936fe9e78f7e7a5f288078fcc974c0c236bf9ef334dd0fdb81393993817d9d2"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or beside-bar labels: displays a five-row numeric staff-hours table titled 'June needs 24 more staff hours' on dark navy, listing 'Site surveys', 'Installation', 'Training', bold 'Total demand', and 'Capacity' against Apr '27–Jul '27 columns including a blue '↑ 216' over-capacity value in Jun '27."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the table parts polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

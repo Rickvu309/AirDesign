@@ -137,6 +137,30 @@ export const financialTable = defineBlock({
         )
       return value < 0 ? `(${shown})` : shown
     }
+    const bracketed = periods.map((_, col) => lines.some(({ values }) => (values[col] ?? 0) < 0))
+    const closingBracket = kit.labelSize(")", "body2").w
+    const valueOf = (value: number | null, col: number, key: string, bold: boolean): Child => {
+      const name = `${periods[col]!}: ${key}`
+      const figure = kit.part("value-label", {
+        name,
+        treatment: "table",
+        figures: "tabular",
+        text: amount(value),
+        align: "right",
+        weight: bold ? "bold" : "regular",
+        emphasis: value === null ? "muted" : "default",
+      })
+      const trailing = bracketed[col] && (value === null || value >= 0) ? closingBracket : 0
+      return {
+        type: "frame",
+        name: `Amount: ${name}`,
+        props: {
+          sizing: { w: "fill", h: "hug" },
+          layout: { ...stacked, padding: { ...none, r: trailing } },
+        },
+        children: [figure],
+      }
+    }
     const body = lines.map((line, at) => {
       if (line.values.length !== periods.length)
         throw new BlockPropertyError(
@@ -146,17 +170,7 @@ export const financialTable = defineBlock({
       const key = keys[at]!
       return [
         lineLabel(line, key, kit),
-        ...line.values.map((value, col) =>
-          kit.part("value-label", {
-            name: `${periods[col]!}: ${key}`,
-            treatment: "table",
-            figures: "tabular",
-            text: amount(value),
-            align: "right",
-            weight: line.role === "subtotal" ? "bold" : "regular",
-            emphasis: value === null ? "muted" : "default",
-          }),
-        ),
+        ...line.values.map((value, col) => valueOf(value, col, key, line.role === "subtotal")),
       ]
     })
     const labelShare = kit.number("{layout.region.financialTable.labelShare}")

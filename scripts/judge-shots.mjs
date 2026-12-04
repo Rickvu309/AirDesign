@@ -19,7 +19,7 @@ const loaded = (box) =>
     }),
   ).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
 
-const fitSpecimens = (slide, specimens) => {
+const fitSpecimens = (slide, { specimens, part }) => {
   for (const [cell, sample] of specimens) {
     const viewport = slide.querySelector(`[data-node="${cell}"]`).getBoundingClientRect()
     const art = slide.querySelector(`[data-node="${sample}"]`)
@@ -34,7 +34,12 @@ const fitSpecimens = (slide, specimens) => {
     const height = Math.max(...ink.map(({ bottom }) => bottom)) - top
     const scale = Math.min(1, (viewport.width - 12) / width, (viewport.height - 12) / height)
     const x = (viewport.width - width * scale) / 2 - (left - origin.left) * scale
-    const y = (viewport.height - height * scale) / 2 - (top - origin.top) * scale
+    let y = (viewport.height - height * scale) / 2 - (top - origin.top) * scale
+    if (part === "header-row" || part === "cell") {
+      const middle = viewport.height / 2
+      const baseline = part === "header-row" ? middle + 24 : middle + (height * scale) / 2
+      y = baseline - (top + height - origin.top) * scale
+    }
     art.style.transformOrigin = "0 0"
     art.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
   }
@@ -204,7 +209,7 @@ export default async function drive(kit) {
           const opened = (await post(doomRoutes.open, { deck }, cookie)).json
           const serial = at + slides.length
           const saved = await storePart({ post, doomRoutes, cookie, deck, doom, opened, catalog, tree, serial })
-          slides.push({ ...saved, image: placed.images[style] })
+          slides.push({ ...saved, part: placed.part, image: placed.images[style] })
           continue
         }
         const landed = await call("execute", {
@@ -223,7 +228,7 @@ export default async function drive(kit) {
       const paint = canvas.locator("[data-slide-box] [data-slide-paint]")
       const thumbs = page.locator("[data-slide-thumb]")
       await expect(thumbs).toHaveCount(order.length, { timeout: 60_000 })
-      for (const { slide, image, specimens } of slides) {
+      for (const { slide, image, specimens, part } of slides) {
         await thumbs.nth(order.indexOf(slide)).click()
         await canvas.focus()
         await page.keyboard.press("Shift+Digit0")
@@ -239,7 +244,7 @@ export default async function drive(kit) {
           box && [box.x % 1, box.y % 1, box.width, box.height],
           `${image}: slide paint must align to whole CSS pixels at its native size`,
         ).toEqual([0, 0, slideSize.width, slideSize.height])
-        if (specimens) await paint.evaluate(fitSpecimens, specimens)
+        if (specimens) await paint.evaluate(fitSpecimens, { specimens, part })
         writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
       }
       note(`${style}: deck ${deck}, ${String(slides.length)} slides`)

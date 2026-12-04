@@ -40,7 +40,7 @@ export function partCases(part, specimens) {
       const prose = Math.max(0, ...words.map((text) => (text.match(/\p{L}/gu) ?? []).length))
       const emphasis = sample.props.emphasis ?? "default"
       const digits = Math.max(0, ...words.filter((text) => numberText.test(text.trim())).map(letterCount))
-      const empty = words.some((text) => text.trim() === "") || sample.props.ticks?.length === 0
+      const empty = sample.empty ?? (words.some((text) => text.trim() === "") || sample.props.ticks?.length === 0)
       return { ...sample, words, longest, prose, emphasis, digits, empty, pictures: picturesOf(sample.node) }
     })
   const ordinary = samples.filter(({ hard, node }) => hard === undefined && hasPaint(node))
@@ -173,6 +173,7 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
   }
   if (name === "source-line")
     return { width, height, layout: { ...columnLayout, padding: padding(0) }, children: [node] }
+  if (name === "cell") return { width, height, layout: { ...columnLayout, padding: padding(0, 32) }, children: [node] }
   if (root === undefined) return { width, height, layout: columnLayout, children: [node] }
   const boxes = roomFor(sample, (checkFit && catalog.fit) || catalog.measure, column)
   if (!boxes) return undefined

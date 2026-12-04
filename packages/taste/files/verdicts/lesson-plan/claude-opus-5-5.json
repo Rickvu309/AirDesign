@@ -1,35 +1,400 @@
 {
   "block": "lesson-plan",
-  "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+  "definition": "sha256:11166972aad5d50d7b78505079d889013d8f7be7348b84c44d8b57b6281b824d",
   "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
-    "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
-    "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d"
+    "clinical": "sha256:f076612f13e63818651f695408d723196bbc2d95898cfabd02c0fd343f27a782",
+    "consulting": "sha256:f7b000aafc336d5d42495826cfc18a0aa8fefa7373d9a5f311c820b4b84e7765",
+    "editorial": "sha256:9ee0e2837c95385685e8f92d8e166b33ecfbf346f8ea180a94a20a89e780124b",
+    "midnight": "sha256:db5326e01152fdfc669d92540a7b1bf6161b37f3aef3271f954a1801830a0ce6",
+    "neutral": "sha256:f7c5b9806d122e482a6caa3f9d21f8e3947e5a1a356799ea21cee51f83534487",
+    "technical": "sha256:61bad8ea91755c08a36466be58dfcd698adf50454b898c06d5efd600b5a385f6"
   },
   "answers": {
     "clinical": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Starts with \"Introduce the feedback model\", moves through modelling and paired practice, and ends with \"Recap the model and name a next step\"."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Every row has a right-aligned Duration value: 5, 5, 25, 5, 5 min in slate text."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows name what people do, e.g. \"Introduce the feedback model\" and \"Model a feedback conversation\", not bare topics."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "\"Submit an exit ticket with feedback for a new case\" is a named check where learners show they can apply the model."
+      },
       "lesson-plan-time-scales": {
         "answer": "n/a",
-        "evidence": "No clock or elapsed times: the table shows only a Duration column (5, 5, 25, 5, 5 min) and a bold '45 min total', with no start times."
+        "evidence": "No clock or elapsed times: the clinical slide shows only activity lengths like 5 min and 25 min under Duration."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Bold \"45 min total\" under the table equals 5+5+25+5+5, so the activities fit the session."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headline on white; slate subtitle \"Feedback workshop · Toronto · 2026\" and column headers stay clearly readable."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Five rows separated by light grey hairlines with even padding; no blank rows or empty columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Activity text and minutes are dark slate on white, e.g. \"Introduce the feedback model 5 min\"."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Header labels \"Learning activity\" and \"Duration\" sit directly above the text and minutes columns they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline speaks of \"paired practice\" and the bold row reads \"Practice a feedback conversation in pairs\", the same plain terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the clinical slide is a two-column table of activities and minutes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate bold headers on white are dark enough to read easily."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Durations such as 5 min and bold 25 min are dark on white."
       }
     },
     "consulting": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "After the intro, \"Model a feedback conversation\" precedes the paired practice, and the exit ticket and recap close the workshop."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Each activity row carries a minute value on the right, including 5 min for the modelling step."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "\"Model a feedback conversation\" names an instructor demonstration; other rows also start with what is done."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "The fourth row asks learners to submit an exit ticket with feedback for a new case, a check of understanding."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock times: the consulting slide lists only durations in one right column, 5 min to 25 min."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "The five rows sum to 45 min, matching the bold navy \"45 min total\" at the foot."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Navy-black bold headline on white; grey subtitle is large and legible."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows use padding and pale rules only; no empty row before the total line."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Row text such as \"Model a feedback conversation\" is dark navy-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "\"Duration\" is right-aligned above the minute column; \"Learning activity\" is left-aligned above the activity text."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Subtitle \"Feedback workshop\" and rows reuse \"feedback\"; headline \"paired practice\" matches the practice-in-pairs row."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: activities like 'Submit an exit ticket with feedback for a new case' are table rows beside right-aligned minute values, with no bar chart."
+        "evidence": "No horizontal bars: consulting slide shows a ruled list of five activities with minutes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey bold header labels on white are readable at their size."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Minute values are dark on white; the 25 min value is bold."
+      }
+    },
+    "editorial": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "On cream, the bold 25-minute practice sits in the middle, between the opening introduction and the closing recap."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Duration column shows 5 min, 5 min, 25 min, 5 min, 5 min for the five activities."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "\"Practice a feedback conversation in pairs\" names a learner activity; every row begins with a verb."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Exit ticket row names what learners do to show understanding: give feedback for a new case."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock or elapsed time column: the editorial table shows only warm-grey Duration minutes."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "\"45 min total\" in bold black under the minutes matches the row sum."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline on cream; warm grey subtitle and headers are large or bold and readable."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Faint hairlines on cream divide rows; no spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black activity text on cream background."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Warm grey \"Learning activity\" and \"Duration\" head their respective columns directly above the dark rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "\"paired practice\" in the headline corresponds to the row \"Practice a feedback conversation in pairs\"."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the editorial slide is text rows with minute values on cream."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey bold headers on cream remain legible."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Minute values like 25 min in bold black on cream."
       }
     },
     "midnight": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "White rows run intro, model, practice, then \"Submit an exit ticket\" and the recap last, a teaching order."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Each white row ends with minutes, e.g. the exit ticket takes 5 min."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "\"Submit an exit ticket with feedback for a new case\" states a learner task, as do the other verb-led rows."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "The exit ticket row on the navy slide is the explicit check for understanding."
+      },
       "lesson-plan-time-scales": {
         "answer": "n/a",
-        "evidence": "Only activity lengths appear: on navy, the right column lists durations such as '25 min' for paired practice, with no time-of-day or running-elapsed column."
+        "evidence": "No clock times on the navy slide: only a Duration column with 5 and 25 min values."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "White bold \"45 min total\" matches the five durations added together."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headline on dark navy; light grey subtitle reads clearly."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Dim divider lines between rows; no blank spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "White activity text on very dark navy."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Light grey \"Learning activity\" and \"Duration\" sit above a white rule over their columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Rows and subtitle share \"feedback\"; headline \"paired practice\" mirrors the in-pairs practice row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: white-on-navy list of activities and minutes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey headers on navy have strong contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White minute values on navy, highly legible."
+      }
+    },
+    "neutral": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "The last row, \"Recap the model and name a next step\", is the conclusion after intro, demo, practice and exit ticket."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "The recap row shows 5 min, and every other row has its own minute value."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "\"Recap the model and name a next step\" says what participants do, not just a topic."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "Row four names an exit ticket where learners give feedback on a new case."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock or elapsed times: the neutral table lists only minutes per activity."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Black bold \"45 min total\" equals the sum of the five listed durations."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black headline on white; mid-grey subtitle is large and readable."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Light grey hairlines separate rows; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Black row text on white throughout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Grey bold \"Duration\" heads the minute column on the right, \"Learning activity\" the text column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline \"paired practice\" uses the same plain idea as the in-pairs practice row."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: black text table of activities on white."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The \"Learning activity\" and \"Duration\" headers are a mid-grey bold sans above a black rule, on plain white, and read without strain."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Duration figures in the neutral slide are pure black on white; the bold \"25 min\" and \"45 min total\" are the heaviest."
+      }
+    },
+    "technical": {
+      "lesson-plan-sequence": {
+        "answer": "yes",
+        "evidence": "Navy rows proceed from introducing the model to recapping it, with practice and an exit ticket in between."
+      },
+      "lesson-plan-duration": {
+        "answer": "yes",
+        "evidence": "Each navy row has a right-aligned length, 5 min or the bold 25 min."
+      },
+      "lesson-plan-activities": {
+        "answer": "yes",
+        "evidence": "Rows like \"Model a feedback conversation\" and \"Practice ... in pairs\" name actions in a grotesque face."
+      },
+      "lesson-plan-checks": {
+        "answer": "yes",
+        "evidence": "\"Submit an exit ticket with feedback for a new case\" checks understanding."
+      },
+      "lesson-plan-time-scales": {
+        "answer": "n/a",
+        "evidence": "No clock times: the technical slide shows only durations from 5 to 25 min."
+      },
+      "lesson-plan-session": {
+        "answer": "yes",
+        "evidence": "Bold navy \"45 min total\" sits under the column and equals the activity sum."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy headline and slate subtitle on pale blue-white, both clearly legible."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Tighter rows with pale hairlines; no spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Navy activity text on pale blue-white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Slate \"Learning activity\" and \"Duration\" headers sit above the dark rule over each column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "\"paired practice\" in the navy headline matches the practice-in-pairs row wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: navy text rows with minute values on a pale slide."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate bold headers on the pale background are readable."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Right-hand minute values are dark navy on the pale blue-white page, with \"25 min\" and \"45 min total\" bolded."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:d077321e567e9a51430f75c141a8abe3366213ff8b508da4909cfd2a2a7232e3",
+      "checklist": "sha256:ff047dbeefcaf1dacd234e55126ffb3d3875ac854a407d1e3b5225bdc2583371",
+      "images": {
+        "clinical": "sha256:9c0242193efc514e9ca86314e816dbc7dbf8bc3476f0e415402f1e9e35faa8ff",
+        "midnight": "sha256:f594d303e9220b9ef6b9f6e102f305c75f9aebda8bcbfcd0c6331839e7477559",
+        "consulting": "sha256:74d8e3cf0ec32c04c2220afd7351a3355ac04af8143c3747f4d7913bf836089d"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "No clock or elapsed times: the table shows only a Duration column (5, 5, 25, 5, 5 min) and a bold '45 min total', with no start times."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: activities like 'Submit an exit ticket with feedback for a new case' are table rows beside right-aligned minute values, with no bar chart."
+          }
+        },
+        "midnight": {
+          "lesson-plan-time-scales": {
+            "answer": "n/a",
+            "evidence": "Only activity lengths appear: on navy, the right column lists durations such as '25 min' for paired practice, with no time-of-day or running-elapsed column."
+          }
+        }
+      }
+    }
+  ]
 }
