@@ -1,10 +1,9 @@
 import path from "node:path"
-import { readersOf } from "../../../../scripts/test-reads.mjs"
+import { importersOf, scriptTestsReached } from "../../../../scripts/reached-script-tests.mjs"
 import { suitesFor } from "./suites.mjs"
 
 const skillPath = ".agents/skills/verify-airdesign/"
 const code = /\.(ts|tsx|mts|mjs|js)$/
-const scriptTest = /^scripts\/[^/]+\.test\.mjs$/
 const testFile = (file) => /\.(test|spec)\.[a-z]+$/.test(file)
 export const repeatLimit = 6
 
@@ -22,19 +21,6 @@ const unitSource = (file) =>
     (file.startsWith("tests/") && !file.startsWith("tests/browser/") && !file.startsWith("tests/journeys/")))
 
 const appCode = (file) => file.startsWith("apps/web/src/") && !testFile(file)
-
-export const importersOf = (graph, targets) => {
-  const found = new Set(targets)
-  for (let grew = true; grew;) {
-    grew = false
-    for (const [file, imports] of Object.entries(graph)) {
-      if (found.has(file) || !imports.some((imported) => found.has(imported))) continue
-      found.add(file)
-      grew = true
-    }
-  }
-  return [...found].sort()
-}
 
 const lookAreas = (changed) =>
   new Set(
@@ -63,13 +49,9 @@ const unitStep = (changed) => {
 }
 
 const toolingStep = (changed, scripts, reads) => {
-  const touched = changed.filter((file) => /^scripts\/[^/]+\.mjs$/.test(file))
-  const imported = importersOf(scripts, touched).filter((file) => file.endsWith(".test.mjs") && file in scripts)
-  const readers = (file) => readersOf(reads, file).filter((test) => scriptTest.test(test))
-  const read = changed.filter((file) => readers(file).length > 0)
-  const files = [...new Set([...imported, ...read.flatMap(readers)])].sort()
+  const { files, causes } = scriptTestsReached(changed, scripts, reads)
   if (files.length === 0) return undefined
-  return { kind: "script-tests", files, because: `${[...new Set([...touched, ...read])].join(", ")} changed` }
+  return { kind: "script-tests", files, because: `${causes.join(", ")} changed` }
 }
 
 const specsStep = (changed, moved, replays) => {

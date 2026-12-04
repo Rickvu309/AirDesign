@@ -56,9 +56,19 @@ fs.copyFileSync(
   path.join(root, "tests/journeys/journey-shards.mjs"),
 )
 put("gate-fixture.mjs", 'import { checkSteps } from "./scripts/check-steps.mjs"; checkSteps.cheapGateStages = () => []')
-put(
-  ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs",
-  'console.log(JSON.stringify({ changed: ["scripts/stop-probe.test.mjs"], steps: [{ kind: "script-tests", files: ["scripts/stop-probe.test.mjs"] }] }))',
+git("init", "-q")
+git("add", "-A")
+git(
+  "-c",
+  "user.name=Fixture",
+  "-c",
+  "user.email=fixture@example.com",
+  "-c",
+  "commit.gpgsign=false",
+  "commit",
+  "--allow-empty",
+  "-qm",
+  "Start fixture",
 )
 put(
   "scripts/stop-probe.test.mjs",
@@ -74,19 +84,6 @@ fs.writeFileSync("ready.tmp", String(child.pid))
 fs.renameSync("ready.tmp", "ready")
 setTimeout(() => {}, 20000)
 `,
-)
-git("init", "-q")
-git(
-  "-c",
-  "user.name=Fixture",
-  "-c",
-  "user.email=fixture@example.com",
-  "-c",
-  "commit.gpgsign=false",
-  "commit",
-  "--allow-empty",
-  "-qm",
-  "Start fixture",
 )
 
 gate = spawn(process.execPath, ["--import", "./gate-fixture.mjs", "scripts/gate.mjs", "--base", "HEAD"], {

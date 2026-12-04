@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 import { worktreeFiles } from "../../../../scripts/git-files.mjs"
 import { browserEnv } from "./browser.mjs"
 import { load } from "./load.mjs"
+import { importGraph } from "../../../../scripts/reached-script-tests.mjs"
 import { proofPlan } from "./prove-plan.mjs"
 import { changedFiles, failedTests, rerunCommand, suiteRules } from "./suites.mjs"
 
@@ -15,20 +16,6 @@ const optIn = { bench: "bench suggested: pnpm prove --bench" }
 
 const git = (repo, args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim()
 const fromRepo = (repo, file) => import(pathToFileURL(path.join(repo, file)).href)
-
-const importGraph = (repo, files, folder, pattern) => {
-  const graph = {}
-  for (const file of files) {
-    if (path.posix.dirname(file) !== folder || !pattern.test(file)) continue
-    const text = readFileSync(path.join(repo, file), "utf8")
-    const specifiers = [...text.matchAll(/(?:from|import\()\s*"(\.[^"]+)"/g)].map((match) => match[1])
-    graph[file] = specifiers.map((specifier) => {
-      const joined = path.posix.join(folder, specifier)
-      return path.extname(joined) === "" && files.has(`${joined}.ts`) ? `${joined}.ts` : joined
-    })
-  }
-  return graph
-}
 
 const screenAreas = (repo, files) => {
   const screens = {}
@@ -48,7 +35,7 @@ const movedSpecs = (repo, base) => {
     .filter(Boolean)
 }
 
-export const readFacts = async (repo, against, { reads } = {}) => {
+export const readFacts = async (repo, against) => {
   const base = git(repo, ["merge-base", against, "HEAD"])
   const { states } = await import("../look/states.mjs")
   const { replays } = await fromRepo(repo, "scripts/spec-replays.mjs")
@@ -63,7 +50,7 @@ export const readFacts = async (repo, against, { reads } = {}) => {
     states: states.map(({ name, design }) => ({ name, design: design ?? null })),
     replays: replays(repo),
     scripts: importGraph(repo, files, "scripts", /\.mjs$/),
-    reads: reads ?? testReads(repo, [...files]),
+    reads: testReads(repo, [...files]),
     browser: importGraph(repo, files, "tests/browser", /\.(ts|mts)$/),
     rules: suiteRules(repo),
   }
@@ -126,8 +113,7 @@ export const budgetedUnitStep = ({ picked, budgetSeconds, json, runSelected }) =
 
 export const proveCommand = async (args, { repo, evidenceRoot }) => {
   const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
-  const reads = flag("--reads") && JSON.parse(readFileSync(flag("--reads"), "utf8"))
-  const plan = proofPlan(await readFacts(repo, flag("--base") ?? "origin/main", { reads }))
+  const plan = proofPlan(await readFacts(repo, flag("--base") ?? "origin/main"))
   if (args.includes("--plan")) return plan
   const only = flag("--only")?.split(",") ?? kinds
   const out = path.join(evidenceRoot, `prove-${new Date().toISOString().replace(/[:.]/g, "-")}`)
