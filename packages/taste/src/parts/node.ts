@@ -3,6 +3,7 @@ import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 import { aligns, textAfter, textLayer } from "./text-layer.js"
 import { cardLayer } from "./card.js"
+import { iconLayer } from "./icon-layer.js"
 import { panelLayer } from "./panel.js"
 import { nodeDetailText } from "./value-label.js"
 
@@ -231,7 +232,6 @@ function serviceCard(
   const { text: words, fills, strokes, stroke: edge } = shaped.props ?? {}
   if (typeof words !== "object") throw new Error("node: its name draws as text")
   const name = shaped.name ?? "Node"
-  const packed = icon.includes("/") && !icon.startsWith("lucide/")
   return {
     type: "frame",
     name,
@@ -247,21 +247,7 @@ function serviceCard(
       },
     },
     children: [
-      {
-        type: "shape",
-        name: `${name} icon`,
-        props: {
-          geometry: { kind: "icon", name: icon.includes("/") ? icon : `lucide/${icon}` },
-          box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
-          sizing: { w: "fixed", h: "fixed" },
-          ...(packed
-            ? {}
-            : {
-                strokes: [{ kind: "solid", color: { var: "text" } }],
-                stroke: { weight: stroke, align: "center", dash: "solid" },
-              }),
-        },
-      },
+      iconLayer(`${name} icon`, icon, { side, weight: stroke, color: "text" }),
       {
         type: "shape",
         name: `${name} words`,

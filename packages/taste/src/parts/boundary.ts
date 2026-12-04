@@ -1,30 +1,11 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
-import type { TemplateNode } from "../block-tree.js"
 import { definePart } from "./define-part.js"
+import { iconLayer } from "./icon-layer.js"
 import { textLayer } from "./text-layer.js"
 
 const outlines = { default: "text2", emphasised: "accent1", muted: "text2" } as const
 
 const hugging = { w: "hug", h: "hug" } as const
-
-function zoneIcon(name: string, icon: string, side: `{${string}}`, weight: `{${string}}`): TemplateNode {
-  const packed = icon.includes("/") && !icon.startsWith("lucide/")
-  return {
-    type: "shape",
-    name: `${name} icon`,
-    props: {
-      geometry: { kind: "icon", name: icon.includes("/") ? icon : `lucide/${icon}` },
-      box: { x: 0, y: 0, w: side, h: side, rotation: 0, flipH: false, flipV: false },
-      sizing: { w: "fixed", h: "fixed" },
-      ...(packed
-        ? {}
-        : {
-            strokes: [{ kind: "solid", color: { var: "text2" } }],
-            stroke: { weight, align: "center", dash: "solid" },
-          }),
-    },
-  }
-}
 
 export const boundary = definePart({
   name: "boundary",
@@ -87,7 +68,9 @@ export const boundary = definePart({
               layout: { mode: "row", gap: zone.iconGap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
             },
             children: [
-              ...(icon === "" ? [] : [zoneIcon(name, icon, zone.icon, zone.iconWeight)]),
+              ...(icon === ""
+                ? []
+                : [iconLayer(`${name} icon`, icon, { side: zone.icon, weight: zone.iconWeight, color: "text2" })]),
               { ...named, props: { ...named.props, sizing: hugging } },
             ],
           },
