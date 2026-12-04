@@ -41,7 +41,6 @@ import { DoomCanvas, type CanvasCommands, type CaretWords } from "./canvas"
 import { EditorGrid, type GridCommands, type GridShownZoom, type GridStart } from "./editor-grid"
 import { GridLiveCanvas } from "./grid-live-canvas"
 import { DoomNotes } from "./notes"
-import { kindOf } from "./design-model"
 import { Thumb } from "./thumb"
 import { typingPreview } from "./typing-preview"
 import { followLink, linkAt } from "./present-links"
@@ -54,7 +53,8 @@ import { useGridHistoryKeys } from "./use-grid-history-keys"
 import { addAfterKey, useSlideStrip } from "./use-slide-strip"
 import type { Tool } from "./use-canvas-pointer"
 import { useDoomDeck, useDoomView, type EditorClient, type OpenOptions } from "./use-deck"
-import { noticeShown, useSaveShown, type Saving } from "./use-save-shown"
+import { useSaveShown, type Saving } from "@/editing/save-shown"
+import { noticeShown } from "./notice-shown"
 import { useRebuildNotice } from "./use-rebuild-notice"
 import { useEditingNow } from "./use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
@@ -442,7 +442,6 @@ function Editing({
               deck={client}
               view={view}
               Slide={Thumb}
-              kindOf={kindOf}
               target={aira.target}
               hasSlides={aira.hasSlides}
               assetUrl={assets.assetUrl}

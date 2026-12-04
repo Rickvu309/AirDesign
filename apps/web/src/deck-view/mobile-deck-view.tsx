@@ -13,7 +13,6 @@ import {
 } from "react"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraTarget } from "@/aira/aira-target"
-import { layerKindOf } from "@/aira/layer-label"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -257,7 +256,6 @@ function AiraLayout({
               view={view}
               assetUrl={assetUrl}
               Slide={ChatSlide}
-              kindOf={layerKindOf}
               target={target}
               hasSlides={slides.length > 0}
               welcome="docked"

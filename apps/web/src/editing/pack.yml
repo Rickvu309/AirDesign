@@ -12,6 +12,7 @@ public:
   - grid-layout.ts
   - hit-test.ts
   - painted-picture.ts
+  - save-shown.ts
   - picture-file.ts
   - slide-capture.ts
   - slide-geometry.ts
