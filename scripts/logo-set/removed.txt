@@ -1,0 +1,6 @@
+microsoft | Microsoft asked simple-icons to drop its icons | https://github.com/simple-icons/simple-icons/issues/11236
+adobe | Adobe asked simple-icons to drop its icons | https://github.com/simple-icons/simple-icons/releases/tag/14.0.0
+oracle | Oracle asked simple-icons to drop its icons | https://github.com/simple-icons/simple-icons/releases/tag/14.0.0
+salesforce | Salesforce asked simple-icons to drop its icons | https://github.com/simple-icons/simple-icons/releases/tag/16.0.0
+slack | Slack asked simple-icons to drop its icons | https://github.com/simple-icons/simple-icons/releases/tag/16.0.0
+openai | OpenAI asked simple-icons to drop its icons | https://github.com/simple-icons/simple-icons/releases/tag/16.0.0

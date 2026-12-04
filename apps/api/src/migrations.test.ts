@@ -161,6 +161,8 @@ describe("database migrations", () => {
       ["doom_edit", "INSERT SELECT"],
       ["doom_node", noDelete],
       ["invite_mail", "DELETE INSERT SELECT"],
+      ["logo_file", noDelete],
+      ["logo_find", noDelete],
       ["media", "DELETE INSERT SELECT"],
       ["original_delete", full],
       ["template", full],

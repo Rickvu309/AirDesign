@@ -22,6 +22,7 @@ export type StartSettings = {
   readonly resendFrom: string
   readonly r2: R2Settings | undefined
   readonly forwardSecret: string | undefined
+  readonly logoDevKey: string | undefined
   readonly compareFontLayout: boolean
   readonly aira: AiraStart
   readonly signals: {
@@ -147,6 +148,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     resendFrom,
     r2,
     forwardSecret: nonEmpty(env.FORWARD_SECRET),
+    logoDevKey: nonEmpty(env.LOGO_DEV_SECRET_KEY),
     compareFontLayout: env.NODE_ENV === "development" && env.AIRDESIGN_COMPARE_FONT_LAYOUT === "1",
     aira: { on: airaOn, key: airaKey, secret: airaSecret },
     signals: {

@@ -53,6 +53,15 @@ export { readDeckName } from "./deck-name.js"
 
 export { iconNames } from "./icon-names.js"
 export { webImage } from "./image-address.js"
+export {
+  brandImage,
+  brandQuery,
+  logoRoutes,
+  type BrandQuery,
+  type LogoCandidate,
+  type LogoMiss,
+  type LogoSource,
+} from "./logo-wire.js"
 
 export { storableText } from "./storable-text.js"
 export {

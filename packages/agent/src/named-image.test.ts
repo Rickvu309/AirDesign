@@ -35,3 +35,22 @@ describe("images an agent names by address", () => {
     expect(imageProblem(pictures[1]!, new Map([[asset, { ok: true, asset }]]))).toBeUndefined()
   })
 })
+
+describe("logos an agent names by brand", () => {
+  const brand = "brand:stripe.com"
+  const change = { op: "insert", kind: "picture", parent: slide, fill: { image: brand } } as unknown as doom.Intent
+
+  it("names a brand beside https addresses and stored hashes", () => {
+    expect(imageName(change)).toBe(brand)
+    expect(imageName({ ...change, fill: { image: "brand:" } } as unknown as doom.Intent)).toBeUndefined()
+  })
+
+  it("says when no logo was found and when the only icons are too small", () => {
+    expect(imageProblem(change, new Map([[brand, { ok: false, refusal: "none" }]]))?.fields.note).toContain(
+      "no logo was found for that brand",
+    )
+    expect(imageProblem(change, new Map([[brand, { ok: false, refusal: "small" }]]))?.fields.note).toContain(
+      "under 64 px",
+    )
+  })
+})

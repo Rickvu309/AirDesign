@@ -1,0 +1,307 @@
+{
+  "name": "Corpus 2",
+  "made": "2026-12-04",
+  "note": "50 domains: 15 major, 20 mid-market or Fortune 500, 10 startups, 5 nonexistent or favicon-only. expect=brand means the right logo exists; expect=none means the right answer is no logo. neverssl.com was swapped out because it serves a 256 px icon.",
+  "domains": [
+    {
+      "group": "major",
+      "domain": "apple.com",
+      "name": "Apple",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "google.com",
+      "name": "Google",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "microsoft.com",
+      "name": "Microsoft",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "amazon.com",
+      "name": "Amazon",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "meta.com",
+      "name": "Meta",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "netflix.com",
+      "name": "Netflix",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "nvidia.com",
+      "name": "Nvidia",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "salesforce.com",
+      "name": "Salesforce",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "adobe.com",
+      "name": "Adobe",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "ibm.com",
+      "name": "IBM",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "oracle.com",
+      "name": "Oracle",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "openai.com",
+      "name": "OpenAI",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "stripe.com",
+      "name": "Stripe",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "slack.com",
+      "name": "Slack",
+      "expect": "brand"
+    },
+    {
+      "group": "major",
+      "domain": "github.com",
+      "name": "GitHub",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "walmart.com",
+      "name": "Walmart",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "exxonmobil.com",
+      "name": "ExxonMobil",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "jpmorganchase.com",
+      "name": "JPMorgan Chase",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "pfizer.com",
+      "name": "Pfizer",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "unitedhealthgroup.com",
+      "name": "UnitedHealth Group",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "homedepot.com",
+      "name": "The Home Depot",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "deere.com",
+      "name": "John Deere",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "caterpillar.com",
+      "name": "Caterpillar",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "3m.com",
+      "name": "3M",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "nike.com",
+      "name": "Nike",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "starbucks.com",
+      "name": "Starbucks",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "fedex.com",
+      "name": "FedEx",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "kroger.com",
+      "name": "Kroger",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "mckesson.com",
+      "name": "McKesson",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "hubspot.com",
+      "name": "HubSpot",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "zendesk.com",
+      "name": "Zendesk",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "datadoghq.com",
+      "name": "Datadog",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "procore.com",
+      "name": "Procore",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "gusto.com",
+      "name": "Gusto",
+      "expect": "brand"
+    },
+    {
+      "group": "mid",
+      "domain": "rippling.com",
+      "name": "Rippling",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "trigger.dev",
+      "name": "Trigger.dev",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "inngest.com",
+      "name": "Inngest",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "browserbase.com",
+      "name": "Browserbase",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "tldraw.com",
+      "name": "tldraw",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "val.town",
+      "name": "Val Town",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "liveblocks.io",
+      "name": "Liveblocks",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "attio.com",
+      "name": "Attio",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "resend.com",
+      "name": "Resend",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "dub.co",
+      "name": "Dub",
+      "expect": "brand"
+    },
+    {
+      "group": "startup",
+      "domain": "hex.tech",
+      "name": "Hex",
+      "expect": "brand"
+    },
+    {
+      "group": "none",
+      "domain": "zqxvbrand-nonexistent-4471.com",
+      "name": "Zqxvbrand",
+      "expect": "none"
+    },
+    {
+      "group": "none",
+      "domain": "acme-widgets-nonexistent-9921.io",
+      "name": "Acme Widgets Nonexistent",
+      "expect": "none"
+    },
+    {
+      "group": "none",
+      "domain": "example.com",
+      "name": "Example",
+      "expect": "none"
+    },
+    {
+      "group": "none",
+      "domain": "info.cern.ch",
+      "name": "CERN info",
+      "expect": "none"
+    },
+    {
+      "group": "none",
+      "domain": "brandless-nonexistent-5521.net",
+      "name": "Brandless Nonexistent",
+      "expect": "none"
+    }
+  ]
+}

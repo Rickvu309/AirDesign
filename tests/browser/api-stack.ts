@@ -197,6 +197,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
           log: () => undefined,
         },
         originals,
+        logoNet: (await import("./logo-site")).logoSiteNet(),
         fonts: new FontSource(fontShelf(shelfFolder), offShelf),
         send: async (mail) => {
           mails.push(mail)
@@ -280,7 +281,7 @@ export async function signInBrowser(context: BrowserContext, cookie: string): Pr
   )
 }
 
-const forwarded = ["/decks/", "/sign-in/", "/doom/", "/templates/", "/creators/"]
+const forwarded = ["/decks/", "/sign-in/", "/doom/", "/templates/", "/creators/", "/logos/"]
 const streamed = "/aira/"
 
 export async function forward(page: Page, stack: Stack, country = "US"): Promise<string[]> {

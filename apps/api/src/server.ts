@@ -52,6 +52,8 @@ import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
 import { templateRedactor } from "./aira/template-redaction.js"
 import { mailTeller } from "./doom/share-mail.js"
+import { logoRoute } from "./doom/logo-route.js"
+import { logoFinder } from "./doom/brand-logo.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
@@ -357,6 +359,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         fonts: options.fonts,
         ...(options.originals === undefined ? {} : { originals: options.originals }),
         ...(options.imageNet === undefined ? {} : { imageNet: options.imageNet }),
+        logos: logoFinder(options),
         screenshots: options.screenshots,
         screenshotWait: options.screenshotWait,
         deckCreated: () =>
@@ -445,6 +448,7 @@ export const routes: readonly Route[] = [
   crashReportRoute({ signedIn, parsedJson, answerSize }),
   intercomTokenHttp({ signedIn, sendJson, notFound }),
   ...doomRouteList(deckHttp),
+  logoRoute(deckHttp, (visit: Visit) => logoFinder(visit.options)),
   ...shareRouteList({
     signedIn,
     answerSize,

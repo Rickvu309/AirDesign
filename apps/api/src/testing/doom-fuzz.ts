@@ -16,5 +16,6 @@ export function doomFuzzGood(deck: string) {
     "POST /doom/since": landed({ deck, rev: 0 }),
     "POST /doom/run": landed({ deck, run: "fuzz-run" }),
     "POST /doom/screenshots": landed({ deck, rev: 0, screenshots: { keys: [], images: [] } }),
+    "POST /logos/find": landed({ query: "stripe" }),
   }
 }

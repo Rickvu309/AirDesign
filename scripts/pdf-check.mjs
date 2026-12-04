@@ -6,6 +6,8 @@ import { PNG } from "pngjs"
 import { cardinalityFaults, differences, measure, parityFaults } from "../tests/browser/path-parity-score.ts"
 import { iconFaults } from "../tests/browser/icon-paint-score.ts"
 import {
+  foundLogoBoxes,
+  foundLogoPdf,
   iconPages,
   iconPdf,
   logoBoxes,
@@ -196,6 +198,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       pathParityCanvas,
       logoPdf,
       logoBoxes,
+      foundLogoPdf,
+      foundLogoBoxes,
       ...tintStyles.flatMap((style) => [tintPdf(style), tintSlide(style)]),
       iconPages,
       iconPdf("technical"),
@@ -209,6 +213,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         "tests/browser/export-pdf.spec.ts",
         "tests/browser/path-parity.spec.ts",
         "tests/browser/editor-logo.spec.ts",
+        "tests/browser/editor-logo-find.spec.ts",
         "tests/browser/editor-logo-recolor.spec.ts",
         "tests/browser/editor-tech-icons.spec.ts",
         "--grep",
@@ -232,6 +237,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   faults.push(
     ...logoFaults(fs.readFileSync(path.join(scratch, "logos.ppm")), JSON.parse(fs.readFileSync(logoBoxes, "utf8"))),
   )
+  poppler("pdftoppm", ["-r", "72", "-f", "1", "-l", "1", "-singlefile", foundLogoPdf, path.join(scratch, "found")])
+  faults.push(
+    ...logoFaults(
+      fs.readFileSync(path.join(scratch, "found.ppm")),
+      JSON.parse(fs.readFileSync(foundLogoBoxes, "utf8")),
+    ).map((fault) => `found by brand: ${fault}`),
+  )
   for (const style of tintStyles) {
     poppler("pdftoppm", ["-r", "72", "-f", "1", "-l", "1", "-singlefile", tintPdf(style), path.join(scratch, style)])
     const slide = JSON.parse(fs.readFileSync(tintSlide(style), "utf8"))
@@ -246,6 +258,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(1)
   }
   console.log(
-    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, and the 30 corpus icons print in their own colours and in accent1 on a light and a dark style.",
+    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo and each logo found by brand prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, and the 30 corpus icons print in their own colours and in accent1 on a light and a dark style.",
   )
 }

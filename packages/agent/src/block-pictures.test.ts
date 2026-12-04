@@ -103,7 +103,7 @@ describe("a picture an agent gives a block", () => {
     })
     expect((await place("harbour.jpg")).fields).toMatchObject({
       field: "picture",
-      note: expect.stringContaining("neither an https address nor an asset read from this deck"),
+      note: expect.stringContaining("is not an https address, brand:<name or domain>, or an asset read from this deck"),
     })
     expect(doom.childrenOf(by.decks.decks.get(deck as never)!, slides[0] as doom.NodeId)).toEqual([])
   })

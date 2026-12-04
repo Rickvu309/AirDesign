@@ -8,6 +8,7 @@ dependencies:
   - apps/api/src/platform
 public:
   - agent-host.ts
+  - brand-logo.ts
   - deck-followers.ts
   - deck-list.ts
   - deck-screenshots.ts
@@ -16,6 +17,7 @@ public:
   - doom-start.ts
   - doom-write.ts
   - idle-runs.ts
+  - logo-route.ts
   - media.ts
   - original.ts
   - share-mail.ts
@@ -28,6 +30,8 @@ owns_tables:
   - deck.doom_edit
   - deck.doom_node
   - deck.invite_mail
+  - deck.logo_file
+  - deck.logo_find
   - deck.media
   - deck.original_delete
   - deck.template
