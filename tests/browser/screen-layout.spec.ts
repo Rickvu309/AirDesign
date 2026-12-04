@@ -145,7 +145,24 @@ test("a fold turned upright mid-drag keeps the editor until the finger lifts", a
   }
 })
 
-test("the keyboard rising under slide text on a sideways tablet keeps the editor", async ({ page, context, stack }) => {
+async function watchForAira(tab: Page): Promise<() => Promise<boolean>> {
+  await tab.evaluate(() => {
+    const seen = { aira: false }
+    Object.assign(window, { airaSeen: seen })
+    new MutationObserver(() => {
+      if (document.querySelector("[data-mobile-deck]") !== null) seen.aira = true
+    }).observe(document.body, { childList: true, subtree: true })
+  })
+  return () => tab.evaluate(() => (window as unknown as { airaSeen: { aira: boolean } }).airaSeen.aira)
+}
+
+const titleNode = (tab: Page) => tab.locator("[data-slide-box] [data-node]").filter({ hasText: "Untitled" }).last()
+
+test("the keyboard rising and hiding around slide text on a sideways tablet never leaves the editor, and undo still works", async ({
+  page,
+  context,
+  stack,
+}) => {
   const address = await deckOnThirdSlide(page, context, stack)
   const tablet = devices.find((device) => device.name === "iPad mini sideways")
   if (tablet === undefined) throw new Error("no tablet")
@@ -153,19 +170,60 @@ test("the keyboard rising under slide text on a sideways tablet keeps the editor
   try {
     const tab = await openOn(sized, stack, address)
     await tab.locator(shown.editor).waitFor()
-    const title = await tab.locator("[data-slide-box] [data-node]").filter({ hasText: "Untitled" }).last().boundingBox()
-    if (title === null) throw new Error("no title")
+    const airaSeen = await watchForAira(tab)
+    const node = await titleNode(tab).getAttribute("data-node")
+    const title = await titleNode(tab).boundingBox()
+    if (node === null || title === null) throw new Error("no title")
+    const painted = tab.locator(`[data-slide-box] [data-node="${node}"]`)
+    const before = await painted.textContent()
     await tab.mouse.dblclick(title.x + 12, title.y + title.height / 2)
     await expect(tab.locator("[data-text-editor]")).toBeFocused()
 
     await tab.setViewportSize({ width: 1024, height: 440 })
-    await tab.evaluate(() => new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled))))
-    await expect(tab.locator("[data-text-editor]")).toBeFocused()
-    await expect(tab.locator(shown.aira)).toHaveCount(0)
+    await tab.keyboard.type("Q3")
+    await tab.locator("[data-editor-canvas]").click({ position: { x: 5, y: 5 } })
+    await expect(tab.locator("[data-text-editor]")).toHaveCount(0)
+    await expect(painted).not.toHaveText(before ?? "")
+    await tab.setViewportSize({ width: 1024, height: 768 })
+
+    await expect(tab.locator(shown.editor)).toBeVisible()
+    expect(await airaSeen()).toBe(false)
+    await tab.keyboard.press("ControlOrMeta+z")
+    await expect(painted).toHaveText(before ?? "")
 
     await tab.setViewportSize({ width: 768, height: 1024 })
     await expect(tab.locator(shown.aira)).toBeVisible()
   } finally {
     await sized.close()
   }
+})
+
+test("a full-page capture of an open deck keeps the editor and the deck's address", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.setViewportSize({ width: 2700, height: 1340 })
+  const opened = await openEditor(page, context, stack)
+  const airaSeen = await watchForAira(page)
+  const session = await context.newCDPSession(page)
+  await session.send("Page.captureScreenshot", { captureBeyondViewport: true })
+  await page.setViewportSize({ width: 2700, height: 1340 })
+  await expect(page.locator(shown.editor)).toBeVisible()
+  expect(await airaSeen()).toBe(false)
+  expect(new URL(page.url()).pathname).toBe(`/s/${opened.deck}`)
+})
+
+test("a mouse window narrowed below 840px after opening a new deck shows that deck in the Aira layout", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  await page.setViewportSize({ width: 839, height: 900 })
+  await expect(page.locator(shown.aira)).toBeVisible()
+  expect(new URL(page.url()).pathname).toBe(`/s/${opened.deck}`)
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
+  expect(new URL(page.url()).pathname).toBe(`/s/${opened.deck}`)
 })

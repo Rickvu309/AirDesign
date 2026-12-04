@@ -30,16 +30,16 @@ function currentPath(): string {
 }
 
 function AppRoutes() {
-  const [requestedPath, setPath] = useState(currentPath)
   const layout = useScreenLayout()
+  const [route, setRoute] = useState(() => ({ path: currentPath(), layout }))
+  const requestedPath = route.layout === layout ? route.path : currentPath()
   const aira = layout === "aira"
   const path =
     aira && (requestedPath === "/s" || requestedPath === "/trash" || requestedPath === "/aira") ? "/" : requestedPath
   useEffect(() => {
-    if (path === requestedPath) return
-    window.history.replaceState(window.history.state, "", path)
-    setPath(path)
-  }, [path, requestedPath])
+    if (path !== requestedPath) window.history.replaceState(window.history.state, "", path)
+    if (path !== route.path || layout !== route.layout) setRoute({ path, layout })
+  }, [path, requestedPath, layout, route])
   useEffect(() => {
     const reload = () => window.location.reload()
     window.addEventListener("popstate", reload)
@@ -48,7 +48,7 @@ function AppRoutes() {
   useMessenger(path, messengerRoute(path, layout) && !isOAuthConsentPath(window.location.pathname))
   function navigate(next: string) {
     window.history.pushState(null, "", next)
-    setPath(next)
+    setRoute({ path: next, layout })
   }
   if (path === "/" || path === "/all" || path === "/trash")
     return <Home key={layout} mobile={aira} section={homeSection(path)} navigate={navigate} />
