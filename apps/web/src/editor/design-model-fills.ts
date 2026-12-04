@@ -7,7 +7,7 @@ import { arrange } from "@/design/panel-arrangement"
 import { doomControl } from "./design-controls"
 import { shownFill } from "./design-paint-values"
 import type { ModelInput } from "./design-model"
-import { type Color, propOf } from "@airdesign/doom"
+import { type Color, lineIcon, propOf } from "@airdesign/doom"
 
 const imageFits = ["fill", "fit", "crop"]
 
@@ -36,6 +36,8 @@ const gradientDesc: Desc = {
     },
   },
 }
+
+const packPaintDesc: Desc = { kind: "union", cases: { original: mark, color: colorDesc }, plain: null }
 
 export const paintDesc: Desc = {
   kind: "union",
@@ -71,7 +73,15 @@ export function fillSections(input: ModelInput, kind: PanelKind): PanelSection[]
   if (geometry?.kind === "icon") {
     const strokes = propOf(node, "strokes") ?? []
     const top = strokes.findLast((paint) => paint.visible !== false)
-    const color = imageControl("color", pictureCopy.color, colorDesc, top?.kind === "solid" ? top.color : undefined)
+    const held = top?.kind === "solid" ? top.color : undefined
+    const color = lineIcon(geometry.name)
+      ? imageControl("color", pictureCopy.color, colorDesc, held)
+      : imageControl(
+          "color",
+          pictureCopy.color,
+          packPaintDesc,
+          held === undefined ? { original: true } : { color: held },
+        )
     return [{ trait: "pictureFill", label: pictureCopy.color, strips: [[color]] }]
   }
   const fills = propOf(node, "fills")

@@ -5,6 +5,7 @@ import { type Draft, create, fitKind, living, put, stop } from "./intent-draft.j
 import {
   askedArrow,
   iconName,
+  lineIcon,
   labelOfLook,
   layoutOf,
   solid,
@@ -239,15 +240,14 @@ function addIcon(draft: Draft, parent: Node, intent: Add): void {
   const side = Math.min(iconSide, area.w, area.h)
   const box = givenBox(intent, { ...area, w: side }, side)
   const weight = Math.max(strokeWeight, Math.round(Math.min(box.w, box.h) / draft.placement.iconStrokeDivisor))
+  const name = iconName(intent.icon)
+  const look = lineIcon(name)
+    ? { ...intent, stroke: intent.stroke ?? "accent1", strokeWidth: intent.strokeWidth ?? weight }
+    : intent
   create(draft, "shape", parent.id, {
-    ...surfaced(
-      draft,
-      { ...intent, stroke: intent.stroke ?? "accent1", strokeWidth: intent.strokeWidth ?? weight },
-      {},
-      "center",
-    ),
+    ...surfaced(draft, look, {}, "center"),
     box,
-    geometry: { kind: "icon", name: iconName(intent.icon) },
+    geometry: { kind: "icon", name },
   })
 }
 

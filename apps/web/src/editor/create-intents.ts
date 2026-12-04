@@ -144,8 +144,7 @@ export function iconIntent(
     name: "Icon",
     icon: name,
     box,
-    stroke: "text",
-    strokeWidth: iconSide / 12,
+    ...(doom.lineIcon(name) ? { stroke: "text", strokeWidth: iconSide / 12 } : {}),
   }
 }
 

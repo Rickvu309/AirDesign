@@ -3,7 +3,7 @@ import { type Draft, type Values, Stop, fitKind, living, put, stop } from "./int
 import { kindOf } from "./layer-kind.js"
 import type { NodeKind } from "./kind-fields.js"
 import { insertLinkedRun } from "./intent-insert.js"
-import { askedArrow, iconName, labelOfLook, layoutOf, surfaceOf, textOfLook } from "./intent-look.js"
+import { askedArrow, iconName, labelOfLook, layoutOf, lineIcon, surfaceOf, textOfLook } from "./intent-look.js"
 import { laneOf, lineEnds } from "./intent-line-ends.js"
 import { defaultsOf, themeOf } from "./intent-place.js"
 import { notesText } from "./notes-text.js"
@@ -93,11 +93,19 @@ function geometryOf(draft: Draft, node: Node, intent: SetIntent): Geometry | und
   }
 }
 
-export function compileSet(draft: Draft, intent: SetIntent): void {
-  if (intent.insert !== undefined && intent.target.startsWith("*."))
+function familyPaint(node: Node, intent: SetIntent): SetIntent {
+  const geometry = propOf(node, "geometry")
+  if (intent.icon === undefined || intent.stroke !== undefined || geometry?.kind !== "icon") return intent
+  const line = lineIcon(intent.icon)
+  return line === lineIcon(geometry.name) ? intent : { ...intent, stroke: line ? "accent1" : "none" }
+}
+
+export function compileSet(draft: Draft, given: SetIntent): void {
+  if (given.insert !== undefined && given.target.startsWith("*."))
     stop("shape", undefined, "insert", "needs", { code: "needs-text" })
-  if (intent.target.startsWith("*.")) return setEverySlide(draft, intent, intent.target.slice(2))
-  const node = targetNode(draft, intent.target)
+  if (given.target.startsWith("*.")) return setEverySlide(draft, given, given.target.slice(2))
+  const node = targetNode(draft, given.target)
+  const intent = familyPaint(node, given)
   if (node.type !== "slide" && node.type !== "frame" && node.type !== "shape")
     stop("shape", node.id, "target", "form", { code: "copyable-node" })
   fitKind("update", kindOf(node) as NodeKind, intent, node.id)

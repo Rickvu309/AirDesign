@@ -4,7 +4,10 @@ import os from "node:os"
 import path from "node:path"
 import { PNG } from "pngjs"
 import { cardinalityFaults, differences, measure, parityFaults } from "../tests/browser/path-parity-score.ts"
+import { iconFaults } from "../tests/browser/icon-paint-score.ts"
 import {
+  iconPages,
+  iconPdf,
   logoBoxes,
   logoPdf,
   pathParityCanvas,
@@ -155,6 +158,14 @@ export function pdfFaults({ info, fonts, text, lines, reach }) {
   return faults
 }
 
+export function iconPdfFaults(pages, scratch) {
+  return Object.entries(pages).flatMap(([style, page]) => {
+    const raster = path.join(scratch, `icons-${style}`)
+    poppler("pdftoppm", ["-scale-to-x", "1920", "-scale-to-y", "1080", "-png", "-singlefile", iconPdf(style), raster])
+    return iconFaults(`PDF on ${style}`, PNG.sync.read(fs.readFileSync(`${raster}.png`)), page)
+  })
+}
+
 export function pathParityPdfFaults(canvasFile, pdfFile, scratch) {
   const canvas = PNG.sync.read(fs.readFileSync(canvasFile))
   const raster = path.join(scratch, "path-parity")
@@ -186,6 +197,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       logoPdf,
       logoBoxes,
       ...tintStyles.flatMap((style) => [tintPdf(style), tintSlide(style)]),
+      iconPages,
+      iconPdf("technical"),
+      iconPdf("midnight"),
     ])
       fs.rmSync(stale, { force: true })
     execFileSync(
@@ -196,6 +210,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         "tests/browser/path-parity.spec.ts",
         "tests/browser/editor-logo.spec.ts",
         "tests/browser/editor-logo-recolor.spec.ts",
+        "tests/browser/editor-tech-icons.spec.ts",
         "--grep",
         "@pdf",
         "--workers=1",
@@ -224,12 +239,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       ...tintFaults(fs.readFileSync(path.join(scratch, `${style}.ppm`)), slide).map((fault) => `${style}: ${fault}`),
     )
   }
+  faults.push(...iconPdfFaults(JSON.parse(fs.readFileSync(iconPages, "utf8")), scratch))
   fs.rmSync(scratch, { recursive: true, force: true })
   if (faults.length > 0) {
     console.error(["The PDF export is wrong:", ...faults.map((fault) => `- ${fault}`)].join("\n"))
     process.exit(1)
   }
   console.log(
-    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo prints whole in its box, and a recolored logo prints in its template colour on consulting and midnight.",
+    "The sample deck's PDF has every slide on a 16:9 page, embedded fonts and readable text, the wedges, rings, polylines and dashes of the path scene paint as they do on the canvas, each SVG and WebP logo prints whole in its box, a recolored logo prints in its template colour on consulting and midnight, and the 30 corpus icons print in their own colours and in accent1 on a light and a dark style.",
   )
 }

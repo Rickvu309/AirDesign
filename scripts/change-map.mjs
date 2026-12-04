@@ -24,6 +24,7 @@ const pdfSpecs = [
   "tests/browser/export-pdf.spec.ts",
   "tests/browser/path-parity.spec.ts",
   "tests/browser/editor-logo.spec.ts",
+  "tests/browser/editor-tech-icons.spec.ts",
 ]
 
 const sharedTestSetup = ["vitest.config.mts"]
