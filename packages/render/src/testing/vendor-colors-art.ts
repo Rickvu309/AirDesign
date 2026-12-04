@@ -6,4 +6,5 @@ export const vendor = {
   sqlBlue: "#0078d4",
   boltYellow: "#fea11b",
   maskBlack: "#000",
+  storageGrey: "#e6e6e6",
 } as const

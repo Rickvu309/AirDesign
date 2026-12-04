@@ -32,6 +32,23 @@ async function painted(nodes: readonly doom.TreeNode[]): Promise<string> {
   )
 }
 
+const paintsIn = (html: string): readonly string[] =>
+  [...html.matchAll(/ (?:fill|stroke|stop-color)="(#[0-9a-f]+)"/gi)].map((match) => match[1]!.toLowerCase())
+
+const channelsOf = (hex: string): readonly [number, number, number] => {
+  const long = hex.length === 4 ? `#${[...hex.slice(1)].map((part) => part + part).join("")}` : hex
+  const at = (index: number) => Number.parseInt(long.slice(index, index + 2), 16)
+  return [at(1), at(3), at(5)]
+}
+
+function onRamp(paint: string): boolean {
+  const [from, to] = [channelsOf(navy), channelsOf(paint)]
+  const share = (to[0] - from[0]) / (255 - from[0])
+  return (
+    share >= 0 && share <= 1 && from.every((part, at) => Math.abs(part + (255 - part) * share - (to[at] ?? 0)) <= 2)
+  )
+}
+
 const svgs = (html: string): readonly string[] => html.match(/<svg[\s\S]*?<\/svg>/g) ?? []
 const idsIn = (html: string): readonly string[] => [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]!)
 const refsIn = (html: string): readonly string[] =>
@@ -70,8 +87,22 @@ describe("IconArt for a pack icon", () => {
     expect(labelled).toContain(`stop-color="${vendor.sqlLabelGrey}"`)
     expect(labelled).not.toContain(vendor.sqlBlue)
     const gradient = await painted([icon("azure/functions", 0, "accent1")])
-    expect(gradient).toContain(`stop-color="${navy}"`)
     expect(gradient).not.toContain(vendor.boltYellow)
+    expect(paintsIn(gradient).filter((paint) => !onRamp(paint))).toEqual([])
+  })
+
+  it("keeps an icon's lighter tones as lighter tints of the colour, its darkest tone exactly the colour", async () => {
+    for (const name of ["azure/virtual-machines", "azure/storage-accounts", "tech/redis", "tech/postgresql"]) {
+      const html = await painted([icon(name, 0, "accent1")])
+      const knockouts: readonly string[] = [vendor.knockoutWhite, vendor.storageGrey]
+      const tints = new Set(paintsIn(html).filter((paint) => !knockouts.includes(paint)))
+      expect(
+        [...tints].filter((paint) => !onRamp(paint)),
+        name,
+      ).toEqual([])
+      expect(tints.has(navy), name).toBe(true)
+      expect(tints.size, name).toBeGreaterThanOrEqual(2)
+    }
   })
 
   it("paints a name no pack or Lucide holds, or a pack AirDesign lacks, as missing", async () => {
