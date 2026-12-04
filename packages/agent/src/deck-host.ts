@@ -1,4 +1,12 @@
-import type { DeckId, DoomRefusal, FeedbackResult, SlideFormat, TabSelection } from "@airdesign/catalog"
+import type {
+  AgentTemplateScope,
+  DeckId,
+  DoomRefusal,
+  FeedbackResult,
+  SlideFormat,
+  TabSelection,
+  TemplateSummary,
+} from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { NamedImages } from "./named-image.js"
@@ -40,6 +48,15 @@ export type UndoHost = Pick<DeckHost, "open" | "edit" | "run" | "positionsAt" | 
   ) => Promise<{ readonly ok: true; readonly writes: readonly doom.Write[] } | DoomRefusal>
 }
 
+export type TemplatesAsked = {
+  readonly query: string | undefined
+  readonly scope: AgentTemplateScope
+  readonly limit: number
+}
+export type TemplateMissing = { readonly ok: false; readonly refusal: "missing" }
+export type TemplatesFound = { readonly ok: true; readonly templates: readonly TemplateSummary[] }
+export type TemplateFound = { readonly ok: true; readonly template: TemplateSummary }
+
 export type Admitted = { readonly ok: true } | { readonly ok: false; readonly text: string }
 
 export type DeckHost = {
@@ -60,6 +77,13 @@ export type DeckHost = {
     format: SlideFormat | undefined,
     once: string,
   ) => Promise<Opened | DoomRefusal>
+  readonly templates: (asked: TemplatesAsked) => Promise<TemplatesFound | DoomRefusal>
+  readonly template: (id: string) => Promise<TemplateFound | TemplateMissing | DoomRefusal>
+  readonly createFromTemplate: (
+    template: string,
+    name: string | undefined,
+    once: string,
+  ) => Promise<Opened | TemplateMissing | DoomRefusal>
   readonly open: (deck: DeckId) => Promise<Opened | DoomRefusal>
   readonly edit: (deck: DeckId, edit: doom.Edit) => Promise<Landed | DoomRefusal>
   readonly run: (deck: DeckId, run: string) => Promise<RunLog | DoomRefusal>

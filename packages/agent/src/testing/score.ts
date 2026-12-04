@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 
 import { callTool, type Session } from "../call-tool.js"
 import { scriptOf } from "./change-script.js"
+import { evalTemplates } from "./eval-deck.js"
 import { memoryDecks } from "./memory-decks.js"
 
 export type Tool = AgentOp
@@ -23,7 +24,7 @@ export type Task = {
     readonly calls: number
     readonly steps: readonly Step[]
     readonly touches: readonly string[]
-    readonly landed: (end: doom.Doom) => boolean
+    readonly landed: (end: doom.Doom, decks: ReadonlyMap<string, doom.Doom>) => boolean
   }
 }
 
@@ -69,7 +70,7 @@ function changed(start: doom.Doom, end: doom.Doom): readonly string[] {
 
 export async function score(task: Task, attempt: Attempt): Promise<ScoreResult> {
   const start = task.deck()
-  const decks = memoryDecks(() => start, new Map([[evalDeckId, start]]))
+  const decks = memoryDecks(() => start, new Map([[evalDeckId, start]]), evalTemplates())
   const answers: Answer[] = []
   const end = () => decks.decks.get(evalDeckId as never) ?? start
   const failed = (reason: Reason): ScoreResult => ({ pass: false, reason, answers, deck: end(), start })
@@ -87,6 +88,6 @@ export async function score(task: Task, attempt: Attempt): Promise<ScoreResult> 
   if (!answeredInOrder(task.want.steps, answers)) return failed("tool")
   const allowed = new Set(task.want.touches)
   if (changed(start, end()).some((id) => !allowed.has(id))) return failed("touched")
-  if (!task.want.landed(end())) return failed("landed")
+  if (!task.want.landed(end(), decks.decks)) return failed("landed")
   return { pass: true, reason: "ok", answers, deck: end(), start }
 }

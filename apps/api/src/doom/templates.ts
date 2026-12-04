@@ -1,4 +1,10 @@
-import { templateLimits, type DeckId, type TemplateScope, type TemplateVisibility } from "@airdesign/catalog"
+import {
+  templateLimits,
+  type AgentTemplateScope,
+  type DeckId,
+  type TemplateScope,
+  type TemplateVisibility,
+} from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
@@ -62,6 +68,21 @@ where ${scopes[scope]}
   and ($2::text is null or (${at}, t.id) < (select at, id from cursor))
 order by ${order}
 limit $3`
+
+const findScopes: Readonly<Record<AgentTemplateScope, string>> = {
+  ...scopes,
+  all: `(${scopes.mine}) or (${scopes.shared}) or (${scopes.community})`,
+}
+const findSql = (scope: AgentTemplateScope) => `
+with viewer as (select $1::text as email)
+select ${columns} from deck.template t, viewer
+where (${findScopes[scope]})
+  and ($2::text is null or t.name ilike $2 or t.description ilike $2
+    or exists (select 1 from unnest(t.tags) as tag where tag ilike $2))
+order by ${order}
+limit $3`
+
+const likePattern = (words: string) => `%${words.replace(/[\\%_]/g, (special) => `\\${special}`)}%`
 
 const creatorSql = `
 select ${columns} from deck.template t
@@ -148,6 +169,16 @@ export async function listTemplates(
     templates: rows.map((row) => templateSummary(row, email)),
     ...(rows.length === limit && last !== undefined ? { next: last.id } : {}),
   } as const
+}
+
+export async function findTemplates(
+  db: Sql,
+  asked: { readonly query: string | undefined; readonly scope: AgentTemplateScope; readonly limit: number },
+  email: string,
+) {
+  const pattern = asked.query === undefined ? null : likePattern(asked.query)
+  const { rows } = await db.query<TemplateRow>(findSql(asked.scope), [email, pattern, asked.limit])
+  return { ok: true, templates: rows.map((row) => templateSummary(row, email)) } as const
 }
 
 export async function setTemplateVisibility(

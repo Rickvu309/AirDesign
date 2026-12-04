@@ -1,6 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 
+import { swatch } from "./suite-art.js"
+
 const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const words = (markdown: string, style: doom.TextStyleName = "body") => doom.textFromMarkdown(markdown, style)
 const padding = { t: 16, r: 16, b: 16, l: 16 }
@@ -110,3 +112,83 @@ export const blank = { title: opened.ids["Opening title"]! }
 export const person: doom.Author = { kind: "person", id: "quan" }
 
 export const revOfDeck = grown.doom.rev
+
+const templateDeck = (title: string) =>
+  doom.doomFromTree({
+    theme: testTheme,
+    name: title,
+    slides: [
+      {
+        name: "Cover",
+        children: [
+          {
+            type: "shape",
+            name: "Cover title",
+            props: { role: "title", box: box(160, 380, 1600, 160), text: words(title, "title") },
+          },
+        ],
+      },
+      {
+        name: "Ask",
+        children: [
+          {
+            type: "shape",
+            name: "Ask title",
+            props: { role: "title", box: box(80, 60, 1760, 90), text: words("The ask", "title") },
+          },
+        ],
+      },
+    ],
+  }).doom
+
+const summary = (
+  template: string,
+  name: string,
+  visibility: "restricted" | "everyone" | "community",
+  mine: boolean,
+  tags: readonly string[],
+) => ({
+  template,
+  name,
+  description: `${name} for a first meeting.`,
+  tags: [...tags],
+  visibility,
+  author: mine ? { name: "Quan", handle: "quan" } : { name: "Ada Lovelace", handle: "ada-lovelace" },
+  slideCount: 2,
+  slideOutline: [name, "The ask"],
+  themeSummary: { fonts: { heading: "Inter", body: "Inter" }, colors: { accent1: swatch.asked } },
+  useCount: 3,
+  publishedAt: "2026-12-01T00:00:00.000Z",
+  publishedRev: 4,
+  mine,
+  ...(mine ? { deck: "mysource" as never, rev: 5 } : {}),
+})
+
+export const templateIds = {
+  community: "tpitchcommunity",
+  everyone: "tboardeveryone",
+  restricted: "tsecretrestricted",
+  invited: "tinvitedrestricted",
+  mine: "tminerestricted",
+} as const
+
+export const evalTemplates = () => [
+  {
+    summary: summary(templateIds.community, "Seed pitch", "community", false, ["Pitch"]),
+    fold: templateDeck("Seed pitch"),
+  },
+  {
+    summary: summary(templateIds.everyone, "Board pitch", "everyone", false, ["Board"]),
+    fold: templateDeck("Board pitch"),
+  },
+  {
+    summary: summary(templateIds.restricted, "Secret pitch", "restricted", false, ["Pitch"]),
+    fold: templateDeck("Secret pitch"),
+  },
+  {
+    summary: summary(templateIds.invited, "Partner pitch", "restricted", false, ["Partner"]),
+    fold: templateDeck("Partner pitch"),
+    invited: true,
+  },
+  { summary: summary(templateIds.mine, "My pitch", "restricted", true, ["Mine"]), fold: templateDeck("My pitch") },
+]

@@ -1,4 +1,4 @@
-import { readDeckId, type DeckId, type DoomRefusal } from "@airdesign/catalog"
+import { readDeckId, type DeckId, type DoomRefusal, type TemplateSummary } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { starts } from "@airdesign/doom/testing"
 
@@ -7,9 +7,39 @@ import { shortHash } from "../once-ids.js"
 
 export type MemoryDecks = DeckHost & { readonly decks: Map<DeckId, doom.Doom> }
 
+export type MemoryTemplate = {
+  readonly summary: TemplateSummary
+  readonly fold: doom.Doom
+  readonly invited?: boolean
+}
+
+const readable = ({ summary, invited }: MemoryTemplate) =>
+  summary.mine || invited === true || summary.visibility !== "restricted"
+
+const inScope = ({ summary, invited }: MemoryTemplate, scope: string) => {
+  const mine = summary.mine
+  const shared = !mine && invited === true
+  const community = summary.visibility === "community"
+  if (scope === "mine") return mine
+  if (scope === "shared") return shared
+  if (scope === "community") return community
+  return mine || shared || community
+}
+
+const found = (template: MemoryTemplate, query: string | undefined) =>
+  query === undefined ||
+  [template.summary.name, template.summary.description, ...template.summary.tags].some((words) =>
+    words.toLowerCase().includes(query.toLowerCase()),
+  )
+
 const refusal = (kind: Exclude<DoomRefusal["refusal"], "edit">): DoomRefusal => ({ ok: false, refusal: kind })
 
-export function memoryDecks(start: () => doom.Doom, initial: ReadonlyMap<string, doom.Doom> = new Map()): MemoryDecks {
+export function memoryDecks(
+  start: () => doom.Doom,
+  initial: ReadonlyMap<string, doom.Doom> = new Map(),
+  templates: readonly MemoryTemplate[] = [],
+): MemoryDecks {
+  const templateOf = (id: string) => templates.find((each) => each.summary.template === id && readable(each))
   const decks = new Map<DeckId, doom.Doom>()
   const logs = new Map<DeckId, { edit: doom.Landed; replaced: unknown }[]>()
   const reads = new Map<string, doom.Rev>()
@@ -93,6 +123,37 @@ export function memoryDecks(start: () => doom.Doom, initial: ReadonlyMap<string,
         ],
       })
       if (!named.ok) return named
+      const fold = decks.get(read.deck)!
+      return { ok: true, deck: read.deck, rev: fold.rev, fold }
+    },
+    templates: async ({ query, scope, limit }) => ({
+      ok: true,
+      templates: templates
+        .filter((each) => inScope(each, scope) && found(each, query))
+        .slice(0, limit)
+        .map((each) => each.summary),
+    }),
+    template: async (id) => {
+      const template = templateOf(id)
+      return template === undefined ? { ok: false, refusal: "missing" } : { ok: true, template: template.summary }
+    },
+    createFromTemplate: async (id, asked, once) => {
+      const template = templateOf(id)
+      if (template === undefined) return { ok: false, refusal: "missing" }
+      const read = readDeckId(`d${shortHash(once)}`)
+      if (!read.ok) return refusal("deck")
+      if (!decks.has(read.deck)) {
+        decks.set(read.deck, template.fold)
+        bases.set(read.deck, template.fold)
+        if (asked !== undefined) {
+          const named = await edit(read.deck, {
+            once: "name",
+            author: { kind: "person", id: "start" },
+            writes: [{ node: deckNode(template.fold), prop: "name", value: asked }],
+          })
+          if (!named.ok) return named
+        }
+      }
       const fold = decks.get(read.deck)!
       return { ok: true, deck: read.deck, rev: fold.rev, fold }
     },

@@ -13,6 +13,16 @@ description: "How to read and change a deck with `airdesign_execute`: the script
 
 To start a new deck, omit `deck` and `runId` and send the script `createDeck({ name: "Quarterly review", style: "neutral" })`, once per script. Fields are optional; `format` is `"standard"` for 4:3 or `"wide"` for 16:9, and defaults to the person's slide size. The answer gives the new deck id and its first slide id for later calls. Read the `slides` guide before designing.
 
+## Start from a template
+
+A template is a deck someone published for reuse. These calls work with or without `deck`:
+
+- `templates({ query?, scope?, limit? })` lists templates as `{ id, name, description, tags, author, visibility, slides, uses, mine }`. `scope` is `"mine"`, `"shared"` (invited by their owner), `"community"` or `"all"` (the default, all three). `query` finds words in the name, description or tags. `limit` is 1 to 20, 10 by default.
+- `template({ id })` reads one, adding its slide titles as `outline` and its `fonts`, `colors` and `size`. A template shared with Everyone is never listed: open it by the id from its `/t/<id>` link.
+- `createDeck({ template, name? })` copies a template and its images into a new deck of your own. The template brings its own style and slide size, so `style` and `format` are refused beside it. A template you cannot open is refused, and no deck is made.
+
+One script can find and use a template: `const [found] = templates({ query: "pitch", scope: "community" }); createDeck({ template: found.id, name: "Acme seed pitch" })`. Then change the copy's words to the person's content. The template's layout stays yours to keep.
+
 ## The script
 
 - Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide, fill it, measure it and fix it.

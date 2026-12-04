@@ -42,6 +42,12 @@ export { crashRoute, crashStackLimit, type CrashReport } from "./crash.js"
 export { catalog, projectTools, toolInputSchema, type AgentOp } from "./catalog.js"
 export { readAccountName, accountNameLimit } from "./account-name.js"
 export { readCreateDeck } from "./create-wire.js"
+export {
+  agentTemplateLimits,
+  readTemplateAsk,
+  readTemplatesAsk,
+  type AgentTemplateScope,
+} from "./template-script-wire.js"
 export { isSlideFormat, readSlideFormat, slideFormats, type SlideFormat } from "./slide-format.js"
 export { readDeckName } from "./deck-name.js"
 
@@ -116,6 +122,7 @@ export {
   templateRoutes,
   type DeckRole,
   type TemplateScope,
+  type TemplateSummary,
   type TemplateVisibility,
 } from "./share-wire.js"
 export { readExecute } from "./execute-wire.js"
