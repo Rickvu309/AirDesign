@@ -9,12 +9,10 @@ import { editorCopy } from "@/copy/editor-copy"
 import { notesWidth, slideRoom, zoomRanges } from "@/editing/canvas-zoom"
 import { Island, PanelHead } from "@/editor/editor-chrome"
 import { ExportControl } from "@/export/export-control"
-import { useExport, usePrintKeyHeld, type ExportStart } from "@/export/export-flow"
+import { useExport, usePrintKeyHeld } from "@/export/export-flow"
 import { ResizablePanel } from "@/editor/resizable-panel"
 import { useKeptOpen, useKeptPanel, type ShownPanel } from "@/editor/kept-panel"
 import { PanelToggle } from "@/editor/panel-toggle"
-import type { ShapesShown } from "@/editor/shape-tool"
-import type { AiraStart } from "@/aira/aira-panel"
 import { SlideSidebar } from "@/editor/slide-sidebar"
 import { useCanvasRoom } from "@/editor/use-canvas-room"
 import { useCompactEditor, useFingerPointer } from "@/editor/screen-fit"
@@ -38,7 +36,7 @@ import { useAiraTarget } from "./use-aira-target"
 import { AiraDeckPanel } from "@/aira/aira-deck-panel"
 import { DesignPanel } from "./design-panel"
 import { DoomCanvas, type CanvasCommands, type CaretWords } from "./canvas"
-import { EditorGrid, type GridCommands, type GridShownZoom, type GridStart } from "./editor-grid"
+import { EditorGrid, type GridCommands, type GridShownZoom } from "./editor-grid"
 import { GridLiveCanvas } from "./grid-live-canvas"
 import { DoomNotes } from "./notes"
 import { Thumb } from "./thumb"
@@ -53,23 +51,13 @@ import { useGridHistoryKeys } from "./use-grid-history-keys"
 import { addAfterKey, useSlideStrip } from "./use-slide-strip"
 import type { Tool } from "./use-canvas-pointer"
 import { useDoomDeck, useDoomView, type EditorClient, type OpenOptions } from "./use-deck"
-import { useSaveShown, type Saving } from "@/editing/save-shown"
+import { useSaveShown } from "@/editing/save-shown"
 import { noticeShown } from "./notice-shown"
 import { useRebuildNotice } from "./use-rebuild-notice"
 import { useEditingNow } from "./use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
 import { deckName } from "./deck-name-edit"
-
-export type EditorStart = {
-  readonly panel?: ShownPanel
-  readonly tool?: Tool
-  readonly editing?: doom.NodeId
-  readonly shapes?: ShapesShown
-  readonly aira?: AiraStart
-  readonly save?: Saving
-  readonly export?: ExportStart
-  readonly grid?: GridStart
-}
+import type { EditorStart } from "./editor-start"
 
 function Editing({
   client,
