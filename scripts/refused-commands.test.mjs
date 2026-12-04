@@ -72,6 +72,7 @@ for (const command of [
   "kill $(pgrep -f verify-airdesign)",
   "pgrep -f vitest | xargs kill",
   "kill -9 `pidof postgres`",
+  "pgrep -f vite | xargs -n 1 kill",
 ]) {
   same(`a kill by name is refused: ${JSON.stringify(command)}`, kindOf(command), "kill")
 }
@@ -84,6 +85,7 @@ for (const command of [
   "gh api -X PATCH repos/Rickvu309/AirDesign/pulls/1912 -f body=@body.md",
   "gh api repos/Rickvu309/AirDesign/pulls/1912 --method PATCH -F body=@body.md",
   "gh api repos/Rickvu309/AirDesign/pulls/1912 -X PATCH --raw-field body=x",
+  "gh api repos/Rickvu309/AirDesign/pulls/1912 -X PATCH --raw-field=body=x",
 ]) {
   same(`a hand edit of a PR body is refused: ${JSON.stringify(command)}`, kindOf(command), "body")
 }
@@ -94,6 +96,7 @@ for (const command of [
   "git push -d origin green",
   "git push origin :refs/heads/green",
   "gh api -X DELETE repos/Rickvu309/AirDesign/git/refs/heads/green",
+  "gh api --method=DELETE repos/Rickvu309/AirDesign/git/refs/heads/green",
 ]) {
   same(`deleting green is refused: ${JSON.stringify(command)}`, kindOf(command), "green")
 }
@@ -105,6 +108,10 @@ for (const command of [
   "git log origin/green -1",
   "kill 12345",
   "kill -TERM $pid",
+  'kill -0 "$pid" && pgrep -af vite',
+  "git commit -F - <<'EOF'\nStop pkill -f vite in scripts\nEOF",
+  "gh api repos/Rickvu309/AirDesign/git/refs/heads/green",
+  "gh api repos/Rickvu309/AirDesign/pulls/1912 --method GET -f body=x",
   "pgrep -f vite",
   "pidof postgres",
   "node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs stop",
