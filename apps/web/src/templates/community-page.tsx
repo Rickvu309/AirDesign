@@ -89,7 +89,7 @@ export function TemplateCard({
           </div>
         )}
       </div>
-      <div className="flex h-37.5 items-center justify-center overflow-hidden rounded-[var(--shape-card)] bg-line/75 px-4 py-3 transition-colors duration-150 ease-out group-hover:bg-canvas">
+      <div className="pointer-events-none flex h-37.5 items-center justify-center overflow-hidden rounded-[var(--shape-card)] bg-line/75 px-4 py-3 transition-colors duration-150 ease-out group-hover:bg-canvas">
         {preview === undefined ? null : <TemplateSlideFrame view={preview.doom} slide={preview.slide} />}
       </div>
     </article>

@@ -30,6 +30,7 @@ export type Stack = {
   readonly hold: () => Promise<void>
   readonly release: () => void
   readonly exhaust: (cookie: string) => Promise<void>
+  readonly seedTemplate: (deck: string, cookie: string, name: string) => Promise<string>
   readonly originals: {
     put(url: string, bytes: Uint8Array, headers: Readonly<Record<string, string>>): void
     get(url: string): Uint8Array
@@ -229,6 +230,15 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         hold: () => replay.hold(),
         release: () => replay.release(),
         originals,
+        async seedTemplate(deckId, cookie, name) {
+          const id = `t${randomBytes(8).toString("hex")}`
+          await admin.query(
+            `insert into deck.template (id, deck, owner, author_name, author_handle, name)
+            select $1, $2, email, coalesce(name, ''), handle, $4 from session.account where email = $3`,
+            [id, deckId, owners.get(cookie), name],
+          )
+          return id
+        },
         async exhaust(cookie) {
           await admin.query(
             `insert into session.aira_ledger (email, spent, monday)
@@ -269,7 +279,7 @@ export async function signInBrowser(context: BrowserContext, cookie: string): Pr
   )
 }
 
-const forwarded = ["/decks/", "/sign-in/", "/doom/"]
+const forwarded = ["/decks/", "/sign-in/", "/doom/", "/templates/", "/creators/"]
 const streamed = "/aira/"
 
 export async function forward(page: Page, stack: Stack, country = "US"): Promise<string[]> {
