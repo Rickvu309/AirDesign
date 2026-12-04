@@ -30,6 +30,7 @@ import { useAiraFileDrop } from "@/aira/use-aira-file-drop"
 import type { Attachment } from "@/aira/aira-attachments"
 import { useAiraFiles } from "@/aira/use-aira-files"
 import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
+import { keepDraft, keptDraft } from "@/aira/aira-draft"
 
 export type AiraStart = {
   readonly chat?: AiraChat
@@ -86,7 +87,7 @@ export function AiraPanel({
   onFinishedAway?: () => void
 }) {
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
-  const [draft, setDraft] = useState(start.draft ?? "")
+  const [draft, setDraft] = useState(() => start.draft ?? keptDraft(deck))
   const attached = useAiraFiles(start.files ?? [], () => field.current?.focus())
   const [queued, setQueued] = useState<readonly QueuedRequest[]>(start.queued ?? [])
   const selection = selected ?? start.target
@@ -119,6 +120,9 @@ export function AiraPanel({
   useEffect(() => {
     onWorking?.(working)
   }, [working, onWorking])
+  useEffect(() => {
+    keepDraft(deck, draft)
+  }, [deck, draft])
   const { usage, available, loaded, refresh: refreshUsage } = useWeekUsage(chat.usage, online, start.usage)
   const limit = last?.end === "out-of-usage" && usage !== null ? airaBackOn(resetsWhen(usage.resets)) : undefined
   const notOffered = !available || last?.end === "country"
