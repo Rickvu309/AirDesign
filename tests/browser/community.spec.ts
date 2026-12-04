@@ -11,7 +11,11 @@ async function communityTemplates(stack: Stack, count: number): Promise<readonly
     const deck = `community-${randomBytes(6).toString("hex")}`
     expect((await stack.post(doomRoutes.create.path, { deck }, author)).json.ok).toBe(true)
     const template = await stack.seedTemplate(deck, author, `Community ${String(index + 1)}`)
-    const published = await stack.post(templateRoutes.publish.path, { template, tags: ["Sales"] }, author)
+    const published = await stack.post(
+      templateRoutes.publish.path,
+      { template, tags: [templateCopy.categoryNames[4]] },
+      author,
+    )
     expect(published.json.ok).toBe(true)
     const listed = await stack.post(templateRoutes.visibility.path, { template, visibility: "community" }, author)
     expect(listed.json.ok).toBe(true)
