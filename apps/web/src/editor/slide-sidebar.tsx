@@ -271,7 +271,7 @@ function DeckStrip({
   }
   return (
     <>
-      <div className="flex px-3 pb-2">
+      <div className="flex px-3 pb-2 max-xl:px-2">
         <div className={cn("flex h-7 flex-1 items-center rounded-lg bg-white", surfaceShadow)}>
           <NewSlideMenu
             layouts={canAdd ? (strip.layouts ?? []) : []}

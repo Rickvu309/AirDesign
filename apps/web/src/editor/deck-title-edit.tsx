@@ -75,7 +75,7 @@ export function DeckTitleEdit({
           type="button"
           aria-label={`${productCopy.renameDeck}: ${title}`}
           onClick={rename}
-          className="min-w-0 max-w-full shrink"
+          className="min-w-0 max-w-full shrink max-xl:px-1"
         >
           {title}
         </Button>

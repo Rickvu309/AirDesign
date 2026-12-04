@@ -15,7 +15,7 @@ const row =
   "flex h-auto w-full items-center gap-2 rounded-md py-1 pr-2 pl-1 text-left text-[length:var(--type-dense)] text-white hover:bg-quiet hover:text-white focus:bg-quiet focus:text-white"
 
 const triggerClass =
-  "flex h-7 flex-1 items-center justify-center gap-1 rounded-l-lg text-[length:var(--type-dense)] text-foreground hover:bg-black/4"
+  "flex h-7 flex-1 items-center justify-center gap-1 rounded-l-lg text-[length:var(--type-dense)] whitespace-nowrap text-foreground hover:bg-black/4"
 
 function iconNames(nodes: readonly doom.Resolved[]): readonly string[] {
   return nodes.flatMap((node) => [
@@ -171,7 +171,7 @@ export function NewSlideMenu({
   }, [close])
   if (layouts.length === 0) {
     return (
-      <span className="flex flex-1 items-center justify-center gap-1 text-[length:var(--type-dense)] text-foreground">
+      <span className="flex flex-1 items-center justify-center gap-1 text-[length:var(--type-dense)] whitespace-nowrap text-foreground">
         <Label />
       </span>
     )
