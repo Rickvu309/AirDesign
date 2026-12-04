@@ -6,6 +6,7 @@ import {
   type TemplateVisibility,
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { styleOf } from "@airdesign/taste"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -268,7 +269,13 @@ function slideTitle(fold: doom.Doom, slide: doom.Node): string {
 function themeSummaryOf(fold: doom.Doom) {
   try {
     const look = doom.deckOf(fold)
-    return { fonts: look.theme.fonts, colors: look.theme.colors, size: look.size }
+    const style = styleOf(look.theme)?.style.name
+    return {
+      fonts: look.theme.fonts,
+      colors: look.theme.colors,
+      size: look.size,
+      ...(style === undefined ? {} : { style }),
+    }
   } catch {
     return {}
   }

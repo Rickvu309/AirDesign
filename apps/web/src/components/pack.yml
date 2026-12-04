@@ -22,6 +22,7 @@ public:
   - ui/editor-icons.tsx
   - ui/gemini-art.svg
   - ui/input.tsx
+  - ui/line-icons.tsx
   - ui/page-notice.tsx
   - ui/popover.tsx
   - ui/select.tsx

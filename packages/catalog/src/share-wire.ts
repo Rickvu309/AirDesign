@@ -112,6 +112,7 @@ const themeSummary = z.object({
   fonts: z.object({ heading: z.string(), body: z.string() }).optional(),
   colors: z.record(z.string(), z.string()).optional(),
   size: z.object({ w: z.number(), h: z.number() }).optional(),
+  style: z.string().optional(),
 })
 const templateSummary = z.object({
   template: z.string(),

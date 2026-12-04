@@ -1,7 +1,7 @@
-import { ArrowLeft } from "lucide-react"
 import { useEffect, useState } from "react"
 import { signOut } from "@/account/sign-out"
 import { Button } from "@/components/ui/button"
+import { BackArrowIcon } from "@/components/ui/line-icons"
 import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
 import { templateCopy } from "@/copy/template-copy"
 import { DecksShell } from "@/decks/decks-shell"
@@ -64,7 +64,7 @@ export function CreatorProfile({
             href={backHref}
             className="inline-flex items-center gap-1.5 text-[length:var(--type-dense)] text-muted-foreground hover:text-foreground"
           >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            <BackArrowIcon className="size-3.5" />
             <span>{templateCopy.backToCommunity}</span>
           </a>
 

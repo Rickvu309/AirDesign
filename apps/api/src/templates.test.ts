@@ -1,5 +1,6 @@
 import { accountRoutes, creatorRoutes, deckRoutes, doomRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { styleOf } from "@airdesign/taste"
 import { createHash } from "node:crypto"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -157,6 +158,17 @@ describe("what a template hands out", () => {
     expect(fold === undefined ? [] : doom.slidesOf(fold).map((slide) => slide.id)).toEqual([startIds.slide])
     expect(JSON.stringify(shown.fold)).toContain("Published title")
     expect(JSON.stringify(shown.fold)).not.toContain("Unpublished work")
+  })
+
+  it("names the published look's style so a reader's page never loads the styles", async () => {
+    const { template } = await published("everyone")
+    const shown = await call(templateRoutes.published, { template }, stranger)
+    const fold = doom.readFold(shown.fold)
+    const style = fold === undefined ? undefined : styleOf(doom.deckOf(fold).theme)?.style.name
+    expect(style).toEqual(expect.any(String))
+    expect(await call(templateRoutes.get, { template }, stranger)).toMatchObject({
+      template: { themeSummary: { style } },
+    })
   })
 
   it("previews slide 1 alone", async () => {

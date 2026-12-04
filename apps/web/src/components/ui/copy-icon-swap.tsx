@@ -1,4 +1,5 @@
-import { Check, Link2 } from "lucide-react"
+import { Check } from "lucide-react"
+import { LinkIcon } from "@/components/ui/line-icons"
 import { cn } from "@/lib/class-names"
 
 const iconLayer =
@@ -13,13 +14,15 @@ export function CopyIconSwap({
 }) {
   return (
     <span className="grid size-3.5 shrink-0 place-items-center" aria-hidden="true">
-      <Link2
+      <span
         className={cn(
           iconLayer,
-          "size-3.5",
+          "flex size-3.5",
           copied ? "scale-[0.25] opacity-0 blur-xs" : "scale-100 opacity-100 blur-none",
         )}
-      />
+      >
+        <LinkIcon className="size-3.5" />
+      </span>
       <Check
         className={cn(
           iconLayer,
