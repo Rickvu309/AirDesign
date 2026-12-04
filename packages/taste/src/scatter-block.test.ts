@@ -63,12 +63,11 @@ describe("the scatter block", () => {
 
   it("names and colours only the items the message is about", () => {
     const map = drawn({})
-    expect(map.text("Name: Leeds")).toBe("Leeds")
     expect(map.text("Name: Bath")).toBe("Bath")
-    expect(map.has("Name: Glasgow")).toBe(false)
+    expect(map.has("Name: Leeds")).toBe(false)
     const fill = (name: string) => doom.propOf(map.node(name), "fills")?.[0]
-    expect(fill("Point: Leeds")).toEqual(fill("Point: Bath"))
-    expect(fill("Point: Glasgow")).not.toEqual(fill("Point: Leeds"))
+    expect(fill("Point: Leeds")).toEqual(fill("Point: Glasgow"))
+    expect(fill("Point: Bath")).not.toEqual(fill("Point: Leeds"))
   })
 
   it("names both measures with their units and draws named average lines", () => {

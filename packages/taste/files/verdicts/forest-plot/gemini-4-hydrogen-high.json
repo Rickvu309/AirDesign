@@ -1,64 +1,123 @@
 {
   "block": "forest-plot",
-  "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+  "definition": "sha256:4891430feeb6d32e81711293bef8f2bfb85ffb4044c25e8a47959eb7d09307c3",
   "checklist": "sha256:8f281ae8a5245fb5a07a975ce2bfe0bff31f368ee42c1bda492fbc8b245e1445",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
-    "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
-    "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
-    "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0",
-    "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
-    "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f"
-  },
-  "answers": {
-    "clinical": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: study labels (Aspen · 2021 through Spruce · 2025 and Pooled estimate) are concise."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: the consulting forest plot renders royal-blue squares, error whiskers, and a diamond, not horizontal bars."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: the terracotta forest plot on cream uses point squares, CI intervals, and a diamond with no horizontal bars."
-      }
-    },
-    "midnight": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: the five study labels and 'Pooled estimate' fit cleanly in one column on dark navy."
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+      "checklist": "sha256:8f281ae8a5245fb5a07a975ce2bfe0bff31f368ee42c1bda492fbc8b245e1445",
+      "images": {
+        "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+        "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+        "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+        "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0",
+        "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+        "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f"
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: the midnight forest plot uses cornflower-blue weighted squares, CI whiskers, and a diamond instead of horizontal bars."
-      }
-    },
-    "neutral": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: Aspen · 2021 through Pooled estimate are short single-line study labels."
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: study labels (Aspen · 2021 through Spruce · 2025 and Pooled estimate) are concise."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: the consulting forest plot renders royal-blue squares, error whiskers, and a diamond, not horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: the terracotta forest plot on cream uses point squares, CI intervals, and a diamond with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: the five study labels and 'Pooled estimate' fit cleanly in one column on dark navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: the midnight forest plot uses cornflower-blue weighted squares, CI whiskers, and a diamond instead of horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: Aspen · 2021 through Pooled estimate are short single-line study labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Only with category labels beside horizontal bars: the neutral forest plot displays square point estimates with whiskers and a pooled diamond rather than bars."
+          }
+        },
+        "technical": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Only with a very long category name: all six left-hand study labels on cool grey are brief."
+          }
+        }
       },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Only with category labels beside horizontal bars: the neutral forest plot displays square point estimates with whiskers and a pooled diamond rather than bars."
-      }
-    },
-    "technical": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Only with a very long category name: all six left-hand study labels on cool grey are brief."
-      }
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

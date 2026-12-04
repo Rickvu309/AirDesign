@@ -273,9 +273,10 @@ describe("a rebuild that moves a typed label to the other side of its mark", () 
   const problemsOf = (fold: doom.Doom) => doom.layoutProblems(fold, [doom.slidesOf(fold)[0]!.id], measure, problemRules)
 
   it("draws a scatter point's typed name on the side the new data gives it, clear of the point", () => {
-    const before = placed("scatter", {})
+    const labels = ["Leeds", "Bath"]
+    const before = placed("scatter", { named: labels })
     const { w, h } = doom.propOf(rootOf(before), "box")!
-    const fresh = typedOver(placed("scatter", { items: movedLeeds }, { w, h }), "Leeds", "Leeds HQ")
+    const fresh = typedOver(placed("scatter", { items: movedLeeds, named: labels }, { w, h }), "Leeds", "Leeds HQ")
     const after = rebuilt(typedOver(before, "Leeds", "Leeds HQ"), { items: movedLeeds })
     expect(doom.propOf(named(fresh), "text")!.padding).not.toEqual(doom.propOf(named(before), "text")!.padding)
     expect(problemsOf(after)).toEqual([])

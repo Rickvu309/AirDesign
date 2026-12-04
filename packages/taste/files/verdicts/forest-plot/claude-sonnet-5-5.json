@@ -1,562 +1,14 @@
 {
   "block": "forest-plot",
-  "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+  "definition": "sha256:4891430feeb6d32e81711293bef8f2bfb85ffb4044c25e8a47959eb7d09307c3",
   "checklist": "sha256:8f281ae8a5245fb5a07a975ce2bfe0bff31f368ee42c1bda492fbc8b245e1445",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
-    "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
-    "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
-    "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
-    "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
-    "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
-  },
-  "answers": {
-    "clinical": {
-      "forest-plot-paired-rows": {
-        "answer": "yes",
-        "evidence": "Each study name at left lines up on one row with its square, whisker and 'HR (CI)' text at right."
-      },
-      "forest-plot-effect-scale": {
-        "answer": "yes",
-        "evidence": "One horizontal axis 0.5, 1, 2 spaced evenly in log terms (653, 821, 987 px) labelled in original ratio values."
-      },
-      "forest-plot-null": {
-        "answer": "yes",
-        "evidence": "A vertical reference line at hazard ratio 1."
-      },
-      "forest-plot-coverage": {
-        "answer": "yes",
-        "evidence": "Note states 'Whiskers show 95% confidence intervals'; all rows share it."
-      },
-      "forest-plot-directions": {
-        "answer": "yes",
-        "evidence": "'Favours treatment' on the left of 1 and 'Favours control' on the right."
-      },
-      "forest-plot-weight": {
-        "answer": "yes",
-        "evidence": "Squares differ in size and note says 'Square area shows weight'."
-      },
-      "forest-plot-order": {
-        "answer": "yes",
-        "evidence": "Studies listed by enrolment year 2021 to 2025, stated in the note."
-      },
-      "forest-plot-pooled": {
-        "answer": "yes",
-        "evidence": "Pooled estimate is a diamond below a rule; note gives 'random-effects, inverse-variance'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "'Aspen · 2021' etc. name each study; 'Pooled estimate' names the diamond."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Title and column header both say hazard ratio."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars; whisker rows with left-aligned names."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "Terms spelled out ('Hazard ratio'), no invented abbreviation."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark HR (CI) text on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Pooled hazard ratio of 0.84 favours treatment'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the pooled result, which the diamond at 0.84 (0.74-0.96) shows."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names time to relapse, Northlake programme, Canada, 2021-2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title, slate subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names Northlake relapse hazard ratios and pooled analysis."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate text on white above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: study labels are short like Aspen 2021 and Spruce 2025, plus Pooled estimate."
-      }
-    },
-    "consulting": {
-      "forest-plot-paired-rows": {
-        "answer": "yes",
-        "evidence": "Name, marker and estimate text align on each row."
-      },
-      "forest-plot-effect-scale": {
-        "answer": "yes",
-        "evidence": "Log-spaced 0.5/1/2 axis labelled in ratio values; marker positions match printed estimates."
-      },
-      "forest-plot-null": {
-        "answer": "yes",
-        "evidence": "Grey vertical line at 1."
-      },
-      "forest-plot-coverage": {
-        "answer": "yes",
-        "evidence": "Note: whiskers show 95% confidence intervals."
-      },
-      "forest-plot-directions": {
-        "answer": "yes",
-        "evidence": "'Favours treatment' left, 'Favours control' right of the null line."
-      },
-      "forest-plot-weight": {
-        "answer": "yes",
-        "evidence": "Varying square sizes explained by 'Square area shows weight'."
-      },
-      "forest-plot-order": {
-        "answer": "yes",
-        "evidence": "Ordered by enrolment year, stated."
-      },
-      "forest-plot-pooled": {
-        "answer": "yes",
-        "evidence": "Blue diamond set apart under a rule with random-effects, inverse-variance stated."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Study names and 'Pooled estimate' label each row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Hazard ratio' used in title and column header."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal text throughout."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark estimates on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Dark bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states pooled HR 0.84 favours treatment."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, Canada, 2021-2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Northlake hazard ratios and pooled analysis."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey on white about 5.7:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: each study is a thin whisker interval with a bright blue square marker, and the study names sit far left in a flush-left Study column (left edge about x=120), not beside bars."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: study labels such as Aspen · 2021 and Pooled estimate are short and sit in a left column, unshortened."
-      }
-    },
-    "editorial": {
-      "forest-plot-paired-rows": {
-        "answer": "yes",
-        "evidence": "Each row pairs the study name, rust square with whisker, and HR (CI) text."
-      },
-      "forest-plot-effect-scale": {
-        "answer": "yes",
-        "evidence": "Single log-spaced axis 0.5, 1, 2 with original values."
-      },
-      "forest-plot-null": {
-        "answer": "yes",
-        "evidence": "Vertical line at 1."
-      },
-      "forest-plot-coverage": {
-        "answer": "yes",
-        "evidence": "Note says whiskers are 95% confidence intervals."
-      },
-      "forest-plot-directions": {
-        "answer": "yes",
-        "evidence": "Favours treatment left, favours control right."
-      },
-      "forest-plot-weight": {
-        "answer": "yes",
-        "evidence": "Different square sizes and note 'Square area shows weight'."
-      },
-      "forest-plot-order": {
-        "answer": "yes",
-        "evidence": "Listed by enrolment year, stated."
-      },
-      "forest-plot-pooled": {
-        "answer": "yes",
-        "evidence": "Diamond for pooled estimate, method stated."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Study and 'Pooled estimate' labels."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Hazard ratio' in title and header."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on cream."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark estimates on cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states pooled HR 0.84 favours treatment."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: time to relapse, Northlake programme, Canada, 2021-2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and warm grey subtitle on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names the Northlake analysis."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "Rows are 'Aspen · 2021' through 'Spruce · 2025' plus 'Pooled estimate'; none is long."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: rust-coloured square markers on whisker lines around a vertical line at 1, with the study names in a flush-left column at the slide's left margin rather than beside bars."
-      }
-    },
-    "midnight": {
-      "forest-plot-paired-rows": {
-        "answer": "yes",
-        "evidence": "Rows align study name, light-blue marker and estimate text."
-      },
-      "forest-plot-effect-scale": {
-        "answer": "yes",
-        "evidence": "One log-spaced axis 0.5/1/2 in original ratio values."
-      },
-      "forest-plot-null": {
-        "answer": "yes",
-        "evidence": "Grey vertical reference line at 1."
-      },
-      "forest-plot-coverage": {
-        "answer": "yes",
-        "evidence": "Note: whiskers show 95% confidence intervals."
-      },
-      "forest-plot-directions": {
-        "answer": "yes",
-        "evidence": "Favours treatment (left) and favours control (right) labelled."
-      },
-      "forest-plot-weight": {
-        "answer": "yes",
-        "evidence": "Note states square area shows weight; squares vary."
-      },
-      "forest-plot-order": {
-        "answer": "yes",
-        "evidence": "Ordered by enrolment year, stated."
-      },
-      "forest-plot-pooled": {
-        "answer": "yes",
-        "evidence": "Pooled diamond set apart, method stated."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "White study labels name each row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Hazard ratio used consistently."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "No invented abbreviations."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark navy."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White estimates on dark navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "White bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states pooled result favours treatment."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, Canada, 2021-2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on dark navy."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names the Northlake analysis."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue on dark navy above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the dark slide's study labels are brief, e.g. Maple · 2023 and Spruce · 2025."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: rows are thin whisker intervals with small square markers and a diamond, with study names left-aligned in a column."
-      }
-    },
-    "neutral": {
-      "forest-plot-paired-rows": {
-        "answer": "yes",
-        "evidence": "Name, marker and estimate share each row."
-      },
-      "forest-plot-effect-scale": {
-        "answer": "yes",
-        "evidence": "Log-spaced 0.5/1/2 axis with original ratio labels."
-      },
-      "forest-plot-null": {
-        "answer": "yes",
-        "evidence": "Vertical line at 1."
-      },
-      "forest-plot-coverage": {
-        "answer": "yes",
-        "evidence": "95% confidence intervals stated in note."
-      },
-      "forest-plot-directions": {
-        "answer": "yes",
-        "evidence": "Favours treatment/favours control labelled either side."
-      },
-      "forest-plot-weight": {
-        "answer": "yes",
-        "evidence": "Square sizes vary, note says area shows weight."
-      },
-      "forest-plot-order": {
-        "answer": "yes",
-        "evidence": "By enrolment year, stated."
-      },
-      "forest-plot-pooled": {
-        "answer": "yes",
-        "evidence": "Diamond with method stated."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Study and pooled labels clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Hazard ratio consistent."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None invented."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black on white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark estimates on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Black bold title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states pooled HR 0.84 favours treatment."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, Canada, 2021-2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title, grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Northlake analysis."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Grey on white about 5.7:1."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: study labels such as Birch · 2024 and Pooled estimate fit on one short line."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: rows show blue squares on whisker lines and a pooled diamond, with study names left-aligned at the table edge."
-      }
-    },
-    "technical": {
-      "forest-plot-paired-rows": {
-        "answer": "yes",
-        "evidence": "Study name, marker with whisker and estimate sit on one row."
-      },
-      "forest-plot-effect-scale": {
-        "answer": "yes",
-        "evidence": "Log-spaced 0.5/1/2 axis with original values."
-      },
-      "forest-plot-null": {
-        "answer": "yes",
-        "evidence": "Reference line at 1."
-      },
-      "forest-plot-coverage": {
-        "answer": "yes",
-        "evidence": "Note states 95% confidence intervals."
-      },
-      "forest-plot-directions": {
-        "answer": "yes",
-        "evidence": "Favours treatment left, favours control right."
-      },
-      "forest-plot-weight": {
-        "answer": "yes",
-        "evidence": "Variable squares, 'Square area shows weight'."
-      },
-      "forest-plot-order": {
-        "answer": "yes",
-        "evidence": "Enrolment-year order stated."
-      },
-      "forest-plot-pooled": {
-        "answer": "yes",
-        "evidence": "Diamond under rule, method stated."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Row names clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Hazard ratio used in title and column."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Horizontal labels."
-      },
-      "label-new-abbreviations": {
-        "answer": "yes",
-        "evidence": "None invented."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy on off-white."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark estimates on off-white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states pooled HR favours treatment."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: measure, Canada, 2021-2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title, slate subtitle on off-white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Northlake analysis."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate on off-white above 4.5:1."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Left study labels belong to confidence-interval whiskers with square markers, not horizontal bars."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: the study labels are short (Aspen · 2021, Cedar · 2022, Maple · 2023, Birch · 2024, Spruce · 2025, Pooled estimate), all on one line in the Study column of the navy-on-pale-blue slide."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
@@ -679,50 +131,1399 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:13185e416f3a06e8509372e220127880186802f4057c8dbb79616f840188be13",
+      "checklist": "sha256:8f281ae8a5245fb5a07a975ce2bfe0bff31f368ee42c1bda492fbc8b245e1445",
+      "images": {
+        "clinical": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+        "consulting": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+        "editorial": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+        "midnight": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+        "neutral": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+        "technical": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+          "freshHash": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+          "freshHash": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+          "freshHash": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:c5ef1dc2c434d4ec013f6e5c06a9bd444121920edd97cbeaf61e9a8a77f3e0f3",
+          "freshHash": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        },
+        "neutral": {
+          "judgedHash": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+          "freshHash": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:c10a3f85ba37a4769912eeeb6803c78f4dc1ebc97b96459279f3d129565b2b7a",
+          "freshHash": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00024112654320987653,
+          "maxChannelDelta": 26
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Each study name at left lines up on one row with its square, whisker and 'HR (CI)' text at right."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "One horizontal axis 0.5, 1, 2 spaced evenly in log terms (653, 821, 987 px) labelled in original ratio values."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "A vertical reference line at hazard ratio 1."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "Note states 'Whiskers show 95% confidence intervals'; all rows share it."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "'Favours treatment' on the left of 1 and 'Favours control' on the right."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "Squares differ in size and note says 'Square area shows weight'."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "Studies listed by enrolment year 2021 to 2025, stated in the note."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "Pooled estimate is a diamond below a rule; note gives 'random-effects, inverse-variance'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Aspen · 2021' etc. name each study; 'Pooled estimate' names the diamond."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title and column header both say hazard ratio."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; whisker rows with left-aligned names."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Terms spelled out ('Hazard ratio'), no invented abbreviation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark HR (CI) text on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Pooled hazard ratio of 0.84 favours treatment'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the pooled result, which the diamond at 0.84 (0.74-0.96) shows."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names time to relapse, Northlake programme, Canada, 2021-2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title, slate subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names Northlake relapse hazard ratios and pooled analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate text on white above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: study labels are short like Aspen 2021 and Spruce 2025, plus Pooled estimate."
+          }
+        },
+        "consulting": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Name, marker and estimate text align on each row."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "Log-spaced 0.5/1/2 axis labelled in ratio values; marker positions match printed estimates."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "Grey vertical line at 1."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "Note: whiskers show 95% confidence intervals."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "'Favours treatment' left, 'Favours control' right of the null line."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "Varying square sizes explained by 'Square area shows weight'."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "Ordered by enrolment year, stated."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "Blue diamond set apart under a rule with random-effects, inverse-variance stated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Study names and 'Pooled estimate' label each row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Hazard ratio' used in title and column header."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal text throughout."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark estimates on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Dark bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states pooled HR 0.84 favours treatment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, Canada, 2021-2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Northlake hazard ratios and pooled analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey on white about 5.7:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: each study is a thin whisker interval with a bright blue square marker, and the study names sit far left in a flush-left Study column (left edge about x=120), not beside bars."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: study labels such as Aspen · 2021 and Pooled estimate are short and sit in a left column, unshortened."
+          }
+        },
+        "editorial": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Each row pairs the study name, rust square with whisker, and HR (CI) text."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "Single log-spaced axis 0.5, 1, 2 with original values."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "Vertical line at 1."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "Note says whiskers are 95% confidence intervals."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "Favours treatment left, favours control right."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "Different square sizes and note 'Square area shows weight'."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "Listed by enrolment year, stated."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "Diamond for pooled estimate, method stated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Study and 'Pooled estimate' labels."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Hazard ratio' in title and header."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on cream."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark estimates on cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states pooled HR 0.84 favours treatment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: time to relapse, Northlake programme, Canada, 2021-2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and warm grey subtitle on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names the Northlake analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey on cream above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Rows are 'Aspen · 2021' through 'Spruce · 2025' plus 'Pooled estimate'; none is long."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rust-coloured square markers on whisker lines around a vertical line at 1, with the study names in a flush-left column at the slide's left margin rather than beside bars."
+          }
+        },
+        "midnight": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Rows align study name, light-blue marker and estimate text."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "One log-spaced axis 0.5/1/2 in original ratio values."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "Grey vertical reference line at 1."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "Note: whiskers show 95% confidence intervals."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "Favours treatment (left) and favours control (right) labelled."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "Note states square area shows weight; squares vary."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "Ordered by enrolment year, stated."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "Pooled diamond set apart, method stated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "White study labels name each row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Hazard ratio used consistently."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark navy."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White estimates on dark navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "White bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states pooled result favours treatment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, Canada, 2021-2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey-blue subtitle on dark navy."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names the Northlake analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue on dark navy above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the dark slide's study labels are brief, e.g. Maple · 2023 and Spruce · 2025."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rows are thin whisker intervals with small square markers and a diamond, with study names left-aligned in a column."
+          }
+        },
+        "neutral": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Name, marker and estimate share each row."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "Log-spaced 0.5/1/2 axis with original ratio labels."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "Vertical line at 1."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "95% confidence intervals stated in note."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "Favours treatment/favours control labelled either side."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "Square sizes vary, note says area shows weight."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "By enrolment year, stated."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "Diamond with method stated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Study and pooled labels clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Hazard ratio consistent."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark estimates on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Black bold title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states pooled HR 0.84 favours treatment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, Canada, 2021-2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title, grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Northlake analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Grey on white about 5.7:1."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: study labels such as Birch · 2024 and Pooled estimate fit on one short line."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rows show blue squares on whisker lines and a pooled diamond, with study names left-aligned at the table edge."
+          }
+        },
+        "technical": {
+          "forest-plot-paired-rows": {
+            "answer": "yes",
+            "evidence": "Study name, marker with whisker and estimate sit on one row."
+          },
+          "forest-plot-effect-scale": {
+            "answer": "yes",
+            "evidence": "Log-spaced 0.5/1/2 axis with original values."
+          },
+          "forest-plot-null": {
+            "answer": "yes",
+            "evidence": "Reference line at 1."
+          },
+          "forest-plot-coverage": {
+            "answer": "yes",
+            "evidence": "Note states 95% confidence intervals."
+          },
+          "forest-plot-directions": {
+            "answer": "yes",
+            "evidence": "Favours treatment left, favours control right."
+          },
+          "forest-plot-weight": {
+            "answer": "yes",
+            "evidence": "Variable squares, 'Square area shows weight'."
+          },
+          "forest-plot-order": {
+            "answer": "yes",
+            "evidence": "Enrolment-year order stated."
+          },
+          "forest-plot-pooled": {
+            "answer": "yes",
+            "evidence": "Diamond under rule, method stated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Hazard ratio used in title and column."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Horizontal labels."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "None invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy on off-white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark estimates on off-white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states pooled HR favours treatment."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: measure, Canada, 2021-2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title, slate subtitle on off-white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Northlake analysis."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate on off-white above 4.5:1."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Left study labels belong to confidence-interval whiskers with square markers, not horizontal bars."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the study labels are short (Aspen · 2021, Cedar · 2022, Maple · 2023, Birch · 2024, Spruce · 2025, Pooled estimate), all on one line in the Study column of the navy-on-pale-blue slide."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "forest-plot-paired-rows",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "forest-plot-effect-scale",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "forest-plot-null",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "forest-plot-coverage",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "forest-plot-directions",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "forest-plot-weight",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "forest-plot-order",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "forest-plot-pooled",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "forest-plot-paired-rows",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "forest-plot-effect-scale",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "forest-plot-null",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "forest-plot-coverage",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "forest-plot-directions",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "forest-plot-weight",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "forest-plot-order",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "forest-plot-pooled",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "forest-plot-paired-rows",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "forest-plot-effect-scale",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "forest-plot-null",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "forest-plot-coverage",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "forest-plot-directions",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "forest-plot-weight",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "forest-plot-order",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "forest-plot-pooled",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "forest-plot-paired-rows",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "forest-plot-effect-scale",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "forest-plot-null",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "forest-plot-coverage",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "forest-plot-directions",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "forest-plot-weight",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "forest-plot-order",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "forest-plot-pooled",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "forest-plot-paired-rows",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "forest-plot-effect-scale",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "forest-plot-null",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "forest-plot-coverage",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "forest-plot-directions",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "forest-plot-weight",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "forest-plot-order",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "forest-plot-pooled",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "forest-plot-paired-rows",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "forest-plot-effect-scale",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "forest-plot-null",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "forest-plot-coverage",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "forest-plot-directions",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "forest-plot-weight",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "forest-plot-order",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "forest-plot-pooled",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-new-abbreviations",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the point polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
-      "freshHash": "sha256:86fed19d6ba37a71bf7d0fb90cd69364e8d8ff75bac8eab87847c2c744f9609f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
-      "freshHash": "sha256:a456d6d4421afe1986c2ea4193b9b1f0dd3f2ebf0ef4df3cbc3e26ae25b0e714",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
-      "freshHash": "sha256:4cf1fd03a80308f9a6135db7697e2bafa0a117d06eef079eeb8c786b5f8cb19f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:c5ef1dc2c434d4ec013f6e5c06a9bd444121920edd97cbeaf61e9a8a77f3e0f3",
-      "freshHash": "sha256:06894092354721e46fc5c3c1b7db41322069c47f3abce5198e3e09fa56e1381d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    },
-    "neutral": {
-      "judgedHash": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
-      "freshHash": "sha256:a5f53ef74e6f52d6440c80455bc277cd9e19003719d015c2d3cfba2e9bc29fb9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:c10a3f85ba37a4769912eeeb6803c78f4dc1ebc97b96459279f3d129565b2b7a",
-      "freshHash": "sha256:116e5309dd395b2a2fb43e7c381418cb224d4251ab7198e58c0d5005370121d0",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00024112654320987653,
-      "maxChannelDelta": 26
-    }
-  }
+  ]
 }

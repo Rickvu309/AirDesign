@@ -1,21 +1,530 @@
 {
   "block": "scatter",
-  "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+  "definition": "sha256:c62eb4b1f28d0b8648c5cc5fefe450db02338db34467f43288e7326fb845fd0b",
   "checklist": "sha256:952f3b6e573dcb190c4f74141c20461034078973ef53db0d923d39cf91b9928c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b"
+    "clinical": "sha256:39cc478b90ff80c414db0bda80dcc1712e1b172ad39e3565bcecf3298e8ce78f",
+    "consulting": "sha256:a970702fb94ad958282b8b851781984198e9d1d8c11b57b61bc6f3c7a9b4a651",
+    "editorial": "sha256:748d5913ca744bb843a9bfc1bc78f9472519990a3d57a15986d04e5bc6d681f1",
+    "midnight": "sha256:47263f11b0246eef16bc5a9a62d0589545784fa04f8b3b9a08640681da486e81",
+    "neutral": "sha256:b9e827781cf21ac68d25940fef3c763679744f51b16b1704919619b7028b7942",
+    "technical": "sha256:1c4284883f642041f09d07df0a53d9d862f348618b4b247b601cabe374956cfc"
   },
   "answers": {
-    "midnight": {
+    "clinical": {
+      "scatter-relation": {
+        "answer": "yes",
+        "evidence": "Store size runs along the x-axis and sales per m² up the y-axis; the grey dots fall from top left to bottom right with Bath apart."
+      },
+      "scatter-no-causal-claim": {
+        "answer": "yes",
+        "evidence": "'Smaller stores sell more per square metre, except Bath' describes a co-pattern, not a cause."
+      },
+      "scatter-named-points": {
+        "answer": "yes",
+        "evidence": "Only the blue outlier is named, 'Bath', beside its dot near (2, 5); the 17 grey dots stay unlabelled."
+      },
+      "scatter-groups": {
+        "answer": "n/a",
+        "evidence": "No colour groups: a single blue point, Bath, is highlighted while all other stores are one light grey."
+      },
+      "scatter-reference-lines": {
+        "answer": "yes",
+        "evidence": "Two thin grey lines are each labelled 'Average', one above the vertical at about 3.8, one to the right of the horizontal near 9; both are thinner than the dots."
+      },
+      "scatter-enough-points": {
+        "answer": "yes",
+        "evidence": "I count 17 grey dots plus Bath, 18 stores, matching the subtitle."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "All dots sit inside the 0–8 by 0–15 frame; the top-left store near 13.6 is drawn well below 15."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate tick numbers 0–15 and 0–8 are dark enough on white to read easily."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Bath' sits immediately right of the blue dot it names, and each 'Average' sits at the end of its own line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles 'Sales per m²' and 'Store size' repeat the subtitle's 'Sales per square metre against store size'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The y-axis title 'Sales per m², £ thousand' is set horizontally above the axis rather than rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the only point name is the short 'Bath'."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a scatter of 18 grey dots with two highlighted blue points labelled 'Leeds' (left of its dot) and 'Bath' (right of its dot), plus average rules."
+        "evidence": "No horizontal bars: this is a dot scatter with grey circles and one blue circle."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 'Bath' label and slate 'Average' labels read clearly against white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The bold slate title 'Smaller stores sell more per square metre, except Bath' tops the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states the downward slope and Bath's exception, both visible in the dot pattern."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measure (sales per square metre vs store size), 18 UK stores, and FY25."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headline and slate-blue subtitle on white both have good contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names 'UK store footprint and sales productivity dataset, FY25 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The slate source line at the foot is legible on white."
+      }
+    },
+    "consulting": {
+      "scatter-relation": {
+        "answer": "yes",
+        "evidence": "The plot relates store size (x) to sales per m² (y), showing a declining cloud and one low store at size 2."
+      },
+      "scatter-no-causal-claim": {
+        "answer": "yes",
+        "evidence": "The large heavy headline only says smaller stores sell more per m², without claiming size causes it."
+      },
+      "scatter-named-points": {
+        "answer": "yes",
+        "evidence": "The bright blue dot is named 'Bath' to its right; the grey trend dots carry no names."
+      },
+      "scatter-groups": {
+        "answer": "n/a",
+        "evidence": "No colour groups: one bright blue highlighted store against seventeen identical grey dots."
+      },
+      "scatter-reference-lines": {
+        "answer": "yes",
+        "evidence": "The vertical and horizontal average lines are hairline grey, each captioned 'Average', lighter than the grey dots."
+      },
+      "scatter-enough-points": {
+        "answer": "yes",
+        "evidence": "Eighteen dots are plotted, from the lone one near 13.6 at top left to the lowest near 6 at size 6.3."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "Bath and the high top-left store are both drawn fully inside the axes; nothing is cut at an edge."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey tick labels like '10' and '6' are mid-dark grey on white and readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Bath' is placed hard against its blue dot; the right-hand 'Average' is at the horizontal line's end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Store size, thousand m²' and 'Sales per m²' use the subtitle's own terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both axis titles and the two 'Average' captions are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the plot names one store, 'Bath'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: points on two numeric axes, no category bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black 'Bath' and grey 'Average' text stand clear of the white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large heavy dark headline sits over the scatter."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's finding, smaller stores higher with Bath the exception, matches the falling dots and isolated blue point."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle names the two measures, 18 UK stores and FY25."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy navy-black title is very high contrast; the grey subtitle is clear."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line cites a specific UK store footprint and sales productivity dataset for FY25."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white reads without difficulty."
+      }
+    },
+    "editorial": {
+      "scatter-relation": {
+        "answer": "yes",
+        "evidence": "On the cream page, store size on x against sales per m² on y shows a clear negative slope plus the rust Bath point below it."
+      },
+      "scatter-no-causal-claim": {
+        "answer": "yes",
+        "evidence": "Title states an association between size and sales density and the Bath exception, nothing causal."
+      },
+      "scatter-named-points": {
+        "answer": "yes",
+        "evidence": "The rust dot is labelled 'Bath' in dark type; the grey dots of the trend are not named."
+      },
+      "scatter-groups": {
+        "answer": "n/a",
+        "evidence": "No colour groups: a single rust highlight for Bath, every other store in light grey."
+      },
+      "scatter-reference-lines": {
+        "answer": "yes",
+        "evidence": "Thin grey average lines cross near (3.8, 8.9), each with a warm-grey 'Average' label, lighter than the dots."
+      },
+      "scatter-enough-points": {
+        "answer": "yes",
+        "evidence": "Eighteen stores are plotted on the cream chart, well above eight."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "The rust Bath dot near (2, 5) and every grey dot fall inside the plotted 0–8 range."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Brown-grey tick numbers on cream are legible, such as '15' at the y-axis top."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Bath' sits right beside the rust dot, so the name clearly belongs to that store."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The axis captions reuse 'Sales per m²' and 'Store size' from the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The grotesk axis titles and point label are horizontal; the y title sits above the axis."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the plot has no category axis; its only point name is the five-letter 'Bath' beside the rust dot."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the cream chart shows seventeen light grey round dots and one rust dot on numeric axes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark 'Bath' text and brown-grey 'Average' captions on cream read clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold near-black title leads the cream slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's 'smaller stores sell more ... except Bath' is visible in the slope and the low rust dot."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Warm-grey subtitle gives measure, 18 UK stores and FY25."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headline and brown-grey subtitle are both readable on cream."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The brown-grey source line names the UK store footprint and sales productivity dataset, FY25."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source text on the cream ground is legible at normal size."
+      }
+    },
+    "midnight": {
+      "scatter-relation": {
+        "answer": "yes",
+        "evidence": "On the navy slide, store size (x) and sales per m² (y) relate negatively across the mid-grey dots, with a pale blue Bath below."
+      },
+      "scatter-no-causal-claim": {
+        "answer": "yes",
+        "evidence": "The white title reports that smaller stores sell more per square metre, not that size drives sales."
+      },
+      "scatter-named-points": {
+        "answer": "yes",
+        "evidence": "Only the periwinkle point carries a white name, 'Bath'; the dim grey dots are unnamed."
+      },
+      "scatter-groups": {
+        "answer": "n/a",
+        "evidence": "No colour groups: the periwinkle Bath dot is the only highlight among dark grey store dots."
+      },
+      "scatter-reference-lines": {
+        "answer": "yes",
+        "evidence": "Two thin grey lines carry light 'Average' labels at their ends and are thinner than the dots."
+      },
+      "scatter-enough-points": {
+        "answer": "yes",
+        "evidence": "There are 18 dots on the dark plot, the grey ones forming a clear downward run."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "Every dot, including the highest near 13.6 and Bath near 5, is inside the navy plot area."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Light grey tick numbers on navy read clearly."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White 'Bath' sits right next to the pale blue dot; 'Average' labels mark the ends of their lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis captions 'Sales per m², £ thousand' and 'Store size, thousand m²' match the subtitle's measures."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All light text on the navy, axis captions included, runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the only named point is white 'Bath'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: circular markers on a numeric x–y grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Bath' and light grey 'Average' text have strong contrast with the dark navy."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white title sits at the top of the dark slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The white headline's falling pattern and Bath exception are what the dots show."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The blue-grey subtitle lists the measures, 18 UK stores and FY25."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and pale blue-grey subtitle read clearly on navy."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The light grey source names the UK store footprint and sales productivity dataset, FY25."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The light grey source line contrasts well with the dark ground."
+      }
+    },
+    "neutral": {
+      "scatter-relation": {
+        "answer": "yes",
+        "evidence": "Store size against sales per m² on separate axes shows grey dots descending and the royal-blue Bath sitting below the trend."
+      },
+      "scatter-no-causal-claim": {
+        "answer": "yes",
+        "evidence": "The black headline describes the size–sales pattern and the Bath exception without a causal verb."
+      },
+      "scatter-named-points": {
+        "answer": "yes",
+        "evidence": "'Bath' labels the royal-blue dot near (2, 5); the trend points are left unnamed."
+      },
+      "scatter-groups": {
+        "answer": "n/a",
+        "evidence": "No colour groups: one royal-blue dot for Bath and light grey for all other stores."
+      },
+      "scatter-reference-lines": {
+        "answer": "yes",
+        "evidence": "Each light grey hairline is named 'Average' in grey, and both are thinner than the round dots."
+      },
+      "scatter-enough-points": {
+        "answer": "yes",
+        "evidence": "Counting gives 18 stores, enough to read the downward pattern."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "The rightmost dot near 6.3 and the top-left dot near 13.6 sit well inside the frame; Bath is fully drawn."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark grey tick labels 0, 5, 10, 15 are clear on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Bath' touches its royal-blue dot, so there is no doubt which point it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis captions use 'Sales per m²' and 'Store size', the subtitle's words."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The y-axis caption above the axis and the x caption under it are both horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'Bath' is the only point label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the white chart plots round light grey dots and one royal-blue dot against two numeric axes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black 'Bath' and grey 'Average' labels read well on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black title heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title's finding is visible: the dots fall as size grows and Bath sits low at size 2."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle names both measures, 18 UK stores, FY25."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headline and grey subtitle contrast well on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source identifies the FY25 UK store footprint and sales productivity dataset (illustrative)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source line on white is readable."
+      }
+    },
+    "technical": {
+      "scatter-relation": {
+        "answer": "yes",
+        "evidence": "On the pale lavender-white page, x is store size and y is sales per m²; the dots slope down and the navy Bath dot sits apart."
+      },
+      "scatter-no-causal-claim": {
+        "answer": "yes",
+        "evidence": "The dark navy title states what the dots show, that smaller stores sell more per m², with no causal claim."
+      },
+      "scatter-named-points": {
+        "answer": "yes",
+        "evidence": "The navy dot alone carries the name 'Bath'; the 17 grey dots are not labelled."
+      },
+      "scatter-groups": {
+        "answer": "n/a",
+        "evidence": "No colour groups: only the navy Bath dot is set apart from the uniform grey stores."
+      },
+      "scatter-reference-lines": {
+        "answer": "yes",
+        "evidence": "Thin grey lines labelled 'Average' in slate cross near (3.8, 8.8), finer than the dots."
+      },
+      "scatter-enough-points": {
+        "answer": "yes",
+        "evidence": "The plot shows 18 points, one navy and 17 grey."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "All 18 dots lie inside the 0–8 and 0–15 axes, the highest near 13.6 drawn in full."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate tick numbers in the wide sans face are clear on the pale ground."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Bath' sits right of the navy dot it names; the two 'Average' labels sit at their lines' ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The captions 'Sales per m²' and 'Store size, thousand m²' follow the subtitle's terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label, including the y caption above the axis, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: both axes are numeric and the single point name is 'Bath' next to the navy dot."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: grey and navy round markers on numeric axes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark 'Bath' and slate 'Average' text are clearly legible on the pale page."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark navy headline sits at the top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's 'except Bath' matches the navy dot well below the falling grey trend."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Slate subtitle gives the measures, 18 UK stores and FY25."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headline and slate subtitle contrast well with the pale background."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The slate source line names the UK store footprint and sales productivity dataset, FY25."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Slate source text on the pale page reads easily."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f876f7f1f32992bf3c7adfd89073acda33d83803bf205312bffb0b2d8058be9f",
+      "checklist": "sha256:952f3b6e573dcb190c4f74141c20461034078973ef53db0d923d39cf91b9928c",
+      "images": {
+        "midnight": "sha256:3102fd43dc51881fa3edcdc259817107d29ee5715829c8c059cdb8bb9f19b77b"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a scatter of 18 grey dots with two highlighted blue points labelled 'Leeds' (left of its dot) and 'Bath' (right of its dot), plus average rules."
+          }
+        }
+      }
+    }
+  ]
 }

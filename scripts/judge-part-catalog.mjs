@@ -260,6 +260,9 @@ export async function partCatalog(repo, wanted = []) {
       ),
     )
   }
+  if (specimens.has("point")) {
+    specimens.set("point", pointSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
   if (specimens.has("tick")) {
     specimens.set("tick", tickSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
@@ -319,6 +322,28 @@ function ruleSpecimens(kit) {
       children: empty ? [] : [kit.part("caption", { text, ink: "inherit" })],
     })
     return { hard, props, node, empty }
+  })
+}
+
+function pointSpecimens(kit) {
+  const diameter = kit.number("{part.point.size}")
+  const cases = [
+    { fill: "ring" },
+    { emphasis: "emphasised" },
+    { emphasis: "muted" },
+    { hard: "Long text", text: "Manual identity checks pending" },
+    { hard: "Empty text", text: "" },
+    { hard: "Number text", text: "1,248.75" },
+  ]
+  return cases.map(({ hard, ...sample }) => {
+    const props = { ...sample, treatment: hard === undefined ? "dot" : "label" }
+    return {
+      props,
+      hard,
+      node: kit.part("point", props),
+      empty: hard === "Empty text",
+      diameter: sample.text ? undefined : diameter,
+    }
   })
 }
 
