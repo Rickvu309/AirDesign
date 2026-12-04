@@ -125,6 +125,7 @@ export function foldCaught(
   watch?: (run: string | undefined, read: doom.Landed, before: doom.Doom) => void,
 ): doom.Doom | undefined {
   let next = first
+  const folded: [doom.Landed, doom.Doom][] = []
   for (const raw of edits) {
     const read = doom.readLanded(raw, next)
     if (doom.isRefusal(read)) return undefined
@@ -132,9 +133,10 @@ export function foldCaught(
     if (read.rev !== next.rev + 1) return undefined
     const result = doom.applyEdit(next, read)
     if (doom.isRefusal(result)) return undefined
-    watch?.(read.author.run, read, next)
+    folded.push([read, next])
     next = result
   }
+  for (const [read, before] of folded) watch?.(read.author.run, read, before)
   return next
 }
 
