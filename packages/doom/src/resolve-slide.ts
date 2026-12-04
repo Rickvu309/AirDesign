@@ -13,7 +13,7 @@ import type { PropName, Props } from "./props.js"
 import { resolveEffects, resolvePaints, resolveRadius } from "./resolve-paint.js"
 import { resolveText } from "./resolve-text.js"
 import { labelText, plateOf } from "./line-label.js"
-import { clearLabel } from "./place-line-label.js"
+import { clearLabel, meets } from "./place-line-label.js"
 import type { Box, LayoutBox, Point, Resolved, ResolvedGeometry, ResolvedPaint, ResolvedText } from "./resolved.js"
 import type { Node, Doom } from "./doom.js"
 import { solveLayout } from "./solve-layout.js"
@@ -103,8 +103,6 @@ function rectAround(corners: readonly Point[]): Rect {
 
 const holds = (rect: Rect, { x, y }: Point) =>
   x > rect.x + 1 && x < rect.x + rect.w - 1 && y > rect.y + 1 && y < rect.y + rect.h - 1
-
-const meets = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
 function blocksFor(context: Context, line: Node, geometry: Line, unturn: Matrix, spots: readonly Point[]) {
   const ends = new Set([geometry.start, geometry.end].flatMap((end) => ("node" in end ? [end.node as string] : [])))

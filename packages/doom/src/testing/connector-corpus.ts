@@ -7,7 +7,7 @@ type Line = Extract<Geometry, { kind: "line" }>
 type Site = Extract<End, { node: NodeId }>["site"]
 type Ids = Readonly<Record<string, NodeId>>
 
-const cardSize = { w: 240, h: 120 }
+export const cardSize = { w: 240, h: 120 }
 
 export function card(name: string, x: number, y: number, icon: string, spec?: string): TreeNode {
   return {
