@@ -84,6 +84,7 @@ export {
 } from "./deck-routes.js"
 export {
   askedOncesLimit,
+  heldNodesLimit,
   screenshotsWantedMilliseconds,
   doomRoutes,
   doomPaths,

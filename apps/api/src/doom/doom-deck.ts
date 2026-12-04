@@ -13,7 +13,7 @@ import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
 const headSql =
   "select id, rev, trashed is not null as trashed, deck.deck_role(id, $2) as role from deck.doom where id = $1"
 
-const openWith = (onces: string, role: string) => `
+const openWith = (onces: string, role: string, nodes = "") => `
 select s.id, s.owner, s.rev, s.name, s.trashed is not null as trashed, ${role} as role,
   jsonb_build_object(
     'rev', s.rev,
@@ -24,7 +24,7 @@ select s.id, s.owner, s.rev, s.name, s.trashed is not null as trashed, ${role} a
   ) as fold
 from deck.doom s cross join lateral (
   select jsonb_object_agg(r.id, r.node) as nodes, jsonb_object_agg(r.id, r.revs) as revs
-  from deck.doom_node r where r.deck = s.id
+  from deck.doom_node r where r.deck = s.id${nodes}
 ) n
 where s.id = $1`
 
@@ -36,6 +36,10 @@ const callerRole = "deck.deck_role(s.id, $2)"
 export const openSql = openWith("'{}'::jsonb", "null")
 const readSql = openWith(allOnces, callerRole)
 const askedSql = openWith(askedOnces, callerRole)
+const heldNodes = (at: string) =>
+  ` and ((r.node -> 'parent') is distinct from 'null'::jsonb or r.id = any(${at}::text[]))`
+const heldSql = openWith(allOnces, callerRole, heldNodes("$3"))
+const askedHeldSql = openWith(askedOnces, callerRole, heldNodes("$5"))
 
 const insertSql = `
 with inserted as (
@@ -161,16 +165,16 @@ export async function openDoom(
     readonly trashed?: true | undefined
     readonly onces?: readonly string[] | undefined
     readonly after?: number | undefined
+    readonly held?: readonly string[] | undefined
   },
   email: string,
 ) {
-  const { deck, onces, after } = parsed
+  const { deck, onces, after, held } = parsed
   const asked = onces !== undefined || after !== undefined
+  const named = asked ? [deck, email, onces ?? [], after ?? null] : [deck, email]
+  const sql = held === undefined ? (asked ? askedSql : readSql) : asked ? askedHeldSql : heldSql
   const found = (
-    await db.query<Stored & { readonly fold: unknown }>(
-      asked ? askedSql : readSql,
-      asked ? [deck, email, onces ?? [], after ?? null] : [deck, email],
-    )
+    await db.query<Stored & { readonly fold: unknown }>(sql, held === undefined ? named : [...named, held])
   ).rows[0]
   if (found === undefined) return refusal("deck")
   if (found.role === null) return refusal("owner")

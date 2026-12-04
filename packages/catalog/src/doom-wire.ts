@@ -72,16 +72,7 @@ export const readDoomEdit = readInput(
 )
 
 export const askedOncesLimit = 10_000
-
-export const readDoomOpen = readInput(
-  z.strictObject({
-    deck: deckInput,
-    trashed: z.literal(true).optional(),
-    onces: z.array(z.string().min(1).max(limits.clientName)).max(askedOncesLimit).readonly().optional(),
-    after: wholeInput.optional(),
-  }),
-  inputRefusal,
-)
+export const heldNodesLimit = 10_000
 
 const nodeInput = z.string().transform((raw, ctx) => {
   const node = doom.readNodeId(raw)
@@ -89,6 +80,17 @@ const nodeInput = z.string().transform((raw, ctx) => {
   ctx.issues.push({ code: "custom", message: "node id", input: raw })
   return z.NEVER
 })
+
+export const readDoomOpen = readInput(
+  z.strictObject({
+    deck: deckInput,
+    trashed: z.literal(true).optional(),
+    onces: z.array(z.string().min(1).max(limits.clientName)).max(askedOncesLimit).readonly().optional(),
+    after: wholeInput.optional(),
+    held: z.array(nodeInput).max(heldNodesLimit).readonly().optional(),
+  }),
+  inputRefusal,
+)
 const selectionInput = z.strictObject({ slide: nodeInput, ids: z.array(nodeInput).max(limits.elements).readonly() })
 export type TabSelection = Readonly<z.infer<typeof selectionInput>>
 
