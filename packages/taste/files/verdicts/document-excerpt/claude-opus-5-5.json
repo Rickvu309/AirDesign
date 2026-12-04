@@ -1,0 +1,176 @@
+{
+  "block": "document-excerpt",
+  "definition": "sha256:663d9f53fe1caf2c1ed648a6f7e0c3e92bf5fca647097cbafa0186de217f4f13",
+  "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:719c3f7ec06f16205218669d38180768f64c2c0160254726e6e895ddc4da15a3",
+    "consulting": "sha256:63f550263273ea9d38beb5450e6a1d7cf4cb413143e7f6526feb37599101b246",
+    "editorial": "sha256:2122cac9cc2bfed61180f3f4f5662b68736ee5925568d5f62a81c0a954c14b70",
+    "midnight": "sha256:3d1c939f96e04daf7621034ee1025e672ca893f1dba0df6f940330ed41c90e55",
+    "neutral": "sha256:3b35b79b7beda43ff3f9fa60a0f398baaea92d7e770b8d0effc498a67e7106d0",
+    "technical": "sha256:24b1b939416228d265838f184806de5e6bdacdb0cad7d566c1528bb05210f934"
+  },
+  "answers": {
+    "clinical": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "On the scanned Constitution page two passages are boxed in thin medium-blue outlines: the Section 1 paragraph (1711.1) and the line 'have attained to the Age of twenty five Years' in clause 1711.3."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Blue leader lines run from the right edge of each outlined passage to the matching enlarged quote box on the right, so each enlargement traces back to its source."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The full page is shown, from the 'CONSTITUTION OF THE UNITED STATES OF AMERICA' running head and Preamble down to footnotes and page number 569, so the passages' place on it is clear."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The grey line 'U.S. Constitution · Senate Manual p. 569' names the document and page, and the page itself shows 'ARTICLE I' and paragraph numbers 1711.1 and 1711.3."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The author's claim 'Article I establishes Congress and sets eligibility' is a bold unquoted heading, while the document's words sit in curly quotes inside pale grey boxes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heading is bold dark charcoal on white and the slate-grey citation line is still clearly readable on white."
+      }
+    },
+    "consulting": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Bright royal-blue rectangles outline the Section 1 sentence and the single age-requirement line on the page scan, making both passages stand out from surrounding text."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Two bright blue connector lines go from the outlined passages to the two light grey quote panels, the upper to the Section 1 quote and the lower to the twenty-five-years quote."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The whole Senate Manual page appears at left, including the Preamble above and clause 3 and footnotes below the marked lines."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "Under the heading, 'U.S. Constitution · Senate Manual p. 569' gives document and page; the scan's '569' folio and 'ARTICLE I' heading confirm the location."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The large heavy-black headline is plain unquoted author text, set apart from the quoted Constitution wording in the grey panels below it."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is heavy near-black on white, and the medium-grey citation also reads well against white."
+      }
+    },
+    "editorial": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Thin rust-brown outlines frame the Section 1 paragraph and the 'have attained to the Age of twenty five Years' line on the white page card."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Rust leader lines connect each rust-outlined passage to its enlarged quote in the beige boxes, upper to upper and lower to lower."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The page is shown whole on a white card against the cream slide, from running head to footnotes and folio 569."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "A warm grey line reads 'U.S. Constitution · Senate Manual p. 569', and the scan shows the Article I heading and 1711.x paragraph numbers."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The black bold heading is the author's unquoted summary; the source wording appears only in quote marks inside the beige-tinted boxes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black heading on the cream background is very high contrast, and the warm grey citation remains legible."
+      }
+    },
+    "midnight": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "On the white page card set on the navy slide, light-blue rectangles outline the Section 1 text and the single twenty-five-years line."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Light-blue leader lines leave the outlined passages, cross the page margin and end at the two dark navy quote panels holding the enlarged words."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The entire page is shown on its own white card, with the Preamble above and later clauses and footnotes below the marked passages."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The light grey citation 'U.S. Constitution · Senate Manual p. 569' identifies the source and page, matching the '569' at the foot of the scan."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The white bold headline is unquoted author text, while the quoted Constitution words sit in curly quotes in separate slate-navy panels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heading is bold white on deep navy and the citation is pale grey on navy, both high contrast."
+      }
+    },
+    "neutral": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Cobalt outlines box the Section 1 paragraph and the age-eligibility line in clause 2 on the scanned page."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Two cobalt connectors tie each boxed passage to its enlarged quote panel on the right, so the reader can follow source to enlargement."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The whole page from the title rule through Sections 1–2 and the footnote block to page number 569 is shown around the marks."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The grey source line names the U.S. Constitution in the Senate Manual at p. 569, and paragraph tags 1711.1 and 1711.3 sit beside the boxed passages."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The black bold title summarising Article I has no quote marks, unlike the two quoted extracts set in very light grey panels."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is bold black on white; the mid-grey citation below is still dark enough to read clearly."
+      }
+    },
+    "technical": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Dark navy rectangles outline the Section 1 sentence and the 'twenty five Years' line on the page, set on a white card on the pale blue slide."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "Navy leader lines run from the right of each outlined passage to the corresponding pale blue-grey quote box with the enlarged text."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The full Senate Manual page is shown on a white card, so the reader sees the passages sit just under the ARTICLE I heading near the top half."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The slate citation 'U.S. Constitution · Senate Manual p. 569' identifies document and page, backed by the visible 'ARTICLE I' and '569' on the scan."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The navy bold heading states the author's point without quotes, distinct from the curly-quoted source text in pale blue-grey boxes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heading is bold dark navy on a near-white page and the slate citation also reads with good contrast."
+      }
+    }
+  }
+}

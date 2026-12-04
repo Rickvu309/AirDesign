@@ -99,8 +99,8 @@ export const treemap = defineBlock({
     const half = (gapShare * aspect) / 2
     return chartFrame(
       "Treemap",
-      "{layout.region.stack.w}",
-      { title, subtitle, source, sourceBeforeNote: true },
+      "{layout.region.body.w}",
+      { title, subtitle, source },
       {
         type: "frame",
         name: "Plot",

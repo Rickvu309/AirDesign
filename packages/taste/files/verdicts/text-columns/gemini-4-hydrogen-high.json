@@ -1,51 +1,86 @@
 {
   "block": "text-columns",
-  "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+  "definition": "sha256:108f53773cf553c726deff82d73c8dfd704872f9d62a909aeff57d7b965f9de6",
   "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
-    "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
-    "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
-    "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
-  },
-  "answers": {
-    "editorial": {
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons): on the warm cream slide, the three side-by-side text columns contain only bold headings and four-line paragraphs, with no icons."
-      }
-    },
-    "midnight": {
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons): on the dark navy slide, the three white-text columns have headings and body copy only, with no icons."
-      }
-    },
-    "neutral": {
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons): on the neutral white slide, the three columns show bold sans headings and body paragraphs with no icons."
-      }
-    },
-    "technical": {
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "Condition absent (icons): on the cool off-white slide, the three columns consist solely of dark headings and paragraphs, with no icons."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+      "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+      "images": {
+        "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+        "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+        "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+        "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
+      },
+      "imageDiffs": {
+        "technical": {
+          "judgedHash": "sha256:32449eed0806a1322740e7df1dfbe0d79faa8588ce3868be3335f422a7666f31",
+          "freshHash": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "editorial": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons): on the warm cream slide, the three side-by-side text columns contain only bold headings and four-line paragraphs, with no icons."
+          }
+        },
+        "midnight": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons): on the dark navy slide, the three white-text columns have headings and body copy only, with no icons."
+          }
+        },
+        "neutral": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons): on the neutral white slide, the three columns show bold sans headings and body paragraphs with no icons."
+          }
+        },
+        "technical": {
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "Condition absent (icons): on the cool off-white slide, the three columns consist solely of dark headings and paragraphs, with no icons."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "editorial",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "imageDiffs": {
-    "technical": {
-      "judgedHash": "sha256:32449eed0806a1322740e7df1dfbe0d79faa8588ce3868be3335f422a7666f31",
-      "freshHash": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    }
-  }
+  ]
 }

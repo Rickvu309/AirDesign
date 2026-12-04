@@ -1,21 +1,38 @@
 {
   "block": "treemap",
-  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "definition": "sha256:d3514d49ef159d6935ca5db98da15a5959115ea533aea0598bac4e7f55ba16fb",
   "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
-  },
-  "answers": {
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the exhibit is a seven-tile rectangular area treemap of the largest US states (steel-blue Alaska at 566 beside pale-grey tiles for Texas 262, California 156, Montana 146, New Mexico 121, Arizona 113, and Nevada 110) with labels inside each tile's top-left corner."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+      "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
+      "images": {
+        "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the exhibit is a seven-tile rectangular area treemap of the largest US states (steel-blue Alaska at 566 beside pale-grey tiles for Texas 262, California 156, Montana 146, New Mexico 121, Arizona 113, and Nevada 110) with labels inside each tile's top-left corner."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

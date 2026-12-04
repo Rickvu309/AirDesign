@@ -1,222 +1,14 @@
 {
   "block": "document-excerpt",
-  "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
+  "definition": "sha256:663d9f53fe1caf2c1ed648a6f7e0c3e92bf5fca647097cbafa0186de217f4f13",
   "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-01",
-  "answers": {
-    "clinical": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Two blue outline boxes on the page image mark the Section 1 text and the twenty five Years phrase."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "Blue leader lines run from each box on the page to the matching quotation panel on the right, so the enlarged words trace back."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The whole page is shown, from the Constitution heading to the page number 569, so the boxes are visibly placed in the page."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The grey line under the headline reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "The document words sit in tinted panels with quotation marks; the bold headline and grey source line are plainly the author's own and separate."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and quote text on white or pale grey panels, and a slate source line, all read clearly."
-      }
-    },
-    "consulting": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Two bright blue rectangles outline the Section 1 sentence and the twenty five Years phrase on the page."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "Blue connector lines join each outlined passage to its enlarged quotation panel, so the link is traceable."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The full page from the running head to the folio 569 is visible, so the position of the passages is clear."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The subtitle names U.S. Constitution, Senate Manual p. 569; Article I and the page number 569 also show in the image."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "Quotes sit in grey panels with quotation marks, while the navy headline and the grey source line are visibly the author's frame."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title, dark quote text on light grey panels and a mid-grey source line on white are all clearly legible."
-      }
-    },
-    "editorial": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Two rust-red outline boxes mark the Section 1 text and the twenty five Years phrase on the white page."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "Rust-red leader lines run from each box to its quotation panel, so each enlarged quote traces to its passage."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The entire white page, with heading, Article I and folio 569, sits on the cream slide, showing where the boxes fall."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The brown-grey line reads U.S. Constitution, Senate Manual p. 569, matching the 569 at the page foot."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "Document words are in beige panels with quotation marks; the bold headline and source line are separate author text."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and quotes on beige panels read clearly; the brown-grey source line on cream is above the 4.5:1 level by eye."
-      }
-    },
-    "midnight": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Two light-blue outline boxes mark the Section 1 text and the twenty five Years phrase on the white page; thin but visible."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "Light-blue leader lines connect each box to its enlarged quote panel on the dark slide."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The full white page, heading through folio 569, is shown against the dark background."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The source line reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "Quotes are in dark blue panels with quotation marks; the white headline and the grey-blue source line are set apart as the author's words."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and quote text on dark navy are high contrast; the grey-blue source line on navy is comfortably legible."
-      }
-    },
-    "neutral": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Two blue outline boxes mark the Section 1 sentence and the twenty five Years phrase on the page."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "Blue connector lines run from each box to its quote panel, making the enlargement traceable."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The whole page from running head to folio 569 is shown, so the passages' positions are visible."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "Grey line under the headline gives U.S. Constitution, Senate Manual p. 569; the page itself shows Article I and 569."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "Quoted words are in pale grey panels with quotation marks; the bold headline and source line are visibly separate author text."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and quote text on white or pale grey and a mid-grey source line read clearly."
-      }
-    },
-    "technical": {
-      "document-excerpt-01": {
-        "answer": "yes",
-        "evidence": "Two blue outline boxes mark the Section 1 text and the twenty five Years phrase on the page."
-      },
-      "document-excerpt-02": {
-        "answer": "yes",
-        "evidence": "Blue leader lines lead from each box to its quote panel, and the second panel wraps the same phrase, so the link is traceable."
-      },
-      "document-excerpt-03": {
-        "answer": "yes",
-        "evidence": "The full page, heading to folio 569, is visible on the pale slide, showing where each marked passage sits."
-      },
-      "document-excerpt-04": {
-        "answer": "yes",
-        "evidence": "The slate source line reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
-      },
-      "document-excerpt-05": {
-        "answer": "yes",
-        "evidence": "Quotes sit in pale blue-grey panels with quotation marks; the bold navy headline and source line are separate author text."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title and quote text on pale panels and a slate source line on off-white are clearly legible."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
-    "consulting": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
-    "editorial": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
-    "midnight": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
-    "neutral": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
-    "technical": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
-      "freshHash": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
-      "freshHash": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
-      "freshHash": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
-      "freshHash": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
-      "freshHash": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883",
-      "freshHash": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
@@ -404,6 +196,439 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:59e130342c3ef05c22248bbd1b3707404953625e1128fa5c7e637b87d96a2f4b",
+      "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
+      "images": {
+        "clinical": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+        "consulting": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+        "editorial": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+        "midnight": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+        "neutral": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+        "technical": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+          "freshHash": "sha256:3ca887e057037bd9794595e8f8e29efd5d110ab233f0529a3d600ee85b3c3d74",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+          "freshHash": "sha256:994b230747c5d42ef7fcd80507ee979c0de323fc56f72735383befebc71aeda7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+          "freshHash": "sha256:1552a089de2429773b17995a00ffc68fa2562823519411340cbd36fa568732fd",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+          "freshHash": "sha256:747c07837fd12601d3eadc24402c40b57a1448d8985ca96cc00a049187d51a45",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+          "freshHash": "sha256:6f153a8bc7cce5ada0558fcdf7b844f70848fcf7bd58a0a71f2344a15679e7c6",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883",
+          "freshHash": "sha256:9406c5fb95d5d69de4f2602ddebfaf92b490a889ea5501a29dba9455453b7883",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Two blue outline boxes on the page image mark the Section 1 text and the twenty five Years phrase."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "Blue leader lines run from each box on the page to the matching quotation panel on the right, so the enlarged words trace back."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The whole page is shown, from the Constitution heading to the page number 569, so the boxes are visibly placed in the page."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The grey line under the headline reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "The document words sit in tinted panels with quotation marks; the bold headline and grey source line are plainly the author's own and separate."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and quote text on white or pale grey panels, and a slate source line, all read clearly."
+          }
+        },
+        "consulting": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Two bright blue rectangles outline the Section 1 sentence and the twenty five Years phrase on the page."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "Blue connector lines join each outlined passage to its enlarged quotation panel, so the link is traceable."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The full page from the running head to the folio 569 is visible, so the position of the passages is clear."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The subtitle names U.S. Constitution, Senate Manual p. 569; Article I and the page number 569 also show in the image."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "Quotes sit in grey panels with quotation marks, while the navy headline and the grey source line are visibly the author's frame."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title, dark quote text on light grey panels and a mid-grey source line on white are all clearly legible."
+          }
+        },
+        "editorial": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Two rust-red outline boxes mark the Section 1 text and the twenty five Years phrase on the white page."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "Rust-red leader lines run from each box to its quotation panel, so each enlarged quote traces to its passage."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The entire white page, with heading, Article I and folio 569, sits on the cream slide, showing where the boxes fall."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The brown-grey line reads U.S. Constitution, Senate Manual p. 569, matching the 569 at the page foot."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "Document words are in beige panels with quotation marks; the bold headline and source line are separate author text."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and quotes on beige panels read clearly; the brown-grey source line on cream is above the 4.5:1 level by eye."
+          }
+        },
+        "midnight": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Two light-blue outline boxes mark the Section 1 text and the twenty five Years phrase on the white page; thin but visible."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "Light-blue leader lines connect each box to its enlarged quote panel on the dark slide."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The full white page, heading through folio 569, is shown against the dark background."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The source line reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "Quotes are in dark blue panels with quotation marks; the white headline and the grey-blue source line are set apart as the author's words."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and quote text on dark navy are high contrast; the grey-blue source line on navy is comfortably legible."
+          }
+        },
+        "neutral": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Two blue outline boxes mark the Section 1 sentence and the twenty five Years phrase on the page."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "Blue connector lines run from each box to its quote panel, making the enlargement traceable."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The whole page from running head to folio 569 is shown, so the passages' positions are visible."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "Grey line under the headline gives U.S. Constitution, Senate Manual p. 569; the page itself shows Article I and 569."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "Quoted words are in pale grey panels with quotation marks; the bold headline and source line are visibly separate author text."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and quote text on white or pale grey and a mid-grey source line read clearly."
+          }
+        },
+        "technical": {
+          "document-excerpt-01": {
+            "answer": "yes",
+            "evidence": "Two blue outline boxes mark the Section 1 text and the twenty five Years phrase on the page."
+          },
+          "document-excerpt-02": {
+            "answer": "yes",
+            "evidence": "Blue leader lines lead from each box to its quote panel, and the second panel wraps the same phrase, so the link is traceable."
+          },
+          "document-excerpt-03": {
+            "answer": "yes",
+            "evidence": "The full page, heading to folio 569, is visible on the pale slide, showing where each marked passage sits."
+          },
+          "document-excerpt-04": {
+            "answer": "yes",
+            "evidence": "The slate source line reads U.S. Constitution, Senate Manual p. 569, and the page shows Article I and 569."
+          },
+          "document-excerpt-05": {
+            "answer": "yes",
+            "evidence": "Quotes sit in pale blue-grey panels with quotation marks; the bold navy headline and source line are separate author text."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title and quote text on pale panels and a slate source line on off-white are clearly legible."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "document-excerpt-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "document-excerpt-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "document-excerpt-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "document-excerpt-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "document-excerpt-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "document-excerpt-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

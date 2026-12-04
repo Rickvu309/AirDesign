@@ -1,250 +1,14 @@
 {
   "block": "trade-off-scale",
-  "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
-  "checklist": "sha256:c2ee782da352bb9a2ebe86e97f17649c43de754487813b865cb0be7da5f8bc79",
+  "definition": "sha256:53a7022c7d925238f71887adb17fb9284ed828318173b613903fa382f533d3cd",
+  "checklist": "sha256:a0c9296b1c1e8e3dbdf8b8d897adf5acdb89ac270a49265580ade9ae5303a269",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
-    "consulting": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
-    "editorial": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
-    "midnight": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
-    "neutral": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
-    "technical": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7"
-  },
-  "answers": {
-    "clinical": {
-      "trade-off-scale-01": {
-        "answer": "yes",
-        "evidence": "'Centralized' on the left and 'Decentralized' on the right are true opposites on one axis; moving toward one leaves the other."
-      },
-      "trade-off-scale-02": {
-        "answer": "yes",
-        "evidence": "Only the two ends carry words; the three in-between small dots are unlabelled and unnumbered."
-      },
-      "trade-off-scale-03": {
-        "answer": "yes",
-        "evidence": "One large blue dot at the second position stands out from the grey dots, and the blue headline 'Shared dispatch with local exceptions' names it."
-      },
-      "trade-off-scale-04": {
-        "answer": "yes",
-        "evidence": "Equally spaced dots with only end labels read as an ordering; no numbers or percentages claim a difference."
-      },
-      "trade-off-scale-05": {
-        "answer": "yes",
-        "evidence": "Text says 'One team sets the schedule' (favored) and 'Hubs give up control of routine routes' (given up)."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "End labels sit under the two ends of the track, so each clearly names that end."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Caption talks about schedule and hubs; end labels use plain centralized/decentralized wording that fits the headline's 'shared dispatch'."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark bold labels and dark caption on white have strong contrast; the blue headline is also dark enough."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "A single line of five dots from Centralized to Decentralized with one large blue marker; the end labels are captions, not labels beside bars."
-      }
-    },
-    "consulting": {
-      "trade-off-scale-01": {
-        "answer": "yes",
-        "evidence": "Left end 'Centralized' and right end 'Decentralized' are opposites on one line."
-      },
-      "trade-off-scale-02": {
-        "answer": "yes",
-        "evidence": "Only the two ends are worded; the three intermediate dots have no labels or numbers."
-      },
-      "trade-off-scale-03": {
-        "answer": "yes",
-        "evidence": "A single oversized bright blue dot marks the choice, and the blue headline 'Shared dispatch with local exceptions' names it."
-      },
-      "trade-off-scale-04": {
-        "answer": "yes",
-        "evidence": "Evenly spaced dots with just end words suggest an order and show no numeric scale."
-      },
-      "trade-off-scale-05": {
-        "answer": "yes",
-        "evidence": "Caption pairs 'One team sets the schedule' with 'Hubs give up control of routine routes', naming the cost."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "End labels sit below the track ends they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "End labels and caption use plain everyday wording consistent with the headline."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black labels and caption on white, and a saturated blue headline, are all easily readable."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "One slider line with five dots and a large bright blue marker near the left; no bars."
-      }
-    },
-    "editorial": {
-      "trade-off-scale-01": {
-        "answer": "yes",
-        "evidence": "'Centralized' and 'Decentralized' label the two ends, true opposites on one track."
-      },
-      "trade-off-scale-02": {
-        "answer": "yes",
-        "evidence": "Only the end points have words; the middle three dots are plain and unlabelled."
-      },
-      "trade-off-scale-03": {
-        "answer": "yes",
-        "evidence": "One large rust-coloured dot is singled out and the rust headline 'Shared dispatch with local exceptions' names the position."
-      },
-      "trade-off-scale-04": {
-        "answer": "yes",
-        "evidence": "Even dot spacing with no numbers or units reads as ordering only."
-      },
-      "trade-off-scale-05": {
-        "answer": "yes",
-        "evidence": "Caption states both the benefit 'One team sets the schedule' and the loss 'Hubs give up control of routine routes'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each end label sits under its end of the track."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain words centralized and decentralized with a caption in everyday language."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream background and rust headline are well above readable contrast."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Terracotta marker on a five-dot track with Centralized and Decentralized end captions; no horizontal bars."
-      }
-    },
-    "midnight": {
-      "trade-off-scale-01": {
-        "answer": "yes",
-        "evidence": "'Centralized' left and 'Decentralized' right are opposites on one axis."
-      },
-      "trade-off-scale-02": {
-        "answer": "yes",
-        "evidence": "Only the ends are worded; the three middle dots are bare grey."
-      },
-      "trade-off-scale-03": {
-        "answer": "yes",
-        "evidence": "One large light-blue dot stands out on the dark track, with the blue headline naming 'Shared dispatch with local exceptions'."
-      },
-      "trade-off-scale-04": {
-        "answer": "yes",
-        "evidence": "Equal spacing and no numerals, so it reads as an order only."
-      },
-      "trade-off-scale-05": {
-        "answer": "yes",
-        "evidence": "White caption names both 'One team sets the schedule' and 'Hubs give up control of routine routes'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels are below the track ends they describe."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "End words and caption use plain, matching language."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White labels and caption on dark navy and light-blue headline have high contrast."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark slide with a light-blue marker on a thin five-dot track; no bars."
-      }
-    },
-    "neutral": {
-      "trade-off-scale-01": {
-        "answer": "yes",
-        "evidence": "'Centralized' and 'Decentralized' at the two ends are clear opposites on one line."
-      },
-      "trade-off-scale-02": {
-        "answer": "yes",
-        "evidence": "Only the ends are labelled in words; the inner dots carry no text."
-      },
-      "trade-off-scale-03": {
-        "answer": "yes",
-        "evidence": "A single large blue dot is selected, and the blue headline 'Shared dispatch with local exceptions' names it."
-      },
-      "trade-off-scale-04": {
-        "answer": "yes",
-        "evidence": "Evenly spaced dots and end words only; no numeric claim."
-      },
-      "trade-off-scale-05": {
-        "answer": "yes",
-        "evidence": "Caption gives 'One team sets the schedule' and also 'Hubs give up control of routine routes'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "End labels sit directly under the ends of the track."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain wording across end labels and caption."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black text on white and a medium-dark blue headline are readable."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "A single five-dot track with a large blue marker and end captions Centralized and Decentralized; no bars."
-      }
-    },
-    "technical": {
-      "trade-off-scale-01": {
-        "answer": "yes",
-        "evidence": "Left 'Centralized' and right 'Decentralized' are true opposites at the track ends."
-      },
-      "trade-off-scale-02": {
-        "answer": "yes",
-        "evidence": "Only the two ends have words; the three middle dots are blank."
-      },
-      "trade-off-scale-03": {
-        "answer": "yes",
-        "evidence": "One large dark-blue dot is singled out, and the blue headline 'Shared dispatch with local exceptions' names it."
-      },
-      "trade-off-scale-04": {
-        "answer": "yes",
-        "evidence": "Even dot spacing with no numbers; it reads as an ordering."
-      },
-      "trade-off-scale-05": {
-        "answer": "yes",
-        "evidence": "Caption names what is favored (one team sets the schedule) and what is given up (hubs' control of routine routes)."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each end label sits beneath its own end of the track."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent wording across labels, headline and caption."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on a near-white background and a dark blue headline are high contrast."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Navy marker on a dotted track with end captions only; no horizontal bars."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
@@ -426,50 +190,619 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0c17253d79ea2774786dc0f4b51d0ac5cf02aff2dcc50f344ac10c6b21534f6e",
+      "checklist": "sha256:c2ee782da352bb9a2ebe86e97f17649c43de754487813b865cb0be7da5f8bc79",
+      "images": {
+        "clinical": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+        "consulting": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+        "editorial": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+        "midnight": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+        "neutral": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+        "technical": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+          "freshHash": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+          "freshHash": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+          "freshHash": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+          "freshHash": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+          "freshHash": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7",
+          "freshHash": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "trade-off-scale-01": {
+            "answer": "yes",
+            "evidence": "'Centralized' on the left and 'Decentralized' on the right are true opposites on one axis; moving toward one leaves the other."
+          },
+          "trade-off-scale-02": {
+            "answer": "yes",
+            "evidence": "Only the two ends carry words; the three in-between small dots are unlabelled and unnumbered."
+          },
+          "trade-off-scale-03": {
+            "answer": "yes",
+            "evidence": "One large blue dot at the second position stands out from the grey dots, and the blue headline 'Shared dispatch with local exceptions' names it."
+          },
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "Equally spaced dots with only end labels read as an ordering; no numbers or percentages claim a difference."
+          },
+          "trade-off-scale-05": {
+            "answer": "yes",
+            "evidence": "Text says 'One team sets the schedule' (favored) and 'Hubs give up control of routine routes' (given up)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "End labels sit under the two ends of the track, so each clearly names that end."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Caption talks about schedule and hubs; end labels use plain centralized/decentralized wording that fits the headline's 'shared dispatch'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold labels and dark caption on white have strong contrast; the blue headline is also dark enough."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A single line of five dots from Centralized to Decentralized with one large blue marker; the end labels are captions, not labels beside bars."
+          }
+        },
+        "consulting": {
+          "trade-off-scale-01": {
+            "answer": "yes",
+            "evidence": "Left end 'Centralized' and right end 'Decentralized' are opposites on one line."
+          },
+          "trade-off-scale-02": {
+            "answer": "yes",
+            "evidence": "Only the two ends are worded; the three intermediate dots have no labels or numbers."
+          },
+          "trade-off-scale-03": {
+            "answer": "yes",
+            "evidence": "A single oversized bright blue dot marks the choice, and the blue headline 'Shared dispatch with local exceptions' names it."
+          },
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "Evenly spaced dots with just end words suggest an order and show no numeric scale."
+          },
+          "trade-off-scale-05": {
+            "answer": "yes",
+            "evidence": "Caption pairs 'One team sets the schedule' with 'Hubs give up control of routine routes', naming the cost."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "End labels sit below the track ends they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "End labels and caption use plain everyday wording consistent with the headline."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels and caption on white, and a saturated blue headline, are all easily readable."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "One slider line with five dots and a large bright blue marker near the left; no bars."
+          }
+        },
+        "editorial": {
+          "trade-off-scale-01": {
+            "answer": "yes",
+            "evidence": "'Centralized' and 'Decentralized' label the two ends, true opposites on one track."
+          },
+          "trade-off-scale-02": {
+            "answer": "yes",
+            "evidence": "Only the end points have words; the middle three dots are plain and unlabelled."
+          },
+          "trade-off-scale-03": {
+            "answer": "yes",
+            "evidence": "One large rust-coloured dot is singled out and the rust headline 'Shared dispatch with local exceptions' names the position."
+          },
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "Even dot spacing with no numbers or units reads as ordering only."
+          },
+          "trade-off-scale-05": {
+            "answer": "yes",
+            "evidence": "Caption states both the benefit 'One team sets the schedule' and the loss 'Hubs give up control of routine routes'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each end label sits under its end of the track."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain words centralized and decentralized with a caption in everyday language."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream background and rust headline are well above readable contrast."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Terracotta marker on a five-dot track with Centralized and Decentralized end captions; no horizontal bars."
+          }
+        },
+        "midnight": {
+          "trade-off-scale-01": {
+            "answer": "yes",
+            "evidence": "'Centralized' left and 'Decentralized' right are opposites on one axis."
+          },
+          "trade-off-scale-02": {
+            "answer": "yes",
+            "evidence": "Only the ends are worded; the three middle dots are bare grey."
+          },
+          "trade-off-scale-03": {
+            "answer": "yes",
+            "evidence": "One large light-blue dot stands out on the dark track, with the blue headline naming 'Shared dispatch with local exceptions'."
+          },
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "Equal spacing and no numerals, so it reads as an order only."
+          },
+          "trade-off-scale-05": {
+            "answer": "yes",
+            "evidence": "White caption names both 'One team sets the schedule' and 'Hubs give up control of routine routes'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels are below the track ends they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "End words and caption use plain, matching language."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White labels and caption on dark navy and light-blue headline have high contrast."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark slide with a light-blue marker on a thin five-dot track; no bars."
+          }
+        },
+        "neutral": {
+          "trade-off-scale-01": {
+            "answer": "yes",
+            "evidence": "'Centralized' and 'Decentralized' at the two ends are clear opposites on one line."
+          },
+          "trade-off-scale-02": {
+            "answer": "yes",
+            "evidence": "Only the ends are labelled in words; the inner dots carry no text."
+          },
+          "trade-off-scale-03": {
+            "answer": "yes",
+            "evidence": "A single large blue dot is selected, and the blue headline 'Shared dispatch with local exceptions' names it."
+          },
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "Evenly spaced dots and end words only; no numeric claim."
+          },
+          "trade-off-scale-05": {
+            "answer": "yes",
+            "evidence": "Caption gives 'One team sets the schedule' and also 'Hubs give up control of routine routes'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "End labels sit directly under the ends of the track."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain wording across end labels and caption."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white and a medium-dark blue headline are readable."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "A single five-dot track with a large blue marker and end captions Centralized and Decentralized; no bars."
+          }
+        },
+        "technical": {
+          "trade-off-scale-01": {
+            "answer": "yes",
+            "evidence": "Left 'Centralized' and right 'Decentralized' are true opposites at the track ends."
+          },
+          "trade-off-scale-02": {
+            "answer": "yes",
+            "evidence": "Only the two ends have words; the three middle dots are blank."
+          },
+          "trade-off-scale-03": {
+            "answer": "yes",
+            "evidence": "One large dark-blue dot is singled out, and the blue headline 'Shared dispatch with local exceptions' names it."
+          },
+          "trade-off-scale-04": {
+            "answer": "yes",
+            "evidence": "Even dot spacing with no numbers; it reads as an ordering."
+          },
+          "trade-off-scale-05": {
+            "answer": "yes",
+            "evidence": "Caption names what is favored (one team sets the schedule) and what is given up (hubs' control of routine routes)."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each end label sits beneath its own end of the track."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent wording across labels, headline and caption."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on a near-white background and a dark blue headline are high contrast."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Navy marker on a dotted track with end captions only; no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "trade-off-scale-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "trade-off-scale-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "trade-off-scale-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "trade-off-scale-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "trade-off-scale-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "trade-off-scale-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "trade-off-scale-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "trade-off-scale-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "trade-off-scale-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "trade-off-scale-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "trade-off-scale-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "trade-off-scale-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "trade-off-scale-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "trade-off-scale-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "trade-off-scale-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "trade-off-scale-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "trade-off-scale-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "trade-off-scale-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "trade-off-scale-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "trade-off-scale-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "trade-off-scale-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "trade-off-scale-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "trade-off-scale-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "trade-off-scale-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "trade-off-scale-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "trade-off-scale-01",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "trade-off-scale-02",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "trade-off-scale-03",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "trade-off-scale-04",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "trade-off-scale-05",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
-      "freshHash": "sha256:711e710f638625c6be97e49bd93714bd984520bc6ecb8e590c384e5e5204ef79",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
-      "freshHash": "sha256:f76cf48aefe3c658a1dd9a0f03435c5f1af62c69b703340c4d4e67e627bfc1a1",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
-      "freshHash": "sha256:4ef1736d9356dfff89d9e4d3aab700ae07d9080f068cde749ed25c17c0f4178d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
-      "freshHash": "sha256:df9880ce0a664dac4c70de5dd28548cb131576b08e4c382bf85a5762259505b9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
-      "freshHash": "sha256:2044c53e06831f4403a470ed61b1971b8d06491936679c6413a8a6180510a1d7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7",
-      "freshHash": "sha256:29ce5eb881a75082c8b5904f595d869df7ebcb97dc933b425e5898333acb63b7",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

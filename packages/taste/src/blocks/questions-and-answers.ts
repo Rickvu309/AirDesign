@@ -108,7 +108,7 @@ export const questionsAndAnswers = defineBlock({
               { fr: "{layout.region.questionsAndAnswers.answerShare}" },
             ],
             rows: ["hug"],
-            gap: "{gap.section}",
+            gap: "{gap.related}",
             padding: flat,
           },
         },

@@ -68,15 +68,15 @@ export const textColumns = defineBlock({
       [
         {
           heading: "Online orders lead our growth",
-          text: "Online sales grew 38% last year and now make up 27% of revenue. Two in three orders come from a phone, and shoppers under 40 place most of them.",
+          text: "Online sales grew **38%** last year and now make up 27% of revenue. Two in three orders come from a phone, and shoppers under 40 place most of them.",
         },
         {
           heading: "Delivery gets cheaper with volume",
-          text: "Every extra 1,000 orders a week cuts the cost of a drop by about 4%. At today's growth, delivery covers its own costs within 18 months without raising the fee.",
+          text: "Every extra 1,000 orders a week cuts the cost of a drop by about **4%**. At today's growth, delivery covers its own costs within 18 months without raising the fee.",
         },
         {
           heading: "Stores still close the sale",
-          text: "Half of online buyers visit a store first to see or try the product. Customers within 30 minutes of a store place 18% more online orders than those further away.",
+          text: "Half of online buyers visit a store first to see or try the product. Customers within 30 minutes of a store place **18% more online orders** than those further away.",
         },
       ],
       { min: 1, max: 12 },

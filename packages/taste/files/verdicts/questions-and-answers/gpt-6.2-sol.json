@@ -1,319 +1,319 @@
 {
   "block": "questions-and-answers",
-  "definition": "sha256:0b0fedee41f632a9dcdb794a3310a480bd71f86575a69d8b3c10d5fedb1dcf69",
+  "definition": "sha256:3822d4352580800282f54926ff521144215c9d35f8cf9c7fe7980993a981af47",
   "checklist": "sha256:f8143b32a9af13aa44674b7cc3d1e8df71f5d7a3909cc32fd1b528c9ddc3c50f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:f93ea83e2c4f9dbe3c73785b6d5e3d93d0d0acbeaa078422d7ee20b0de603194",
-    "consulting": "sha256:55cba86b8ccd502c9b9f6ac00c83d63b37a771603e316edae6026fccc440c6b9",
-    "editorial": "sha256:78494797a2ea3712390d7d13ca164c6e2772d7f5f03e7602672e400be4826ce5",
-    "midnight": "sha256:1beaaae2d10f1b029332c4d3628d47fb8f3e623cb21d7dbf8fad75c3b076ac2c",
-    "neutral": "sha256:c6bf6117dee54f327a4282dbecacd387b2541044039613a8f66965b84d42760c",
-    "technical": "sha256:51b8e41ae278fba1bea90c5009dc1dad2294861e3dad3a95711502d20dcbdc15"
+    "clinical": "sha256:fa7cd9d2d90011b89935efbba87b2a72141ff60d854076f0d98571e6ebbee0ef",
+    "consulting": "sha256:028e5db5971a594295f05d9bca5d755765455be5f24c586a0e3b000f4a03f573",
+    "editorial": "sha256:31895843fbd25f33785b4a335acfc945c8f647487a249396d01d984b866db4a4",
+    "midnight": "sha256:721910518d4ef2fd56e39ecb94f5f015d384497fc65a0713dab9d5e2298f9c62",
+    "neutral": "sha256:37ac6277c8592d0dfa03489f0e7dedf3da643b8886b6301c251e3441f04914fd",
+    "technical": "sha256:b316de1ed0af9b8e8e1c1727f650bfa4f525c5a99ba54a0d7874211079413e67"
   },
   "answers": {
     "clinical": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Will anyone lose their role? and Who pays to relocate? voice immediate concerns for the agents facing the Porto move."
+        "evidence": "The first prompt asks whether anyone will lose their role, and the next asks when we move, in the voice of staff affected by the Porto move."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "The first answer opens with No. The other openings give the March date, identify the company as paying, and forecast a drop in wait times."
+        "evidence": "No opens the role answer, March opens the timing in the first billing clause, and the last answer gives the expected drop before naming the staffing condition."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Questions form a bold left column, while the answers begin at a separate alignment in regular weight."
+        "evidence": "A bold left column contains the four question lines, visually distinct from the regular text on the right."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "Who pays to relocate? is level with the €8,000 answer, and the six-to-two-hour forecast is level with the wait-times question beneath it."
+        "evidence": "The relocation payment sits level with the third prompt, and the wait-time projection lines up with the fourth below it."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The heading names the support move to Porto, and the four rows cover its effect on jobs, moving dates, relocation costs and service wait times."
+        "evidence": "The title names the shift of support to Porto, and the four rows cover jobs, moving dates, costs and service expectations from that one change."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "Even the wait-time forecast with its full-staffing condition fits on one line, as do the other three answers."
+        "evidence": "All four responses fit in single lines, even the last one with both a six-to-two-hour change and its staffing qualification."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "The answer about moving names Billing and Technical support with March and June dates in two direct sentences."
+        "evidence": "The timing reply names Billing in March and Technical support in June in two plain sentences, and the payment reply spells out the amount and rent."
       },
       "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "There are no exhibit labels. The first pair is the full question Will anyone lose their role? directly across from a sentence beginning No."
+        "answer": "yes",
+        "evidence": "The bold wait-time prompt identifies the bottom reply about a reduction to two hours. The preceding row is separately identified by the relocation prompt."
       },
       "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no separate exhibit label wording. The move dates appear in an answer sentence across from When do we move?"
+        "answer": "yes",
+        "evidence": "The role prompt is answered with the same word roles used in the title, and the move prompt is followed by moves in the reply."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels sit beside horizontal bars. The six- and two-hour figures are part of the last answer sentence."
+        "evidence": "There are no category labels beside horizontal bars. The exhibit pairs bold questions with prose on the same rows."
       },
       "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels are visible. The white area holds a bold Porto title and four pairs of full sentences."
+        "answer": "yes",
+        "evidence": "The charcoal question prompts remain easy to read against the white space, including the narrow characters in the bottom wait-times row."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The heavy dark title naming Porto sits directly on the white field above the Q&A."
+        "evidence": "The headline forms a strong dark line on white across the top, including the full phrase about support moving to Porto."
       }
     },
     "consulting": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "When do we move? sounds like an employee asking about their own timing. The other prompts ask about jobs, who pays and effects on customers."
+        "evidence": "Who pays to relocate and Will anyone lose their role address practical worries that support employees could voice directly."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "The relocation reply begins We cover up to €8,000 per person before adding rent, and the jobs reply begins No before saying where roles can be kept."
+        "evidence": "The answers start by saying no jobs are lost, billing moves in March, we cover the cost, and wait times should fall, before adding scope or conditions."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Four short, dark bold questions have a common left edge and stand out from the narrower-stroke answers in the right column."
+        "evidence": "The bold prompts form an independent left edge under the headline and can be skimmed separately from the regular-weight replies beginning farther right."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "When do we move? shares a row with Billing moves in March, with generous white gaps before and after that pair."
+        "evidence": "When do we move is followed across its baseline by the March and June reply, and the rows above and below show the same face-to-face arrangement."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The title says support moves to Porto, which connects the relocation payment, staffing, timing and customer waits."
+        "evidence": "The title introduces the Porto support relocation. The rows move through what it means for staff, when it happens, who pays and how it changes wait times."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "The first response begins No and ends in Porto on the same line. The other three answers also fit within one line each."
+        "evidence": "The wide reply column fits every answer on one line, including the two short sentences giving the team dates."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "The relocation sentence states a maximum amount per person and three months' rent in everyday words."
+        "evidence": "The response about paying uses We cover and states the exact ceiling and rent duration instead of naming a vague relocation package."
       },
       "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no separate labels. The bold relocation question is itself the prompt and sits across from the full payment answer."
+        "answer": "yes",
+        "evidence": "The third prompt points to the answer beginning We cover up to €8,000 because the pair shares its own line with clear vertical spacing on either side."
       },
       "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels supply another term for the text. Billing and Technical support are named inside the second answer."
+        "answer": "yes",
+        "evidence": "The question about losing a role uses the same term as the reply about keeping roles, and the move question matches the reply's billing move."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels flanking horizontal bars. The March and June dates appear in plain text on a single answer line."
+        "evidence": "No category labels sit beside horizontal bars. There are two columns of text with question prompts and sentences facing each other."
       },
       "label-contrast": {
-        "answer": "n/a",
-        "evidence": "There are no exhibit labels. The page displays a large title above four bare rows of questions and replies on white."
+        "answer": "yes",
+        "evidence": "The four bold question labels are close to black on white, with clear edges even at the punctuation marks."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The enlarged title starts with All 140 agents in deep navy on a white background."
+        "evidence": "The large heavy navy heading shows clearly above the rows against its white background."
       }
     },
     "editorial": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "The prompts ask whether anyone will lose their role and who pays to relocate, in the direct language of staff affected by a move."
+        "evidence": "When do we move reads like a question from an affected worker, and the request about wait times belongs to the team handling customer support."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "The wait-times reply starts with the forecast of six hours dropping to two before giving the staffing condition. The first reply gives No immediately."
+        "evidence": "The first right-hand reply begins No, the second gives the first move date immediately, and the other two start with who pays and what changes in the wait."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "The heavy left-column text, including the long wait-times question, is easy to pick out next to regular weight responses on the cream field."
+        "evidence": "There is an open cream gutter before the lighter-weight response text, leaving four compact bold prompts grouped visually on the left."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "The bottom question sits level with They should drop from six hours to two, and each earlier answer begins at the same left edge on its matching row."
+        "evidence": "Each right-hand statement begins at the height of its prompt. In the final row the wait-time question aligns with the six-to-two-hour estimate."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The headline identifies the Porto support move. Retention, moving dates, funding to relocate and support waits are all consequences of that move."
+        "evidence": "The headline makes the support move the common subject. Retained roles, team dates, relocation funding and wait times all concern the move's effects."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "Both the two-sentence billing timeline and the relocation amount plus rent fit on single lines, as do the job and wait answers."
+        "evidence": "The four response blocks each occupy one line, with the cost and rent details fitting together in the third."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "The final reply says waits should fall from six hours to two and gives full staffing as the condition in plain wording."
+        "evidence": "At home or in Porto clarifies what keeping roles means, and the timing answer names two teams and two months directly."
       },
       "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "There are no exhibit labels. The cream sheet uses a full wait-times question alongside its complete forecast sentence."
+        "answer": "yes",
+        "evidence": "The timing question is beside the line beginning Billing moves in March, well separated from the top role reply and the relocation-cost reply below."
       },
       "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No separate exhibit labels are present. The roles-at-home-or-in-Porto wording lives inside the first reply."
+        "answer": "yes",
+        "evidence": "The row labels use everyday terms echoed in the prose, with role and roles especially clear in the first pair and move and moves in the second."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels appear next to horizontal bars. Wait times are given as six hours to two within a prose answer."
+        "evidence": "There are no horizontal bar categories. The four labels introduce rows of answers across a cream background."
       },
       "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No labels are present on the exhibit. Its cream background carries the move headline and two text columns for the exchange."
+        "answer": "yes",
+        "evidence": "Each question is a dark, thick line on a light cream field, with a readily visible question mark at the end."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The nearly black headline about all 140 agents has a strong edge against the warm paper color."
+        "evidence": "The headline is nearly black on the warm white of the canvas, with sufficient separation to distinguish the tightly spaced letters."
       }
     },
     "midnight": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "The four questions use employee and service language, from the first question about losing a role to the last about wait times."
+        "evidence": "The left side asks whether anyone loses their role, when staff move and who pays, all immediate concerns phrased as a worker might ask them."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "The timeline reply leads with Billing moves in March, the relocation reply leads with We cover, and the jobs and wait replies lead with No and the expected decline."
+        "evidence": "Each white reply begins on the requested point. The last says the wait should drop from six hours to two before qualifying it by staffing."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "Four white questions occupy a bold left column, with the regular responses kept beyond a wide navy gutter."
+        "evidence": "The bold white prompts stand out as a separate vertical set, in contrast to the lighter weight of the white answers across the navy gutter."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "The first No answer aligns horizontally with the job question. Below it, the March, €8,000 and wait-time answers line up with the next three prompts in order."
+        "evidence": "The four pairs share horizontal baselines on navy, from the top job-security pair to the wait-time question matched with its staffing-dependent estimate."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The white headline explicitly names the Porto support move. The answers cover the people keeping their work, move logistics and customer wait times after the change."
+        "evidence": "The white title identifies the support move to Porto. The question set covers the workforce, moving schedule and effects on running that service."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "The forecast and its staffing condition occupy the bottom line without wrapping. Above it, the jobs, dates and costs each take one line as well."
+        "evidence": "None of the answers needs a second line. The final white sentence is the widest and still fits on the same baseline as its prompt."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "The first reply plainly says all 140 keep their jobs at home or in Porto, and the timing row gives a separate sentence for each team."
+        "evidence": "The wait-time answer gives ordinary units and conditions, with a move from six hours to two if every shift is fully staffed."
       },
       "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels are shown. On the dark field, Who pays to relocate? sits opposite the line beginning We cover."
+        "answer": "yes",
+        "evidence": "The bold question about paying appears level with the €8,000 answer, distinguishing it from the separate question about when the move happens."
       },
       "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There are no exhibit label terms to match. The staffing condition is written out in the last reply beside the question about waits."
+        "answer": "yes",
+        "evidence": "The wording about role loss on the left is answered with keep their roles on the right. The move language also carries straight from the second prompt into the reply."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The navy slide has no horizontal bars with category labels. The four answer lines carry the job, date, cost and wait information in words."
+        "evidence": "There are no bar-category labels. The white prompts on navy are arranged beside written responses instead."
       },
       "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No separate exhibit labels appear. The light text on the dark slide consists of the headline and paired questions and responses."
+        "answer": "yes",
+        "evidence": "The question labels are bright white against navy, including the fine edges in the smaller word to in the relocation row."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bright, heavy white lettering makes the Porto title clear against the deep blue slide background."
+        "evidence": "The bold white Porto headline stands clearly on the dark blue canvas above the question grid."
       }
     },
     "neutral": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "The speaker says When do we move? and asks Who pays to relocate? as someone who needs dates and costs for the Porto move."
+        "evidence": "The questions use ordinary phrasing about personal impact, including When do we move and Who pays to relocate, followed by a practical support-service question."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "The first row answers No outright. The following rows start with the March move, what the company covers, and how far waits should drop."
+        "evidence": "The role reply immediately says No, the move reply starts with the billing date, and payment and service impact each open with their main claim."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "The four questions are bold, and their question marks end well before the column of regular-weight answers begins."
+        "evidence": "The four questions share a bold weight at the left margin, separate from the lighter replies beginning nearer the middle."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "The as-staffed forecast runs at the same height as What happens to wait times?, following three similarly aligned pairs."
+        "evidence": "The payment question faces the euro amount and rent, and directly below it the wait-time prompt faces its one-line projection."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The title ties role retention to support moving to Porto. The replies deal with the schedule, relocation package and expected service after that move."
+        "evidence": "Porto is named in the title, and each of the four questions deals with consequences or timing of moving support there."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "The relocation amount and rent share a single line, and none of the lines above or below that reply wraps either."
+        "evidence": "The answer about keeping roles, with both location options, fits on one line, as do the other three responses."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "We cover up to €8,000 per person, plus three months’ rent states the amount and covered cost directly."
+        "evidence": "The answers say what happens in direct terms, such as €8,000 per person plus three months' rent, with a separate concrete estimate for wait times."
       },
       "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "There are no distinct exhibit labels. Each bold left-side question precedes its own right-side reply, including the date question with March and June."
+        "answer": "yes",
+        "evidence": "The first bold prompt identifies the line beginning No and ending Porto. Clear row spacing keeps that answer separate from March and June on the next row."
       },
       "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No separate label terminology is displayed. The bottom question says wait times and the paired answer follows directly with They should drop."
+        "answer": "yes",
+        "evidence": "The move prompt uses the same verb as the Billing moves response, and the role prompt aligns with the answer using roles to describe the jobs."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal bars with category labels. The slide expresses the comparison between six hours and two entirely in the bottom sentence."
+        "evidence": "No labels are placed beside bars. Each question names an adjacent text response in a four-row layout."
       },
       "label-contrast": {
-        "answer": "n/a",
-        "evidence": "There is no exhibit label text on the white slide. The bold relocation prompt and regular €8,000 reply are the content of one row."
+        "answer": "yes",
+        "evidence": "The black questions remain sharply readable on white from the shorter timing prompt to the longer wait-time line."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The near-black Porto headline appears at the left margin on a clean white field."
+        "evidence": "The dark headline over the left margin is well differentiated from the unshaded white slide."
       }
     },
     "technical": {
       "qa-real-questions": {
         "answer": "yes",
-        "evidence": "Will anyone lose their role? is a direct question about job security, while the question about wait times voices a practical service concern."
+        "evidence": "The questions sound like practical staff queries, with the first asking about role loss and the third asking who pays the relocation bill."
       },
       "qa-answer-first": {
         "answer": "yes",
-        "evidence": "The last answer starts with the expected reduction from six hours to two and ends with the staffing qualifier. Above it, No, the March date and We cover each answer their prompts immediately."
+        "evidence": "The right column leads with No, Billing moves in March, We cover, and They should drop, so each line answers its question before elaborating."
       },
       "qa-questions-scannable": {
         "answer": "yes",
-        "evidence": "The bold left-side prompts sit at their own margin against the pale blue-gray field. Their weight separates them from the full sentences to the right."
+        "evidence": "Four bold navy prompts run down one edge of the pale canvas, with the lighter responses aligned to a separate start point."
       },
       "qa-paired": {
         "answer": "yes",
-        "evidence": "In the third row, the answer ending in three months’ rent is aligned at the same height as Who pays to relocate? and separated vertically from the date reply."
+        "evidence": "The matching baselines put the March billing move with the timing question and the six-to-two-hour claim with the wait time question."
       },
       "qa-one-topic": {
         "answer": "yes",
-        "evidence": "The headline names Porto and the support move. The content stays on whether jobs remain, when teams move, help with costs, and the resulting wait times."
+        "evidence": "The move of support to Porto anchors the headline and gives context to the staffing, timeline, payment and wait-time questions below."
       },
       "qa-answer-short": {
         "answer": "yes",
-        "evidence": "Even with the broad type, the last answer fits the forecast and staffing qualifier on one line, and the other answers are all shorter single lines."
+        "evidence": "Even the wide bottom response remains on a single line, and the other three rows also use exactly one line each."
       },
       "qa-clear-language": {
         "answer": "yes",
-        "evidence": "The second answer gives March for Billing and June for Technical support in two straightforward sentences."
+        "evidence": "The billing and technical support dates are given in straightforward sentences, and the relocation reply uses a specific cost ceiling and number of months of rent."
       },
       "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "The exhibit has no labels. It places the question When do we move? beside its full two-sentence reply on the pale blue field."
+        "answer": "yes",
+        "evidence": "The line starting We cover is directly across from Who pays to relocate, while the wait-time estimate has its own bold label below."
       },
       "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit label accompanies the wording. The first answer itself says All 140 agents keep their roles."
+        "answer": "yes",
+        "evidence": "The role question and answer share the role wording, and the second pair uses the ordinary verb move in both the label and the dated response."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no category labels beside any horizontal bars. The relocation cost is set in an ordinary line of text in the third pair."
+        "evidence": "There are no category labels flanking bars. The navy prompts sit at a common left edge with answers to their right."
       },
       "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels appear. Heading, questions and sentence-length replies make up the dark text on the blue-gray page."
+        "answer": "yes",
+        "evidence": "The navy labels are sufficiently dark on the pale blue-gray around them, with clear counters in the bold timing and relocation words."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy bold headline is prominent on the very light blue-gray background, including the final words to Porto."
+        "evidence": "The large dark navy heading has strong contrast against the pale blue-gray slide from the opening All 140 through Porto."
       }
     }
   },
@@ -1381,6 +1381,321 @@
           "settledBy": []
         }
       ]
+    },
+    {
+      "definition": "sha256:0b0fedee41f632a9dcdb794a3310a480bd71f86575a69d8b3c10d5fedb1dcf69",
+      "checklist": "sha256:f8143b32a9af13aa44674b7cc3d1e8df71f5d7a3909cc32fd1b528c9ddc3c50f",
+      "images": {
+        "clinical": "sha256:f93ea83e2c4f9dbe3c73785b6d5e3d93d0d0acbeaa078422d7ee20b0de603194",
+        "consulting": "sha256:55cba86b8ccd502c9b9f6ac00c83d63b37a771603e316edae6026fccc440c6b9",
+        "editorial": "sha256:78494797a2ea3712390d7d13ca164c6e2772d7f5f03e7602672e400be4826ce5",
+        "midnight": "sha256:1beaaae2d10f1b029332c4d3628d47fb8f3e623cb21d7dbf8fad75c3b076ac2c",
+        "neutral": "sha256:c6bf6117dee54f327a4282dbecacd387b2541044039613a8f66965b84d42760c",
+        "technical": "sha256:51b8e41ae278fba1bea90c5009dc1dad2294861e3dad3a95711502d20dcbdc15"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Will anyone lose their role? and Who pays to relocate? voice immediate concerns for the agents facing the Porto move."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The first answer opens with No. The other openings give the March date, identify the company as paying, and forecast a drop in wait times."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Questions form a bold left column, while the answers begin at a separate alignment in regular weight."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Who pays to relocate? is level with the €8,000 answer, and the six-to-two-hour forecast is level with the wait-times question beneath it."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The heading names the support move to Porto, and the four rows cover its effect on jobs, moving dates, relocation costs and service wait times."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Even the wait-time forecast with its full-staffing condition fits on one line, as do the other three answers."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The answer about moving names Billing and Technical support with March and June dates in two direct sentences."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "There are no exhibit labels. The first pair is the full question Will anyone lose their role? directly across from a sentence beginning No."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no separate exhibit label wording. The move dates appear in an answer sentence across from When do we move?"
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels sit beside horizontal bars. The six- and two-hour figures are part of the last answer sentence."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are visible. The white area holds a bold Porto title and four pairs of full sentences."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heavy dark title naming Porto sits directly on the white field above the Q&A."
+          }
+        },
+        "consulting": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "When do we move? sounds like an employee asking about their own timing. The other prompts ask about jobs, who pays and effects on customers."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The relocation reply begins We cover up to €8,000 per person before adding rent, and the jobs reply begins No before saying where roles can be kept."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Four short, dark bold questions have a common left edge and stand out from the narrower-stroke answers in the right column."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "When do we move? shares a row with Billing moves in March, with generous white gaps before and after that pair."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The title says support moves to Porto, which connects the relocation payment, staffing, timing and customer waits."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "The first response begins No and ends in Porto on the same line. The other three answers also fit within one line each."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The relocation sentence states a maximum amount per person and three months' rent in everyday words."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no separate labels. The bold relocation question is itself the prompt and sits across from the full payment answer."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels supply another term for the text. Billing and Technical support are named inside the second answer."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels flanking horizontal bars. The March and June dates appear in plain text on a single answer line."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "There are no exhibit labels. The page displays a large title above four bare rows of questions and replies on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The enlarged title starts with All 140 agents in deep navy on a white background."
+          }
+        },
+        "editorial": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "The prompts ask whether anyone will lose their role and who pays to relocate, in the direct language of staff affected by a move."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The wait-times reply starts with the forecast of six hours dropping to two before giving the staffing condition. The first reply gives No immediately."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "The heavy left-column text, including the long wait-times question, is easy to pick out next to regular weight responses on the cream field."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "The bottom question sits level with They should drop from six hours to two, and each earlier answer begins at the same left edge on its matching row."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The headline identifies the Porto support move. Retention, moving dates, funding to relocate and support waits are all consequences of that move."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Both the two-sentence billing timeline and the relocation amount plus rent fit on single lines, as do the job and wait answers."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The final reply says waits should fall from six hours to two and gives full staffing as the condition in plain wording."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "There are no exhibit labels. The cream sheet uses a full wait-times question alongside its complete forecast sentence."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate exhibit labels are present. The roles-at-home-or-in-Porto wording lives inside the first reply."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels appear next to horizontal bars. Wait times are given as six hours to two within a prose answer."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No labels are present on the exhibit. Its cream background carries the move headline and two text columns for the exchange."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The nearly black headline about all 140 agents has a strong edge against the warm paper color."
+          }
+        },
+        "midnight": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "The four questions use employee and service language, from the first question about losing a role to the last about wait times."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The timeline reply leads with Billing moves in March, the relocation reply leads with We cover, and the jobs and wait replies lead with No and the expected decline."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Four white questions occupy a bold left column, with the regular responses kept beyond a wide navy gutter."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "The first No answer aligns horizontally with the job question. Below it, the March, €8,000 and wait-time answers line up with the next three prompts in order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The white headline explicitly names the Porto support move. The answers cover the people keeping their work, move logistics and customer wait times after the change."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "The forecast and its staffing condition occupy the bottom line without wrapping. Above it, the jobs, dates and costs each take one line as well."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The first reply plainly says all 140 keep their jobs at home or in Porto, and the timing row gives a separate sentence for each team."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are shown. On the dark field, Who pays to relocate? sits opposite the line beginning We cover."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There are no exhibit label terms to match. The staffing condition is written out in the last reply beside the question about waits."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The navy slide has no horizontal bars with category labels. The four answer lines carry the job, date, cost and wait information in words."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate exhibit labels appear. The light text on the dark slide consists of the headline and paired questions and responses."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bright, heavy white lettering makes the Porto title clear against the deep blue slide background."
+          }
+        },
+        "neutral": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "The speaker says When do we move? and asks Who pays to relocate? as someone who needs dates and costs for the Porto move."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The first row answers No outright. The following rows start with the March move, what the company covers, and how far waits should drop."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "The four questions are bold, and their question marks end well before the column of regular-weight answers begins."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "The as-staffed forecast runs at the same height as What happens to wait times?, following three similarly aligned pairs."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The title ties role retention to support moving to Porto. The replies deal with the schedule, relocation package and expected service after that move."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "The relocation amount and rent share a single line, and none of the lines above or below that reply wraps either."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "We cover up to €8,000 per person, plus three months’ rent states the amount and covered cost directly."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "There are no distinct exhibit labels. Each bold left-side question precedes its own right-side reply, including the date question with March and June."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate label terminology is displayed. The bottom question says wait times and the paired answer follows directly with They should drop."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal bars with category labels. The slide expresses the comparison between six hours and two entirely in the bottom sentence."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "There is no exhibit label text on the white slide. The bold relocation prompt and regular €8,000 reply are the content of one row."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black Porto headline appears at the left margin on a clean white field."
+          }
+        },
+        "technical": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Will anyone lose their role? is a direct question about job security, while the question about wait times voices a practical service concern."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The last answer starts with the expected reduction from six hours to two and ends with the staffing qualifier. Above it, No, the March date and We cover each answer their prompts immediately."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "The bold left-side prompts sit at their own margin against the pale blue-gray field. Their weight separates them from the full sentences to the right."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "In the third row, the answer ending in three months’ rent is aligned at the same height as Who pays to relocate? and separated vertically from the date reply."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The headline names Porto and the support move. The content stays on whether jobs remain, when teams move, help with costs, and the resulting wait times."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Even with the broad type, the last answer fits the forecast and staffing qualifier on one line, and the other answers are all shorter single lines."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "The second answer gives March for Billing and June for Technical support in two straightforward sentences."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "The exhibit has no labels. It places the question When do we move? beside its full two-sentence reply on the pale blue field."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit label accompanies the wording. The first answer itself says All 140 agents keep their roles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no category labels beside any horizontal bars. The relocation cost is set in an ordinary line of text in the third pair."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels appear. Heading, questions and sentence-length replies make up the dark text on the blue-gray page."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy bold headline is prominent on the very light blue-gray background, including the final words to Porto."
+          }
+        }
+      }
     }
   ]
 }

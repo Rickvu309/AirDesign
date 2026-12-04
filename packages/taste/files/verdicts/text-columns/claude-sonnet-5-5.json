@@ -1,246 +1,14 @@
 {
   "block": "text-columns",
-  "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+  "definition": "sha256:108f53773cf553c726deff82d73c8dfd704872f9d62a909aeff57d7b965f9de6",
   "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
-    "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
-    "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
-    "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
-    "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
-    "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
-  },
-  "answers": {
-    "clinical": {
-      "tc-parallel": {
-        "answer": "yes",
-        "evidence": "Headings are all subject-verb statements: 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale'."
-      },
-      "tc-equal": {
-        "answer": "yes",
-        "evidence": "Three equal-width columns, headings on one baseline and body text starting at one height."
-      },
-      "tc-order": {
-        "answer": "yes",
-        "evidence": "Reads from online demand to delivery economics to the store's role, a coherent progression."
-      },
-      "tc-heading-set-apart": {
-        "answer": "yes",
-        "evidence": "Headings are bold and sit above regular-weight body text."
-      },
-      "tc-heading-statement": {
-        "answer": "yes",
-        "evidence": "All three headings are statements, none a question."
-      },
-      "tc-similar-length": {
-        "answer": "yes",
-        "evidence": "Each body runs about four lines of near equal length."
-      },
-      "tc-not-comparison": {
-        "answer": "yes",
-        "evidence": "Columns carry separate ideas, not attribute-by-attribute comparison."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate bold headings on white."
-      },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No icons in any column: three bold headings (Online orders lead our growth, Delivery gets cheaper with volume, Stores still close the sale) sit over paragraphs on a white slide with dark slate text."
-      }
-    },
-    "consulting": {
-      "tc-parallel": {
-        "answer": "yes",
-        "evidence": "Three subject-verb statement headings in the same form."
-      },
-      "tc-equal": {
-        "answer": "yes",
-        "evidence": "Equal columns, shared heading baseline and body start."
-      },
-      "tc-order": {
-        "answer": "yes",
-        "evidence": "Online growth, then delivery cost, then stores: a logical progression."
-      },
-      "tc-heading-set-apart": {
-        "answer": "yes",
-        "evidence": "Bold headings above regular text."
-      },
-      "tc-heading-statement": {
-        "answer": "yes",
-        "evidence": "Headings are statements, not questions."
-      },
-      "tc-similar-length": {
-        "answer": "yes",
-        "evidence": "Four-line bodies of similar length."
-      },
-      "tc-not-comparison": {
-        "answer": "yes",
-        "evidence": "No attribute-by-attribute comparison."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy headings on white."
-      },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "No icons are used: the three columns are only bold navy headings above four-line paragraphs, with the first column on 38% online growth and the third ending on orders further away."
-      }
-    },
-    "editorial": {
-      "tc-parallel": {
-        "answer": "yes",
-        "evidence": "All headings are short subject-verb statements."
-      },
-      "tc-equal": {
-        "answer": "yes",
-        "evidence": "Columns equal in width with headings aligned and text starting at one height."
-      },
-      "tc-order": {
-        "answer": "yes",
-        "evidence": "Sequence goes from online growth through delivery to stores."
-      },
-      "tc-heading-set-apart": {
-        "answer": "yes",
-        "evidence": "Bold headings set against regular body."
-      },
-      "tc-similar-length": {
-        "answer": "yes",
-        "evidence": "Each body is four lines."
-      },
-      "tc-not-comparison": {
-        "answer": "yes",
-        "evidence": "Three separate ideas, not a comparison grid."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-black bold headings on cream."
-      },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "Cream slide with three text columns; no icon in any column."
-      }
-    },
-    "midnight": {
-      "tc-parallel": {
-        "answer": "yes",
-        "evidence": "Headings share a subject-verb statement form."
-      },
-      "tc-equal": {
-        "answer": "yes",
-        "evidence": "Three equal columns, aligned headings and body starts."
-      },
-      "tc-order": {
-        "answer": "yes",
-        "evidence": "Online growth, delivery cost, then stores read as a logical sequence."
-      },
-      "tc-heading-set-apart": {
-        "answer": "yes",
-        "evidence": "Bold white headings above regular body text."
-      },
-      "tc-heading-statement": {
-        "answer": "yes",
-        "evidence": "All headings are statements."
-      },
-      "tc-similar-length": {
-        "answer": "yes",
-        "evidence": "All bodies are four lines."
-      },
-      "tc-not-comparison": {
-        "answer": "yes",
-        "evidence": "Not a comparison across attributes."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White headings on dark navy."
-      },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "Dark slide with three white-text columns; no icons."
-      }
-    },
-    "neutral": {
-      "tc-parallel": {
-        "answer": "yes",
-        "evidence": "Parallel subject-verb statement headings."
-      },
-      "tc-equal": {
-        "answer": "yes",
-        "evidence": "Equal-width columns with aligned headings and text."
-      },
-      "tc-order": {
-        "answer": "yes",
-        "evidence": "Logical order: online growth, delivery, stores."
-      },
-      "tc-heading-set-apart": {
-        "answer": "yes",
-        "evidence": "Headings bold against regular body."
-      },
-      "tc-similar-length": {
-        "answer": "yes",
-        "evidence": "Each body is four lines."
-      },
-      "tc-not-comparison": {
-        "answer": "yes",
-        "evidence": "No comparison structure."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold headings on white."
-      },
-      "tc-heading-statement": {
-        "answer": "yes",
-        "evidence": "The three column headings 'Online orders lead our growth', 'Delivery gets cheaper with volume' and 'Stores still close the sale' are statements, none a question."
-      },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "White slide, three columns of bold heading and paragraph; no icons."
-      }
-    },
-    "technical": {
-      "tc-parallel": {
-        "answer": "yes",
-        "evidence": "Three parallel statement headings."
-      },
-      "tc-equal": {
-        "answer": "yes",
-        "evidence": "Equal columns, headings on one baseline, body text starting together."
-      },
-      "tc-order": {
-        "answer": "yes",
-        "evidence": "Online growth, delivery cost, store role: coherent progression."
-      },
-      "tc-heading-set-apart": {
-        "answer": "yes",
-        "evidence": "Bold navy headings over regular text."
-      },
-      "tc-heading-statement": {
-        "answer": "yes",
-        "evidence": "Statements, not questions."
-      },
-      "tc-similar-length": {
-        "answer": "yes",
-        "evidence": "Bodies are four to five lines, shortest well over half the longest."
-      },
-      "tc-not-comparison": {
-        "answer": "yes",
-        "evidence": "No attribute-by-attribute comparison."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy headings on near-white."
-      },
-      "tc-icons-all-or-none": {
-        "answer": "n/a",
-        "evidence": "Pale blue slide, three columns, no icons; the third column wraps to five lines."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
@@ -357,50 +125,609 @@
           "settledBy": ["claude-opus-5-5", "gpt-6.2-sol"]
         }
       ]
+    },
+    {
+      "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+      "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+      "images": {
+        "clinical": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+        "consulting": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+        "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+        "midnight": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+        "neutral": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+        "technical": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+          "freshHash": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+          "freshHash": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+          "freshHash": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+          "freshHash": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+          "freshHash": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:32449eed0806a1322740e7df1dfbe0d79faa8588ce3868be3335f422a7666f31",
+          "freshHash": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 5
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "tc-parallel": {
+            "answer": "yes",
+            "evidence": "Headings are all subject-verb statements: 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale'."
+          },
+          "tc-equal": {
+            "answer": "yes",
+            "evidence": "Three equal-width columns, headings on one baseline and body text starting at one height."
+          },
+          "tc-order": {
+            "answer": "yes",
+            "evidence": "Reads from online demand to delivery economics to the store's role, a coherent progression."
+          },
+          "tc-heading-set-apart": {
+            "answer": "yes",
+            "evidence": "Headings are bold and sit above regular-weight body text."
+          },
+          "tc-heading-statement": {
+            "answer": "yes",
+            "evidence": "All three headings are statements, none a question."
+          },
+          "tc-similar-length": {
+            "answer": "yes",
+            "evidence": "Each body runs about four lines of near equal length."
+          },
+          "tc-not-comparison": {
+            "answer": "yes",
+            "evidence": "Columns carry separate ideas, not attribute-by-attribute comparison."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate bold headings on white."
+          },
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No icons in any column: three bold headings (Online orders lead our growth, Delivery gets cheaper with volume, Stores still close the sale) sit over paragraphs on a white slide with dark slate text."
+          }
+        },
+        "consulting": {
+          "tc-parallel": {
+            "answer": "yes",
+            "evidence": "Three subject-verb statement headings in the same form."
+          },
+          "tc-equal": {
+            "answer": "yes",
+            "evidence": "Equal columns, shared heading baseline and body start."
+          },
+          "tc-order": {
+            "answer": "yes",
+            "evidence": "Online growth, then delivery cost, then stores: a logical progression."
+          },
+          "tc-heading-set-apart": {
+            "answer": "yes",
+            "evidence": "Bold headings above regular text."
+          },
+          "tc-heading-statement": {
+            "answer": "yes",
+            "evidence": "Headings are statements, not questions."
+          },
+          "tc-similar-length": {
+            "answer": "yes",
+            "evidence": "Four-line bodies of similar length."
+          },
+          "tc-not-comparison": {
+            "answer": "yes",
+            "evidence": "No attribute-by-attribute comparison."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black navy headings on white."
+          },
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "No icons are used: the three columns are only bold navy headings above four-line paragraphs, with the first column on 38% online growth and the third ending on orders further away."
+          }
+        },
+        "editorial": {
+          "tc-parallel": {
+            "answer": "yes",
+            "evidence": "All headings are short subject-verb statements."
+          },
+          "tc-equal": {
+            "answer": "yes",
+            "evidence": "Columns equal in width with headings aligned and text starting at one height."
+          },
+          "tc-order": {
+            "answer": "yes",
+            "evidence": "Sequence goes from online growth through delivery to stores."
+          },
+          "tc-heading-set-apart": {
+            "answer": "yes",
+            "evidence": "Bold headings set against regular body."
+          },
+          "tc-similar-length": {
+            "answer": "yes",
+            "evidence": "Each body is four lines."
+          },
+          "tc-not-comparison": {
+            "answer": "yes",
+            "evidence": "Three separate ideas, not a comparison grid."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black bold headings on cream."
+          },
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "Cream slide with three text columns; no icon in any column."
+          }
+        },
+        "midnight": {
+          "tc-parallel": {
+            "answer": "yes",
+            "evidence": "Headings share a subject-verb statement form."
+          },
+          "tc-equal": {
+            "answer": "yes",
+            "evidence": "Three equal columns, aligned headings and body starts."
+          },
+          "tc-order": {
+            "answer": "yes",
+            "evidence": "Online growth, delivery cost, then stores read as a logical sequence."
+          },
+          "tc-heading-set-apart": {
+            "answer": "yes",
+            "evidence": "Bold white headings above regular body text."
+          },
+          "tc-heading-statement": {
+            "answer": "yes",
+            "evidence": "All headings are statements."
+          },
+          "tc-similar-length": {
+            "answer": "yes",
+            "evidence": "All bodies are four lines."
+          },
+          "tc-not-comparison": {
+            "answer": "yes",
+            "evidence": "Not a comparison across attributes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headings on dark navy."
+          },
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "Dark slide with three white-text columns; no icons."
+          }
+        },
+        "neutral": {
+          "tc-parallel": {
+            "answer": "yes",
+            "evidence": "Parallel subject-verb statement headings."
+          },
+          "tc-equal": {
+            "answer": "yes",
+            "evidence": "Equal-width columns with aligned headings and text."
+          },
+          "tc-order": {
+            "answer": "yes",
+            "evidence": "Logical order: online growth, delivery, stores."
+          },
+          "tc-heading-set-apart": {
+            "answer": "yes",
+            "evidence": "Headings bold against regular body."
+          },
+          "tc-similar-length": {
+            "answer": "yes",
+            "evidence": "Each body is four lines."
+          },
+          "tc-not-comparison": {
+            "answer": "yes",
+            "evidence": "No comparison structure."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold headings on white."
+          },
+          "tc-heading-statement": {
+            "answer": "yes",
+            "evidence": "The three column headings 'Online orders lead our growth', 'Delivery gets cheaper with volume' and 'Stores still close the sale' are statements, none a question."
+          },
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "White slide, three columns of bold heading and paragraph; no icons."
+          }
+        },
+        "technical": {
+          "tc-parallel": {
+            "answer": "yes",
+            "evidence": "Three parallel statement headings."
+          },
+          "tc-equal": {
+            "answer": "yes",
+            "evidence": "Equal columns, headings on one baseline, body text starting together."
+          },
+          "tc-order": {
+            "answer": "yes",
+            "evidence": "Online growth, delivery cost, store role: coherent progression."
+          },
+          "tc-heading-set-apart": {
+            "answer": "yes",
+            "evidence": "Bold navy headings over regular text."
+          },
+          "tc-heading-statement": {
+            "answer": "yes",
+            "evidence": "Statements, not questions."
+          },
+          "tc-similar-length": {
+            "answer": "yes",
+            "evidence": "Bodies are four to five lines, shortest well over half the longest."
+          },
+          "tc-not-comparison": {
+            "answer": "yes",
+            "evidence": "No attribute-by-attribute comparison."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy headings on near-white."
+          },
+          "tc-icons-all-or-none": {
+            "answer": "n/a",
+            "evidence": "Pale blue slide, three columns, no icons; the third column wraps to five lines."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tc-parallel",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tc-equal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tc-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tc-heading-set-apart",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tc-heading-statement",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tc-similar-length",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tc-not-comparison",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tc-parallel",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tc-equal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tc-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tc-heading-set-apart",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tc-heading-statement",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tc-similar-length",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tc-not-comparison",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tc-parallel",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tc-equal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tc-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tc-heading-set-apart",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tc-similar-length",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tc-not-comparison",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-parallel",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-equal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-heading-set-apart",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-heading-statement",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-similar-length",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-not-comparison",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-parallel",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-equal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-heading-set-apart",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-similar-length",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-not-comparison",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-heading-statement",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-parallel",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-equal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-heading-set-apart",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-heading-statement",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-similar-length",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-not-comparison",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tc-icons-all-or-none",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
-      "freshHash": "sha256:eb650d6f820840be5e4354bede34d031e946120569e8e5117a3e5a866fc1a34f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
-      "freshHash": "sha256:d148eb963cf3d9600d1273a01b2b6cf7512b1e8a55ca8d12932bc8680e2f42b0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
-      "freshHash": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
-      "freshHash": "sha256:61dd59fdad46ded3d725e1c36e3ad28c5cbed5a1f70f613d404ff9f7d227e5f2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
-      "freshHash": "sha256:b17aa29821e06f434be1d65b8cb35422c38ad9c5233e292dad299ce1dac9e919",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:32449eed0806a1322740e7df1dfbe0d79faa8588ce3868be3335f422a7666f31",
-      "freshHash": "sha256:d582d5fbe0e473dc9fdd99d4021a59eec96985cbffc158af398fe2af8179096a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 5
-    }
-  }
+  ]
 }
