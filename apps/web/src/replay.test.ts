@@ -1,0 +1,105 @@
+import * as Sentry from "@sentry/react"
+import posthog from "posthog-js"
+import { afterEach, expect, it, vi } from "vitest"
+import { startReplay } from "./replay"
+
+vi.mock("posthog-js", () => ({
+  default: {
+    init: vi.fn(),
+    get_session_replay_url: vi.fn(() => "https://us.posthog.com/project/phc_key/replay/session-1?t=12"),
+  },
+}))
+vi.mock("posthog-js/dist/posthog-recorder", () => ({}))
+
+const key = "phc_key"
+const person = { webdriver: false }
+const agent = { webdriver: true }
+const production = { hostname: "studio.airdesign.app" }
+
+afterEach(() => {
+  vi.mocked(posthog.init).mockClear()
+})
+
+function options() {
+  const [token, config] = vi.mocked(posthog.init).mock.calls[0] ?? []
+  if (config === undefined) throw new Error("PostHog did not start")
+  return { token, config }
+}
+
+it("stays off without a key, away from production, outside production mode, and for an automated browser", async () => {
+  await startReplay({ MODE: "production" }, person, production)
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: "" }, person, production)
+  await startReplay({ MODE: "development", VITE_POSTHOG_KEY: key }, person, production)
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, agent, production)
+  for (const hostname of ["localhost", "airdesign-pr-12.up.railway.app", "airdesign.app"])
+    await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, person, { hostname })
+  expect(posthog.init).not.toHaveBeenCalled()
+})
+
+it("records sessions through our proxy and captures nothing else", async () => {
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, person, production)
+  const { token, config } = options()
+  expect(token).toBe(key)
+  expect(config).toMatchObject({
+    api_host: "https://e.airdesign.app",
+    ui_host: "https://us.posthog.com",
+    persistence: "sessionStorage",
+    person_profiles: "identified_only",
+    disable_session_recording: false,
+    disable_external_dependency_loading: true,
+    advanced_disable_feature_flags: true,
+    autocapture: false,
+    capture_pageview: false,
+    capture_pageleave: false,
+    capture_exceptions: false,
+    capture_heatmaps: false,
+    capture_dead_clicks: false,
+    capture_performance: false,
+    disable_surveys: true,
+    disable_product_tours: true,
+    disable_conversations: true,
+    save_referrer: false,
+    save_campaign_params: false,
+  })
+  const client = { register: vi.fn() }
+  config.loaded?.(client as never)
+  expect(client.register).toHaveBeenCalledExactlyOnceWith({ $geoip_disable: true })
+  const send = config.before_send
+  if (typeof send !== "function") throw new Error("before_send must be one function")
+  expect(send({ event: "$snapshot", properties: {} } as never)).toMatchObject({ event: "$snapshot" })
+  for (const event of ["$pageview", "$exception", "$autocapture", "$$heatmap", "$dead_click", "$web_vitals"])
+    expect(send({ event, properties: {} } as never)).toBeNull()
+})
+
+it("masks every text and input and leaves media, console and network out of a recording", async () => {
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, person, production)
+  const { config } = options()
+  expect(config.enable_recording_console_log).toBe(false)
+  expect(config.session_recording).toMatchObject({
+    maskAllInputs: true,
+    maskTextSelector: "*",
+    recordHeaders: false,
+    recordBody: false,
+    recordCrossOriginIframes: false,
+  })
+  expect(config.session_recording?.blockSelector?.split(", ")).toEqual(
+    expect.arrayContaining(["img", "svg", "video", "audio", "canvas", "picture", "iframe"]),
+  )
+  const mask = config.session_recording?.maskAttributeFn
+  if (typeof mask !== "function") throw new Error("maskAttributeFn must be one function")
+  for (const name of ["title", "placeholder", "alt", "value", "aria-label", "data-slide-title"])
+    expect(mask(name, "Q3 Board Plan")).toBe("*************")
+  for (const name of ["class", "style", "id", "role"]) expect(mask(name, "deck-card")).toBe("deck-card")
+})
+
+it("tags every Sentry error with the PostHog replay of its session", async () => {
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, person, production)
+  const tagReplay = Sentry.getGlobalScope().getScopeData().eventProcessors.at(-1)
+  if (tagReplay === undefined) throw new Error("no Sentry event processor")
+  const event = await tagReplay({ message: "Could not open Q3 Board Plan", tags: { automated: "false" } }, {})
+  expect(posthog.get_session_replay_url).toHaveBeenCalledWith({ withTimestamp: true })
+  expect(event?.tags).toEqual({
+    automated: "false",
+    posthog_replay: "https://us.posthog.com/project/phc_key/replay/session-1?t=12",
+  })
+})

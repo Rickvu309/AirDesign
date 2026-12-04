@@ -5,9 +5,9 @@ const sources = import.meta.glob<string>(
   { query: "?raw", import: "default", eager: true },
 )
 
-it("keeps the PostHog SDK out of the editor", () => {
+it("keeps the PostHog SDK to session replay", () => {
   const references = Object.entries(sources)
     .filter(([, source]) => /["'`]posthog-js(?:[/@"'`])/.test(source))
     .map(([file]) => file)
-  expect(references).toEqual([])
+  expect(references).toEqual(["../package.json", "./replay.test.ts", "./replay.ts"])
 })
