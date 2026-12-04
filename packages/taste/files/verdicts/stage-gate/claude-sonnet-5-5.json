@@ -1,490 +1,14 @@
 {
   "block": "stage-gate",
-  "definition": "sha256:6d1757935ffba8fde34b77bba548503438aac9bee2e6ad990835317cce0def64",
+  "definition": "sha256:c2c98f389064efa2c06b11dc77b220369c540498fe800d095fe6c57dd59f5cae",
   "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:eb76eb11bd384778d5a80cfc4694e0ba861b29a5f4569118ca6d9f77aa886eee",
-    "consulting": "sha256:a2488875f77ad3e8617bc550a3b54719ad407864cde248f4ead706307041d707",
-    "editorial": "sha256:810c2fecda434293c89c6ecd6f2d616d25daab0008149e6ed8b2ec4ffb78dfbe",
-    "midnight": "sha256:d678507b1629706aaf602dbc7b94059188fe486396edaa2096b63222a73a67b9",
-    "neutral": "sha256:4e0dde99f7c598bf3c0f73e823a1dd21e971111593fc168c320c6b5472faf7e9",
-    "technical": "sha256:dc7805d2861c7d3baf3171a7b3491a5749b9b488724ff246789ee08152335cf7"
-  },
-  "answers": {
-    "clinical": {
-      "sg-gate-between-stages": {
-        "answer": "yes",
-        "evidence": "Diamonds sit between Plan/Design, Design/Build and Build/Operate: three gates for four stages."
-      },
-      "sg-stages-in-order": {
-        "answer": "yes",
-        "evidence": "Plan, Design, Build, Operate run left to right with Gates 1 to 3 between them."
-      },
-      "sg-gate-criteria": {
-        "answer": "yes",
-        "evidence": "Each gate has a 'Go when ...' line, e.g. 'Go when the business case returns $1.50 per $1 spent'."
-      },
-      "sg-gate-drawn-apart": {
-        "answer": "yes",
-        "evidence": "Gates are diamonds named Budget approval, Contract award, Hand-over approval."
-      },
-      "sg-go-or-stop": {
-        "answer": "yes",
-        "evidence": "Gates 2 and 3 are tagged 'Go / no-go' and Gate 1 is 'Passed'."
-      },
-      "sg-stage-count": {
-        "answer": "yes",
-        "evidence": "Four stages."
-      },
-      "sg-current-marked": {
-        "answer": "yes",
-        "evidence": "Design is the saturated dark blue chevron labelled Now; Gate 1 is a filled diamond marked 'Passed'; Plan is 'Done'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Gate titles sit above their diamonds and stage status words sit under their chevrons."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Terms like Go / no-go, Done, Now, Later are used consistently."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white, white on deep blue Design; grey Gate tags are still above 4.5:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Gate titles are dark on white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Items start with imperative verbs: Define, Screen, Estimate."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1. to 3. in each stage."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Ordered steps use numbers."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Done, Now, Later introduce each list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Stage-gate flow, white slide, light-blue Plan chevron, saturated blue Design chevron, pale Build and Operate chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: each of the four stage columns (Plan, Design, Build, Operate) lists three plain numbered 1-3 text lines; the only symbols are the diamond gate markers between chevrons, which are not list items."
-      }
-    },
-    "consulting": {
-      "sg-gate-between-stages": {
-        "answer": "yes",
-        "evidence": "Three diamonds sit between the four chevrons."
-      },
-      "sg-stages-in-order": {
-        "answer": "yes",
-        "evidence": "Plan to Operate left to right with Gates 1 to 3 in sequence."
-      },
-      "sg-gate-criteria": {
-        "answer": "yes",
-        "evidence": "Every gate has a 'Go when ...' criterion."
-      },
-      "sg-gate-drawn-apart": {
-        "answer": "yes",
-        "evidence": "Gates are diamonds with decision names such as Contract award."
-      },
-      "sg-go-or-stop": {
-        "answer": "yes",
-        "evidence": "Gate 2 and Gate 3 read 'Go / no-go'; Gate 1 reads 'Passed'."
-      },
-      "sg-stage-count": {
-        "answer": "yes",
-        "evidence": "Four stages."
-      },
-      "sg-current-marked": {
-        "answer": "yes",
-        "evidence": "Design is the bright blue chevron marked Now; Gate 1 is filled and tagged Passed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Gate labels sit above their diamonds, status words under their stages."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on strong blue Design, dark on light chevrons, grey tags legible."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy gate titles on white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Items are parallel imperative phrases."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1. to 3."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Sequence shown by numbers."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Done, Now, Later lead each list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Stage-gate flow, grey-white slide with periwinkle Plan and royal-blue Design chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: the Done/Now/Later columns under the bright-blue Design chevron and its neighbours carry only numbered text lines such as 'Survey the chosen route'; the filled and hollow diamonds sit between chevrons, not on list rows."
-      }
-    },
-    "editorial": {
-      "sg-gate-between-stages": {
-        "answer": "yes",
-        "evidence": "Three diamonds between the four stage chevrons."
-      },
-      "sg-stages-in-order": {
-        "answer": "yes",
-        "evidence": "Plan, Design, Build, Operate and Gates 1 to 3 run left to right."
-      },
-      "sg-gate-criteria": {
-        "answer": "yes",
-        "evidence": "Each gate has a 'Go when ...' line with its test."
-      },
-      "sg-gate-drawn-apart": {
-        "answer": "yes",
-        "evidence": "Diamond marks with decision names Budget approval, Contract award, Hand-over approval."
-      },
-      "sg-go-or-stop": {
-        "answer": "yes",
-        "evidence": "Gates 2 and 3 are labelled 'Go / no-go'; Gate 1 is 'Passed'."
-      },
-      "sg-stage-count": {
-        "answer": "yes",
-        "evidence": "Four stages."
-      },
-      "sg-current-marked": {
-        "answer": "yes",
-        "evidence": "Design is the rust chevron marked Now; Gate 1 diamond is filled and says Passed."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Gate names are centred over their diamonds."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain, consistent terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on rust, dark on pale terracotta and cream; brown-grey tags readable."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black gate titles on cream."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Imperative verb openings in every item."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1. to 3."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Ordered steps are numbered."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Done, Now, Later introduce lists."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Stage-gate flow, cream slide with salmon Plan and rust Design chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: beneath the rust Design chevron the entries run 'Survey the chosen route' through 'Fix the budget within 10%' as numbered text only, and the same holds for the cream Build and Operate columns."
-      }
-    },
-    "midnight": {
-      "sg-gate-between-stages": {
-        "answer": "yes",
-        "evidence": "Three white diamonds between the four chevrons."
-      },
-      "sg-stages-in-order": {
-        "answer": "yes",
-        "evidence": "Plan to Operate left to right with Gates 1 to 3 in order."
-      },
-      "sg-gate-criteria": {
-        "answer": "yes",
-        "evidence": "All three gates have a 'Go when ...' criterion."
-      },
-      "sg-gate-drawn-apart": {
-        "answer": "yes",
-        "evidence": "Gates are diamonds, named for decisions."
-      },
-      "sg-go-or-stop": {
-        "answer": "yes",
-        "evidence": "Gates 2 and 3 say 'Go / no-go', Gate 1 says 'Passed'."
-      },
-      "sg-stage-count": {
-        "answer": "yes",
-        "evidence": "Four stages."
-      },
-      "sg-current-marked": {
-        "answer": "yes",
-        "evidence": "Design is the bright blue chevron marked Now; Gate 1 is a filled diamond with 'Passed'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Gate titles are above their diamonds; status words under their stages."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on navy; dark on bright blue Design; muted grey-blue tags on near-black remain above 4.5:1."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White gate titles on near-black."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Imperative verb phrases."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1. to 3."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Ordered steps numbered."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Done, Now, Later lead each list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing semicolons or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Light text on near-black."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Stage-gate flow, dark navy slide with slate Plan, light-blue Design and dark Build/Operate chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: against the navy background each of the four columns shows three numbered text lines (for example '3. Train the operating staff'); the white diamond after Plan is a gate marker, not a list bullet."
-      }
-    },
-    "neutral": {
-      "sg-gate-between-stages": {
-        "answer": "yes",
-        "evidence": "Three diamonds between four chevrons."
-      },
-      "sg-stages-in-order": {
-        "answer": "yes",
-        "evidence": "Plan, Design, Build, Operate left to right with numbered gates."
-      },
-      "sg-gate-criteria": {
-        "answer": "yes",
-        "evidence": "Each gate has a 'Go when ...' criterion."
-      },
-      "sg-gate-drawn-apart": {
-        "answer": "yes",
-        "evidence": "Diamond marks named Budget approval, Contract award, Hand-over approval."
-      },
-      "sg-go-or-stop": {
-        "answer": "yes",
-        "evidence": "'Go / no-go' on Gates 2 and 3, 'Passed' on Gate 1."
-      },
-      "sg-stage-count": {
-        "answer": "yes",
-        "evidence": "Four stages."
-      },
-      "sg-current-marked": {
-        "answer": "yes",
-        "evidence": "Design is the strong blue chevron labelled Now, Gate 1 is filled and 'Passed'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Labels sit next to the element they name."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain wording."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on blue Design, dark text elsewhere, grey tags readable on white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark gate titles on white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Imperative openings throughout."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1. to 3."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Ordered steps numbered."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Done, Now, Later introduce each list."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Stage-gate flow, white slide with lavender Plan and mid-blue Design chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: the royal-blue Design chevron heads 'Survey the chosen route', 'Complete the detailed design', 'Fix the budget within 10%' as plain numbered lines, with no pictograms beside any column's entries."
-      }
-    },
-    "technical": {
-      "sg-gate-between-stages": {
-        "answer": "yes",
-        "evidence": "Three diamonds sit between the four stage chevrons."
-      },
-      "sg-stages-in-order": {
-        "answer": "yes",
-        "evidence": "Stages and gates read left to right in sequence."
-      },
-      "sg-gate-criteria": {
-        "answer": "yes",
-        "evidence": "Each gate carries a 'Go when ...' pass condition."
-      },
-      "sg-gate-drawn-apart": {
-        "answer": "yes",
-        "evidence": "Diamonds distinct from the chevrons, each named for its decision."
-      },
-      "sg-go-or-stop": {
-        "answer": "yes",
-        "evidence": "Gates 2 and 3 show 'Go / no-go' and Gate 1 shows 'Passed'."
-      },
-      "sg-stage-count": {
-        "answer": "yes",
-        "evidence": "Four stages."
-      },
-      "sg-current-marked": {
-        "answer": "yes",
-        "evidence": "Design is the dark blue chevron marked Now; Gate 1 is a filled diamond marked Passed; Plan marked Done."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each label is adjacent to its own gate or stage."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain, consistent words."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on dark blue Design, dark text on pale chevrons, slate tags on near-white pass."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy gate titles on near-white."
-      },
-      "list-item-parallel": {
-        "answer": "yes",
-        "evidence": "Items open with imperative verbs."
-      },
-      "list-item-numbering": {
-        "answer": "yes",
-        "evidence": "Numbered 1. to 3."
-      },
-      "list-item-unordered": {
-        "answer": "yes",
-        "evidence": "Ordered steps numbered."
-      },
-      "list-item-lead-in": {
-        "answer": "yes",
-        "evidence": "Done, Now, Later introduce lists."
-      },
-      "list-item-terminators": {
-        "answer": "yes",
-        "evidence": "No trailing punctuation or conjunctions."
-      },
-      "list-item-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on off-white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Stage-gate flow, pale slide with muted-blue Plan and navy Design chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
-      },
-      "list-item-icon-consistency": {
-        "answer": "n/a",
-        "evidence": "No icons on list items: the Operate column reads '1. Run the first year of service' to '3. Publish the lessons learned' in numbered text, and the other three columns follow the same icon-free numbering."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:6d1757935ffba8fde34b77bba548503438aac9bee2e6ad990835317cce0def64",
@@ -894,50 +418,1219 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:6d1757935ffba8fde34b77bba548503438aac9bee2e6ad990835317cce0def64",
+      "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
+      "images": {
+        "clinical": "sha256:eb76eb11bd384778d5a80cfc4694e0ba861b29a5f4569118ca6d9f77aa886eee",
+        "consulting": "sha256:a2488875f77ad3e8617bc550a3b54719ad407864cde248f4ead706307041d707",
+        "editorial": "sha256:810c2fecda434293c89c6ecd6f2d616d25daab0008149e6ed8b2ec4ffb78dfbe",
+        "midnight": "sha256:d678507b1629706aaf602dbc7b94059188fe486396edaa2096b63222a73a67b9",
+        "neutral": "sha256:4e0dde99f7c598bf3c0f73e823a1dd21e971111593fc168c320c6b5472faf7e9",
+        "technical": "sha256:dc7805d2861c7d3baf3171a7b3491a5749b9b488724ff246789ee08152335cf7"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:eb76eb11bd384778d5a80cfc4694e0ba861b29a5f4569118ca6d9f77aa886eee",
+          "freshHash": "sha256:eb76eb11bd384778d5a80cfc4694e0ba861b29a5f4569118ca6d9f77aa886eee",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:a2488875f77ad3e8617bc550a3b54719ad407864cde248f4ead706307041d707",
+          "freshHash": "sha256:a2488875f77ad3e8617bc550a3b54719ad407864cde248f4ead706307041d707",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:48e2d82f08c84b13f1993e1849f2796f47bcb72c7097675f0ac1ea9807945f53",
+          "freshHash": "sha256:810c2fecda434293c89c6ecd6f2d616d25daab0008149e6ed8b2ec4ffb78dfbe",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 7
+        },
+        "midnight": {
+          "judgedHash": "sha256:9a93ed1a95ce02f81a57e47e9093e8b8fc9ff20c97e6bc4e436711b5d03f5e70",
+          "freshHash": "sha256:d678507b1629706aaf602dbc7b94059188fe486396edaa2096b63222a73a67b9",
+          "channelDelta": 8,
+          "percentOverDelta": 0.000048225308641975306,
+          "maxChannelDelta": 13
+        },
+        "neutral": {
+          "judgedHash": "sha256:83d4f7c84532f8647adf8e999550b6f854724204451f1c7f20e905fbd8d0d6d2",
+          "freshHash": "sha256:4e0dde99f7c598bf3c0f73e823a1dd21e971111593fc168c320c6b5472faf7e9",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 8
+        },
+        "technical": {
+          "judgedHash": "sha256:bc31eb37212092bd4b60f1d7a1b6e6f60a918ed273250f59dbae17b0997ec7a1",
+          "freshHash": "sha256:dc7805d2861c7d3baf3171a7b3491a5749b9b488724ff246789ee08152335cf7",
+          "channelDelta": 8,
+          "percentOverDelta": 0.00014467592592592592,
+          "maxChannelDelta": 23
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "sg-gate-between-stages": {
+            "answer": "yes",
+            "evidence": "Diamonds sit between Plan/Design, Design/Build and Build/Operate: three gates for four stages."
+          },
+          "sg-stages-in-order": {
+            "answer": "yes",
+            "evidence": "Plan, Design, Build, Operate run left to right with Gates 1 to 3 between them."
+          },
+          "sg-gate-criteria": {
+            "answer": "yes",
+            "evidence": "Each gate has a 'Go when ...' line, e.g. 'Go when the business case returns $1.50 per $1 spent'."
+          },
+          "sg-gate-drawn-apart": {
+            "answer": "yes",
+            "evidence": "Gates are diamonds named Budget approval, Contract award, Hand-over approval."
+          },
+          "sg-go-or-stop": {
+            "answer": "yes",
+            "evidence": "Gates 2 and 3 are tagged 'Go / no-go' and Gate 1 is 'Passed'."
+          },
+          "sg-stage-count": {
+            "answer": "yes",
+            "evidence": "Four stages."
+          },
+          "sg-current-marked": {
+            "answer": "yes",
+            "evidence": "Design is the saturated dark blue chevron labelled Now; Gate 1 is a filled diamond marked 'Passed'; Plan is 'Done'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Gate titles sit above their diamonds and stage status words sit under their chevrons."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terms like Go / no-go, Done, Now, Later are used consistently."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white, white on deep blue Design; grey Gate tags are still above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Gate titles are dark on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Items start with imperative verbs: Define, Screen, Estimate."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1. to 3. in each stage."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Ordered steps use numbers."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Done, Now, Later introduce each list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Stage-gate flow, white slide, light-blue Plan chevron, saturated blue Design chevron, pale Build and Operate chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each of the four stage columns (Plan, Design, Build, Operate) lists three plain numbered 1-3 text lines; the only symbols are the diamond gate markers between chevrons, which are not list items."
+          }
+        },
+        "consulting": {
+          "sg-gate-between-stages": {
+            "answer": "yes",
+            "evidence": "Three diamonds sit between the four chevrons."
+          },
+          "sg-stages-in-order": {
+            "answer": "yes",
+            "evidence": "Plan to Operate left to right with Gates 1 to 3 in sequence."
+          },
+          "sg-gate-criteria": {
+            "answer": "yes",
+            "evidence": "Every gate has a 'Go when ...' criterion."
+          },
+          "sg-gate-drawn-apart": {
+            "answer": "yes",
+            "evidence": "Gates are diamonds with decision names such as Contract award."
+          },
+          "sg-go-or-stop": {
+            "answer": "yes",
+            "evidence": "Gate 2 and Gate 3 read 'Go / no-go'; Gate 1 reads 'Passed'."
+          },
+          "sg-stage-count": {
+            "answer": "yes",
+            "evidence": "Four stages."
+          },
+          "sg-current-marked": {
+            "answer": "yes",
+            "evidence": "Design is the bright blue chevron marked Now; Gate 1 is filled and tagged Passed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Gate labels sit above their diamonds, status words under their stages."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on strong blue Design, dark on light chevrons, grey tags legible."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy gate titles on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Items are parallel imperative phrases."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1. to 3."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Sequence shown by numbers."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Done, Now, Later lead each list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing semicolons or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Stage-gate flow, grey-white slide with periwinkle Plan and royal-blue Design chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the Done/Now/Later columns under the bright-blue Design chevron and its neighbours carry only numbered text lines such as 'Survey the chosen route'; the filled and hollow diamonds sit between chevrons, not on list rows."
+          }
+        },
+        "editorial": {
+          "sg-gate-between-stages": {
+            "answer": "yes",
+            "evidence": "Three diamonds between the four stage chevrons."
+          },
+          "sg-stages-in-order": {
+            "answer": "yes",
+            "evidence": "Plan, Design, Build, Operate and Gates 1 to 3 run left to right."
+          },
+          "sg-gate-criteria": {
+            "answer": "yes",
+            "evidence": "Each gate has a 'Go when ...' line with its test."
+          },
+          "sg-gate-drawn-apart": {
+            "answer": "yes",
+            "evidence": "Diamond marks with decision names Budget approval, Contract award, Hand-over approval."
+          },
+          "sg-go-or-stop": {
+            "answer": "yes",
+            "evidence": "Gates 2 and 3 are labelled 'Go / no-go'; Gate 1 is 'Passed'."
+          },
+          "sg-stage-count": {
+            "answer": "yes",
+            "evidence": "Four stages."
+          },
+          "sg-current-marked": {
+            "answer": "yes",
+            "evidence": "Design is the rust chevron marked Now; Gate 1 diamond is filled and says Passed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Gate names are centred over their diamonds."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain, consistent terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on rust, dark on pale terracotta and cream; brown-grey tags readable."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black gate titles on cream."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Imperative verb openings in every item."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1. to 3."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Ordered steps are numbered."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Done, Now, Later introduce lists."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Stage-gate flow, cream slide with salmon Plan and rust Design chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: beneath the rust Design chevron the entries run 'Survey the chosen route' through 'Fix the budget within 10%' as numbered text only, and the same holds for the cream Build and Operate columns."
+          }
+        },
+        "midnight": {
+          "sg-gate-between-stages": {
+            "answer": "yes",
+            "evidence": "Three white diamonds between the four chevrons."
+          },
+          "sg-stages-in-order": {
+            "answer": "yes",
+            "evidence": "Plan to Operate left to right with Gates 1 to 3 in order."
+          },
+          "sg-gate-criteria": {
+            "answer": "yes",
+            "evidence": "All three gates have a 'Go when ...' criterion."
+          },
+          "sg-gate-drawn-apart": {
+            "answer": "yes",
+            "evidence": "Gates are diamonds, named for decisions."
+          },
+          "sg-go-or-stop": {
+            "answer": "yes",
+            "evidence": "Gates 2 and 3 say 'Go / no-go', Gate 1 says 'Passed'."
+          },
+          "sg-stage-count": {
+            "answer": "yes",
+            "evidence": "Four stages."
+          },
+          "sg-current-marked": {
+            "answer": "yes",
+            "evidence": "Design is the bright blue chevron marked Now; Gate 1 is a filled diamond with 'Passed'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Gate titles are above their diamonds; status words under their stages."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on navy; dark on bright blue Design; muted grey-blue tags on near-black remain above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White gate titles on near-black."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Imperative verb phrases."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1. to 3."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Ordered steps numbered."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Done, Now, Later lead each list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing semicolons or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Light text on near-black."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Stage-gate flow, dark navy slide with slate Plan, light-blue Design and dark Build/Operate chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: against the navy background each of the four columns shows three numbered text lines (for example '3. Train the operating staff'); the white diamond after Plan is a gate marker, not a list bullet."
+          }
+        },
+        "neutral": {
+          "sg-gate-between-stages": {
+            "answer": "yes",
+            "evidence": "Three diamonds between four chevrons."
+          },
+          "sg-stages-in-order": {
+            "answer": "yes",
+            "evidence": "Plan, Design, Build, Operate left to right with numbered gates."
+          },
+          "sg-gate-criteria": {
+            "answer": "yes",
+            "evidence": "Each gate has a 'Go when ...' criterion."
+          },
+          "sg-gate-drawn-apart": {
+            "answer": "yes",
+            "evidence": "Diamond marks named Budget approval, Contract award, Hand-over approval."
+          },
+          "sg-go-or-stop": {
+            "answer": "yes",
+            "evidence": "'Go / no-go' on Gates 2 and 3, 'Passed' on Gate 1."
+          },
+          "sg-stage-count": {
+            "answer": "yes",
+            "evidence": "Four stages."
+          },
+          "sg-current-marked": {
+            "answer": "yes",
+            "evidence": "Design is the strong blue chevron labelled Now, Gate 1 is filled and 'Passed'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels sit next to the element they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain wording."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on blue Design, dark text elsewhere, grey tags readable on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark gate titles on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Imperative openings throughout."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1. to 3."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Ordered steps numbered."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Done, Now, Later introduce each list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Stage-gate flow, white slide with lavender Plan and mid-blue Design chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the royal-blue Design chevron heads 'Survey the chosen route', 'Complete the detailed design', 'Fix the budget within 10%' as plain numbered lines, with no pictograms beside any column's entries."
+          }
+        },
+        "technical": {
+          "sg-gate-between-stages": {
+            "answer": "yes",
+            "evidence": "Three diamonds sit between the four stage chevrons."
+          },
+          "sg-stages-in-order": {
+            "answer": "yes",
+            "evidence": "Stages and gates read left to right in sequence."
+          },
+          "sg-gate-criteria": {
+            "answer": "yes",
+            "evidence": "Each gate carries a 'Go when ...' pass condition."
+          },
+          "sg-gate-drawn-apart": {
+            "answer": "yes",
+            "evidence": "Diamonds distinct from the chevrons, each named for its decision."
+          },
+          "sg-go-or-stop": {
+            "answer": "yes",
+            "evidence": "Gates 2 and 3 show 'Go / no-go' and Gate 1 shows 'Passed'."
+          },
+          "sg-stage-count": {
+            "answer": "yes",
+            "evidence": "Four stages."
+          },
+          "sg-current-marked": {
+            "answer": "yes",
+            "evidence": "Design is the dark blue chevron marked Now; Gate 1 is a filled diamond marked Passed; Plan marked Done."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label is adjacent to its own gate or stage."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain, consistent words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on dark blue Design, dark text on pale chevrons, slate tags on near-white pass."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy gate titles on near-white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Items open with imperative verbs."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Numbered 1. to 3."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Ordered steps numbered."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Done, Now, Later introduce lists."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "No trailing punctuation or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on off-white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Stage-gate flow, pale slide with muted-blue Plan and navy Design chevrons, with Gate 1-3 captions above and stage notes below; stage names sit inside chevrons, so there are no horizontal bars with category labels beside them."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the Operate column reads '1. Run the first year of service' to '3. Publish the lessons learned' in numbered text, and the other three columns follow the same icon-free numbering."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "sg-gate-between-stages",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sg-stages-in-order",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sg-gate-criteria",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sg-gate-drawn-apart",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sg-go-or-stop",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sg-stage-count",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "sg-current-marked",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sg-gate-between-stages",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sg-stages-in-order",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sg-gate-criteria",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sg-gate-drawn-apart",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sg-go-or-stop",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sg-stage-count",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "sg-current-marked",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sg-gate-between-stages",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sg-stages-in-order",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sg-gate-criteria",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sg-gate-drawn-apart",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sg-go-or-stop",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sg-stage-count",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "sg-current-marked",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sg-gate-between-stages",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sg-stages-in-order",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sg-gate-criteria",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sg-gate-drawn-apart",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sg-go-or-stop",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sg-stage-count",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "sg-current-marked",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sg-gate-between-stages",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sg-stages-in-order",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sg-gate-criteria",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sg-gate-drawn-apart",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sg-go-or-stop",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sg-stage-count",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "sg-current-marked",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sg-gate-between-stages",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sg-stages-in-order",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sg-gate-criteria",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sg-gate-drawn-apart",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sg-go-or-stop",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sg-stage-count",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "sg-current-marked",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-parallel",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-numbering",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-unordered",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-lead-in",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-terminators",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-contrast",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "list-item-icon-consistency",
+          "reasons": ["drawing changed by the caption polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:eb76eb11bd384778d5a80cfc4694e0ba861b29a5f4569118ca6d9f77aa886eee",
-      "freshHash": "sha256:eb76eb11bd384778d5a80cfc4694e0ba861b29a5f4569118ca6d9f77aa886eee",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:a2488875f77ad3e8617bc550a3b54719ad407864cde248f4ead706307041d707",
-      "freshHash": "sha256:a2488875f77ad3e8617bc550a3b54719ad407864cde248f4ead706307041d707",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:48e2d82f08c84b13f1993e1849f2796f47bcb72c7097675f0ac1ea9807945f53",
-      "freshHash": "sha256:810c2fecda434293c89c6ecd6f2d616d25daab0008149e6ed8b2ec4ffb78dfbe",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "midnight": {
-      "judgedHash": "sha256:9a93ed1a95ce02f81a57e47e9093e8b8fc9ff20c97e6bc4e436711b5d03f5e70",
-      "freshHash": "sha256:d678507b1629706aaf602dbc7b94059188fe486396edaa2096b63222a73a67b9",
-      "channelDelta": 8,
-      "percentOverDelta": 0.000048225308641975306,
-      "maxChannelDelta": 13
-    },
-    "neutral": {
-      "judgedHash": "sha256:83d4f7c84532f8647adf8e999550b6f854724204451f1c7f20e905fbd8d0d6d2",
-      "freshHash": "sha256:4e0dde99f7c598bf3c0f73e823a1dd21e971111593fc168c320c6b5472faf7e9",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    },
-    "technical": {
-      "judgedHash": "sha256:bc31eb37212092bd4b60f1d7a1b6e6f60a918ed273250f59dbae17b0997ec7a1",
-      "freshHash": "sha256:dc7805d2861c7d3baf3171a7b3491a5749b9b488724ff246789ee08152335cf7",
-      "channelDelta": 8,
-      "percentOverDelta": 0.00014467592592592592,
-      "maxChannelDelta": 23
-    }
-  }
+  ]
 }

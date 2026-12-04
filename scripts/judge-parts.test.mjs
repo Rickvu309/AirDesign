@@ -102,6 +102,26 @@ const labels = sizedPage.children
   .map(({ children: [sample] }) => sample.children[0].name)
 assert.deepEqual(labels, ["Cell 1.1 Small label", "Cell 1.2 Standard label", "Cell 1.3 Large label"])
 
+const caption = {
+  ...part,
+  name: "caption",
+  props: { size: { options: ["compact", "regular", "body", "heading"], default: "regular" } },
+}
+const captionSamples = ["heading", "compact", "regular", "body"].map((size) => ({
+  ...partText(size, "Revenue grew in all regions"),
+  props: { size },
+}))
+const captionPage = partPage(
+  { ...pageCatalog, parts: [caption], specimens: new Map([[caption.name, captionSamples]]) },
+  caption.name,
+)
+assert.deepEqual(
+  captionPage.children
+    .filter(({ name }) => name.startsWith("Cell 1."))
+    .map(({ children: [specimen] }) => specimen.children[0].name),
+  ["Cell 1.1 compact", "Cell 1.2 regular", "Cell 1.3 body"],
+)
+
 const rejected = { ...partText("Refused label", "Shop figures"), root: {} }
 const allowed = { ...partText("Placed label", "Net margin"), root: {} }
 const fittedPage = partPage(
