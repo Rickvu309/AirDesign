@@ -3,7 +3,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { blocks } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
-import { verbFields } from "./execute-ops.js"
+import { verbFields } from "./verb-fields.js"
 import { callTool, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 

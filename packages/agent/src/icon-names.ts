@@ -19,8 +19,9 @@ function refusal(field: string, icon: string): Answer {
   })
 }
 
-export function withKnownIcons(intent: doom.Intent): doom.Intent | Answer {
-  if (!("icon" in intent) || typeof intent.icon !== "string" || isIconName(fullName(intent.icon))) return intent
+export function withKnownIcons(intent: doom.Intent | Answer): doom.Intent | Answer {
+  if ("fields" in intent || !("icon" in intent) || typeof intent.icon !== "string" || isIconName(fullName(intent.icon)))
+    return intent
   return refusal("icon", intent.icon)
 }
 
