@@ -5,6 +5,7 @@ export type ScriptLimits = {
   readonly memory: number
   readonly stack: number
   readonly logs: number
+  readonly chars: number
   readonly spinMs: number
 }
 
@@ -36,19 +37,22 @@ const quickjs = await newQuickJSWASMModuleFromVariant(import("@jitl/quickjs-wasm
 
 const shown = (value: unknown) => (typeof value === "string" ? value : (JSON.stringify(value) ?? String(value)))
 const replyTries = 1000
+const counted = (count: number) => count.toLocaleString("en")
+const cut = (text: string, chars: number) =>
+  text.length <= chars ? text : `${text.slice(0, chars)}… (cut at ${counted(chars)} characters)`
 
 function lineOf(stack: unknown): number | undefined {
   const found = /script\.js:(\d+)/.exec(typeof stack === "string" ? stack : "")
   return found === null ? undefined : Number(found[1])
 }
 
-function thrown(error: unknown): Omit<Extract<FromScript, { ok: false }>, "kind" | "ok"> {
-  if (typeof error !== "object" || error === null) return { name: "Error", message: shown(error) }
+function thrown(error: unknown, chars: number): Omit<Extract<FromScript, { ok: false }>, "kind" | "ok"> {
+  if (typeof error !== "object" || error === null) return { name: "Error", message: cut(shown(error), chars) }
   const { name, message, stack } = error as { name?: unknown; message?: unknown; stack?: unknown }
   const line = lineOf(stack)
   return {
-    name: typeof name === "string" ? name : "Error",
-    message: typeof message === "string" ? message : shown(error),
+    name: typeof name === "string" ? cut(name, chars) : "Error",
+    message: cut(typeof message === "string" ? message : shown(error), chars),
     ...(line === undefined ? {} : { line }),
   }
 }
@@ -113,9 +117,24 @@ function sandbox(start: ScriptStart): Sandbox {
     operation.dispose()
   }
   let printed = 0
+  let room = start.limits.chars
   const print = vm.newFunction("print", (...args) => {
+    if (room < 0) return
     printed += 1
-    if (printed <= start.limits.logs) send({ kind: "log", text: args.map((each) => shown(vm.dump(each))).join(" ") })
+    if (printed > start.limits.logs) {
+      room = -1
+      send({ kind: "log", text: `Logs were cut at ${counted(start.limits.logs)} prints: print less.` })
+      return
+    }
+    const text = args.map((each) => shown(vm.dump(each))).join(" ")
+    if (text.length <= room) {
+      room -= text.length
+      send({ kind: "log", text })
+      return
+    }
+    send({ kind: "log", text: `${text.slice(0, room)}…` })
+    send({ kind: "log", text: `Logs were cut at ${counted(start.limits.chars)} characters: print less.` })
+    room = -1
   })
   const logger = vm.newObject()
   vm.setProp(logger, "log", print)
@@ -135,14 +154,14 @@ function run(box: Sandbox, job: ScriptJob): void {
     if (ran.error) {
       const error = vm.dump(ran.error) as unknown
       ran.error.dispose()
-      send({ kind: "done", ok: false, ...thrown(error) })
+      send({ kind: "done", ok: false, ...thrown(error, start.limits.chars) })
     } else {
       const result = vm.dump(ran.value) as unknown
       ran.value.dispose()
       send({ kind: "done", ok: true, result })
     }
   } catch (error) {
-    send({ kind: "done", ok: false, ...thrown(error) })
+    send({ kind: "done", ok: false, ...thrown(error, start.limits.chars) })
   } finally {
     box.dispose()
     job.port.close()
