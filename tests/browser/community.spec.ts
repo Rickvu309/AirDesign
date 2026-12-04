@@ -11,12 +11,14 @@ async function communityTemplate(stack: Stack, author: string, name: string, mad
   const doom = await import("../../packages/doom/src/index.ts")
   const deck = `community-${randomBytes(6).toString("hex")}`
   expect((await stack.post(doomRoutes.create.path, { deck }, author)).json.ok).toBe(true)
+  const opened = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, author)).json.fold)
+  const slideType = (opened === undefined ? undefined : doom.slidesOf(opened)[0])?.type
   const writes: unknown[] = []
   let at = doom.orderKeyBetween(null, null)
   for (let index = 1; index < (made.slides ?? 1); index += 1) {
     at = doom.orderKeyBetween(at, null)
     const node = `x:${String(index)}`
-    writes.push({ node, prop: "type", value: "slide" }, { node, prop: "parent", value: { id: "s:2", at } })
+    writes.push({ node, prop: "type", value: slideType }, { node, prop: "parent", value: { id: "s:2", at } })
   }
   if (made.picture === true) {
     const bytes = await readFile("tests/fixtures/logos/png-margin-40.png")
@@ -56,13 +58,11 @@ async function communityTemplates(stack: Stack, count: number): Promise<readonly
   return made
 }
 
-const pictureOf = (page: Page, template: string) =>
-  page.waitForResponse(
-    (response) =>
-      new URL(response.url()).pathname === "/templates/media" &&
-      new URL(response.url()).searchParams.get("template") === template &&
-      response.status() === 200,
-  )
+async function pictureOf(page: Page, template: string) {
+  const { templateMediaPath } = await import("../../packages/catalog/src/index.ts")
+  const asked = templateMediaPath(template, "").replace(/sha256=$/, "")
+  return { shown: page.waitForResponse((response) => response.url().includes(asked) && response.status() === 200) }
+}
 
 async function countDeviceWrites(page: Page): Promise<void> {
   await page.addInitScript(() => {
@@ -101,9 +101,9 @@ test("paints each Community card from its template's slide 1 without touching th
   await forward(page, stack)
 
   const chosen = templates[0] ?? ""
-  const cardPicture = pictureOf(page, chosen)
+  const cardPicture = await pictureOf(page, chosen)
   await page.goto("/community")
-  await cardPicture
+  await cardPicture.shown
   const cards = page.locator("[data-template-card]")
   for (const template of templates) {
     const card = page.locator(`[data-template-card="${template}"]`)
@@ -113,9 +113,9 @@ test("paints each Community card from its template's slide 1 without touching th
   await expect(cards).toHaveCount(templates.length)
   expect(await deviceWrites(page)).toEqual([])
 
-  const stagePicture = pictureOf(page, chosen)
+  const stagePicture = await pictureOf(page, chosen)
   await page.locator(`[data-template-card="${chosen}"]`).click()
-  await stagePicture
+  await stagePicture.shown
   await expect(page).toHaveURL(new RegExp(`/t/${chosen}$`))
   await expect(page.getByRole("option")).toHaveCount(1)
   expect(await deviceWrites(page)).toEqual([])
