@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
 import { cacheRoot, specKey, topics } from "./check-specs.mjs"
-import { worktreeFiles } from "./git-files.mjs"
+import { changedFiles, worktreeFiles } from "./git-files.mjs"
 
 const whole = "*"
 
@@ -97,9 +97,11 @@ export const drifted = (root) =>
     return covers.map((cover) => movedCover(root, spec, check, cover, workingFile(root))).filter(Boolean)
   })
 
-export const movedSince = (root, ref) =>
-  coveredSpecs(root).filter((spec) =>
+export const movedSince = (root, ref) => {
+  const changed = new Set(changedFiles(root, ref, { untracked: true }))
+  return coveredSpecs(root).filter((spec) =>
     readCovers(root, spec).covers.some((cover) => {
+      if (!changed.has(cover.file)) return false
       const was = blobText(root, `${ref}:${cover.file}`)
       const now = workingFile(root)(cover.file)
       if (was === null || now === null) return was !== now
@@ -108,6 +110,7 @@ export const movedSince = (root, ref) =>
       return digestOf(before.texts) !== digestOf(after.texts) || before.missing.join() !== after.missing.join()
     }),
   )
+}
 
 const shownNames = (names) => (names[0] === whole ? "" : `${names.join(", ")} in `)
 

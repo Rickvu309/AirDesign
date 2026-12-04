@@ -27,7 +27,14 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const scratch = (name) => {
   const root = path.join(folder, name)
   fs.mkdirSync(path.join(root, "scripts"), { recursive: true })
-  for (const file of ["checked.mjs", "commit-authors.mjs", "land-git.mjs", "linear-branch.mjs", "pre-push.mjs"])
+  for (const file of [
+    "checked.mjs",
+    "commit-authors.mjs",
+    "git-files.mjs",
+    "land-git.mjs",
+    "linear-branch.mjs",
+    "pre-push.mjs",
+  ])
     fs.copyFileSync(path.join(here, file), path.join(root, "scripts", file))
   fs.mkdirSync(path.join(root, ".git", "info"), { recursive: true })
   fs.writeFileSync(path.join(root, ".git", "info", "exclude"), "scripts/\n")

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { behindMain, conflictsWithMain, dirtyFiles, runner } from "./land-git.mjs"
+import { behindMain, changedOnBranch, conflictsWithMain, dirtyFiles, runner } from "./land-git.mjs"
 
 const same = (what, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -38,6 +38,14 @@ same("an untracked file is dirty", dirtyFiles(git), ["scratch.txt"])
 fs.rmSync(path.join(work, "scratch.txt"))
 
 same("a branch main did not touch has no conflict", conflictsWithMain(git), [])
+raw(work, "mv", "other.txt", "moved.txt")
+raw(work, "commit", "-q", "-m", "move")
+same("a moved file is changed at both its paths", changedOnBranch(git).toSorted(), [
+  "moved.txt",
+  "other.txt",
+  "title.txt",
+])
+raw(work, "reset", "-q", "--hard", "HEAD~1")
 same("and is not behind", behindMain(git), 0)
 
 const other = path.join(folder, "other")

@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process"
+import { changedNames } from "./git-files.mjs"
 
 export const runner = (command, cwd) => (args, input) => {
   const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, input })
@@ -15,7 +16,7 @@ export const succeeds = (result, what) => {
 }
 
 export const changedOnBranch = (git) => {
-  const listed = git(["diff", "--name-only", "origin/main...HEAD"])
+  const listed = git([...changedNames, "origin/main...HEAD"])
   return listed.status === 0 ? listed.stdout.split("\n").filter((file) => file !== "") : []
 }
 

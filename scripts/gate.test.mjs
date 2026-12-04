@@ -39,7 +39,7 @@ const mapOf = (unitTests, parts = {}, readers = []) => ({
 })
 const document = inventory.slice(0, 300)
 same(
-  "over-budget readers and untimed files leave room for measured tests that fit",
+  "an over-budget reader leaves room for the tests that fit, and untimed files weigh the median",
   testsFor({
     map: mapOf(["packages/document/"], {}, [document[0], document[1], document[2]]),
     related: [document[2], document[3], document[4]],
@@ -47,7 +47,7 @@ same(
     changed: ["packages/document/src/x.ts"],
     seconds: { [document[0]]: 100, [document[2]]: 2, [document[3]]: 2 },
   }).files,
-  [document[2], document[3]],
+  [document[1], document[2], document[3], document[4]],
 )
 same(
   "the gate runs only unit test files in the folders the map reaches, the same folders ci runs",

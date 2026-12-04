@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
+import { changedFiles } from "./git-files.mjs"
 
 const walk = (node, visit, names = []) => {
   if (!node || typeof node !== "object") return
@@ -103,10 +104,7 @@ export const scanCopyLiterals = (root) => {
   const base = git(root, ["merge-base", "HEAD", "origin/main"]).trim()
   const listed = (args) => git(root, args).split("\0").filter(Boolean)
   const files = listed(["ls-files", "--cached", "--others", "--exclude-standard", "-z"])
-  const changed = new Set([
-    ...listed(["diff", "--name-only", "--no-renames", "-z", base]),
-    ...listed(["ls-files", "--others", "--exclude-standard", "-z"]),
-  ])
+  const changed = new Set(changedFiles(root, base, { untracked: true }))
   const copy = files.filter(
     (file) => /^apps\/web\/src\/copy\/.*\.ts$/.test(file) && fs.existsSync(path.join(root, file)),
   )

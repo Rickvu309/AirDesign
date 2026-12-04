@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { workingTree } from "./checked.mjs"
+import { changedFiles } from "./git-files.mjs"
 
 export const tokenLimit = 5000
 
@@ -56,9 +57,7 @@ export const grownFiles = (root) => {
     return []
   }
   const head = workingTree(root)
-  return git(root, ["diff", "--name-only", "-z", "--diff-filter=AM", fork, head])
-    .split("\0")
-    .filter((file) => file !== "")
+  return changedFiles(root, fork, { to: head, only: "AM" })
     .map((file) => ({ file, before: sizeAt(root, fork, file), after: sizeAt(root, head, file) }))
     .map((grown) =>
       tokensOf(grown.after) > tokenLimit && grown.before > 0

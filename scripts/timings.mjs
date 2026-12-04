@@ -5,6 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf, journeySecondsName } from "../tests/journeys/journey-shards.mjs"
 import { knowsMain } from "./checked.mjs"
+import { changedFiles } from "./git-files.mjs"
 import { foldedSeconds, keepMeasured, measuredName, specFolder, specSecondsName } from "./spec-seconds.mjs"
 import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "./unit-test-files.mjs"
 import { unitSecondsResult } from "./vitest-metrics.mjs"
@@ -105,8 +106,7 @@ const gitIn = (root) => (args) =>
 
 const mainBase = (root) => gitIn(root)(["merge-base", "origin/main", "HEAD"])
 
-export const changedPaths = (root, base = mainBase(root)) =>
-  gitIn(root)(["diff", "--name-only", base]).split("\n").filter(Boolean)
+export const changedPaths = (root, base = mainBase(root)) => changedFiles(root, base)
 
 export const firstUnitTimings = (root, base) => {
   const git = gitIn(root)
@@ -115,7 +115,7 @@ export const firstUnitTimings = (root, base) => {
   if (Object.entries(before).some(([file, seconds]) => after[file] !== seconds)) return {}
   const first = Object.entries(after).filter(([file]) => !Object.hasOwn(before, file))
   if (first.length === 0) return {}
-  const added = new Set(git(["diff", "--name-only", "--diff-filter=A", "-z", base]).split("\0"))
+  const added = new Set(changedFiles(root, base, { only: "A" }))
   const tests = new Set(unitTestFiles(root))
   return first.every(([file, seconds]) => added.has(file) && tests.has(file) && Number.isFinite(seconds) && seconds > 0)
     ? Object.fromEntries(first)
