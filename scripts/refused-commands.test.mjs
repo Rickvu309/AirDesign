@@ -73,6 +73,8 @@ for (const command of [
   "pgrep -f vitest | xargs kill",
   "kill -9 `pidof postgres`",
   "pgrep -f vite | xargs -n 1 kill",
+  'kill "$(pgrep -f vite)"',
+  "ps aux | grep vite | awk '{print $2}' | xargs kill -9",
 ]) {
   same(`a kill by name is refused: ${JSON.stringify(command)}`, kindOf(command), "kill")
 }
@@ -97,6 +99,7 @@ for (const command of [
   "git push origin :refs/heads/green",
   "gh api -X DELETE repos/Rickvu309/AirDesign/git/refs/heads/green",
   "gh api --method=DELETE repos/Rickvu309/AirDesign/git/refs/heads/green",
+  "gh api -XDELETE repos/Rickvu309/AirDesign/git/refs/heads/green",
 ]) {
   same(`deleting green is refused: ${JSON.stringify(command)}`, kindOf(command), "green")
 }
@@ -109,6 +112,10 @@ for (const command of [
   "kill 12345",
   "kill -TERM $pid",
   'kill -0 "$pid" && pgrep -af vite',
+  "pgrep -af vite\ncat <<'EOF'\npkill -f vite\nEOF",
+  "pgrep -af vite || kill 12345",
+  `pgrep -af vite | xargs${" -n 1".repeat(40)} printf`,
+  "gh api repos/Rickvu309/AirDesign/pulls/1912 --method GET -f body=x --template '-XPATCH'",
   "git commit -F - <<'EOF'\nStop pkill -f vite in scripts\nEOF",
   "gh api repos/Rickvu309/AirDesign/git/refs/heads/green",
   "gh api repos/Rickvu309/AirDesign/pulls/1912 --method GET -f body=x",
