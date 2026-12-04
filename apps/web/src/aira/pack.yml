@@ -1,13 +1,18 @@
 layer: feature
 dependencies:
+  - packages/doom#runtime
+  - packages/doom#testing
   - apps/web/src/account
   - apps/web/src/components
   - apps/web/src/copy
+  - apps/web/src/editing
   - apps/web/src/lib
 public:
+  - aira-deck-panel.tsx
   - aira-loop.ts
   - aira-panel.tsx
   - aira-target.ts
   - aira-undo.ts
   - aira-usage.ts
+  - layer-label.ts
   - usage-load.ts

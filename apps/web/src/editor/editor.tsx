@@ -35,12 +35,13 @@ import { percentOf, scaleOf, type Zoom } from "./canvas-view"
 import { intentWrites } from "./editor-intents"
 import { useAiraTabTitle } from "./use-aira-tab-title"
 import { useAiraTarget } from "./use-aira-target"
-import { AgentPanel } from "./agent-panel"
+import { AiraDeckPanel } from "@/aira/aira-deck-panel"
 import { DesignPanel } from "./design-panel"
 import { DoomCanvas, type CanvasCommands, type CaretWords } from "./canvas"
 import { EditorGrid, type GridCommands, type GridShownZoom, type GridStart } from "./editor-grid"
 import { GridLiveCanvas } from "./grid-live-canvas"
 import { DoomNotes } from "./notes"
+import { kindOf } from "./design-model"
 import { Thumb } from "./thumb"
 import { typingPreview } from "./typing-preview"
 import { followLink, linkAt } from "./present-links"
@@ -437,9 +438,11 @@ function Editing({
             {panelHidden ? null : headActions}
           </PanelHead>
           <div className={cn("flex min-h-0 flex-1 flex-col", panel === "agent" ? null : "hidden")}>
-            <AgentPanel
+            <AiraDeckPanel
               deck={client}
               view={view}
+              Slide={Thumb}
+              kindOf={kindOf}
               target={aira.target}
               hasSlides={aira.hasSlides}
               assetUrl={assets.assetUrl}
