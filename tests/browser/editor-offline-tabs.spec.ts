@@ -79,6 +79,7 @@ function asTheEarlierAppSavedIt(deck: string): Promise<readonly string[]> {
         let scope = ""
         for (const [at, key] of (keys.result as string[]).entries()) {
           const [kind, name] = key.slice(key.indexOf(mark) + mark.length).split("\u0004") as [string, string]
+          if (key.includes(mark) && kind === "role") store.delete(key)
           if (!key.includes(mark) || !["head", "node", "once"].includes(kind)) continue
           scope = key.slice(0, key.indexOf(mark) + mark.length)
           const value = values.result[at]

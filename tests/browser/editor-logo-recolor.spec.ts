@@ -17,7 +17,7 @@ import {
   type Opened,
 } from "./editor-deck"
 import { neutralColorNames } from "./editor-design-art"
-import { dialog, exportButton, printTitles, recordPrints } from "./export-pdf-controls"
+import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 import { covers } from "./gesture"
 import { drop, figmaCopy, pick, pictureIds, pictures, ratioOf } from "./logo-pictures"
 
@@ -205,7 +205,7 @@ for (const name of ["consulting", "midnight"] as const)
     await expect.poll(async () => doom.deckOf(await savedFold(stack, opened)).theme).toEqual(theme)
     for (const id of ids) await expect.poll(() => recolorShown(page, id)).toBe(rgbOf(theme.colors.text))
 
-    await exportButton(page).click()
+    await openExport(page)
     await dialog(page).getByRole("button", { name: exportCopy.action }).click()
     await expect.poll(async () => (await printTitles(page)).length).toBe(1)
     const size = doom.deckOf(await savedFold(stack, opened)).size

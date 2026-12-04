@@ -1,0 +1,7 @@
+export const ink = "#222222"
+export const quiet = "#666666"
+export const page = "#f5f5f2"
+export const edge = "#eaeae7"
+export const button = "#2d6fcd"
+export const card = "#ffffff"
+export const white = "#ffffff"

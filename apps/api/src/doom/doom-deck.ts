@@ -246,7 +246,7 @@ export async function sinceDoom(db: Sql, parsed: { readonly deck: DeckId; readon
     if (edits.length > 0 && bytes > limits.body) break
     edits.push({ ...row.edit, rev: row.rev })
   }
-  return { ok: true, deck: parsed.deck, rev: stored.rev, edits } as const
+  return { ok: true, deck: parsed.deck, rev: stored.rev, role: stored.role ?? undefined, edits } as const
 }
 
 export async function runDoom(db: Sql, parsed: { readonly deck: DeckId; readonly run: string }, email: string) {

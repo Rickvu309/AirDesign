@@ -122,9 +122,9 @@ describe("a deck's status", () => {
 
   it("is blocked while the server refuses to take edits at all, and keeps them to send", async () => {
     const { steer, mine } = await pair()
-    steer.answer({ ok: false, refusal: "owner" })
+    steer.answer({ ok: false, refusal: "session" })
     mine.push([{ node: card, prop: "name", value: "Kept" }])
-    expect(await mine.sync()).toEqual({ ok: false, reason: "blocked", refusal: "owner" })
+    expect(await mine.sync()).toEqual({ ok: false, reason: "blocked", refusal: "session" })
     expect(mine.status()).toEqual({ kind: "blocked" })
     expect(mine.pending()).toHaveLength(1)
   })

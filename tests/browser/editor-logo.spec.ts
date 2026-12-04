@@ -4,7 +4,7 @@ import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
 import { landProps, openEditor, savedNode, serveOriginals, slidePoint, spot } from "./editor-deck"
-import { dialog, exportButton, printTitles, recordPrints } from "./export-pdf-controls"
+import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 import {
   assetOf,
   drop,
@@ -136,7 +136,7 @@ test("a deck of SVG and WebP logos exports as a PDF for the poppler check @pdf",
     await expect.poll(async () => Math.round(((await ratioOf(page, id)) * box.h) / box.w)).toBe(1)
   for (const { id } of boxes) await expect.poll(() => inkShown(page, id)).toBeGreaterThan(0.1)
 
-  await exportButton(page).click()
+  await openExport(page)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(async () => (await printTitles(page)).length).toBe(1)
   const { doomRoutes } = await import("../../packages/catalog/src/index.ts")

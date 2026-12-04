@@ -23,6 +23,7 @@ export type DoomRemote = {
       readonly wait?: boolean
       readonly screenshots?: boolean
       readonly selection?: TabSelection
+      readonly role?: "owner" | "can-edit" | "can-view"
     },
     signal?: AbortSignal,
   ): Promise<DoomCaught>
@@ -75,7 +76,7 @@ export function memoryDoomRemote(start: doom.Edit): DoomRemote {
   const refusal = (name: "deck" | "cursor" | "payload") => ({ ok: false, refusal: name }) as const
 
   function opened(id: DeckId, stored: Stored): DoomOpened {
-    return { ok: true, deck: id, rev: stored.fold.rev, fold: stored.fold }
+    return { ok: true, deck: id, rev: stored.fold.rev, fold: stored.fold, role: "owner" }
   }
 
   function wake(stored: Stored) {
@@ -87,6 +88,7 @@ export function memoryDoomRemote(start: doom.Edit): DoomRemote {
       ok: true,
       deck: id,
       rev: stored.fold.rev,
+      role: "owner",
       edits: stored.log.filter((landed) => landed.rev > rev).map(wire),
     }
   }

@@ -107,3 +107,17 @@ it("queues a leaving account's template images for removal", async () => {
   expect(await queued(key)).toBe(true)
   expect((await stack.admin.query("select key from deck.template_media where key = $1", [key])).rows).toEqual([])
 })
+
+it("drops an image from the template when a republished snapshot no longer holds it, and queues it for removal", async () => {
+  const { deck, template, sha, key } = await published(author, "removed")
+  const media = async () =>
+    (await stack.admin.query("select sha256 from deck.template_media where template_id = $1", [template])).rows
+  expect(await media()).toEqual([{ sha256: sha }])
+  expect((await stack.edit(author, deck, [{ node: "p:1", prop: "parent", value: null }] as never)).ok).toBe(true)
+  expect((await stack.post(templateRoutes.publish.path, { template }, author)).ok).toBe(true)
+  expect(await media()).toEqual([])
+  expect(await queued(key)).toBe(true)
+  const made = await stack.post(templateRoutes.use.path, { template }, reader)
+  expect(made.ok).toBe(true)
+  expect((await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: sha }, reader)).ok).toBe(false)
+})

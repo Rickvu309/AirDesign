@@ -51,6 +51,7 @@ import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oa
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
 import { templateRedactor } from "./aira/template-redaction.js"
+import { mailTeller } from "./doom/share-mail.js"
 import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
@@ -349,6 +350,10 @@ async function mcpRoute(visit: Visit): Promise<void> {
       ...agentHost({
         deck: options.deck,
         email: called.email,
+        people: (emails) => accountPeople(options.session, emails),
+        tell: mailTeller(options.send, options.publicOrigin),
+        mint,
+        redact: templateRedactor({ db: options.session, now, fonts: options.fonts, aira: options.aira, mint }),
         fonts: options.fonts,
         ...(options.originals === undefined ? {} : { originals: options.originals }),
         ...(options.imageNet === undefined ? {} : { imageNet: options.imageNet }),

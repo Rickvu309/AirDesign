@@ -25,7 +25,9 @@ import {
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
 import { readRunRedo } from "./doom-run-redo.js"
 import { keepMedia, storedPixelSize } from "./media.js"
-import { findTemplates, getTemplate, useTemplate } from "./templates.js"
+import { type RedactTemplate, findTemplates, getTemplate, useTemplate } from "./templates.js"
+import { agentSharing } from "./agent-sharing.js"
+import type { PeopleOf, Tell } from "./deck-share.js"
 
 const measureBudget = 2_500
 
@@ -87,6 +89,10 @@ const slideKey = (fold: doom.Doom, slide: doom.NodeId) =>
 export type AgentHostDeps = {
   readonly deck: Sql
   readonly email: string
+  readonly people: PeopleOf
+  readonly tell: Tell
+  readonly mint: () => string
+  readonly redact: RedactTemplate
   readonly fonts: FontSource
   readonly originals?: OriginalStore
   readonly imageNet?: PinnedNet
@@ -135,6 +141,21 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
   const missing = { ok: false, refusal: "missing" } as const
   return {
     account: email,
+    sharing: async (ask) => {
+      try {
+        return await agentSharing(ask, {
+          db,
+          email,
+          people: deps.people,
+          tell: deps.tell,
+          originals: deps.originals,
+          mint: deps.mint,
+          redact: deps.redact,
+        })
+      } catch {
+        return { ok: false, refusal: "server" }
+      }
+    },
     templates: guarded(async (asked) => {
       const found = await findTemplates(db, asked, email)
       return { ok: true, templates: found.templates as readonly TemplateSummary[] }

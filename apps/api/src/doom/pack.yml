@@ -18,6 +18,7 @@ public:
   - idle-runs.ts
   - media.ts
   - original.ts
+  - share-mail.ts
   - share-route.ts
   - templates.ts
 owns_tables:
@@ -26,6 +27,7 @@ owns_tables:
   - deck.doom_agent_read
   - deck.doom_edit
   - deck.doom_node
+  - deck.invite_mail
   - deck.media
   - deck.original_delete
   - deck.template

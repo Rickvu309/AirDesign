@@ -58,6 +58,7 @@ export async function sharingStack(options: { readonly mint?: () => string } = {
     base,
     post,
     emailOf,
+    mailsTo: (email: string) => mails.filter((mail) => mail.to === email),
     signIn: async (email: string): Promise<Person> => ({ email, cookie: await signInByCode(base, mails, email) }),
     person: async (label: string): Promise<Person> => {
       const email = emailOf(label)

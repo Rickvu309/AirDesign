@@ -145,7 +145,14 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       const following = ask(base, "POST", "/doom/since", { deck: made.deck, rev, wait: true }, cookie)
       await new Promise((resolve) => setTimeout(resolve, 60))
       const reading = read(client, made.deck, { slide: slides[0] })
-      expect((await following).json).toEqual({ ok: true, deck: made.deck, rev, edits: [], screenshots: true })
+      expect((await following).json).toEqual({
+        ok: true,
+        deck: made.deck,
+        rev,
+        role: "owner",
+        edits: [],
+        screenshots: true,
+      })
       await reading
     } finally {
       await client.close()
@@ -160,9 +167,9 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       const reading = read(client, made.deck, { slide: slides[0] })
       await new Promise((resolve) => setTimeout(resolve, 40))
       const next = ask(base, "POST", "/doom/since", { deck: made.deck, rev, wait: true }, cookie)
-      expect((await next).json).toEqual({ ok: true, deck: made.deck, rev, edits: [], screenshots: true })
+      expect((await next).json).toEqual({ ok: true, deck: made.deck, rev, role: "owner", edits: [], screenshots: true })
       const told = ask(base, "POST", "/doom/since", { deck: made.deck, rev, screenshots: true }, cookie)
-      expect((await told).json).toEqual({ ok: true, deck: made.deck, rev, edits: [] })
+      expect((await told).json).toEqual({ ok: true, deck: made.deck, rev, role: "owner", edits: [] })
       await reading
     } finally {
       await client.close()
@@ -220,7 +227,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       expect((answer.structuredContent as { note: string }).note).toContain("none is open")
       expect((answer.content as readonly Block[]).some((block) => block.type === "image")).toBe(false)
       const told = await ask(base, "POST", "/doom/since", { deck: made.deck, rev }, cookie)
-      expect(told.json).toEqual({ ok: true, deck: made.deck, rev, edits: [] })
+      expect(told.json).toEqual({ ok: true, deck: made.deck, rev, role: "owner", edits: [] })
     } finally {
       await client.close()
     }

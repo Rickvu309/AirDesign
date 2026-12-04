@@ -9,6 +9,7 @@ import { type DeckId, deckInput, deckPattern, emailInput, inputRefusal, readInpu
 export const deckRoles = ["can-view", "can-edit"] as const
 export const linkAccesses = ["restricted", "everyone"] as const
 export const templateVisibilities = ["restricted", "everyone", "community"] as const
+export const inviteMails = ["sent", "held"] as const
 export const templateScopes = ["mine", "shared", "community"] as const
 export const templateLimits = { name: 100, description: 500, tags: 8, tag: 24, page: 60, people: 100 } as const
 
@@ -67,6 +68,7 @@ const readPublish = readInput(
     name: text(templateLimits.name).optional(),
     description: text(templateLimits.description).optional(),
     tags: z.array(tagInput).max(templateLimits.tags).optional(),
+    visibility: z.enum(templateVisibilities).optional(),
   }),
   inputRefusal,
 )
@@ -104,6 +106,7 @@ const deckPeople = z.object({
   role: z.enum(["owner", ...deckRoles]),
   link: z.object({ access: z.enum(linkAccesses), role: z.enum(deckRoles) }),
   people: z.array(deckPerson),
+  invite: z.enum(inviteMails).optional(),
 })
 const sharedDecks = z.object({
   decks: z.array(z.object({ deck: deckId, name: z.string(), edited: when, role: z.enum(deckRoles) })),
@@ -145,6 +148,7 @@ const templatePeople = z.object({
       invitedAt: when.optional(),
     }),
   ),
+  invite: z.enum(inviteMails).optional(),
 })
 const templateUsed = z.object({ deck: deckId })
 const templatePreview = z.object({

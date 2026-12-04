@@ -12,6 +12,7 @@ type Following = {
   readonly apply: (edits: readonly unknown[]) => boolean
   readonly tell: () => void
   readonly send?: () => void
+  readonly role?: () => "owner" | "can-edit" | "can-view" | undefined
   readonly pause?: ((ms: number, signal?: AbortSignal) => Promise<void>) | undefined
 }
 
@@ -31,7 +32,18 @@ const waitFor = (ms: number, signal?: AbortSignal) =>
     signal?.addEventListener("abort", finish, { once: true })
   })
 
-export function followDoom({ deck, remote, revision, leave, resync, apply, tell, send, pause = waitFor }: Following) {
+export function followDoom({
+  deck,
+  remote,
+  revision,
+  leave,
+  resync,
+  apply,
+  tell,
+  send,
+  role = () => undefined,
+  pause = waitFor,
+}: Following) {
   let held: AbortController | undefined
   const selectionChanged = Symbol()
   let selection: Parameters<DoomRemote["since"]>[0]["selection"]
@@ -54,6 +66,7 @@ export function followDoom({ deck, remote, revision, leave, resync, apply, tell,
       retry = Math.min(retry * 2, maxRetryMilliseconds)
     }
     while (!signal.aborted) {
+      const known = role()
       const request = new AbortController()
       held = request
       try {
@@ -64,11 +77,12 @@ export function followDoom({ deck, remote, revision, leave, resync, apply, tell,
             wait,
             ...(selection === undefined ? {} : { selection }),
             ...(screenshotsWanted() ? { screenshots: true } : {}),
+            ...(known === undefined ? {} : { role: known }),
           },
           AbortSignal.any([signal, request.signal]),
         )
         if (signal.aborted) return "stopped"
-        if (!answer.ok && answer.refusal === "deck") return await leave()
+        if (!answer.ok && (answer.refusal === "deck" || answer.refusal === "owner")) return await leave()
         if (!answer.ok) {
           if (answer.refusal === "cursor") await resync()
           await backoff()

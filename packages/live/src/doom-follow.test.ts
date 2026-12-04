@@ -28,7 +28,13 @@ function following(since: DoomRemote["since"]) {
 afterEach(() => vi.useRealTimers())
 
 describe("following a deck after errors", () => {
-  it.each(["owner", "session", "payload", "cursor", "server", "connection"] as const)(
+  it("leaves once the server says the person no longer has access", async () => {
+    const client = following(async () => ({ ok: false, refusal: "owner" }))
+    await client.start()
+    expect(client.leave).toHaveBeenCalledOnce()
+  })
+
+  it.each(["session", "payload", "cursor", "server", "connection"] as const)(
     "backs off repeated %s errors up to thirty seconds and cancels the wait on close",
     async (refusal) => {
       vi.useFakeTimers()

@@ -48,6 +48,7 @@ export {
   readTemplatesAsk,
   type AgentTemplateScope,
 } from "./template-script-wire.js"
+export { readShareAsk, shareAskFields, shareVerbs, type ShareAsk, type ShareVerb } from "./share-script-wire.js"
 export { isSlideFormat, readSlideFormat, slideFormats, type SlideFormat } from "./slide-format.js"
 export { readDeckName } from "./deck-name.js"
 

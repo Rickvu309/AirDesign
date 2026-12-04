@@ -5,12 +5,13 @@ import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import { editorRoutes } from "../../apps/web/src/editor/editor-routes"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
+import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test, type Stack } from "./api-stack"
 import { covers } from "./gesture"
 import { landNodes, landOffScreen, openEditor, savedSlides, spot, type Opened } from "./editor-deck"
-import { dialog, exportButton, printTitles, recordPrints } from "./export-pdf-controls"
+import { dialog, openExport, printTitles, recordPrints, shareButton } from "./export-pdf-controls"
 import { openScreen } from "./open-screen"
 import { pdfPages } from "./pdf-file"
 
@@ -18,10 +19,9 @@ test.use({ viewport: { width: 1600, height: 1000 } })
 
 const printPages = (page: Page) => page.locator("[data-print-sheet] [data-print-page]")
 
-async function choose(page: Page, field: string, option: string): Promise<void> {
-  await dialog(page).getByRole("combobox", { name: field }).click()
-  await page.getByRole("option", { name: option, exact: true }).click()
-  await expect(dialog(page).getByRole("combobox", { name: field })).toContainText(option)
+async function choose(page: Page, option: string): Promise<void> {
+  await dialog(page).getByRole("radio", { name: option, exact: true }).click()
+  await expect(dialog(page).getByRole("radio", { name: option, exact: true })).toBeChecked()
 }
 
 async function deckOfSlides(page: Page, stack: Stack, opened: Opened, count: number): Promise<readonly string[]> {
@@ -78,12 +78,11 @@ test("Export prints every slide on its own 16:9 page under the deck's name, with
   await page.locator('[data-slide-entry="1"]').click()
   await expect(page.locator('[data-slide-box] [data-node="t:7"]')).toContainText("Read the board pack")
 
-  await exportButton(page).click()
-  await expect(dialog(page).getByRole("button", { name: exportCopy.action })).toBeFocused()
-  await expect(dialog(page).getByRole("combobox")).toHaveCount(1)
-  await expect(dialog(page).getByRole("combobox", { name: exportCopy.slides })).toContainText(exportCopy.allSlides)
+  await openExport(page)
+  await expect(dialog(page).getByRole("radio", { name: templateCopy.exportAllSlides(3), exact: true })).toBeChecked()
+  await expect(dialog(page).getByRole("radio", { name: "PDF", exact: true })).toBeChecked()
   await expect(dialog(page)).toContainText(exportCopy.printWindow)
-  await page.keyboard.press("Enter")
+  await dialog(page).getByRole("button", { name: exportCopy.action }).press("Enter")
 
   await expect.poll(() => printTitles(page)).toEqual(["Q3 Board final"])
   await expect(dialog(page)).toHaveCount(0)
@@ -119,7 +118,7 @@ test("counts each PDF export whose print dialog closes, including Cancel, and ke
   )
   await deckOfSlides(page, stack, opened, 2)
 
-  await exportButton(page).click()
+  await openExport(page)
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect(printPages(page)).toHaveCount(2)
@@ -134,7 +133,7 @@ test("counts each PDF export whose print dialog closes, including Cancel, and ke
 
   await page.keyboard.press("ControlOrMeta+p")
   await page.getByText(editorCopy.exportPdf, { exact: true }).click()
-  await choose(page, exportCopy.slides, exportCopy.currentSlide)
+  await choose(page, templateCopy.exportCurrentSlide)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(() => printTitles(page)).toHaveLength(2)
   expect(reports).toEqual([{ slides: 2 }])
@@ -154,7 +153,7 @@ test("a library theme repaints every page of a PDF", async ({ page, context, sta
   await page.getByRole("combobox", { name: /^Change theme/ }).click()
   await page.getByRole("option", { name: "Midnight", exact: true }).click()
 
-  await exportButton(page).click()
+  await openExport(page)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(() => printTitles(page)).toHaveLength(1)
   const pages = pdfPages(await page.pdf({ preferCSSPageSize: true, printBackground: true }))
@@ -177,8 +176,8 @@ test("the current slide or a range prints only those slides, and a wrong range s
   const slides = await deckOfSlides(page, stack, opened, 3)
   await page.locator('[data-slide-entry="2"]').click()
 
-  await exportButton(page).click()
-  await choose(page, exportCopy.slides, exportCopy.currentSlide)
+  await openExport(page)
+  await choose(page, templateCopy.exportCurrentSlide)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(async () => (await printTitles(page)).length).toBe(1)
   await expect(printPages(page)).toHaveCount(1)
@@ -186,8 +185,8 @@ test("the current slide or a range prints only those slides, and a wrong range s
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
   await expect(dialog(page)).toHaveCount(0)
 
-  await exportButton(page).click()
-  await choose(page, exportCopy.slides, exportCopy.range)
+  await openExport(page)
+  await choose(page, templateCopy.exportRangeSlides)
   await dialog(page)
     .and(page.locator("[data-open]:not([data-starting-style])"))
     .evaluate(async (popup) => {
@@ -262,8 +261,8 @@ test("exporting the current slide works when a font on another slide fails", asy
   ])
   await expect(page.locator('[data-slide-entry="2"] [data-node="t:22"] [data-font-pending]')).toBeVisible()
 
-  await exportButton(page).click()
-  await choose(page, exportCopy.slides, exportCopy.currentSlide)
+  await openExport(page)
+  await choose(page, templateCopy.exportCurrentSlide)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(async () => (await printTitles(page)).length).toBe(1)
   await expect(printPages(page)).toHaveCount(1)
@@ -303,9 +302,9 @@ test("Ctrl or Cmd+P opens the actions bar, whose Export as PDF opens Export; the
   await actions.getByRole("option", { name: editorCopy.exportPdf }).click()
   await expect(actions).toHaveCount(0)
   await expect(dialog(page)).toBeVisible()
-  await choose(page, exportCopy.slides, exportCopy.currentSlide)
+  await choose(page, templateCopy.exportCurrentSlide)
   await page.keyboard.press("ControlOrMeta+p")
-  await expect(dialog(page).getByRole("combobox", { name: exportCopy.slides })).toContainText(exportCopy.currentSlide)
+  await expect(dialog(page).getByRole("radio", { name: templateCopy.exportCurrentSlide, exact: true })).toBeChecked()
   await page.keyboard.press("Escape")
   await expect(dialog(page)).toHaveCount(0)
 
@@ -322,14 +321,14 @@ test("Ctrl or Cmd+P opens the actions bar, whose Export as PDF opens Export; the
   expect(await printTitles(page)).toEqual([])
 })
 
-test("Escape closes the dialog, focus returns to Export, and nothing prints", async ({ page, context, stack }) => {
+test("Escape closes the dialog, focus returns to Share, and nothing prints", async ({ page, context, stack }) => {
   await recordPrints(page)
   await openEditor(page, context, stack)
-  await exportButton(page).click()
+  await openExport(page)
   await expect(dialog(page)).toBeVisible()
   await page.keyboard.press("Escape")
   await expect(dialog(page)).toHaveCount(0)
-  await expect(exportButton(page)).toBeFocused()
+  await expect(shareButton(page)).toBeFocused()
   await expect(printPages(page)).toHaveCount(0)
   expect(await printTitles(page)).toEqual([])
 })
@@ -351,7 +350,7 @@ test("a picture that never arrives fails the export after a wait, and Try again 
     },
   ])
   await expect(page.locator('[data-slide-box] [data-node="t:9"]')).toHaveCount(1)
-  await exportButton(page).click()
+  await openExport(page)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect(dialog(page).getByRole("button", { name: exportCopy.exporting })).toBeDisabled()
   await page.clock.fastForward(30_000)
@@ -377,7 +376,7 @@ test("a picture that never arrives fails the export after a wait, and Try again 
 test("the sample deck exports as a PDF for the poppler check @pdf", async ({ page }) => {
   await recordPrints(page)
   await openScreen(page, editorRoutes.agentComplete)
-  await exportButton(page).click()
+  await openExport(page)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(() => printTitles(page)).toEqual(["Annual strategy review"])
   await expect(printPages(page)).toHaveCount(7)
@@ -429,7 +428,7 @@ for (const font of ["slow", "failed"] as const) {
       await page.reload({ waitUntil: "domcontentloaded" })
       await expect(page.locator("[data-editor-ready]")).toBeVisible()
       await expect(page.locator('[data-slide-box] [data-node="t:7"] [data-font-pending]')).toBeVisible()
-      await exportButton(page).click()
+      await openExport(page)
       await dialog(page).getByRole("button", { name: exportCopy.action }).click()
       if (font === "failed") {
         await expect(page.getByText(/Unable to load a font in these slides/)).toBeVisible()

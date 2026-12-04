@@ -1,3 +1,4 @@
+import { morePool, type TemplatePage } from "@/templates/template-pages"
 import { useEffect, useState } from "react"
 import { signOut } from "@/account/sign-out"
 import { Button } from "@/components/ui/button"
@@ -17,7 +18,7 @@ import {
   type CommunityTab,
   type ListedTemplate,
 } from "@/templates/listed-template"
-import { listTemplates, usePaintStart, type TemplatePage } from "@/templates/template-request"
+import { listTemplates, usePaintStart } from "@/templates/template-request"
 import { templatePaths } from "@/templates/template-routes"
 import { TemplateSlideFrame } from "@/templates/template-slide-frame"
 
@@ -333,7 +334,7 @@ export function CommunityPage({ navigate }: { readonly navigate: (path: string) 
   const load = () => {
     for (const each of communityTabs)
       void listTemplates(each).then((page) => {
-        if (page === undefined) setFailed(true)
+        if (page === undefined || page === "restart") setFailed(true)
         else setPools((was) => ({ ...was, [each]: page }))
       })
   }
@@ -356,16 +357,12 @@ export function CommunityPage({ navigate }: { readonly navigate: (path: string) 
       }}
       loadingMore={loadingMore}
       onMore={(each) => {
-        const after = pools[each]?.next
-        if (after === undefined) return
+        const held = pools[each]
+        if (held?.next === undefined) return
         setLoadingMore(true)
-        void listTemplates(each, after).then((page) => {
+        void morePool(held, (after) => listTemplates(each, after)).then((grown) => {
           setLoadingMore(false)
-          if (page === undefined) return
-          setPools((was) => ({
-            ...was,
-            [each]: { templates: [...(was[each]?.templates ?? []), ...page.templates], next: page.next },
-          }))
+          if (grown !== undefined) setPools((was) => ({ ...was, [each]: grown }))
         })
       }}
     />

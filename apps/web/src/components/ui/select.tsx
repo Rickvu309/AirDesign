@@ -25,7 +25,7 @@ function SelectTrigger({
   ...props
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default" | "dense"
-  variant?: "default" | "panel"
+  variant?: "default" | "panel" | "quiet"
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -36,6 +36,8 @@ function SelectTrigger({
         variant === "panel" &&
           "rounded-[var(--shape-control)] border-0 bg-white shadow-[inset_0px_0px_0px_1px_var(--field-edge)] data-inherited:text-quiet",
         size === "dense" && "h-[var(--control-dense)] text-[length:var(--type-caption)]",
+        variant === "quiet" &&
+          "h-7 gap-1 rounded-md border-0 bg-transparent pr-1.5 pl-2 text-[length:var(--type-caption)] font-medium text-quiet transition-colors duration-150 hover:bg-canvas hover:text-foreground [&_svg]:size-3.5",
         className,
       )}
       {...props}
@@ -54,9 +56,12 @@ function SelectContent({
   align = "center",
   alignOffset = 0,
   alignItemWithTrigger = true,
+  variant = "default",
   ...props
-}: SelectPrimitive.Popup.Props &
-  Pick<SelectPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger">) {
+}: SelectPrimitive.Popup.Props & { variant?: "default" | "menu" } & Pick<
+    SelectPrimitive.Positioner.Props,
+    "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
+  >) {
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -71,6 +76,7 @@ function SelectContent({
           data-slot="select-content"
           className={cn(
             "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10",
+            variant === "menu" && "p-1",
             className,
           )}
           {...props}
@@ -100,13 +106,15 @@ function SelectItem({
   check = "end",
   variant = "default",
   ...props
-}: SelectPrimitive.Item.Props & { check?: "start" | "end"; variant?: "default" | "panel" }) {
+}: SelectPrimitive.Item.Props & { check?: "start" | "end"; variant?: "default" | "panel" | "dense" | "danger" }) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
         "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         variant === "default" && "not-data-[variant=destructive]:focus:**:text-accent-foreground",
+        variant === "dense" && "text-[length:var(--type-dense)]",
+        variant === "danger" && "text-[length:var(--type-dense)] text-danger-text focus:text-danger-text",
         check === "start" ? "pr-2 pl-8" : "pr-8 pl-1.5",
         className,
       )}

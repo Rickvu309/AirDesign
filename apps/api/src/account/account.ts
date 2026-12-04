@@ -1,9 +1,8 @@
 import { createHash, randomBytes, randomInt } from "node:crypto"
-import { Pool } from "pg"
 
 import { signLink, type Sender } from "../platform/mail.js"
 import { signInMail } from "./sign-in-mail.js"
-import type { Sql } from "../platform/pool.js"
+import { type Sql, withLock } from "../platform/pool.js"
 
 const reserveSql = `
 with recent as (
@@ -104,26 +103,7 @@ function digest(value: string): string {
 }
 
 export async function withAddress<T>(db: Sql, email: string, run: (client: Sql) => Promise<T>): Promise<T> {
-  const owned = db instanceof Pool ? await db.connect() : undefined
-  const client = owned ?? db
-  let broken: Error | undefined
-  const noteBroken = (error: Error): void => {
-    broken = error
-  }
-  owned?.on("error", noteBroken)
-  try {
-    await client.query("begin")
-    await client.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [email])
-    const value = await run(client)
-    await client.query("commit")
-    return value
-  } catch (error) {
-    await client.query("rollback").catch(noteBroken)
-    throw error
-  } finally {
-    owned?.off("error", noteBroken)
-    owned?.release(broken)
-  }
+  return withLock(db, email, run)
 }
 
 async function dropSend(db: Sql, email: string, id: string): Promise<void> {

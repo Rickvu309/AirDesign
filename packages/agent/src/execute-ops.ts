@@ -47,6 +47,7 @@ export type Plan = {
   view: doom.Doom
   ops: number
   read: boolean
+  shared?: boolean
   readonly intents: doom.Intent[]
   readonly intentOps: { readonly op: number; readonly verb: Verb }[]
   readonly changedWrites: Set<doom.Write>

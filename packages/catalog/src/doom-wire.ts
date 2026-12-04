@@ -50,6 +50,7 @@ export type DoomCaught = DoomResult<{
   readonly rev: number
   readonly edits: readonly unknown[]
   readonly screenshots?: true
+  readonly role?: "owner" | "can-edit" | "can-view"
 }>
 
 export type DoomRan = DoomResult<{
@@ -101,6 +102,7 @@ export const readDoomSince = readInput(
     wait: z.boolean().optional(),
     screenshots: z.boolean().optional(),
     selection: selectionInput.optional(),
+    role: z.enum(["owner", "can-edit", "can-view"]).optional(),
   }),
   inputRefusal,
 )
@@ -158,6 +160,12 @@ function decode<Value>(
 }
 
 const openRoles = ["owner", "can-edit", "can-view"] as const
+type OpenRole = (typeof openRoles)[number]
+
+function roleOf(raw: unknown): { readonly role?: OpenRole } {
+  const role = openRoles.find((known) => known === raw)
+  return role === undefined ? {} : { role }
+}
 
 const opened = decode((body, deck) => {
   const fold = doom.readFold(body.fold)
@@ -175,6 +183,7 @@ const caught = decode((body, deck) =>
         rev: body.rev,
         edits: body.edits as unknown[],
         ...(body.screenshots === true ? { screenshots: true as const } : {}),
+        ...roleOf(body.role),
       }
     : undefined,
 )

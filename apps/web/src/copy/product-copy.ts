@@ -127,7 +127,6 @@ export const productCopy = {
   storyHeadline: "What story do you want to tell?",
   moreIdeas: "More ideas",
   makeDeck: "Make deck",
-  exportDeck: "Export",
   blankDeck: "Blank deck",
 } as const
 

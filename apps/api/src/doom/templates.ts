@@ -12,7 +12,7 @@ import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { canListInCommunity } from "./deck-access.js"
 import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck-clone.js"
-import type { PeopleOf } from "./deck-share.js"
+import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
 
 type Refused = {
@@ -103,7 +103,7 @@ with published as (
     name = coalesce($3, t.name), description = coalesce($4, t.description), tags = coalesce($5::text[], t.tags),
     author_name = coalesce($6, t.author_name), author_handle = coalesce($7, t.author_handle),
     published_fold = $8::jsonb, preview_fold = $9::jsonb, published_rev = $10, published_at = now(),
-    slide_count = $11, slide_outline = $12::jsonb, theme_summary = $13::jsonb
+    slide_count = $11, slide_outline = $12::jsonb, theme_summary = $13::jsonb, visibility = coalesce($15, t.visibility)
   where t.id = $1 and t.owner = $2 and exists (select 1 from deck.doom d where d.id = t.deck and d.owner = t.owner)
   returning t.id
 ), kept as (
@@ -111,6 +111,14 @@ with published as (
   select published.id, m.sha256, m.key, m.bytes
   from published, jsonb_to_recordset($14::jsonb) as m(sha256 text, key text, bytes integer)
   on conflict do nothing
+), unheld as (
+  delete from deck.template_media media using published
+  where media.template_id = published.id and not (media.sha256 = any($16::text[]))
+  returning media.key
+), queued as (
+  insert into deck.original_delete (key, owner, expires)
+  select unheld.key, $2, now() + interval '15 minutes' from unheld
+  on conflict (key) do nothing
 )
 select id from published`
 
@@ -294,20 +302,25 @@ export async function shareTemplate(
   parsed: { readonly template: string; readonly email: string },
   email: string,
   people: PeopleOf,
+  tell: Tell,
 ) {
   const row = await owned(db, parsed.template, email)
   if ("ok" in row) return row
   if (parsed.email === email) return refused("field")
-  const placed = await db.query(
+  const placed = await db.query<{ fresh: boolean }>(
     `insert into deck.template_share (template_id, email)
     select $1, $2 where (select count(*) from deck.template_share where template_id = $1) < $3
       or exists (select 1 from deck.template_share where template_id = $1 and email = $2)
     on conflict (template_id, email) do update set email = excluded.email
-    returning email`,
+    returning email, xmax = 0 as fresh`,
     [parsed.template, parsed.email, templateLimits.people],
   )
-  if (placed.rows.length === 0) return refused("limit")
-  return templatePeople(db, parsed, email, people)
+  const placedRow = placed.rows[0]
+  if (placedRow === undefined) return refused("limit")
+  const answer = await templatePeople(db, parsed, email, people)
+  if (!placedRow.fresh || !answer.ok) return answer
+  const invite = { kind: "template", id: parsed.template, by: row.author_name, name: row.name } as const
+  return { ...answer, ...(await inviteOnce(db, email, parsed.email, invite, tell)) }
 }
 
 export async function unshareTemplate(
@@ -357,6 +370,7 @@ export async function publishTemplate(
     readonly name?: string | undefined
     readonly description?: string | undefined
     readonly tags?: readonly string[] | undefined
+    readonly visibility?: TemplateVisibility | undefined
   },
   email: string,
   people: PeopleOf,
@@ -399,6 +413,8 @@ export async function publishTemplate(
     JSON.stringify(slides.map((slide) => slideTitle(clean, slide))),
     JSON.stringify(themeSummaryOf(clean)),
     JSON.stringify(copied),
+    parsed.visibility ?? null,
+    [...doom.imageAssets(clean)],
   ])
   if (landed.rows.length === 0) {
     await dropCopies(db, copied, email)

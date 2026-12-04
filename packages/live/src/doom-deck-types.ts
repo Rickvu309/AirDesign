@@ -39,6 +39,8 @@ export type Synced =
   | { readonly ok: false; readonly reason: "offline" }
   | { readonly ok: false; readonly reason: "blocked"; readonly refusal: DoomRefusal["refusal"] }
 
+export type DeckRole = "owner" | "can-edit" | "can-view"
+
 export type DoomView = {
   readonly deck: DeckId
   view(): doom.Doom
@@ -51,6 +53,8 @@ export type DoomView = {
 }
 
 export type DoomDeck = DoomView & {
+  role(): DeckRole | undefined
+  lost(): number
   pending(): readonly doom.Edit[]
   notices(): readonly Notice[]
   rebuildNotice(): string | null

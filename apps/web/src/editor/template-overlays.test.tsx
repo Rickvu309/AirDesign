@@ -16,6 +16,7 @@ const mode = (more: Partial<TemplateMode>): TemplateMode => ({
   canMake: true,
   making: false,
   make: () => undefined,
+  fromShare: undefined,
   offer: undefined,
   postExport: false,
   ...more,

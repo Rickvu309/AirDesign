@@ -95,7 +95,7 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
       const [slide] = doom.slidesOf(fold).map((each) => each.id)
       const key = createHash("sha256").update(doom.slideKeyText(fold, slide!)).digest("hex")
       const quiet = await app.callTool({ name: viewTools.since, arguments: { deck, rev: opened.rev, wait: true } })
-      expect(quiet.structuredContent).toEqual({ ok: true, deck, rev: opened.rev, edits: [] })
+      expect(quiet.structuredContent).toEqual({ ok: true, deck, rev: opened.rev, role: "owner", edits: [] })
 
       const held = app.callTool({ name: viewTools.since, arguments: { deck, rev: opened.rev, wait: true } })
       const asked = agent.callTool({

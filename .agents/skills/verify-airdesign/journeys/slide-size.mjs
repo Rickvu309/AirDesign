@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { expect } from "@playwright/test"
-import { exportCopy, productCopy, settingsCopy } from "../bin/product-copy.mjs"
+import { exportCopy, productCopy, settingsCopy, templateCopy } from "../bin/product-copy.mjs"
 
 const ratioOf = (box) => Math.round((box.width / box.height) * 100) / 100
 
@@ -72,11 +72,9 @@ export default async function drive(kit) {
   })
   await page.reload()
   await page.locator("[data-editor-ready]").waitFor()
-  await page.getByRole("button", { name: productCopy.exportDeck, exact: true }).click()
-  await page
-    .getByRole("dialog", { name: exportCopy.title })
-    .getByRole("button", { name: exportCopy.action, exact: true })
-    .click()
+  await page.getByRole("button", { name: templateCopy.share, exact: true }).click()
+  await page.getByRole("tab", { name: templateCopy.exportTab }).click()
+  await page.getByRole("dialog").getByRole("button", { name: exportCopy.action, exact: true }).click()
   await expect(page.locator("[data-print-page]")).toHaveCount(1)
   const out = dirname(await capture("slide-size-print"))
   const pdfPath = join(out, "slide-size.pdf")

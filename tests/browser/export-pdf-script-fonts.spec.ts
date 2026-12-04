@@ -3,7 +3,7 @@ import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import { fontRoutes } from "../../packages/fonts/src/index.ts"
 import { test } from "./api-stack"
 import { clickSlide, openEditor } from "./editor-deck"
-import { dialog, exportButton, printTitles, recordPrints } from "./export-pdf-controls"
+import { dialog, openExport, printTitles, recordPrints } from "./export-pdf-controls"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -40,7 +40,7 @@ test("Japanese and Korean typed in Inter use served script faces in the canvas, 
   }
   await expectScriptFaces("[data-slide-box]")
   await expectScriptFaces("[data-slide-thumb]")
-  await exportButton(page).click()
+  await openExport(page)
   await dialog(page).getByRole("button", { name: exportCopy.action }).click()
   await expect.poll(() => printTitles(page)).toHaveLength(1)
   await expectScriptFaces("[data-print-page]")

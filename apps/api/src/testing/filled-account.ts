@@ -160,6 +160,7 @@ export const accountTables = [
   ["deck.template", "owner = $1", "email"],
   ["deck.template_media", "template_id in (select id from deck.template where owner = $1)", "email"],
   ["deck.template_share", "template_id in (select id from deck.template where owner = $1)", "email"],
+  ["deck.invite_mail", "owner = $1", "email"],
   ["deck.doom_agent_read", "deck = any($1::text[])", "decks"],
   ["deck.doom_edit", "deck in (select id from deck.doom where owner = $1)", "email"],
   ["deck.doom_node", "deck in (select id from deck.doom where owner = $1)", "email"],

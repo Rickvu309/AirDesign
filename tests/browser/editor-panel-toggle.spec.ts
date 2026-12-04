@@ -5,7 +5,7 @@ import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { airaCopy } from "../../apps/web/src/copy/aira-copy"
-import { exportCopy } from "../../apps/web/src/copy/export-copy"
+import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { zoomCopy, zoomToOf } from "../../apps/web/src/copy/product-copy"
 import { test } from "./api-stack"
 import { clickSlide, openEditor, selectedIds } from "./editor-deck"
@@ -113,7 +113,7 @@ test("with the panel closed the selection, zoom, Present, Export and a running A
   await expect(present).toBeFocused()
   await expect(toggle(page)).toHaveAttribute("aria-expanded", "false")
 
-  await page.getByRole("button", { name: exportCopy.title, exact: true }).click()
+  await page.getByRole("button", { name: templateCopy.share, exact: true }).click()
   await expect(page.getByRole("dialog")).toBeVisible()
   await page.keyboard.press("Escape")
   await expect(page.getByRole("dialog")).toHaveCount(0)
@@ -151,7 +151,7 @@ test("at the smallest window the app lays out for, the closed panel's bar stays 
     await page.setViewportSize({ width, height: 720 })
     const bar = await toggle(page).boundingBox()
     const side = await page.locator("[data-editor-sidebar]").boundingBox()
-    const exported = await page.getByRole("button", { name: exportCopy.title, exact: true }).boundingBox()
+    const exported = await page.getByRole("button", { name: templateCopy.share, exact: true }).boundingBox()
     expect(bar?.x ?? 0).toBeGreaterThan((side?.x ?? 0) + (side?.width ?? 0))
     expect((exported?.x ?? 0) + (exported?.width ?? 0)).toBeLessThanOrEqual(width)
   }

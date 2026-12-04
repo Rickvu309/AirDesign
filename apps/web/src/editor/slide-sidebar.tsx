@@ -229,12 +229,16 @@ function DeckStrip({
       reachable={reachable === `slide:${String(index)}`}
       onSelect={(how) => press(index, how)}
       onKeyDown={(event) => onSlideKey(strip, index, event, announce, setChange(index))}
-      onChoose={(change) => {
-        following.current = true
-        const onSet = setChange(index)
-        if (onSet === null) runSlideChange(strip, index, change, announce)
-        else onSet(change)
-      }}
+      onChoose={
+        !changesSlides(strip)
+          ? undefined
+          : (change) => {
+              following.current = true
+              const onSet = setChange(index)
+              if (onSet === null) runSlideChange(strip, index, change, announce)
+              else onSet(change)
+            }
+      }
       onPointerDown={strip.onMove === undefined ? undefined : (event) => onPointerDown(index, event)}
     >
       <span className="relative block shrink-0">
@@ -274,31 +278,33 @@ function DeckStrip({
   }
   return (
     <>
-      <div className="flex px-3 pb-2 max-xl:px-2">
-        <div className={cn("flex h-7 flex-1 items-center rounded-lg bg-white", surfaceShadow)}>
-          <NewSlideMenu
-            layouts={canAdd ? (strip.layouts ?? []) : []}
-            source={strip.layoutPictures}
-            onChoose={(part) => {
-              strip.onAdd?.(part)
-            }}
-          />
-          <span className="block h-7 w-px bg-[var(--field-edge)]" />
-          <Button
-            type="button"
-            variant="ghost"
-            className="h-7 w-8 rounded-l-none rounded-r-lg px-0 text-foreground hover:bg-black/4 active:translate-y-0"
-            aria-label="Add slide"
-            disabled={!canAdd}
-            onClick={() => {
-              following.current = true
-              strip.onAdd?.()
-            }}
-          >
-            <EditorIcon name="plus" size={15} />
-          </Button>
+      {strip.onAdd === undefined ? null : (
+        <div className="flex px-3 pb-2 max-xl:px-2">
+          <div className={cn("flex h-7 flex-1 items-center rounded-lg bg-white", surfaceShadow)}>
+            <NewSlideMenu
+              layouts={canAdd ? (strip.layouts ?? []) : []}
+              source={strip.layoutPictures}
+              onChoose={(part) => {
+                strip.onAdd?.(part)
+              }}
+            />
+            <span className="block h-7 w-px bg-[var(--field-edge)]" />
+            <Button
+              type="button"
+              variant="ghost"
+              className="h-7 w-8 rounded-l-none rounded-r-lg px-0 text-foreground hover:bg-black/4 active:translate-y-0"
+              aria-label="Add slide"
+              disabled={!canAdd}
+              onClick={() => {
+                following.current = true
+                strip.onAdd?.()
+              }}
+            >
+              <EditorIcon name="plus" size={15} />
+            </Button>
+          </div>
         </div>
-      </div>
+      )}
       <Announcer message={message} />
       <div {...listProps} className="flex flex-1 flex-col gap-1 overflow-y-auto px-1.5 py-1">
         {Array.from({ length: strip.count }, (_, index) => item(index))}
@@ -307,17 +313,23 @@ function DeckStrip({
   )
 }
 
+const changesSlides = (strip: SlideStrip) =>
+  [strip.onAdd, strip.onClone, strip.onRemove, strip.onMove, strip.onSkip, strip.onChangeSet].some(
+    (handler) => handler !== undefined,
+  )
+
 function runSlideChange(strip: SlideStrip, index: number, change: SlideKey, announce: (text: string) => void): void {
   if (!slideChangeAllowed(change, index, strip.count)) return
   const number = slideNumber(index)
   if (change === "remove") strip.onRemove?.(index)
   if (change === "clone") strip.onClone?.(index)
+  if (strip.onMove === undefined) return
   if (change === "up") {
-    strip.onMove?.(index, index - 1)
+    strip.onMove(index, index - 1)
     announce(slideListCopy.moved(number, number - 1))
   }
   if (change === "down") {
-    strip.onMove?.(index, index + 1)
+    strip.onMove(index, index + 1)
     announce(slideListCopy.moved(number, number + 1))
   }
 }

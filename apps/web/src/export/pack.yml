@@ -2,8 +2,13 @@ layer: feature
 dependencies:
   - apps/web/src/components
   - apps/web/src/copy
+  - apps/web/src/decks
   - apps/web/src/lib
 public:
   - export-control.tsx
   - export-flow.ts
   - export-routes.ts
+  - share-dialog.tsx
+  - share-samples.ts
+  - share-state.ts
+  - use-share.ts
