@@ -21,13 +21,5 @@ export async function canEditDeck(db: Sql, email: string, deck: DeckId): Promise
   return mayEdit(await deckRole(db, deck, email))
 }
 
-export async function canReadTemplate(db: Sql, email: string, template: string): Promise<boolean> {
-  const { rows } = await db.query<{ readable: boolean }>("select deck.can_read_template($1, $2) as readable", [
-    template,
-    email,
-  ])
-  return rows[0]?.readable === true
-}
-
 export const canListInCommunity = (template: string) =>
   `${template}.visibility = 'community' and ${template}.published_fold is not null`
