@@ -114,6 +114,16 @@ export async function fillAccount(served: Served, sql: Sql, email: string): Prom
     [template, decks[0], email],
   )
   await posted(served, templateRoutes.share.path, { template, email: friend }, cookie)
+  const at = { id: "s:3", at: "a0" }
+  const writes = [
+    { node: "f:1", prop: "type", value: "shape" },
+    { node: "f:1", prop: "parent", value: at },
+    { node: "f:1", prop: "fills", value: [{ kind: "image", asset: sha256, fit: "fill" }] },
+  ]
+  const once = `fill${randomBytes(4).toString("hex")}`
+  const author = { kind: "person", id: "tab" }
+  await posted(served, doomRoutes.edit.path, { deck: decks[0], edit: { once, author, writes } }, cookie)
+  await posted(served, templateRoutes.publish.path, { template }, cookie)
   await posted(served, deckRoutes.trash.path, { deck: decks[1] }, cookie)
   const oauth = await connected(served, cookie)
   decks.push(await agentEdit(served, oauth.access))
@@ -148,6 +158,7 @@ export const accountTables = [
   ["deck.doom", "owner = $1", "email"],
   ["deck.deck_share", "deck_id in (select id from deck.doom where owner = $1)", "email"],
   ["deck.template", "owner = $1", "email"],
+  ["deck.template_media", "template_id in (select id from deck.template where owner = $1)", "email"],
   ["deck.template_share", "template_id in (select id from deck.template where owner = $1)", "email"],
   ["deck.doom_agent_read", "deck = any($1::text[])", "decks"],
   ["deck.doom_edit", "deck in (select id from deck.doom where owner = $1)", "email"],

@@ -78,7 +78,7 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
       unshareTemplate(db(visit), parsed, email, http.people(visit)),
     ),
     route(templateRoutes.publish, (visit, parsed, email) =>
-      publishTemplate(db(visit), parsed, email, http.people(visit)),
+      publishTemplate(db(visit), parsed, email, http.people(visit), visit.options.originals),
     ),
     route(templateRoutes.use, (visit, parsed, email) =>
       useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint),

@@ -191,7 +191,7 @@ describe("what a template hands out", () => {
     await stack.post(deckRoutes.delete.path, { decks: [deck] }, author)
     await stack.admin.query("update deck.original_delete set expires = now() - interval '1 second'")
     await stack.post(deckRoutes.list.path, {}, author)
-    expect(await use(template, invited)).toEqual({ ok: false, refusal: "missing" })
+    expect(await use(template, invited)).toMatchObject({ ok: true })
     const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: imageSha }, stranger)
     expect(read).toMatchObject({ ok: true })
     expect(Buffer.from(stack.store.get(read.url))).toEqual(image)

@@ -4,16 +4,19 @@ import * as doom from "@airdesign/doom"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { canListInCommunity } from "./deck-access.js"
-import { cleanFold, cloneDeck } from "./deck-clone.js"
+import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck-clone.js"
 import type { PeopleOf } from "./deck-share.js"
 import { openSql } from "./doom-deck.js"
 
-type Refused = { readonly ok: false; readonly refusal: "missing" | "owner" | "field" | "limit" | "deck" | "payload" }
+type Refused = {
+  readonly ok: false
+  readonly refusal: "missing" | "owner" | "field" | "limit" | "deck" | "payload" | "storage"
+}
 const refused = (refusal: Refused["refusal"]): Refused => ({ ok: false, refusal })
 
 type TemplateRow = {
   readonly id: string
-  readonly deck: DeckId
+  readonly deck: DeckId | null
   readonly owner: string
   readonly author_name: string
   readonly author_handle: string
@@ -27,7 +30,7 @@ type TemplateRow = {
   readonly use_count: number
   readonly published_rev: number | null
   readonly published_at: Date | null
-  readonly rev: number
+  readonly rev: number | null
 }
 
 const columns = `t.id, t.deck, t.owner, t.author_name, t.author_handle, t.name, t.description, t.tags, t.visibility,
@@ -67,13 +70,31 @@ order by ${order}
 limit 200`
 
 const publishSql = `
-update deck.template set
-  name = coalesce($3, name), description = coalesce($4, description), tags = coalesce($5::text[], tags),
-  author_name = coalesce($6, author_name), author_handle = coalesce($7, author_handle),
-  published_fold = $8::jsonb, preview_fold = $9::jsonb, published_rev = $10, published_at = now(),
-  slide_count = $11, slide_outline = $12::jsonb, theme_summary = $13::jsonb
-where id = $1 and owner = $2
-returning id`
+with published as (
+  update deck.template as t set
+    name = coalesce($3, t.name), description = coalesce($4, t.description), tags = coalesce($5::text[], t.tags),
+    author_name = coalesce($6, t.author_name), author_handle = coalesce($7, t.author_handle),
+    published_fold = $8::jsonb, preview_fold = $9::jsonb, published_rev = $10, published_at = now(),
+    slide_count = $11, slide_outline = $12::jsonb, theme_summary = $13::jsonb
+  where t.id = $1 and t.owner = $2 and exists (select 1 from deck.doom d where d.id = t.deck and d.owner = t.owner)
+  returning t.id
+), kept as (
+  insert into deck.template_media (template_id, sha256, key, bytes)
+  select published.id, m.sha256, m.key, m.bytes
+  from published, jsonb_to_recordset($14::jsonb) as m(sha256 text, key text, bytes integer)
+  on conflict do nothing
+)
+select id from published`
+
+const sourcesSql = `
+select m.sha256, m.key, m.bytes from deck.media m
+where m.deck = $1 and m.sha256 = any($2::text[])
+  and not exists (select 1 from deck.template_media kept where kept.template_id = $3 and kept.sha256 = m.sha256)`
+
+const templateMediaSql =
+  "select sha256, key, bytes from deck.template_media where template_id = $1 and sha256 = any($2::text[])"
+
+const templateKey = (template: string, sha256: string) => `templates/${template}/${sha256}`
 
 export function templateSummary(row: TemplateRow, email: string) {
   const mine = row.owner === email
@@ -91,7 +112,7 @@ export function templateSummary(row: TemplateRow, email: string) {
     publishedAt: row.published_at?.toISOString() ?? null,
     publishedRev: row.published_rev,
     mine,
-    ...(mine ? { deck: row.deck, rev: row.rev } : {}),
+    ...(mine && row.deck !== null ? { deck: row.deck, rev: row.rev } : {}),
   }
 }
 
@@ -232,11 +253,16 @@ export async function publishTemplate(
   },
   email: string,
   people: PeopleOf,
+  store: OriginalStore | undefined,
 ) {
   const row = await owned(db, parsed.template, email)
   if ("ok" in row) return row
-  const opened = (await db.query<{ rev: number; trashed: boolean; fold: unknown }>(openSql, [row.deck])).rows[0]
-  if (opened === undefined || opened.trashed) return refused("deck")
+  const opened =
+    row.deck === null
+      ? undefined
+      : (await db.query<{ owner: string; rev: number; trashed: boolean; fold: unknown }>(openSql, [row.deck])).rows[0]
+  if (row.deck === null || opened === undefined || opened.trashed) return refused("deck")
+  if (opened.owner !== row.owner) return refused("owner")
   const source = doom.readFold(opened.fold)
   const clean = source === undefined ? undefined : cleanFold(source)
   if (clean === undefined) return refused("payload")
@@ -248,7 +274,10 @@ export async function publishTemplate(
       : doom.applyEdit(doom.emptyDoom, { ...doom.slideClone(clean, first.id), rev: doom.rev(1) })
   if (preview === undefined || doom.isRefusal(preview)) return refused("payload")
   const author = (await people([email])).get(email)
-  await db.query(publishSql, [
+  const sources = (await db.query<Held>(sourcesSql, [row.deck, [...doom.imageAssets(clean)], parsed.template])).rows
+  const copied = await copyObjects(db, store, sources, (sha) => templateKey(parsed.template, sha), email)
+  if (!Array.isArray(copied)) return copied as Refused
+  const landed = await db.query(publishSql, [
     parsed.template,
     email,
     parsed.name ?? null,
@@ -262,7 +291,12 @@ export async function publishTemplate(
     slides.length,
     JSON.stringify(slides.map((slide) => slideTitle(clean, slide))),
     JSON.stringify(themeSummaryOf(clean)),
+    JSON.stringify(copied),
   ])
+  if (landed.rows.length === 0) {
+    await dropCopies(db, copied, email)
+    return refused("owner")
+  }
   return getTemplate(db, parsed, email)
 }
 
@@ -273,21 +307,17 @@ export async function useTemplate(
   store: OriginalStore | undefined,
   mint: () => string,
 ) {
-  const { rows } = await db.query<{ deck: DeckId; fold: unknown }>(
-    `select t.deck, t.published_fold as fold from deck.template t
+  const { rows } = await db.query<{ fold: unknown }>(
+    `select t.published_fold as fold from deck.template t
     where t.id = $1 and deck.can_read_template(t.id, $2) and t.published_fold is not null`,
     [parsed.template, email],
   )
   const found = rows[0]
   const fold = found === undefined ? undefined : doom.readFold(found.fold)
   if (found === undefined || fold === undefined) return refused("missing")
-  return cloneDeck(
-    db,
-    store,
-    { deck: found.deck, fold },
-    { deck: mint() as DeckId, email, name: parsed.name },
-    parsed.template,
-  )
+  const media = async (assets: readonly string[]) =>
+    (await db.query<Held>(templateMediaSql, [parsed.template, assets])).rows
+  return cloneDeck(db, store, { fold, media }, { deck: mint() as DeckId, email, name: parsed.name }, parsed.template)
 }
 
 export async function previewTemplate(db: Sql, parsed: { readonly template: string }, email: string) {
