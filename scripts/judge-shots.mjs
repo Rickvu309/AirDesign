@@ -19,12 +19,49 @@ const loaded = (box) =>
     }),
   ).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
 
+const fitSpecimens = (slide, specimens) => {
+  for (const [cell, sample] of specimens) {
+    const viewport = slide.querySelector(`[data-node="${cell}"]`).getBoundingClientRect()
+    const art = slide.querySelector(`[data-node="${sample}"]`)
+    const origin = art.getBoundingClientRect()
+    const ink = [...art.querySelectorAll("[data-body], [data-strokes], [data-run], [data-label], svg")]
+      .map((element) => element.getBoundingClientRect())
+      .filter(({ width, height }) => width > 0 && height > 0)
+    if (!ink.length) continue
+    const left = Math.min(...ink.map(({ left }) => left))
+    const top = Math.min(...ink.map(({ top }) => top))
+    const width = Math.max(...ink.map(({ right }) => right)) - left
+    const height = Math.max(...ink.map(({ bottom }) => bottom)) - top
+    const scale = Math.min(1, (viewport.width - 12) / width, (viewport.height - 12) / height)
+    const x = (viewport.width - width * scale) / 2 - (left - origin.left) * scale
+    const y = (viewport.height - height * scale) / 2 - (top - origin.top) * scale
+    art.style.transformOrigin = "0 0"
+    art.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
+  }
+}
+
 const picturesPerCall = 10
 
 const addressesIn = (value) => {
   if (typeof value === "string") return value.startsWith("https://") ? [value] : []
   if (typeof value !== "object" || value === null) return []
   return Object.values(value).flatMap(addressesIn)
+}
+
+export function mapPartPictures(tree, map) {
+  const fills = tree.props?.fills
+  return {
+    ...tree,
+    ...(fills
+      ? {
+          props: {
+            ...tree.props,
+            fills: fills.map((fill) => (fill.kind === "image" ? { ...fill, asset: map(fill.asset) } : fill)),
+          },
+        }
+      : {}),
+    ...(tree.children ? { children: tree.children.map((child) => mapPartPictures(child, map)) } : {}),
+  }
 }
 
 const swapped = (value, assets) => {
@@ -50,6 +87,7 @@ const placing = ({ block, props, whole, companion }) =>
 
 async function storePart({ post, doomRoutes, cookie, deck, doom, opened, catalog, tree, serial }) {
   const fold = doom.readFold(opened.fold)
+  if (!fold) throw new Error(`${tree.name}: could not read the capture deck: ${JSON.stringify(opened).slice(0, 300)}`)
   const row = [...fold.nodes.values()].find((node) => doom.propOf(node, "type") === "slideRow")
   const last = doom.propOf(doom.childrenOf(fold, row.id).at(-1), "parent")?.at ?? null
   const {
@@ -80,7 +118,11 @@ async function storePart({ post, doomRoutes, cookie, deck, doom, opened, catalog
   )
   if (!landed.json.ok)
     throw new Error(`${tree.name}: part page edit refused ${JSON.stringify(landed.json).slice(0, 500)}`)
-  return mint(slide)
+  const specimens = Object.entries(ids).flatMap(([name, id]) => {
+    const match = /^Specimen (\d+\.\d+)$/.exec(name)
+    return match ? [[mint(ids[`Cell ${match[1]}`]), mint(id)]] : []
+  })
+  return { slide: mint(slide), specimens }
 }
 
 export default async function drive(kit) {
@@ -93,7 +135,12 @@ export default async function drive(kit) {
   const doom = await packageBuild(repo, "@airdesign/doom")
   mkdirSync(out, { recursive: true })
   await page.setViewportSize({ width: 2600, height: 1500 })
-  const catalog = parts.length ? await partCatalog(repo) : undefined
+  const catalog = parts.length
+    ? await partCatalog(
+        repo,
+        parts.map(({ name }) => name),
+      )
+    : undefined
   const addressed = parts.length
     ? (await packageBuild(repo, "@airdesign/taste", "testing/sample-pictures.js")).addressed
     : undefined
@@ -105,12 +152,26 @@ export default async function drive(kit) {
       ...parts.map(({ name, image }) => ({ part: name, images: { [style]: image } })),
     ]
     const deckSize = parts.length ? 8 : Math.floor(doom.limits.slides / 2)
-    for (let at = 0; at < requested.length; at += deckSize) {
-      const { deck } = await call("execute", {
+    const partBatch = parts.length ? deckSize * Math.ceil(requested.length / (deckSize * 4)) : deckSize
+    const makeDeck = async () => {
+      const made = await call("execute", {
         script: `createDeck({ name: "Judge ${style}", style: "${style}", format: "${format}" })`,
       })
+      expect(made.ok, `capture deck: ${JSON.stringify(made).slice(0, 500)}`).toBe(true)
+      return made.deck
+    }
+    let deck
+    for (let at = 0; at < requested.length; at += deckSize) {
+      if (at % partBatch === 0) deck = await makeDeck()
       const stored = async (props, rawTree = false) => {
-        const addresses = [...new Set(addressesIn(props))]
+        const targets = new Set()
+        if (rawTree) {
+          mapPartPictures(props, (asset) => {
+            if (asset.startsWith("https://")) targets.add(asset)
+            return asset
+          })
+        } else addressesIn(props).forEach((address) => targets.add(address))
+        const addresses = [...targets]
         if (addresses.length === 0 || (!rawTree && addresses.length <= picturesPerCall)) return props
         const assets = new Map()
         for (let at = 0; at < addresses.length; at += picturesPerCall) {
@@ -132,17 +193,16 @@ export default async function drive(kit) {
           })
           await call("execute", { deck, script: `remove({ target: ${JSON.stringify(loaded.result)} })` })
         }
-        return swapped(props, assets)
+        return rawTree ? mapPartPictures(props, (asset) => assets.get(asset) ?? asset) : swapped(props, assets)
       }
       const slides = []
       for (const placed of requested.slice(at, at + deckSize)) {
         if (placed.part !== undefined) {
-          const props = await stored(addressed(catalog.examples.get(placed.part) ?? {}), true)
-          const tree = partPage(catalog, placed.part, props)
+          const tree = await stored(mapPartPictures(partPage(catalog, placed.part), addressed), true)
           const opened = (await post(doomRoutes.open, { deck }, cookie)).json
           const serial = at + slides.length
-          const slide = await storePart({ post, doomRoutes, cookie, deck, doom, opened, catalog, tree, serial })
-          slides.push({ slide, image: placed.images[style] })
+          const saved = await storePart({ post, doomRoutes, cookie, deck, doom, opened, catalog, tree, serial })
+          slides.push({ ...saved, image: placed.images[style] })
           continue
         }
         const landed = await call("execute", {
@@ -161,7 +221,7 @@ export default async function drive(kit) {
       const paint = canvas.locator("[data-slide-box] [data-slide-paint]")
       const thumbs = page.locator("[data-slide-thumb]")
       await expect(thumbs).toHaveCount(order.length, { timeout: 60_000 })
-      for (const { slide, image } of slides) {
+      for (const { slide, image, specimens } of slides) {
         await thumbs.nth(order.indexOf(slide)).click()
         await canvas.focus()
         await page.keyboard.press("Shift+Digit0")
@@ -177,9 +237,18 @@ export default async function drive(kit) {
           box && [box.x % 1, box.y % 1, box.width, box.height],
           `${image}: slide paint must align to whole CSS pixels at its native size`,
         ).toEqual([0, 0, slideSize.width, slideSize.height])
+        if (specimens) await paint.evaluate(fitSpecimens, specimens)
         writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
       }
       note(`${style}: deck ${deck}, ${String(slides.length)} slides`)
+      const next = at + deckSize
+      if (next < requested.length && next % partBatch !== 0) {
+        const cleared = await call("execute", {
+          deck,
+          script: slides.map(({ slide }) => `remove({ target: ${JSON.stringify(slide)} })`).join("\n"),
+        })
+        expect(cleared.ok, `clear the captured slides: ${JSON.stringify(cleared).slice(0, 500)}`).toBe(true)
+      }
     }
   }
 }
