@@ -25,6 +25,8 @@ async function expectConnectClose(page: Page) {
   expect(geometry).toEqual([0, 0])
 }
 
+const menuFloor = 112
+
 export const webDesignChecks: Check[] = [
   [
     "01-trash-icon",
@@ -220,8 +222,21 @@ export const webDesignChecks: Check[] = [
     "10-deck-title-menu",
     "deck-title-menu",
     async (page) => {
-      const width = await page.getByRole("menu").evaluate((menu) => menu.getBoundingClientRect().width)
-      expect(width).toBeLessThanOrEqual(120)
+      const fit = await page.getByRole("menu").evaluate((menu) => {
+        const px = (value: string) => Number.parseFloat(value) || 0
+        const own = getComputedStyle(menu)
+        const chrome = px(own.paddingLeft) + px(own.paddingRight) + px(own.borderLeftWidth) + px(own.borderRightWidth)
+        const widest = Math.max(
+          ...[...menu.querySelectorAll("[role=menuitem]")].map((item) => {
+            const range = document.createRange()
+            range.selectNodeContents(item)
+            const style = getComputedStyle(item)
+            return range.getBoundingClientRect().width + px(style.paddingLeft) + px(style.paddingRight)
+          }),
+        )
+        return { width: menu.getBoundingClientRect().width, needs: widest + chrome }
+      })
+      expect(fit.width).toBeLessThanOrEqual(Math.max(menuFloor, Math.ceil(fit.needs) + 1))
     },
   ],
   [

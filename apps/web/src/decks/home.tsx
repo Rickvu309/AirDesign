@@ -39,6 +39,7 @@ import { EmptyTrashButton, EmptyTrashDialog, RestoreButton, TrashNote } from "@/
 import { deckTime } from "@/copy/deck-time-copy"
 import { addressOf, addressRead } from "@/decks/deck-address"
 import { allDecks, deckPath, decksMatching, recentDecks, type ListedDeck } from "@/decks/deck-listing"
+import { useMakeTemplate } from "@/decks/deck-template"
 import { signOut } from "@/account/sign-out"
 import { cn } from "@/lib/class-names"
 
@@ -118,6 +119,7 @@ export function Home({
   navigate: (path: string) => void
 }) {
   const trash = section === "trash"
+  const template = useMakeTemplate((deck) => navigate(`/s/${deck}`))
   const [listing, setListing] = useState<Listing | null>(null)
   const [unavailable, setUnavailable] = useState(false)
   const [deleting, setDeleting] = useState<Deck[] | null>(null)
@@ -325,6 +327,7 @@ export function Home({
                         starred={deck.starred === true}
                         onStar={() => star(deck)}
                         onTrash={(pointer) => void move(deck, true, pointer)}
+                        onMakeTemplate={() => void template.make(deck.deck)}
                       />
                     )
                   }
@@ -357,6 +360,7 @@ export function Home({
               starred={deck.starred === true}
               onStar={() => star(deck)}
               onTrash={(pointer) => void move(deck, true, pointer)}
+              onMakeTemplate={() => void template.make(deck.deck)}
             >
               <DeckRow
                 name={deck.name}

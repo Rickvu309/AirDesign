@@ -64,6 +64,17 @@ describe("admit", () => {
     expect(turned.events).toHaveLength(120)
   })
 
+  it("allows the tenth new template in an hour and refuses the eleventh", () => {
+    const drafted = take(emptyLog(), "template", 10, (index) => index)
+    const refused = admit(drafted, "template", 9)
+    expect(refused.ok).toBe(false)
+    if (refused.ok) return
+    expect(refused.resetsAt).toBe(3_600_000)
+    expect(refused.text).toBe("Ten new templates in one hour. The next template can start in 3600 seconds.")
+    expect(admit(drafted, "template", 3_600_000).ok).toBe(true)
+    expect(admit(drafted, "turn", 9).ok).toBe(true)
+  })
+
   it("keeps five decks on one log from refusing a deck on another", () => {
     const first = take(emptyLog(), "deck", 5, () => 0)
     const second = emptyLog()

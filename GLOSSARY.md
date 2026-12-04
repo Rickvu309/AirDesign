@@ -84,7 +84,7 @@ Who opens a deck or template from its link besides the people it is shared with:
 _Avoid_: public, anyone on the internet
 
 **template**:
-A deck published for reuse. Its source stays an ordinary deck, Publish keeps a snapshot of it, and Use template copies that snapshot and its images into a new deck of your own. An agent finds one with `templates()` and uses it with `createDeck({ template })`. Not the theme's template colors.
+A deck published for reuse. Make template redacts a deck into a new source deck, Restricted until shared. That source stays an ordinary deck, Publish keeps a snapshot of it, and Use template copies that snapshot and its images into a new deck of your own. An agent finds one with `templates()` and uses it with `createDeck({ template })`. Not the theme's template colors.
 _Avoid_: starter, preset, theme
 
 **community**:
@@ -239,6 +239,10 @@ _Avoid_: balance, funds
 **Unable to**:
 How a failure's title starts: what did not happen, then the next step in the body.
 _Avoid_: "Failed to", "Error", "Oops", "Something went wrong"
+
+**redact**:
+Replacing what a deck says with placeholders as it becomes a template: its words, names, numbers, notes, outside links and uploaded pictures. Links between its slides stay, and the placeholders keep each text's length so the layout does not grow.
+_Avoid_: scrub (that is dragging a number label), sanitize, anonymize
 
 ## Model words
 

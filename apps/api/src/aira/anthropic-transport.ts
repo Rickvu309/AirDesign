@@ -83,18 +83,59 @@ function failed(error: InstanceType<typeof Anthropic.APIError>): ModelOpen {
   }
 }
 
-export function anthropicTransport(baseURL?: string): Transport {
+function clientsFor(baseURL: string | undefined): (key: string) => Anthropic {
   const clients = new Map<string, Anthropic>()
-  return async (call: ModelCall, key: string, signal: AbortSignal): Promise<ModelOpen> => {
+  return (key) => {
     const client =
       clients.get(key) ?? new Anthropic({ apiKey: key, maxRetries: 0, ...(baseURL === undefined ? {} : { baseURL }) })
     clients.set(key, client)
+    return client
+  }
+}
+
+export function anthropicTransport(baseURL?: string): Transport {
+  const clientOf = clientsFor(baseURL)
+  return async (call: ModelCall, key: string, signal: AbortSignal): Promise<ModelOpen> => {
+    const client = clientOf(key)
     try {
       const { data, request_id } = await client.messages.create(anthropicRequest(call), { signal }).withResponse()
       return { ok: true, request: request_id ?? null, events: relay(data) }
     } catch (error) {
       if (error instanceof Anthropic.APIError) return failed(error)
       throw error
+    }
+  }
+}
+
+export type JsonCall = {
+  readonly model: string
+  readonly max_tokens: number
+  readonly system: string
+  readonly user: string
+  readonly schema: Readonly<Record<string, unknown>>
+}
+
+export type JsonAsk = (call: JsonCall, key: string, signal: AbortSignal) => Promise<unknown>
+
+export function anthropicJson(baseURL?: string): JsonAsk {
+  const clientOf = clientsFor(baseURL)
+  return async (call, key, signal) => {
+    const message = await clientOf(key).messages.create(
+      {
+        model: call.model,
+        max_tokens: call.max_tokens,
+        system: call.system,
+        messages: [{ role: "user", content: call.user }],
+        output_config: { effort: "low", format: { type: "json_schema", schema: { ...call.schema } } },
+      },
+      { signal },
+    )
+    if (message.stop_reason !== "end_turn") return undefined
+    const text = message.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("")
+    try {
+      return JSON.parse(text) as unknown
+    } catch {
+      return undefined
     }
   }
 }

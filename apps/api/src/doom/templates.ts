@@ -13,7 +13,7 @@ import type { Sql } from "../platform/pool.js"
 import { canListInCommunity } from "./deck-access.js"
 import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck-clone.js"
 import type { PeopleOf } from "./deck-share.js"
-import { openSql } from "./doom-deck.js"
+import { openDoom, openSql } from "./doom-deck.js"
 
 type Refused = {
   readonly ok: false
@@ -49,6 +49,10 @@ const columns = `t.id, t.deck, t.owner, t.author_name, t.author_handle, t.name, 
 const readableSql = `
 select ${columns} from deck.template t
 where t.id = $1 and deck.can_read_template(t.id, $2) and (t.owner = $2 or t.published_fold is not null)`
+
+const ofDeckSql = `select ${columns} from deck.template t where t.deck = $1 and deck.deck_role(t.deck, $2) is not null`
+
+const deckMediaSql = "select sha256, key, bytes from deck.media where deck = $1 and sha256 = any($2::text[])"
 
 const ownedSql = `select ${columns} from deck.template t where t.id = $1 and t.owner = $2`
 
@@ -158,6 +162,64 @@ async function owned(db: Sql, template: string, email: string): Promise<Template
 export async function getTemplate(db: Sql, parsed: { readonly template: string }, email: string) {
   const row = await readable(db, parsed.template, email)
   return row === undefined ? refused("missing") : ({ ok: true, template: templateSummary(row, email) } as const)
+}
+
+export async function templateOfDeck(db: Sql, parsed: { readonly deck: DeckId }, email: string) {
+  const row = (await db.query<TemplateRow>(ofDeckSql, [parsed.deck, email])).rows[0]
+  return row === undefined ? refused("missing") : ({ ok: true, template: templateSummary(row, email) } as const)
+}
+
+export type TemplateRedaction = {
+  readonly doom: doom.Doom
+  readonly name: string
+  readonly tags: readonly string[]
+  readonly slideOutline: readonly string[]
+}
+
+export type RedactTemplate = (
+  source: doom.Doom,
+  keepImages: boolean,
+  email: string,
+) => Promise<TemplateRedaction | "limit">
+
+export async function makeTemplate(
+  db: Sql,
+  parsed: { readonly deck: DeckId; readonly keepImages: boolean },
+  email: string,
+  made: {
+    readonly store: OriginalStore | undefined
+    readonly mint: () => string
+    readonly people: PeopleOf
+    readonly redact: RedactTemplate
+  },
+) {
+  const opened = await openDoom(db, { deck: parsed.deck }, email)
+  if (!opened.ok) return refused("missing")
+  if (opened.role !== "owner") return refused("owner")
+  const source = doom.readFold(opened.fold)
+  if (source === undefined) return refused("payload")
+  const redaction = await made.redact(source, parsed.keepImages, email)
+  if (redaction === "limit") return refused("limit")
+  const author = (await made.people([email])).get(email)
+  const template = made.mint()
+  const cloned = await cloneDeck(
+    db,
+    made.store,
+    { fold: redaction.doom, media: async (assets) => (await db.query<Held>(deckMediaSql, [parsed.deck, assets])).rows },
+    { deck: made.mint() as DeckId, email },
+    {
+      made: {
+        id: template,
+        author_name: author?.name ?? "",
+        author_handle: author?.handle ?? "",
+        name: [...redaction.name].slice(0, templateLimits.name).join(""),
+        tags: redaction.tags.slice(0, templateLimits.tags),
+        slide_count: doom.slidesOf(redaction.doom).length,
+        slide_outline: redaction.slideOutline,
+      },
+    },
+  )
+  return cloned.ok ? getTemplate(db, { template }, email) : cloned
 }
 
 export async function listTemplates(
@@ -362,7 +424,13 @@ export async function useTemplate(
   if (found === undefined || fold === undefined) return refused("missing")
   const media = async (assets: readonly string[]) =>
     (await db.query<Held>(templateMediaSql, [parsed.template, assets])).rows
-  return cloneDeck(db, store, { fold, media }, { deck: mint() as DeckId, email, name: parsed.name }, parsed.template)
+  return cloneDeck(
+    db,
+    store,
+    { fold, media },
+    { deck: mint() as DeckId, email, name: parsed.name },
+    { used: parsed.template },
+  )
 }
 
 const foldSql = (column: "preview_fold" | "published_fold") => `

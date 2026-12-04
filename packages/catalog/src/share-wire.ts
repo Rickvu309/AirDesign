@@ -35,7 +35,7 @@ const deckNameInput = z.string().transform((raw, ctx) => {
   return z.NEVER
 })
 
-const readDeckPeople = readInput(z.strictObject({ deck: deckInput }), inputRefusal)
+const readDeck = readInput(z.strictObject({ deck: deckInput }), inputRefusal)
 const readDeckShare = readInput(
   z.strictObject({ deck: deckInput, email: emailInput, role: z.enum(deckRoles) }),
   inputRefusal,
@@ -71,6 +71,7 @@ const readPublish = readInput(
   inputRefusal,
 )
 const readUse = readInput(z.strictObject({ template: templateInput, name: deckNameInput.optional() }), inputRefusal)
+const readMake = readInput(z.strictObject({ deck: deckInput, keepImages: z.boolean() }), inputRefusal)
 const readCreator = readInput(z.strictObject({ handle: handleInput }), inputRefusal)
 
 const refusals = z.object({ ok: z.literal(false), refusal: z.string() })
@@ -169,7 +170,7 @@ export type TemplatePeople = z.infer<typeof templatePeople>
 export type CreatorProfile = z.infer<typeof creatorProfile>
 
 export const shareRoutes = {
-  people: { path: "/decks/share/people", read: readDeckPeople, result: decodeAnswer(deckPeople) },
+  people: { path: "/decks/share/people", read: readDeck, result: decodeAnswer(deckPeople) },
   share: { path: "/decks/share/set", read: readDeckShare, result: decodeAnswer(deckPeople) },
   unshare: { path: "/decks/share/remove", read: readDeckUnshare, result: decodeAnswer(deckPeople) },
   link: { path: "/decks/share/link", read: readDeckLink, result: decodeAnswer(deckPeople) },
@@ -178,6 +179,8 @@ export const shareRoutes = {
 
 export const templateRoutes = {
   get: { path: "/templates/get", read: readTemplate, result: decodeAnswer(templateOne) },
+  ofDeck: { path: "/templates/of-deck", read: readDeck, result: decodeAnswer(templateOne) },
+  make: { path: "/templates/make", read: readMake, result: decodeAnswer(templateOne) },
   list: { path: "/templates/list", read: readTemplateList, result: decodeAnswer(templateList) },
   visibility: { path: "/templates/visibility", read: readTemplateVisibility, result: decodeAnswer(templateOne) },
   people: { path: "/templates/people", read: readTemplate, result: decodeAnswer(templatePeople) },

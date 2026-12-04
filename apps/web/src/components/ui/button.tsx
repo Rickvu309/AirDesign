@@ -52,6 +52,10 @@ const buttonVariants = cva(
         chip: "rounded-full border-line bg-white font-medium text-quiet hover:bg-canvas hover:text-foreground active:translate-y-0 motion-safe:active:scale-[0.96] aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background",
         "film-option":
           "rounded-lg border-0 opacity-80 hover:opacity-100 active:translate-y-0 motion-safe:active:scale-[0.97] aria-selected:opacity-100 aria-selected:ring-2 aria-selected:ring-ring",
+        "template-pill":
+          "pointer-events-auto gap-2 rounded-full bg-white bg-clip-border text-[length:var(--type-dense)] font-normal text-foreground shadow-[var(--shadow-pill)] hover:shadow-[var(--shadow-pill-hover)] active:translate-y-0 active:scale-[0.97] motion-safe:duration-150 motion-safe:ease-out motion-reduce:transition-none",
+        "notice-dismiss":
+          "rounded-full border-0 bg-white/90 text-muted-foreground shadow-[var(--shadow-notice-chip)] backdrop-blur-xs hover:bg-white hover:text-foreground active:translate-y-0 active:scale-[0.94] motion-reduce:transition-none",
         "editable-label":
           "block truncate rounded-md border-0 text-left text-[length:inherit] text-foreground hover:bg-black/4 active:not-aria-[haspopup]:translate-y-0",
       },
@@ -88,6 +92,9 @@ const buttonVariants = cva(
         "dense-copy":
           "h-8 gap-1.5 ps-2.5 pe-3 text-[length:var(--type-dense)] active:translate-y-0 motion-safe:enabled:active:scale-[0.96]",
         bare: "h-auto p-0",
+        "template-pill": "h-8 ps-2.5 pe-3",
+        "notice-cta":
+          "h-8 gap-1 rounded-[var(--shape-card)] ps-3 pe-2.5 text-[length:var(--type-dense)] active:translate-y-0 enabled:active:scale-[0.97] motion-safe:duration-150 motion-safe:ease-out motion-reduce:transition-none [&_svg:not([class*='size-'])]:size-3.5",
       },
     },
     compoundVariants: [

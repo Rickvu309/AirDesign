@@ -19,6 +19,8 @@ type Printing = { readonly view: doom.Doom; readonly slides: readonly doom.NodeI
 
 export type ExportFlow = {
   readonly failed: false | "paint" | "fonts" | "capacity"
+  readonly exported: boolean
+  readonly dismissExported: () => void
   readonly tryAgain: () => void
   readonly control: ReturnType<typeof useFlowState>
 }
@@ -28,6 +30,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
   const [choice, setChoice] = useState<ExportChoice>(() => firstChoice(target.slides.length))
   const [printing, setPrinting] = useState<Printing | null>(null)
   const [failed, setFailed] = useState<ExportFlow["failed"]>(start === "failed" ? "paint" : false)
+  const [exported, setExported] = useState(false)
   const runs = useRef(0)
 
   function print(next: ExportChoice) {
@@ -50,8 +53,10 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     choice,
     printing,
     failed,
+    exported,
     setChoice,
     print,
+    dismissExported: () => setExported(false),
     openDialog: () => {
       if (open) return
       setFailed(false)
@@ -68,7 +73,9 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
       return true
     },
     printed: (run: number) => {
-      if (runs.current === run) setPrinting(null)
+      if (runs.current !== run) return
+      setPrinting(null)
+      setExported(true)
     },
     fail: (run: number, reason: "paint" | "fonts" | "capacity") => {
       if (runs.current !== run) return
@@ -81,7 +88,13 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
 
 export function useExport(target: ExportTarget, start?: ExportStart): ExportFlow {
   const control = useFlowState(target, start)
-  return { failed: control.failed, tryAgain: () => control.print(control.choice), control }
+  return {
+    failed: control.failed,
+    exported: control.exported,
+    dismissExported: control.dismissExported,
+    tryAgain: () => control.print(control.choice),
+    control,
+  }
 }
 
 export function usePrintKeyHeld() {

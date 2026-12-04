@@ -31,6 +31,7 @@ import {
 import { autoResetCredits } from "../usage/credits.js"
 
 import { withAddress } from "../account/account.js"
+import type { JsonAsk } from "./anthropic-transport.js"
 import type { Closing, Followed } from "./aira-closing.js"
 import { admit } from "../account/admit.js"
 import { lockedLog, writeLog } from "../account/caller-log.js"
@@ -118,6 +119,7 @@ export type AiraSettings = {
   readonly key: string | undefined
   readonly secret: string | undefined
   readonly transport: Transport
+  readonly json?: JsonAsk
   readonly log?: (line: string) => void
   readonly model?: string
   readonly effort?: AiraEffort

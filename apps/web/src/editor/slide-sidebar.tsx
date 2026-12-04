@@ -86,6 +86,7 @@ export function SlideSidebar({
   title,
   strip,
   onRename,
+  onMakeTemplate,
   onTrash,
   save = null,
   layers = null,
@@ -96,6 +97,7 @@ export function SlideSidebar({
 }: {
   title: string
   strip: SlideStrip
+  onMakeTemplate?: () => void
   onTrash?: () => void
   onRename?: (name: string) => void
   save?: SaveStatus | null
@@ -113,6 +115,7 @@ export function SlideSidebar({
         save={save}
         {...(onGrid === undefined ? {} : { onGrid })}
         {...(onRename === undefined ? {} : { onRename })}
+        {...(onMakeTemplate === undefined ? {} : { onMakeTemplate })}
         {...(onTrash === undefined ? {} : { onTrash })}
       />
       <DeckStrip strip={strip} onSlideSelection={onSlideSelection} arrived={arrived} arrival={arrival} />

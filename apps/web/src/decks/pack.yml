@@ -13,6 +13,7 @@ public:
   - danger-dialog.tsx
   - deck-glyph.tsx
   - deck-request.ts
+  - deck-template.ts
   - decks-screens.tsx
   - decks-shell.tsx
   - delete-account.tsx

@@ -398,13 +398,15 @@ export function EditorSample({
   start,
   runEdited = false,
   empty = false,
+  edit,
 }: {
   readonly start: EditorStart
   readonly runEdited?: boolean
   readonly empty?: boolean
+  readonly edit?: doom.Edit
 }) {
   const [open] = useState(() =>
-    opened(empty ? blank : start.grid === undefined ? sampleDeck.edit : grouped(), runEdited),
+    opened(edit ?? (empty ? blank : start.grid === undefined ? sampleDeck.edit : grouped()), runEdited),
   )
   return (
     <div className="relative">
