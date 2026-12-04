@@ -1,0 +1,175 @@
+import { doomFromTree } from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { memoryDoomRemote, type DeckStatus } from "@airdesign/live"
+import { act } from "react"
+import { createRoot, type Root } from "react-dom/client"
+import { afterEach, beforeEach, expect, it, vi } from "vitest"
+import { airaCopy } from "@/copy/aira-copy"
+import { deckViewCopy } from "@/copy/deck-view-copy"
+import { productCopy } from "@/copy/product-copy"
+import { slideListCopy } from "@/copy/slide-list-copy"
+import { DeckSaveLine, saveShown } from "./deck-save-line"
+import MobileDeckView from "./mobile-deck-view"
+
+const id = "quarterly"
+const grown = doomFromTree({
+  theme: testTheme,
+  name: "Quarterly review",
+  slides: [
+    {
+      children: [
+        {
+          type: "shape",
+          name: "Growth",
+          props: {
+            box: { x: 0, y: 0, w: 500, h: 300, rotation: 0, flipH: false, flipV: false },
+            geometry: { kind: "preset", name: "rect" },
+            fills: [{ kind: "solid", color: { var: "accent1" } }],
+          },
+        },
+      ],
+    },
+    { children: [] },
+    { children: [] },
+  ],
+})
+
+let host: HTMLDivElement
+let root: Root
+let browser: Window & typeof globalThis
+
+beforeEach(async () => {
+  const name = "jsdom"
+  const { JSDOM } = (await import(name)) as {
+    JSDOM: new (html: string, options: { url: string }) => { window: Window & typeof globalThis }
+  }
+  browser = new JSDOM("<!doctype html><html><body></body></html>", { url: `http://localhost/s/${id}` }).window
+  Object.defineProperties(browser.HTMLElement.prototype, {
+    clientWidth: { value: 360 },
+    clientHeight: { value: 220 },
+    scrollIntoView: { value: () => undefined },
+    animate: { value: () => ({ finished: Promise.resolve(), cancel: () => undefined }) },
+  })
+  Object.defineProperty(browser, "matchMedia", {
+    value: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+  })
+  for (const [key, value] of Object.entries({
+    window: browser,
+    location: browser.location,
+    document: browser.document,
+    navigator: browser.navigator,
+    HTMLElement: browser.HTMLElement,
+    Element: browser.Element,
+    Node: browser.Node,
+    ResizeObserver: class {
+      observe() {}
+      disconnect() {}
+    },
+    IS_REACT_ACT_ENVIRONMENT: true,
+    fetch: vi.fn<typeof fetch>(async () => new Response("{}", { status: 500 })),
+  }))
+    vi.stubGlobal(key, value)
+  host = document.createElement("div")
+  document.body.append(host)
+  root = createRoot(host)
+})
+
+afterEach(async () => {
+  await act(async () => root.unmount())
+  browser.close()
+  vi.unstubAllGlobals()
+})
+
+function button(name: string): HTMLButtonElement {
+  const found = host.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`)
+  if (found === null) throw new Error(`Missing button ${name}`)
+  return found
+}
+
+const shownSlide = () => host.querySelector("[data-phone-slide] [data-view-slide]")?.getAttribute("data-view-slide")
+const chip = () => host.querySelector("[data-aira-target]")?.textContent
+const click = async (at: HTMLElement) => act(async () => at.click())
+
+async function open(sideways?: boolean) {
+  const remote = memoryDoomRemote(grown.edit)
+  expect((await remote.create({ deck: id })).ok).toBe(true)
+  await act(async () =>
+    root.render(
+      <MobileDeckView
+        id={id}
+        remote={remote}
+        onSignIn={() => undefined}
+        {...(sideways === undefined ? {} : { sideways })}
+      />,
+    ),
+  )
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 20)))
+}
+
+it("opens the deck with its name, save status, slide and the Ask Aira field sent the slide", async () => {
+  await open()
+  expect(host.querySelector("h1")?.textContent).toBe("Quarterly review")
+  expect(host.querySelector("[data-save-status]")?.textContent).toBe(productCopy.saved)
+  expect(shownSlide()).toBe(grown.slides[0])
+  expect(host.textContent).toContain(deckViewCopy.counter(1, 3))
+  expect(host.querySelector(`textarea[aria-label]`)).not.toBeNull()
+  expect(chip()).toBe(airaCopy.targetSlide(1))
+  for (const starter of airaCopy.starters.selection) expect(host.textContent).toContain(starter)
+})
+
+it("sends the slide shown to Aira as the person steps through the deck", async () => {
+  await open()
+  await click(button(deckViewCopy.nextSlide))
+  expect(shownSlide()).toBe(grown.slides[1])
+  expect(chip()).toBe(airaCopy.targetSlide(2))
+})
+
+it("offers no editing by hand: a tap on the slide picks nothing and nothing can be typed into it", async () => {
+  await open()
+  const painted = host.querySelector<HTMLElement>("[data-phone-slide] [data-view-slide]")
+  if (painted === null) throw new Error("no slide")
+  await click(painted)
+  expect(host.querySelector("[data-view-selected]")).toBeNull()
+  expect(host.querySelector("[data-phone-slide] [contenteditable]")).toBeNull()
+})
+
+it("opens every slide in a grid and returns to the slide the person taps", async () => {
+  await open()
+  await click(button(slideListCopy.gridView))
+  const grid = host.querySelector("[data-phone-slide-grid]")
+  expect(grid?.querySelectorAll("li")).toHaveLength(3)
+  await click(button(slideListCopy.slideName(3, 3)))
+  expect(host.querySelector("[data-phone-slide-grid]")).toBeNull()
+  expect(shownSlide()).toBe(grown.slides[2])
+  expect(chip()).toBe(airaCopy.targetSlide(3))
+})
+
+it("says how to edit by hand only where turning the screen sideways gives the editor", async () => {
+  await open()
+  expect(host.querySelector("[data-turn-sideways]")).toBeNull()
+  await act(async () => root.unmount())
+  root = createRoot(host)
+  await open(true)
+  expect(host.querySelector("[data-turn-sideways]")?.textContent).toBe(deckViewCopy.turnSideways)
+})
+
+it("shows offline saving with an icon as well as words", async () => {
+  Object.defineProperty(browser.navigator, "onLine", { value: false, configurable: true })
+  const status: DeckStatus = { kind: "offline" }
+  await act(async () =>
+    root.render(<DeckSaveLine client={{ status: () => status, subscribe: () => () => undefined }} />),
+  )
+  const line = host.querySelector("[data-save-status]")
+  expect(line?.textContent).toBe(productCopy.savedOffline)
+  expect(line?.querySelector("svg")).not.toBeNull()
+})
+
+it("words the save status as the editor does", () => {
+  expect(saveShown({ kind: "saved" }, true)).toBe("saved")
+  expect(saveShown({ kind: "saving" }, true)).toBe("saving")
+  expect(saveShown({ kind: "storage-failed" }, true)).toBe("saving")
+  expect(saveShown({ kind: "offline" }, false)).toBe("offline")
+  expect(saveShown({ kind: "offline" }, true)).toBe("unreached")
+  expect(saveShown({ kind: "blocked" }, true)).toBe("unreached")
+  expect(saveShown({ kind: "set-aside", edits: 2, tooLarge: false }, true)).toBe("unsaved")
+})

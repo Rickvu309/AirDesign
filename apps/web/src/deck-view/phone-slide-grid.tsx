@@ -1,0 +1,76 @@
+import * as doom from "@airdesign/doom"
+import { useLayoutEffect, useRef } from "react"
+import { slideListCopy } from "@/copy/slide-list-copy"
+import { cn } from "@/lib/class-names"
+import { slideNumber } from "@/lib/slide-numbering"
+import { useRoom, ViewSlide } from "./view-slide"
+
+const gap = 12
+const columnsAt = (width: number) => (width >= 560 ? 3 : 2)
+
+export function PhoneSlideGrid({
+  view,
+  slides,
+  at,
+  assetUrl,
+  onChoose,
+}: {
+  readonly view: doom.Doom
+  readonly slides: readonly doom.NodeId[]
+  readonly at: number
+  readonly assetUrl: (name: string) => string | undefined
+  readonly onChoose: (index: number) => void
+}) {
+  const [list, room] = useRoom("grid")
+  const current = useRef<HTMLButtonElement>(null)
+  const inner = room === null ? 0 : room.width - 2 * 16
+  const columns = columnsAt(inner)
+  const width = Math.max(0, Math.floor((inner - gap * (columns - 1)) / columns))
+  useLayoutEffect(() => {
+    if (width > 0) current.current?.scrollIntoView({ block: "nearest" })
+  }, [width])
+  return (
+    <nav
+      ref={list}
+      aria-label={slideListCopy.listName}
+      data-phone-slide-grid
+      className="absolute inset-0 overflow-y-auto overscroll-contain bg-canvas px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+    >
+      <ol className="grid" style={{ gridTemplateColumns: `repeat(${String(columns)}, minmax(0, 1fr))`, gap }}>
+        {slides.map((slide, index) => (
+          <li key={slide}>
+            <button
+              ref={index === at ? current : undefined}
+              type="button"
+              aria-label={slideListCopy.slideName(slideNumber(index), slides.length)}
+              aria-current={index === at ? "true" : undefined}
+              className="flex w-full touch-manipulation flex-col items-start gap-1 rounded-sm text-left outline-hidden [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-ring"
+              onClick={() => onChoose(index)}
+            >
+              <span
+                className={cn(
+                  "block overflow-hidden rounded-xs shadow-[0_0_0_1px_var(--black-10)]",
+                  index === at && "shadow-[0_0_0_2px_var(--primary-strong)]",
+                )}
+              >
+                {width > 0 ? (
+                  <ViewSlide
+                    view={view}
+                    slide={slide}
+                    width={width}
+                    assetUrl={assetUrl}
+                    picked={[]}
+                    onPick={undefined}
+                  />
+                ) : null}
+              </span>
+              <span aria-hidden="true" className="text-xs text-muted-foreground tabular-nums">
+                {slideNumber(index)}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

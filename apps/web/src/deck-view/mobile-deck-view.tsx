@@ -1,24 +1,50 @@
 import * as doom from "@airdesign/doom"
-import { httpDoomRemote, type DoomView } from "@airdesign/live"
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from "react"
+import { httpDoomRemote, openDoomDeck, type DoomDeck, type DoomRemote } from "@airdesign/live"
+import { RotateCwSquare } from "lucide-react"
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react"
+import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
+import type { AiraTarget } from "@/aira/aira-target"
+import { layerKindOf } from "@/aira/layer-label"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
+import { airaCopy } from "@/copy/aira-copy"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { useAssetUrls } from "@/editing/use-asset-urls"
+import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 import { slideAddressOf, slideAddressRead } from "@/lib/slide-address"
 import { slideNumber } from "@/lib/slide-numbering"
-import { useViewDeck } from "./use-view-deck"
+import { DeckSaveLine } from "./deck-save-line"
+import { PhoneSlideGrid } from "./phone-slide-grid"
+import { useSlideArrival } from "./use-slide-arrival"
+import { useViewDeck, type OpenDeck } from "./use-view-deck"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 
-const remote = httpDoomRemote()
-const space = "px-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
-const navigationButton =
+const sharedRemote = httpDoomRemote()
+const space = "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
+const roundButton =
   "size-12 touch-manipulation rounded-full [-webkit-tap-highlight-color:transparent] active:bg-line aria-disabled:opacity-40"
+
+const openEditable: OpenDeck<DoomDeck> = async (remote, id) => {
+  const opened = await openDoomDeck(remote, id)
+  if (opened.ok) void opened.deck.sync()
+  return opened
+}
+
+const ChatSlide: SlidePicture = (props) => <ViewSlide {...props} picked={[]} onPick={undefined} />
 
 function deckListAddress() {
   if (!URL.canParse(document.referrer)) return "/"
@@ -28,46 +54,79 @@ function deckListAddress() {
     : "/"
 }
 
-function Reading({
+function Header({ children, end }: { readonly children?: ReactNode; readonly end?: ReactNode }) {
+  return (
+    <header
+      className={cn(
+        "flex shrink-0 items-center gap-1 border-b border-line bg-background pt-[max(0.25rem,env(safe-area-inset-top))] pb-1",
+        space,
+      )}
+    >
+      <a
+        href={deckListAddress()}
+        aria-label={deckViewCopy.back}
+        className="relative z-10 -ml-2 flex size-12 shrink-0 touch-manipulation items-center justify-center rounded-full text-foreground select-none [-webkit-tap-highlight-color:transparent] active:bg-line"
+      >
+        <EditorIcon name="chevl" size={22} />
+      </a>
+      <div className="flex min-w-0 flex-1 flex-col items-center">{children}</div>
+      <span className="-mr-2 flex size-12 shrink-0 items-center justify-center">{end}</span>
+    </header>
+  )
+}
+
+function AiraLayout({
   client,
-  focusOnOpen,
   chosen,
   onChoose,
+  focusOnOpen,
+  sideways,
 }: {
-  readonly client: DoomView
-  readonly focusOnOpen: boolean
+  readonly client: DoomDeck
   readonly chosen: string | null
   readonly onChoose: (slide: doom.NodeId) => void
+  readonly focusOnOpen: boolean
+  readonly sideways: boolean
 }) {
   const view = useSyncExternalStore(client.subscribe, client.view)
   const { assetUrl } = useAssetUrls(client.deck, view)
-  const slides = doom.slidesOf(view)
-  const [stage, room] = useRoom("mobile")
+  useSlideScreenshots(client, assetUrl)
+  const slides = useMemo(() => doom.slidesOf(view).map((slide) => slide.id), [view])
+  const [grid, setGrid] = useState(false)
+  const [stage, room] = useRoom("aira")
+  const glow = useRef<HTMLDivElement>(null)
+  useSlideArrival(glow, view, client.caught)
   useEffect(() => {
     if (focusOnOpen) stage.current?.focus({ preventScroll: true })
   }, [focusOnOpen, stage])
-  const start = useRef<{ readonly pointer: number; readonly x: number; readonly y: number } | null>(null)
+  const swipe = useRef<{ readonly pointer: number; readonly x: number; readonly y: number } | null>(null)
   const at = Math.max(
     0,
-    slides.findIndex((slide) => slide.id === chosen),
+    slides.findIndex((slide) => slide === chosen),
   )
   const shown = slides[at]
-  const width = room === null ? 0 : fitWidth(room, doom.deckOf(view).size, { x: 16, top: 12, bottom: 12 })
+  const { size } = doom.deckOf(view)
+  const width = room === null ? 0 : fitWidth(room, size, { x: 16, top: 12, bottom: 4 })
   const name = doom.deckName(view)
+  const target = useMemo<AiraTarget | undefined>(
+    () =>
+      shown === undefined ? undefined : { label: airaCopy.targetSlide(slideNumber(at)), slides: [shown], layers: [] },
+    [shown, at],
+  )
 
   function choose(index: number) {
     const next = slides[index]
-    if (next !== undefined && index !== at) onChoose(next.id)
+    if (next !== undefined && index !== at) onChoose(next)
   }
 
   function startSwipe(event: PointerEvent) {
     if (event.pointerType !== "touch") return
-    start.current = event.isPrimary ? { pointer: event.pointerId, x: event.clientX, y: event.clientY } : null
+    swipe.current = event.isPrimary ? { pointer: event.pointerId, x: event.clientX, y: event.clientY } : null
   }
 
   function endSwipe(event: PointerEvent) {
-    const from = start.current
-    start.current = null
+    const from = swipe.current
+    swipe.current = null
     if (from === null || from.pointer !== event.pointerId) return
     const dx = event.clientX - from.x
     const dy = event.clientY - from.y
@@ -85,99 +144,167 @@ function Reading({
 
   return (
     <>
-      <h1 className="absolute right-[calc(max(1rem,env(safe-area-inset-right))+3rem)] left-[calc(max(1rem,env(safe-area-inset-left))+3rem)] top-[max(0.5rem,env(safe-area-inset-top))] grid h-12 place-items-center">
-        <span className="w-full truncate text-center text-base font-semibold" title={name}>
-          {name}
-        </span>
-      </h1>
-      <main
-        ref={stage}
-        className="mr-[env(safe-area-inset-right)] ml-[env(safe-area-inset-left)] flex min-h-0 min-w-0 flex-1 items-center justify-center [touch-action:pan-y_pinch-zoom]"
-        style={slides.length > 1 ? undefined : { marginBottom: "env(safe-area-inset-bottom)" }}
-        tabIndex={0}
-        aria-label={deckViewCopy.slide}
-        aria-keyshortcuts={slides.length > 1 ? deckViewCopy.keys.slide : undefined}
-        onKeyDown={step}
-        onPointerDown={startSwipe}
-        onPointerUp={endSwipe}
-        onPointerCancel={() => {
-          start.current = null
-        }}
+      <Header
+        end={
+          slides.length > 1 ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              className={roundButton}
+              aria-label={slideListCopy.gridView}
+              aria-pressed={grid}
+              data-phone-grid-button
+              onClick={() => setGrid((open) => !open)}
+            >
+              <EditorIcon name={grid ? "slide" : "grid"} size={22} />
+            </Button>
+          ) : null
+        }
       >
-        {shown === undefined ? (
-          <p className="text-sm text-muted-foreground">{deckViewCopy.noDeck}</p>
-        ) : width > 0 ? (
-          <ViewSlide
+        <h1 className="w-full truncate text-center text-base leading-6 font-semibold" title={name}>
+          {name}
+        </h1>
+        <DeckSaveLine client={client} />
+      </Header>
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <div className={cn("flex shrink-0 flex-col bg-canvas", space)} data-phone-slide>
+          <main
+            ref={stage}
+            className="flex min-w-0 items-end justify-center outline-hidden [touch-action:pan-y_pinch-zoom]"
+            style={{
+              height: `max(6rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 1rem), 45dvh, calc(100dvh - 24rem)))`,
+            }}
+            tabIndex={0}
+            aria-label={deckViewCopy.slide}
+            aria-keyshortcuts={slides.length > 1 ? deckViewCopy.keys.slide : undefined}
+            onKeyDown={step}
+            onPointerDown={startSwipe}
+            onPointerUp={endSwipe}
+            onPointerCancel={() => {
+              swipe.current = null
+            }}
+          >
+            {shown === undefined ? (
+              <p className="self-center text-sm text-muted-foreground">{deckViewCopy.noDeck}</p>
+            ) : width > 0 ? (
+              <div className="relative">
+                <ViewSlide
+                  view={view}
+                  slide={shown}
+                  width={width}
+                  assetUrl={assetUrl}
+                  picked={[]}
+                  onPick={undefined}
+                  className="rounded-xs shadow-[0_0_0_1px_var(--black-10),0_3px_8px_var(--black-5)]"
+                />
+                <div ref={glow} aria-hidden="true" className="pointer-events-none absolute inset-0" />
+              </div>
+            ) : null}
+          </main>
+          {slides.length > 1 ? (
+            <div
+              role="group"
+              aria-label={slideListCopy.listName}
+              onKeyDown={step}
+              className="flex items-center justify-center gap-4"
+            >
+              <Button
+                variant="ghost"
+                size="icon"
+                className={roundButton}
+                aria-label={deckViewCopy.previousSlide}
+                aria-keyshortcuts={deckViewCopy.keys.previous}
+                disabled={at === 0}
+                focusableWhenDisabled
+                onClick={() => choose(at - 1)}
+              >
+                <EditorIcon name="chevl" size={22} />
+              </Button>
+              <span role="status" className="min-w-12 text-center text-sm text-muted-foreground tabular-nums">
+                <span aria-hidden="true">{deckViewCopy.counter(slideNumber(at), slides.length)}</span>
+                <span className="sr-only">{slideListCopy.slideName(slideNumber(at), slides.length)}</span>
+              </span>
+              <Button
+                variant="ghost"
+                size="icon"
+                className={roundButton}
+                aria-label={deckViewCopy.nextSlide}
+                aria-keyshortcuts={deckViewCopy.keys.next}
+                disabled={at === slides.length - 1}
+                focusableWhenDisabled
+                onClick={() => choose(at + 1)}
+              >
+                <EditorIcon name="chevr" size={22} />
+              </Button>
+            </div>
+          ) : (
+            <span className="h-3" />
+          )}
+          {sideways ? (
+            <p
+              data-turn-sideways
+              className="flex items-center justify-center gap-1.5 pb-3 text-sm text-muted-foreground"
+            >
+              <RotateCwSquare aria-hidden="true" className="size-4 shrink-0" />
+              {deckViewCopy.turnSideways}
+            </p>
+          ) : null}
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)]" data-phone-aira>
+          <div className="mx-auto flex min-h-0 w-full max-w-150 flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+            <AiraDeckPanel
+              deck={client}
+              view={view}
+              assetUrl={assetUrl}
+              Slide={ChatSlide}
+              kindOf={layerKindOf}
+              target={target}
+              hasSlides={slides.length > 0}
+              slides={slides}
+              onSlide={(slide) => {
+                setGrid(false)
+                onChoose(slide)
+              }}
+            />
+          </div>
+        </div>
+        {grid ? (
+          <PhoneSlideGrid
             view={view}
-            slide={shown.id}
-            width={width}
+            slides={slides}
+            at={at}
             assetUrl={assetUrl}
-            picked={[]}
-            onPick={undefined}
-            className="rounded-xs shadow-[0_0_0_1px_var(--black-10),0_3px_8px_var(--black-5)]"
+            onChoose={(index) => {
+              setGrid(false)
+              choose(index)
+            }}
           />
         ) : null}
-      </main>
-      {slides.length > 1 && (
-        <footer
-          role="group"
-          aria-label={slideListCopy.listName}
-          onKeyDown={step}
-          className={cn(
-            "flex shrink-0 items-center justify-center gap-4 border-t border-line bg-background pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]",
-            space,
-          )}
-        >
-          <Button
-            variant="ghost"
-            size="icon"
-            className={navigationButton}
-            aria-label={deckViewCopy.previousSlide}
-            aria-keyshortcuts={deckViewCopy.keys.previous}
-            disabled={at === 0}
-            focusableWhenDisabled
-            onClick={() => choose(at - 1)}
-          >
-            <EditorIcon name="chevl" size={22} />
-          </Button>
-          <span role="status" className="min-w-12 text-center text-sm text-muted-foreground tabular-nums">
-            <span aria-hidden="true">{deckViewCopy.counter(slideNumber(at), slides.length)}</span>
-            <span className="sr-only">{slideListCopy.slideName(slideNumber(at), slides.length)}</span>
-          </span>
-          <Button
-            variant="ghost"
-            size="icon"
-            className={navigationButton}
-            aria-label={deckViewCopy.nextSlide}
-            aria-keyshortcuts={deckViewCopy.keys.next}
-            disabled={at === slides.length - 1}
-            focusableWhenDisabled
-            onClick={() => choose(at + 1)}
-          >
-            <EditorIcon name="chevr" size={22} />
-          </Button>
-        </footer>
-      )}
+      </div>
     </>
   )
 }
 
 function OpenDeck({
   id,
+  remote,
   chosen,
   onChoose,
   onRetry,
   onSignIn,
   retried,
+  sideways,
 }: {
   readonly id: string
+  readonly remote: DoomRemote
   readonly chosen: string | null
   readonly onChoose: (slide: doom.NodeId) => void
   readonly onRetry: () => void
   readonly onSignIn: () => void
   readonly retried: boolean
+  readonly sideways: boolean
 }) {
-  const opening = useViewDeck(id, remote, { recover: true })
+  const opening = useViewDeck(id, remote, openEditable, { recover: true })
   const retry = useRef<HTMLButtonElement>(null)
   const missing = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
@@ -186,57 +313,63 @@ function OpenDeck({
     if (opening.status === "missing" && retried) missing.current?.focus({ preventScroll: true })
   }, [opening.status, retried, onSignIn])
   if (opening.status === "ready")
-    return <Reading client={opening.deck} focusOnOpen={retried} chosen={chosen} onChoose={onChoose} />
+    return (
+      <AiraLayout client={opening.deck} focusOnOpen={retried} chosen={chosen} onChoose={onChoose} sideways={sideways} />
+    )
   if (opening.status === "loading" || opening.status === "signed-out")
     return (
-      <main role="status" aria-busy="true" className="flex min-h-0 flex-1 items-center justify-center p-4">
-        <span className="sr-only">{deckViewCopy.opening}</span>
-        <Skeleton className="aspect-video w-[min(100%,calc((100dvh-6rem)*16/9))]" />
-      </main>
+      <>
+        <Header />
+        <main role="status" aria-busy="true" className="flex min-h-0 flex-1 items-center justify-center p-4">
+          <span className="sr-only">{deckViewCopy.opening}</span>
+          <Skeleton className="aspect-video w-[min(100%,calc((100dvh-6rem)*16/9))]" />
+        </main>
+      </>
     )
   const unavailable = opening.status === "unavailable"
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
-      <h1 ref={missing} tabIndex={-1} className="text-[length:var(--type-title)] font-semibold">
-        {unavailable ? productCopy.deckOpenFailed : productCopy.deckNotFoundTitle}
-      </h1>
-      <p className="max-w-70 text-sm text-muted-foreground">
-        {unavailable ? productCopy.decksFailedBody : productCopy.deckNotFoundBody}
-      </p>
-      {unavailable && (
-        <Button ref={retry} type="button" className="mt-3 h-11" onClick={onRetry}>
-          {productCopy.payTryAgain}
-        </Button>
-      )}
-    </main>
+    <>
+      <Header />
+      <main className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
+        <h1 ref={missing} tabIndex={-1} className="text-[length:var(--type-title)] font-semibold">
+          {unavailable ? productCopy.deckOpenFailed : productCopy.deckNotFoundTitle}
+        </h1>
+        <p className="max-w-70 text-sm text-muted-foreground">
+          {unavailable ? productCopy.decksFailedBody : productCopy.deckNotFoundBody}
+        </p>
+        {unavailable && (
+          <Button ref={retry} type="button" className="mt-3 h-11" onClick={onRetry}>
+            {productCopy.payTryAgain}
+          </Button>
+        )}
+      </main>
+    </>
   )
 }
 
-export default function MobileDeckView({ id, onSignIn }: { readonly id: string; readonly onSignIn: () => void }) {
+export default function MobileDeckView({
+  id,
+  onSignIn,
+  sideways = false,
+  remote = sharedRemote,
+}: {
+  readonly id: string
+  readonly onSignIn: () => void
+  readonly sideways?: boolean
+  readonly remote?: DoomRemote
+}) {
   const [chosen, setChosen] = useState(() => slideAddressRead(window.location.search))
   const [attempt, setAttempt] = useState(0)
   return (
-    <div data-mobile-deck className="relative flex h-dvh flex-col overflow-hidden overscroll-none bg-canvas">
-      <header
-        className={cn(
-          "flex shrink-0 items-center border-b border-line bg-background pt-[max(0.5rem,env(safe-area-inset-top))] pb-2",
-          space,
-        )}
-      >
-        <a
-          href={deckListAddress()}
-          aria-label={deckViewCopy.back}
-          className="relative z-10 -ml-2 flex size-12 touch-manipulation items-center justify-center rounded-full text-foreground select-none [-webkit-tap-highlight-color:transparent] active:bg-line"
-        >
-          <EditorIcon name="chevl" size={22} />
-        </a>
-      </header>
+    <div data-mobile-deck className="relative flex h-dvh flex-col overflow-hidden overscroll-none bg-background">
       <OpenDeck
         key={attempt}
         id={id}
+        remote={remote}
         retried={attempt > 0}
         onSignIn={onSignIn}
         chosen={chosen}
+        sideways={sideways}
         onRetry={() => setAttempt((current) => current + 1)}
         onChoose={(slide) => {
           window.history.replaceState(window.history.state, "", slideAddressOf(window.location, slide))

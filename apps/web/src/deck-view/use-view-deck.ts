@@ -1,21 +1,29 @@
-import { openDoomView, type DoomRemote, type DoomView } from "@airdesign/live"
+import type { DoomRemote, DoomView, openDoomView } from "@airdesign/live"
 import { useEffect, useState } from "react"
 
-export type ViewOpening =
+export type ViewOpening<Deck extends DoomView = DoomView> =
   | { readonly status: "loading" }
   | { readonly status: "missing" | "unavailable" | "signed-out" }
-  | { readonly status: "ready"; readonly deck: DoomView }
+  | { readonly status: "ready"; readonly deck: Deck }
 
-export function useViewDeck(
+type Refused = Exclude<Awaited<ReturnType<typeof openDoomView>>, { readonly ok: true }>
+
+export type OpenDeck<Deck extends DoomView> = (
+  remote: DoomRemote,
+  id: string,
+) => Promise<Refused | { readonly ok: true; readonly deck: Deck }>
+
+export function useViewDeck<Deck extends DoomView>(
   id: string,
   remote: DoomRemote,
+  open: OpenDeck<Deck>,
   { closed, recover = false }: { readonly closed?: AbortSignal | undefined; readonly recover?: boolean } = {},
-): ViewOpening {
-  const [opening, setOpening] = useState<ViewOpening>({ status: "loading" })
+): ViewOpening<Deck> {
+  const [opening, setOpening] = useState<ViewOpening<Deck>>({ status: "loading" })
   useEffect(() => {
     const stop = new AbortController()
     const following = closed === undefined ? stop.signal : AbortSignal.any([stop.signal, closed])
-    void openDoomView(remote, id).then(
+    void open(remote, id).then(
       (opened) => {
         if (following.aborted) return
         if (!opened.ok) {
@@ -35,6 +43,6 @@ export function useViewDeck(
       },
     )
     return () => stop.abort()
-  }, [id, remote, closed, recover])
+  }, [id, remote, open, closed, recover])
   return opening
 }
