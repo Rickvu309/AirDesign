@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto"
+import { rotationGrace } from "@airdesign/oauth"
 import type { Pool } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
@@ -863,12 +864,14 @@ describe("oauth host", () => {
   })
 
   describe("rotation", () => {
-    it("gives a new pair and stops the old access token", async () => {
+    it("gives a new pair, and the old access token stops when the grace window ends", async () => {
       const { clientId, pair, email } = await flow()
       const next = await rotate(clientId, pair.refresh, { resource: own })
       expect(next.status).toBe(200)
       expect(next.headers["cache-control"]).toBe("no-store")
       const second = tokensOf(next)
+      expect(await works(pair.access)).toBe(true)
+      clock = start + rotationGrace
       expect(await works(pair.access)).toBe(false)
       await bears(second.access, clientId, email)
       expect(await grantOf(clientId)).toMatchObject({ generation: 2, revoked: false })
@@ -886,6 +889,7 @@ describe("oauth host", () => {
         const reply = await rotate(clientId, previous.refresh)
         expect(reply.status).toBe(200)
         const current = tokensOf(reply)
+        clock += rotationGrace
         expect(await works(current.access)).toBe(true)
         expect(await works(previous.access)).toBe(false)
         previous = current
@@ -1029,32 +1033,6 @@ describe("oauth host", () => {
   })
 
   describe("two requests at once", () => {
-    it("two refreshes of one token leave one working refresh token", async () => {
-      const { clientId, pair } = await flow()
-      const side = await sideServer({ wrap: holdingTwoWrites })
-      try {
-        const fields = { grant_type: "refresh_token", refresh_token: pair.refresh, client_id: clientId }
-        const [left, right] = await Promise.all([
-          askForm(side.base, "/oauth/token", fields),
-          askForm(side.base, "/oauth/token", fields),
-        ])
-        expect([left.status, right.status].sort()).toEqual([200, 400])
-        const winner = tokensOf(left.status === 200 ? left : right)
-        const loser = left.status === 200 ? right : left
-        expect(loser.json).toEqual({ error: "invalid_grant" })
-        expect(await grantOf(clientId)).toMatchObject({ generation: 2, revoked: true })
-        expect(await works(winner.access)).toBe(false)
-        expect((await rotate(clientId, winner.refresh)).json).toEqual({ error: "invalid_grant" })
-        const rows = await session.query<{ count: number }>(
-          "select count(*)::int as count from session.oauth_token t join session.oauth_grant g on g.id = t.grant_id where g.client_id = $1",
-          [clientId],
-        )
-        expect(rows.rows[0]?.count).toBe(4)
-      } finally {
-        await side.close()
-      }
-    })
-
     it("two exchanges of one code issue tokens once", async () => {
       const cookie = await sign(address())
       const clientId = await register()

@@ -2,10 +2,10 @@
 EXTENDS Integers
 
 VARIABLES principal, openedAs, code, generation, revoked, reused, exchanges,
-          callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates
+          callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates, fresh
 
 vars == <<principal, openedAs, code, generation, revoked, reused, exchanges,
-          callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates>>
+          callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates, fresh>>
 
 Max == 3
 
@@ -23,14 +23,18 @@ TypeOK ==
   /\ rotateAt \in -1..Max
   /\ acceptedAfter \in BOOLEAN
   /\ rotates \in BOOLEAN
+  /\ fresh \in BOOLEAN
 
 \* A code works once.
 CodeWorksOnce == exchanges <= 1
 
-\* A rotated refresh token never works again.
+\* A token works at most one generation behind, and only inside the grace window.
 RotatedRefreshIsDead ==
-  /\ callNamed = -1 \/ callNamed = callAt
-  /\ rotateNamed = -1 \/ rotateNamed = rotateAt
+  /\ callNamed = -1 \/ callNamed = callAt \/ callNamed = callAt - 1
+  /\ rotateNamed = -1 \/ rotateNamed = rotateAt \/ rotateNamed = rotateAt - 1
+
+\* Only a rotation opens a grace window.
+GraceFollowsRotation == fresh => rotates /\ generation >= 2
 
 \* Reuse of a rotated token revokes the family.
 ReuseRevokesFamily == reused => revoked
@@ -64,8 +68,9 @@ Init ==
   /\ rotateAt = -1
   /\ acceptedAfter = FALSE
   /\ rotates = TRUE
+  /\ fresh = FALSE
 
-kept == <<principal, openedAs, revoked, reused, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter>>
+kept == <<principal, openedAs, revoked, reused, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, fresh>>
 
 Exchange ==
   /\ code = "open"
@@ -92,7 +97,7 @@ ExchangeRefused ==
 Call0Refused ==
   UNCHANGED vars
 
-callKept == <<principal, openedAs, code, generation, revoked, reused, exchanges, rotateNamed, rotateAt, rotates>>
+callKept == <<principal, openedAs, code, generation, revoked, reused, exchanges, rotateNamed, rotateAt, rotates, fresh>>
 
 Call1 ==
   /\ revoked = FALSE
@@ -102,8 +107,18 @@ Call1 ==
   /\ acceptedAfter' = (acceptedAfter \/ revoked)
   /\ UNCHANGED callKept
 
+Call1Grace ==
+  /\ revoked = FALSE
+  /\ generation = 2
+  /\ fresh = TRUE
+  /\ callNamed' = 1
+  /\ callAt' = generation
+  /\ acceptedAfter' = (acceptedAfter \/ revoked)
+  /\ UNCHANGED callKept
+
 Call1Refused ==
   /\ ~(revoked = FALSE /\ generation = 1)
+  /\ ~(revoked = FALSE /\ generation = 2 /\ fresh = TRUE)
   /\ UNCHANGED vars
 
 Call2 ==
@@ -114,8 +129,18 @@ Call2 ==
   /\ acceptedAfter' = (acceptedAfter \/ revoked)
   /\ UNCHANGED callKept
 
+Call2Grace ==
+  /\ revoked = FALSE
+  /\ generation = 3
+  /\ fresh = TRUE
+  /\ callNamed' = 2
+  /\ callAt' = generation
+  /\ acceptedAfter' = (acceptedAfter \/ revoked)
+  /\ UNCHANGED callKept
+
 Call2Refused ==
   /\ ~(revoked = FALSE /\ generation = 2)
+  /\ ~(revoked = FALSE /\ generation = 3 /\ fresh = TRUE)
   /\ UNCHANGED vars
 
 Call3 ==
@@ -140,6 +165,7 @@ Rotate1 ==
   /\ rotates = TRUE
   /\ generation = 1
   /\ generation' = 2
+  /\ fresh' = TRUE
   /\ rotateNamed' = 1
   /\ rotateAt' = generation
   /\ acceptedAfter' = (acceptedAfter \/ revoked)
@@ -152,14 +178,24 @@ Rotate1Kept ==
   /\ rotateNamed' = 1
   /\ rotateAt' = generation
   /\ acceptedAfter' = (acceptedAfter \/ revoked)
-  /\ UNCHANGED <<principal, openedAs, code, generation, revoked, reused, exchanges, callNamed, callAt, rotates>>
+  /\ UNCHANGED <<principal, openedAs, code, generation, revoked, reused, exchanges, callNamed, callAt, rotates, fresh>>
+
+Rotate1Retry ==
+  /\ revoked = FALSE
+  /\ generation = 2
+  /\ fresh = TRUE
+  /\ rotateNamed' = 1
+  /\ rotateAt' = generation
+  /\ acceptedAfter' = (acceptedAfter \/ revoked)
+  /\ UNCHANGED <<principal, openedAs, code, generation, revoked, reused, exchanges, callNamed, callAt, rotates, fresh>>
 
 Rotate1Reuse ==
   /\ revoked = FALSE
   /\ generation > 1
+  /\ ~(generation = 2 /\ fresh = TRUE)
   /\ revoked' = TRUE
   /\ reused' = TRUE
-  /\ UNCHANGED <<principal, openedAs, code, generation, exchanges, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates>>
+  /\ UNCHANGED <<principal, openedAs, code, generation, exchanges, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates, fresh>>
 
 Rotate1Refused ==
   /\ ~(revoked = FALSE /\ generation = 1)
@@ -170,17 +206,28 @@ Rotate2 ==
   /\ revoked = FALSE
   /\ generation = 2
   /\ generation' = 3
+  /\ fresh' = TRUE
   /\ rotateNamed' = 2
   /\ rotateAt' = generation
   /\ acceptedAfter' = (acceptedAfter \/ revoked)
   /\ UNCHANGED rotateKept
 
+Rotate2Retry ==
+  /\ revoked = FALSE
+  /\ generation = 3
+  /\ fresh = TRUE
+  /\ rotateNamed' = 2
+  /\ rotateAt' = generation
+  /\ acceptedAfter' = (acceptedAfter \/ revoked)
+  /\ UNCHANGED <<principal, openedAs, code, generation, revoked, reused, exchanges, callNamed, callAt, rotates, fresh>>
+
 Rotate2Reuse ==
   /\ revoked = FALSE
   /\ generation > 2
+  /\ ~(generation = 3 /\ fresh = TRUE)
   /\ revoked' = TRUE
   /\ reused' = TRUE
-  /\ UNCHANGED <<principal, openedAs, code, generation, exchanges, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates>>
+  /\ UNCHANGED <<principal, openedAs, code, generation, exchanges, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates, fresh>>
 
 Rotate2Refused ==
   /\ ~(revoked = FALSE /\ generation = 2)
@@ -194,10 +241,16 @@ Rotate3Refused ==
 Rotate4 ==
   UNCHANGED vars
 
+GraceEnds ==
+  /\ revoked = FALSE
+  /\ fresh = TRUE
+  /\ fresh' = FALSE
+  /\ UNCHANGED <<principal, openedAs, code, generation, revoked, reused, exchanges, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates>>
+
 Revoke ==
   /\ revoked = FALSE
   /\ revoked' = TRUE
-  /\ UNCHANGED <<principal, openedAs, code, generation, reused, exchanges, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates>>
+  /\ UNCHANGED <<principal, openedAs, code, generation, reused, exchanges, callNamed, callAt, rotateNamed, rotateAt, acceptedAfter, rotates, fresh>>
 
 RevokeAgain ==
   /\ revoked = TRUE
@@ -209,21 +262,26 @@ Next ==
   \/ ExchangeRefused
   \/ Call0Refused
   \/ Call1
+  \/ Call1Grace
   \/ Call1Refused
   \/ Call2
+  \/ Call2Grace
   \/ Call2Refused
   \/ Call3
   \/ Call3Refused
   \/ Rotate0
   \/ Rotate1
   \/ Rotate1Kept
+  \/ Rotate1Retry
   \/ Rotate1Reuse
   \/ Rotate1Refused
   \/ Rotate2
+  \/ Rotate2Retry
   \/ Rotate2Reuse
   \/ Rotate2Refused
   \/ Rotate3Refused
   \/ Rotate4
+  \/ GraceEnds
   \/ Revoke
   \/ RevokeAgain
 

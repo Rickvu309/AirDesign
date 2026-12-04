@@ -117,6 +117,7 @@ describe("only a deck's owner acts on it", () => {
       refresh_token: refresh,
       client_id: clientId,
     })
+    clock += 60_000
     return pairOf(reply.json)
   }
 
@@ -375,12 +376,8 @@ describe("only a deck's owner acts on it", () => {
       await refused(revoked.pair.access)
       await refused(first.access)
       await refused(second.refresh)
-      clock = start + 3_600_000
-      try {
-        await refused(second.access)
-      } finally {
-        clock = start
-      }
+      clock += 3_600_000
+      await refused(second.access)
       expect(await row(id)).toEqual(before)
       expect(landedRev(await edit({ cookie }, id))).toBe(2)
     })
