@@ -13,7 +13,7 @@ const remote = httpDoomRemote()
 async function doomAt(deck: string, rev: number): Promise<doom.Doom | null> {
   const opened = await openDoomDeck(remote, deck)
   if (!opened.ok) {
-    const trashed = await remote.open({ deck, trashed: true })
+    const trashed = await remote.open({ deck, trashed: true, onces: [] })
     return trashed.ok ? trashed.fold : null
   }
   if (opened.deck.server().rev < rev) await opened.deck.catchUp()

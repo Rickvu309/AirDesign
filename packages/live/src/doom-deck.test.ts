@@ -1,6 +1,6 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { foldToJson } from "@airdesign/doom/testing"
+import { foldToJson, sharedFoldJson } from "@airdesign/doom/testing"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { installIndexedDb } from "./browser-fixtures.js"
 import { deleteDatabase } from "./device.js"
@@ -239,7 +239,7 @@ describe("offline", () => {
     await second.catchUp()
     expect(nameOf(second.view(), card)).toBe("off one")
     expect(boxOf(second.view(), title)).toBe(40)
-    expect(json(second.view())).toEqual(json(first.view()))
+    expect(sharedFoldJson(second.view())).toEqual(sharedFoldJson(first.view()))
   })
 
   it("creates and places new nodes while offline with ids that carry the client", async () => {
@@ -279,7 +279,7 @@ describe("offline", () => {
     expect(remote.sent.map((edit) => edit.once)).toEqual(["a-1", "a-1"])
     expect(first.server().rev).toBe(2)
     expect(nameOf(first.server(), card)).toBe("Lost")
-    expect(json(first.view())).toEqual(json(second.view()))
+    expect(sharedFoldJson(first.view())).toEqual(sharedFoldJson(second.view()))
   })
 })
 
@@ -292,7 +292,7 @@ describe("two tabs", () => {
     await Promise.all([first.sync(), second.sync()])
     await first.catchUp()
     await second.catchUp()
-    expect(json(first.view())).toEqual(json(second.view()))
+    expect(sharedFoldJson(first.view())).toEqual(sharedFoldJson(second.view()))
     expect(nameOf(first.view(), card)).toBe("from a")
     expect(boxOf(first.view(), title)).toBe(77)
     expect(nameOf(second.view(), title)).toBe("Heading")

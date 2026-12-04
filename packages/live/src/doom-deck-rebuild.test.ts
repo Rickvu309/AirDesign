@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { foldToJson, placement, starts, testTheme } from "@airdesign/doom/testing"
+import { sharedFoldJson, placement, starts, testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 import { deckNode, nudge, placed, slide, start, tabs, words } from "./testing/offline-tabs.js"
 
@@ -57,7 +57,7 @@ it("replays a rebuild made offline over another tab's edit, keeps the hand edit,
   expect(await mine.sync()).toEqual({ ok: true })
   await theirs.catchUp()
   expect(mine.notices()).toEqual([])
-  expect(foldToJson(theirs.view())).toEqual(foldToJson(mine.view()))
+  expect(sharedFoldJson(theirs.view())).toEqual(sharedFoldJson(mine.view()))
   const view = theirs.view()
   expect(doom.propOf(view.nodes.get(root), "origin")).toEqual({ block: "kpi", props: { value: "57", delta: "+12%" } })
   expect([textOf(view, root, "Value"), textOf(view, root, "Label"), textOf(view, root, "Delta")]).toEqual([

@@ -71,7 +71,7 @@ export const readDoomEdit = readInput(
   inputRefusal,
 )
 
-const askedOncesLimit = 10_000
+export const askedOncesLimit = 10_000
 
 export const readDoomOpen = readInput(
   z.strictObject({

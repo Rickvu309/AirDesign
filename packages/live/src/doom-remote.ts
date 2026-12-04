@@ -14,7 +14,12 @@ import * as doom from "@airdesign/doom"
 
 export type DoomRemote = {
   create(body: { readonly deck: string; readonly source?: "aira" }): Promise<DoomOpened>
-  open(body: { readonly deck: string; readonly trashed?: true }): Promise<DoomOpened>
+  open(body: {
+    readonly deck: string
+    readonly trashed?: true
+    readonly onces?: readonly string[]
+    readonly after?: number
+  }): Promise<DoomOpened>
   edit(body: { readonly deck: string; readonly edit: doom.Edit }): Promise<DoomLanded>
   since(
     body: {
@@ -74,8 +79,15 @@ export function memoryDoomRemote(start: doom.Edit): DoomRemote {
   const decks = new Map<string, Stored>()
   const refusal = (name: "deck" | "cursor" | "payload") => ({ ok: false, refusal: name }) as const
 
-  function opened(id: DeckId, stored: Stored): DoomOpened {
-    return { ok: true, deck: id, rev: stored.fold.rev, fold: stored.fold, role: "owner" }
+  function opened(id: DeckId, fold: doom.Doom): DoomOpened {
+    return { ok: true, deck: id, rev: fold.rev, fold, role: "owner" }
+  }
+
+  function asked(fold: doom.Doom, { onces, after }: Parameters<DoomRemote["open"]>[0]): doom.Doom {
+    if (onces === undefined && after === undefined) return fold
+    const named = new Set(onces)
+    const kept = [...fold.onces].filter(([once, rev]) => named.has(once) || (after !== undefined && rev > after))
+    return { ...fold, onces: new Map(kept) }
   }
 
   function wake(stored: Stored) {
@@ -102,12 +114,12 @@ export function memoryDoomRemote(start: doom.Edit): DoomRemote {
         if (doom.isRefusal(next)) return refusal("payload")
         decks.set(id.deck, { fold: next, log: [first], replaced: new Map(), waiting: [] })
       }
-      return opened(id.deck, decks.get(id.deck)!)
+      return opened(id.deck, decks.get(id.deck)!.fold)
     },
     async open(body) {
       const id = readDeckId(body.deck)
       const stored = id.ok ? decks.get(id.deck) : undefined
-      return id.ok && stored !== undefined ? opened(id.deck, stored) : refusal("deck")
+      return id.ok && stored !== undefined ? opened(id.deck, asked(stored.fold, body)) : refusal("deck")
     },
     async edit(body) {
       const id = readDeckId(body.deck)

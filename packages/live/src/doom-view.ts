@@ -13,7 +13,7 @@ export async function openDoomView(
   const read = readDeckId(id)
   if (!read.ok) return { ok: false, refusal: "deck" }
   const { deck } = read
-  const answer = await remote.open({ deck })
+  const answer = await remote.open({ deck, onces: [] })
   if (!answer.ok) return answer.refusal === "edit" ? { ok: false, refusal: "payload" } : answer
 
   let fold = answer.fold
@@ -33,7 +33,7 @@ export async function openDoomView(
     revision: () => fold.rev,
     leave: async () => "gone",
     async resync() {
-      const answer = await remote.open({ deck })
+      const answer = await remote.open({ deck, onces: [] })
       if (answer.ok) adopt(answer.fold)
       return answer.ok
     },
