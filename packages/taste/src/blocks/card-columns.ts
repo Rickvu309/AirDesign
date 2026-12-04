@@ -1,4 +1,4 @@
-import type { Child, LayoutFrame } from "../block-tree.js"
+import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { tableGrid } from "./table.js"
 
@@ -18,25 +18,26 @@ export function cardColumns(
     rows,
     gutter,
     joined,
-    picked = -1,
+    picked,
   }: {
     readonly name: string
     readonly keys: readonly string[]
     readonly rows: readonly CardRow[]
     readonly gutter: number
     readonly joined: boolean
-    readonly picked?: number
+    readonly picked?: { readonly index: number; readonly draw: (name: string, place: LayoutProps) => Child }
   },
 ): LayoutFrame {
   const colOf = (at: number) => at * 2
   const columns = keys.flatMap((_, at) => (at === 0 ? [{ fr: 1 }] : [{ fr: gutter }, { fr: 1 }]))
-  const cards = keys.map((key, at) =>
-    kit.part(
-      "card",
-      { name: `Card: ${key}`, emphasis: at === picked ? "emphasised" : "default" },
-      { cell: { row: 0, col: colOf(at), rowSpan: rows.length }, sizing: { w: "fill", h: "fill" } },
-    ),
-  )
+  const cards = keys.map((key, at) => {
+    const name = `Card: ${key}`
+    const place: LayoutProps = {
+      cell: { row: 0, col: colOf(at), rowSpan: rows.length },
+      sizing: { w: "fill", h: "fill" },
+    }
+    return at === picked?.index ? picked.draw(name, place) : kit.part("card", { name, emphasis: "default" }, place)
+  })
   const grid = tableGrid({
     name,
     columns,

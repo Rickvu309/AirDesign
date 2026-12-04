@@ -1,274 +1,14 @@
 {
   "block": "problem-and-solution",
-  "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
+  "definition": "sha256:3ea9893939f4f600126b7cdff145a07d7e1052714527db213f9e70e643ba5ba9",
   "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
-    "consulting": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
-    "editorial": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
-    "midnight": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
-    "neutral": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
-    "technical": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3"
-  },
-  "answers": {
-    "clinical": {
-      "problem-solution-order": {
-        "answer": "yes",
-        "evidence": "The problem column is on the left and the solution column on the right."
-      },
-      "problem-solution-matching": {
-        "answer": "yes",
-        "evidence": "Three arrows connect each problem row to a solution box at the same height, in the same order."
-      },
-      "problem-solution-sides": {
-        "answer": "yes",
-        "evidence": "Both columns are 776 px wide, headed The problem and Our solution."
-      },
-      "problem-solution-specific": {
-        "answer": "yes",
-        "evidence": "Problems cite 14 minutes, 31% of calls and three systems."
-      },
-      "problem-solution-accent": {
-        "answer": "yes",
-        "evidence": "Only the solution boxes have the blue outline; problem boxes are plain grey."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark bold headings on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each side's heading names what its rows are."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain words such as problem and solution are used."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on light grey or white boxes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Left column of problem boxes joined by arrows to blue-outlined solution boxes; they are boxes with sentences, not bars with category labels."
-      }
-    },
-    "consulting": {
-      "problem-solution-order": {
-        "answer": "yes",
-        "evidence": "Problem is on the left, solution on the right."
-      },
-      "problem-solution-matching": {
-        "answer": "yes",
-        "evidence": "Each of three arrows joins a problem row to a solution box at the same height, same order."
-      },
-      "problem-solution-sides": {
-        "answer": "yes",
-        "evidence": "Both sides are equally wide, under serif headings The problem and Our solution."
-      },
-      "problem-solution-specific": {
-        "answer": "yes",
-        "evidence": "14 minutes, 31% of calls and three systems are named."
-      },
-      "problem-solution-accent": {
-        "answer": "yes",
-        "evidence": "Bright blue outline appears only on solution boxes."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy serif headings on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings clearly name each column."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey boxes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Three grey problem boxes with arrows to three blue-outlined solution boxes; no horizontal bar chart."
-      }
-    },
-    "editorial": {
-      "problem-solution-order": {
-        "answer": "yes",
-        "evidence": "Problem on the left, solution on the right."
-      },
-      "problem-solution-matching": {
-        "answer": "yes",
-        "evidence": "Arrows link each problem to a solution box level with it, in matching order."
-      },
-      "problem-solution-sides": {
-        "answer": "yes",
-        "evidence": "Equal 776 px columns with serif headings The problem and Our solution."
-      },
-      "problem-solution-specific": {
-        "answer": "yes",
-        "evidence": "Cites 14 minutes, 31% of calls, three systems."
-      },
-      "problem-solution-accent": {
-        "answer": "yes",
-        "evidence": "Rust outline only on the solution boxes; problem boxes are plain beige."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark brown-black serif on cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings name their columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on beige."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Beige problem boxes and rust-outlined solution boxes with arrows; no bar chart."
-      }
-    },
-    "midnight": {
-      "problem-solution-order": {
-        "answer": "yes",
-        "evidence": "Problem left, solution right."
-      },
-      "problem-solution-matching": {
-        "answer": "yes",
-        "evidence": "Three arrows join each problem row to the solution box at the same height in order."
-      },
-      "problem-solution-sides": {
-        "answer": "yes",
-        "evidence": "Equal widths, headed The problem and Our solution."
-      },
-      "problem-solution-specific": {
-        "answer": "yes",
-        "evidence": "14 minutes, 31%, three systems."
-      },
-      "problem-solution-accent": {
-        "answer": "yes",
-        "evidence": "Blue outline only on solution boxes."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White headings on dark navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings name their columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy boxes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark navy problem boxes pointing to blue-outlined solution boxes; no category-labelled bars."
-      }
-    },
-    "neutral": {
-      "problem-solution-order": {
-        "answer": "yes",
-        "evidence": "Problem on left, solution on right."
-      },
-      "problem-solution-matching": {
-        "answer": "yes",
-        "evidence": "Each arrow links a problem row to a solution box at the same height in the same order."
-      },
-      "problem-solution-sides": {
-        "answer": "yes",
-        "evidence": "Both columns equal width with headings The problem and Our solution."
-      },
-      "problem-solution-specific": {
-        "answer": "yes",
-        "evidence": "Problems give 14 minutes, 31% and three systems."
-      },
-      "problem-solution-accent": {
-        "answer": "yes",
-        "evidence": "Blue outline appears on the solution side only."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black headings on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings name their columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale boxes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Light grey problem boxes and blue-outlined solution boxes joined by arrows; no bars."
-      }
-    },
-    "technical": {
-      "problem-solution-order": {
-        "answer": "yes",
-        "evidence": "Problem left, solution right."
-      },
-      "problem-solution-matching": {
-        "answer": "yes",
-        "evidence": "Arrows join each problem to a solution box level with it, same order."
-      },
-      "problem-solution-sides": {
-        "answer": "yes",
-        "evidence": "Equal widths; headings The problem and Our solution."
-      },
-      "problem-solution-specific": {
-        "answer": "yes",
-        "evidence": "Cites 14 minutes, 31% of calls, three systems."
-      },
-      "problem-solution-accent": {
-        "answer": "yes",
-        "evidence": "Navy-blue outline only on solution boxes."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy headings on pale background."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings name their columns."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale blue-grey boxes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Pale boxes with navy arrows to outlined boxes; no horizontal bars."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
@@ -603,50 +343,679 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:316423a675bfcf0c06707ad9ce3e3df2ba5b959c3a1d92f7e6ca23f160dc2ea4",
+      "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
+      "images": {
+        "clinical": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
+        "consulting": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
+        "editorial": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
+        "midnight": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
+        "neutral": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
+        "technical": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:bc60fdad5a40c38c1b2b6e53e2a6135ae096f9b4c58fed77db5df7daf1e13b9d",
+          "freshHash": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
+          "channelDelta": 8,
+          "percentOverDelta": 0.014033564814814815,
+          "maxChannelDelta": 180
+        },
+        "consulting": {
+          "judgedHash": "sha256:c8f565a26235a3603d02b7d0c1d50be832bfbbbba3f49470a602901ab32acba1",
+          "freshHash": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
+          "channelDelta": 8,
+          "percentOverDelta": 0.013744212962962963,
+          "maxChannelDelta": 155
+        },
+        "editorial": {
+          "judgedHash": "sha256:d88c897830e2627479ddfa8e7a69f2ac28f0b17696149ae63395027f98d7d1de",
+          "freshHash": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
+          "channelDelta": 8,
+          "percentOverDelta": 0.013888888888888888,
+          "maxChannelDelta": 162
+        },
+        "midnight": {
+          "judgedHash": "sha256:6d317fb5ca461dd74f917f052215ba93e2c7ad0a77e90776a76383bf218f9c94",
+          "freshHash": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
+          "channelDelta": 8,
+          "percentOverDelta": 0.013744212962962963,
+          "maxChannelDelta": 148
+        },
+        "neutral": {
+          "judgedHash": "sha256:31665615bded4d13f2ec7ba9b46a56867c0e70175f5e059ab254a54c268e10e3",
+          "freshHash": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
+          "channelDelta": 8,
+          "percentOverDelta": 0.013744212962962963,
+          "maxChannelDelta": 161
+        },
+        "technical": {
+          "judgedHash": "sha256:76b349478f256255d8fd8a5cca8dc247781bae96af54a9ad75f9d50f4689bab0",
+          "freshHash": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3",
+          "channelDelta": 8,
+          "percentOverDelta": 0.014178240740740741,
+          "maxChannelDelta": 179
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "problem-solution-order": {
+            "answer": "yes",
+            "evidence": "The problem column is on the left and the solution column on the right."
+          },
+          "problem-solution-matching": {
+            "answer": "yes",
+            "evidence": "Three arrows connect each problem row to a solution box at the same height, in the same order."
+          },
+          "problem-solution-sides": {
+            "answer": "yes",
+            "evidence": "Both columns are 776 px wide, headed The problem and Our solution."
+          },
+          "problem-solution-specific": {
+            "answer": "yes",
+            "evidence": "Problems cite 14 minutes, 31% of calls and three systems."
+          },
+          "problem-solution-accent": {
+            "answer": "yes",
+            "evidence": "Only the solution boxes have the blue outline; problem boxes are plain grey."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold headings on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each side's heading names what its rows are."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain words such as problem and solution are used."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on light grey or white boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Left column of problem boxes joined by arrows to blue-outlined solution boxes; they are boxes with sentences, not bars with category labels."
+          }
+        },
+        "consulting": {
+          "problem-solution-order": {
+            "answer": "yes",
+            "evidence": "Problem is on the left, solution on the right."
+          },
+          "problem-solution-matching": {
+            "answer": "yes",
+            "evidence": "Each of three arrows joins a problem row to a solution box at the same height, same order."
+          },
+          "problem-solution-sides": {
+            "answer": "yes",
+            "evidence": "Both sides are equally wide, under serif headings The problem and Our solution."
+          },
+          "problem-solution-specific": {
+            "answer": "yes",
+            "evidence": "14 minutes, 31% of calls and three systems are named."
+          },
+          "problem-solution-accent": {
+            "answer": "yes",
+            "evidence": "Bright blue outline appears only on solution boxes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy serif headings on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings clearly name each column."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Three grey problem boxes with arrows to three blue-outlined solution boxes; no horizontal bar chart."
+          }
+        },
+        "editorial": {
+          "problem-solution-order": {
+            "answer": "yes",
+            "evidence": "Problem on the left, solution on the right."
+          },
+          "problem-solution-matching": {
+            "answer": "yes",
+            "evidence": "Arrows link each problem to a solution box level with it, in matching order."
+          },
+          "problem-solution-sides": {
+            "answer": "yes",
+            "evidence": "Equal 776 px columns with serif headings The problem and Our solution."
+          },
+          "problem-solution-specific": {
+            "answer": "yes",
+            "evidence": "Cites 14 minutes, 31% of calls, three systems."
+          },
+          "problem-solution-accent": {
+            "answer": "yes",
+            "evidence": "Rust outline only on the solution boxes; problem boxes are plain beige."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark brown-black serif on cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings name their columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on beige."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Beige problem boxes and rust-outlined solution boxes with arrows; no bar chart."
+          }
+        },
+        "midnight": {
+          "problem-solution-order": {
+            "answer": "yes",
+            "evidence": "Problem left, solution right."
+          },
+          "problem-solution-matching": {
+            "answer": "yes",
+            "evidence": "Three arrows join each problem row to the solution box at the same height in order."
+          },
+          "problem-solution-sides": {
+            "answer": "yes",
+            "evidence": "Equal widths, headed The problem and Our solution."
+          },
+          "problem-solution-specific": {
+            "answer": "yes",
+            "evidence": "14 minutes, 31%, three systems."
+          },
+          "problem-solution-accent": {
+            "answer": "yes",
+            "evidence": "Blue outline only on solution boxes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headings on dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings name their columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark navy problem boxes pointing to blue-outlined solution boxes; no category-labelled bars."
+          }
+        },
+        "neutral": {
+          "problem-solution-order": {
+            "answer": "yes",
+            "evidence": "Problem on left, solution on right."
+          },
+          "problem-solution-matching": {
+            "answer": "yes",
+            "evidence": "Each arrow links a problem row to a solution box at the same height in the same order."
+          },
+          "problem-solution-sides": {
+            "answer": "yes",
+            "evidence": "Both columns equal width with headings The problem and Our solution."
+          },
+          "problem-solution-specific": {
+            "answer": "yes",
+            "evidence": "Problems give 14 minutes, 31% and three systems."
+          },
+          "problem-solution-accent": {
+            "answer": "yes",
+            "evidence": "Blue outline appears on the solution side only."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headings on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings name their columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Light grey problem boxes and blue-outlined solution boxes joined by arrows; no bars."
+          }
+        },
+        "technical": {
+          "problem-solution-order": {
+            "answer": "yes",
+            "evidence": "Problem left, solution right."
+          },
+          "problem-solution-matching": {
+            "answer": "yes",
+            "evidence": "Arrows join each problem to a solution box level with it, same order."
+          },
+          "problem-solution-sides": {
+            "answer": "yes",
+            "evidence": "Equal widths; headings The problem and Our solution."
+          },
+          "problem-solution-specific": {
+            "answer": "yes",
+            "evidence": "Cites 14 minutes, 31% of calls, three systems."
+          },
+          "problem-solution-accent": {
+            "answer": "yes",
+            "evidence": "Navy-blue outline only on solution boxes."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy headings on pale background."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings name their columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale blue-grey boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Pale boxes with navy arrows to outlined boxes; no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "problem-solution-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "problem-solution-matching",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "problem-solution-sides",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "problem-solution-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "problem-solution-accent",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "problem-solution-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "problem-solution-matching",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "problem-solution-sides",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "problem-solution-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "problem-solution-accent",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "problem-solution-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "problem-solution-matching",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "problem-solution-sides",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "problem-solution-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "problem-solution-accent",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "problem-solution-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "problem-solution-matching",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "problem-solution-sides",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "problem-solution-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "problem-solution-accent",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "problem-solution-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "problem-solution-matching",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "problem-solution-sides",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "problem-solution-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "problem-solution-accent",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "problem-solution-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "problem-solution-matching",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "problem-solution-sides",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "problem-solution-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "problem-solution-accent",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:bc60fdad5a40c38c1b2b6e53e2a6135ae096f9b4c58fed77db5df7daf1e13b9d",
-      "freshHash": "sha256:bf135d63e504840af4f704a267cd1ba11a35de6cbd6b5b6447d67774cff46103",
-      "channelDelta": 8,
-      "percentOverDelta": 0.014033564814814815,
-      "maxChannelDelta": 180
-    },
-    "consulting": {
-      "judgedHash": "sha256:c8f565a26235a3603d02b7d0c1d50be832bfbbbba3f49470a602901ab32acba1",
-      "freshHash": "sha256:d3ced59942ed657d056c42d6664e2e6753e207215e2e84074c5dc5c258f92555",
-      "channelDelta": 8,
-      "percentOverDelta": 0.013744212962962963,
-      "maxChannelDelta": 155
-    },
-    "editorial": {
-      "judgedHash": "sha256:d88c897830e2627479ddfa8e7a69f2ac28f0b17696149ae63395027f98d7d1de",
-      "freshHash": "sha256:1e6ea61a2dcf9057c9a98e9754084c337651d87807a95b862d3e56a445c9c618",
-      "channelDelta": 8,
-      "percentOverDelta": 0.013888888888888888,
-      "maxChannelDelta": 162
-    },
-    "midnight": {
-      "judgedHash": "sha256:6d317fb5ca461dd74f917f052215ba93e2c7ad0a77e90776a76383bf218f9c94",
-      "freshHash": "sha256:528010af7fe3573b8729b0d9455468908322be15d9b7d79118173ffb1dce87c1",
-      "channelDelta": 8,
-      "percentOverDelta": 0.013744212962962963,
-      "maxChannelDelta": 148
-    },
-    "neutral": {
-      "judgedHash": "sha256:31665615bded4d13f2ec7ba9b46a56867c0e70175f5e059ab254a54c268e10e3",
-      "freshHash": "sha256:59af72922862439aa30d6853c92a8a055b270dc7bd8991acf629c081c138a13f",
-      "channelDelta": 8,
-      "percentOverDelta": 0.013744212962962963,
-      "maxChannelDelta": 161
-    },
-    "technical": {
-      "judgedHash": "sha256:76b349478f256255d8fd8a5cca8dc247781bae96af54a9ad75f9d50f4689bab0",
-      "freshHash": "sha256:8ac93708fe9ca023edc76e29b709d88f18eed7d43ff98d951028b8c001d08db3",
-      "channelDelta": 8,
-      "percentOverDelta": 0.014178240740740741,
-      "maxChannelDelta": 179
-    }
-  }
+  ]
 }

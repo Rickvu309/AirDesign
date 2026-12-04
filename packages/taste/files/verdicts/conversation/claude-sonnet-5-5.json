@@ -1,322 +1,14 @@
 {
   "block": "conversation",
-  "definition": "sha256:584ab60ae4b4bba0fb0c9f6eb4847214497183302e81f3cdf887ee542046e696",
+  "definition": "sha256:a0915fb73a15db1948b9a1a6299e2499859cc68b340895ab1af3b6a0e0c89990",
   "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:e1a042ea9ea26e7bc227213430ef1221e2d5ca0f7a9468223b7f4f6e89c484a3",
-    "consulting": "sha256:b43b22b509194561eccda39008bf9b89f8e8d6d550f7d6050bb012d65661a8d2",
-    "editorial": "sha256:450047531bd833f1baf16b38b54a2c2a57cabb2a934f851b662f570ccddc8be6",
-    "midnight": "sha256:e1515fd05032549144809cd32c2420eaaf3060d14b6c4ba330b4590147de0516",
-    "neutral": "sha256:3fa0523205679e69ae4855649556390915bd9b99fb214289f63ed598e042d38a",
-    "technical": "sha256:085759dbb76d157e98c196ee5a0470291e5986cc4ec2699e2a161c743e0161a8"
-  },
-  "answers": {
-    "clinical": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "All three grey bubbles open with a bold role: Commander, Capsule communicator, Commander, so speakers are named regardless of the bubble indent."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "Turns descend as Commander 'I believe we've had a problem here', Capsule communicator 'This is Houston. Say again, please.', then Commander 'Houston, we've had a problem', matching the transcript order and showing two Commander turns split by one reply."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "Only the third bubble has a blue outline while the first two stay plain pale grey, marking the repeated report the title 'had to report its problem twice' points to."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "The non-spoken note '((Then reports a main B bus undervolt))' is in double parentheses, smaller and greyer than the quoted speech inside the highlighted bubble."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "A line under the title reads 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35', marking the turns as an actual transcript excerpt with a page and time."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Bold near-black two-line title 'Apollo 13 had to report its problem twice' on white is roughly 14:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source names the NASA Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, page 160 and the GET time range 02 07 55 20-35, a precise document and locator."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-grey three-line source text on white is around 7:1, above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each bold speaker name sits at the top of its own bubble directly above the words it attributes, so the Commander and Capsule communicator labels clearly name who speaks that bubble."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Speaker labels use plain roles, 'Commander' and 'Capsule communicator', with no jargon codes, and the same word 'Commander' repeats on both of that speaker's turns."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the exhibit is three stacked speech bubbles with labels inside each."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Bold black speaker names on pale grey bubble fill are near 14:1."
-      }
-    },
-    "consulting": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Every grey box starts with a bold speaker name, Commander, Capsule communicator, Commander, so the exchange reads without relying on box side."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "Top to bottom: the Commander's 'I believe we've had a problem here', the Capsule communicator's 'Say again, please', and the Commander's 'Houston, we've had a problem', the order in the cited transcript."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "The last Commander box alone has a bright blue border, while the other two grey boxes have no outline, picking out the second report the headline names."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "The action note '((Then reports a main B bus undervolt))' is wrapped in double parentheses and set in smaller grey text beneath the quoted line."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "Source line 'NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160' sits above the boxes and labels them as the real recorded transcript."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy bold title on white is about 16:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Cites the NASA Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35, a named publication with page and timestamp."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey source text on white measures about 5.5:1, just above the 4.5:1 line."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The bold names Commander and Capsule communicator head their own boxes, so each label points to the one bubble below it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use ordinary role words and the Commander label is worded the same on both of his boxes."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: only three grey speech boxes with in-box speaker names appear."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold names on light grey boxes give around 15:1."
-      }
-    },
-    "editorial": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Each beige bubble carries a bold name on its top line: Commander, Capsule communicator, Commander."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "The beige bubbles read Commander, then Capsule communicator replying 'Say again, please', then the Commander's repeat, in spoken order down the slide."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "The third bubble alone is boxed in a rust-orange outline; the first two beige bubbles have no border, so the emphasis lands on the repeated report."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "'((Then reports a main B bus undervolt))' appears in double parentheses in lighter smaller type, apart from the quoted line above it."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "Beneath the headline a three-line 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160' marks the lines as a real transcript."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title on the cream background is above 15:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source gives NASA, the Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160 and GET 02 07 55 20-35, a specific document and place in it."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Brown-grey source text on cream is around 5.5:1, enough for AA."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bold speaker names open each beige bubble, directly tied to the words in that bubble."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain role names 'Commander' and 'Capsule communicator' are used, with Commander worded identically on turns one and three."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the exhibit is a stack of three beige speech bubbles."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold names on pale beige bubble fill reach roughly 15:1."
-      }
-    },
-    "midnight": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Each dark navy bubble starts with a bold white role name, Commander, Capsule communicator, Commander."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "The bubbles run Commander, Capsule communicator, Commander from top to bottom, giving the problem report, the 'Say again' request and the repeat in sequence."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "The final bubble has a bright periwinkle outline while the first two are borderless slate, so only the repeated report is marked."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "'((Then reports a main B bus undervolt))' is in double parentheses and dimmer grey type than the white quoted speech."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The grey 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160' line under the title shows these are real transcript lines."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White bold title on near-black navy is about 17:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the NASA Apollo 13 Air-to-Ground Voice Transcription, April 1970, p. 160 with GET 02 07 55 20-35, a particular document and passage."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey source text on dark navy is roughly 6:1, above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The bold white speaker names sit at the top of each bubble, so a reader sees who each rounded box belongs to."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels are the plain roles 'Commander' and 'Capsule communicator', and the Commander label is identical on both of his bubbles."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: only three rounded dark speech bubbles with in-bubble names are shown."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White bold names on dark navy bubble fill are about 14:1."
-      }
-    },
-    "neutral": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Every pale bubble opens with a bold speaker label, Commander, Capsule communicator, Commander, readable without bubble position."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "The three bubbles read in the cited order: Commander's first report, Capsule communicator's 'Say again, please', Commander's repeat with the bus note."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "Only the last rounded bubble has a royal-blue border; the earlier two have plain pale-grey fill, directing attention to the second report."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "The described action '((Then reports a main B bus undervolt))' is in double parentheses and grey, smaller than the Commander's speech."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The grey 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35' sits above the bubbles, showing a real transcript excerpt."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold headline on white is about 17:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The line cites NASA's Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, page 160 and GET range, a precise publication."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Medium-grey three-line source on white is about 6:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bold black names at the head of each rounded bubble clearly name who is speaking in that box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Role names are plain words and 'Commander' appears the same way on both of that speaker's turns."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the slide shows three light rounded chat bubbles only."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black bold names against very pale grey bubble fill are about 16:1."
-      }
-    },
-    "technical": {
-      "conversation-speaker-each-turn": {
-        "answer": "yes",
-        "evidence": "Each light blue-grey bubble has a bold speaker name on top: Commander, Capsule communicator, Commander."
-      },
-      "conversation-order": {
-        "answer": "yes",
-        "evidence": "Down the slide: Commander 'I believe we've had a problem here', Capsule communicator 'Say again', Commander 'Houston, we've had a problem', which follows the transcript order."
-      },
-      "conversation-focus": {
-        "answer": "yes",
-        "evidence": "The last bubble alone is outlined in navy blue and the upper two bubbles have no outline, so the emphasis falls on the repeat."
-      },
-      "conversation-editor-marks": {
-        "answer": "yes",
-        "evidence": "'((Then reports a main B bus undervolt))' is wrapped in double parentheses, in slate grey, set below the quoted words in the same bubble."
-      },
-      "conversation-provenance": {
-        "answer": "yes",
-        "evidence": "The source line 'NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160' tells the reader it is real transcript text."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy bold title on near-white background is about 16:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Cites the NASA Apollo 13 Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35, naming the exact document and time span."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-blue source text on near-white is about 7:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Bold dark speaker names head each bubble and each applies to the lines right beneath it."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain role words 'Commander' and 'Capsule communicator' are used, with the Commander label spelled the same on turns one and three."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: the exhibit is three compact blue-grey speech boxes."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold names on light blue-grey fill measure about 15:1."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:d2b120b29fdbc3e366eca1ea9d85f97db35be050171c57c828812a15ae7cf924",
@@ -1011,6 +703,755 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:584ab60ae4b4bba0fb0c9f6eb4847214497183302e81f3cdf887ee542046e696",
+      "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+      "images": {
+        "clinical": "sha256:e1a042ea9ea26e7bc227213430ef1221e2d5ca0f7a9468223b7f4f6e89c484a3",
+        "consulting": "sha256:b43b22b509194561eccda39008bf9b89f8e8d6d550f7d6050bb012d65661a8d2",
+        "editorial": "sha256:450047531bd833f1baf16b38b54a2c2a57cabb2a934f851b662f570ccddc8be6",
+        "midnight": "sha256:e1515fd05032549144809cd32c2420eaaf3060d14b6c4ba330b4590147de0516",
+        "neutral": "sha256:3fa0523205679e69ae4855649556390915bd9b99fb214289f63ed598e042d38a",
+        "technical": "sha256:085759dbb76d157e98c196ee5a0470291e5986cc4ec2699e2a161c743e0161a8"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "All three grey bubbles open with a bold role: Commander, Capsule communicator, Commander, so speakers are named regardless of the bubble indent."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "Turns descend as Commander 'I believe we've had a problem here', Capsule communicator 'This is Houston. Say again, please.', then Commander 'Houston, we've had a problem', matching the transcript order and showing two Commander turns split by one reply."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "Only the third bubble has a blue outline while the first two stay plain pale grey, marking the repeated report the title 'had to report its problem twice' points to."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The non-spoken note '((Then reports a main B bus undervolt))' is in double parentheses, smaller and greyer than the quoted speech inside the highlighted bubble."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "A line under the title reads 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35', marking the turns as an actual transcript excerpt with a page and time."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black two-line title 'Apollo 13 had to report its problem twice' on white is roughly 14:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source names the NASA Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, page 160 and the GET time range 02 07 55 20-35, a precise document and locator."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey three-line source text on white is around 7:1, above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold speaker name sits at the top of its own bubble directly above the words it attributes, so the Commander and Capsule communicator labels clearly name who speaks that bubble."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Speaker labels use plain roles, 'Commander' and 'Capsule communicator', with no jargon codes, and the same word 'Commander' repeats on both of that speaker's turns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the exhibit is three stacked speech bubbles with labels inside each."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black speaker names on pale grey bubble fill are near 14:1."
+          }
+        },
+        "consulting": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Every grey box starts with a bold speaker name, Commander, Capsule communicator, Commander, so the exchange reads without relying on box side."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "Top to bottom: the Commander's 'I believe we've had a problem here', the Capsule communicator's 'Say again, please', and the Commander's 'Houston, we've had a problem', the order in the cited transcript."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The last Commander box alone has a bright blue border, while the other two grey boxes have no outline, picking out the second report the headline names."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The action note '((Then reports a main B bus undervolt))' is wrapped in double parentheses and set in smaller grey text beneath the quoted line."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "Source line 'NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160' sits above the boxes and labels them as the real recorded transcript."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy bold title on white is about 16:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Cites the NASA Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35, a named publication with page and timestamp."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source text on white measures about 5.5:1, just above the 4.5:1 line."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold names Commander and Capsule communicator head their own boxes, so each label points to the one bubble below it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use ordinary role words and the Commander label is worded the same on both of his boxes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: only three grey speech boxes with in-box speaker names appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold names on light grey boxes give around 15:1."
+          }
+        },
+        "editorial": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each beige bubble carries a bold name on its top line: Commander, Capsule communicator, Commander."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "The beige bubbles read Commander, then Capsule communicator replying 'Say again, please', then the Commander's repeat, in spoken order down the slide."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The third bubble alone is boxed in a rust-orange outline; the first two beige bubbles have no border, so the emphasis lands on the repeated report."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "'((Then reports a main B bus undervolt))' appears in double parentheses in lighter smaller type, apart from the quoted line above it."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "Beneath the headline a three-line 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160' marks the lines as a real transcript."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title on the cream background is above 15:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source gives NASA, the Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160 and GET 02 07 55 20-35, a specific document and place in it."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Brown-grey source text on cream is around 5.5:1, enough for AA."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold speaker names open each beige bubble, directly tied to the words in that bubble."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain role names 'Commander' and 'Capsule communicator' are used, with Commander worded identically on turns one and three."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the exhibit is a stack of three beige speech bubbles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold names on pale beige bubble fill reach roughly 15:1."
+          }
+        },
+        "midnight": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each dark navy bubble starts with a bold white role name, Commander, Capsule communicator, Commander."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "The bubbles run Commander, Capsule communicator, Commander from top to bottom, giving the problem report, the 'Say again' request and the repeat in sequence."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The final bubble has a bright periwinkle outline while the first two are borderless slate, so only the repeated report is marked."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "'((Then reports a main B bus undervolt))' is in double parentheses and dimmer grey type than the white quoted speech."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The grey 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160' line under the title shows these are real transcript lines."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold title on near-black navy is about 17:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the NASA Apollo 13 Air-to-Ground Voice Transcription, April 1970, p. 160 with GET 02 07 55 20-35, a particular document and passage."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey source text on dark navy is roughly 6:1, above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The bold white speaker names sit at the top of each bubble, so a reader sees who each rounded box belongs to."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels are the plain roles 'Commander' and 'Capsule communicator', and the Commander label is identical on both of his bubbles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: only three rounded dark speech bubbles with in-bubble names are shown."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White bold names on dark navy bubble fill are about 14:1."
+          }
+        },
+        "neutral": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Every pale bubble opens with a bold speaker label, Commander, Capsule communicator, Commander, readable without bubble position."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "The three bubbles read in the cited order: Commander's first report, Capsule communicator's 'Say again, please', Commander's repeat with the bus note."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "Only the last rounded bubble has a royal-blue border; the earlier two have plain pale-grey fill, directing attention to the second report."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The described action '((Then reports a main B bus undervolt))' is in double parentheses and grey, smaller than the Commander's speech."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The grey 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35' sits above the bubbles, showing a real transcript excerpt."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold headline on white is about 17:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line cites NASA's Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, page 160 and GET range, a precise publication."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Medium-grey three-line source on white is about 6:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold black names at the head of each rounded bubble clearly name who is speaking in that box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Role names are plain words and 'Commander' appears the same way on both of that speaker's turns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the slide shows three light rounded chat bubbles only."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black bold names against very pale grey bubble fill are about 16:1."
+          }
+        },
+        "technical": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each light blue-grey bubble has a bold speaker name on top: Commander, Capsule communicator, Commander."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "Down the slide: Commander 'I believe we've had a problem here', Capsule communicator 'Say again', Commander 'Houston, we've had a problem', which follows the transcript order."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The last bubble alone is outlined in navy blue and the upper two bubbles have no outline, so the emphasis falls on the repeat."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "'((Then reports a main B bus undervolt))' is wrapped in double parentheses, in slate grey, set below the quoted words in the same bubble."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The source line 'NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160' tells the reader it is real transcript text."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy bold title on near-white background is about 16:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Cites the NASA Apollo 13 Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35, naming the exact document and time span."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-blue source text on near-white is about 7:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold dark speaker names head each bubble and each applies to the lines right beneath it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain role words 'Commander' and 'Capsule communicator' are used, with the Commander label spelled the same on turns one and three."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the exhibit is three compact blue-grey speech boxes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold names on light blue-grey fill measure about 15:1."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "conversation-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "conversation-focus",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "conversation-editor-marks",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "conversation-provenance",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-focus",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-editor-marks",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "conversation-provenance",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-focus",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-editor-marks",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "conversation-provenance",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-focus",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-editor-marks",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "conversation-provenance",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-focus",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-editor-marks",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "conversation-provenance",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-speaker-each-turn",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-order",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-focus",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-editor-marks",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "conversation-provenance",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["card polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }
