@@ -1,21 +1,38 @@
 {
   "block": "histogram",
-  "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+  "definition": "sha256:7687fb34b1dccf1ff72ab06ae040e75e760006d9155caabcd20dda1c23d3db96",
   "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-03",
-  "images": {
-    "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e"
-  },
-  "answers": {
-    "neutral": {
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "No very long category name: this histogram plots numeric week bins marked along the horizontal axis with short tick numbers ('0', '2', '4', '6', '8', '10', '12', '14', '16+') under six grey bars and three blue 12+ week bars."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:3e5e5e4901773271f6827cae3dad54e781a869af9be0dd07042e7b14eb6fa03b",
+      "checklist": "sha256:1738fecd78b34ed73393695d19b4c28e65ae3a708d80a90c9bb58a0e97daef54",
+      "images": {
+        "neutral": "sha256:5d6a4e5d2110d2de41721b34249105f9c58f85839db71f64b293dd84304ad93e"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "neutral": {
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: this histogram plots numeric week bins marked along the horizontal axis with short tick numbers ('0', '2', '4', '6', '8', '10', '12', '14', '16+') under six grey bars and three blue 12+ week bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the tick polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
