@@ -85,7 +85,7 @@ export async function readCreator(handle: string) {
   return answer?.ok === true ? answer : undefined
 }
 
-export async function startFromTemplate(template: string): Promise<string | undefined> {
-  const answer = await ask(templateApi.use, { template })
+export async function startFromTemplate(template: string, name: string): Promise<string | undefined> {
+  const answer = await ask(templateApi.use, name.trim() === "" ? { template } : { template, name })
   return answer?.ok === true ? answer.deck : undefined
 }

@@ -267,7 +267,7 @@ export function TemplatePreviewPage({
   const use = () => {
     settle(useFailedKey)
     setUsing(true)
-    void startFromTemplate(id).then((deck) => {
+    void startFromTemplate(id, template.name).then((deck) => {
       if (deck !== undefined) {
         navigate(templatePaths.deck(deck))
         return
