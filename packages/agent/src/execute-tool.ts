@@ -13,7 +13,14 @@ import { problemsNote, listed } from "./problems-answer.js"
 import { onceIds } from "./once-ids.js"
 import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer, type ScriptEnd } from "./script-pool.js"
-import { isTemplateVerb, runTemplateOp, templateMissing, templateVerbs } from "./template-ops.js"
+import {
+  isTemplateVerb,
+  runTemplateOp,
+  templateImagesMissing,
+  templateMissing,
+  templatePublishFirst,
+  templateVerbs,
+} from "./template-ops.js"
 
 const scripts = scriptPool([...verbs, ...templateVerbs, "createDeck"])
 
@@ -180,6 +187,8 @@ async function readCreation(fields: unknown, host: DeckHost): Promise<Creation |
   }
   if (parsed.template !== undefined) {
     const found = await host.template(parsed.template)
+    if (found.ok && found.template.publishedRev === null)
+      return refused("field", { field: "template", note: templatePublishFirst })
     if (found.ok) return { name: parsed.name, theme: undefined, format: undefined, template: parsed.template }
     return found.refusal === "missing"
       ? refused("field", { field: "template", note: templateMissing })
@@ -244,10 +253,9 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
   const refusal = await unadmitted(host, "deck")
   if (refusal !== undefined) return refusal
   const made = await create(creation, once, host)
-  if (!made.ok)
-    return made.refusal === "missing"
-      ? refused("field", { field: "template", note: templateMissing })
-      : hostRefused(made)
+  if (!made.ok && made.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
+  if (!made.ok && made.refusal === "images") return refused("field", { field: "template", note: templateImagesMissing })
+  if (!made.ok) return hostRefused(made)
   const result = readAnswer(made, {})
   return told(result.ok, {
     ...result.fields,

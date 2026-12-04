@@ -170,6 +170,8 @@ export const templateIds = {
   restricted: "tsecretrestricted",
   invited: "tinvitedrestricted",
   mine: "tminerestricted",
+  draft: "tminedraft",
+  imagesGone: "timagesgone",
 } as const
 
 export const evalTemplates = () => [
@@ -191,4 +193,13 @@ export const evalTemplates = () => [
     invited: true,
   },
   { summary: summary(templateIds.mine, "My pitch", "restricted", true, ["Mine"]), fold: templateDeck("My pitch") },
+  {
+    summary: { ...summary(templateIds.draft, "Draft pitch", "restricted", true, ["Draft"]), publishedRev: null },
+    fold: templateDeck("Draft pitch"),
+  },
+  {
+    summary: summary(templateIds.imagesGone, "Faded pitch", "everyone", false, ["Faded"]),
+    fold: templateDeck("Faded pitch"),
+    imagesGone: true,
+  },
 ]

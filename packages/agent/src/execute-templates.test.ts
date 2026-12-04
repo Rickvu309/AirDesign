@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { callTool, type Session } from "./index.js"
 import { evalDeck, evalTemplates, templateIds } from "./testing/eval-deck.js"
 import { memoryDecks } from "./testing/memory-decks.js"
+import { templateImagesMissing, templatePublishFirst } from "./template-ops.js"
 import { swatch } from "./testing/suite-art.js"
 
 type Answer = Record<string, any>
@@ -32,11 +33,13 @@ describe("templates() lists without a deck", () => {
     const { execute } = agent()
     const all = await execute("templates({})")
     expect(all.ok).toBe(true)
-    expect(ids(all).sort()).toEqual([templateIds.community, templateIds.invited, templateIds.mine].sort())
+    expect(ids(all).sort()).toEqual(
+      [templateIds.community, templateIds.invited, templateIds.mine, templateIds.draft].sort(),
+    )
     expect(all.fields.note).toBe("Nothing changed: the script only read templates.")
     expect(ids(await execute('templates({ scope: "community" })'))).toEqual([templateIds.community])
     expect(ids(await execute('templates({ scope: "shared" })'))).toEqual([templateIds.invited])
-    expect(ids(await execute('templates({ scope: "mine" })'))).toEqual([templateIds.mine])
+    expect(ids(await execute('templates({ scope: "mine" })'))).toEqual([templateIds.mine, templateIds.draft])
   })
 
   it("finds by words in the name, description or tags, and keeps to the limit", async () => {
@@ -58,6 +61,7 @@ describe("templates() lists without a deck", () => {
       slides: 2,
       uses: 3,
       mine: false,
+      published: true,
     })
   })
 
@@ -106,6 +110,29 @@ describe("template() reads one by id", () => {
     const read = await execute(`template({ id: "${templateIds.community}" }).name`, "deck")
     expect(read.fields).toMatchObject({ ok: true, result: "Seed pitch" })
     expect(decks.decks.get("deck" as never)).toBe(before)
+  })
+})
+
+describe("an unpublished or broken template", () => {
+  it("marks the owner's unpublished template, and refuses a deck from it until it is published", async () => {
+    const { execute, decks } = agent()
+    const listed = (await execute('templates({ scope: "mine" })')).fields.result as { id: string; published: boolean }[]
+    expect(listed.find((each) => each.id === templateIds.draft)?.published).toBe(false)
+    expect((await execute(`template({ id: "${templateIds.draft}" })`)).fields.result).toMatchObject({
+      published: false,
+    })
+    const refused = await execute(`createDeck({ template: "${templateIds.draft}" })`)
+    expect(refused.fields).toMatchObject({ ok: false, refusal: "field", field: "template" })
+    expect(refused.fields.note).toContain(templatePublishFirst)
+    expect(decks.decks.size).toBe(1)
+  })
+
+  it("names missing images instead of saying the template is not open", async () => {
+    const { execute, decks } = agent()
+    const refused = await execute(`createDeck({ template: "${templateIds.imagesGone}" })`)
+    expect(refused.fields).toMatchObject({ ok: false, refusal: "field", field: "template" })
+    expect(refused.fields.note).toContain(templateImagesMissing)
+    expect(decks.decks.size).toBe(1)
   })
 })
 

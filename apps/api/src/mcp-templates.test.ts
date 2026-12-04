@@ -155,6 +155,38 @@ describe("templates for agents through mcp", () => {
     expect(await execute(`template({ id: "${everyone}" }).uses`)).toMatchObject({ ok: true, result: 1 })
   })
 
+  it("marks the owner's unpublished template and asks to publish it before a deck starts from it", async () => {
+    const deck = await stack.deckOf(author)
+    const draft = await stack.seedTemplate(deck, author, "Mcp draft plan")
+    const own = await agentOf(author)
+    const listed = (await own('templates({ scope: "mine", query: "Mcp draft" })')).result as Answer[]
+    expect(listed).toMatchObject([{ id: draft, published: false }])
+    const before = await decksOf(author)
+    expect(await own(`createDeck({ template: "${draft}" })`)).toMatchObject({
+      ok: false,
+      field: "template",
+      note: expect.stringContaining("not published yet"),
+    })
+    expect(await decksOf(author)).toBe(before)
+  })
+
+  it("says a template's images are missing, not that it is closed, and makes no deck", async () => {
+    const faded = await published("Mcp faded plan", "everyone")
+    const { rows } = await stack.admin.query<{ key: string }>(
+      "select key from deck.template_media where template_id = $1",
+      [faded],
+    )
+    for (const { key } of rows) stack.store.objects.delete(key)
+    const execute = await agentOf(stranger)
+    const before = await decksOf(stranger)
+    expect(await execute(`createDeck({ template: "${faded}" })`)).toMatchObject({
+      ok: false,
+      field: "template",
+      note: expect.stringContaining("images are missing"),
+    })
+    expect(await decksOf(stranger)).toBe(before)
+  })
+
   it("never answers another account with the author's email", () => {
     expect(answersToOthers.length).toBeGreaterThan(0)
     expect(JSON.stringify(answersToOthers)).not.toContain(author.email)

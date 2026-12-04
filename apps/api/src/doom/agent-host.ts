@@ -147,7 +147,12 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       const id = deckFor(once)
       if (!id.ok) return refusal("deck")
       const used = await useTemplate(db, { template, name }, email, deps.originals, () => id.deck)
-      if (!used.ok && used.refusal === "missing") return missing
+      if (!used.ok && used.refusal === "missing") {
+        const readable = await getTemplate(db, { template }, email)
+        return readable.ok && readable.template.publishedRev !== null
+          ? ({ ok: false, refusal: "images" } as const)
+          : missing
+      }
       if (!used.ok && used.refusal !== "present") return refusal(used.refusal === "storage" ? "server" : "payload")
       if (used.ok) deps.deckCreated?.()
       return opened(id.deck, await openDoom(db, { deck: id.deck }, email))
