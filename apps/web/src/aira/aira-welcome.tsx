@@ -37,7 +37,7 @@ export function AiraWelcome({
   if (place === "docked")
     return (
       <div
-        className="flex min-h-0 flex-1 flex-col justify-end-safe gap-2 overflow-y-auto px-3 pt-3 pb-1"
+        className="flex min-h-0 flex-1 flex-col justify-end-safe gap-2 overflow-y-auto px-3 pt-3 pb-2"
         data-aira-welcome
       >
         <p className="text-sm text-pretty text-muted-foreground">{description}</p>
