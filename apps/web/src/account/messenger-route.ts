@@ -1,4 +1,6 @@
-export function messengerRoute(path: string, mobile: boolean): boolean {
+import type { ScreenLayout } from "@/lib/screen-layout"
+
+export function messengerRoute(path: string, layout: ScreenLayout): boolean {
   if (path === "/screens" || path.startsWith("/screens/")) return false
-  return !(mobile && /^\/s\/[A-Za-z0-9_-]{1,64}$/.test(path))
+  return !(layout === "aira" && /^\/s\/[A-Za-z0-9_-]{1,64}$/.test(path))
 }

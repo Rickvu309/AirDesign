@@ -2,14 +2,14 @@ import { expect, it } from "vitest"
 import { messengerRoute } from "./messenger-route"
 
 it.each([
-  ["/", false, true],
-  ["/all", false, true],
-  ["/aira", false, true],
-  ["/settings/usage", false, true],
-  ["/s/deck-1", false, true],
-  ["/", true, true],
-  ["/s/deck-1", true, false],
-  ["/screens/s81-04-account-feedback-empty", false, false],
-])("starts the Messenger on %s (phone %s): %s", (path, mobile, shown) => {
-  expect(messengerRoute(path, mobile)).toBe(shown)
+  ["/", "editor", true],
+  ["/all", "editor", true],
+  ["/aira", "editor", true],
+  ["/settings/usage", "editor", true],
+  ["/s/deck-1", "editor", true],
+  ["/", "aira", true],
+  ["/s/deck-1", "aira", false],
+  ["/screens/s81-04-account-feedback-empty", "editor", false],
+] as const)("starts the Messenger on %s (%s layout): %s", (path, layout, shown) => {
+  expect(messengerRoute(path, layout)).toBe(shown)
 })
