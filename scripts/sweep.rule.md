@@ -1,5 +1,3 @@
 # Finished worktrees and branches are swept safely
 
-`pnpm sweep` lists cleanup candidates across all registered worktrees and branches. `pnpm sweep --apply` removes them. `scripts/worktrees.mjs` protects worktrees with live processes, Git operations in progress, dirty files, unpushed commits, or activity in the past three hours. It finds live processes by working directory, open files, and command lines, even if some `/proc` entries are unreadable. It resolves relative `.git` pointers to read the activity clock and trusts a remote-tracking ref only while the remote still advertises the branch. Listing a worktree does not refresh the clock. `scripts/worktree-guards.test.mjs` covers those protections and `scripts/sweep.test.mjs` covers a worktree outside the checkout.
-
-A passing gate reminds you to run `pnpm sweep` for the cleanup list. `scripts/gate.test.mjs` checks that the gate passes within three seconds without listing shared worktrees and branches in a fixture repo where the scan would exceed that budget.
+`pnpm sweep` lists candidates and `pnpm sweep --apply` removes them. `scripts/worktree-guards.test.mjs` and `scripts/sweep.test.mjs` hold the protections in `scripts/worktrees.mjs`. `scripts/gate.test.mjs` holds that the gate stays quick by not listing shared worktrees.
