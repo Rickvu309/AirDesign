@@ -13,13 +13,6 @@ export async function deckRole(db: Sql, deck: DeckId, email: string): Promise<De
   return rows[0]?.role ?? undefined
 }
 
-export async function canReadDeck(db: Sql, email: string, deck: DeckId): Promise<boolean> {
-  return (await deckRole(db, deck, email)) !== undefined
-}
-
 export async function canEditDeck(db: Sql, email: string, deck: DeckId): Promise<boolean> {
   return mayEdit(await deckRole(db, deck, email))
 }
-
-export const canListInCommunity = (template: string) =>
-  `${template}.visibility = 'community' and ${template}.published_fold is not null`
