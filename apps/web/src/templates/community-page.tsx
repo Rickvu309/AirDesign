@@ -123,7 +123,7 @@ export function TemplateGridSkeleton({ className }: { readonly className?: strin
 export type CommunityPools = Readonly<Partial<Record<CommunityTab, readonly ListedTemplate[]>>>
 
 export function CommunityView({
-  tab,
+  initialTab = "explore",
   onTab,
   pools,
   failed = false,
@@ -132,8 +132,8 @@ export function CommunityView({
   shell,
   onRetry,
 }: {
-  readonly tab: CommunityTab
-  readonly onTab: (tab: CommunityTab) => void
+  readonly initialTab?: CommunityTab
+  readonly onTab?: (tab: CommunityTab) => void
   readonly pools: CommunityPools
   readonly failed?: boolean
   readonly previews: ReadonlyMap<string, SlidePreview>
@@ -141,6 +141,7 @@ export function CommunityView({
   readonly shell?: { readonly account: ShellAccount; readonly onNavigate: (path: string) => void }
   readonly onRetry?: () => void
 }) {
+  const [tab, setTab] = useState(initialTab)
   const [category, setCategory] = useState<string>(templateCopy.allCategories)
   const [query, setQuery] = useState("")
 
@@ -193,7 +194,8 @@ export function CommunityView({
                     data-community-tab={item.id}
                     onClick={(event) => {
                       event.preventDefault()
-                      onTab(item.id)
+                      setTab(item.id)
+                      onTab?.(item.id)
                       setCategory(templateCopy.allCategories)
                     }}
                     className={cn(
@@ -320,7 +322,7 @@ export function CommunityPage({ navigate }: { readonly navigate: (path: string) 
   const previews = useSlidePreviews(pools[tab] ?? emptyPool)
   return (
     <CommunityView
-      tab={tab}
+      initialTab={tab}
       onTab={(next) => {
         setTab(next)
         window.history.replaceState(window.history.state, "", communityTabPath(next))
