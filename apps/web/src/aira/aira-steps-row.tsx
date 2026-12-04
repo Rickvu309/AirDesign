@@ -10,6 +10,7 @@ import {
   ChainOfThoughtStep,
 } from "@/components/ai-elements/chain-of-thought"
 import { airaCopy } from "@/copy/aira-copy"
+import { reducedMotion } from "@/editing/trace-spark"
 import type { LineEnd, LineFace } from "@/aira/aira-run-views"
 import type { ReplyPiece } from "@/aira/aira-steps"
 import { cutMark, hoppedWord, type WordFix } from "@/aira/aira-word-hops"
@@ -77,8 +78,6 @@ const hopEasing = "cubic-bezier(0.77, 0, 0.175, 1)"
 const foldLength = 220
 const foldEasing = "cubic-bezier(0.23, 1, 0.32, 1)"
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
 function fixLines(fixes: readonly WordFix[], lineEnd: ((node: string) => LineEnd) | undefined): readonly FixLine[] {
   return fixes.map((fix) => {
     const { slide, text, face } = lineEnd?.(fix.node) ?? {}
@@ -96,7 +95,7 @@ function hopHome(word: HTMLElement, box: HTMLElement, home: () => void) {
   const first = word.getBoundingClientRect()
   const tall = box.offsetHeight
   flushSync(home)
-  if (reducedMotion()) {
+  if (reducedMotion().matches) {
     word.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease" })
     return
   }
@@ -118,7 +117,7 @@ function hopHome(word: HTMLElement, box: HTMLElement, home: () => void) {
 }
 
 function foldAway(block: HTMLElement): Promise<unknown> {
-  if (reducedMotion())
+  if (reducedMotion().matches)
     return block.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: "forwards" }).finished
   const gap =
     block.nextElementSibling === null ? 0 : parseFloat(getComputedStyle(block.parentElement ?? block).rowGap) || 0

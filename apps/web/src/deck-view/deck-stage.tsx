@@ -17,11 +17,12 @@ import { deckViewCopy } from "@/copy/deck-view-copy"
 import { zoomCopy } from "@/copy/product-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { gridLayout, gridMove } from "@/editing/grid-layout"
+import { reducedMotion } from "@/editing/trace-spark"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 import { slideNumber } from "@/lib/slide-numbering"
 import { appUrl } from "./app-url"
-import { DeckCanvas, reducedMotion, type DeckCanvasHandle } from "./deck-canvas"
+import { DeckCanvas, type DeckCanvasHandle } from "./deck-canvas"
 import { OpenLink } from "./open-link"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 
@@ -43,7 +44,7 @@ const leaveTime = 160
 
 function zoomFrom(target: Element | null | undefined, from: DOMRect | null) {
   if (!(target instanceof HTMLElement) || from === null) return
-  if (reducedMotion()) {
+  if (reducedMotion().matches) {
     target.animate([{ opacity: 0 }, { opacity: 1 }], reducedFade)
     return
   }

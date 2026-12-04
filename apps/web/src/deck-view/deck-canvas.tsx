@@ -18,6 +18,7 @@ import {
   type GridView,
 } from "@/editing/grid-camera"
 import type { GridCard, GridLayout, GridSize } from "@/editing/grid-layout"
+import { reducedMotion } from "@/editing/trace-spark"
 import { slideNumber } from "@/lib/slide-numbering"
 
 import { useGridArrival } from "./use-grid-arrival"
@@ -47,10 +48,6 @@ const glideTime = 260
 const restAfter = 160
 
 const numbered = { width: 88, above: 22 } as const
-
-export function reducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-}
 
 function viewOf(camera: GridCamera, layout: GridLayout, room: GridSize): GridView {
   if (camera !== "fit") return camera
@@ -208,7 +205,7 @@ export function DeckCanvas({
   function glide(step: (now: GridView) => GridCamera) {
     const now = settle()
     const target = step(now)
-    if (reducedMotion()) {
+    if (reducedMotion().matches) {
       jump(target)
       return
     }
