@@ -5,6 +5,8 @@
   "part.node.border.start": "{stroke.thin}",
   "part.node.card.weight": "{part.card.weight}",
   "part.node.done": "{opacity.400}",
+  "part.node.icon": "{sizing.icon.small}",
+  "part.node.icon.gap": "{space.100}",
   "part.node.inset": "{inset.text}",
   "part.node.inset.compact": "{space.100}",
   "part.node.inset.detail": "{space.150}",

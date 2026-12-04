@@ -119,6 +119,13 @@ function barOf(pair: string, from: Point, to: Point): Bar {
 const holds = (rect: Rect, { x, y }: Point) =>
   x > rect.x + 1 && x < rect.x + rect.w - 1 && y > rect.y + 1 && y < rect.y + rect.h - 1
 
+const edgesOf = ({ x, y, w, h }: Rect): readonly Rect[] => [
+  { x, y, w, h: 1 },
+  { x, y: y + h - 1, w, h: 1 },
+  { x, y, w: 1, h },
+  { x: x + w - 1, y, w: 1, h },
+]
+
 function blocksFor(context: Context, line: Node, geometry: Line, unturn: Matrix, spots: readonly Point[]) {
   const ends = new Set([geometry.start, geometry.end].flatMap((end) => ("node" in end ? [end.node as string] : [])))
   const above = new Set<string>()
@@ -126,7 +133,8 @@ function blocksFor(context: Context, line: Node, geometry: Line, unturn: Matrix,
   const outer = [spots[0]!, spots.at(-1)!]
   const boxes = [...context.blocks(), ...context.plates].flatMap(({ id, corners }) => {
     const box = rectAround(corners.map((corner) => apply(unturn, corner)))
-    if (above.has(id) || (!ends.has(id) && outer.some((end) => holds(box, end)))) return []
+    if (above.has(id)) return []
+    if (!ends.has(id) && outer.some((end) => holds(box, end))) return edgesOf(box).map((edge) => ({ id, box: edge }))
     return [{ id, box }]
   })
   return boxes

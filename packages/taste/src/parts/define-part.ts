@@ -29,7 +29,11 @@ export type Kit = LayerKit & {
   ) => LegendPlacement
   readonly directNameWidth: (text: string) => number
   readonly seriesKeyEntryWidth: (text: string) => number
-  readonly labelSize: (text: string, style?: TextStyleName) => { readonly w: number; readonly h: number }
+  readonly labelSize: (
+    text: string,
+    style?: TextStyleName,
+    width?: number,
+  ) => { readonly w: number; readonly h: number }
   readonly part: (name: string, props?: Readonly<Record<string, unknown>>, place?: Place) => PartNode
 }
 

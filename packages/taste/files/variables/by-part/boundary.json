@@ -2,5 +2,9 @@
   "part.boundary.gap": "{gap.group}",
   "part.boundary.inset": "{space.150}",
   "part.boundary.title": "{space.2000}",
-  "part.boundary.weight": "{stroke.thin}"
+  "part.boundary.weight": "{stroke.thin}",
+  "part.boundary.zone.gap": "{space.150}",
+  "part.boundary.zone.icon": "{sizing.icon.zone}",
+  "part.boundary.zone.iconGap": "{space.150}",
+  "part.boundary.zone.inset": "{space.200}"
 }
