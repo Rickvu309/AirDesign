@@ -27,9 +27,11 @@ const summary = (template: string, fields: Partial<TemplateSummary> = {}): Templ
 })
 
 const fold = doom.foldToJson(sampleDeck.doom)
+const pages = 30
+let more: TemplateSummary[] = []
 const lists: Record<string, TemplateSummary[]> = {
-  community: [summary("c1"), summary("c2", { tags: ["Strategy"] })],
-  shared: [summary("s1", { visibility: "restricted" })],
+  community: [summary("c1", { preview: fold }), summary("c2", { tags: ["Strategy"], preview: fold })],
+  shared: [summary("s1", { visibility: "restricted", preview: fold })],
   mine: [summary("m1", { mine: true, deck: "source-deck" as never, rev: 4, publishedRev: null })],
 }
 
@@ -42,6 +44,12 @@ let useAnswer: object = { ok: true, deck: "new-deck" }
 let creatorAnswers = true
 
 function answer(path: string, body: Record<string, unknown>): object {
+  if (path === templateApi.list.path && body.scope === "community" && more.length > 0) {
+    const from = body.after === undefined ? 0 : more.findIndex((each) => each.template === body.after) + 1
+    const page = more.slice(from, from + Number(body.limit))
+    const next = from + page.length < more.length ? page.at(-1)?.template : undefined
+    return { ok: true, templates: page, ...(next === undefined ? {} : { next }) }
+  }
   if (path === templateApi.list.path) return { ok: true, templates: lists[String(body.scope)] ?? [] }
   if (path === templateApi.preview.path || path === templateApi.published.path)
     return { ok: true, template: body.template, rev: 1, fold }
@@ -98,6 +106,8 @@ afterEach(async () => {
   opened.length = 0
   useAnswer = { ok: true, deck: "new-deck" }
   creatorAnswers = true
+  more = []
+  window.history.replaceState(null, "", "/community")
 })
 
 afterAll(() => {
@@ -117,13 +127,13 @@ const cards = () =>
   [...host.querySelectorAll<HTMLElement>("[data-template-card]")].map((card) => card.dataset.templateCard)
 const tab = (id: string) => host.querySelector<HTMLButtonElement>(`[data-community-tab="${id}"]`)
 
-it("lists Community templates, counts the other tabs, and asks only for the open tab's slide 1 previews", async () => {
+it("lists Community templates, counts the other tabs, and paints each card from its list answer alone", async () => {
   await show(<CommunityPage navigate={(path) => opened.push(path)} />)
   expect(cards()).toEqual(["c1", "c2"])
   expect(tab("shared")?.textContent).toBe(`${templateCopy.sharedWithYou}1`)
   expect(tab("mine")?.textContent).toBe(`${templateCopy.yourTemplates}1`)
-  const previewed = asked.filter((each) => each.path === templateApi.preview.path).map((each) => each.body.template)
-  expect(previewed.sort()).toEqual(["c1", "c2"])
+  expect(asked.some((each) => each.path === templateApi.preview.path)).toBe(false)
+  expect(host.querySelectorAll("[data-template-card] .aspect-video")).toHaveLength(2)
   expect(asked.some((each) => each.path === templateApi.published.path)).toBe(false)
   const chips = [...host.querySelectorAll('[aria-label="Categories"] button')].map((chip) => chip.textContent)
   expect(chips).toEqual([templateCopy.allCategories, "Sales", "Strategy"])
@@ -135,7 +145,6 @@ it("says who shared a template, and opens the owner's own templates in the edito
   await act(async () => tab("shared")?.click())
   await act(async () => new Promise((settled) => setTimeout(settled, 20)))
   expect(host.querySelector('[data-template-card="s1"]')?.textContent).toContain(templateCopy.sharedBy("Ada Lovelace"))
-  expect(asked.some((each) => each.path === templateApi.preview.path && each.body.template === "s1")).toBe(true)
   expect(window.location.search).toBe("?tab=shared")
   await act(async () => tab("mine")?.click())
   expect(host.querySelector('[data-template-card="m1"] a')?.getAttribute("href")).toBe("/s/source-deck")
@@ -170,4 +179,17 @@ it("leaves out the creator's template count when their profile cannot be read, i
   const card = host.querySelector('a[href="/u/ada-lovelace"]')
   expect(card?.textContent).toContain("Ada Lovelace")
   expect(card?.textContent).not.toContain(templateCopy.templatesCount(0))
+})
+
+it("pages through Community with the list's cursor, so templates past the first page are reachable", async () => {
+  more = Array.from({ length: pages }, (_, index) => summary(`p${String(index)}`, { preview: fold }))
+  await show(<CommunityPage navigate={(path) => opened.push(path)} />)
+  expect(cards()).toHaveLength(24)
+  const load = () => [...host.querySelectorAll("button")].find((button) => button.textContent === templateCopy.loadMore)
+  await act(async () => load()?.click())
+  await act(async () => new Promise((settled) => setTimeout(settled, 20)))
+  expect(cards()).toHaveLength(pages)
+  expect(load()).toBeUndefined()
+  const listed = asked.filter((each) => each.path === templateApi.list.path && each.body.scope === "community")
+  expect(listed.map((each) => each.body.after)).toEqual([undefined, "p23"])
 })

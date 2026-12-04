@@ -8,7 +8,14 @@ import { Toaster } from "@/components/ui/sonner"
 import { templateCopy } from "@/copy/template-copy"
 import { NotFoundPage } from "@/decks/not-found-page"
 import { cn } from "@/lib/class-names"
-import { authorName, avatarTone, initialOf, type TemplateAuthor } from "@/templates/listed-template"
+import {
+  authorName,
+  avatarTone,
+  initialOf,
+  templateAssets,
+  type AssetUrl,
+  type TemplateAuthor,
+} from "@/templates/listed-template"
 import { readCreator, readPublished, readTemplate, startFromTemplate } from "@/templates/template-request"
 import { templatePaths } from "@/templates/template-routes"
 import { TemplateSlideFrame } from "@/templates/template-slide-frame"
@@ -27,6 +34,7 @@ export type PreviewedTemplate = {
   readonly styleName: string
   readonly uses: number
   readonly doom: doom.Doom
+  readonly assetUrl?: AssetUrl
 }
 
 export function TemplatePreview({
@@ -60,8 +68,11 @@ export function TemplatePreview({
   const creator = authorName(template.author)
 
   return (
-    <div className="window-frame flex flex-col bg-background" data-template-preview={template.id}>
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-line bg-white px-6">
+    <div
+      className="flex h-dvh w-full flex-col overflow-hidden bg-background text-foreground max-md:h-auto max-md:min-h-dvh max-md:overflow-visible"
+      data-template-preview={template.id}
+    >
+      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-line bg-white px-6 max-md:sticky max-md:top-0 max-md:z-10 max-md:px-4">
         <div className="flex min-w-0 items-center gap-2 text-[length:var(--type-dense)]">
           <a
             href={backHref}
@@ -70,13 +81,13 @@ export function TemplatePreview({
             <BackArrowIcon className="size-3.5" />
             <span>{templateCopy.backToCommunity}</span>
           </a>
-          <span className="text-faint" aria-hidden="true">
+          <span className="text-faint max-md:hidden" aria-hidden="true">
             /
           </span>
-          <span className="truncate font-medium text-foreground">{template.name}</span>
+          <span className="truncate font-medium text-foreground max-md:hidden">{template.name}</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Button type="button" variant="outline-field" size="dense-copy" onClick={() => copy(link)}>
             <CopyIconSwap copied={copied} positiveCheck />
             <span>{copied ? templateCopy.linkCopied : templateCopy.copyLink}</span>
@@ -94,14 +105,15 @@ export function TemplatePreview({
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1">
-        <main className="flex min-w-0 flex-1 flex-col items-center justify-between bg-canvas px-12 py-8">
-          <div className="flex w-full max-w-224 flex-1 items-center justify-center">
+      <div className="flex min-h-0 flex-1 max-md:flex-col">
+        <main className="flex min-w-0 flex-1 flex-col items-center justify-between bg-canvas px-12 py-8 max-md:flex-none max-md:px-4 max-md:py-5">
+          <div className="flex w-full max-w-224 flex-1 items-center justify-center max-md:flex-none">
             {currentSlide === undefined ? null : (
               <TemplateSlideFrame
                 view={template.doom}
                 slide={currentSlide}
                 rounded="rounded-[var(--shape-card)]"
+                assetUrl={template.assetUrl}
                 className="shadow-[0_0_0_1px_var(--black-7),0_14px_34px_-8px_var(--black-12),0_2px_6px_-1px_var(--black-5)]"
               />
             )}
@@ -110,7 +122,7 @@ export function TemplatePreview({
           <div
             role="listbox"
             aria-label={templateCopy.slidesLabel}
-            className="mt-6 grid w-full max-w-224 grid-cols-7 gap-2.5 pb-1"
+            className="mt-6 grid w-full max-w-224 auto-cols-[calc((100%-var(--spacing)*15)/7)] grid-flow-col gap-2.5 overflow-x-auto overscroll-x-contain p-0.5 pb-1 max-md:mt-4 max-md:auto-cols-[calc((100%-var(--spacing)*7.5)/4)]"
           >
             {slides.map((slideId, index) => {
               const active = index === selected
@@ -124,14 +136,19 @@ export function TemplatePreview({
                   aria-selected={active}
                   onClick={() => setSelected(index)}
                 >
-                  <TemplateSlideFrame view={template.doom} slide={slideId} rounded="rounded-[var(--shape-control)]" />
+                  <TemplateSlideFrame
+                    view={template.doom}
+                    slide={slideId}
+                    rounded="rounded-[var(--shape-control)]"
+                    assetUrl={template.assetUrl}
+                  />
                 </Button>
               )
             })}
           </div>
         </main>
 
-        <aside className="flex w-84 shrink-0 flex-col gap-6 border-l border-line bg-white px-6 py-7">
+        <aside className="flex w-84 shrink-0 flex-col gap-6 overflow-y-auto overscroll-contain border-l border-line bg-white px-6 py-7 max-md:w-full max-md:overflow-visible max-md:border-t max-md:border-l-0 max-md:px-4 max-md:py-6">
           <div>
             <h1 className="text-balance text-[length:var(--type-title)] leading-7 font-medium tracking-page-title text-foreground">
               {template.name}
@@ -242,6 +259,7 @@ async function loadPreviewed(id: string): Promise<PreviewedTemplate | undefined>
     styleName: summary.themeSummary.style ?? templateCopy.customStyle,
     uses: summary.useCount,
     doom: fold,
+    assetUrl: templateAssets(id),
   }
 }
 
@@ -266,7 +284,7 @@ export function TemplatePreviewPage({
     }
   }, [id])
   if (template === "missing") return <NotFoundPage kind="address" />
-  if (template === "loading") return <div className="window-frame bg-background" data-template-preview-loading />
+  if (template === "loading") return <div className="h-dvh w-full bg-background" data-template-preview-loading />
   const use = () => {
     settle(useFailedKey)
     setUsing(true)

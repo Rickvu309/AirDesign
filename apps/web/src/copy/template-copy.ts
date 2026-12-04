@@ -41,6 +41,8 @@ export const templateCopy = {
   noTemplatesTitle: "No templates match",
   noTemplatesBody: "Try another search or category.",
   clearFilters: "Clear filters",
+  loadMore: "Load more templates",
+  loadingMore: "Loading…",
   emptyTabs: {
     explore: { title: "No community templates yet", body: "Templates people list in Community appear here." },
     shared: { title: "Nothing shared with you yet", body: "Templates people share with you appear here." },

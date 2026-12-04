@@ -1,4 +1,4 @@
-import type { templateRoutes as templateApi } from "@airdesign/catalog"
+import { templateMediaPath, type templateRoutes as templateApi } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
 import { templatePaths } from "@/templates/template-routes"
@@ -10,7 +10,9 @@ export type TemplateSummary = Extract<
   { readonly ok: true }
 >["template"]
 
-export type SlidePreview = { readonly doom: doom.Doom; readonly slide: doom.NodeId }
+export type AssetUrl = (asset: string) => string | undefined
+
+export type SlidePreview = { readonly doom: doom.Doom; readonly slide: doom.NodeId; readonly assetUrl?: AssetUrl }
 
 export type TemplateAuthor = { readonly name: string; readonly handle: string }
 
@@ -23,7 +25,7 @@ export type ListedTemplate = {
   readonly author: TemplateAuthor
   readonly uses: number
   readonly slideCount: number
-  readonly publishedRev: number | null
+  readonly preview: SlidePreview | undefined
   readonly fonts: readonly string[]
   readonly href: string
 }
@@ -38,7 +40,7 @@ export function listedOf(summary: TemplateSummary, tab: CommunityTab): ListedTem
     author: summary.author,
     uses: summary.useCount,
     slideCount: summary.slideCount,
-    publishedRev: summary.publishedRev,
+    preview: previewOf(summary),
     fonts:
       summary.themeSummary.fonts === undefined
         ? []
@@ -66,9 +68,16 @@ export function avatarTone(handle: string): string {
   return avatarTones[sum % avatarTones.length] ?? avatarTones[0]
 }
 
-export function slidePreviewOf(fold: doom.Doom): SlidePreview | undefined {
-  const slide = doom.slidesOf(fold)[0]
-  return slide === undefined ? undefined : { doom: fold, slide: slide.id }
+export function templateAssets(template: string): AssetUrl {
+  return (asset) => (/^[0-9a-f]{64}$/.test(asset) ? templateMediaPath(template, asset) : undefined)
+}
+
+function previewOf(summary: TemplateSummary): SlidePreview | undefined {
+  const fold = summary.preview === undefined ? undefined : doom.readFold(summary.preview)
+  const slide = fold === undefined ? undefined : doom.slidesOf(fold)[0]
+  return fold === undefined || slide === undefined
+    ? undefined
+    : { doom: fold, slide: slide.id, assetUrl: templateAssets(summary.template) }
 }
 
 const tagged = (template: ListedTemplate, category: string) =>
