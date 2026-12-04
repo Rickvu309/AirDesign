@@ -19,7 +19,7 @@ Choose the mode. A live deck has a speaker, so it gets short titles, few words a
 
 Make 5 to 8 slides, the cover included, unless the person asks for more. Say the recommendation once, up front. The last slide is the ask or the next steps with owners and dates, never a recap.
 
-Choose a style for the audience. Use consulting for executive decisions and reviews, technical for engineering, neutral for team readouts, and midnight or editorial for a live pitch. Keep the existing style in a redesign when it fits. Read `airdesign_get_style {name: <style>}` for the style and its parameters.
+When the person names a template or asks to reuse one, start from it with `createDeck({ template })` and keep its style; read the `execute` guide for `templates()` and `template()`. Otherwise choose a style for the audience. Use consulting for executive decisions and reviews, technical for engineering, neutral for team readouts, and midnight or editorial for a live pitch. Keep the existing style in a redesign when it fits. Read `airdesign_get_style {name: <style>}` for the style and its parameters.
 
 ## 2. Outline
 

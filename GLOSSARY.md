@@ -76,7 +76,7 @@ Who opens a deck or template from its link besides the people it is shared with:
 _Avoid_: public, anyone on the internet
 
 **template**:
-A deck published for reuse. Its source stays an ordinary deck, Publish keeps a snapshot of it, and Use template copies that snapshot and its images into a new deck of your own. Not the theme's template colors.
+A deck published for reuse. Its source stays an ordinary deck, Publish keeps a snapshot of it, and Use template copies that snapshot and its images into a new deck of your own. An agent finds one with `templates()` and uses it with `createDeck({ template })`. Not the theme's template colors.
 _Avoid_: starter, preset, theme
 
 **community**:

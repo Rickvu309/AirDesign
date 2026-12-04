@@ -13,11 +13,23 @@ import { problemsNote, listed } from "./problems-answer.js"
 import { onceIds } from "./once-ids.js"
 import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer, type ScriptEnd } from "./script-pool.js"
+import { isTemplateVerb, runTemplateOp, templateMissing, templateVerbs } from "./template-ops.js"
 
-const scripts = scriptPool([...verbs, "createDeck"])
+const scripts = scriptPool([...verbs, ...templateVerbs, "createDeck"])
+
+function opSaid(op: number, verb: string, answer: Answer): { said: string; fields: Readonly<Record<string, unknown>> } {
+  const said = String(answer.fields.note)
+  return { said, fields: { ...answer.fields, op, verb, note: `Operation ${String(op)} (${verb}): ${said}` } }
+}
 
 async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAnswer> {
   try {
+    if (isTemplateVerb(verb)) {
+      plan.ops += 1
+      const found = await runTemplateOp(plan.host, verb, fields)
+      if (found.ok) return found
+      throw new OpRefused(opSaid(plan.ops, verb, found.answer))
+    }
     if (verb === "createDeck") {
       plan.ops += 1
       const said = "Omit the deck id when calling createDeck."
@@ -153,35 +165,58 @@ function lastEditedSlide(plan: Plan, { after, edit }: doom.IntentEdit): doom.Nod
   return undefined
 }
 
+type Creation = {
+  readonly name: string | undefined
+  readonly theme: doom.Theme | undefined
+  readonly format: SlideFormat | undefined
+  readonly template: string | undefined
+}
+
+async function readCreation(fields: unknown, host: DeckHost): Promise<Creation | Answer> {
+  const parsed = readCreateDeck(fields === undefined ? {} : fields)
+  if (!parsed.ok) {
+    const { ok: _ok, refusal, ...detail } = parsed
+    return refused(refusal, detail)
+  }
+  if (parsed.template !== undefined) {
+    const found = await host.template(parsed.template)
+    if (found.ok) return { name: parsed.name, theme: undefined, format: undefined, template: parsed.template }
+    return found.refusal === "missing"
+      ? refused("field", { field: "template", note: templateMissing })
+      : hostRefused(found)
+  }
+  const chosen = style(parsed.style)
+  if (parsed.style !== undefined && chosen === undefined)
+    return refused("field", { field: "style", fault: "form", form: styles.map(({ id }) => id).join(", ") })
+  return { name: parsed.name, theme: chosen?.theme, format: parsed.format, template: undefined }
+}
+
+async function create(creation: Creation, once: string, host: DeckHost) {
+  if (creation.template === undefined) return host.create(creation.name, creation.theme, creation.format, once)
+  return host.createFromTemplate(creation.template, creation.name, once)
+}
+
 async function createFromScript(script: string, once: string, host: DeckHost): Promise<Answer> {
-  let creation:
-    | {
-        readonly name: string | undefined
-        readonly theme: doom.Theme | undefined
-        readonly format: SlideFormat | undefined
-      }
-    | undefined
+  let creation: Creation | undefined
   let failure: Answer | undefined
   let ops = 0
   const operation = async (verb: string, fields: unknown): Promise<OpAnswer> => {
     ops += 1
-    if (verb !== "createDeck") {
+    if (isTemplateVerb(verb)) {
+      const found = await runTemplateOp(host, verb, fields)
+      if (found.ok) return found
+      failure = told(false, opSaid(ops, verb, found.answer).fields)
+    } else if (verb !== "createDeck") {
       failure = refused("field", { note: "Send a deck id to read or edit a deck." })
     } else if (creation !== undefined) {
       failure = refused("field", { note: "Call createDeck once per script." })
     } else {
-      const parsed = readCreateDeck(fields === undefined ? {} : fields)
-      if (!parsed.ok) {
-        const { ok: _ok, refusal, ...detail } = parsed
-        failure = refused(refusal, detail)
-      } else {
-        const chosen = style(parsed.style)
-        if (parsed.style === undefined || chosen !== undefined) {
-          creation = { name: parsed.name, theme: chosen?.theme, format: parsed.format }
-          return { ok: true, value: undefined }
-        }
-        failure = refused("field", { field: "style", fault: "form", form: styles.map(({ id }) => id).join(", ") })
+      const read = await readCreation(fields, host)
+      if (!("fields" in read)) {
+        creation = read
+        return { ok: true, value: undefined }
       }
+      failure = read
     }
     return { ok: false, message: String(failure.fields.note) }
   }
@@ -192,16 +227,33 @@ async function createFromScript(script: string, once: string, host: DeckHost): P
     return stopped({ ops, ...failed }, end)
   }
   if (failure !== undefined) return failure
-  if (creation === undefined) return refused("field", { note: "Use createDeck({ name, style }) or send a deck id." })
+  const kept = resultOf(end)
+  const logs = end.logs.length === 0 ? {} : { logs: end.logs }
+  if (creation === undefined) {
+    if (ops === 0)
+      return refused("field", {
+        note: "Use createDeck({ name, style }) or createDeck({ template }), or send a deck id.",
+      })
+    const cut = kept.cut === undefined ? "" : ` ${kept.cut}`
+    return answered(`Nothing changed: the script only read templates.${cut}`, {
+      ok: true,
+      ...(kept.result === undefined ? {} : { result: kept.result }),
+      ...logs,
+    })
+  }
   const refusal = await unadmitted(host, "deck")
   if (refusal !== undefined) return refusal
-  const made = await host.create(creation.name, creation.theme, creation.format, once)
-  if (!made.ok) return hostRefused(made)
+  const made = await create(creation, once, host)
+  if (!made.ok)
+    return made.refusal === "missing"
+      ? refused("field", { field: "template", note: templateMissing })
+      : hostRefused(made)
   const result = readAnswer(made, {})
   return told(result.ok, {
     ...result.fields,
-    ...resultOf(end),
-    ...(end.logs.length === 0 ? {} : { logs: end.logs }),
+    ...(creation.template === undefined ? {} : { template: creation.template }),
+    ...kept,
+    ...logs,
   })
 }
 

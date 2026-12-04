@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 
 import type { DeckHost, NamedImage, UndoHost } from "@airdesign/agent"
-import { type DeckId, type DoomRefusal, readDeckId } from "@airdesign/catalog"
+import { type DeckId, type DoomRefusal, readDeckId, type TemplateSummary } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { servedFontMetrics } from "../platform/font-metrics.js"
@@ -25,6 +25,7 @@ import {
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
 import { readRunRedo } from "./doom-run-redo.js"
 import { keepMedia, storedPixelSize } from "./media.js"
+import { findTemplates, getTemplate, useTemplate } from "./templates.js"
 
 const measureBudget = 2_500
 
@@ -129,8 +130,28 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
     undoRevs: (deck, agent) => runUndoRevs(client, deck, email, agent),
     redoWrites: guarded((deck, run, agent) => readRunRedo(client, deck, run, agent)),
   })
+  const deckFor = (once: string) =>
+    readDeckId(createHash("sha256").update(`${email}\n${once}`).digest("hex").slice(0, 32))
+  const missing = { ok: false, refusal: "missing" } as const
   return {
     account: email,
+    templates: guarded(async (asked) => {
+      const found = await findTemplates(db, asked, email)
+      return { ok: true, templates: found.templates as readonly TemplateSummary[] }
+    }),
+    template: guarded(async (template) => {
+      const found = await getTemplate(db, { template }, email)
+      return found.ok ? { ok: true, template: found.template as TemplateSummary } : missing
+    }),
+    createFromTemplate: guarded(async (template, name, once) => {
+      const id = deckFor(once)
+      if (!id.ok) return refusal("deck")
+      const used = await useTemplate(db, { template, name }, email, deps.originals, () => id.deck)
+      if (!used.ok && used.refusal === "missing") return missing
+      if (!used.ok && used.refusal !== "present") return refusal(used.refusal === "storage" ? "server" : "payload")
+      if (used.ok) deps.deckCreated?.()
+      return opened(id.deck, await openDoom(db, { deck: id.deck }, email))
+    }),
     agentReads: {
       last: (deck, agent) => lastAgentRead(db, deck, agent),
       remember: (deck, agent, rev) => rememberAgentRead(db, deck, agent, rev),
@@ -150,7 +171,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       } as const
     }),
     create: guarded(async (name, theme, format, once) => {
-      const id = readDeckId(createHash("sha256").update(`${email}\n${once}`).digest("hex").slice(0, 32))
+      const id = deckFor(once)
       if (!id.ok) return refusal("deck")
       return opened(
         id.deck,
