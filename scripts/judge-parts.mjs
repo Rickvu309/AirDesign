@@ -198,12 +198,20 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
       children: [end(sample.props.from, (width - span) / 2 - 16), end(sample.props.to, (width + span) / 2), node],
     }
   }
-  if (name === "bar") {
-    const [w, h] = [
-      [168, 16],
-      [252, 24],
-      [360, 32],
-    ][column]
+  if (name === "bar" || name === "line") {
+    const dimensions =
+      name === "bar"
+        ? [
+            [168, 16],
+            [252, 24],
+            [360, 32],
+          ]
+        : [
+            [240, 80],
+            [336, 112],
+            [504, 168],
+          ]
+    const [w, h] = dimensions[column]
     const x = (width - w) / 2
     const y = (height - h) / 2
     return { width, height, children: [placed(node, box(x, y, w, h))] }

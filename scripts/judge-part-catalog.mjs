@@ -1,5 +1,6 @@
 import { packageBuild } from "./package-build.mjs"
 import {
+  lineSpecimens,
   nodeSpecimens,
   pointSpecimens,
   ruleSpecimens,
@@ -203,6 +204,9 @@ export async function partCatalog(repo, wanted = []) {
         return { props, node: kit.part("bar", props) }
       }),
     )
+  }
+  if (specimens.has("line")) {
+    specimens.set("line", lineSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }
   if (specimens.has("caption")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })
