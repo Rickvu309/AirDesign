@@ -1,21 +1,38 @@
 {
   "block": "system-context",
-  "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+  "definition": "sha256:304d479dbfe2dabc18dd994be03ab8ea5a30f80e2ba84b03349f60904a9418e8",
   "checklist": "sha256:067c90ed1aad57165e61bf6aa8d665fb31ec4c4d3f3a33b0b4a617b02327f3f0",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928"
-  },
-  "answers": {
-    "clinical": {
-      "node-technology": {
-        "answer": "n/a",
-        "evidence": "No C4 containers or components: every node is tagged [Software System] (Library catalogue, Library Loans, Email service) or [Person] (Library member, Librarian), with arrows such as 'Queries stock in' and 'Sends due dates to'."
-      }
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:c43fafd516e6a431dda4b153e65617b84d73900979bee5e2271e2a98df19f81c",
+      "checklist": "sha256:067c90ed1aad57165e61bf6aa8d665fb31ec4c4d3f3a33b0b4a617b02327f3f0",
+      "images": {
+        "clinical": "sha256:86bdc592d4d58e54ce2f291c53b77e95ba8498e6e56adc8ed7a59514478df928"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No C4 containers or components: every node is tagged [Software System] (Library catalogue, Library Loans, Email service) or [Person] (Library member, Librarian), with arrows such as 'Queries stock in' and 'Sends due dates to'."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "node-technology",
+          "reasons": ["drawing changed by the arrow polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }

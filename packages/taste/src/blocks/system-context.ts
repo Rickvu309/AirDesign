@@ -174,7 +174,7 @@ export const systemContext = defineBlock({
           flipV: false,
         },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-left" },
+        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
       },
       children: [
         kit.part("header", { name: "Heading", text: `System Context diagram for ${system.trim()}`, size: "small" }),

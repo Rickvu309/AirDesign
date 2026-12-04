@@ -168,6 +168,22 @@ export async function partCatalog(repo, wanted = []) {
   const usage = [...usedBy]
     .map(([name, users]) => ({ name, count: users.size, blocks: [...users] }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+  if (specimens.has("arrow")) {
+    const kit = kitFor({ name: "part page" }, { theme, variables })
+    const cases = [
+      ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, label: "Routes to" })),
+      { hard: "Long text", label: "Reads and writes orders [SQL]" },
+      { hard: "Empty text", label: "" },
+      { hard: "Number text", label: "1,248.75" },
+    ]
+    specimens.set(
+      "arrow",
+      cases.map(({ hard, label, emphasis = "default" }) => {
+        const props = { from: "Source", to: "Target", label, emphasis, route: "straight" }
+        return { hard, props, node: kit.part("arrow", props), empty: label === "" }
+      }),
+    )
+  }
   if (specimens.has("bar")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })
     specimens.set(

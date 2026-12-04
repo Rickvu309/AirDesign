@@ -1,0 +1,63 @@
+{
+  "block": "system-context",
+  "definition": "sha256:304d479dbfe2dabc18dd994be03ab8ea5a30f80e2ba84b03349f60904a9418e8",
+  "checklist": "sha256:067c90ed1aad57165e61bf6aa8d665fb31ec4c4d3f3a33b0b4a617b02327f3f0",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:96b14c8285258877258a7db18cd9b2a74e60b909e67a6e825db498dad78086d6",
+    "consulting": "sha256:510014b6c54a79ce9b6f6be3b98dec9836986b988732e81d69d13e593e01f1d8",
+    "editorial": "sha256:c7ee5c1e6c60858a56783b26840c60dc98c0e80c219b2153d78b20c0f411d8e6",
+    "midnight": "sha256:836f65064b86f5593f2b963edeef92f317894979cc642b90b8244f80f2dbfa60",
+    "neutral": "sha256:2c54c2a7b957c885e7704bfd9dede5eee14c39417548c61df23318991dc75533",
+    "technical": "sha256:cd5fbc3c0386aff8f04d21537a05552f29f0dedf87fd3ea9be01b22cd56b68af"
+  },
+  "answers": {
+    "clinical": {
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "At the lower left, a two-line key names the filled Library Loans rectangle as the system in scope, the four unfilled rectangles for catalogue, email, member and librarian as external systems, the bust glyph on the member box as a person, and the rightward arrow labelled Renews books in as the direction of that interaction."
+      }
+    },
+    "consulting": {
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "The legend under the drawing pairs the accent-filled Library Loans rectangle with system in scope and the flat Library catalogue rectangle with an external system, then reads the circular bust above Librarian as a person and the upward arrow Queries stock in as interaction direction."
+      }
+    },
+    "editorial": {
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "One key at the foot of the slide assigns the rose-filled outlined Library Loans rectangle to the system in scope, the sand Email service rectangle to an external system, the small bust on Librarian to a person, and the downward arrow Sends due dates to to the direction of the interaction."
+      }
+    },
+    "midnight": {
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "Against the navy canvas, the lower key decodes the brighter outlined Library Loans rectangle as the system in scope, the duller catalogue and email rectangles as external systems, the white bust in a circle over Library member as a person, and the arrow Records returns in as the direction of the interaction."
+      }
+    },
+    "neutral": {
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "The only legend, two lines beneath Email service, explains the wash inside Library Loans as the system in scope, the nearly empty rectangles for catalogue, member and librarian as external systems, the person mark centered on the member top edge as a person, and every arrowhead as the direction of an interaction."
+      }
+    },
+    "technical": {
+      "system-context-key": {
+        "answer": "yes",
+        "evidence": "Bottom left, a single key names the stroke-and-fill treatment of the Library Loans rectangle as the system in scope, the hairline rectangles of Library catalogue and Email service as external systems, the icon over each person box as a person, and the arrowheads on Queries stock in and Sends due dates to as interaction direction."
+      }
+    }
+  },
+  "decisions": {
+    "system-context-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+      "reason": "third judge on a split"
+    }
+  }
+}

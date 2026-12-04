@@ -161,6 +161,23 @@ function pictureBehind(anchor, picture, boxes, x, y) {
 function contents(name, sample, catalog, column, width, height, checkFit = true) {
   const { node, plot, root } = sample
   const columnLayout = { mode: "column", gap: 0, align: "center-center", padding: padding(0, 12) }
+  if (name === "arrow" && root === undefined) {
+    const span = [332, 392, 560][column]
+    const end = (name, x) => ({
+      type: "shape",
+      name,
+      props: {
+        ...absolute(x, (height - 24) / 2, 16, 24),
+        geometry: { kind: "rect" },
+        fills: [{ kind: "solid", color: { var: "background2" } }],
+      },
+    })
+    return {
+      width,
+      height,
+      children: [end(sample.props.from, (width - span) / 2 - 16), end(sample.props.to, (width + span) / 2), node],
+    }
+  }
   if (name === "bar") {
     const [w, h] = [
       [168, 16],

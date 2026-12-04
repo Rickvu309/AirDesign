@@ -1,363 +1,391 @@
 {
   "block": "five-forces",
-  "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+  "definition": "sha256:368775c8bce27b950c587f23787ee87d267f798f4e98e333440894636b270413",
   "checklist": "sha256:f8357d0dc6bcf087b283c39109f8c73a5002c46a540eb007d6ffd4fd115e8b47",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
-    "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
-    "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
-    "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
-    "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
-    "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+    "clinical": "sha256:2e1773a172d56657720dd8e81538a6f40ee982459866141a95395c72e0be601a",
+    "consulting": "sha256:8fd1507e1dfac9c5bcb0ed9b9270a3a64e5fa87b91c6fbc7a9b6340f7edc7f6e",
+    "editorial": "sha256:612cad8808e14e569254e5e6162497d037eac5de8e7ca4a22ced772f863252c4",
+    "midnight": "sha256:f8affd480f3523309059053295bcbffa76cc10060adb17fd00682ac7c013f380",
+    "neutral": "sha256:6af752c272e8cf5b306012f64b469ed01c97ae1a31aaf207f632833d77713fe7",
+    "technical": "sha256:bf712bd0a8178362c17750c396655a17a75c815fc93fb7d59660b16a8b81571c"
   },
   "answers": {
     "clinical": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "One rivalry box sits among one box each for new entrants, substitutes, suppliers and buyers."
+        "evidence": "Industry rivalry occupies the middle, with entrants above, substitutes below, suppliers left and buyers right, each in its own card."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "The subtitle specifies scheduled passenger airlines on UK domestic routes."
+        "evidence": "The gray-blue subtitle specifies scheduled passenger airlines on UK domestic routes beneath the short-flights headline."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "The four peripheral arrows point inward to the central Industry rivalry box."
+        "evidence": "The arrow under the entrants card points down toward rivalry and the three other heads face the same card from the sides and below."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "Direct rail routes offer an alternative mode of travel to passengers on domestic routes."
+        "evidence": "The substitutes card cites few direct rail routes, pointing to train travel for a trip that could otherwise be flown."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Each force is rated Strong or Weak with a reason, and the outlined buyer card says Strong (highest) because of low switching costs."
+        "evidence": "Scarce airport slots explain weak entrants, and the blue-edged buyer card marks low switching costs as the driver of the highest pressure."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "Every force has exactly one short driver and every force is assessed."
+        "evidence": "Each card fits its assessment on one short line, including the supplier point about two aircraft makers. All five are rated."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline and slate scope note are on a near-white slide."
+        "evidence": "The bold dark headline and the smaller slate scope line both stand clearly against the white slide."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The five evidence bullets each pair a rating with a noun phrase naming the driver."
+        "evidence": "The entrant and rivalry bullets both open with a strength rating and follow it with a noun phrase, matching the other cards."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Each force has one bullet and the cards do not form an ordered list."
+        "evidence": "There is no ordered list. The supplier and rivalry drivers sit in separate cards, each with a single bullet."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A round dot introduces the independent evidence line in each box."
+        "evidence": "The supporting line under Threat of new entrants begins with a dot, as do the four independent assessments around it."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each bold force name introduces the evidence directly beneath it."
+        "evidence": "The bold Supplier power heading sits directly above the bullet about two aircraft makers, following the heading-and-driver structure throughout."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullets end on words such as slots and routes without trailing separators."
+        "evidence": "The buyer bullet ends at 'costs' and the rivalry bullet ends at 'routes', with clean phrase endings throughout."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no list-item icons. The rail assessment starts with a plain round bullet and the arrows sit between cards."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Evidence text is dark navy on very pale gray-blue."
+        "evidence": "The small dot and 'Weak' line in the entrants card appear in dark ink on its very pale blue-gray fill."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The node names and driver text are dark against pale fills."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The small round bullet before the bold rating inside the blue-framed Buyer power box matches the one before Strong in Industry rivalry."
+        "evidence": "Industry rivalry and its overlapping-routes explanation are set in near-black against the light center panel."
       }
     },
     "consulting": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "The five cards name entrants, substitutes, suppliers, buyers and industry rivalry once each."
+        "evidence": "The blue-outlined box accounts for buyers, and the other four boxes individually name suppliers, entrants, rivalry and substitutes."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "Scheduled passenger airlines and UK domestic routes define the industry and boundary."
+        "evidence": "The large headline frames short UK flights and the line below narrows the market to scheduled passenger airlines and domestic routes."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "Each gray arrow enters Industry rivalry from the card across its edge."
+        "evidence": "The bright blue buyer arrow points left into the central rivalry position while three gray arrows approach it from the other sides."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "Few direct rail routes names rail travel as a substitute for domestic passenger flights."
+        "evidence": "The lower gray panel bases the weak substitute assessment on direct rail availability, a ground option for domestic passengers."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "All cards give a strength and driver. Buyer power receives a blue outline and the bold highest rating."
+        "evidence": "The center rates rivalry strong for overlapping routes, and the distinctly outlined buyer box adds the bold '(highest)' to its low-switching-cost explanation. The other forces also pair ratings with drivers."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "Each of the five cards contains a single brief driver and a rating."
+        "evidence": "Rivalry gets only overlapping routes, and the other four boxes likewise show a single short driver each. Every box has a strength judgement."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The black headline and gray scope note are distinct on white."
+        "evidence": "The large near-black title is crisp on white, and the gray domestic-routes line below it remains clearly legible."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The bullets match in form as rating followed by driver, as in Strong: Overlapping routes."
+        "evidence": "The supplier line gives a rating followed by 'Two aircraft makers', just as the buyer line follows its rating with 'Low switching costs'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The separate force cards do not form an ordered list. The bold 'highest' inside Buyer power flags a finding in a lone bullet."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A dot marks the evidence under each heading."
+        "evidence": "The center's overlapping-routes assessment has a simple dot at its left, and each of the external pressures uses that same bullet treatment."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Each line of evidence starts under a bold named force."
+        "evidence": "The centered gray panel starts with 'Industry rivalry', which tells the reader how to interpret the overlapping-routes bullet below it."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Every bullet ends on its driver phrase, without a delimiter or conjunction."
+        "evidence": "The visible phrases 'Scarce airport slots' and 'Two aircraft makers' stop at the nouns, as do the three other bullet lines."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The lists have no pictorial icons. A small dot introduces 'Strong (highest)' in the outlined panel, separate from the blue link arrow."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black evidence text sits on light gray cards."
+        "evidence": "The regular-weight 'Low switching costs' remains dark and distinct against the light gray inside the outlined buyer card."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Each gray card carries near-black headings and evidence."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The upper Weak entry about airport slots and lower Weak entry about rail routes both start with the same small navy dot on gray."
+        "evidence": "The suppliers box at left keeps both its heavy heading and its smaller aircraft-maker line visibly dark on gray."
       }
     },
     "editorial": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "Industry rivalry, the two threats, supplier power and buyer power each have one labeled cream panel."
+        "evidence": "The square-corner cards name entrants and substitutes on the vertical axis, suppliers and buyers across the middle, and rivalry at the intersection, with no repeated force."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "The scope line specifies scheduled passenger airlines on UK domestic routes."
+        "evidence": "Immediately above the entrant panel, the warm gray scope note specifies the service as scheduled passenger airlines and the geography as UK domestic routes."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "Four brown arrows point from the outside pressures toward Industry rivalry in the middle."
+        "evidence": "The two vertical heads face each other across the rivalry panel. On the same center row, the supplier arrow points right and the rust buyer arrow points left."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "Direct rail routes meet the passenger travel need through rail service."
+        "evidence": "Under the center, 'Few direct rail routes' identifies rail as another way of making the short passenger trips named in the title."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Ratings accompany all five drivers and the outlined buyer card explicitly says Strong (highest)."
+        "evidence": "Both threats carry a Weak rating and a reason. Buyers, suppliers and rivalry carry Strong ratings, with the rust outline and bold '(highest)' highlighting the low-switching-cost finding."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "Every cream card has one compact point and a completed assessment."
+        "evidence": "The cream boxes each stop after one compact point. The bottom one, for example, uses just the rail route constraint and marks substitutes Weak."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The very dark title and brown-gray scope line read against warm white."
+        "evidence": "The dark short-flights headline and brown-gray scheduled-airline subtitle both stand out from the off-white background."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The five rated evidence lines all pair a strength adjective with a driver phrase."
+        "evidence": "The top and bottom bullets both use 'Weak' before a noun phrase. The three middle-row bullets use 'Strong' in that same position before their driver."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered series of evidence points. The single rail bullet sits by itself in the bottom card below rivalry."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Unordered evidence is indicated by round dots."
+        "evidence": "A pronounced dark round bullet introduces the scarce-slots line, and matching dots introduce the independent supporting claims in the other cream panels."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Bold force headings introduce the single bullets below them."
+        "evidence": "The top cream panel identifies 'Threat of new entrants' in bold before the single line on airport slots."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The driver phrases stop without trailing separators or conjunctions."
+        "evidence": "The bottom bullet ends cleanly at 'direct rail routes', and the outlined card's line similarly stops after 'switching costs'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The evidence items have no icons. A solid circular bullet precedes the overlapping-routes phrase in the middle cream card."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text stands out against the cream fill."
+        "evidence": "The thin regular lettering in 'Two aircraft makers' is still clearly dark against the warm cream supplier panel."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark card headings and ratings read clearly on pale cream."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The beige Supplier power and Industry rivalry cards use matching black dots before Two aircraft makers and Overlapping routes."
+        "evidence": "Both the bold Buyer power label and the regular part of the driver remain dark over the light fill inside the rust border."
       }
     },
     "midnight": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "The dark center card names rivalry, with one card each for entrants, substitutes, suppliers and buyers."
+        "evidence": "Five rounded cards show one each of entrants, suppliers, rivalry, buyers and substitutes. The buyer card alone has a visible outline."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "The muted line below the title gives scheduled passenger airlines and UK domestic routes."
+        "evidence": "A muted light subtitle on the navy slide explicitly pairs scheduled passenger airlines with UK domestic routes."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "The arrowheads from all four dark outer cards point toward Industry rivalry."
+        "evidence": "A pale arrow rises from substitutes and another drops from entrants into rivalry. The two side links converge there too, with the buyer link highlighted."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "The bottom card names direct rail routes, an alternative to flights for domestic trips."
+        "evidence": "The bottom navy card names the limited supply of direct rail routes, the train alternative for people making those domestic trips."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Every pressure has a rating with a driver, and Buyer power is outlined and labeled Strong (highest)."
+        "evidence": "Every bright bullet starts with Strong or Weak and names its cause. The buyer bullet gives low switching costs and bolds the unique highest rating inside a blue border."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "All five cards are assessed with a single concise point apiece."
+        "evidence": "There is one supporting point in every navy card, from scarce slots above to few direct rail routes below, and both threats have explicit ratings."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-white headline and light slate scope line appear on deep navy."
+        "evidence": "Bright white headline text sits above a lighter slate-blue scope line, both separated from the deep navy canvas by a clear difference in lightness."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each bullet has the same rating-and-driver form, including Strong: Two aircraft makers."
+        "evidence": "The left white bullet uses 'Strong' plus an aircraft-maker phrase, and the bottom one uses 'Weak' plus a rail-route phrase in the same grammatical form."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No evidence list has an order. The entrants and substitutes cards on the vertical axis each hold one independent rating bullet."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "A white dot marks each independent driver entry."
+        "evidence": "White dots mark the separate factor assessments, including the brief 'Overlapping routes' line in the center."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold headings above the bullets name the forces."
+        "evidence": "'Threat of substitutes' in bold white introduces the rail evidence immediately beneath it, within the same rounded panel."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The bullets stop on their last words, such as routes or costs."
+        "evidence": "The white supplier line ends with 'makers' and the entrants line ends with 'slots'. The remaining short bullets also end directly after their driver."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons lead the evidence lines. The right-hand 'Low switching costs' assessment uses a plain white dot in the blue-ringed card."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The light evidence text is on dark navy cards."
+        "evidence": "The normal-weight rail route text and its dot are both bright against the dark rounded substitutes card."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Headings and evidence use near-white text over navy card fills."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "Each navy card has a white dot for its single entry, including the blue-outlined Buyer power card's Strong (highest) line."
+        "evidence": "The center uses white lettering for both Industry rivalry and its driver on a deep slate panel."
       }
     },
     "neutral": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "Five separate rounded cards each carry one of the five force names."
+        "evidence": "Two threat cards bracket Industry rivalry vertically and the two power cards flank it horizontally, giving all five forces one slot each."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "The subtitle bounds the assessment to scheduled passenger airlines on UK domestic routes."
+        "evidence": "Below the finding on short UK flights, 'Scheduled passenger airlines' specifies the product and 'UK domestic routes' provides the boundary."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "All four arrows converge on the card labeled Industry rivalry."
+        "evidence": "A gray head above the rounded rivalry card points down, one below points up, and the gray supplier and blue buyer links both aim inward."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "The substitutes card points to direct rail routes serving passenger travel without flying."
+        "evidence": "The gray card below rivalry treats available train routes as the substitute, another mode for reaching a domestic destination."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "All cards give a Strong or Weak judgment plus its cause, and the blue-outlined buyer card reads Strong (highest)."
+        "evidence": "The supplier rating names the two aircraft makers, the substitutes rating names limited rail routes, and the stronger buyer finding is bolded and outlined. The other two cards also name their drivers beside their ratings."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "Each force has one brief driver below the heading and there is no unrated force."
+        "evidence": "The outlined buyer card stops after low switching costs, and the four unoutlined cards each hold one rated evidence line too."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is nearly black and the scope line dark gray against white."
+        "evidence": "On the white field, the black headline and the dark gray scope sentence are both easy to distinguish."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All five evidence bullets open with a rating and continue with a driver noun phrase."
+        "evidence": "Across the middle row, the lines lead with strength and follow with the noun phrases 'Two aircraft makers', 'Overlapping routes' and 'Low switching costs'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "The rounded force cards each offer a standalone assessment rather than an ordered list. The right card singles out the highest pressure within its one bullet."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Every force card uses a dot bullet for its evidence."
+        "evidence": "In the blue-outlined buyer card, the low-switching-cost evidence is introduced by a dot that matches the four unranked bullet markers elsewhere."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The evidence for each force is directly beneath its bold heading."
+        "evidence": "The outlined card reads 'Buyer power' above the bolded rating and its switching-cost explanation, so the bullet has a clear lead-in."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The rounded center panel's evidence line ends at 'Overlapping routes', and the other bullets also stop after their driver phrase."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No list item uses a pictogram. The supplier assessment in the left rounded box has a simple dark bullet."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The bullets are dark text over very light gray."
+        "evidence": "The 'Strong' supplier line and its marker are dark against the pale neutral gray of the left box."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark card text has high contrast on light gray fills."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The two rounded Threat cards and three other gray cards all use the same dark circular marker, whether the line is rated Weak or Strong."
+        "evidence": "The entrants heading and the airport-slot driver remain strongly legible in near-black over the cool gray fill of the top card."
       }
     },
     "technical": {
       "five-forces-five": {
         "answer": "yes",
-        "evidence": "The diagram names rivalry, entrants, substitutes, supplier power and buyer power in five distinct boxes."
+        "evidence": "Rivalry is the single center box. Supplier and Buyer power occur once on either side, and the entry and substitute threats each appear once vertically."
       },
       "five-forces-scope": {
         "answer": "yes",
-        "evidence": "The scope line identifies scheduled passenger airlines and their UK domestic routes."
+        "evidence": "The slate line above the top force box explicitly names scheduled passenger airlines, limited to UK domestic routes."
       },
       "five-forces-pressure": {
         "answer": "yes",
-        "evidence": "The four blue-gray arrowheads point at the centered Industry rivalry box."
+        "evidence": "Three slim slate arrows and a heavier blue left-pointing arrow terminate at the perimeter of the center rivalry position, one on each side."
       },
       "five-forces-substitutes": {
         "answer": "yes",
-        "evidence": "Direct rail routes can meet the same need for domestic passenger travel by train."
+        "evidence": "The line on few direct rail routes in the lower blue-gray box identifies a mode that serves the same passenger travel need as flying."
       },
       "five-forces-drivers": {
         "answer": "yes",
-        "evidence": "Each card shows Strong or Weak and a driver, with the outlined buyer card bolding Strong (highest)."
+        "evidence": "The top and bottom cards mark threats Weak with concrete reasons, and the middle row marks all three forces Strong. The blue buyer border reinforces the bold highest rating tied to low switching costs."
       },
       "five-forces-evidence-limit": {
         "answer": "yes",
-        "evidence": "Each box has one compact evidence bullet and every force has been rated."
+        "evidence": "All five pale panels contain exactly one short assessment bullet. The entrants panel uses scarce airport slots and carries a completed Weak rating."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline and slate scope text appear against a very light blue-gray."
+        "evidence": "The heavy navy headline and the slate domestic-route scope text both read clearly over the very light blue canvas."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "The five bullets use a rating followed by a short driver, including Weak: Scarce airport slots."
+        "evidence": "The bottom bullet rates the force then names rail routes, following the same rating-plus-noun-phrase syntax as the aircraft-maker and airport-slot bullets."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "There is no ordered list. Overlapping routes sits in one bullet within the middle panel, and the buyer ranking appears inside a separate panel's assessment."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "Each independent evidence item is marked by a small dark dot."
+        "evidence": "Each driver is a standalone bullet. The bottom panel shows the dot immediately before the weak rating for direct rail routes."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "Every evidence item follows the bold heading of its force."
+        "evidence": "'Threat of substitutes' sits in bold at the top of the bottom box and identifies the subject of its direct-rail bullet."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The top bullet stops at 'Scarce airport slots' and the blue-outlined card's bullet stops at 'Low switching costs'. The other three also end cleanly with their driver phrases."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The evidence list has no icons. Small circular bullets are visible in the pale blue-gray panels, including beside the overlapping-routes rivalry assessment."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The evidence is dark navy on pale blue-gray cards."
+        "evidence": "The regular-weight words 'Overlapping routes' stay dark and sharp on the middle card's light blue-gray."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy card text is legible on the very light card fills."
-      },
-      "list-item-icon-consistency": {
-        "answer": "yes",
-        "evidence": "The pale blue cards give the same tiny dark bullet to the Strong supplier assessment and Weak substitutes assessment."
+        "evidence": "The smallest text in the blue-bordered buyer box is dark navy, as is its title, with a pale panel underneath both."
       }
     }
   },
@@ -1135,50 +1163,365 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:74ff17f0ba52a29740111b80c9202360bda69f82b29b9212e36364b6a8e14570",
+      "checklist": "sha256:f8357d0dc6bcf087b283c39109f8c73a5002c46a540eb007d6ffd4fd115e8b47",
+      "images": {
+        "clinical": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
+        "consulting": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
+        "editorial": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
+        "midnight": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
+        "neutral": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
+        "technical": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "five-forces-five": {
+            "answer": "yes",
+            "evidence": "One rivalry box sits among one box each for new entrants, substitutes, suppliers and buyers."
+          },
+          "five-forces-scope": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies scheduled passenger airlines on UK domestic routes."
+          },
+          "five-forces-pressure": {
+            "answer": "yes",
+            "evidence": "The four peripheral arrows point inward to the central Industry rivalry box."
+          },
+          "five-forces-substitutes": {
+            "answer": "yes",
+            "evidence": "Direct rail routes offer an alternative mode of travel to passengers on domestic routes."
+          },
+          "five-forces-drivers": {
+            "answer": "yes",
+            "evidence": "Each force is rated Strong or Weak with a reason, and the outlined buyer card says Strong (highest) because of low switching costs."
+          },
+          "five-forces-evidence-limit": {
+            "answer": "yes",
+            "evidence": "Every force has exactly one short driver and every force is assessed."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy headline and slate scope note are on a near-white slide."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The five evidence bullets each pair a rating with a noun phrase naming the driver."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Each force has one bullet and the cards do not form an ordered list."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "A round dot introduces the independent evidence line in each box."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each bold force name introduces the evidence directly beneath it."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The bullets end on words such as slots and routes without trailing separators."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Evidence text is dark navy on very pale gray-blue."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The node names and driver text are dark against pale fills."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The small round bullet before the bold rating inside the blue-framed Buyer power box matches the one before Strong in Industry rivalry."
+          }
+        },
+        "consulting": {
+          "five-forces-five": {
+            "answer": "yes",
+            "evidence": "The five cards name entrants, substitutes, suppliers, buyers and industry rivalry once each."
+          },
+          "five-forces-scope": {
+            "answer": "yes",
+            "evidence": "Scheduled passenger airlines and UK domestic routes define the industry and boundary."
+          },
+          "five-forces-pressure": {
+            "answer": "yes",
+            "evidence": "Each gray arrow enters Industry rivalry from the card across its edge."
+          },
+          "five-forces-substitutes": {
+            "answer": "yes",
+            "evidence": "Few direct rail routes names rail travel as a substitute for domestic passenger flights."
+          },
+          "five-forces-drivers": {
+            "answer": "yes",
+            "evidence": "All cards give a strength and driver. Buyer power receives a blue outline and the bold highest rating."
+          },
+          "five-forces-evidence-limit": {
+            "answer": "yes",
+            "evidence": "Each of the five cards contains a single brief driver and a rating."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The black headline and gray scope note are distinct on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The bullets match in form as rating followed by driver, as in Strong: Overlapping routes."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "A dot marks the evidence under each heading."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Each line of evidence starts under a bold named force."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Every bullet ends on its driver phrase, without a delimiter or conjunction."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black evidence text sits on light gray cards."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Each gray card carries near-black headings and evidence."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The upper Weak entry about airport slots and lower Weak entry about rail routes both start with the same small navy dot on gray."
+          }
+        },
+        "editorial": {
+          "five-forces-five": {
+            "answer": "yes",
+            "evidence": "Industry rivalry, the two threats, supplier power and buyer power each have one labeled cream panel."
+          },
+          "five-forces-scope": {
+            "answer": "yes",
+            "evidence": "The scope line specifies scheduled passenger airlines on UK domestic routes."
+          },
+          "five-forces-pressure": {
+            "answer": "yes",
+            "evidence": "Four brown arrows point from the outside pressures toward Industry rivalry in the middle."
+          },
+          "five-forces-substitutes": {
+            "answer": "yes",
+            "evidence": "Direct rail routes meet the passenger travel need through rail service."
+          },
+          "five-forces-drivers": {
+            "answer": "yes",
+            "evidence": "Ratings accompany all five drivers and the outlined buyer card explicitly says Strong (highest)."
+          },
+          "five-forces-evidence-limit": {
+            "answer": "yes",
+            "evidence": "Every cream card has one compact point and a completed assessment."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The very dark title and brown-gray scope line read against warm white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The five rated evidence lines all pair a strength adjective with a driver phrase."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Unordered evidence is indicated by round dots."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Bold force headings introduce the single bullets below them."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The driver phrases stop without trailing separators or conjunctions."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text stands out against the cream fill."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark card headings and ratings read clearly on pale cream."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The beige Supplier power and Industry rivalry cards use matching black dots before Two aircraft makers and Overlapping routes."
+          }
+        },
+        "midnight": {
+          "five-forces-five": {
+            "answer": "yes",
+            "evidence": "The dark center card names rivalry, with one card each for entrants, substitutes, suppliers and buyers."
+          },
+          "five-forces-scope": {
+            "answer": "yes",
+            "evidence": "The muted line below the title gives scheduled passenger airlines and UK domestic routes."
+          },
+          "five-forces-pressure": {
+            "answer": "yes",
+            "evidence": "The arrowheads from all four dark outer cards point toward Industry rivalry."
+          },
+          "five-forces-substitutes": {
+            "answer": "yes",
+            "evidence": "The bottom card names direct rail routes, an alternative to flights for domestic trips."
+          },
+          "five-forces-drivers": {
+            "answer": "yes",
+            "evidence": "Every pressure has a rating with a driver, and Buyer power is outlined and labeled Strong (highest)."
+          },
+          "five-forces-evidence-limit": {
+            "answer": "yes",
+            "evidence": "All five cards are assessed with a single concise point apiece."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-white headline and light slate scope line appear on deep navy."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each bullet has the same rating-and-driver form, including Strong: Two aircraft makers."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "A white dot marks each independent driver entry."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bold headings above the bullets name the forces."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The bullets stop on their last words, such as routes or costs."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The light evidence text is on dark navy cards."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Headings and evidence use near-white text over navy card fills."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "Each navy card has a white dot for its single entry, including the blue-outlined Buyer power card's Strong (highest) line."
+          }
+        },
+        "neutral": {
+          "five-forces-five": {
+            "answer": "yes",
+            "evidence": "Five separate rounded cards each carry one of the five force names."
+          },
+          "five-forces-scope": {
+            "answer": "yes",
+            "evidence": "The subtitle bounds the assessment to scheduled passenger airlines on UK domestic routes."
+          },
+          "five-forces-pressure": {
+            "answer": "yes",
+            "evidence": "All four arrows converge on the card labeled Industry rivalry."
+          },
+          "five-forces-substitutes": {
+            "answer": "yes",
+            "evidence": "The substitutes card points to direct rail routes serving passenger travel without flying."
+          },
+          "five-forces-drivers": {
+            "answer": "yes",
+            "evidence": "All cards give a Strong or Weak judgment plus its cause, and the blue-outlined buyer card reads Strong (highest)."
+          },
+          "five-forces-evidence-limit": {
+            "answer": "yes",
+            "evidence": "Each force has one brief driver below the heading and there is no unrated force."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is nearly black and the scope line dark gray against white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All five evidence bullets open with a rating and continue with a driver noun phrase."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Every force card uses a dot bullet for its evidence."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The evidence for each force is directly beneath its bold heading."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The bullets are dark text over very light gray."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark card text has high contrast on light gray fills."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The two rounded Threat cards and three other gray cards all use the same dark circular marker, whether the line is rated Weak or Strong."
+          }
+        },
+        "technical": {
+          "five-forces-five": {
+            "answer": "yes",
+            "evidence": "The diagram names rivalry, entrants, substitutes, supplier power and buyer power in five distinct boxes."
+          },
+          "five-forces-scope": {
+            "answer": "yes",
+            "evidence": "The scope line identifies scheduled passenger airlines and their UK domestic routes."
+          },
+          "five-forces-pressure": {
+            "answer": "yes",
+            "evidence": "The four blue-gray arrowheads point at the centered Industry rivalry box."
+          },
+          "five-forces-substitutes": {
+            "answer": "yes",
+            "evidence": "Direct rail routes can meet the same need for domestic passenger travel by train."
+          },
+          "five-forces-drivers": {
+            "answer": "yes",
+            "evidence": "Each card shows Strong or Weak and a driver, with the outlined buyer card bolding Strong (highest)."
+          },
+          "five-forces-evidence-limit": {
+            "answer": "yes",
+            "evidence": "Each box has one compact evidence bullet and every force has been rated."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy headline and slate scope text appear against a very light blue-gray."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "The five bullets use a rating followed by a short driver, including Weak: Scarce airport slots."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Each independent evidence item is marked by a small dark dot."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "Every evidence item follows the bold heading of its force."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The evidence is dark navy on pale blue-gray cards."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy card text is legible on the very light card fills."
+          },
+          "list-item-icon-consistency": {
+            "answer": "yes",
+            "evidence": "The pale blue cards give the same tiny dark bullet to the Strong supplier assessment and Weak substitutes assessment."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
-      "freshHash": "sha256:9e8a8b5bc8d6716e4dff2c7cffa9324d5697b4520f07c3c8de0abe3cd03e99de",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
-      "freshHash": "sha256:2b6f89f0d3d27e69c84cb077caaf27f9900301dc696c175d6d80161a7ca213c3",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
-      "freshHash": "sha256:a076a4f1845882cd28b8bf71fadb4d8bf90b57ebf96339c37d7117ee92022266",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
-      "freshHash": "sha256:5f96b5a18d1c26e90a61c78fc829d4ca1efb450db62957c9f30596486b247a38",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
-      "freshHash": "sha256:97456b7b6b30bbc86f25d6bccd1e0b2706f14746af2bf34892c10cae8a9e5d87",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
-      "freshHash": "sha256:7901951cfb752297393a51d671e71d76214f5414799ac8632521e317f942a170",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }
