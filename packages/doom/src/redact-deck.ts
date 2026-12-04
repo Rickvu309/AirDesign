@@ -217,6 +217,7 @@ type Plan = {
   readonly variables: ReadonlySet<string>
   readonly fonts: RedactFonts
   readonly fallback: (key: string, chars: string) => string
+  readonly forget: (node: NodeId) => void
   readonly axes: (frame: NodeId) => Axes
   readonly kit: ReadonlySet<NodeId>
   readonly path: (node: NodeId, d: string) => string
@@ -249,10 +250,13 @@ const nameRule = (value: string, { plan, node }: Field): string | undefined => {
 
 const textRule = (text: Text, { plan, node, stage, live }: Field): Text => {
   const source = paragraphsOf(text)
-  const chosen =
-    stage === 0 && plan.accepted.has(node.id)
-      ? plan.offered.texts.get(node.id)!
-      : fallbackParts(plan, node.id, source, shares[Math.max(0, stage - 1)] ?? 0)
+  const offered = stage === 0 && plan.accepted.has(node.id)
+  const fallback = () => fallbackParts(plan, node.id, source, shares[Math.max(0, stage - 1)] ?? 0)
+  let chosen = offered ? plan.offered.texts.get(node.id)! : fallback()
+  for (let tries = 0; !offered && tries < redraws && leaks(chosen.flat().join(""), plan.secrets); tries += 1) {
+    plan.forget(node.id)
+    chosen = fallback()
+  }
   const made = composed(text, chosen, live)
   return {
     ...made,
@@ -386,6 +390,9 @@ function planOf(
         words.set(key, made)
       }
       return words.get(key)!
+    },
+    forget: (node) => {
+      for (const key of [...words.keys()]) if (key.startsWith(`${node}/`)) words.delete(key)
     },
     axes: (frame) => {
       if (!axes.has(frame)) {
