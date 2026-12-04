@@ -1,0 +1,30 @@
+aws:
+  url: https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip
+  version: Icon-package_07312026
+  sha256: d2d166c453526471749d520e0db022c459abef759d2946cf2dd1d1c992dc6526
+  terms: "AWS Architecture Icons (https://aws.amazon.com/architecture/icons/): We allow customers and partners to use these toolkits and assets to create architecture diagrams."
+gcp-core:
+  url: https://services.google.com/fh/files/misc/core-products-icons.zip
+  version: core-products-icons, 2025 icon system
+  sha256: 6531a10f58bc599c24d9a455d81dd757c1a03c3c43da9cddf639b859c1c1eece
+  terms: "Google Cloud icon library (https://cloud.google.com/icons): Here you can find the Google Cloud product icons you need for your diagrams, technical documentation, and more."
+gcp-legacy:
+  url: https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip
+  version: google-cloud-legacy-icons
+  sha256: a6d9d7921758042538b462f03cf64614c2cebd96743b3ed63580a769fc7de3e9
+  terms: "Google Cloud icon library (https://cloud.google.com/icons): Here you can find the Google Cloud product icons you need for your diagrams, technical documentation, and more."
+azure:
+  url: https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip
+  version: Azure_Public_Service_Icons_V25
+  sha256: f293d99252b3638557dd08ccbff9f2529083473d39b373fb2af29a7200351339
+  terms: "Azure architecture icons (https://learn.microsoft.com/azure/architecture/icons/): Microsoft permits the use of these icons in architectural diagrams, training materials, or documentation. You may copy, distribute, and display the icons only for the permitted use unless granted explicit permission by Microsoft. Microsoft reserves all other rights. Its icon guidance: use the icons as they would appear within Azure, do not crop, flip, rotate or distort them, and put the full service name near the icon."
+k8s:
+  git: https://github.com/kubernetes/community.git
+  version: kubernetes/community icons/svg
+  commit: 66c4e8d5510591da8a44b1c30b4e8aa140607891
+  terms: "Apache-2.0 (https://github.com/kubernetes/community/blob/66c4e8d5510591da8a44b1c30b4e8aa140607891/LICENSE)"
+logos:
+  url: https://registry.npmjs.org/@iconify-json/logos/-/logos-1.2.21.tgz
+  version: "@iconify-json/logos 1.2.21"
+  integrity: sha512-iGTg0qaVfEvrmz7Cml9zDlv8S5wSOjn9Jg4MoTml9o/GKpMDbeF/tgtbPfR7/0UhzMnBfmmiKeyG6hlR3KpaaA==
+  terms: "CC0-1.0 (@iconify-json/logos package.json license). Logos remain trademarks of their owners."

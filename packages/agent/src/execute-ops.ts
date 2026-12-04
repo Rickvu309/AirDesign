@@ -17,6 +17,7 @@ import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { readAnswer, themeValues } from "./deck-read.js"
 import { withCatalogFonts } from "./font-names.js"
+import { blockIconRefusal, withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { listed } from "./problems-answer.js"
@@ -286,7 +287,9 @@ async function compile(plan: Plan, op: number, verb: Verb, raw: Readonly<Record<
   if (short !== undefined) stop(plan, op, verb, short)
   const fonts = withCatalogFonts(read)
   if ("fields" in fonts) stop(plan, op, verb, fonts)
-  return step(plan, op, verb, await withImages(plan, op, verb, fonts), raw.kind)
+  const icons = withKnownIcons(fonts)
+  if ("fields" in icons) stop(plan, op, verb, icons)
+  return step(plan, op, verb, await withImages(plan, op, verb, icons), raw.kind)
 }
 
 function roots(plan: Plan, added: readonly doom.NodeId[]): readonly doom.NodeId[] {
@@ -358,6 +361,8 @@ async function insert(plan: Plan, op: number, fields: Readonly<Record<string, un
     if ("fields" in placed) stop(plan, op, "insert", placed)
     const { box } = placed
     const piece = drawn(box, "free" in placed ? placed.free : undefined)
+    const unknownIcon = blockIconRefusal(piece, asked, [])
+    if (unknownIcon !== undefined) stop(plan, op, "insert", unknownIcon)
     const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)
     if (short !== undefined) stop(plan, op, "insert", short)
     return roots(plan, await step(plan, op, "insert", { op: "paste", parent: into.id, piece, box }))
@@ -403,6 +408,8 @@ async function update(plan: Plan, op: number, fields: Readonly<Record<string, un
   const { base, next } = expanded(plan, op, "update", ({ theme, size }) =>
     rebuildOf(origin, given, { theme, size, room: roomOf(doom.propOf(node, "box")) }),
   )
+  const unknownIcon = blockIconRefusal(next, props, ["props"])
+  if (unknownIcon !== undefined) stop(plan, op, "update", unknownIcon)
   await step(plan, op, "update", { op: "rebuild", target: node.id, base, next })
 }
 

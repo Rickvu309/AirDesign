@@ -1,0 +1,2172 @@
+{
+  "pod": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "m6.26 7.04 3.62-1.05 3.62 1.05-3.62 1.05ZM6.26 7.44v3.85l3.38 1.87.01-4.71zM13.5 7.44v3.85l-3.37 1.87-.02-4.71z",
+          "transform": "translate(-.86 -.82)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ]
+    ]
+  },
+  "deployment": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M10.23 13.73A4.45 4.45 0 1 1 14.45 9l-1.76.12a2.69 2.69 0 1 0-2.55 2.85z",
+          "transform": "translate(-1.65 -.54)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "m11.14 9 1.4 3.43L15.75 9z",
+          "transform": "translate(-1.65 -.54)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ]
+    ]
+  },
+  "service": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M4.5 11.26h2.9v2.04H4.5zM8.46 11.26h2.91v2.04h-2.9zM12.43 11.26h2.91v2.04h-2.9zM7.61 5.2h4.61v2.05h-4.6z",
+          "transform": "translate(-.9 -.5)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M9.92 7.25v2H5.95v2",
+          "transform": "translate(-.9 -.5)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52916664",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M9.92 7.25v2h3.96v2",
+          "transform": "translate(-.9 -.5)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52899998",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M9.91 7.25v2h.02v2.01",
+          "transform": "translate(-.9 -.5)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52916664",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "ingress": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M12.76 14h-2.27L5.57 7.84H4.14V5.83h2.32l4.92 6.15h1.38v-1.6l3.12 2.6-3.12 2.61zm-2.48-4.76 1.1-1.37h1.38v1.59l3.12-2.6-3.12-2.6v1.6h-2.27L9.03 7.67zm-3.6 1.37L5.57 12H4.14v2.01h2.32l1.48-1.85z",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": ".20966817"
+        }
+      ]
+    ]
+  },
+  "namespace": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M6.17 6.58h7.67v6.69H6.17z",
+          "transform": "translate(-1 -1.17)",
+          "opacity": "1",
+          "fill": "none",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "#fff",
+          "strokeWidth": ".40000001",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": ".80000001,.4",
+          "strokeDashoffset": "3.44000006",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "replicaset": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M8.12 5.55h6.53v4.59H8.12z",
+          "transform": "translate(-.83 -.5)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52899998",
+          "strokeLinecap": "square",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.58700001,1.58700001",
+          "strokeDashoffset": "3.66597009",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M6.58 6.96h6.53v4.59H6.58z",
+          "transform": "translate(-.83 -.5)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52914584",
+          "strokeLinecap": "square",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.58743756,1.58743756",
+          "strokeDashoffset": "3.87863898",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.05 8.38h6.52v4.58H5.05z",
+          "transform": "translate(-.83 -.5)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.05 8.38h6.52v4.58H5.05z",
+          "transform": "translate(-.83 -.5)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52916664",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "statefulset": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.94 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.94 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M8.05 5.13h6.53V9.7H8.05z",
+          "transform": "translate(-.72 -.08)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52914584",
+          "strokeLinecap": "square",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.58743761,1.58743761",
+          "strokeDashoffset": "3.66698074",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M6.51 6.54h6.53v4.58H6.5z",
+          "transform": "translate(-.72 -.08)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52914584",
+          "strokeLinecap": "square",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.58743761,1.58743761",
+          "strokeDashoffset": "3.87863898",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M4.98 7.95h6.52v4.59H4.98z",
+          "transform": "translate(-.72 -.08)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M4.98 7.95h6.52v4.59H4.98z",
+          "transform": "translate(-.72 -.08)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".5291667",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.5 9.23c0-.43 1.23-.78 2.74-.78 1.5 0 2.73.35 2.73.78S9.75 10 8.24 10c-1.5 0-2.73-.34-2.73-.77",
+          "transform": "translate(-.72 -.08)",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#000",
+          "d": "M10.97 9.23c0 .43-1.22.77-2.73.77-1.5 0-2.73-.34-2.73-.77s1.22-.78 2.73-.78c1.5 0 2.73.35 2.73.78v2.1c0 .43-1.22.78-2.73.78-1.5 0-2.73-.35-2.73-.78v-2.1",
+          "transform": "translate(-.72 -.08)",
+          "fillOpacity": "0",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M10.97 9.23c0 .43-1.22.77-2.73.77-1.5 0-2.73-.34-2.73-.77s1.22-.78 2.73-.78c1.5 0 2.73.35 2.73.78v2.1c0 .43-1.22.78-2.73.78-1.5 0-2.73-.35-2.73-.78v-2.1",
+          "transform": "translate(-.72 -.08)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#326ce5",
+          "strokeWidth": ".5291667",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "daemonset": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M7.7 5.28h6.53v4.59H7.71z",
+          "transform": "translate(-.4 -.72)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52914584",
+          "strokeLinecap": "square",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.58743756,1.58743756",
+          "strokeDashoffset": "3.66698074",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M4.35 13.6h7.07",
+          "transform": "translate(-.4 -.72)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".61833036",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "miter",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M6.17 6.7h6.52v4.58H6.17z",
+          "transform": "translate(-.4 -.72)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52914584",
+          "strokeLinecap": "square",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.58743756,1.58743756",
+          "strokeDashoffset": "3.87863898",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M4.63 8.1h6.53v4.59H4.63z",
+          "transform": "translate(-.4 -.72)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52916664",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M4.59 8.12h6.52v4.59H4.6z",
+          "transform": "translate(-.4 -.72)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ]
+    ]
+  },
+  "job": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.45 10.88h2.2v2.14h-2.2zM8.6 10.88h2.2v2.14H8.6zM11.76 10.88h2.2v2.14h-2.2zM11.76 7.73h2.2v2.14h-2.2zM8.61 7.76h2.2V9.9h-2.2zM5.47 7.76h2.2V9.9h-2.2zM11.76 4.64h2.2v2.14h-2.2z",
+          "transform": "translate(-.69 -.08)",
+          "opacity": "1",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": ".70899999",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.41800002,1.41800002",
+          "strokeDashoffset": "23.0452919",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "cronjob": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M11.67 3.96V6.1h2.2V3.96zm0 3.08v.55a3.5 3.5 0 0 1 2.2.2v-.75zm-6.28.04v2.14h2.2V7.08zm3.14 0v2.14h.93q.47-.79 1.27-1.26v-.88zm-3.16 3.11v2.15h2.2v-2.15zm3.15 0v2.15h.7a3.5 3.5 0 0 1-.16-2.15z",
+          "transform": "translate(-1.57 -.4)",
+          "opacity": "1",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": ".70899999",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.418,1.418",
+          "strokeDashoffset": "23.0452919",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M12.6 7.94a3.2 3.2 0 0 0-3.2 3.2 3.2 3.2 0 0 0 3.2 3.2 3.2 3.2 0 0 0 3.2-3.2 3.2 3.2 0 0 0-3.2-3.2m1.35 4.54-1.66-1.02V9.54h.48v1.66l1.44.87z",
+          "transform": "translate(-1.57 -.4)",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "strokeWidth": ".31998053"
+        }
+      ]
+    ]
+  },
+  "configmap": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "g",
+        { "transform": "translate(-.87 -.72)" },
+        [
+          [
+            "path",
+            {
+              "d": "M8.24 6.3h5.82M5.72 6.3h1.46",
+              "fill": "none",
+              "fillRule": "evenodd",
+              "stroke": "#fff",
+              "strokeWidth": ".79374999",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeOpacity": "1"
+            }
+          ],
+          [
+            "g",
+            {},
+            [
+              [
+                "path",
+                {
+                  "d": "M10.35 8.4h3.71",
+                  "fill": "none",
+                  "fillRule": "evenodd",
+                  "stroke": "#fff",
+                  "strokeWidth": ".79374999",
+                  "strokeLinecap": "butt",
+                  "strokeLinejoin": "round",
+                  "strokeMiterlimit": "10",
+                  "strokeOpacity": "1"
+                }
+              ]
+            ]
+          ],
+          [
+            "path",
+            {
+              "d": "M7.84 8.4H9.3M10.35 10.52h3.71M7.84 10.52H9.3M8.24 12.64h5.82M5.72 12.64h1.46",
+              "fill": "none",
+              "fillRule": "evenodd",
+              "stroke": "#fff",
+              "strokeWidth": ".79374999",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeOpacity": "1"
+            }
+          ]
+        ]
+      ]
+    ]
+  },
+  "secret": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "g",
+        { "transform": "translate(-.94 -.4)" },
+        [
+          [
+            "path",
+            {
+              "d": "M10.41 8.1h3.71",
+              "fill": "none",
+              "fillRule": "evenodd",
+              "stroke": "#fff",
+              "strokeWidth": ".79374999",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeOpacity": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M8.3 5.97h5.82",
+              "fill": "none",
+              "fillRule": "evenodd",
+              "stroke": "#fff",
+              "strokeWidth": ".79400003",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeDasharray": "none",
+              "strokeOpacity": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M5.78 5.97h1.46",
+              "fill": "none",
+              "fillRule": "evenodd",
+              "stroke": "#fff",
+              "strokeWidth": ".79374999",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeOpacity": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M7.72 8.43h0c0-1.16 1-2.11 2.26-2.11 1.24 0 2.26.95 2.26 2.11h-1.06c0-.58-.54-1.05-1.2-1.05-.67 0-1.2.47-1.2 1.05z",
+              "fill": "#fff",
+              "fillRule": "evenodd",
+              "stroke": "#326ce5",
+              "strokeWidth": ".26458332",
+              "strokeLinecap": "square",
+              "strokeMiterlimit": "10",
+              "strokeOpacity": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M10.41 10.2h3.71M8.3 12.32h5.82M5.78 12.32h1.46",
+              "fill": "none",
+              "fillRule": "evenodd",
+              "stroke": "#fff",
+              "strokeWidth": ".79374999",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeOpacity": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M7.16 8.37h5.62v3.66H7.16z",
+              "fill": "#fff",
+              "fillRule": "evenodd",
+              "stroke": "#326ce5",
+              "strokeWidth": ".26458332",
+              "strokeLinecap": "square",
+              "strokeMiterlimit": "10",
+              "strokeOpacity": "1"
+            }
+          ],
+          [
+            "circle",
+            {
+              "cx": "9.97",
+              "cy": "10.2",
+              "r": ".56",
+              "opacity": "1",
+              "fill": "#326ce5",
+              "fillOpacity": "1",
+              "fillRule": "nonzero",
+              "stroke": "none",
+              "strokeWidth": ".26478875",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeDasharray": ".52957746,.26478873",
+              "strokeDashoffset": "5.01860619",
+              "strokeOpacity": "1"
+            }
+          ]
+        ]
+      ]
+    ]
+  },
+  "persistent-volume": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.57 7.91c0 .62 2.07 1.13 4.63 1.13s4.63-.5 4.63-1.13v3.04c0 .62-2.07 1.13-4.63 1.13s-4.63-.5-4.63-1.13z",
+          "transform": "translate(-1.18 -.68)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.57 7.91c0-.62 2.07-1.12 4.63-1.12s4.63.5 4.63 1.12-2.07 1.13-4.63 1.13-4.63-.5-4.63-1.13",
+          "transform": "translate(-1.18 -.68)",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M14.83 7.91c0 .62-2.07 1.13-4.63 1.13s-4.63-.5-4.63-1.13S7.64 6.8 10.2 6.8s4.63.5 4.63 1.12v3.04c0 .62-2.07 1.13-4.63 1.13s-4.63-.5-4.63-1.13V7.91",
+          "transform": "translate(-1.18 -.68)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#326ce5",
+          "strokeWidth": ".26458332",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "persistent-volume-claim": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M14.64 8.4c0 .62-2.07 1.13-4.63 1.13s-4.63-.5-4.63-1.13 2.07-1.12 4.63-1.12 4.63.5 4.63 1.12v3.05c0 .62-2.07 1.12-4.63 1.12s-4.63-.5-4.63-1.12V8.4",
+          "transform": "translate(-1 -1.17)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".52916664",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "2.11666669,.52916668",
+          "strokeDashoffset": "0",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "storage-class": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.42 10.53c0 .37 2.1.68 4.7.68s4.7-.3 4.7-.68v1.84c0 .38-2.1.68-4.7.68s-4.7-.3-4.7-.68z",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".20757428",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.42 10.53c0-.38 2.1-.69 4.7-.69s4.7.31 4.7.69-2.1.68-4.7.68-4.7-.3-4.7-.68",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".20757428",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.42 8.6h0c0 .39 2.1.7 4.7.7s4.7-.31 4.7-.7v1.85c0 .38-2.1.69-4.7.69s-4.7-.3-4.7-.69z",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "#eee",
+          "strokeWidth": ".20757429",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.42 8.22c0-.38 2.1-.68 4.7-.68s4.7.3 4.7.68c0 .37-2.1.68-4.7.68s-4.7-.3-4.7-.68M5.42 5.66c0-.38 2.1-.68 4.7-.68s4.7.3 4.7.68-2.1.68-4.7.68-4.7-.3-4.7-.68",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".20757428",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M5.42 5.66c0 .38 2.1.68 4.7.68s4.7-.3 4.7-.68v1.85c0 .37-2.1.68-4.7.68s-4.7-.3-4.7-.68z",
+          "transform": "translate(-1.1 -.44)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".20757428",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M14.82 10.88c0 .38-2.1.68-4.7.68s-4.7-.3-4.7-.68 2.1-.68 4.7-.68 4.7.3 4.7.68v1.85c0 .37-2.1.68-4.7.68s-4.7-.3-4.7-.68v-1.85",
+          "transform": "translate(-1.1 -.44)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".41499999",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.66000002,.415",
+          "strokeDashoffset": "0",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M14.82 7.86c0 .38-2.1.69-4.7.69s-4.7-.3-4.7-.69c0-.37 2.1-.68 4.7-.68s4.7.3 4.7.68v1.85c0 .38-2.1.68-4.7.68s-4.7-.3-4.7-.68V7.86",
+          "transform": "translate(-1.1 -.44)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".41499999",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M14.82 5.66c0 .38-2.1.68-4.7.68s-4.7-.3-4.7-.68 2.1-.68 4.7-.68 4.7.3 4.7.68v1.85c0 .37-2.1.68-4.7.68s-4.7-.3-4.7-.68V5.66",
+          "transform": "translate(-1.1 -.44)",
+          "fill": "none",
+          "fillRule": "evenodd",
+          "stroke": "#fff",
+          "strokeWidth": ".41514859",
+          "strokeLinecap": "butt",
+          "strokeLinejoin": "round",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "1.66059433,.41514858",
+          "strokeDashoffset": "0",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "hpa": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "m2.33 9.3 2.26-2.26v1.12h.83V4.78h9.14v3.38h.83V7.04l2.26 2.25-2.26 2.26v-1.13h-.83v3.38H5.42v-3.38h-.83v1.13z",
+          "transform": "matrix(.91709 0 0 .88661 -.14 .51)",
+          "fill": "#fff",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".15791963",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "m6.48 6.84 3.5-1.02 3.51 1.02L10 7.85ZM6.48 7.22v3.73l3.27 1.81.02-4.56zM13.5 7.22v3.73l-3.27 1.81-.02-4.56z",
+          "transform": "matrix(.91709 0 0 .88661 -.14 .51)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "fillRule": "evenodd",
+          "stroke": "none",
+          "strokeWidth": ".25609222",
+          "strokeLinecap": "square",
+          "strokeMiterlimit": "10"
+        }
+      ]
+    ]
+  },
+  "network-policy": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M9.49 5.35a4.2 4.2 0 1 0 1.47 8.11v-.98c0-.34.28-.9.61-.9v-.92c0-.46.69-1.24 1.53-1.24q.3 0 .58.12a4.2 4.2 0 0 0-4.2-4.19m.84 1.47 1.46 1.47h-1.04v1.67H9.9V8.3H8.86zm-2.1 2.3h.84v1.68h1.05l-1.47 1.47-1.47-1.47h1.05zm4.98 1.04c-.6 0-1.09.49-1.09 1.09v.65c-.24 0-.43.2-.43.43v1.73c0 .24.2.44.43.44h2.17c.24 0 .43-.2.43-.44v-1.73c0-.24-.2-.43-.43-.43v-.65c0-.6-.49-1.09-1.08-1.09m0 .44c.36 0 .65.29.65.65v.65h-1.3v-.65c0-.36.29-.65.65-.65",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "strokeWidth": ".4190996"
+        }
+      ]
+    ]
+  },
+  "service-account": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "m10.01 4.98-4.04 1.8v2.7c0 2.49 1.72 4.82 4.04 5.38a5.6 5.6 0 0 0 4.04-5.38v-2.7zm0 1.9a1.3 1.3 0 1 1 0 2.59 1.3 1.3 0 0 1 0-2.58m2.42 5.36q0 .05-.02.09l-.1.13a4.5 4.5 0 0 1-2.3 1.65 4.5 4.5 0 0 1-2.3-1.65l-.1-.13-.02-.1v-.71c0-1 1.61-1.5 2.42-1.5s2.42.5 2.42 1.5z",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": ".16166396"
+        }
+      ]
+    ]
+  },
+  "role": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "g",
+        { "transform": "translate(-.86 -1.03)" },
+        [
+          [
+            "ellipse",
+            {
+              "cx": "9.93",
+              "cy": "9.95",
+              "rx": ".51",
+              "ry": ".5",
+              "fill": "#fff",
+              "fillOpacity": "1",
+              "stroke": "none",
+              "strokeWidth": ".12665248"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "m9.99 5.88-3.1 1.37V9.3c0 1.9 1.32 3.68 3.1 4.11a4.3 4.3 0 0 0 3.1-4.1V7.24zm1.64 5.51H8.34V8.63h.48v-.3a1.18 1.18 0 0 1 2.38 0v.3h.43z",
+              "fill": "#fff",
+              "fillOpacity": "1",
+              "stroke": "none",
+              "strokeWidth": ".12665248"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M9.99 7.59c-.4 0-.72.32-.72.7v.3h1.43v-.3c0-.39-.32-.7-.71-.7",
+              "fill": "#fff",
+              "fillOpacity": "1",
+              "stroke": "none",
+              "strokeWidth": ".12665248"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M4.92 5.46h9.93v8.66H4.92z",
+              "opacity": "1",
+              "fill": "none",
+              "fillOpacity": "1",
+              "fillRule": "nonzero",
+              "stroke": "#fff",
+              "strokeWidth": ".40000001",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeDasharray": ".80000001,.4",
+              "strokeDashoffset": "4",
+              "strokeOpacity": "1"
+            }
+          ]
+        ]
+      ]
+    ]
+  },
+  "cluster-role": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "g",
+        { "transform": "translate(-1 -.9)" },
+        [
+          [
+            "ellipse",
+            {
+              "cx": "9.93",
+              "cy": "9.95",
+              "rx": ".51",
+              "ry": ".5",
+              "fill": "#fff",
+              "fillOpacity": "1",
+              "stroke": "none",
+              "strokeWidth": ".12665248"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "m10.01 5.88-3.1 1.37V9.3c0 1.9 1.32 3.68 3.1 4.11a4.3 4.3 0 0 0 3.1-4.1V7.24zm1.65 5.51h-3.3V8.63h.48v-.3c0-.65.53-1.18 1.19-1.18s1.19.53 1.19 1.18v.3h.44z",
+              "fill": "#fff",
+              "fillOpacity": "1",
+              "stroke": "none",
+              "strokeWidth": ".12665248"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "M9.99 7.59c-.4 0-.72.32-.72.7v.3h1.43v-.3c0-.39-.32-.7-.71-.7",
+              "fill": "#fff",
+              "fillOpacity": "1",
+              "stroke": "none",
+              "strokeWidth": ".12665248"
+            }
+          ]
+        ]
+      ]
+    ]
+  },
+  "crd": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M14.27 9.7h-.7V7.84c0-.51-.4-.93-.92-.93h-1.84v-.69a1.16 1.16 0 0 0-2.31 0v.7H6.65c-.5 0-.92.4-.92.92V9.6h.69a1.25 1.25 0 0 1 0 2.5h-.7v1.75c0 .5.42.92.93.92H8.4v-.69a1.25 1.25 0 0 1 2.5 0v.7h1.75c.51 0 .93-.42.93-.93V12h.69a1.16 1.16 0 0 0 0-2.3",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "strokeWidth": ".46185368"
+        }
+      ]
+    ]
+  },
+  "endpoints": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "g",
+        { "transform": "translate(-.9 -.54)" },
+        [
+          [
+            "path",
+            {
+              "d": "M4.5 11.3h2.9v2.04H4.5zM8.46 11.3h2.91v2.04h-2.9zM12.43 11.3h2.91v2.04h-2.9zM7.61 5.24h4.61V7.3h-4.6z",
+              "fill": "#fff",
+              "fillRule": "evenodd",
+              "stroke": "none",
+              "strokeWidth": ".26458332",
+              "strokeLinecap": "square",
+              "strokeMiterlimit": "10"
+            }
+          ],
+          [
+            "g",
+            { "transform": "rotate(45.02 -226.81 242.72)" },
+            [
+              [
+                "rect",
+                {
+                  "width": ".65",
+                  "height": "2.91",
+                  "x": "-226.89",
+                  "y": "-89.59",
+                  "ry": "0",
+                  "opacity": "1",
+                  "fill": "#fff",
+                  "fillOpacity": "1",
+                  "fillRule": "nonzero",
+                  "stroke": "none",
+                  "strokeWidth": ".36763045",
+                  "strokeLinecap": "butt",
+                  "strokeLinejoin": "round",
+                  "strokeMiterlimit": "10",
+                  "strokeDasharray": "none",
+                  "strokeDashoffset": "13.00157547",
+                  "strokeOpacity": "1"
+                }
+              ],
+              [
+                "path",
+                {
+                  "d": "m-224.43-89.87-1.52-1.22-1.52-1.22 1.82-.71 1.82-.7-.3 1.92z",
+                  "transform": "rotate(21 -67.45 -360.55)scale(.5235)",
+                  "opacity": "1",
+                  "fill": "#fff",
+                  "fillOpacity": "1",
+                  "fillRule": "nonzero",
+                  "stroke": "none",
+                  "strokeWidth": ".57499999",
+                  "strokeLinecap": "butt",
+                  "strokeLinejoin": "round",
+                  "strokeMiterlimit": "10",
+                  "strokeDasharray": "none",
+                  "strokeDashoffset": "13.00157547",
+                  "strokeOpacity": "1"
+                }
+              ]
+            ]
+          ],
+          [
+            "g",
+            { "transform": "rotate(134.98 -90.88 98)scale(1 -1)" },
+            [
+              [
+                "rect",
+                {
+                  "width": ".65",
+                  "height": "2.91",
+                  "x": "-226.89",
+                  "y": "-89.59",
+                  "ry": "0",
+                  "opacity": "1",
+                  "fill": "#fff",
+                  "fillOpacity": "1",
+                  "fillRule": "nonzero",
+                  "stroke": "none",
+                  "strokeWidth": ".36763045",
+                  "strokeLinecap": "butt",
+                  "strokeLinejoin": "round",
+                  "strokeMiterlimit": "10",
+                  "strokeDasharray": "none",
+                  "strokeDashoffset": "13.00157547",
+                  "strokeOpacity": "1"
+                }
+              ],
+              [
+                "path",
+                {
+                  "d": "m-224.43-89.87-1.52-1.22-1.52-1.22 1.82-.71 1.82-.7-.3 1.92z",
+                  "transform": "rotate(21 -67.45 -360.55)scale(.5235)",
+                  "opacity": "1",
+                  "fill": "#fff",
+                  "fillOpacity": "1",
+                  "fillRule": "nonzero",
+                  "stroke": "none",
+                  "strokeWidth": ".57499999",
+                  "strokeLinecap": "butt",
+                  "strokeLinejoin": "round",
+                  "strokeMiterlimit": "10",
+                  "strokeDasharray": "none",
+                  "strokeDashoffset": "13.00157547",
+                  "strokeOpacity": "1"
+                }
+              ]
+            ]
+          ],
+          [
+            "rect",
+            {
+              "width": ".65",
+              "height": "2.25",
+              "x": "-10.22",
+              "y": "7.88",
+              "ry": "0",
+              "transform": "rotate(.46)scale(-1 1)skewY(.19)",
+              "opacity": "1",
+              "fill": "#fff",
+              "fillOpacity": "1",
+              "fillRule": "nonzero",
+              "stroke": "none",
+              "strokeWidth": ".32321024",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeDasharray": "none",
+              "strokeDashoffset": "13.00157547",
+              "strokeOpacity": "1"
+            }
+          ],
+          [
+            "path",
+            {
+              "d": "m-224.43-89.87-1.52-1.22-1.52-1.22 1.82-.71 1.82-.7-.3 1.92z",
+              "transform": "rotate(159.35 -50.56 40.64)scale(.5235 -.5235)",
+              "opacity": "1",
+              "fill": "#fff",
+              "fillOpacity": "1",
+              "fillRule": "nonzero",
+              "stroke": "none",
+              "strokeWidth": ".57499999",
+              "strokeLinecap": "butt",
+              "strokeLinejoin": "round",
+              "strokeMiterlimit": "10",
+              "strokeDasharray": "none",
+              "strokeDashoffset": "13.00157547",
+              "strokeOpacity": "1"
+            }
+          ]
+        ]
+      ]
+    ]
+  },
+  "node": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M10 5.01c-.15 0-4 1.9-4.05 1.99-.12.23-1 4.28-.95 4.37l1.4 1.78 1.35 1.69h4.45l1.41-1.77 1.41-1.76-.5-2.17A39 39 0 0 0 14 6.93c-.07-.07-3.92-1.92-4-1.92Zm.19.95.9.26-.9.27-.91-.27zm-.91.36.85.26v1.18l-.85-.47zm1.82 0v.97l-.85.47V6.58zM8.9 7.94l.9.26-.9.26L8 8.2Zm2.2 0 .92.26-.91.26-.91-.26zM8 8.3l.84.25v1.19l-.85-.47zm1.8 0v.97l-.84.47V8.55zm.4 0 .85.25v1.19l-.85-.47zm1.82 0v.97l-.85.47V8.55zM8.57 9.82c.27 0 .06.28.37.42.32.16.4-.23.6.07s-.19.22-.16.58.4.23.25.56c-.16.32-.29-.05-.59.15s.01.46-.35.5c-.36.02-.1-.28-.43-.43-.33-.16-.4.23-.6-.07s.18-.22.15-.58-.4-.23-.24-.55c.15-.33.28.04.58-.16s0-.46.36-.5zm2.33.36c.49.01.02.47.46.66s.47-.45.8-.1-.32.34-.15.8c.17.45.65 0 .64.49-.01.48-.47.01-.67.45s.46.47.1.8c-.34.33-.33-.32-.78-.15-.46.18-.01.66-.5.64-.48-.01-.01-.46-.45-.66s-.47.45-.8.1.32-.34.14-.8c-.17-.44-.65 0-.63-.48.01-.49.46-.02.66-.46s-.45-.47-.1-.8.34.32.8.15c.44-.17 0-.65.48-.64zm-2.31.25a.53.53 0 1 0 0 1.07.53.53 0 0 0 0-1.07zm2.26.48a1.06 1.06 0 1 0 0 2.13 1.06 1.06 0 0 0 0-2.13z",
+          "transform": "translate(-1 -1.17)",
+          "opacity": "1",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "stroke": "#eee",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "none",
+          "strokeDashoffset": "11.23642349",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "control-plane": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M10 5.01c-.15 0-4 1.9-4.05 1.99-.12.23-1 4.28-.95 4.37l1.4 1.78 1.35 1.69h4.45l1.41-1.77 1.41-1.76-.5-2.17c-.26-1.2-.5-2.19-.53-2.21-.07-.07-3.92-1.92-4-1.92Zm.23 1.98c.19.01.2.3.6.32.53.04.47-.44.87-.1s-.1.36.03.87c.13.5.57.3.37.79-.2.48-.37.02-.81.3s-.12.63-.64.6-.14-.35-.54-.69-.64.09-.76-.42c-.13-.5.28-.24.48-.73.2-.48-.28-.58.16-.85l.15-.07zm.52.58a.76.76 0 1 0-.01 1.51.76.76 0 0 0 .01-1.51Zm-3 1.3q.07 0 .16.02c.48.15-.01.4.33.77s.63-.1.74.39-.35.2-.5.67c-.14.48.4.5.04.84s-.34-.2-.83-.1c-.5.12-.23.6-.71.45s0-.4-.33-.76c-.35-.37-.63.1-.75-.4-.1-.48.35-.19.5-.67s-.4-.49-.03-.83c.36-.34.34.2.83.1.43-.1.28-.49.56-.48zm3.57.52q.07 0 .17.04c.56.22-.17.55.26.96s.73-.34.97.2c.23.55-.52.27-.5.86.01.6.75.28.53.83-.21.56-.54-.17-.95.26s.33.73-.21.96c-.55.24-.27-.5-.86-.5-.6.02-.28.76-.83.54s.17-.54-.26-.95c-.42-.41-.72.33-.96-.21-.24-.55.5-.27.5-.86-.02-.6-.75-.28-.54-.83.22-.55.55.17.96-.25s-.34-.73.2-.97c.55-.24.27.5.86.5.52-.02.35-.58.66-.58zm-3.88.26a.76.76 0 1 0 0 1.51.76.76 0 0 0 0-1.51Zm3.26.72a1.12 1.12 0 1 0 0 2.23 1.12 1.12 0 0 0 0-2.23z",
+          "transform": "translate(-1 -1.17)",
+          "opacity": "1",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "stroke": "#eee",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "none",
+          "strokeDashoffset": "11.23642349",
+          "strokeOpacity": "1"
+        }
+      ]
+    ]
+  },
+  "etcd": {
+    "viewBox": "0 0 18.04 17.5",
+    "nodes": [
+      [
+        "path",
+        {
+          "d": "M-6.85 4.27a1.12 1.11 0 0 0-.43.11l-5.85 2.8a1.12 1.11 0 0 0-.6.75l-1.45 6.28a1.12 1.11 0 0 0 .15.85 1.12 1.11 0 0 0 .07.1l4.05 5.03a1.12 1.11 0 0 0 .87.42h6.5a1.12 1.11 0 0 0 .87-.42l4.05-5.04a1.12 1.11 0 0 0 .22-.94L.15 7.93a1.12 1.11 0 0 0-.6-.75l-5.86-2.8a1.12 1.11 0 0 0-.54-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M-6.85 3.82a1.18 1.17 0 0 0-.45.11l-6.18 2.95a1.18 1.17 0 0 0-.64.8l-1.53 6.63a1.18 1.17 0 0 0 .16.9 1.18 1.17 0 0 0 .07.1l4.28 5.3a1.18 1.17 0 0 0 .92.45h6.86a1.18 1.17 0 0 0 .92-.44l4.28-5.32a1.18 1.17 0 0 0 .23-1L.54 7.69a1.18 1.17 0 0 0-.64-.8l-6.18-2.95a1.18 1.17 0 0 0-.57-.11m0 .45a1.12 1.11 0 0 1 .54.11l5.86 2.8a1.12 1.11 0 0 1 .6.75L1.6 14.2a1.12 1.11 0 0 1-.22.94l-4.05 5.04a1.12 1.11 0 0 1-.87.41h-6.5a1.12 1.11 0 0 1-.87-.41l-4.05-5.04a1.12 1.11 0 0 1-.07-.09 1.12 1.11 0 0 1-.15-.85l1.44-6.28a1.12 1.11 0 0 1 .6-.75l5.86-2.8a1.12 1.11 0 0 1 .43-.1",
+          "transform": "translate(15.91 -3.87)scale(1.01489)",
+          "display": "inline",
+          "visibility": "visible",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "fillRule": "nonzero",
+          "stroke": "none",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "4",
+          "strokeDasharray": "none"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M10 5.01c-.15 0-4 1.9-4.05 1.99-.12.23-1 4.28-.95 4.37l1.4 1.78 1.35 1.69h4.45l1.41-1.77 1.41-1.76-.5-2.17c-.26-1.2-.5-2.19-.53-2.21-.07-.07-3.92-1.92-4-1.92z",
+          "transform": "translate(-1 -1.17)",
+          "opacity": "1",
+          "fill": "#fff",
+          "fillOpacity": "1",
+          "stroke": "#eee",
+          "strokeWidth": "0",
+          "strokeMiterlimit": "10",
+          "strokeDasharray": "none",
+          "strokeDashoffset": "11.23642349",
+          "strokeOpacity": "1"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M14.18 10.53h-.13q-.38 0-.7-.16.1-.63.09-1.26-.36-.52-.82-.97.2-.38.58-.61l.1-.07-.08-.09a4 4 0 0 0-1.5-1.1l-.11-.04-.03.12q-.11.42-.4.73A7 7 0 0 0 10 6.6a7 7 0 0 0-1.18.48q-.3-.3-.4-.73l-.03-.12-.11.05q-.87.37-1.5 1.09l-.08.1.1.06q.37.23.57.6-.45.46-.81.97-.01.63.1 1.27a1.6 1.6 0 0 1-.84.16l-.12-.01.01.12q.09.95.58 1.77l.06.1.1-.08a1.6 1.6 0 0 1 .76-.35 7 7 0 0 0 .65 1.06q.6.21 1.24.3.05.44-.1.85l-.05.12.12.02q.46.1.93.1l.93-.1.12-.02-.05-.12a1.6 1.6 0 0 1-.1-.85 7 7 0 0 0 1.23-.3 7 7 0 0 0 .66-1.07 1.6 1.6 0 0 1 .76.36l.1.08.06-.1q.49-.83.58-1.77v-.12zm-2.86 1.5a5 5 0 0 1-2.65 0 5 5 0 0 1-.57-1.2 5 5 0 0 1-.24-1.3q.42-.54.96-.92A5 5 0 0 1 10 7.97a5 5 0 0 1 1.17.64q.54.4.97.92-.04.68-.25 1.3a5 5 0 0 1-.57 1.2m-.96-2.11a.56.56 0 1 0 1.12 0 .56.56 0 0 0-1.12 0m-.73 0a.56.56 0 1 1-1.12 0 .56.56 0 0 1 1.12 0",
+          "transform": "translate(-1 -1.17)",
+          "fill": "#326ce5",
+          "fillOpacity": "1",
+          "strokeWidth": ".03359297"
+        }
+      ]
+    ]
+  },
+  "kubernetes": {
+    "viewBox": "0 0 256 249",
+    "nodes": [
+      [
+        "path",
+        {
+          "fill": "#326de6",
+          "d": "M82 245c-5.9 0-11.5-2.7-15.3-7.5L9 165.7c-3.8-4.8-5.3-11-3.8-16.9l20.7-89.7c1.3-6 5.3-10.7 10.7-13.3l83.6-40a19 19 0 0 1 17.2 0l83.5 39.8c5.5 2.6 9.4 7.4 10.8 13.4l20.6 89.6c1.3 6 0 12.1-3.8 16.9l-57.8 71.8a20 20 0 0 1-15.4 7.5z"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fff",
+          "d": "M128.5 8q3.5 0 6.8 1.4l83.5 39.8a16 16 0 0 1 8.6 10.8l20.7 89.6c1.1 4.8 0 9.8-3.2 13.6L187.1 235c-3 3.8-7.6 6-12.4 6H82.1c-4.8 0-9.4-2.2-12.4-6l-57.8-71.8c-3-3.8-4.1-8.8-3.1-13.6L29.4 60c1.2-4.8 4.3-8.8 8.6-10.8l83.6-40q3.3-1.2 6.9-1.3m0-7.7q-5.3 0-10.2 2.3l-83.6 40c-6.6 3-11.2 8.9-12.9 16L1.2 148.2c-1.7 7 0 14.3 4.6 20.1l57.8 71.8a23 23 0 0 0 18.3 8.8h92.7c7 0 13.8-3.1 18.3-8.8l57.8-71.8c4.6-5.6 6.3-13 4.6-20.2l-20.6-89.6a23 23 0 0 0-12.9-16l-83.2-40A24 24 0 0 0 128.5.2"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fff",
+          "d": "M212.2 142.5q-.2 0 0 0h-.1l-.4-.1-1-.2-3-.3q-.8 0-1.7-.2h-.2q-5.1-.4-9-1.5-1.4-.7-1.7-1.8-.1-.2-.2-.3l-2.2-.7a65 65 0 0 0-1.1-23.3 68 68 0 0 0-9.3-21.6L184 91v-.3q0-1.3.8-2.5 3-2.6 7.4-5.1l1.5-.9q1.5-.7 2.8-1.6l.9-.7q.2 0 .3-.3c2.3-2 2.8-5.3 1.2-7.4a5 5 0 0 0-3.8-1.8q-2 0-3.7 1.3l-.3.3-.8.7L188 75q-.4.5-1.1 1.1a42 42 0 0 1-6.6 6q-.8.5-1.5.5t-1-.2h-.4l-2 1.3q-3.1-3.4-6.7-6.2a66 66 0 0 0-34.5-13.7l-.2-2.2-.3-.3q-1-.6-1.3-2.2-.2-4 .5-8.9V50q0-.8.3-1.6l.5-3.1v-1.5c0-3-2.3-5.5-5.1-5.5q-2.2.1-3.7 1.7t-1.5 3.8V45q0 1.6.5 3.1l.4 1.7v.1c.3 3.3.8 6.3.5 9q-.5 1.5-1.4 2.1l-.3.3-.2 2.2q-4.5.3-8.9 1.3a64 64 0 0 0-32.7 18.5l-1.6-1.1h-.4l-1 .1q-.7 0-1.4-.5a44 44 0 0 1-6.6-6q-.5-.8-1.2-1.2l-2.1-2.4-.9-.6-.3-.3a6 6 0 0 0-3.6-1.4q-2.4 0-3.8 1.8c-1.7 2.2-1.2 5.5 1.1 7.5l.4.1q.3.4.8.7l2.8 1.7q.8.2 1.5.8 4.5 2.6 7.4 5.1c.8.8.8 1.7.8 2.5v.3L75 92q-.5.6-.8 1.3a64 64 0 0 0-9.3 43.6l-2.1.7q-.1 0-.2.3-.4 1-1.8 1.8-3.8 1.2-9 1.5h-.1q-.8 0-1.7.2l-3 .3-1 .2-.6.1c-3 .7-4.8 3.5-4.3 6.1.5 2.4 2.7 3.8 5.3 3.8l1.3-.1q.4 0 .4-.2l1-.1 3-1.2 1.4-.7h.2q4.7-1.8 8.6-2.4h.3q1.4.2 2.1.8l.4.2 2.3-.4A65 65 0 0 0 96 183.7l-1 2.1q.1.2.2.3c.3.7.7 1.5.3 2.7q-1.5 3.7-4.3 7.7v.2l-1 1.3-1.8 2.7-.5.8-.1.3c-1.4 2.8-.4 6 2.1 7.1q1 .5 2 .5c2 0 4-1.3 5-3.1l.1-.3.5-.9q.6-1.6 1-3l.5-1.4c1.2-3.3 2-6 3.5-8.3.6-1 1.5-1.1 2.1-1.5l.3-.1 1.2-2.2a65 65 0 0 0 37.5 2.7 73 73 0 0 0 8.6-2.5l1 1.8.3.2a3 3 0 0 1 2.1 1.4q2 3.6 3.5 8.3v.2l.5 1.5q.4 1.5 1 3l.5.8.2.3c1 2 3 3.1 5 3.1q1 0 1.9-.5a5 5 0 0 0 2.5-3 6 6 0 0 0-.4-4l-.1-.4q-.2-.6-.5-.8L168 198l-1-1.3v-.2q-2.9-4-4.3-7.7c-.3-1.2 0-1.8.1-2.7q.1 0 .2-.3l-.8-2a64 64 0 0 0 28.7-36.1l2 .3q.2-.1.3-.2.9-.6 2.2-.8h.3q4 .6 8.6 2.5h.2l1.5.6q1.4.8 3 1.2l1 .2.4.1q.7.3 1.3.2c2.5 0 4.7-1.7 5.3-3.8 0-2-1.8-4.6-4.8-5.5m-76.4-8-7.3 3.4-7.3-3.5-1.8-7.7 5-6.3h8l5 6.3zm43-17.2a52 52 0 0 1 1.2 16.6l-25.2-7.2c-2.4-.7-3.7-3-3.2-5.3a4 4 0 0 1 1-1.8l20-18a53 53 0 0 1 6.3 15.7m-14.2-25.6L143 107a4.4 4.4 0 0 1-5.8-1q-.5-.7-.8-1.8l-1.5-27a50 50 0 0 1 29.8 14.5m-48-13.6 5.4-1-1.5 26.5c-.2 2.3-2 4.2-4.5 4.2a4 4 0 0 1-2-.4l-22-15.7A50 50 0 0 1 116.9 78m-32.6 23.5L104 119c1.8 1.5 2 4.3.5 6q-.8 1.1-2 1.4L76.8 134a53 53 0 0 1 7.4-32.3m-4.4 44.7L106 142a4.5 4.5 0 0 1 4.7 3.4q.2 1.5-.2 2.7l-10 24.3a52 52 0 0 1-20.7-26m60.3 32.9a54 54 0 0 1-28.3-1.3l13-23.6c1.4-1.5 3.5-2.2 5.3-1.2a7 7 0 0 1 2 1.8l12.7 23q-2.1.7-4.7 1.3m32.2-23a52 52 0 0 1-15.9 16L146 147.4c-.5-2 .3-4.1 2.3-5.1q1-.5 2.3-.5l26.5 4.5q-1.6 5.4-4.8 10"
+        }
+      ]
+    ]
+  },
+  "helm": {
+    "viewBox": "0 0 256 297",
+    "nodes": [
+      [
+        "path",
+        {
+          "fill": "#0f1689",
+          "d": "m60.3 70.5-.8-.7-.2-.3a66 66 0 0 1-17-25.7q-1.6-4-1.7-8.2v-1.3c.3-3.9 3-5.8 6.7-4.9q1.8.5 3.5 1.3Q56.7 34 61 39l.3.4a68 68 0 0 1 13 20l.3.6.3.2a106 106 0 0 1 48.8-14.9V45l-.2-.6v-.3l-.1-.2a68 68 0 0 1-1.6-22.2 51 51 0 0 1 2.7-13.1 19 19 0 0 1 3.3-6.1l1.9-1.7a4 4 0 0 1 4.8 0 10 10 0 0 1 3.5 4 32 32 0 0 1 3.2 8.8 68 68 0 0 1 1.3 19.9 58 58 0 0 1-2.1 12l2.1.3 3.2.6 7.4 1.4a112 112 0 0 1 12.3 3.6 113 113 0 0 1 18.4 8.8l1.9 1.1 2.8 1.6.1-.1.2-.4.2-.4a65 65 0 0 1 19.7-28 23 23 0 0 1 7.2-4.2q1-.4 2.2-.5c3.7-.5 5.3 1.9 5.6 4.7a18 18 0 0 1-.5 6.3 53 53 0 0 1-6.1 14.3l-.3.5a65 65 0 0 1-14.7 17l-.4.4h-.1l-.2.2-.3.3a107 107 0 0 1 16 18.6l-1 .2H197a2 2 0 0 1-2-1 89 89 0 0 0-53-28 86 86 0 0 0-17.4-.7h-.8A88 88 0 0 0 74.6 81l-.4.3A84 84 0 0 0 64 90.8a3 3 0 0 1-2.4 1H42.1l.1-.4.1-.2.1-.2.2-.2.1-.3.2-.2.1-.3.2-.3.3-.5.4-.5.2-.3.4-.5.1-.2.4-.6.3-.4.3-.4.5-.6.5-.6.3-.4.4-.4.3-.4.4-.5.3-.4.6-.6.4-.5.4-.4.4-.4.3-.4 5.9-6 2-2.1zm155.2 136.3a106 106 0 0 1-14.4 16.4l1.1 1a65 65 0 0 1 20.3 28.9 21 21 0 0 1 1.3 8.6l-.3 2-.1.3a4.3 4.3 0 0 1-5 3 13 13 0 0 1-4-1.2 31 31 0 0 1-5.5-3.5 65 65 0 0 1-19.7-27.6l-.2-.7-.4-1a117 117 0 0 1-15 8.5 109 109 0 0 1-16 5.8 113 113 0 0 1-17 3.3v.8l.1.3v.2a66 66 0 0 1 1.9 21.9 49 49 0 0 1-2.7 13.5l-2.5 5.3-1.4 1.8c-2.4 2.4-5.3 2.5-7.6 0a16 16 0 0 1-2.4-3.5 37 37 0 0 1-3.4-11 70 70 0 0 1-.9-16 57 57 0 0 1 1.6-10.9l.2-.6.2-1v-.4h-.1a106 106 0 0 1-48.7-15l-.6 1.2v.2A67 67 0 0 1 56 262.1l-.4.3a23 23 0 0 1-7.3 4.2 7 7 0 0 1-4 .4 4 4 0 0 1-3.1-2.5v-.2q-1-2.8-.5-5.8v-.5a33 33 0 0 1 2.6-8.6 68 68 0 0 1 16-22.7l.5-.5.3-.3.2-.4a108 108 0 0 1-17.1-18.8h.8l.6-.1h18.9a3 3 0 0 1 2.3 1 88 88 0 0 0 23 17l.7.3a84 84 0 0 0 29.9 8.9q42.5 4.1 73.1-25.8a5 5 0 0 1 3.6-1.4h19.2zm-26.3-90.3h4.9c1.8-.2 3 .5 4.4 1.7l19 17.4 4 3.5.5.4.6.6.8-.6.5-.5 23.7-21.5a3 3 0 0 1 2.3-1h6.1V180h-.6l-.3.1h-1.4l-1 .1H240l-.2-.1h-.4v-32.2l-.3-.1-16.4 15-16.5-15-.4.2v32.2h-16.5v-4l-.1-2.1V171l-.1-6v-48.4m-152.1.1h16.4v3.2l.1 2.5v5.9l.1 6.4v43l-.1.7v1.8H37V156H16.6v24h-1.1l-.7.1h-1.6l-.7.1H.8l-.4-.1H0v-63.4h16.6v22.4h1.1l.7.1h1.2l1.4.1h15.2l.3-.1h.4v-8.4zm36 63.5v-63.3h1.1l.7-.1h2.1l1.5-.1h8.2l5-.1h18.9l.7.1h1.1v13.5l-1.5.2H89.7v10.5h20v13.9H90v.4l-.1.3v1.2l-.1.6v2.4l-.1.7v5.5l.1.3v.4l1.6.1h21.1v13.5zm58.2 0v-1.5l-.1-.7v-9.8l-.1-5.5v-37.2l.1-3v-5.2l.1-.3v-.3h16.4v46.8h22.9v16.7z"
+        }
+      ]
+    ]
+  },
+  "argo": {
+    "viewBox": "0 0 256 327",
+    "nodes": [
+      ["path", { "fill": "#fefefe", "d": "M110 264.5v.2l.1 3.6.6-2.8c-.2-1.7-1.5-.8-.7-1m73.6-96v.1zM137.2 50.6h.1" }],
+      [
+        "path",
+        {
+          "fill": "#fe733e",
+          "d": "M176.7 287.3c.4-4 .2-8.2.7-12.2 1-9 0-18 2.3-26.8 1.2-4.6-2.5-9.9 2.2-13.9l-1.1-3.9a7 7 0 0 1 .1-6.4 123 123 0 0 1 1.4-23.3l1.3-32.2-.1-.1a34 34 0 0 1-48.2-22c-2.5-11.5-1.2-22.5 7.9-31.4q2.2-2.3 4.2-4.8c3.7-22.2 1.1-42.6-17.8-58.5 2.8-1.6 5.3-.7 7.6-1.1-23.2-5.9-51.5 10-60.8 34.3a54 54 0 0 0-3.9 22.7c23.1-10.7 43.8 2 49.5 21.5 6 20.3-9.9 41.7-30.8 42a59 59 0 0 1-17.7-2.6l1.3 33.5q1.5 11 1.3 22l.1 5.2-.1 3.5a131 131 0 0 1 2.6 21.4l-.1-.5v.5q.7 18.4 1.9 36.7c.3 5-1.5 7.6-6.2 8.9q-8.2 2.4-16.3 5a134 134 0 0 0 21.6 1c7.8-.1 11.4-3.6 12.1-11.3l1.4-14.7 1.5-26.8h1v25.4l.5 11.6c1.1 18 1.7 17.8-16.2 21.5q-.6.1-1.2.5L82 314q.5 0 .8.5c4.3 0 8.6.4 12.8 0q11.2-1 11.8-12.4l1.3-14.7a66 66 0 0 1 1.5-19.2v-3.5l-.1-.3c-.9.2.5-.6.6 1l.5-2.2v29.4l.2 10.4c.2 12.5-.6 13.6-12.5 17.1-3.3 1-6.7 1.6-10 2.7-2.3.8-5.3.4-7.6 3.2 9.7-.4 18.8.7 27.8-.8 9.3-1.5 13-5.3 15-14.3 1.3-6.7 2-13.6 4.5-20.4l.7 1.5 3.8 19c1.8 8.8 5.4 12.6 14.4 14.1 9.2 1.6 18.6.5 28.3.8-1.4-2.4-3.6-2-5.3-2.5q-9-2.4-18-5.2c-4.2-1.5-7.3-4.3-7.2-9.5v-43.1h1.8l1.8 27c1.1 20.8 3.6 23 24.5 22 1.2-2 4-.5 5.2-2.6-5 0-9.4-2.4-14-4a6 6 0 0 1-4-6c.2-14.8-.4-29.6 1.6-44.3q1.8 18.5 3.1 37c.5 5.8 3 10.3 9.2 10.7 8.2.6 16.4.2 24.6.2a87 87 0 0 0-13.2-5c-10-3.1-10-3.2-9.1-13.4M113.5 76.7A7.5 7.5 0 0 1 106 84c-4.4.1-7.7-2.4-7.8-8.1a7.3 7.3 0 0 1 7.7-7.1c5.3-.1 7.7 3.4 7.6 7.8m33.7 122.8c0 11.3-8.7 21.3-18.6 21.2-9.4 0-19-11-18.6-21.5l-1.8-10.5c6.8 4.5 12.4 9.2 20 9.4 7.7.1 13.7-3.8 20-8.5 1.4 3.8-2 6.6-1 9.9"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#b5d2f3",
+          "d": "M76.1 224q-.9-.2-1.6-.6a75 75 0 0 1-20.6-13.3 113 113 0 0 1-40.5-72.6c-4-33.3 3.4-64 25.6-90.3Q69.5 11 115.8 5.9c34.2-3.6 65 6 90.8 29.6a113 113 0 0 1 37.5 72.9 111 111 0 0 1-14.3 69.6 111 111 0 0 1-47.2 45.3l-1.7.8a7 7 0 0 0-.1 6.5l1.4-1.3c31.1-16.4 52.7-40.9 62.8-74.9.8-2.9 2.2-4.3 5.4-4 4.4.5 5.6-2.4 5.6-6.1v-42c0-3-.7-6.3-3.9-6.6-5.7-.7-6.4-4.9-7.5-9a112 112 0 0 0-39-58.5C166-2.8 122.6-8.5 77 12.5a116 116 0 0 0-65.3 78.8c-.6 2.2-.3 5-4.1 4.1-5.5-1-7.5 2.1-7.6 7v42c0 4.6 2.4 7 6.9 6 4-1 5 1 6 4.2a111 111 0 0 0 18 36.8c12 16.4 26.7 29.5 45.4 38z"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fe684b",
+          "d": "M76.1 232.8C72 244.4 61 244 51.5 247c7 1.8 14.3 3.9 21.3 2.7 4.3-.8 5 .8 5.7 3.3l.1.6.1.5a131 131 0 0 0-2.6-21.4"
+        }
+      ],
+      [
+        "path",
+        { "fill": "#fe6446", "d": "M179.7 248.3c9 4 17.5 0 26.2-1.2-8.5-3.6-19.5-1.7-24-12.6-4.7 4-1 9.3-2.2 13.8" }
+      ],
+      ["path", { "fill": "#fed6c8", "d": "m111.1 263.3-.4 2.2-.6 2.8a66 66 0 0 0-1.5 19.2c2.1 1 .6 4 2.5 5.1z" }],
+      ["path", { "fill": "#feebe3", "d": "m94.6 253-1.5 26.7 2.6-1.3V253z" }],
+      ["path", { "fill": "#fe9166", "d": "M68.2 314.6h14.5l-.8-.6-3.2-2a20 20 0 0 0-10.5 2.6" }],
+      ["path", { "fill": "#fe8f64", "d": "M173.3 314.6h14a13 13 0 0 0-8.8-2.6c-1.1 2.2-4 .6-5.2 2.6" }],
+      [
+        "path",
+        {
+          "fill": "#e2f5fc",
+          "d": "M182.6 223.3c20.6-10 35.8-25.8 47.3-45.4a111 111 0 0 0 14.2-69.5 113 113 0 0 0-37.4-72.9A112 112 0 0 0 115.8 6 113 113 0 0 0 39 47.2a113 113 0 0 0-25.6 90.3A113 113 0 0 0 54 210a75 75 0 0 0 20.5 13.3l1.6.7q.3-11.2-1.3-22l-1.7-1.3a126 126 0 0 1-15.5-14.2c-1.5-1.5-3.3-2.8-3.3-5.2-3.3 2.3-5.7.7-7.6-2a89 89 0 0 1-18.2-49.3c-.8-16.3.7-32 7.5-47.2a99 99 0 0 1 39.9-45c3-1.8 4.8-.2 6.9 1.2a7 7 0 0 0 5.2-2.6l-.3-.6c-1.8-3.8-1.9-8 2.5-9 4.3-1.1 6.8 2.4 6.8 7a93 93 0 0 1 90 14.4 91 91 0 0 1 35.6 61.9c4.6 32.7-6.5 59.8-29.3 82.8a39 39 0 0 1-9.1 7l-1.8.8A123 123 0 0 0 181 224z"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#cdecf6",
+          "d": "M193.3 193c22.7-23 33.8-50 29.2-82.8A91 91 0 0 0 187 48.4a93 93 0 0 0-90-14.5l-.1.1c-2.6 1.7-4.6 5.2-8.2 3l-.7-.4a7 7 0 0 1-5.2 2.5q0 .6-.3 1c-2.3 6.6-9.3 8.3-14 12.2a90 90 0 0 0-27.7 38.8 89 89 0 0 0 4.9 72.8 77 77 0 0 0 6.8 10.9 9 9 0 0 1 1.8 6.5v.1c0 2.5 1.9 3.8 3.4 5.3A128 128 0 0 0 73 200.9l1.7 1.2-1.3-33.5h-.1c-9.7-6.4-16.8-14.6-18-26.7-1.6-15 4.7-26 17-34v-.2a53 53 0 0 1 4-22.6c9.3-24.3 37.5-40.3 60.8-34.4a54 54 0 0 1 37.3 22.5 53 53 0 0 1 10.2 34.5c8.8 6.7 15.9 14.5 17 26 1.6 15.5-5 26.9-18.1 34.8v.1l-1.3 32.2 1.8-.8a38 38 0 0 0 9.2-7"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fe6b3c",
+          "d": "M155.5 106.5c9.6-4.8 19-2.2 28.2.8l1 .4A53 53 0 0 0 174.6 73c-9-12.9-21.8-20-37.2-22.4-2.4.4-5-.6-7.8 1 19 16 21.6 36.3 17.9 58.6l1.7-.9q3.3-1.4 6.4-3"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fe6142",
+          "d": "M201.8 133.7c-1.2-11.5-8.2-19.3-17-26l-1-.3c-9.4-3.1-18.7-5.7-28.3-1q-3 1.6-6.3 3l-1.8 1q-2 2.3-4.2 4.7c-9 9-10.3 19.9-8 31.5a34 34 0 0 0 48.3 22l.1-.1c13.1-8 19.8-19.3 18.2-34.8m-34.3 31a26.6 26.6 0 1 1 26.8-26.2 26 26 0 0 1-26.8 26.2"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fe6143",
+          "d": "M72.3 107.8c-12.2 8-18.5 19.1-17 34 1.3 12.2 8.4 20.3 18.1 26.7a59 59 0 0 0 17.8 2.7c21-.3 36.8-21.7 30.8-42a34.5 34.5 0 0 0-49.4-21.5zm16.8 57a26.7 26.7 0 1 1-.4-53.5 26.7 26.7 0 1 1 .4 53.5"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#070909",
+          "d": "M113.5 201.7c-1-1-1.8-2.5-3.5-2.5-.4 10.4 9.2 21.5 18.6 21.5 10 0 18.6-9.9 18.6-21.2-3.8 2-6.1 5.9-10.5 7-8.6 2.4-16.5 1.8-23.2-4.8"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fdfcfb",
+          "d": "M148.3 189.6c-6.4 4.7-12.4 8.6-20.2 8.5-7.5-.1-13.1-4.9-19.9-9.4l1.8 10.5c1.7 0 2.5 1.4 3.5 2.5 6.7 6.6 14.6 7.2 23.2 4.9 4.4-1.2 6.7-5.2 10.5-7.1-1-3.3 2.4-6.1 1-9.9"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fea777",
+          "d": "M106 68.9a7 7 0 0 0-7.8 7.1c0 5.7 3.4 8.2 7.8 8.2a7.5 7.5 0 0 0 7.5-7.5c0-4.4-2.3-8-7.6-7.8"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fdfefe",
+          "d": "M54.2 181.3a9 9 0 0 0-1.8-6.5 80 80 0 0 1-6.8-11 89 89 0 0 1-4.9-72.7 90 90 0 0 1 27.7-38.8c4.7-4 11.7-5.6 14-12.2l.3-1c-2-1.4-3.8-3-6.9-1.2A99 99 0 0 0 36 83c-6.8 15.2-8.3 31-7.5 47.2a90 90 0 0 0 18.2 49.4c2 2.6 4.3 4.3 7.6 1.9z"
+        }
+      ],
+      [
+        "path",
+        { "fill": "#fbfdfe", "d": "M96.8 34h.1c0-4.7-2.5-8.2-6.8-7.2s-4.3 5.4-2.5 9.1l.3.6.6.5c3.7 2.2 5.7-1.4 8.3-3" }
+      ],
+      [
+        "path",
+        {
+          "fill": "#fefefe",
+          "d": "M194.3 138.5a26.3 26.3 0 0 0-26.2-27 26.6 26.6 0 1 0-.6 53.2 26 26 0 0 0 26.8-26.2m-25.5 3a7.7 7.7 0 0 1-8.5-7.8 8 8 0 0 1 8.4-8.7q7.4.7 8.3 8.4c-.7 4.6-3 8-8.2 8m-80.1-30.1a26.7 26.7 0 1 0 .4 53.4 26.7 26.7 0 1 0-.4-53.4m0 30.1a7.7 7.7 0 0 1-8.4-7.8 8 8 0 0 1 8.5-8.6 8.3 8.3 0 0 1 8.2 8.5c-.7 4.7-3.2 7.9-8.3 8"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#090b0b",
+          "d": "M168.7 125a8 8 0 0 0-8.4 8.7 7.7 7.7 0 0 0 8.5 7.7c5.1 0 7.5-3.4 8.2-8q-1-7.7-8.3-8.4"
+        }
+      ],
+      [
+        "path",
+        {
+          "fill": "#090c0c",
+          "d": "M88.8 125a8 8 0 0 0-8.5 8.6 7.7 7.7 0 0 0 8.4 7.8c5 0 7.6-3.2 8.3-8q-.9-7.7-8.2-8.4"
+        }
+      ]
+    ]
+  }
+}

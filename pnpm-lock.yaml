@@ -226,6 +226,9 @@ importers:
       railway:
         specifier: 3.16.0
         version: 3.16.0
+      svgo:
+        specifier: 4.1.0
+        version: 4.1.0
       ts-packwerk:
         specifier: 0.1.5
         version: 0.1.5(patch_hash=eb75bc68f76bb4a4f736cc6b8e4a74ccb5f2f430b8bbc41f0e43c82fe4447a5a)

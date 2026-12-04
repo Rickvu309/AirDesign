@@ -2,4 +2,5 @@ layer: model
 public:
   - src/index.ts
   - src/icon-names.ts
+  - src/icon-search.ts
   - src/undo-copy.ts
