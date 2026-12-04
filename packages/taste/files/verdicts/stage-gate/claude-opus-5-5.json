@@ -1,0 +1,488 @@
+{
+  "block": "stage-gate",
+  "definition": "sha256:c2c98f389064efa2c06b11dc77b220369c540498fe800d095fe6c57dd59f5cae",
+  "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:76dd9bb8e95e5d114e4131f902897b37d6e4cbb221d896c6542199ee1c3d7315",
+    "consulting": "sha256:32ff71978c13d0de7c3be5d21514b1d8a901f710741bdb46f9e233b909f5d6c9",
+    "editorial": "sha256:7fbc984046a411b3a9a5a0a0980c9391cbeb2d030aa202641a0569db963ce290",
+    "midnight": "sha256:ad357ac4763d0f249c1ceb04f0aff14ffef969c44cdf6592c6cbec99df2e4ff3",
+    "neutral": "sha256:44b3c4e73b3292c98f453770b2889e2096820502687c576098feb1fc686a5a50",
+    "technical": "sha256:a6bc2bfaab30a0942a69561df5246425e48e32d0dbcb43c24fd67c4347a0d1e1"
+  },
+  "answers": {
+    "clinical": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Clinical: a solid charcoal diamond sits between the pale-blue Plan and cobalt Design chevrons, and outlined diamonds sit between Design/Build and Build/Operate, so each of the three joins has a gate."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Clinical: the chevrons point right in order Plan, Design, Build, Operate, and the grey kickers above read Gate 1, Gate 2, Gate 3 from left to right."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Clinical: each gate has a 'Go when' line, e.g. Gate 1 'returns $1.50' wrapping to 'per $1 spent', Gate 2 'best bid fits the approved budget', Gate 3 'safety tests pass and staff are trained'."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Clinical: gates are small diamonds rather than chevrons, each headed by a bold decision name: Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Clinical: Gate 2 and Gate 3 kickers read 'Go / no-go', and Gate 1 reads 'Passed', naming the outcome at each decision."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Clinical: four stage chevrons (Plan, Design, Build, Operate), inside the 3 to 10 range."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Clinical: Design is the one saturated cobalt chevron with white text and a 'Now' label; Gate 1 is filled charcoal and labelled 'Passed' while later gates are hollow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Clinical: each gate caption block is centred directly over its diamond (Budget approval over the first, at x about 522), and Done/Now/Later sit left-aligned under their own chevrons."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Clinical: the 'Go when' criteria repeat the 'Go' of the 'Go / no-go' kicker, and stage names Plan/Design/Build/Operate are plain words used nowhere else differently."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars in the clinical slide: stage names are centred inside right-pointing chevrons on a white ground."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Clinical, measured: grey 'Gate 1 · Passed' kicker 6.37:1 on white, white 'Design' on cobalt 6.38:1, dark 'Plan' on pale blue 7.50:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Clinical, measured: near-black gate headers and criteria 14.42:1 on white; dark 'Build' on very light grey chevron 13.02:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Clinical: every item starts with an imperative verb, e.g. 'Define the service need', 'Tender the main contract', 'Publish the lessons learned'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Clinical: the steps under each chevron are numbered 1. 2. 3., e.g. Design runs Survey, Complete the detailed design, Fix the budget within 10%."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered in clinical: the four columns are numbered step sequences 1-3, not bullet lists."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Clinical: each list is introduced by its chevron name and a grey status heading (Done, Now, Later, Later) directly above item 1."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Clinical: all twelve numbered items end cleanly with a noun or figure ('within 30%', 'operating staff') and no trailing semicolon, comma or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items in clinical: each item is led by a plain numeral 1., 2., 3. in dark text."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Clinical, measured: dark list text 14.42:1 on white; the grey Done/Later headings 6.37:1."
+      }
+    },
+    "consulting": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Consulting: between the periwinkle Plan and electric-blue Design chevrons is a filled navy diamond; two hollow diamonds separate Design from Build and Build from Operate."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Consulting: arrows flow left to right Plan to Operate, with gate kickers numbered Gate 1, 2, 3 in that order."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Consulting: under each gate name a two-line criterion starts 'Go when', e.g. 'Go when the best bid fits the / approved budget' for Contract award."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Consulting: decision points are drawn as diamonds, not arrows, and carry decision titles Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Consulting: the open gates are tagged 'Go / no-go' in the grey kicker; the first reads 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Consulting: four stages in the chevron row, Plan, Design, Build and Operate."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Consulting: the bright #2a4fff-like blue Design chevron with 'Now' beneath stands out most; first diamond is solid navy beside 'Gate 1 · Passed'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Consulting: gate captions are stacked over the diamond they describe, and status words sit flush with the left edge of the chevron they belong to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Consulting: gates are 'Gate n' throughout and criteria say 'Go when', matching the 'Go / no-go' tag; no jargon swaps."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar chart in consulting: the exhibit is a chevron process row with centred stage names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Consulting, measured: white 'Design' on bright blue 5.69:1, navy 'Plan' on periwinkle 9.12:1, grey kickers 5.83:1 on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Consulting, measured: navy-black gate titles and criteria reach 17.37:1 on white; 'Build' on the light grey arrow 15.24:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Consulting: items are all verb-first commands such as 'Screen three route options', 'Lay and test the track', 'Settle the final accounts'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Consulting: each column numbers its steps 1. to 3.; Build reads Tender, Lay and test, Train in order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered in consulting: numerals 1-3 lead the items in all four columns rather than bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Consulting: grey Done / Now / Later headings sit above each numbered list under its stage arrow."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Consulting: items such as 'Fix the budget within 10%' and 'Run the first year of service' end without commas, semicolons or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Consulting uses no list icons: the numbered steps start with digits and a full stop."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Consulting, measured: step text 17.37:1 on white, grey status headings 5.83:1."
+      }
+    },
+    "editorial": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Editorial: on the cream ground a solid black diamond divides dusty-pink Plan from rust Design, then hollow diamonds divide Design/Build and Build/Operate."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Editorial: the terracotta-toned chevrons point right Plan, Design, Build, Operate, and the warm-grey kickers count Gate 1 to Gate 3."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Editorial: Gate 1 criterion wraps as 'returns' / '$1.50 per $1 spent'; Gates 2 and 3 give the bid-within-budget and safety-tests-and-training tests."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Editorial: each gate is a diamond glyph separate from the chevrons, titled in bold: Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Editorial: 'Gate 2 · Go / no-go' and 'Gate 3 · Go / no-go' name both outcomes; 'Gate 1 · Passed' records the past go."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Editorial: four rust/cream chevrons, so 4 stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Editorial: the deep rust Design chevron with white type and 'Now' is the boldest shape; Plan is faded pink with 'Done' and a filled black diamond after it."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Editorial: the three caption stacks are centred on their diamonds at roughly x 522, 960, 1397, and status words hang under each chevron's left edge."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Editorial: 'Go when' criteria echo the 'Go / no-go' kicker; 'Hand-over approval' and 'Contract award' are everyday terms."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Editorial has no horizontal bars: four cream and rust chevrons hold centred stage names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Editorial, measured: warm-grey kickers 5.98:1 on cream, white 'Design' on rust 5.31:1, dark 'Plan' on pink 8.56:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Editorial, measured: dark brown-black gate titles and criteria 15.44:1 on the cream background; 'Build' on beige chevron 13.44:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Editorial: the grotesque-set items all open with a verb: 'Estimate the cost within 30%', 'Survey the chosen route', 'Train the operating staff'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Editorial: steps are numbered 1. 2. 3. under each stage, e.g. Operate: Run, Settle, Publish."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered in editorial: the items are sequenced steps shown with numerals 1-3 under each rust or cream chevron."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Editorial: 'Done', 'Now', 'Later' headings in warm grey introduce each numbered list beneath its chevron."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Editorial: each item stops on its last word, as in 'Publish the lessons learned' and 'Complete the detailed design', with a clean end."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Editorial shows no icons before items; the leads are dark numerals."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Editorial, measured: list text 15.44:1 on cream; Done/Later headings 5.98:1."
+      }
+    },
+    "midnight": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Midnight: a filled white diamond sits between slate-blue Plan and light-blue Design, and white-outlined diamonds sit before Build and before Operate on the navy ground."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Midnight: the dark row runs left to right Plan, Design, Build, Operate with kickers Gate 1, Gate 2, Gate 3 above the joins."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Midnight: light-grey 'Go when' sentences under each gate title, e.g. 'Go when the safety tests pass and staff' / 'are trained' for Hand-over approval."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Midnight: gates are white diamonds (one filled, two outlined), distinct from the navy chevrons, each with a bold white decision name."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Midnight: grey kickers label the coming gates 'Go / no-go' and the first 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Midnight: 4 chevron stages across the slide."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Midnight: Design is the only light-blue chevron (dark text) against near-black Build/Operate, labelled 'Now'; the first diamond is solid white for the passed gate."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Midnight: each white gate title and criteria block is centred over its diamond; 'Done'/'Now'/'Later' sit beneath the matching chevron."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Midnight: the gate kicker 'Go / no-go' and criteria 'Go when ...' use the same word; stage words are plain nouns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Midnight contains no horizontal bars: it is a dark chevron row with centred names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Midnight, measured: grey kickers 7.35:1 on #0e1626, navy 'Design' on light blue 6.68:1, white 'Plan' on slate 7.96:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Midnight, measured: white gate titles and criteria 16.71:1 on the navy background; white 'Build' on its dark chevron 14.34:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Midnight: white items are verb-led in every column ('Define', 'Survey', 'Tender', 'Run' as first words)."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Midnight: numerals 1. 2. 3. lead the white steps under each stage."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered in midnight: three white numbered steps per stage on the navy ground."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Midnight: muted grey 'Done', 'Now', 'Later' headings lead each white numbered list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Midnight: items like 'Lay and test the track' and 'Settle the final accounts' carry no trailing comma, semicolon or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Midnight uses numerals, not icons, to lead each white list item."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Midnight, measured: white list text 16.71:1 on navy; grey status headings 7.35:1."
+      }
+    },
+    "neutral": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Neutral: lavender-blue Plan and royal-blue Design are split by a solid black diamond; outlined black diamonds split Design/Build and Build/Operate."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Neutral: four rightward chevrons Plan to Operate, with Gate 1, Gate 2, Gate 3 kickers left to right."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Neutral: criteria under each gate, Gate 1 split 'Go when the business case returns' / '$1.50 per $1 spent', and two-line tests for Gates 2 and 3."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Neutral: gates are black diamonds placed in the gaps, each named by a bold decision: Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Neutral: grey kickers 'Gate 2 · Go / no-go' and 'Gate 3 · Go / no-go' name the pass and fail outcomes; Gate 1 reads 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Neutral: four stages in the row."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Neutral: royal-blue Design with white label and 'Now' is the strongest shape, Build/Operate are pale grey 'Later', and Gate 1 is filled and marked 'Passed'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Neutral: caption stacks centre on their diamonds and statuses align to each chevron's left edge at x 120, 557, 994, 1431."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Neutral: wording stays consistent, 'Go when' with 'Go / no-go', and stages use plain names Plan, Design, Build, Operate."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Neutral shows no horizontal bars; stage names are centred inside blue and grey chevrons."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral, measured: grey kickers 5.96:1 on white, white 'Design' on royal blue 5.90:1, black 'Plan' on lavender 9.45:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral, measured: black gate titles and criteria 17.63:1 on white; 'Build' on pale grey arrow 16.00:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Neutral: all items are imperative clauses, from 'Screen three route options' to 'Publish the lessons learned'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Neutral: each column numbers three steps 1. 2. 3., e.g. Plan: Define, Screen, Estimate."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered in neutral: items are numbered 1-3 per stage, an ordered list under the blue and grey chevrons."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Neutral: grey headings Done, Now, Later introduce the lists directly below each chevron."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Neutral: items end with plain words or figures ('within 10%', 'the track') and no trailing punctuation or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Neutral has no list icons; black numerals lead each item."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Neutral, measured: black list text 17.63:1 on white; grey Done/Later 5.96:1."
+      }
+    },
+    "technical": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Technical: on the faint blue-white ground a solid navy diamond sits between steel-blue Plan and deep-blue Design; hollow diamonds sit at the next two joins."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Technical: Plan, Design, Build, Operate chevrons point right in time order, gates numbered 1 to 3 in slate kickers."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Technical: each gate has a criterion; Gate 3 wraps differently here, 'Go when the safety tests pass and' / 'staff are trained'."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Technical: gates are diamond marks distinct from the arrow stages, titled Budget approval, Contract award, Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Technical: slate kickers mark Gates 2 and 3 'Go / no-go' and Gate 1 'Passed'."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Technical: 4 stages, within the 3-10 limit."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Technical: deep navy-blue Design with white text and 'Now' dominates; the filled first diamond and 'Gate 1 · Passed' mark the passed gate."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Technical: the slate kicker, bold title and criteria are centred over each diamond; slate status words sit under the left of each chevron."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Technical: 'Go when' criteria share the 'Go' of 'Go / no-go'; stage and gate names are plain project words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Technical has no horizontal bars; the exhibit is a four-chevron process strip with centred names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Technical, measured: slate kickers 7.22:1 on #f8faff, white 'Design' on navy-blue 7.46:1, navy 'Plan' on steel blue 8.11:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Technical, measured: dark navy gate titles and criteria 15.91:1 on the blue-white ground; 'Build' on pale arrow 14.79:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Technical: wider-set items all lead with a verb, e.g. 'Complete the detailed design', 'Tender the main contract', 'Settle the final accounts'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Technical: three numbered steps 1. 2. 3. under every stage chevron."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not unordered in technical: each stage carries a numbered sequence of three navy steps."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Technical: slate 'Done', 'Now', 'Later' headings head each numbered list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Technical: items end on a figure or noun, e.g. 'Estimate the cost within 30%' ends on the percentage and 'Train the operating staff' on 'staff'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "Technical has no icons on items; navy numerals lead each step."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Technical, measured: navy list text 15.91:1 on the pale background; slate status headings 7.22:1."
+      }
+    }
+  }
+}

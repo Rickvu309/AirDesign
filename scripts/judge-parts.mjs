@@ -221,10 +221,13 @@ function sampleFor(part, catalog, samples, height) {
   return best
 }
 
-const treatmentFor = ({ props }, samples, base, column) => {
+const treatmentFor = ({ name, props }, samples, base, column) => {
   const size = props?.size
   if (!size?.options) return base
-  const treatments = [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
+  const treatments =
+    name === "caption"
+      ? [["compact"], ["regular"], ["body"]][column]
+      : [["small", "caption", "minor"], [size.default], ["large", "heading", "display"]][column]
   const available = samples.filter((sample) => sample.pictures === base.pictures && sample.emphasis === base.emphasis)
   for (const treatment of treatments) {
     if (!size.options.includes(treatment)) continue
@@ -249,6 +252,8 @@ export function partPage(catalog, name) {
   if (!part) throw new Error(`Unknown part ${name}.`)
   const title = titleOf(name)
   const cases = partCases(part, specimens.get(name) ?? [])
+  const pageColumns = name === "caption" ? [234, 772, 1310] : columns
+  const pageWidths = name === "caption" ? [488, 488, 488] : widths
   if (!cases.length) throw new Error(`No block samples for ${name}.`)
   const label = (text, x, y, w, style, align = "left") => {
     const words = textFromMarkdown(text, style)
@@ -265,14 +270,14 @@ export function partPage(catalog, name) {
   const children = [
     label(title, 72, 32, 700, "heading"),
     ...sizes.map((caption, index) => ({
-      ...label(caption, columns[index], 97, widths[index], "label", "center"),
+      ...label(caption, pageColumns[index], 97, pageWidths[index], "label", "center"),
       name: `${caption} size`,
     })),
   ]
   const allowance = Math.floor((size.h - 150) / cases.length) - 17
   const rows = cases.flatMap(({ title, samples }) => {
     const base = sampleFor(part, catalog, samples, allowance)
-    const examples = widths.map((width, column) =>
+    const examples = pageWidths.map((width, column) =>
       fittedSpecimen(part, catalog, samples, base, column, width, allowance),
     )
     return examples.every(Boolean) ? [{ title, examples }] : []
@@ -293,10 +298,10 @@ export function partPage(catalog, name) {
     })
     const height = rowHeight - 17
     examples.forEach((sample, column) => {
-      const width = widths[column]
+      const width = pageWidths[column]
       const cell = `Cell ${row + 1}.${column + 1}`
       children.push(
-        frame(cell, { ...absolute(columns[column], y + 9, width, height), clip: true }, [
+        frame(cell, { ...absolute(pageColumns[column], y + 9, width, height), clip: true }, [
           frame(
             `Specimen ${row + 1}.${column + 1}`,
             { ...absolute(0, 0, sample.width, sample.height), ...(sample.layout ? { layout: sample.layout } : {}) },

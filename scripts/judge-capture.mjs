@@ -1,8 +1,5 @@
 import { execFileSync } from "node:child_process"
 import path from "node:path"
-import { fileURLToPath } from "node:url"
-
-const shots = fileURLToPath(new URL("./judge-shots.mjs", import.meta.url))
 
 function verifying(checkout, args, env = process.env) {
   const verify = path.join(checkout, ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs")
@@ -26,6 +23,7 @@ export async function withRun(checkout, drive, noBuild = false) {
 
 export function captureShots(checkout, run, request) {
   verifying(checkout, ["doctor", run])
+  const shots = path.join(checkout, "scripts/judge-shots.mjs")
   process.stderr.write(
     verifying(checkout, ["journey", run, shots], { ...process.env, JUDGE_SHOTS: JSON.stringify(request) }),
   )

@@ -136,6 +136,7 @@
     "sizing.video.minimum.w": 1440
   },
   "wide": {
+    "layout.region.annotatedPicture.w": 1568,
     "layout.region.cardPicture.h": 240,
     "layout.region.cardPictureSmall.h": 140,
     "layout.region.hero.w": 1200,
@@ -143,7 +144,7 @@
     "layout.region.phone.h": 680,
     "layout.region.phone.w": 480,
     "layout.region.picture.h": 680,
-    "layout.region.picture.w": 828,
+    "layout.region.picture.w": 1080,
     "layout.region.pictureText.h": 594,
     "layout.region.screen.h": 680,
     "layout.region.screen.w": 960,

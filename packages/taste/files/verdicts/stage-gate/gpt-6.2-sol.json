@@ -1,0 +1,488 @@
+{
+  "block": "stage-gate",
+  "definition": "sha256:c2c98f389064efa2c06b11dc77b220369c540498fe800d095fe6c57dd59f5cae",
+  "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:76dd9bb8e95e5d114e4131f902897b37d6e4cbb221d896c6542199ee1c3d7315",
+    "consulting": "sha256:32ff71978c13d0de7c3be5d21514b1d8a901f710741bdb46f9e233b909f5d6c9",
+    "editorial": "sha256:7fbc984046a411b3a9a5a0a0980c9391cbeb2d030aa202641a0569db963ce290",
+    "midnight": "sha256:ad357ac4763d0f249c1ceb04f0aff14ffef969c44cdf6592c6cbec99df2e4ff3",
+    "neutral": "sha256:44b3c4e73b3292c98f453770b2889e2096820502687c576098feb1fc686a5a50",
+    "technical": "sha256:a6bc2bfaab30a0942a69561df5246425e48e32d0dbcb43c24fd67c4347a0d1e1"
+  },
+  "answers": {
+    "clinical": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "A filled diamond interrupts Plan to Design. An outline diamond sits before each of Build and Operate."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "The arrows face right from Plan through Design and Build to Operate, with Gate 1, Gate 2 and Gate 3 in the successive gaps."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "The budget gate requires a $1.50 return per $1 spent, the award gate requires a bid within budget, and the last gate requires passing safety tests and trained staff."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "The three diamonds sit clear of the wide stage arrows. Their headings name Budget approval, Contract award and Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "The Contract award and Hand-over approval captions each say Go / no-go, so either decision can withhold entry to the following stage."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "Four arrows carry stage names. The three smaller diamond marks occupy the gaps."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "White Design lettering on the saturated blue arrow and the Now label mark the active work. The filled diamond overhead is paired with Gate 1 · Passed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gate 1 · Passed is centered in the Budget approval stack directly above the filled diamond in the Plan–Design gap."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Budget approval names the decision in everyday terms, and its caption explains the same decision using the business case return per dollar spent."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The word Plan sits inside a right-pointing process arrow."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Clinical uses white for Design on blue at 6.38:1 and slate for Gate 1 · Passed on white at 6.37:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark Budget approval heading and its return criterion sit on white at 14.42:1. The smaller gate-status line also clears 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "The Plan rows start with Define, Screen and Estimate. Each begins with an imperative verb, as do the rows in the other columns."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Plan visibly steps from 1. Define the service need to 2. Screen three route options and 3. Estimate the cost within 30%. The numbering restarts at the next stage."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered list. The Design tasks run from route survey to detailed design to budget, explicitly marked 1–3."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Plan is the heading for the leftmost task column. Done appears between the arrow and its first entry about defining the service need."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items. The numbered Plan list ends its third line with 30%."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons lead the task rows. The filled diamond belongs to Budget approval and the task rows below begin with digits."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The numbered rows below Done, including Estimate the cost within 30%, use dark text on white at 14.42:1."
+      }
+    },
+    "consulting": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Budget approval falls between Plan and Design, Contract award before Build, and Hand-over approval before Operate. Each occupies its own gap."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Done sits at the left, Now is next and the two Later columns follow it. The gate numbers rise from 1 to 3 across that same row."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "All three decisions have a Go when line: the business case must return $1.50 per $1, the best bid must fit the approved budget, and safety tests and training must be complete."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "The named Contract award and Hand-over approval outlines match the filled Budget approval diamond in shape. The stage names sit inside much larger chevrons."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Gate 2 is labeled Go / no-go above the bid requirement. Gate 3 repeats that choice above the safety and training requirement."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "The sequence starts with Plan and ends with Operate, with Design and Build as the only two intervening stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "The cobalt Design arrow is the strongest fill and has Now directly below it. The Budget approval caption to its left explicitly says Passed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The Build label is centered within the third arrow. Its own Later line is aligned to the start of the tender, track and training list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Contract award uses the same plain procurement language as its supporting criterion, which checks the best bid against the approved budget."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No categories are set beside horizontal bars. Build and Operate are centered in separate arrow shapes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white Design label on cobalt measures 5.69:1, the lowest measured contrast among the four stage names."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The smaller gray gate heading on white measures 5.83:1, and the bolder dark decision name below it measures 17.37:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Survey the chosen route, Complete the detailed design and Fix the budget within 10% all use verb-led instructions under Design."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Design puts 1 beside Survey, 2 beside Complete and 3 beside Fix. All four columns use the same top-to-bottom numbering."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The exhibit has no unordered list. The Operate column uses 1 for the first year of service, 2 for accounts and 3 for publishing lessons."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The Design arrow heads the column containing route survey, detailed design and budget. Now immediately precedes the first numbered task."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items. The second numbered Design item ends with detailed design."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The stage task lists have numeric prefixes only. The outlined mark near Build denotes the contract decision between arrows."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy lettering on white makes the route survey and the 10% budget target readable at 17.37:1."
+      }
+    },
+    "editorial": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "An incoming decision sits in front of every stage after Plan, including the rightmost diamond between Build and Operate."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "Plan leads to Gate 1 and Design. The center then reads Gate 2 and Build, and the row ends with Gate 3 and Operate, following the arrowheads."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "The first criterion places $1.50 per $1 spent on its own line. The center criterion tests whether the bid fits the budget. The right one requires both safety tests and staff training."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Hand-over approval is printed above the third isolated diamond, with Budget approval and Contract award placed the same way over their own symbols."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Go / no-go is in the small heading at the two open gates. For example, the hand-over decision offers a no-go if the tests or training condition fails."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "The four stage shapes are the flat-backed Plan arrow and three notched arrows named Design, Build and Operate."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design is the only rust-filled stage and Now sits at its lower left. Gate 1 reads Passed while the other two gate diamonds are hollow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Hand-over approval is centered over the opening after Build, above the diamond that sits immediately before the Operate arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Hand-over approval is paired with a direct explanation of the same decision in terms of safety tests and staff being trained."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. The rust Design arrow has its label centered within the stage shape."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Light Design lettering against the rust arrow measures 5.31:1. Dark lettering in the Plan arrow measures 8.56:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark decision titles on the cream background measure 15.44:1, and the lighter brown gate captions above them measure 5.98:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Build opens its three rows with the commands Tender, Lay and test, and Train, plus the object of each action."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Build numbers tendering the main contract 1, laying and testing the track 2, and training operating staff 3."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No entries form an unordered list. The Plan column gives defining, screening and estimating a fixed visual order with three numerals."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The Build title and Later status precede the three entries that begin with Tender the main contract."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The exhibit uses numbered entries and has no bullet list. The Build sequence closes on Train the operating staff."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The list rows have no icons. The Run, Settle and Publish lines in Operate are marked 1, 2 and 3."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The numbered tender, track and training rows are dark on the warm cream canvas, a 15.44:1 pairing."
+      }
+    },
+    "midnight": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "The luminous filled mark after Plan and the hollow marks after Design and Build come before the next arrow begins in each case."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "The bright Design stage follows Gate 1 and precedes Gate 2. Beyond it, Build is followed immediately by Gate 3 and then Operate, all pointing right."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Above the diamonds, the light criterion lines give a numeric return for Budget approval, a budget ceiling for Contract award and two readiness checks for Hand-over approval."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "Three light diamond marks stand independently in the dark gaps. Text stacks above them spell out the budget, contract and hand-over decisions."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "On the dark canvas, the Go / no-go labels over both hollow diamonds identify the choices available at the pending contract and hand-over decisions."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "There are two stages to the left of the middle diamond, Plan and Design, and two to its right, Build and Operate."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "Design has the lightest arrow fill in the dark row and is marked Now. The white filled mark behind it is captioned Gate 1 · Passed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Contract award is centered above the hollow diamond in the gap immediately to the right of the bright Design arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label Contract award and the sentence about the best bid fitting the approved budget use familiar words for the award decision and its condition."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The dark slide contains no horizontal bar categories. The light-blue Design arrow carries its name within the shape."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The active Design label uses dark navy ink on a light-blue fill at 6.68:1. Plan uses near-white lettering on muted navy at 7.96:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The gate numbers and outcomes appear in muted light lettering on navy at 7.35:1. The decision titles use near-white at 16.71:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Operate starts its rows with Run, Settle and Publish. Each instruction gives a direct object after the opening verb."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The light numerals in the far-right column put Run first, Settle second and Publish third."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered grouping. The Build checklist orders the tender, track work and staff training with white step numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Operate appears in the arrow above the far-right list. The Later label sits between the heading and the first-year service task."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "There are no bullet items on the dark canvas. The third numbered Operate entry ends with lessons learned."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No task is icon-led. The white outline symbols are in the stage row, while the Build tasks each start with a numeral."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The account-settling and lessons-learned rows show near-white text directly on the dark navy canvas at 16.71:1."
+      }
+    },
+    "neutral": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "Plan ends at the first decision, the active Design arrow stops short of another, and Build finishes at the last decision before Operate."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "From the left edge, the row alternates Plan, Gate 1, Design, Gate 2, Build, Gate 3 and Operate without reversing direction."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Each decision caption states a condition for moving on: business case return, an affordable best bid, then successful safety tests together with trained staff."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "The compact black Budget approval diamond and the outlined Contract award and Hand-over approval diamonds are separate from the stage banners."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "Both pending decisions are labeled Go / no-go. The contract caption pairs that choice with whether the best bid fits the approved budget."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "The mid-row contains one arrow each for the done and current stages and two for later work, giving four stages."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "The vivid Design arrow alone carries Now. To its left, the small Gate 1 caption says Passed and is aligned with the solid mark."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Plan sits in the first arrow, and Done aligns with the first column directly underneath it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Design label uses the same word as Complete the detailed design in its accompanying task list."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bar-side category labels. The only labels outside the stage arrows are status and decision text with their own groups."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White Design lettering on blue measures 5.90:1, and dark text inside the pale Build and Operate arrows measures 16.00:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The gray status line over Budget approval measures 5.96:1 on white. The decision name uses near-black text at 17.63:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Under Plan, Define and Screen take a direct object and Estimate takes one followed by a tolerance. All three are imperatives."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "There are four independent 1–3 sequences, including the rightmost progression from running the service to settling accounts to publishing lessons."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There is no unordered list. In the third column, tendering precedes laying and testing, and training is explicitly third."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each column has its own stage name in the arrow and a status line below it. The two Later lists are separately introduced by Build and Operate."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No entries use bullets. The Plan line about screening route options starts with 2 and ends at options."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The list entries use numbers only. The sole shape in the gap after Design labels a gate and sits above the task rows."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Both the digits and words in the four white-background task columns use near-black text at 17.63:1."
+      }
+    },
+    "technical": {
+      "sg-gate-between-stages": {
+        "answer": "yes",
+        "evidence": "The second arrow is preceded by the filled approval mark. Each of the two pale arrows to its right also has its own hollow decision mark before its notch."
+      },
+      "sg-stages-in-order": {
+        "answer": "yes",
+        "evidence": "The stage headings progress from planning to design to building to operating. Their intervening review captions advance from Gate 1 to Gate 3 in that direction."
+      },
+      "sg-gate-criteria": {
+        "answer": "yes",
+        "evidence": "Budget approval spells out the return per dollar, Contract award checks the best bid against the approved budget, and Hand-over approval puts staff are trained on the second line of its condition."
+      },
+      "sg-gate-drawn-apart": {
+        "answer": "yes",
+        "evidence": "The decision at the end of Design has its own outlined diamond and the heading Contract award. Its neighbors are likewise separately marked and headed Budget approval and Hand-over approval."
+      },
+      "sg-go-or-stop": {
+        "answer": "yes",
+        "evidence": "The hand-over decision explicitly says Go / no-go above the safety-test and staff-training criterion, and the contract decision shows the same choice."
+      },
+      "sg-stage-count": {
+        "answer": "yes",
+        "evidence": "The numbered tasks are grouped under exactly four stage headings, one group for each arrow from Plan through Operate."
+      },
+      "sg-current-marked": {
+        "answer": "yes",
+        "evidence": "A deep blue Design arrow stands out among the muted stage fills and is tagged Now. The first gate caption beside it says Passed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Operate is boxed by the rightmost arrow's fill, with its Later label immediately below on the same list margin."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Build stage uses a plain action word echoed by the tasks underneath about tendering the contract and laying and testing the track."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels sit beside bars. The dark Plan label sits at the center of the flat-backed arrow."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Technical's dark Plan text on the muted blue fill measures 8.11:1, and the light Design text on deep blue measures 7.46:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The slate gate captions reach 7.22:1 on the pale canvas. The darker decision headings reach 15.91:1 on that same surface."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Across the lists, actions such as Fix the budget, Train the operating staff and Publish the lessons learned all start with a command and identify what it acts on."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The leftmost list is ordered 1 for Define, 2 for Screen and 3 for Estimate, and every following column begins its own new sequence at 1."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "There are no unordered entries. In Design, the survey and completion steps occupy the first two numbered rows before the 10% budget step."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The leftmost Plan heading and Done status introduce the numbered work about service need, route options and the cost estimate."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "The slide has no bullet entries. The Design list's last numbered line ends with the 10% target."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons appear on the numbered Plan rows. The solid diamond sits up in the arrow row and belongs to the first approval."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The numerals and text of the 30% cost estimate and the 10% budget task sit directly on the pale background at 15.91:1."
+      }
+    }
+  }
+}
