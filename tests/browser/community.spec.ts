@@ -2,13 +2,13 @@ import { createHash, randomBytes } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
+import * as doom from "../../packages/doom/src/index.ts"
 import { forward, signInBrowser, test, type Stack } from "./api-stack"
 
 type Made = { readonly slides?: number; readonly picture?: boolean }
 
 async function communityTemplate(stack: Stack, author: string, name: string, made: Made = {}): Promise<string> {
   const { deckRoutes, doomRoutes, templateRoutes } = await import("../../packages/catalog/src/index.ts")
-  const doom = await import("../../packages/doom/src/index.ts")
   const deck = `community-${randomBytes(6).toString("hex")}`
   expect((await stack.post(doomRoutes.create.path, { deck }, author)).json.ok).toBe(true)
   const opened = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, author)).json.fold)
