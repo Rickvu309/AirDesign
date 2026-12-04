@@ -14,7 +14,12 @@ export type NetAnswer = {
 
 export type PinnedNet = {
   readonly resolve: (host: string) => Promise<readonly Resolved[]>
-  readonly get: (url: URL, at: Resolved, signal: AbortSignal) => Promise<NetAnswer>
+  readonly get: (
+    url: URL,
+    at: Resolved,
+    signal: AbortSignal,
+    headers?: Readonly<Record<string, string>>,
+  ) => Promise<NetAnswer>
 }
 
 const unreachable = new BlockList()
@@ -67,14 +72,17 @@ export async function pinnedAddress(url: URL, net: PinnedNet): Promise<Resolved 
   return found.every((each) => publicAddress(each.address)) ? first : "private"
 }
 
-export async function collected(answer: NetAnswer, cap: number): Promise<Uint8Array | null> {
+export async function collected(answer: NetAnswer, cap: number, partial = false): Promise<Uint8Array | null> {
   const chunks: Uint8Array[] = []
   let total = 0
   for await (const chunk of answer.body) {
     total += chunk.byteLength
     if (total >= cap) {
       answer.cancel()
-      return null
+      if (!partial) return null
+      chunks.push(chunk.subarray(0, chunk.byteLength - (total - cap)))
+      total = cap
+      break
     }
     chunks.push(chunk)
   }
@@ -100,7 +108,7 @@ export function pinnedNet(accept: string, agent: string): PinnedNet {
         address: each.address,
         family: each.family === 6 ? 6 : 4,
       })),
-    get: (url, at, signal) =>
+    get: (url, at, signal, headers = {}) =>
       new Promise((answered, failed) => {
         const pinnedLookup = (_host: string, options: { readonly all?: boolean }, found: Found) => {
           if (options.all === true) found(null, [at])
@@ -111,7 +119,7 @@ export function pinnedNet(accept: string, agent: string): PinnedNet {
           {
             method: "GET",
             signal,
-            headers: { accept, "user-agent": agent },
+            headers: { accept, "user-agent": agent, ...headers },
             lookup: pinnedLookup as never,
           },
           (response) => {

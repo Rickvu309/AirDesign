@@ -25,6 +25,7 @@
       "/decks/*",
       "/doom/*",
       "/templates/*",
+      "/logos/*",
       "/creators/profile",
       "/feedback",
       "/crash",

@@ -1,0 +1,63 @@
+{
+  "sources": {
+    "logos": {
+      "url": "https://registry.npmjs.org/@iconify-json/logos/-/logos-1.2.21.tgz",
+      "version": "@iconify-json/logos 1.2.21 (gilbarbara/logos)",
+      "integrity": "sha512-iGTg0qaVfEvrmz7Cml9zDlv8S5wSOjn9Jg4MoTml9o/GKpMDbeF/tgtbPfR7/0UhzMnBfmmiKeyG6hlR3KpaaA==",
+      "licence": "CC0-1.0",
+      "terms": "CC0-1.0 (https://raw.githubusercontent.com/gilbarbara/logos/master/LICENSE.txt). Logos remain trademarks of their owners."
+    },
+    "svgl": {
+      "url": "https://github.com/pheralb/svgl.git",
+      "version": "pheralb/svgl static/library",
+      "commit": "275f60cdca53ebad501aa5cc2af5bc5d0819f99b",
+      "licence": "MIT",
+      "terms": "MIT for the repository (https://github.com/pheralb/svgl/blob/main/LICENSE); contributors must have the right to share each file. Logos remain trademarks of their owners. Bundled from the git repository, never the live API."
+    },
+    "simple-icons": {
+      "url": "https://registry.npmjs.org/simple-icons/-/simple-icons-16.39.0.tgz",
+      "version": "simple-icons 16.39.0",
+      "integrity": "sha512-LHSABBcOUtTnBTclT0cNigYQkcYrJQONMD3E3FTIfkg3i2BOH7y8U8dYJapwxODMLgK5QRNlmKGzLZF1gLE6mQ==",
+      "licence": "CC0-1.0",
+      "terms": "CC0-1.0 for the package; an icon with its own licence field keeps that licence and is left out here (https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md). Logos remain trademarks of their owners."
+    },
+    "wikidata": {
+      "url": "https://query.wikidata.org/sparql",
+      "version": "Wikidata P154 logo images with P856 official websites, files from Wikimedia Commons",
+      "licence": "per file",
+      "terms": "Only Commons files whose licence is public domain or CC0 are kept, and each keeps its file title and licence (https://commons.wikimedia.org/wiki/Commons:Licensing). Logos remain trademarks of their owners."
+    }
+  },
+  "removed": [
+    {
+      "word": "microsoft",
+      "why": "Microsoft asked simple-icons to drop its icons",
+      "link": "https://github.com/simple-icons/simple-icons/issues/11236"
+    },
+    {
+      "word": "adobe",
+      "why": "Adobe asked simple-icons to drop its icons",
+      "link": "https://github.com/simple-icons/simple-icons/releases/tag/14.0.0"
+    },
+    {
+      "word": "oracle",
+      "why": "Oracle asked simple-icons to drop its icons",
+      "link": "https://github.com/simple-icons/simple-icons/releases/tag/14.0.0"
+    },
+    {
+      "word": "salesforce",
+      "why": "Salesforce asked simple-icons to drop its icons",
+      "link": "https://github.com/simple-icons/simple-icons/releases/tag/16.0.0"
+    },
+    {
+      "word": "slack",
+      "why": "Slack asked simple-icons to drop its icons",
+      "link": "https://github.com/simple-icons/simple-icons/releases/tag/16.0.0"
+    },
+    {
+      "word": "openai",
+      "why": "OpenAI asked simple-icons to drop its icons",
+      "link": "https://github.com/simple-icons/simple-icons/releases/tag/16.0.0"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+import { act, createElement } from "react"
+import { afterAll, expect, it, vi } from "vitest"
+
+const search = vi.hoisted(() => ({ current: { state: "idle" } as unknown }))
+
+vi.mock("./logo-search", () => ({ useLogoSearch: () => search.current }))
+
+const module = "jsdom"
+const { JSDOM } = await import(module)
+const window: Window & typeof globalThis = new JSDOM("<!doctype html><html><body></body></html>", {
+  pretendToBeVisual: true,
+}).window
+for (const [name, value] of Object.entries({
+  window,
+  document: window.document,
+  HTMLElement: window.HTMLElement,
+  HTMLInputElement: window.HTMLInputElement,
+  Element: window.Element,
+  Node: window.Node,
+  MouseEvent: window.MouseEvent,
+  MutationObserver: window.MutationObserver,
+  requestAnimationFrame: window.requestAnimationFrame.bind(window),
+  cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
+  getComputedStyle: window.getComputedStyle.bind(window),
+  IS_REACT_ACT_ENVIRONMENT: true,
+}))
+  vi.stubGlobal(name, value)
+const { createRoot } = await import("react-dom/client")
+const { ActionsPanel } = await import("./actions-popover")
+const { editorCopy } = await import("@/copy/editor-copy")
+
+afterAll(() => {
+  vi.unstubAllGlobals()
+  window.close()
+})
+
+async function panelFor(words: string) {
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  const run = { icon: vi.fn(), picture: vi.fn(), exportPdf: vi.fn() }
+  const finish = vi.fn()
+  await act(async () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
+  const input = host.querySelector("input")!
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set?.call(input, words)
+    input.dispatchEvent(new window.Event("input", { bubbles: true }))
+  })
+  return { host, root, run, finish, input }
+}
+
+it("lists found logos and places the clicked one through the picture path", async () => {
+  const file = new File(["<svg/>"], "Stripe.svg", { type: "image/svg+xml" })
+  search.current = {
+    state: "found",
+    logos: [
+      { id: "a".repeat(64), name: "Stripe", from: "logos", kind: "logo", file, url: "blob:stripe" },
+      { id: "b".repeat(64), name: "Stripe", from: "simple-icons", kind: "mark", file, url: "blob:mark" },
+    ],
+  }
+  const panel = await panelFor("stripe.com")
+  try {
+    const rows = [...panel.host.querySelectorAll<HTMLElement>("[data-logo-option]")]
+    expect(rows.map((row) => row.textContent)).toEqual([
+      `Stripe${editorCopy.logoKinds.logo}`,
+      `Stripe${editorCopy.logoKinds.mark}`,
+    ])
+    await act(async () => rows[0]!.dispatchEvent(new window.MouseEvent("click", { bubbles: true })))
+    expect(panel.run.picture).toHaveBeenCalledWith(file)
+    expect(panel.finish).toHaveBeenCalledTimes(1)
+  } finally {
+    await act(async () => panel.root.unmount())
+  }
+})
+
+it("says why no logo came back only when nothing else matches", async () => {
+  search.current = { state: "offline" }
+  const lonely = await panelFor("zqxvbrand-nonexistent.com")
+  try {
+    expect(lonely.host.querySelector("[data-logo-line]")?.textContent).toBe(editorCopy.logosOffline)
+    expect(lonely.host.textContent).not.toContain(editorCopy.noActions)
+  } finally {
+    await act(async () => lonely.root.unmount())
+  }
+  search.current = { state: "none" }
+  const busy = await panelFor("export")
+  try {
+    expect(busy.host.querySelector("[data-logo-line]")).toBeNull()
+  } finally {
+    await act(async () => busy.root.unmount())
+  }
+})

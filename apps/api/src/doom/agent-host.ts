@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 
 import type { DeckHost, NamedImage, UndoHost } from "@airdesign/agent"
-import { type DeckId, type DoomRefusal, readDeckId, type TemplateSummary } from "@airdesign/catalog"
+import { brandImage, type DeckId, type DoomRefusal, readDeckId, type TemplateSummary } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { servedFontMetrics } from "../platform/font-metrics.js"
@@ -24,6 +24,7 @@ import {
 } from "./doom-deck.js"
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
 import { readRunRedo } from "./doom-run-redo.js"
+import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { keepMedia, storedPixelSize } from "./media.js"
 import { type RedactTemplate, findTemplates, getTemplate, useTemplate } from "./templates.js"
 import { agentSharing } from "./agent-sharing.js"
@@ -51,15 +52,33 @@ function opened(deck: DeckId, answer: Awaited<ReturnType<typeof openDoom>>) {
   return fold === undefined ? refusal("payload") : ({ ok: true, deck, rev: answer.rev, fold } as const)
 }
 
-type ImageStore = { readonly originals: OriginalStore | undefined; readonly net: PinnedNet | undefined }
+type ImageStore = {
+  readonly originals: OriginalStore | undefined
+  readonly net: PinnedNet | undefined
+  readonly logos: LogoFinder | undefined
+}
+
+type Fetched = { readonly bytes: Uint8Array; readonly width: number; readonly height: number; readonly alpha: boolean }
+type Unfetched = { readonly refusal: Extract<NamedImage, { readonly ok: false }>["refusal"] }
+
+async function fetchedImage(db: Sql, name: string, images: ImageStore): Promise<Fetched | Unfetched> {
+  const brand = brandImage(name)
+  if (brand === undefined) {
+    const fetched = await fetchImage(name, images.net)
+    return fetched.ok ? fetched : { refusal: fetched.refusal }
+  }
+  const found = await findLogos(db, brand, images.logos)
+  const [first] = found.ok ? found.logos : []
+  return first ?? { refusal: found.ok ? "none" : found.miss }
+}
 
 async function namedImage(db: Sql, deck: DeckId, email: string, name: string, images: ImageStore): Promise<NamedImage> {
   if (/^[0-9a-f]{64}$/.test(name)) {
     const size = await storedPixelSize(db, deck, name, images.originals)
     return size === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: name, ...size }
   }
-  const fetched = await fetchImage(name, images.net)
-  if (!fetched.ok) return { ok: false, refusal: fetched.refusal }
+  const fetched = await fetchedImage(db, name, images)
+  if ("refusal" in fetched) return { ok: false, refusal: fetched.refusal }
   const kept = await keepMedia(db, deck, fetched.bytes, email, images.originals)
   if (!kept.ok) return { ok: false, refusal: kept.refusal === "limit" ? "full" : "store" }
   return { ok: true, asset: kept.sha256, width: fetched.width, height: fetched.height, alpha: fetched.alpha }
@@ -96,6 +115,7 @@ export type AgentHostDeps = {
   readonly fonts: FontSource
   readonly originals?: OriginalStore
   readonly imageNet?: PinnedNet
+  readonly logos?: LogoFinder
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number | undefined
   readonly deckCreated?: () => void
@@ -103,7 +123,7 @@ export type AgentHostDeps = {
 
 export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFeedback"> {
   const { deck: db, email, fonts } = deps
-  const images: ImageStore = { originals: deps.originals, net: deps.imageNet }
+  const images: ImageStore = { originals: deps.originals, net: deps.imageNet, logos: deps.logos }
   const shots = deps.screenshots
   const wait = deps.screenshotWait ?? 15_000
   const guarded =

@@ -1,4 +1,4 @@
-import { webImage } from "@airdesign/catalog"
+import { brandImage, webImage } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { told, type Answer } from "./answer.js"
@@ -17,6 +17,8 @@ export type ImageRefusal =
   | "many"
   | "full"
   | "store"
+  | "none"
+  | "small"
 
 export type NamedImage =
   | {
@@ -38,16 +40,18 @@ const imageReasons = {
   type: "the file is not a PNG, JPEG, GIF, WebP or SVG that AirDesign can read.",
   size: "the file is 10 MB or more, the image is over 40 megapixels, or the SVG is over 1 MB or 10,000 elements.",
   timeout: "its server did not send the file within 10 seconds.",
-  unknown: "it is neither an https address nor an asset read from this deck.",
+  unknown: "it is not an https address, brand:<name or domain>, or an asset read from this deck.",
   absent: "this deck holds no picture with that hash.",
   many: `the call names more than ${String(imagesPerCall)} images. Send the rest in another call.`,
   full: "the deck is at its storage limit. Tell the person.",
   store: "the file could not be stored. Try again later.",
+  none: "no logo was found for that brand. Try its domain, such as brand:stripe.com.",
+  small: "its site only offers icons under 64 px, which print blurry.",
 } as const satisfies Record<ImageRefusal, string>
 
 export const storedAsset = /^[0-9a-f]{64}$/
 
-const usable = (name: string) => webImage(name) || storedAsset.test(name)
+const usable = (name: string) => webImage(name) || storedAsset.test(name) || brandImage(name) !== undefined
 
 export function imageName(intent: doom.Intent): string | undefined {
   const fill = "fill" in intent ? intent.fill : undefined

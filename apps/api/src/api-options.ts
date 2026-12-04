@@ -32,6 +32,8 @@ export type ApiOptions = {
   readonly recordFontComparison?: (result: LayoutComparison) => void
   readonly imageNet?: PinnedNet
   readonly clientNet?: PinnedNet
+  readonly logoNet?: PinnedNet
+  readonly logoDevKey?: string
   readonly screenshotWait?: number
   readonly viewHold?: number
   readonly aira?: AiraSettings

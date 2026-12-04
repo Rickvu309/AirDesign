@@ -8,6 +8,7 @@ import { iconMatches, startingIcons } from "@/design/icon-search"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 import { stepHighlight, type HighlightKey } from "./actions-highlight"
+import { useLogoSearch, type FoundLogo, type LogoSearch } from "./logo-search"
 import { pickPicture } from "./picture-picker"
 
 export type ActionRun = {
@@ -82,6 +83,14 @@ const highlightKey = (key: string): key is HighlightKey => highlightKeys.has(key
 const optionClass = "cursor-default rounded-md aria-selected:bg-muted"
 const rowClass = cn(optionClass, "flex h-8 w-full items-center gap-2.5 px-2 text-left text-[length:var(--type-dense)]")
 
+const logoLine: Partial<Record<LogoSearch["state"], string>> = {
+  none: editorCopy.noLogo,
+  small: editorCopy.smallLogo,
+  offline: editorCopy.logosOffline,
+}
+
+const foundLogos = (search: LogoSearch): readonly FoundLogo[] => (search.state === "found" ? search.logos : [])
+
 export function ActionsPanel(props: {
   readonly run: ActionRun
   readonly finish: () => void
@@ -101,7 +110,21 @@ export function ActionsPanel(props: {
         .map((group) => ({ group, actions: group.find(words.toLowerCase()) }))
         .filter((each) => each.actions.length > 0)
   const feedback = !all && feedbackCopy.title.toLowerCase().includes(words.toLowerCase())
-  const rows = sections.flatMap((each) => each.actions)
+  const logoSearch = useLogoSearch(all ? "" : words)
+  const logos = foundLogos(logoSearch)
+  const actionRows = sections.flatMap((each) => each.actions)
+  const rows = [
+    ...actionRows,
+    ...logos.map((logo): Action => ({
+      key: `logo-${logo.id}`,
+      label: logo.name,
+      glyph: Image,
+      run(run, finish) {
+        run.picture(logo.file)
+        finish()
+      },
+    })),
+  ]
   const actionCount = rows.length + Number(feedback)
   const layout = { rows: actionCount, icons: iconNames.length, columns: iconColumns }
   const total = layout.rows + layout.icons
@@ -155,7 +178,8 @@ export function ActionsPanel(props: {
     onClick: () => choose(index),
   })
 
-  const nothing = total === 0
+  const line = all || total > 0 ? undefined : logoLine[logoSearch.state]
+  const nothing = total === 0 && line === undefined
   return (
     <div className="flex flex-col gap-1 text-[length:var(--type-dense)]" data-actions-panel="">
       <label htmlFor={id} className="sr-only">
@@ -204,6 +228,32 @@ export function ActionsPanel(props: {
             ))}
           </div>
         ))}
+        {logos.length === 0 && line === undefined ? null : (
+          <div role="group" aria-labelledby={`${id}-logos`} data-actions-group="logos">
+            <p id={`${id}-logos`} className="px-2 pt-2 pb-1 text-[length:var(--type-dense)] text-quiet">
+              {editorCopy.logosGroup}
+            </p>
+            {logos.map((logo, index) => (
+              <div
+                key={logo.id}
+                data-logo-option={logo.from}
+                className={cn(rowClass, "h-10")}
+                {...option(actionRows.length + index)}
+              >
+                <span className="flex h-6 w-12 shrink-0 items-center justify-center">
+                  <img src={logo.url} alt="" className="max-h-6 max-w-12 object-contain" draggable={false} />
+                </span>
+                <span className="min-w-0 flex-1 truncate">{logo.name}</span>
+                <span className="shrink-0 text-quiet">{editorCopy.logoKinds[logo.kind]}</span>
+              </div>
+            ))}
+            {line === undefined ? null : (
+              <p role="status" data-logo-line="" className="px-2 py-1 text-quiet">
+                {line}
+              </p>
+            )}
+          </div>
+        )}
         {feedback && (
           <div data-feedback-action className={rowClass} {...option(rows.length)}>
             <MessageSquare className="size-4" aria-hidden="true" />

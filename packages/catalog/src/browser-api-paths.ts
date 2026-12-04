@@ -4,6 +4,7 @@ import { doomPaths } from "./doom-wire.js"
 import { crashRoute } from "./crash.js"
 import { feedbackRoute } from "./feedback.js"
 import { intercomTokenRoute } from "./intercom.js"
+import { logoRoutes } from "./logo-wire.js"
 import { mcpPaths } from "./mcp-routes.js"
 import { sharePaths } from "./share-wire.js"
 
@@ -21,4 +22,5 @@ export const browserApiPaths: readonly string[] = [
   feedbackRoute.path,
   crashRoute.path,
   intercomTokenRoute.path,
+  logoRoutes.find.path,
 ]

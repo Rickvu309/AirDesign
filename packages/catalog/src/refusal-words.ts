@@ -65,7 +65,8 @@ export const fieldForms = {
   "line-attachment": "A shape or an image on the same slide, not the line itself.",
   "path-data": "SVG path data.",
   "horizontal-align": "left, center or right.",
-  "picture-fill": "An object with image: an https address, or an asset read from the deck.",
+  "picture-fill":
+    "An object with image: an https address, brand:<name or domain> for a logo, or an asset read from the deck.",
   "named-icon": "An icon name such as star, arrow-right or trending-up.",
   batch: "One to one hundred changes.",
 } satisfies Record<
