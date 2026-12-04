@@ -1,28 +1,68 @@
-import { randomBytes } from "node:crypto"
+import { createHash, randomBytes } from "node:crypto"
+import { readFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { forward, signInBrowser, test, type Stack } from "./api-stack"
 
+type Made = { readonly slides?: number; readonly picture?: boolean }
+
+async function communityTemplate(stack: Stack, author: string, name: string, made: Made = {}): Promise<string> {
+  const { deckRoutes, doomRoutes, templateRoutes } = await import("../../packages/catalog/src/index.ts")
+  const doom = await import("../../packages/doom/src/index.ts")
+  const deck = `community-${randomBytes(6).toString("hex")}`
+  expect((await stack.post(doomRoutes.create.path, { deck }, author)).json.ok).toBe(true)
+  const writes: unknown[] = []
+  let at = doom.orderKeyBetween(null, null)
+  for (let index = 1; index < (made.slides ?? 1); index += 1) {
+    at = doom.orderKeyBetween(at, null)
+    const node = `x:${String(index)}`
+    writes.push({ node, prop: "type", value: "slide" }, { node, prop: "parent", value: { id: "s:2", at } })
+  }
+  if (made.picture === true) {
+    const bytes = await readFile("tests/fixtures/logos/png-margin-40.png")
+    const sha256 = createHash("sha256").update(bytes).digest("hex")
+    const signed = (await stack.post(deckRoutes.mediaUpload.path, { deck, bytes: bytes.length, sha256 }, author))
+      .json as { readonly url: string; readonly headers: Record<string, string> }
+    stack.originals.put(signed.url, new Uint8Array(bytes), signed.headers)
+    const box = { x: 1200, y: 100, w: 500, h: 500, rotation: 0, flipH: false, flipV: false }
+    writes.push(
+      { node: "p:1", prop: "type", value: "shape" },
+      { node: "p:1", prop: "parent", value: { id: "s:3", at: doom.orderKeyBetween(null, null) } },
+      { node: "p:1", prop: "box", value: box },
+      { node: "p:1", prop: "fills", value: [{ kind: "image", asset: sha256, fit: "fill" }] },
+    )
+  }
+  if (writes.length > 0) {
+    const edit = { once: `made-${deck}`, author: { kind: "person", id: "tab" }, writes }
+    expect((await stack.post(doomRoutes.edit.path, { deck, edit }, author)).json.ok).toBe(true)
+  }
+  const template = await stack.seedTemplate(deck, author, name)
+  const published = await stack.post(
+    templateRoutes.publish.path,
+    { template, tags: [templateCopy.categoryNames[4]] },
+    author,
+  )
+  expect(published.json.ok).toBe(true)
+  const listed = await stack.post(templateRoutes.visibility.path, { template, visibility: "community" }, author)
+  expect(listed.json.ok).toBe(true)
+  return template
+}
+
 async function communityTemplates(stack: Stack, count: number): Promise<readonly string[]> {
-  const { doomRoutes, templateRoutes } = await import("../../packages/catalog/src/index.ts")
   const author = await stack.signIn()
   const made: string[] = []
-  for (let index = 0; index < count; index += 1) {
-    const deck = `community-${randomBytes(6).toString("hex")}`
-    expect((await stack.post(doomRoutes.create.path, { deck }, author)).json.ok).toBe(true)
-    const template = await stack.seedTemplate(deck, author, `Community ${String(index + 1)}`)
-    const published = await stack.post(
-      templateRoutes.publish.path,
-      { template, tags: [templateCopy.categoryNames[4]] },
-      author,
-    )
-    expect(published.json.ok).toBe(true)
-    const listed = await stack.post(templateRoutes.visibility.path, { template, visibility: "community" }, author)
-    expect(listed.json.ok).toBe(true)
-    made.push(template)
-  }
+  for (let index = 0; index < count; index += 1)
+    made.push(await communityTemplate(stack, author, `Community ${String(index + 1)}`, { picture: index === 0 }))
   return made
 }
+
+const pictureOf = (page: Page, template: string) =>
+  page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname === "/templates/media" &&
+      new URL(response.url()).searchParams.get("template") === template &&
+      response.status() === 200,
+  )
 
 async function countDeviceWrites(page: Page): Promise<void> {
   await page.addInitScript(() => {
@@ -60,7 +100,10 @@ test("paints each Community card from its template's slide 1 without touching th
   await countDeviceWrites(page)
   await forward(page, stack)
 
+  const chosen = templates[0] ?? ""
+  const cardPicture = pictureOf(page, chosen)
   await page.goto("/community")
+  await cardPicture
   const cards = page.locator("[data-template-card]")
   for (const template of templates) {
     const card = page.locator(`[data-template-card="${template}"]`)
@@ -70,8 +113,9 @@ test("paints each Community card from its template's slide 1 without touching th
   await expect(cards).toHaveCount(templates.length)
   expect(await deviceWrites(page)).toEqual([])
 
-  const chosen = templates[0] ?? ""
+  const stagePicture = pictureOf(page, chosen)
   await page.locator(`[data-template-card="${chosen}"]`).click()
+  await stagePicture
   await expect(page).toHaveURL(new RegExp(`/t/${chosen}$`))
   await expect(page.getByRole("option")).toHaveCount(1)
   expect(await deviceWrites(page)).toEqual([])
@@ -86,4 +130,46 @@ test("paints each Community card from its template's slide 1 without touching th
     rev: 1,
     role: "owner",
   })
+})
+
+test("keeps a long template's filmstrip and the whole preview page reachable on a desktop and a phone", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const author = await stack.signIn()
+  const long = await communityTemplate(stack, author, "Twenty-four slides", { slides: 24 })
+  await signInBrowser(context, await stack.signIn())
+  await forward(page, stack)
+
+  await page.goto(`/t/${long}`)
+  const options = page.getByRole("option")
+  await expect(options).toHaveCount(24)
+  await options.last().click()
+  await expect(options.last()).toBeInViewport()
+  await expect(options.last()).toHaveAttribute("aria-selected", "true")
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(`/t/${long}`)
+  await expect(options).toHaveCount(24)
+  await expect(page.getByRole("button", { name: templateCopy.useTemplate })).toBeInViewport()
+  await expect(page.getByRole("button", { name: templateCopy.copyLink })).toBeInViewport()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await options.last().scrollIntoViewIfNeeded()
+  await expect(options.last()).toBeInViewport()
+  const tag = page.getByText(templateCopy.categoryNames[4], { exact: true })
+  await tag.scrollIntoViewIfNeeded()
+  await expect(tag).toBeInViewport()
+  await expect(page.getByRole("button", { name: templateCopy.useTemplate })).toBeInViewport()
+
+  await page.goto("/community")
+  for (const id of ["explore", "shared", "mine"]) {
+    const tab = page.locator(`[data-community-tab="${id}"]`)
+    await expect(tab).toBeVisible()
+    const label = await tab.locator("span").first().boundingBox()
+    const box = await tab.boundingBox()
+    expect(label?.height).toBeLessThan(24)
+    expect(box?.height).toBeLessThan(40)
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
