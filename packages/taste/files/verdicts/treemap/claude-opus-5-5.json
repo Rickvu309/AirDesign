@@ -1,21 +1,578 @@
 {
   "block": "treemap",
-  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "definition": "sha256:d3514d49ef159d6935ca5db98da15a5959115ea533aea0598bac4e7f55ba16fb",
   "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+    "clinical": "sha256:54904f349e58a54e623eba8028cac98d3ab585aee30bfd66429b87b840b52af6",
+    "consulting": "sha256:9dfa453e03cd04cb2648102e69faaefe3d1cb4962a4dadca0e2e29f336a94a4e",
+    "editorial": "sha256:5aef3344a7fe3f44f553208665eeae26e51eeb8472e25403445ffb1222910259",
+    "midnight": "sha256:224c7d2d8fcb1821429ebe96d376151ebb0212faedbdbf3bb5b2afdbd45b6a83",
+    "neutral": "sha256:70d26f24908a09f7b1c90586c7c4560644ce92e06c4fc690a23c7a54b53df37a",
+    "technical": "sha256:51121e6008bfee9f002a1f30967a8e3a0a10043312b0da34a0b290f83fd92ae2"
   },
   "answers": {
-    "technical": {
+    "clinical": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "Seven positive state boxes form the whole the subtitle names (seven largest US states), and the note under the grid states Total 1,475."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The point is Alaska's 38% share shown by the one saturated blue box filling most of the top row, not a precise ranking of the four similar bottom boxes."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Alaska 566 sits top left, Texas 262 and California 156 follow across the top, and the bottom row steps down Montana 146 to Nevada 110 at bottom right."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "The longest box, Alaska, is roughly three times as wide as tall and the short bottom-row boxes like Montana stay near 3:1, under the 4:1 limit."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Each of the seven boxes carries a bold state name with its value beneath at its top-left corner, e.g. Arizona 113; no part is too small to label."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "Only one level is drawn: seven state boxes with no group layer, which stays within the two-level limit."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Colour only picks out Alaska, the state the headline names, in medium blue while the other six sit in the same pale grey-blue."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The parts are US states (Texas, Montana, Nevada…), which have no inherent sequence the packing could scramble."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits in the top-left of its own box with a gutter between boxes, so 'New Mexico 121' clearly belongs to the second bottom box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The box label 'Alaska' uses the same plain state name as the headline, and the values are the thousands of square miles the subtitle defines."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All box labels, from 'Alaska 566' to 'Nevada 110', run horizontally; nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest labels are 'California' and 'New Mexico', which fit on one line in their boxes."
+      },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a treemap of seven state tiles with name and value top-left inside each tile, Alaska 566 in dark blue."
+        "evidence": "No horizontal bars: the exhibit is a treemap of seven rectangles with labels inside each box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Alaska' sits on a strong medium blue and dark charcoal names sit on the very pale grey boxes, both clearly above AA."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values such as '566' in white on the blue and '262' in near-black on pale grey read with strong contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark headline sits above the grid: 'Alaska accounts for 38% of the seven largest states' land area'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding, Alaska's 38% share, which the large highlighted box visibly carries."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measure (land area, thousands of square miles) and coverage (seven largest US states); land area has no meaningful time period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is near-black bold on white and the subtitle is mid slate grey on white, both comfortably readable."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "A line beginning 'Source:' sits at the bottom left under the total note."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It names the U.S. Department of Commerce Statistical Abstract of the United States and the state.x77 dataset in R."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is set in dark slate grey on the white page, clearly above 4.5:1."
+      }
+    },
+    "consulting": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The headline frames the boxes as the seven largest states' land area, all values are positive, and the footnote gives the 1,475 total."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The slide's message is the single big Alaska block against six grey ones; nobody is asked to compare Arizona 113 with Nevada 110 exactly."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "The 566 block anchors the top-left corner, sizes shrink rightward to California, and the lower strip ends with the smallest box, Nevada, at bottom right."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "California's box is nearly square, and even the wide Alaska rectangle and the flat Montana strip stay around 3:1, inside the 4:1 bound."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Names and figures are inset inside every rectangle, e.g. 'Texas 262' in the second top box and 'Montana 146' at lower left; no Other box is needed."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "The grid is a single flat level of seven states with no parent groups, so it never exceeds two levels."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "One electric royal-blue box marks Alaska, named in the title; the remaining six boxes share one neutral light grey."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "States like California and Arizona are unordered categories, so no year or step sequence is lost to the layout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every label is inset at its own box's top-left corner, so 'California 156' can only refer to the narrow top-right box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use ordinary state names matching the headline's 'Alaska' and the subtitle's 'US states'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Both the bold state names and the numbers below them are set level; none run vertically even in the narrow California box."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the seven labels are single state names of at most two words, such as 'New Mexico'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with side labels: the data is drawn as packed rectangles in two rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white 'Alaska' label on the vivid blue fill and black names on the light grey fills both read with ample contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The value '566' is white on saturated blue and '121', '113' are black on light grey, all clearly legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large heavy black title runs across the top of the slide stating Alaska's 38% share."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "'Alaska accounts for 38%…' is the takeaway, and the blue block taking the left two thirds of the top row shows it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle names the measure in thousands of square miles and the coverage as the seven largest US states; a time period does not apply to land area."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is heavy black on white and the subtitle a medium grey that still reads clearly against white."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "The last line of the slide, below 'Total 1,475…', is a visible 'Source:' line."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source cites the Statistical Abstract of the United States from the Department of Commerce, via R's state.x77."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source sits in a mid-dark grey on plain white, which reads above the 4.5:1 normal-text threshold."
+      }
+    },
+    "editorial": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "Below the grid, 'Total 1,475' states the whole, and the boxes are the positive land areas of the seven states the subtitle lists."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The rust-coloured Alaska block dominates; the reader is meant to see it is over a third of the total, not rank the near-equal bottom-row states."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Reading from the rust box at top left, sizes drop through Texas and California, then the beige bottom row runs from 146 down to 110."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "No beige or rust box is more than about 3:1; the narrowest, California, is almost square and the bottom strip boxes are about 2.5–3:1."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "All seven rectangles hold their own name and figure inside, such as 'Nevada 110' at the far right of the lower row."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "There is just one tier of seven state boxes on a cream page, no grouping tier, so the two-level cap is respected."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Burnt-orange marks only Alaska, the subject of the headline, while all other states share one warm beige tint."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The seven parts are named states with no chronological or stepwise order to preserve."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Thin cream gutters separate the boxes and each label hugs its own top-left corner, so 'Arizona 113' is plainly the third lower box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels are plain state names, and 'Alaska' in the box is the same word used in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every name and number in the rust and beige boxes reads left to right on a horizontal baseline."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest, 'California' and 'New Mexico', sit comfortably on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: values are encoded as box areas, with labels inside the boxes rather than beside bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The white 'Alaska' on deep rust and the dark brown-black names on pale beige both read strongly."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "'566' in white on rust and '146', '262' in near-black on beige are all high contrast."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline on the cream page opens the slide above the subtitle and grid."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names the result, Alaska at 38%, and the rust box is the one visual emphasis supporting it."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm grey subtitle states land area in thousands of square miles for the seven largest US states; no time dimension applies."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black headline on cream is very high contrast; the subtitle's mid warm grey on cream remains clearly readable."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "A 'Source:' line in warm grey closes the slide beneath the rounding note."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It identifies the specific publication, the Statistical Abstract of the United States, and the state.x77 data in R."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source text is a dark warm grey on the light cream background, reading above 4.5:1."
+      }
+    },
+    "midnight": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "On the dark slide the seven navy and light-blue boxes are positive state areas making up the named whole, with 'Total 1,475' in the note."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The light-blue Alaska box glowing against the dark ones carries the message of its large share rather than fine comparisons among the bottom four."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "The light-blue 566 box is top left; dark boxes for 262 and 156 follow, and the bottom row descends to 110 in the lower-right corner."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "Box proportions on the navy page stay under 4:1: Alaska is roughly 3:1 and the dark Nevada box about 2.5:1."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "White names and values sit inside each dark box (e.g. 'New Mexico 121') and dark text inside the light Alaska box."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "A single level of state boxes appears with no enclosing group headers, within the two-level maximum."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Only Alaska is lifted to periwinkle blue; the six other states are the same muted dark navy just above the background."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The categories are states such as Montana and Arizona, with no natural sequence for the treemap to break."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Gaps of page navy separate the boxes and each label is inset in its own box, so 'Texas 262' is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Box labels are everyday state names; 'Alaska' matches the headline wording exactly."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The white labels in the dark boxes and the dark label in the Alaska box are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: labels are short state names, the longest being 'California' in the top-right box."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the chart is two rows of packed rectangles with in-box labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black 'Alaska' on the light periwinkle fill and white names on the deep navy boxes are both strongly contrasted."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "'566' in dark text on light blue and '113' in white on dark navy are both easily legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline sits at the top of the dark navy slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The white title states Alaska's 38% share, matching the one bright box in the grid."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The light grey subtitle names the measure (thousands of square miles) and the coverage (seven largest US states); no period applies."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White headline and pale grey subtitle on the near-black navy background are both high contrast."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "A grey 'Source:' line sits at the bottom left of the dark slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source names the Department of Commerce Statistical Abstract of the United States and the R dataset state.x77."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is a light blue-grey on deep navy, which reads well above 4.5:1."
+      }
+    },
+    "neutral": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The note 'Total 1,475' and the subtitle's 'seven largest US states' define the whole; every box holds a positive area."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The cobalt Alaska rectangle visibly takes over a third of the grid, which is the message; the close values 121, 113, 110 are not the point."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Cobalt Alaska occupies the top-left, then Texas and California shrink to the right, and Montana through Nevada shrink across the lower row."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "The flattest boxes, Alaska across the top and Montana along the bottom, are only about 3:1; Texas and California are much squarer."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Each light grey box shows a bold black name and a value under it, e.g. 'California 156', and cobalt Alaska shows white '566'."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "The treemap has no grouping layer, only seven state boxes, so it shows one level."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Cobalt is used only for Alaska, the state the title highlights; the six others share a single very light grey."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "Parts are states, which carry no time or rank order that the squarified layout would scramble."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels sit inside their rectangles near the top-left, so 'Montana 146' plainly names the large lower-left box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels use common state names, and the highlighted 'Alaska' repeats the headline's term."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All seven name-and-number pairs are horizontal text; none are turned to fit."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the seven state names are short, the longest being 'California' and 'New Mexico'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: values are box areas in a two-row treemap with labels inside."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White on the cobalt Alaska box and black on the light grey boxes give strong contrast for every name."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values like white '566' on cobalt and black '110' on light grey are clearly above AA."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "The slide opens with a bold black title about Alaska's share above a grey subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title gives the finding (Alaska = 38% of the seven states' area) that the cobalt box shows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle names land area in thousands of square miles for the seven largest US states; land area has no time period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black bold title on white is maximal contrast, and the grey subtitle remains dark enough to read easily."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "The bottom line reads 'Source: U.S. Department of Commerce…' below the rounding note."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It points to a specific publication, the Statistical Abstract of the United States, and the state.x77 table in R."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is mid-dark grey text on white, readable at above 4.5:1."
+      }
+    },
+    "technical": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "The seven boxes on the pale blue-white page are the positive areas of the named seven states, and the note states 'Total 1,475'."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The dark navy Alaska box against six pale boxes shows the big share at a glance; the slide does not ask for exact comparison of similar parts."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Navy Alaska fills the top-left, Texas then California follow to its right, and the bottom row falls from Montana 146 to Nevada 110 at the right edge."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "Alaska's navy box is about 3:1 and the lower strip boxes 2.5–3:1; none reach the 4:1 limit."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Each pale box holds a dark navy name and figure inside, e.g. 'Arizona 113', and Alaska carries white '566'."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "Only one flat tier of seven states is shown, no group boxes, satisfying the at-most-two-levels rule."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Deep navy marks only Alaska, the headline's subject; Texas through Nevada share one pale blue-grey."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "The seven states have no natural ordering like years or stages, so packing them loses nothing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is placed at the top-left inside its own box with white gutters between boxes, so 'California 156' is clearly the right-hand top box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels are plain state names, with 'Alaska' worded as in the headline."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The navy-on-pale and white-on-navy labels all sit on horizontal baselines."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the navy and pale boxes carry short single-line state labels such as 'Texas', 'Nevada' and 'New Mexico'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a two-row treemap with labels inside the rectangles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Alaska' on deep navy and dark navy names on pale blue-grey both show strong contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White '566' on deep navy and dark '262', '146' on the pale fills all read clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark navy headline sits at the top left of the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline reports Alaska's 38% share, the main thing the dominant navy box shows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle states the measure, thousands of square miles of land area, and the seven largest US states; no time period applies."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The navy headline and slate-grey subtitle are both dark on a near-white page."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "A slate 'Source:' line spans the bottom of the slide below the total note."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The line names the Statistical Abstract of the United States, U.S. Department of Commerce, and the state.x77 data in R."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source text is dark slate on the near-white background, above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+      "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
+      "images": {
+        "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a treemap of seven state tiles with name and value top-left inside each tile, Alaska 566 in dark blue."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,562 +1,14 @@
 {
   "block": "treemap",
-  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "definition": "sha256:d3514d49ef159d6935ca5db98da15a5959115ea533aea0598bac4e7f55ba16fb",
   "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
-    "consulting": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
-    "editorial": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
-    "midnight": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
-    "neutral": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
-    "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
-  },
-  "answers": {
-    "clinical": {
-      "tm-part-of-whole": {
-        "answer": "yes",
-        "evidence": "Seven boxes are the seven largest states, named in the subtitle; 'Total 1,475' is stated and 566/1,475 = 38%; values 1,474 sum, rounding noted; no negatives."
-      },
-      "tm-rough-shares": {
-        "answer": "yes",
-        "evidence": "Headline is Alaska's 38% share, shown by the big blue box; the slide does not ask for exact ranking of similar boxes like Arizona 113 vs Nevada 110."
-      },
-      "tm-largest-first": {
-        "answer": "yes",
-        "evidence": "Alaska 566 top left, then Texas 262 and California 156; bottom row Montana 146, New Mexico 121, Arizona 113, Nevada 110 falling to bottom right."
-      },
-      "tm-near-square": {
-        "answer": "yes",
-        "evidence": "Widest ratio is Montana about 367x149 (2.5:1) and Alaska 716x306 (2.3:1); none near 4:1."
-      },
-      "tm-labelled-inside": {
-        "answer": "yes",
-        "evidence": "Each of the seven boxes has its state name in bold and its value beneath, inside the box; no tiny parts so no Other box is needed."
-      },
-      "tm-two-levels": {
-        "answer": "yes",
-        "evidence": "Single flat level of seven states, no groups or nesting, so at most two levels holds."
-      },
-      "tm-colour-one-job": {
-        "answer": "yes",
-        "evidence": "Only Alaska, the box the title names, is solid blue; the other six are the same pale grey, so colour has one job."
-      },
-      "tm-no-natural-order": {
-        "answer": "yes",
-        "evidence": "The parts are US states, which have no natural sequence a packed layout would scramble."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "State name sits at the top left inside its own box, so each label clearly names its box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels use plain state names and the title and subtitle refer to the same 'states' and 'land area' in everyday terms."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All box labels and values are set horizontally."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on the mid blue Alaska box (about 6:1) and near-black on pale grey boxes (well above 4.5:1)."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Values 566 in white on blue and the others in dark text on pale grey, all above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Alaska accounts for 38% of the seven largest states' land area' sits above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the finding the exhibit shows: Alaska's box is 38% of the total (566 of 1,475)."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives the measure (land area, thousands of square miles) and coverage (seven largest US states); time period does not apply to land area."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title and slate-grey subtitle on white are well above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Source names the Statistical Abstract of the United States and the dataset state.x77."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-grey source and total notes on white background are well above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Tiles are labelled with the full state names Alaska, Texas, California, Montana, New Mexico, Arizona, Nevada in the top-left of each pale grey tile, all fitting without truncation."
-      },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A grey 'Source: U.S. Department of Commerce, Statistical Abstract of the United States (state.x77 in R)' line sits below the treemap, followed by a total note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Treemap of seven states with names inside tiles at top-left; no horizontal bars with labels beside them."
-      }
-    },
-    "consulting": {
-      "tm-part-of-whole": {
-        "answer": "yes",
-        "evidence": "The seven boxes are the seven largest states, named in the subtitle; 'Total 1,475' stated, 566/1,475 = 38%, rounding note covers 1,474 sum."
-      },
-      "tm-rough-shares": {
-        "answer": "yes",
-        "evidence": "The point is that Alaska is the largest part at 38%; no claim hangs on near-equal boxes such as 113 vs 110."
-      },
-      "tm-largest-first": {
-        "answer": "yes",
-        "evidence": "Top row Alaska 566, Texas 262, California 156; bottom row 146, 121, 113, 110, shrinking toward bottom right."
-      },
-      "tm-near-square": {
-        "answer": "yes",
-        "evidence": "Alaska about 716x301 (2.4:1), Montana about 367x147 (2.5:1); every labelled box is well under 4:1."
-      },
-      "tm-labelled-inside": {
-        "answer": "yes",
-        "evidence": "Every box shows state name and number inside at top left; no parts small enough to need an Other box."
-      },
-      "tm-two-levels": {
-        "answer": "yes",
-        "evidence": "One flat level of states with no groups or nesting."
-      },
-      "tm-colour-one-job": {
-        "answer": "yes",
-        "evidence": "Only Alaska, which the title names, is bright blue; the other six are uniform light grey."
-      },
-      "tm-no-natural-order": {
-        "answer": "yes",
-        "evidence": "US states have no inherent order that packing would scramble."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each state name is printed in its own box so the reader knows what the box is."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "State names match the 'states' and 'land area' wording in the title and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels and values run horizontally."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on vivid blue Alaska box is about 5.7:1; near-black text on light grey boxes is far above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Values are white on blue (about 5.7:1) or near-black on light grey, both pass 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title 'Alaska accounts for 38% of the seven largest states' land area' above the boxes."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states Alaska is 38% of the area, which the large blue box shows (566 of 1,475)."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure and unit (land area, thousands of square miles) and coverage (seven largest US states); no period applies."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and mid-grey subtitle on white, both above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Statistical Abstract of the United States and state.x77 dataset."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey source and total lines on white background clear 4.5:1 (about 5.7:1)."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "State names including New Mexico and California are written in full in each light-grey tile beside the bright-blue Alaska tile."
-      },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "The Source line citing the U.S. Department of Commerce Statistical Abstract is visible beneath the treemap, above a 'Total 1,475' note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Bright-blue Alaska tile and gray tiles with in-tile labels; no horizontal bars."
-      }
-    },
-    "editorial": {
-      "tm-part-of-whole": {
-        "answer": "yes",
-        "evidence": "Boxes are the seven largest states named in the subtitle; 'Total 1,475' is stated and 38% matches 566/1,475; rounding note explains the 1,474 sum."
-      },
-      "tm-rough-shares": {
-        "answer": "yes",
-        "evidence": "Message is Alaska's dominant share, shown by the rust box about twice Texas; no fine comparison is required."
-      },
-      "tm-largest-first": {
-        "answer": "yes",
-        "evidence": "Alaska 566, Texas 262, California 156 across the top; 146, 121, 113, 110 below, falling toward bottom right."
-      },
-      "tm-near-square": {
-        "answer": "yes",
-        "evidence": "Largest aspect ratios are about 2.3:1 (Alaska) and 2.5:1 (Montana), under 4:1."
-      },
-      "tm-labelled-inside": {
-        "answer": "yes",
-        "evidence": "Each box has bold state name and value inside; nothing too small to label."
-      },
-      "tm-two-levels": {
-        "answer": "yes",
-        "evidence": "Flat single level, no groups."
-      },
-      "tm-colour-one-job": {
-        "answer": "yes",
-        "evidence": "Alaska alone in rust red, the box the headline names; the six others are one beige tone."
-      },
-      "tm-no-natural-order": {
-        "answer": "yes",
-        "evidence": "States carry no natural order."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names sit inside their own boxes at the top left."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain state names, consistent with 'states' and 'land area' in the title and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on rust Alaska box about 5.7:1; near-black on beige boxes very high."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White value on rust and dark values on beige both exceed 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title is clearly visible above the treemap."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title says Alaska is 38% of the seven largest states' land area, which is what the big rust box shows."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names the measure and unit (land area, thousands of square miles) and the coverage (seven largest US states); no time period applies."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title on cream and warm grey subtitle (about 5:1) on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the Statistical Abstract of the United States and state.x77."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey source and total lines on cream measure about 5:1, above 4.5:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On cream with a rust Alaska tile, all seven names (e.g. New Mexico, California) are complete in their beige tiles."
-      },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A warm grey Source line naming the U.S. Department of Commerce appears under the tiles, plus the total and rounding note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Rust Alaska tile and tan state tiles with in-tile labels; no horizontal bars."
-      }
-    },
-    "midnight": {
-      "tm-part-of-whole": {
-        "answer": "yes",
-        "evidence": "Seven boxes are the seven largest states named in the subtitle; 'Total 1,475' stated and 38% = 566/1,475; rounding note covers 1,474 sum."
-      },
-      "tm-rough-shares": {
-        "answer": "yes",
-        "evidence": "The point is Alaska's large share; the light blue box dominates and no exact comparison of near-equal boxes is asked."
-      },
-      "tm-largest-first": {
-        "answer": "yes",
-        "evidence": "Alaska 566 top left, Texas 262, California 156; bottom row 146 to 110 falling toward bottom right."
-      },
-      "tm-near-square": {
-        "answer": "yes",
-        "evidence": "Boxes run from about 1:1 to 2.5:1 (Montana, Alaska 2.3:1); none near 4:1."
-      },
-      "tm-labelled-inside": {
-        "answer": "yes",
-        "evidence": "Name and value appear inside all seven boxes; no tiny parts."
-      },
-      "tm-two-levels": {
-        "answer": "yes",
-        "evidence": "One flat level, no groups."
-      },
-      "tm-colour-one-job": {
-        "answer": "yes",
-        "evidence": "Only Alaska, which the title names, is light blue; the six others are one muted dark navy."
-      },
-      "tm-no-natural-order": {
-        "answer": "yes",
-        "evidence": "US states have no natural order."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each state name sits in its own box, top left."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "State names and 'land area' wording match the title and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy text on light blue Alaska box about 6.5:1; white text on dark navy boxes about 14:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Values are dark on light blue and white on dark navy, both well above 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold white title above the boxes."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title says Alaska is 38% of the seven largest states' land area, matching the dominant box (566 of 1,475)."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure and unit and the coverage of seven largest US states; time period not applicable."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light grey-blue subtitle on near-black navy exceed 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Statistical Abstract of the United States and state.x77."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue source and total lines on dark navy are about 7:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On navy, the white state labels in the dark tiles and the dark label on the light-blue Alaska tile are all complete."
-      },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "The muted grey-blue Source line citing the Statistical Abstract of the United States is visible below the treemap."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark treemap with a light-blue Alaska tile and navy state tiles; names sit inside the tiles, not beside horizontal bars."
-      }
-    },
-    "neutral": {
-      "tm-part-of-whole": {
-        "answer": "yes",
-        "evidence": "Seven boxes are the seven largest states per the subtitle; 'Total 1,475' stated and 566/1,475 = 38%; rounding noted; no negatives."
-      },
-      "tm-rough-shares": {
-        "answer": "yes",
-        "evidence": "Headline is Alaska's rough share, clear from the large blue box; no exact ranking of close boxes is needed."
-      },
-      "tm-largest-first": {
-        "answer": "yes",
-        "evidence": "Top row 566, 262, 156 then bottom row 146, 121, 113, 110, descending to bottom right."
-      },
-      "tm-near-square": {
-        "answer": "yes",
-        "evidence": "Widest boxes are Alaska about 2.3:1 and Montana about 2.5:1, under the 4:1 limit."
-      },
-      "tm-labelled-inside": {
-        "answer": "yes",
-        "evidence": "Each of seven boxes carries name and value inside; no Other box needed."
-      },
-      "tm-two-levels": {
-        "answer": "yes",
-        "evidence": "Only one level of states, no groups."
-      },
-      "tm-colour-one-job": {
-        "answer": "yes",
-        "evidence": "Only Alaska, named in the title, is royal blue; the others are one pale grey."
-      },
-      "tm-no-natural-order": {
-        "answer": "yes",
-        "evidence": "States have no natural sequence."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "State names are inside their own boxes."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain state names agree with 'states' and 'land area' in the title and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is set horizontally."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on royal blue about 5.8:1; near-black on pale grey far above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White 566 on blue and dark values on pale grey pass 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold title above the treemap."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states Alaska's 38% share, which the large blue box shows."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure (land area, thousands of square miles) and coverage (seven largest US states); no period applies."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and grey subtitle on white are above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Statistical Abstract of the United States and state.x77."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey source and total lines on white about 5.9:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The seven state names, including New Mexico and California, are fully shown in the light tiles around the blue Alaska tile."
-      },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "A grey Source line appears directly under the treemap, followed by the 'Total 1,475' note."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: a treemap of seven rectangles (blue Alaska 566, grey Texas, California, Montana, etc.) with each state name and value placed inside its own tile at top left."
-      }
-    },
-    "technical": {
-      "tm-part-of-whole": {
-        "answer": "yes",
-        "evidence": "Seven boxes are the seven largest states named in the subtitle; total 1,475 stated, 38% = 566/1,475, rounding noted for the 1,474 sum."
-      },
-      "tm-rough-shares": {
-        "answer": "yes",
-        "evidence": "The message is Alaska's big share; the deep blue box is about twice Texas, no fine comparison needed."
-      },
-      "tm-largest-first": {
-        "answer": "yes",
-        "evidence": "Alaska 566, Texas 262, California 156 on top; 146, 121, 113, 110 below, falling to bottom right."
-      },
-      "tm-near-square": {
-        "answer": "yes",
-        "evidence": "Widest ratios about 2.3:1 (Alaska) and 2.5:1 (Montana), under 4:1."
-      },
-      "tm-labelled-inside": {
-        "answer": "yes",
-        "evidence": "Every box shows name and value inside; no tiny parts."
-      },
-      "tm-two-levels": {
-        "answer": "yes",
-        "evidence": "Flat single level with no groups."
-      },
-      "tm-colour-one-job": {
-        "answer": "yes",
-        "evidence": "Alaska alone in dark blue as the title names it; the rest share one pale blue-grey."
-      },
-      "tm-no-natural-order": {
-        "answer": "yes",
-        "evidence": "States have no natural order."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each state name is inside its own box."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain state names, consistent with 'states' and 'land area' in the headline and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White on deep blue Alaska box about 7.7:1; near-black on pale boxes far above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White 566 on deep blue and dark values on pale blue-grey exceed 4.5:1."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold dark title above the treemap."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Title states Alaska is 38% of the seven largest states' land area, visible in the big box."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle names measure, unit and coverage (land area of seven largest US states, thousands of square miles); no period applies."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black navy title and slate subtitle on near-white are above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names Statistical Abstract of the United States and state.x77."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source and total lines on near-white are about 7:1."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "On pale lavender with a deep-blue Alaska tile, labels such as New Mexico and California are complete and unclipped."
-      },
-      "source-line-present": {
-        "answer": "yes",
-        "evidence": "The slate Source line citing the U.S. Department of Commerce is clearly visible beneath the tiles."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Navy Alaska tile and pale tiles with in-tile names and values; no horizontal bars."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
@@ -1077,50 +529,1399 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+      "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
+      "images": {
+        "clinical": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+        "consulting": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+        "editorial": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+        "midnight": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+        "neutral": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+        "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+          "freshHash": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+          "freshHash": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+          "freshHash": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+          "freshHash": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+          "freshHash": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf",
+          "freshHash": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "Seven boxes are the seven largest states, named in the subtitle; 'Total 1,475' is stated and 566/1,475 = 38%; values 1,474 sum, rounding noted; no negatives."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "Headline is Alaska's 38% share, shown by the big blue box; the slide does not ask for exact ranking of similar boxes like Arizona 113 vs Nevada 110."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Alaska 566 top left, then Texas 262 and California 156; bottom row Montana 146, New Mexico 121, Arizona 113, Nevada 110 falling to bottom right."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "Widest ratio is Montana about 367x149 (2.5:1) and Alaska 716x306 (2.3:1); none near 4:1."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Each of the seven boxes has its state name in bold and its value beneath, inside the box; no tiny parts so no Other box is needed."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "Single flat level of seven states, no groups or nesting, so at most two levels holds."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Only Alaska, the box the title names, is solid blue; the other six are the same pale grey, so colour has one job."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "The parts are US states, which have no natural sequence a packed layout would scramble."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "State name sits at the top left inside its own box, so each label clearly names its box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain state names and the title and subtitle refer to the same 'states' and 'land area' in everyday terms."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All box labels and values are set horizontally."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on the mid blue Alaska box (about 6:1) and near-black on pale grey boxes (well above 4.5:1)."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values 566 in white on blue and the others in dark text on pale grey, all above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Alaska accounts for 38% of the seven largest states' land area' sits above the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the finding the exhibit shows: Alaska's box is 38% of the total (566 of 1,475)."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives the measure (land area, thousands of square miles) and coverage (seven largest US states); time period does not apply to land area."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and slate-grey subtitle on white are well above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names the Statistical Abstract of the United States and the dataset state.x77."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey source and total notes on white background are well above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Tiles are labelled with the full state names Alaska, Texas, California, Montana, New Mexico, Arizona, Nevada in the top-left of each pale grey tile, all fitting without truncation."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A grey 'Source: U.S. Department of Commerce, Statistical Abstract of the United States (state.x77 in R)' line sits below the treemap, followed by a total note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Treemap of seven states with names inside tiles at top-left; no horizontal bars with labels beside them."
+          }
+        },
+        "consulting": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "The seven boxes are the seven largest states, named in the subtitle; 'Total 1,475' stated, 566/1,475 = 38%, rounding note covers 1,474 sum."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The point is that Alaska is the largest part at 38%; no claim hangs on near-equal boxes such as 113 vs 110."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Top row Alaska 566, Texas 262, California 156; bottom row 146, 121, 113, 110, shrinking toward bottom right."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "Alaska about 716x301 (2.4:1), Montana about 367x147 (2.5:1); every labelled box is well under 4:1."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Every box shows state name and number inside at top left; no parts small enough to need an Other box."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "One flat level of states with no groups or nesting."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Only Alaska, which the title names, is bright blue; the other six are uniform light grey."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "US states have no inherent order that packing would scramble."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each state name is printed in its own box so the reader knows what the box is."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "State names match the 'states' and 'land area' wording in the title and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels and values run horizontally."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on vivid blue Alaska box is about 5.7:1; near-black text on light grey boxes is far above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values are white on blue (about 5.7:1) or near-black on light grey, both pass 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Alaska accounts for 38% of the seven largest states' land area' above the boxes."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states Alaska is 38% of the area, which the large blue box shows (566 of 1,475)."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure and unit (land area, thousands of square miles) and coverage (seven largest US states); no period applies."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and mid-grey subtitle on white, both above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Statistical Abstract of the United States and state.x77 dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source and total lines on white background clear 4.5:1 (about 5.7:1)."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "State names including New Mexico and California are written in full in each light-grey tile beside the bright-blue Alaska tile."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "The Source line citing the U.S. Department of Commerce Statistical Abstract is visible beneath the treemap, above a 'Total 1,475' note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Bright-blue Alaska tile and gray tiles with in-tile labels; no horizontal bars."
+          }
+        },
+        "editorial": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "Boxes are the seven largest states named in the subtitle; 'Total 1,475' is stated and 38% matches 566/1,475; rounding note explains the 1,474 sum."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "Message is Alaska's dominant share, shown by the rust box about twice Texas; no fine comparison is required."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Alaska 566, Texas 262, California 156 across the top; 146, 121, 113, 110 below, falling toward bottom right."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "Largest aspect ratios are about 2.3:1 (Alaska) and 2.5:1 (Montana), under 4:1."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Each box has bold state name and value inside; nothing too small to label."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "Flat single level, no groups."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Alaska alone in rust red, the box the headline names; the six others are one beige tone."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "States carry no natural order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names sit inside their own boxes at the top left."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain state names, consistent with 'states' and 'land area' in the title and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on rust Alaska box about 5.7:1; near-black on beige boxes very high."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White value on rust and dark values on beige both exceed 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title is clearly visible above the treemap."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title says Alaska is 38% of the seven largest states' land area, which is what the big rust box shows."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names the measure and unit (land area, thousands of square miles) and the coverage (seven largest US states); no time period applies."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title on cream and warm grey subtitle (about 5:1) on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the Statistical Abstract of the United States and state.x77."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey source and total lines on cream measure about 5:1, above 4.5:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On cream with a rust Alaska tile, all seven names (e.g. New Mexico, California) are complete in their beige tiles."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A warm grey Source line naming the U.S. Department of Commerce appears under the tiles, plus the total and rounding note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Rust Alaska tile and tan state tiles with in-tile labels; no horizontal bars."
+          }
+        },
+        "midnight": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "Seven boxes are the seven largest states named in the subtitle; 'Total 1,475' stated and 38% = 566/1,475; rounding note covers 1,474 sum."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The point is Alaska's large share; the light blue box dominates and no exact comparison of near-equal boxes is asked."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Alaska 566 top left, Texas 262, California 156; bottom row 146 to 110 falling toward bottom right."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "Boxes run from about 1:1 to 2.5:1 (Montana, Alaska 2.3:1); none near 4:1."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Name and value appear inside all seven boxes; no tiny parts."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "One flat level, no groups."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Only Alaska, which the title names, is light blue; the six others are one muted dark navy."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "US states have no natural order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each state name sits in its own box, top left."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "State names and 'land area' wording match the title and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light blue Alaska box about 6.5:1; white text on dark navy boxes about 14:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Values are dark on light blue and white on dark navy, both well above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white title above the boxes."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title says Alaska is 38% of the seven largest states' land area, matching the dominant box (566 of 1,475)."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure and unit and the coverage of seven largest US states; time period not applicable."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light grey-blue subtitle on near-black navy exceed 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Statistical Abstract of the United States and state.x77."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue source and total lines on dark navy are about 7:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On navy, the white state labels in the dark tiles and the dark label on the light-blue Alaska tile are all complete."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "The muted grey-blue Source line citing the Statistical Abstract of the United States is visible below the treemap."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark treemap with a light-blue Alaska tile and navy state tiles; names sit inside the tiles, not beside horizontal bars."
+          }
+        },
+        "neutral": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "Seven boxes are the seven largest states per the subtitle; 'Total 1,475' stated and 566/1,475 = 38%; rounding noted; no negatives."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "Headline is Alaska's rough share, clear from the large blue box; no exact ranking of close boxes is needed."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Top row 566, 262, 156 then bottom row 146, 121, 113, 110, descending to bottom right."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "Widest boxes are Alaska about 2.3:1 and Montana about 2.5:1, under the 4:1 limit."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Each of seven boxes carries name and value inside; no Other box needed."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "Only one level of states, no groups."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Only Alaska, named in the title, is royal blue; the others are one pale grey."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "States have no natural sequence."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "State names are inside their own boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain state names agree with 'states' and 'land area' in the title and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is set horizontally."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on royal blue about 5.8:1; near-black on pale grey far above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White 566 on blue and dark values on pale grey pass 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title above the treemap."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states Alaska's 38% share, which the large blue box shows."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure (land area, thousands of square miles) and coverage (seven largest US states); no period applies."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and grey subtitle on white are above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Statistical Abstract of the United States and state.x77."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source and total lines on white about 5.9:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The seven state names, including New Mexico and California, are fully shown in the light tiles around the blue Alaska tile."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "A grey Source line appears directly under the treemap, followed by the 'Total 1,475' note."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a treemap of seven rectangles (blue Alaska 566, grey Texas, California, Montana, etc.) with each state name and value placed inside its own tile at top left."
+          }
+        },
+        "technical": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "Seven boxes are the seven largest states named in the subtitle; total 1,475 stated, 38% = 566/1,475, rounding noted for the 1,474 sum."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The message is Alaska's big share; the deep blue box is about twice Texas, no fine comparison needed."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Alaska 566, Texas 262, California 156 on top; 146, 121, 113, 110 below, falling to bottom right."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "Widest ratios about 2.3:1 (Alaska) and 2.5:1 (Montana), under 4:1."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Every box shows name and value inside; no tiny parts."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "Flat single level with no groups."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Alaska alone in dark blue as the title names it; the rest share one pale blue-grey."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "States have no natural order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each state name is inside its own box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain state names, consistent with 'states' and 'land area' in the headline and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White on deep blue Alaska box about 7.7:1; near-black on pale boxes far above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White 566 on deep blue and dark values on pale blue-grey exceed 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold dark title above the treemap."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Title states Alaska is 38% of the seven largest states' land area, visible in the big box."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names measure, unit and coverage (land area of seven largest US states, thousands of square miles); no period applies."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black navy title and slate subtitle on near-white are above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names Statistical Abstract of the United States and state.x77."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source and total lines on near-white are about 7:1."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "On pale lavender with a deep-blue Alaska tile, labels such as New Mexico and California are complete and unclipped."
+          },
+          "source-line-present": {
+            "answer": "yes",
+            "evidence": "The slate Source line citing the U.S. Department of Commerce is clearly visible beneath the tiles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Navy Alaska tile and pale tiles with in-tile names and values; no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "tm-part-of-whole",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tm-rough-shares",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tm-largest-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tm-near-square",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tm-labelled-inside",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tm-two-levels",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tm-colour-one-job",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "tm-no-natural-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tm-part-of-whole",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tm-rough-shares",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tm-largest-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tm-near-square",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tm-labelled-inside",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tm-two-levels",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tm-colour-one-job",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "tm-no-natural-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tm-part-of-whole",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tm-rough-shares",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tm-largest-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tm-near-square",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tm-labelled-inside",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tm-two-levels",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tm-colour-one-job",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "tm-no-natural-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tm-part-of-whole",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tm-rough-shares",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tm-largest-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tm-near-square",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tm-labelled-inside",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tm-two-levels",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tm-colour-one-job",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "tm-no-natural-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tm-part-of-whole",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tm-rough-shares",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tm-largest-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tm-near-square",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tm-labelled-inside",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tm-two-levels",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tm-colour-one-job",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "tm-no-natural-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tm-part-of-whole",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tm-rough-shares",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tm-largest-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tm-near-square",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tm-labelled-inside",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tm-two-levels",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tm-colour-one-job",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "tm-no-natural-order",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-present",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
-      "freshHash": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
-      "freshHash": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
-      "freshHash": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
-      "freshHash": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
-      "freshHash": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf",
-      "freshHash": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

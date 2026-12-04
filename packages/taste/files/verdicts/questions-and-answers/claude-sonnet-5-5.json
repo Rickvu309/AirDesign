@@ -1,322 +1,14 @@
 {
   "block": "questions-and-answers",
-  "definition": "sha256:0b0fedee41f632a9dcdb794a3310a480bd71f86575a69d8b3c10d5fedb1dcf69",
+  "definition": "sha256:3822d4352580800282f54926ff521144215c9d35f8cf9c7fe7980993a981af47",
   "checklist": "sha256:f8143b32a9af13aa44674b7cc3d1e8df71f5d7a3909cc32fd1b528c9ddc3c50f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:f93ea83e2c4f9dbe3c73785b6d5e3d93d0d0acbeaa078422d7ee20b0de603194",
-    "consulting": "sha256:55cba86b8ccd502c9b9f6ac00c83d63b37a771603e316edae6026fccc440c6b9",
-    "editorial": "sha256:78494797a2ea3712390d7d13ca164c6e2772d7f5f03e7602672e400be4826ce5",
-    "midnight": "sha256:1beaaae2d10f1b029332c4d3628d47fb8f3e623cb21d7dbf8fad75c3b076ac2c",
-    "neutral": "sha256:c6bf6117dee54f327a4282dbecacd387b2541044039613a8f66965b84d42760c",
-    "technical": "sha256:51b8e41ae278fba1bea90c5009dc1dad2294861e3dad3a95711502d20dcbdc15"
-  },
-  "answers": {
-    "clinical": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "Four first-person staff questions such as 'Will anyone lose their role?' and 'Who pays to relocate?' read as things relocating agents would ask, not headings."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "'No. All 140 agents keep their roles' leads with the no; 'Billing moves in March' and 'We cover up to €8,000' give the fact immediately."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Questions are bold dark text in a left column at x=120 while answers are regular weight in a separate column at x=712."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "Each answer sits on the same baseline as its question across the two columns, in order: role, move date, relocation cost, wait times."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "All four questions concern the move of support to Porto, matching the title 'All 140 agents keep their roles as support moves to Porto'."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "Every answer is a single line, the longest being 'They should drop from six hours to two with every shift fully staffed.'"
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "Plain short sentences with concrete figures (€8,000, three months' rent, March, June) and no marketing adjectives."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart or diagram labels are shown; the slide is a plain two-column list of questions and answers."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels exist here; the slide holds only a title and four question-answer text rows."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels; the slide shows left-aligned bold questions beside plain answers."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels are shown; the slide is only a title and question-answer text on white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title and question text on a plain white background gives very high contrast, well above 4.5:1."
-      }
-    },
-    "consulting": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "'When do we move?' and 'What happens to wait times?' are the plain worries of staff and managers affected by the Porto move, not rephrased section headings."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "The first answer opens 'No.' to the role question; the cost answer opens with the figure 'We cover up to €8,000 per person'; the timing answer opens with 'Billing moves in March'."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Questions are set in bold navy-black in a left column starting at x=120, clearly heavier than the regular-weight answers in the right column."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "Four rows, each answer level with its question at y of about 396, 483, 570 and 656, in the same order down the slide."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "All four rows concern the support team's move to Porto, as the title 'All 140 agents keep their roles as support moves to Porto' states."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "Each answer fits on one line; the longest, about wait times, is a single sentence ending at x=1498."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "Short declarative sentences with specific numbers (140, March, June, €8,000, six hours to two) and no promotional wording."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels appear; the slide shows only a title and a two-column list of questions and answers."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit with labels is present; the content is four question and answer text rows under a title."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels exist; the slide shows bold questions next to plain answers."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels are shown; only title and Q&A text sit on a white page."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Very dark navy title and bold question text on white background, a contrast ratio far above 4.5:1."
-      }
-    },
-    "editorial": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "'Who pays to relocate?' and 'Will anyone lose their role?' are blunt questions a worried agent would say aloud, in everyday words on a cream page."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "Answers start with 'No.', 'Billing moves in March.', 'We cover up to €8,000' and 'They should drop from six hours to two', each giving the answer before detail."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Questions are bold sans text in the left column while the answers in the right column at x=712 are noticeably lighter weight."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "Each answer is level with its question on one row (y about 393, 481, 568, 655), and the four rows keep the same order."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "Every question is about support staff moving to Porto, the subject named by the bold title at the top left."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "All four answers are one line each; none wraps, the longest ends near x=1530."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "Plain statements with concrete numbers (€8,000, three months' rent, six hours to two) and no sales phrasing."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart labels are present; the slide is a cream page with a title and four Q and A rows."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels exist here; the slide is text rows pairing questions with answers."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No bars or category labels appear; the slide shows a left column of questions and a right column of answers."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels are drawn; the only text is a title and Q and A rows on cream."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and question text on a warm off-white background has contrast far above 4.5:1."
-      }
-    },
-    "midnight": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "On the dark navy slide, 'When do we move?' and 'What happens to wait times?' are casual, direct staff questions rather than headings turned into questions."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "'No.' opens the first answer, 'Billing moves in March.' gives the date at once, and 'We cover up to €8,000 per person' leads with the amount."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Questions are bold white in the left column, while answers are lighter-weight white text in a second column starting at x=712."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "Every answer shares its question's row (y about 392, 479, 566, 653), and the four pairs run in matching order."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "All questions relate to the Porto move that the white title names, covering roles, timing, relocation cost and wait times."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "Each answer is a single line of text; none wraps, and the longest ends at about x=1530."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "Short plain sentences with figures such as 'six hours to two' and 'three months' rent', and no sales wording."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No chart labels are present; the dark slide holds only a title and four question-answer rows."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels appear; the slide is plain two-column Q and A text on dark navy."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels; the slide shows white questions beside white answers on navy."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels are shown; the slide contains only title and Q and A text on navy."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White bold title and question text on a very dark navy background gives contrast well above 4.5:1."
-      }
-    },
-    "neutral": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "'Will anyone lose their role?' and 'Who pays to relocate?' are the concrete concerns of employees facing relocation, worded as people would ask them."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "The role answer begins with 'No.', the date answer with 'Billing moves in March.', and the wait-time answer with the claim 'They should drop from six hours to two'."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Black bold questions stand in the left column at x=120, with regular-weight answers in a separate right column on white."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "Answers align on the same line as their questions (y about 389, 475, 561, 647) and follow the same top-to-bottom order."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "The four questions all deal with the support move to Porto given in the title, from job security to relocation pay."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "Each of the four answers fits on a single line, and the longest, about wait times, spans x=712 to 1530 on the white slide."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "Direct plain sentences such as 'We cover up to €8,000 per person, plus three months' rent', with no hype or jargon."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No labels on an exhibit are shown; the white slide has a title and four text rows of questions and answers."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "There is no exhibit carrying labels; the slide shows only a bold title and Q and A text pairs."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels are present; the slide shows two aligned text columns instead."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels appear; the slide has only dark title and Q and A text on white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black bold title and questions on pure white give contrast of roughly 16:1, well above the 4.5:1 minimum."
-      }
-    },
-    "technical": {
-      "qa-real-questions": {
-        "answer": "yes",
-        "evidence": "On a pale blue-white page, 'Will anyone lose their role?' and 'What happens to wait times?' are questions agents would genuinely raise about the move, not section titles."
-      },
-      "qa-answer-first": {
-        "answer": "yes",
-        "evidence": "Answers open with 'No.', 'Billing moves in March.', '€8,000 per person' in the first clause and 'They should drop from six hours to two', the claim before any extra detail."
-      },
-      "qa-questions-scannable": {
-        "answer": "yes",
-        "evidence": "Questions are heavy bold dark-navy text in the left column (x=121), distinct from the regular-weight answers starting at x=712."
-      },
-      "qa-paired": {
-        "answer": "yes",
-        "evidence": "Each answer is on its question's line (y about 385, 468, 551, 634), with the rows in the same order and tighter spacing than other styles."
-      },
-      "qa-one-topic": {
-        "answer": "yes",
-        "evidence": "Every row concerns the support team's move to Porto, the topic given in the bold title 'All 140 agents keep their roles as support moves to Porto'."
-      },
-      "qa-answer-short": {
-        "answer": "yes",
-        "evidence": "All four answers fit on one line; the longest runs from x=712 to about x=1578 without wrapping."
-      },
-      "qa-clear-language": {
-        "answer": "yes",
-        "evidence": "Plain factual sentences with dates and amounts (March, June, €8,000, three months' rent) and no sales language."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels exist; the slide is a title above four question and answer text rows."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No labelled exhibit is present; the slide shows only a title and paired Q and A text columns."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars or category labels appear; the slide has bold questions on the left and answers on the right."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels are drawn; the slide holds only a title and Q and A text on pale blue-white."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy bold title and question text on a near-white blue-tinted background gives contrast well above 4.5:1."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:f7847c3fceb0e8d006415d60e0dc6724a804dd71c53e4fc697de6be9704e112a",
@@ -1137,6 +829,755 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:0b0fedee41f632a9dcdb794a3310a480bd71f86575a69d8b3c10d5fedb1dcf69",
+      "checklist": "sha256:f8143b32a9af13aa44674b7cc3d1e8df71f5d7a3909cc32fd1b528c9ddc3c50f",
+      "images": {
+        "clinical": "sha256:f93ea83e2c4f9dbe3c73785b6d5e3d93d0d0acbeaa078422d7ee20b0de603194",
+        "consulting": "sha256:55cba86b8ccd502c9b9f6ac00c83d63b37a771603e316edae6026fccc440c6b9",
+        "editorial": "sha256:78494797a2ea3712390d7d13ca164c6e2772d7f5f03e7602672e400be4826ce5",
+        "midnight": "sha256:1beaaae2d10f1b029332c4d3628d47fb8f3e623cb21d7dbf8fad75c3b076ac2c",
+        "neutral": "sha256:c6bf6117dee54f327a4282dbecacd387b2541044039613a8f66965b84d42760c",
+        "technical": "sha256:51b8e41ae278fba1bea90c5009dc1dad2294861e3dad3a95711502d20dcbdc15"
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "Four first-person staff questions such as 'Will anyone lose their role?' and 'Who pays to relocate?' read as things relocating agents would ask, not headings."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "'No. All 140 agents keep their roles' leads with the no; 'Billing moves in March' and 'We cover up to €8,000' give the fact immediately."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Questions are bold dark text in a left column at x=120 while answers are regular weight in a separate column at x=712."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Each answer sits on the same baseline as its question across the two columns, in order: role, move date, relocation cost, wait times."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All four questions concern the move of support to Porto, matching the title 'All 140 agents keep their roles as support moves to Porto'."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Every answer is a single line, the longest being 'They should drop from six hours to two with every shift fully staffed.'"
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain short sentences with concrete figures (€8,000, three months' rent, March, June) and no marketing adjectives."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or diagram labels are shown; the slide is a plain two-column list of questions and answers."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels exist here; the slide holds only a title and four question-answer text rows."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels; the slide shows left-aligned bold questions beside plain answers."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are shown; the slide is only a title and question-answer text on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and question text on a plain white background gives very high contrast, well above 4.5:1."
+          }
+        },
+        "consulting": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "'When do we move?' and 'What happens to wait times?' are the plain worries of staff and managers affected by the Porto move, not rephrased section headings."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The first answer opens 'No.' to the role question; the cost answer opens with the figure 'We cover up to €8,000 per person'; the timing answer opens with 'Billing moves in March'."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Questions are set in bold navy-black in a left column starting at x=120, clearly heavier than the regular-weight answers in the right column."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Four rows, each answer level with its question at y of about 396, 483, 570 and 656, in the same order down the slide."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All four rows concern the support team's move to Porto, as the title 'All 140 agents keep their roles as support moves to Porto' states."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Each answer fits on one line; the longest, about wait times, is a single sentence ending at x=1498."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Short declarative sentences with specific numbers (140, March, June, €8,000, six hours to two) and no promotional wording."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels appear; the slide shows only a title and a two-column list of questions and answers."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit with labels is present; the content is four question and answer text rows under a title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels exist; the slide shows bold questions next to plain answers."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are shown; only title and Q&A text sit on a white page."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Very dark navy title and bold question text on white background, a contrast ratio far above 4.5:1."
+          }
+        },
+        "editorial": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "'Who pays to relocate?' and 'Will anyone lose their role?' are blunt questions a worried agent would say aloud, in everyday words on a cream page."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Answers start with 'No.', 'Billing moves in March.', 'We cover up to €8,000' and 'They should drop from six hours to two', each giving the answer before detail."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Questions are bold sans text in the left column while the answers in the right column at x=712 are noticeably lighter weight."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Each answer is level with its question on one row (y about 393, 481, 568, 655), and the four rows keep the same order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "Every question is about support staff moving to Porto, the subject named by the bold title at the top left."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "All four answers are one line each; none wraps, the longest ends near x=1530."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain statements with concrete numbers (€8,000, three months' rent, six hours to two) and no sales phrasing."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels are present; the slide is a cream page with a title and four Q and A rows."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels exist here; the slide is text rows pairing questions with answers."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars or category labels appear; the slide shows a left column of questions and a right column of answers."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are drawn; the only text is a title and Q and A rows on cream."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and question text on a warm off-white background has contrast far above 4.5:1."
+          }
+        },
+        "midnight": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "On the dark navy slide, 'When do we move?' and 'What happens to wait times?' are casual, direct staff questions rather than headings turned into questions."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "'No.' opens the first answer, 'Billing moves in March.' gives the date at once, and 'We cover up to €8,000 per person' leads with the amount."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Questions are bold white in the left column, while answers are lighter-weight white text in a second column starting at x=712."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Every answer shares its question's row (y about 392, 479, 566, 653), and the four pairs run in matching order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "All questions relate to the Porto move that the white title names, covering roles, timing, relocation cost and wait times."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Each answer is a single line of text; none wraps, and the longest ends at about x=1530."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Short plain sentences with figures such as 'six hours to two' and 'three months' rent', and no sales wording."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels are present; the dark slide holds only a title and four question-answer rows."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels appear; the slide is plain two-column Q and A text on dark navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels; the slide shows white questions beside white answers on navy."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are shown; the slide contains only title and Q and A text on navy."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White bold title and question text on a very dark navy background gives contrast well above 4.5:1."
+          }
+        },
+        "neutral": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "'Will anyone lose their role?' and 'Who pays to relocate?' are the concrete concerns of employees facing relocation, worded as people would ask them."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "The role answer begins with 'No.', the date answer with 'Billing moves in March.', and the wait-time answer with the claim 'They should drop from six hours to two'."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Black bold questions stand in the left column at x=120, with regular-weight answers in a separate right column on white."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Answers align on the same line as their questions (y about 389, 475, 561, 647) and follow the same top-to-bottom order."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "The four questions all deal with the support move to Porto given in the title, from job security to relocation pay."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "Each of the four answers fits on a single line, and the longest, about wait times, spans x=712 to 1530 on the white slide."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Direct plain sentences such as 'We cover up to €8,000 per person, plus three months' rent', with no hype or jargon."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No labels on an exhibit are shown; the white slide has a title and four text rows of questions and answers."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "There is no exhibit carrying labels; the slide shows only a bold title and Q and A text pairs."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels are present; the slide shows two aligned text columns instead."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels appear; the slide has only dark title and Q and A text on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black bold title and questions on pure white give contrast of roughly 16:1, well above the 4.5:1 minimum."
+          }
+        },
+        "technical": {
+          "qa-real-questions": {
+            "answer": "yes",
+            "evidence": "On a pale blue-white page, 'Will anyone lose their role?' and 'What happens to wait times?' are questions agents would genuinely raise about the move, not section titles."
+          },
+          "qa-answer-first": {
+            "answer": "yes",
+            "evidence": "Answers open with 'No.', 'Billing moves in March.', '€8,000 per person' in the first clause and 'They should drop from six hours to two', the claim before any extra detail."
+          },
+          "qa-questions-scannable": {
+            "answer": "yes",
+            "evidence": "Questions are heavy bold dark-navy text in the left column (x=121), distinct from the regular-weight answers starting at x=712."
+          },
+          "qa-paired": {
+            "answer": "yes",
+            "evidence": "Each answer is on its question's line (y about 385, 468, 551, 634), with the rows in the same order and tighter spacing than other styles."
+          },
+          "qa-one-topic": {
+            "answer": "yes",
+            "evidence": "Every row concerns the support team's move to Porto, the topic given in the bold title 'All 140 agents keep their roles as support moves to Porto'."
+          },
+          "qa-answer-short": {
+            "answer": "yes",
+            "evidence": "All four answers fit on one line; the longest runs from x=712 to about x=1578 without wrapping."
+          },
+          "qa-clear-language": {
+            "answer": "yes",
+            "evidence": "Plain factual sentences with dates and amounts (March, June, €8,000, three months' rent) and no sales language."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels exist; the slide is a title above four question and answer text rows."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labelled exhibit is present; the slide shows only a title and paired Q and A text columns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels appear; the slide has bold questions on the left and answers on the right."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are drawn; the slide holds only a title and Q and A text on pale blue-white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold title and question text on a near-white blue-tinted background gives contrast well above 4.5:1."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "qa-real-questions",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-answer-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-questions-scannable",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-paired",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-one-topic",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-answer-short",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "qa-clear-language",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-real-questions",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-answer-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-questions-scannable",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-paired",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-one-topic",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-answer-short",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "qa-clear-language",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-real-questions",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-answer-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-questions-scannable",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-paired",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-one-topic",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-answer-short",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "qa-clear-language",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-real-questions",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-answer-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-questions-scannable",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-paired",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-one-topic",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-answer-short",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "qa-clear-language",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-real-questions",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-answer-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-questions-scannable",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-paired",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-one-topic",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-answer-short",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "qa-clear-language",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-real-questions",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-answer-first",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-questions-scannable",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-paired",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-one-topic",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-answer-short",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "qa-clear-language",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the note polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }

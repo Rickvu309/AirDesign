@@ -228,6 +228,22 @@ export async function partCatalog(repo, wanted = []) {
       ),
     )
   }
+  if (specimens.has("note")) {
+    const kit = kitFor({ name: "part page" }, { theme, variables })
+    const samples = [
+      ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "Priorities and pilot agreed", emphasis })),
+      ...textCases.map(([hard, text]) => ({ hard, text })),
+    ]
+    specimens.set(
+      "note",
+      samples.flatMap(({ hard, ...sample }) =>
+        ["small", "regular"].map((size) => {
+          const props = { ...sample, size }
+          return { props, hard, node: kit.part("note", props) }
+        }),
+      ),
+    )
+  }
   if (specimens.has("tick")) {
     specimens.set("tick", tickSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   }

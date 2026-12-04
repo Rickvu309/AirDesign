@@ -1,556 +1,560 @@
 {
   "block": "treemap",
-  "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+  "definition": "sha256:d3514d49ef159d6935ca5db98da15a5959115ea533aea0598bac4e7f55ba16fb",
   "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
+  "date": "2026-12-04",
+  "images": {
+    "clinical": "sha256:54904f349e58a54e623eba8028cac98d3ab585aee30bfd66429b87b840b52af6",
+    "consulting": "sha256:9dfa453e03cd04cb2648102e69faaefe3d1cb4962a4dadca0e2e29f336a94a4e",
+    "editorial": "sha256:5aef3344a7fe3f44f553208665eeae26e51eeb8472e25403445ffb1222910259",
+    "midnight": "sha256:224c7d2d8fcb1821429ebe96d376151ebb0212faedbdbf3bb5b2afdbd45b6a83",
+    "neutral": "sha256:70d26f24908a09f7b1c90586c7c4560644ce92e06c4fc690a23c7a54b53df37a",
+    "technical": "sha256:51121e6008bfee9f002a1f30967a8e3a0a10043312b0da34a0b290f83fd92ae2"
+  },
   "answers": {
     "clinical": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The subtitle defines the whole as the seven largest US states’ land area, all seven values are positive, and the footnote states a total of 1,475 thousand square miles."
+        "evidence": "The subtitle defines the whole as the combined land area of seven US states, and the line under the tiles gives 1,475 for the positive entries."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The title calls out Alaska’s 38% and the blue area makes its roughly two-fifths share the visual focus."
+        "evidence": "The blue tile fills most of the upper band and reads as a little under two-fifths of the entire chart, which is the share called out above it."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Top row values fall from 566 to 262 to 156, then bottom row values fall from 146 to 121 to 113 to 110."
+        "evidence": "The widest tile starts in the upper left at 566, then the top row falls to 262 and 156 before the second row begins at 146."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "The most elongated tile is Montana at about 2.5:1, with no labelled tile near 4:1."
+        "evidence": "The shallow Montana tile is among the widest relative to its height at roughly three and a third to one, and California is almost square."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "Each tile contains a full state name and number, including Nevada 110 in the smallest tile."
+        "evidence": "Even the far-right bottom tile has both Nevada and 110 inset from its edges, just as the other six tiles contain their own names and values."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "The seven state tiles form one flat level without nested group rectangles."
+        "evidence": "All seven state rectangles meet at white gutters in one flat partition, with no intermediate group or nested subdivision."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Alaska, the state singled out in the headline, is blue and all six other tiles share a muted blue-gray fill."
+        "evidence": "The saturated blue points to the headline's Alaska tile, and Texas through Nevada all use a common pale gray fill."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "The states are nominal geographic categories and can be packed by size."
+        "evidence": "Alaska, Texas and California are individual geographic categories, so arranging them by area preserves any meaning their names carry."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name sits within its own clearly bounded rectangle, immediately above its value."
+        "evidence": "The 262 is directly below Texas inside the middle box of the upper band, with a white seam separating it from California's text."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The highlighted tile says Alaska, matching the headline, and the other labels also use full state names."
+        "evidence": "The highlighted box says Alaska in full, the same name used in the headline, and the other labels likewise spell out state names."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The names and values all read left to right, including those in tall California."
+        "evidence": "New Mexico reads left to right on one line in its lower tile, and the other state names and numbers run in the same direction."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There is no very long category name. California and New Mexico are both short enough for single-line headings inside their boxes."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit uses packed tiles with internal labels and contains no horizontal bars."
+        "evidence": "There are no category labels beside horizontal bars. The state names sit at the upper-left corners of tiled rectangles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White Alaska text on blue measures 6.38:1 and dark names on muted tiles measure 13.02:1."
+        "evidence": "The white Alaska lettering is clear on the deep blue, while dark labels like Arizona have strong contrast against their light tile fills."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The white 566 has 6.38:1 contrast and the dark values on light tiles have 13.02:1."
+        "evidence": "The small 566 appears in bright white over blue, and the dark 121 is readily legible on the gray New Mexico tile."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A prominent bold sentence about Alaska’s 38% share titles the treemap."
+        "evidence": "A bold line beginning with Alaska accounts for 38% heads the chart above the smaller land-area line."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline identifies Alaska’s 38% share, supported by 566 out of the stated 1,475 total."
+        "evidence": "The headline states Alaska's 38% share and the exhibit supports it with a uniquely highlighted tile visibly larger than Texas."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle specifies land area in thousands of square miles for the seven largest US states in a single geographic snapshot."
+        "evidence": "The subtitle defines coverage as the seven largest US states and specifies land area in thousands of square miles, with no time series shown."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Against white, the title measures 14.42:1 and the subtitle 6.37:1."
+        "evidence": "Both the nearly black headline and the slate subtitle show clearly on the white slide immediately above the chart."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "A separate source line is visible beneath the line starting Total 1,475 at the left of the slide."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The line names the Statistical Abstract of the United States and explicitly points to state.x77 in R."
+        "evidence": "The footer identifies the Statistical Abstract of the United States and gives state.x77 in R as a dataset identifier."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The blue-gray source text measures 6.37:1 against white."
+        "evidence": "The blue-gray source lettering, including the short parenthetical at the end, remains distinct on the white footer."
       }
     },
     "consulting": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "Seven positive state areas fill the rectangle, and the slide names the seven-state land-area whole and gives its total as 1,475."
+        "evidence": "The 38% statement refers to the seven largest states' land area, and the positive tile figures have a printed total of 1,475 directly below."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The headline and single bright blue tile communicate Alaska’s approximate share, with close values among smaller states peripheral to the message."
+        "evidence": "A reader sees one electric-blue area taking up a large piece of the chart before looking at the nearby bottom-row figures 113 and 110."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Alaska, Texas and California fill the top row in descending area, and the bottom row declines from Montana to Nevada."
+        "evidence": "Texas and California follow the dominant left-hand tile across the top, and the lower tier contracts from Montana to Nevada."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "Montana is the widest relative to its height at about 2.5:1, below the rule’s 4:1 limit."
+        "evidence": "The top-right California rectangle is a little taller than wide, while even the broad blue Alaska rectangle is only a little over three heights wide."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "Seven names and their corresponding values appear in the upper-left corners of the seven tiles."
+        "evidence": "The two smallest boxes show Arizona with 113 and Nevada with 110 on inner lines, and every larger box uses the same two-line placement."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "All state rectangles are peers, with no nested groups or group headings."
+        "evidence": "The three upper rectangles and four lower rectangles are all individual states in the same partition, without cluster headings or child boxes."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Bright blue singles out Alaska as named in the headline, and every other tile uses the same light gray."
+        "evidence": "The vivid blue ends at Alaska's right and bottom borders, leaving the entire Texas-to-Nevada remainder in one quiet gray."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "The categories are individual states with no inherent sequence."
+        "evidence": "The bottom row contains Montana, New Mexico, Arizona and Nevada, all state names whose sequence in this graphic is set by land area."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The label Texas and its 262 are enclosed by the same tile, as are the other name-value pairs."
+        "evidence": "At the far right the inset California and 156 occupy the upper tile, well above the separate Nevada text."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Alaska is spelled the same in the title and tile, and the remaining tiles use familiar full state names."
+        "evidence": "The chart's blue label repeats the headline's Alaska exactly, and the gray cells use ordinary names such as New Mexico."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Every category and value label is set horizontally across its rectangle."
+        "evidence": "The compact California column still sets its name on a level line above 156, matching the orientation throughout."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "Even California and New Mexico fit at full length, so no very long category label needs shortening."
+        "evidence": "Very long category names are absent. The two-word New Mexico fits comfortably in the lower strip with space after the final letter."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The labels are internal to treemap rectangles and there are no adjacent bar categories."
+        "evidence": "No categories sit beside horizontal bars. Here Montana and the other labels start inside the colored areas with their values below."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The white name on blue measures 5.69:1 and dark names on light gray measure 15.24:1."
+        "evidence": "Bright white letters stand out at the start of the blue block, and the near-black Nevada lettering is sharp against the flat gray."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The contrast of the numerals is 5.69:1 in Alaska and 15.24:1 in the gray rectangles."
+        "evidence": "The white 566 is easy to distinguish on the electric blue fill and the dark 262 has ample contrast on its pale gray field."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "A bold Alaska finding appears above the subtitle and tile grid."
+        "evidence": "The heavy black 38% headline is the first line above the blue block, immediately recognizable as the title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline says Alaska accounts for 38%, consistent with the dominant 566 tile and total of 1,475."
+        "evidence": "The title names Alaska and quantifies its share, which the chart illustrates by giving the matching blue tile the largest area."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle gives the measure, thousands-of-square-miles unit and seven-largest-US-states coverage for a single area comparison."
+        "evidence": "The line below the finding identifies US states as the geography and thousands of square miles as the unit of land area in this snapshot."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The headline is 17.37:1 and the gray subtitle is 5.83:1 on white."
+        "evidence": "The strong black title and the smaller charcoal measure line both stand distinctly against the blank white area."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "The lowest printed line begins Source and appears in full under the rounding note."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source text gives the publication name and names the state.x77 dataset in R."
+        "evidence": "The line names the Department of Commerce's Statistical Abstract and ends with the concrete R table name state.x77."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Gray attribution text against the white slide measures 5.83:1."
+        "evidence": "The smaller charcoal line can be read from the Source prefix to the final R parenthesis on the white margin."
       }
     },
     "editorial": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The subtitle names the combined land area of the seven largest US states, all values are positive and the note states 1,475."
+        "evidence": "The graphic labels the scope above the rust-and-beige partition and gives a combined 1,475 below it. Each state quantity is positive."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The rusty Alaska tile makes a roughly two-fifths share conspicuous, matching the headline’s focus on the largest part."
+        "evidence": "The rust area dominates the display and corresponds to the headline percentage, while the beige bottom row is visually secondary."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "Alaska anchors the upper left at 566, and the two rows descend across to the smallest tile, Nevada at 110."
+        "evidence": "The rust rectangle begins the top line, California caps that line at 156, and the thinner tier underneath runs from 146 down to 110."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "The longest aspect ratio is about 2.5:1 in the Montana tile, and even the tall California tile is well within 4:1."
+        "evidence": "Montana and Alaska are the visibly elongated rectangles but are each still about three times as wide as high, with no thin sliver among the labels."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "Every tile displays its state name with its numeric value immediately beneath, including the small bottom-row tiles."
+        "evidence": "The beige tiles show text in pairs such as Montana over 146, and Alaska has its white two-line pair entirely within the rust area."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "All divisions are individual states at the same level, with no subtiles or group headings."
+        "evidence": "The cream seams bound seven named state cells, each a terminal box with no second set of boundaries drawn inside it."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Rust marks the headline’s Alaska tile and the other six rectangles all share a muted beige fill."
+        "evidence": "Rust is reserved for Alaska, the only state singled out in the title, and the remaining rectangles form an even beige field."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "The state names are distinct places without a natural progression imposed on the layout."
+        "evidence": "Labels such as Texas and California identify places without a chronological or stepwise sequence to preserve."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each state name is fully contained in the tile whose area and value it identifies."
+        "evidence": "The Arizona text and 113 are nestled together inside the beige rectangle immediately left of Nevada, separated by the cream gutter."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The accent tile repeats Alaska from the headline, and the kinds of entities being compared are plainly named states."
+        "evidence": "Alaska appears unchanged from the headline to its tile, with full place names such as California used elsewhere in the map."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "All tile names and values are upright on horizontal baselines."
+        "evidence": "The white Alaska lettering and the beige tiles' dark lettering are set across the page, including the numbers on their own horizontal lines."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "The full state names fit comfortably and there is no very long category name."
+        "evidence": "There are no very long category names. The broadest word groups, including New Mexico, fit intact on one line."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The exhibit contains area tiles with internal labels and no horizontal bars."
+        "evidence": "No category text sits beside horizontal bars. California and its value are set inside an upper beige rectangle."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Light text on the rust tile measures 5.31:1, and dark labels on beige measure 13.44:1."
+        "evidence": "The white name on the rust tile and dark New Mexico on beige both have clear separation from their immediate fills."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 566 in rust measures 5.31:1 and the numbers on beige measure 13.44:1."
+        "evidence": "The numerals 566 are white against the dark rust, and the black 156 reads cleanly against the cream-toned tile."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold Alaska sentence above the smaller descriptive subtitle serves as the visible title."
+        "evidence": "The large dark sentence giving Alaska's share is visibly set apart above the lighter subtitle and the rust rectangle."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the 38% finding behind the highlighted Alaska tile, which shows 566 of the stated 1,475."
+        "evidence": "The title reports the 38% that Alaska contributes, and the only rust tile covers a comparable share of the chart's area."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies land area, its thousands-of-square-miles unit and the seven largest US states for the static comparison."
+        "evidence": "The second header line describes the area of seven US states and spells out thousands of square miles for the displayed comparison."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title measures 15.44:1 and the subtitle 5.98:1 against the warm off-white background."
+        "evidence": "The bold near-black finding and the dark brown-gray subtitle are both readable against the warm off-white above the diagram."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "The footer includes a Source line as a second distinct line on the warm margin beneath the chart."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The attribution cites the Statistical Abstract of the United States and names state.x77 in R."
+        "evidence": "After the department name, the footer spells out Statistical Abstract of the United States and gives state.x77 in parentheses."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The brown-gray source text on off-white measures 5.98:1."
+        "evidence": "The source uses a dark brown-gray that preserves the fine strokes of Statistical Abstract on the light cream background."
       }
     },
     "midnight": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The stated whole is land area of the seven largest US states, the total is given as 1,475 and every tile value is positive."
+        "evidence": "The heading defines the seven-state land-area comparison and the light text under the dark tiles gives 1,475 as the total of the nonnegative values."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The largest tile is by far the most prominent, underscoring the headline’s roughly two-fifths share for Alaska."
+        "evidence": "The light-blue Alaska block is readily seen as the leading share against the group of dark tiles, which supports the 38% takeaway."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "The upper row reads 566, 262 and 156, and the lower row continues with 146, 121, 113 and 110."
+        "evidence": "The largest light rectangle occupies the upper left, followed across by two smaller dark ones, then by the declining 146, 121, 113 and 110 row."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "Montana is the most elongated labelled tile at about 2.5:1, below the 4:1 benchmark."
+        "evidence": "The elongated lower-left slate tile still appears closer to three widths per height than four, and Texas is a short, broad rectangle."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "All seven rectangles contain both lines of their labels, down to Nevada 110 at bottom right."
+        "evidence": "Each dark tile contains a white name and number near its top-left corner, while the light Alaska tile contains its pair in dark ink."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "The treemap consists of one level of state tiles and has no nested group containers."
+        "evidence": "Dark gutters mark only the boundaries of individual state cells. No tile has internal subdivisions or a wrapping group label."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "One light blue rectangle highlights Alaska and six matching dark blue-gray rectangles recede."
+        "evidence": "Alaska alone is light blue against six matching deep slate tiles, using the fill to reinforce the named headline subject."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "The layout compares named states, which have no inherent sequential order."
+        "evidence": "The layout compares places such as Nevada and Montana, each a discrete state and independent of any time interval or process stage."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The upper-left name-value pair on each rectangle falls entirely within that rectangle."
+        "evidence": "Black Alaska and 566 sit together in the light rectangle, and white Texas and 262 sit beyond the dark vertical gutter in the next tile."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The highlight uses Alaska in both the tile and the title, and all remaining tile names are written in full."
+        "evidence": "The dark label on the emphasized tile reads Alaska, matching the first word of the white title. The other tiles also spell out state names."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The light and dark labels all run horizontally within their tiles."
+        "evidence": "Montana and 146 align on two left-to-right baselines, just like the pairs in the other slate tiles and the light blue one."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "There are no very long category names. New Mexico is fully visible on one line in the slate lower band."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "The category labels appear in treemap boxes and no horizontal bar chart is present."
+        "evidence": "There are no side labels for horizontal bars. The label pairs appear directly on the slate and light-blue parts of the treemap."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark Alaska lettering on light blue measures 6.68:1, and the light names on dark tiles measure 14.34:1."
+        "evidence": "The dark Alaska lettering stands against the lighter blue field, and the other state names appear bright white on slate."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The dark 566 on light blue has 6.68:1 contrast, and pale values on dark tiles have 14.34:1."
+        "evidence": "The black 566 is distinct on the periwinkle fill, and white figures such as Arizona's 113 remain distinct on the dark base."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bright bold Alaska sentence is the identifiable title at the top of the exhibit."
+        "evidence": "A bold white sentence about Alaska's share sits above the muted subtitle and opens the exhibit."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline states the main finding that Alaska accounts for 38%, supported by its 566 area and the stated 1,475 total."
+        "evidence": "The large pale-blue Alaska region makes the white headline's 38% claim visible as a share of the full set of tiles."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The muted subtitle states land area in thousands of square miles and identifies the seven largest US states in the comparison."
+        "evidence": "The subtitle names land area, restricts the comparison to the seven largest US states, and sets the unit at thousands of square miles."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "On the dark navy background, the headline measures 16.71:1 and the subtitle 7.35:1."
+        "evidence": "The navy slide has a white title and a visibly lighter blue-gray subtitle, with clean letter edges in both lines."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "Below the total, a separate blue-gray attribution runs along the bottom-left part of the dark slide."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source line specifies the Statistical Abstract of the United States and the state.x77 dataset in R."
+        "evidence": "The attribution on navy names the Statistical Abstract of the United States and points to the state.x77 dataset in R."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The muted blue-gray attribution has 7.35:1 contrast against dark navy."
+        "evidence": "Light blue-gray text at the bottom keeps even the parentheses around state.x77 in R legible on the navy background."
       }
     },
     "neutral": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The subtitle defines the combined land area of the seven largest US states, the tile values are all positive and the footnote gives a total of 1,475."
+        "evidence": "The seven tiles cover the combined land area named in the heading. They range from positive 110 to 566, with 1,475 printed below."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The prominent Alaska box and 38% headline direct attention to the largest share of the total."
+        "evidence": "The blue tile stands out from the pale lower strip as a large fraction of the entire exhibit, communicating the title's Alaska finding at a glance."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "The top-left Alaska tile is largest, the rows decline in area in reading order and Nevada is smallest in the bottom right."
+        "evidence": "The visual order starts with 566 at upper left and ends at 110 at lower right, with every intervening tile decreasing in area across its row."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "The longest shape is roughly 2.5 times as wide as it is high in Montana, comfortably within the limit."
+        "evidence": "California sits almost square at upper right, and the long lower Montana cell reads as a compact rectangle of a little more than three to one."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "Each of the seven tiles has room for its full category and its value, including 110 inside Nevada."
+        "evidence": "The blue cell begins with Alaska and 566, and even the compact pale Nevada cell holds both its name and 110 without crossing an edge."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "The chart uses an unnested level of seven states without any intermediate heading or group."
+        "evidence": "The chart is a flat seven-cell layout. Alaska spans most of the upper tier as an individual state without grouping the cells below it."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Blue identifies Alaska as the headline’s subject, while every other state uses the same pale gray."
+        "evidence": "The blue fill tracks the single Alaska emphasis in the title. Each neighboring state, large or small, is the same cool light gray."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "The states are nominal categories and the slide shows no time or process sequence."
+        "evidence": "The tiles are labeled with standalone states, such as Arizona and Nevada, with no bins, dates or phases associated with them."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The name and value appear together within each corresponding rectangle."
+        "evidence": "The bottom row's 121 hugs the New Mexico label in its own tile, with space and a white line before the adjacent Arizona label."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title and the largest tile both say Alaska, and the remaining names are ordinary state names."
+        "evidence": "The headline calls the state Alaska and the blue tile repeats that exact name, consistent with the rest of the full state names."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The text in each tile runs horizontally, regardless of the tile’s orientation."
+        "evidence": "Texas and 262 are on horizontal lines above one another in the upper gray cell, and every other pair has that orientation."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Very long category names do not occur. Each tile uses a short state name, including the two-word New Mexico."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category names sit beside bars. The text for New Mexico and Nevada is inset inside the lower row of rectangles."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The white Alaska label measures 5.90:1 against blue, and the dark category labels measure 16.00:1 against pale gray."
+        "evidence": "The neutral tiles carry near-black names on a very light fill, while Alaska reverses to white on its strong blue."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Alaska’s white 566 measures 5.90:1 and the values in pale tiles measure 16.00:1."
+        "evidence": "The light 566 contrasts with the dark blue, and the thin dark 110 remains readable over light gray at the lower right."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The bold sentence beginning with Alaska is separated from the chart by a smaller subtitle."
+        "evidence": "The heavy Alaska accounts for 38% sentence is the top line of the chart and sits distinctly above the lighter descriptor."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The headline conveys that Alaska makes up 38%, which matches its visually dominant tile and 566 out of 1,475."
+        "evidence": "The title gives Alaska's share of the seven-state total and the exhibit pictures that point with the largest, blue tile."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle identifies land area in thousands of square miles and defines coverage as the seven largest US states for this snapshot."
+        "evidence": "The subtitle specifies that the values describe US state land area in thousands of square miles and limits the set to seven states."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark headline on white measures 17.63:1, and the gray subtitle measures 5.96:1."
+        "evidence": "The bold near-black finding and the narrower gray context line are both well differentiated from the near-white slide."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "The word Source opens a full attribution line below the total and rounding text, with clear white space between the two lines."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The source line gives the name of the Statistical Abstract and the specific R dataset state.x77."
+        "evidence": "The credit includes a publication, Statistical Abstract of the United States, and specifies the R data as state.x77."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Attribution text in gray against white measures 5.96:1."
+        "evidence": "The gray credit is dark enough on white to read both the agency and the dataset identifier at its smaller type size."
       }
     },
     "technical": {
       "tm-part-of-whole": {
         "answer": "yes",
-        "evidence": "The named whole is the land area of the seven largest US states, the seven areas are positive and the stated total is 1,475."
+        "evidence": "Total 1,475 below the diagram states the aggregate for the seven largest US states' land area named above, and all seven displayed figures are positive."
       },
       "tm-rough-shares": {
         "answer": "yes",
-        "evidence": "The deepest blue and largest rectangle draw attention to Alaska’s approximate 38% share."
+        "evidence": "The deep blue area occupies much of the taller tier, giving an immediate impression of Alaska's large share before the reader checks the individual figures."
       },
       "tm-largest-first": {
         "answer": "yes",
-        "evidence": "The top row descends from Alaska to California, and the smaller areas in the bottom row descend from Montana to Nevada."
+        "evidence": "Alaska begins the packing above Montana, and the rows descend through Texas and California and then from Montana's 146 to Nevada's 110."
       },
       "tm-near-square": {
         "answer": "yes",
-        "evidence": "The most elongated rectangle is Montana, about 2.4:1 in this slide, below the rule’s 4:1 cutoff."
+        "evidence": "The dark-blue area is wide but still close to three times its height. The narrowest-looking bottom cells, including Nevada, stay comfortably below four to one."
       },
       "tm-labelled-inside": {
         "answer": "yes",
-        "evidence": "The seven rectangles each contain a complete state name and numeric value on separate lines."
+        "evidence": "The chart contains seven complete pairs, including the dark Arizona and 113 just inside the upper edge of its lower rectangle."
       },
       "tm-two-levels": {
         "answer": "yes",
-        "evidence": "The chart has one level with seven state rectangles and no grouping frames."
+        "evidence": "One set of pale borders outlines seven individual states. The wide blue region and each smaller cell hold only a single state."
       },
       "tm-colour-one-job": {
         "answer": "yes",
-        "evidence": "Deep blue picks out Alaska, the state named in the title, and a single pale blue-gray fill is used everywhere else."
+        "evidence": "The deep blue fill is assigned solely to Alaska, while the six pale tiles share a uniform fill even across the two rows."
       },
       "tm-no-natural-order": {
         "answer": "yes",
-        "evidence": "The US states have no inherent sequence and the tiles reflect their relative areas."
+        "evidence": "The chart arranges named geographic units such as California and New Mexico by their areas. The unit names do not imply a fixed progression."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each upper-left label is visually attached to the rectangle that encloses it."
+        "evidence": "Montana and 146 are separated from New Mexico and 121 by a light vertical divider, and each pair sits wholly within its colored field."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The tile label Alaska reproduces the headline’s name, and the other six tiles use full state names."
+        "evidence": "The blue tile and the finding use the same full word Alaska, and names such as Nevada are equally direct in the other cells."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "The category names and the values below them are all on horizontal baselines."
+        "evidence": "The 156 under California is laid out across the cell, like all the names and figures in both tiers."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long categories appear. Even the space in New Mexico remains within the single unbroken label line in its cell."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside horizontal bars. Alaska, Texas and California are printed directly within the three top cells."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The light name on deep blue measures 7.46:1 and the dark labels on pale tiles measure 14.79:1."
+        "evidence": "White Alaska is clear on the deep blue and dark navy names such as Texas read sharply on the pale blue-gray tiles."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 566 on deep blue measures 7.46:1, and the digits in the pale tiles measure 14.79:1."
+        "evidence": "The Alaska value 566 has a bright white fill on deep blue, and the neighboring 262 is dark enough to stand out on pale blue-gray."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The dark bold sentence above the statistical subtitle clearly titles the treemap."
+        "evidence": "The navy headline giving Alaska's 38% share occupies the first line above the subtitle and treemap."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The heading gives Alaska’s 38% share, which follows from 566 out of the stated 1,475 total."
+        "evidence": "The title's 38% statement puts the emphasis on the same Alaska tile that takes up the most space and carries the darkest fill."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The subtitle names the land-area measure, thousands-of-square-miles unit and seven-largest-US-states coverage for a single comparison."
+        "evidence": "The subtitle spells out both the US scope of the seven-state comparison and the measure in thousands of square miles."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title measures 15.91:1 and the subtitle 7.22:1 on the light blue-white slide."
+        "evidence": "The strong dark navy finding and the slate-blue subtitle have clear contrast on the pale blue-tinted page."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "The attribution is placed as a separate bottom line after the rounding note and is fully visible at the left."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "The attribution names the Statistical Abstract of the United States and locates the data as state.x77 in R."
+        "evidence": "The bottom line gives the Commerce Department publication by name and ends with the table reference state.x77 in R."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source lettering measures 7.22:1 against the pale blue-white background."
+        "evidence": "The last line's slate-blue lettering is well separated from the cool near-white backdrop all the way through the dataset reference."
       }
-    }
-  },
-  "images": {
-    "clinical": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
-    "consulting": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
-    "editorial": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
-    "midnight": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
-    "neutral": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
-    "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
-      "freshHash": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
-      "freshHash": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
-      "freshHash": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
-      "freshHash": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
-      "freshHash": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf",
-      "freshHash": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
     }
   },
   "history": [
@@ -1119,6 +1123,513 @@
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
         }
       ]
+    },
+    {
+      "definition": "sha256:4cc57a9ffaf8f0eab8e6f256fbf54e3caf78a52f6e3bbefe182c95cbfa29e868",
+      "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
+      "images": {
+        "clinical": "sha256:e2b140742ce206fccf310bf82d2213b6b8e69028bfa34ddc21fd209ebcbbb72d",
+        "consulting": "sha256:6667db1725a2b97637dabcd990cf346b8f78007bfe4ea503805ba7a6e1f8a72b",
+        "editorial": "sha256:6207c4fdc2c257f72da397f79fbb7e1b87d5d9428df36af47b073a06de9210cf",
+        "midnight": "sha256:b587170af7d8d0a7583ca16cf41c219b2607c2802867106f103eb2d920d3faaa",
+        "neutral": "sha256:04576e9e255f4a4d47a624b8a70ebd49b21d3bf618811ab1c4aa8acc1639f948",
+        "technical": "sha256:6c02880cab3e877711aeab9a13e14c2dd871dece548ed49c264c2c2624f283cf"
+      },
+      "date": "2026-12-02",
+      "answers": {
+        "clinical": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "The subtitle defines the whole as the seven largest US states’ land area, all seven values are positive, and the footnote states a total of 1,475 thousand square miles."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The title calls out Alaska’s 38% and the blue area makes its roughly two-fifths share the visual focus."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Top row values fall from 566 to 262 to 156, then bottom row values fall from 146 to 121 to 113 to 110."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "The most elongated tile is Montana at about 2.5:1, with no labelled tile near 4:1."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Each tile contains a full state name and number, including Nevada 110 in the smallest tile."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "The seven state tiles form one flat level without nested group rectangles."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Alaska, the state singled out in the headline, is blue and all six other tiles share a muted blue-gray fill."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "The states are nominal geographic categories and can be packed by size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each name sits within its own clearly bounded rectangle, immediately above its value."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The highlighted tile says Alaska, matching the headline, and the other labels also use full state names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The names and values all read left to right, including those in tall California."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit uses packed tiles with internal labels and contains no horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White Alaska text on blue measures 6.38:1 and dark names on muted tiles measure 13.02:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white 566 has 6.38:1 contrast and the dark values on light tiles have 13.02:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A prominent bold sentence about Alaska’s 38% share titles the treemap."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline identifies Alaska’s 38% share, supported by 566 out of the stated 1,475 total."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies land area in thousands of square miles for the seven largest US states in a single geographic snapshot."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Against white, the title measures 14.42:1 and the subtitle 6.37:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The line names the Statistical Abstract of the United States and explicitly points to state.x77 in R."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The blue-gray source text measures 6.37:1 against white."
+          }
+        },
+        "consulting": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "Seven positive state areas fill the rectangle, and the slide names the seven-state land-area whole and gives its total as 1,475."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The headline and single bright blue tile communicate Alaska’s approximate share, with close values among smaller states peripheral to the message."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Alaska, Texas and California fill the top row in descending area, and the bottom row declines from Montana to Nevada."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "Montana is the widest relative to its height at about 2.5:1, below the rule’s 4:1 limit."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Seven names and their corresponding values appear in the upper-left corners of the seven tiles."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "All state rectangles are peers, with no nested groups or group headings."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Bright blue singles out Alaska as named in the headline, and every other tile uses the same light gray."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "The categories are individual states with no inherent sequence."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label Texas and its 262 are enclosed by the same tile, as are the other name-value pairs."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Alaska is spelled the same in the title and tile, and the remaining tiles use familiar full state names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Every category and value label is set horizontally across its rectangle."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "Even California and New Mexico fit at full length, so no very long category label needs shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The labels are internal to treemap rectangles and there are no adjacent bar categories."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The white name on blue measures 5.69:1 and dark names on light gray measure 15.24:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The contrast of the numerals is 5.69:1 in Alaska and 15.24:1 in the gray rectangles."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold Alaska finding appears above the subtitle and tile grid."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline says Alaska accounts for 38%, consistent with the dominant 566 tile and total of 1,475."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the measure, thousands-of-square-miles unit and seven-largest-US-states coverage for a single area comparison."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is 17.37:1 and the gray subtitle is 5.83:1 on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source text gives the publication name and names the state.x77 dataset in R."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Gray attribution text against the white slide measures 5.83:1."
+          }
+        },
+        "editorial": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "The subtitle names the combined land area of the seven largest US states, all values are positive and the note states 1,475."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The rusty Alaska tile makes a roughly two-fifths share conspicuous, matching the headline’s focus on the largest part."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "Alaska anchors the upper left at 566, and the two rows descend across to the smallest tile, Nevada at 110."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "The longest aspect ratio is about 2.5:1 in the Montana tile, and even the tall California tile is well within 4:1."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Every tile displays its state name with its numeric value immediately beneath, including the small bottom-row tiles."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "All divisions are individual states at the same level, with no subtiles or group headings."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Rust marks the headline’s Alaska tile and the other six rectangles all share a muted beige fill."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "The state names are distinct places without a natural progression imposed on the layout."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each state name is fully contained in the tile whose area and value it identifies."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The accent tile repeats Alaska from the headline, and the kinds of entities being compared are plainly named states."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All tile names and values are upright on horizontal baselines."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The full state names fit comfortably and there is no very long category name."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The exhibit contains area tiles with internal labels and no horizontal bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Light text on the rust tile measures 5.31:1, and dark labels on beige measure 13.44:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 566 in rust measures 5.31:1 and the numbers on beige measure 13.44:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold Alaska sentence above the smaller descriptive subtitle serves as the visible title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the 38% finding behind the highlighted Alaska tile, which shows 566 of the stated 1,475."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies land area, its thousands-of-square-miles unit and the seven largest US states for the static comparison."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title measures 15.44:1 and the subtitle 5.98:1 against the warm off-white background."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The attribution cites the Statistical Abstract of the United States and names state.x77 in R."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The brown-gray source text on off-white measures 5.98:1."
+          }
+        },
+        "midnight": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "The stated whole is land area of the seven largest US states, the total is given as 1,475 and every tile value is positive."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The largest tile is by far the most prominent, underscoring the headline’s roughly two-fifths share for Alaska."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "The upper row reads 566, 262 and 156, and the lower row continues with 146, 121, 113 and 110."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "Montana is the most elongated labelled tile at about 2.5:1, below the 4:1 benchmark."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "All seven rectangles contain both lines of their labels, down to Nevada 110 at bottom right."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "The treemap consists of one level of state tiles and has no nested group containers."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "One light blue rectangle highlights Alaska and six matching dark blue-gray rectangles recede."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "The layout compares named states, which have no inherent sequential order."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The upper-left name-value pair on each rectangle falls entirely within that rectangle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The highlight uses Alaska in both the tile and the title, and all remaining tile names are written in full."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The light and dark labels all run horizontally within their tiles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The category labels appear in treemap boxes and no horizontal bar chart is present."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark Alaska lettering on light blue measures 6.68:1, and the light names on dark tiles measure 14.34:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 566 on light blue has 6.68:1 contrast, and pale values on dark tiles have 14.34:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bright bold Alaska sentence is the identifiable title at the top of the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline states the main finding that Alaska accounts for 38%, supported by its 566 area and the stated 1,475 total."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The muted subtitle states land area in thousands of square miles and identifies the seven largest US states in the comparison."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "On the dark navy background, the headline measures 16.71:1 and the subtitle 7.35:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source line specifies the Statistical Abstract of the United States and the state.x77 dataset in R."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The muted blue-gray attribution has 7.35:1 contrast against dark navy."
+          }
+        },
+        "neutral": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "The subtitle defines the combined land area of the seven largest US states, the tile values are all positive and the footnote gives a total of 1,475."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The prominent Alaska box and 38% headline direct attention to the largest share of the total."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "The top-left Alaska tile is largest, the rows decline in area in reading order and Nevada is smallest in the bottom right."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "The longest shape is roughly 2.5 times as wide as it is high in Montana, comfortably within the limit."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "Each of the seven tiles has room for its full category and its value, including 110 inside Nevada."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "The chart uses an unnested level of seven states without any intermediate heading or group."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Blue identifies Alaska as the headline’s subject, while every other state uses the same pale gray."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "The states are nominal categories and the slide shows no time or process sequence."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The name and value appear together within each corresponding rectangle."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title and the largest tile both say Alaska, and the remaining names are ordinary state names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The text in each tile runs horizontally, regardless of the tile’s orientation."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The white Alaska label measures 5.90:1 against blue, and the dark category labels measure 16.00:1 against pale gray."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Alaska’s white 566 measures 5.90:1 and the values in pale tiles measure 16.00:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold sentence beginning with Alaska is separated from the chart by a smaller subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline conveys that Alaska makes up 38%, which matches its visually dominant tile and 566 out of 1,475."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies land area in thousands of square miles and defines coverage as the seven largest US states for this snapshot."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark headline on white measures 17.63:1, and the gray subtitle measures 5.96:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source line gives the name of the Statistical Abstract and the specific R dataset state.x77."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Attribution text in gray against white measures 5.96:1."
+          }
+        },
+        "technical": {
+          "tm-part-of-whole": {
+            "answer": "yes",
+            "evidence": "The named whole is the land area of the seven largest US states, the seven areas are positive and the stated total is 1,475."
+          },
+          "tm-rough-shares": {
+            "answer": "yes",
+            "evidence": "The deepest blue and largest rectangle draw attention to Alaska’s approximate 38% share."
+          },
+          "tm-largest-first": {
+            "answer": "yes",
+            "evidence": "The top row descends from Alaska to California, and the smaller areas in the bottom row descend from Montana to Nevada."
+          },
+          "tm-near-square": {
+            "answer": "yes",
+            "evidence": "The most elongated rectangle is Montana, about 2.4:1 in this slide, below the rule’s 4:1 cutoff."
+          },
+          "tm-labelled-inside": {
+            "answer": "yes",
+            "evidence": "The seven rectangles each contain a complete state name and numeric value on separate lines."
+          },
+          "tm-two-levels": {
+            "answer": "yes",
+            "evidence": "The chart has one level with seven state rectangles and no grouping frames."
+          },
+          "tm-colour-one-job": {
+            "answer": "yes",
+            "evidence": "Deep blue picks out Alaska, the state named in the title, and a single pale blue-gray fill is used everywhere else."
+          },
+          "tm-no-natural-order": {
+            "answer": "yes",
+            "evidence": "The US states have no inherent sequence and the tiles reflect their relative areas."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each upper-left label is visually attached to the rectangle that encloses it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The tile label Alaska reproduces the headline’s name, and the other six tiles use full state names."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The category names and the values below them are all on horizontal baselines."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The light name on deep blue measures 7.46:1 and the dark labels on pale tiles measure 14.79:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 566 on deep blue measures 7.46:1, and the digits in the pale tiles measure 14.79:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The dark bold sentence above the statistical subtitle clearly titles the treemap."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The heading gives Alaska’s 38% share, which follows from 566 out of the stated 1,475 total."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle names the land-area measure, thousands-of-square-miles unit and seven-largest-US-states coverage for a single comparison."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title measures 15.91:1 and the subtitle 7.22:1 on the light blue-white slide."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The attribution names the Statistical Abstract of the United States and locates the data as state.x77 in R."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source lettering measures 7.22:1 against the pale blue-white background."
+          }
+        }
+      }
     }
   ]
 }

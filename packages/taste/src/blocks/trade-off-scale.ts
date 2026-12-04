@@ -114,10 +114,10 @@ export const tradeOffScale = defineBlock<typeof props>({
           ]
         : []
     return scaleColumn("Trade-off scale", "{layout.region.tradeOff.w}", "{layout.region.tradeOff.h}", [
-      kit.part("label", {
+      kit.part("header", {
         name: "Choice",
         text: position === null ? "Decision pending" : selected,
-        emphasis: "emphasised",
+        size: "small",
       }),
       {
         type: "frame",

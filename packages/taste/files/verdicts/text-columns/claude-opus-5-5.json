@@ -1,21 +1,266 @@
 {
   "block": "text-columns",
-  "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+  "definition": "sha256:108f53773cf553c726deff82d73c8dfd704872f9d62a909aeff57d7b965f9de6",
   "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9"
+    "clinical": "sha256:b6215aff7410f1cf5399dc35a477e8efa07e2f11c93c834d9d207ff3dee1db88",
+    "consulting": "sha256:775a585ab51c35211f3432d9868bef1208b0251931512ac18d349acbdaf8c0fb",
+    "editorial": "sha256:5d69b51a63d5f40ed421bbddc478905f46ef8e1730de6d928e7bc6add2b90b2a",
+    "midnight": "sha256:af777018425b7cc2cbab459b6562c4b7d00b7c19966038289fcffd89de435d94",
+    "neutral": "sha256:3474d940954aff6ce0db6d3e677035744458f7e628b44fd84c2d75c04ae3b550",
+    "technical": "sha256:bf5a02c6bfc101b2c6241a5a7ce87d176f5d8478217e4b9073b51cf93d9702bf"
   },
   "answers": {
-    "editorial": {
+    "clinical": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "All three headings are short declarative clauses about the business: 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale'."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "Three equal-width columns start at the same left offsets with headings on one baseline and body text starting at one height below them."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "The columns build an argument left to right: online drives growth, then delivery economics improve with volume, then stores still matter for closing sales."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Each heading is bold dark charcoal above regular-weight body text."
+      },
       "tc-heading-statement": {
         "answer": "yes",
-        "evidence": "All three bold column heads are declarative statements: 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale'; none is a question."
+        "evidence": "Every heading is a statement ending without a question mark, e.g. 'Delivery gets cheaper with volume'."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "Each column's body runs four lines, so lengths are nearly equal."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "Each column makes a different point with its own figure (38%, 4%, 18%); there is no shared attribute compared across columns."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons: each column is just a bold heading and a four-line paragraph with bold figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold column headings are dark charcoal on white, well above AA."
+      }
+    },
+    "consulting": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "The three heavy headings share one form, subject plus present-tense verb: orders lead, delivery gets, stores close."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "The columns are evenly spaced and equal in width, with the heavy headings on one line and each paragraph beginning at the same height."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "Left to right reads as growth source, then the cost benefit of that growth, then the store's ongoing role — a logical case sequence."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Headings are heavier near-black bold, clearly separated from the regular body paragraphs beneath."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "The headings are claims, such as 'Stores still close the sale', not questions."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "All three paragraphs are four lines, the shortest well over half the longest."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "The columns discuss online growth, delivery cost and store visits separately, not one set of attributes per column."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons: the three columns hold only heavy headings and text paragraphs with bolded percentages."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heavy near-black headings on white are high contrast."
+      }
+    },
+    "editorial": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "On the cream page all three headings are full declarative sentences of matching form, e.g. 'Online orders lead our growth'."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "Three equal columns sit on the cream slide with headings sharing a baseline and paragraphs starting on one line."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "The reading order moves from the growth claim to its delivery economics to the store caveat, a deliberate argument."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "The headings are bold near-black, distinct from the lighter regular body copy below each."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "Each cream-page heading states a point as a sentence, such as 'Delivery gets cheaper with volume' and 'Stores still close the sale'."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "Each cream-page column body is four lines long, effectively equal."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "Each column carries its own idea and figure rather than the same attributes repeated, so a table is not called for."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons: the cream slide shows three text columns with bold headings and bold key numbers."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black headings on cream read with high contrast."
+      }
+    },
+    "midnight": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "The three white headings are matching clause statements, each a subject with a present-tense verb."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "On the navy slide the three columns are equal width, headings align on one baseline and the white paragraphs start together."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "The columns go from what drives growth (online) to why it pays (cheaper delivery) to the stores' supporting role, a logical progression."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "The headings are bold white, heavier than the regular white body text beneath them."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "The white headings are statements like 'Stores still close the sale', none ending in a question mark."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "Each white paragraph runs four lines on the navy page, so lengths match closely."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "The three columns present different findings rather than comparing shared attributes across options."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons: only bold white headings and white paragraphs sit on the navy background."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold white headings on deep navy are very high contrast."
+      }
+    },
+    "neutral": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "All three bold black headings are parallel short sentences stating a finding."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "The three columns on white are equal width, with headings on one baseline and paragraphs starting at the same height."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "Reading left to right moves from online growth, to delivery cost falling with volume, to stores closing the sale, building one case."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Headings are bold black, set apart from the regular-weight body paragraphs."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "Each heading is an assertion, such as 'Online orders lead our growth', not a question."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "The three paragraphs on white each run four lines, roughly equal."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "The columns each carry a separate point and metric; there is no row-by-row attribute comparison."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons: the white slide carries three columns of bold black headings and paragraphs with bold figures."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black headings on white give maximal contrast."
+      }
+    },
+    "technical": {
+      "tc-parallel": {
+        "answer": "yes",
+        "evidence": "The navy headings are three matching declarative clauses, each naming a subject and what it does."
+      },
+      "tc-equal": {
+        "answer": "yes",
+        "evidence": "The three columns are equal width, headings sit on one baseline and the paragraphs begin together, though the middle and right ones wrap to five lines."
+      },
+      "tc-order": {
+        "answer": "yes",
+        "evidence": "The left-to-right order runs from online growth to delivery's falling cost to stores' role, forming a reasoned sequence."
+      },
+      "tc-heading-set-apart": {
+        "answer": "yes",
+        "evidence": "Headings are bold dark navy above regular-weight navy paragraphs."
+      },
+      "tc-heading-statement": {
+        "answer": "yes",
+        "evidence": "The headings are statements like 'Delivery gets cheaper with volume', none phrased as questions."
+      },
+      "tc-similar-length": {
+        "answer": "yes",
+        "evidence": "The left paragraph runs four lines and the other two five lines, so the shortest is well over half the longest."
+      },
+      "tc-not-comparison": {
+        "answer": "yes",
+        "evidence": "Each column presents its own finding with a distinct figure (38%, 4%, 18%), not attributes compared across columns."
+      },
+      "tc-icons-all-or-none": {
+        "answer": "n/a",
+        "evidence": "No icons: three text columns of navy headings and wrapped paragraphs on a pale blue-white page."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy headings on the near-white page are high contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:bf6b420557ea167bbb509078137268f0a4775c6bdf248278f0dcd4bccf2531c1",
+      "checklist": "sha256:b8aa31537c0b6d8c21051b360e33b0818f6adbea139bea95441a4aa791b169e6",
+      "images": {
+        "editorial": "sha256:292ee642313ed07060e6912baf6cfe196047c4bb96484ace62ccbafafb9472c9"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "editorial": {
+          "tc-heading-statement": {
+            "answer": "yes",
+            "evidence": "All three bold column heads are declarative statements: 'Online orders lead our growth', 'Delivery gets cheaper with volume', 'Stores still close the sale'; none is a question."
+          }
+        }
+      }
+    }
+  ]
 }
