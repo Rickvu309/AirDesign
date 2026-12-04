@@ -1,5 +1,6 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { broadKills } from "./broad-kill.mjs"
 
 const separators = new Set([";", "&", "|", "(", ")", "`", "\n"])
 const wordEnds = new Set([" ", "\t", "<", ">"])
@@ -183,8 +184,9 @@ const gitRefusal = (args) => {
 }
 
 const killsByName = new Set(["pkill", "killall"])
-const findsByName = new Set(["pgrep", "pidof"])
+const searchers = new Set(["ps", "pgrep", "pidof", "lsof", "fuser"])
 const bodyFlags = new Set(["--body", "--body-file", "-b", "-F"])
+const fieldFlags = ["--raw-field", "--field", "-f", "-F"]
 const bodyField = /^body=/
 
 const green = /^(?:refs\/heads\/)?green$/
@@ -192,17 +194,23 @@ const deletesGreen = (args) =>
   args.some((arg) => /^:(?:refs\/heads\/)?green$/.test(arg)) ||
   (args.some((arg) => arg === "--delete" || arg === "-d") && args.some((arg) => green.test(arg)))
 
+const valuesOf = (args, flags) =>
+  args.flatMap((arg, at) => {
+    const flag = flags.find((each) => arg === each || arg.startsWith(each.startsWith("--") ? `${each}=` : each))
+    if (flag === undefined) return []
+    if (arg === flag) return [args[at + 1] ?? ""]
+    return [arg.slice(flag.length).replace(/^=/, "")]
+  })
+
 const ghRefusal = (args) => {
-  if (args[0] === "api" && args.some((arg) => /\/git\/refs\/heads\/green$/.test(arg)) && args.includes("DELETE"))
-    return refusals.green
   const [group, action] = args
   if (group === "pr" && action === "edit" && args.some((arg) => bodyFlags.has(arg.split("=")[0]))) return refusals.body
   if (group !== "api") return undefined
+  const method = valuesOf(args, ["--method", "-X"]).at(-1)?.toUpperCase()
+  if (method === "DELETE" && args.some((arg) => /\/git\/refs\/heads\/green$/.test(arg))) return refusals.green
   const pull = args.some((arg) => /\/pulls\/\d+$/.test(arg))
-  const body = args.some(
-    (arg, at) => ["-f", "-F", "--field", "--raw-field"].includes(args[at - 1] ?? "") && bodyField.test(arg),
-  )
-  return pull && body ? refusals.body : undefined
+  const body = valuesOf(args, fieldFlags).some((value) => bodyField.test(value))
+  return pull && body && method !== "GET" ? refusals.body : undefined
 }
 
 const refusals = {
@@ -239,12 +247,12 @@ const refusals = {
 }
 
 export const refusedCommand = (line) => {
-  const programs = []
+  let searches = false
   for (const words of simpleCommands(line)) {
     const [program, ...args] = withoutWrappers(words)
     if (program === undefined) continue
     const name = path.basename(program)
-    programs.push(name === "xargs" ? path.basename(args.find((arg) => !arg.startsWith("-")) ?? name) : name)
+    if (searchers.has(name)) searches = true
     if (killsByName.has(name)) return refusals.kill
     if (name === "gh") {
       const refusal = ghRefusal(args)
@@ -258,7 +266,7 @@ export const refusedCommand = (line) => {
       if (refusal) return refusal
     }
   }
-  return programs.includes("kill") && programs.some((name) => findsByName.has(name)) ? refusals.kill : undefined
+  return searches && broadKills([{ file: "", text: line }]).length > 0 ? refusals.kill : undefined
 }
 
 const readStdin = async () => {

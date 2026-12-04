@@ -27,6 +27,7 @@ try {
   fs.copyFileSync(path.join(source, "scripts/pre-commit.mjs"), path.join(root, "scripts/pre-commit.mjs"))
   fs.copyFileSync(path.join(source, ".oxfmtrc.json"), path.join(root, ".oxfmtrc.json"))
   fs.symlinkSync(path.join(source, "node_modules"), path.join(root, "node_modules"), "dir")
+  fs.symlinkSync(path.join(source, "tooling"), path.join(root, "tooling"), "dir")
   installHooks(root)
   assert.equal(fs.readFileSync(path.join(root, ".git/hooks/pre-commit"), "utf8"), preCommitHook)
   const file = "home sections.spec.ts"
@@ -114,8 +115,13 @@ assert.deepEqual(commentLines("a.ts", "#!/usr/bin/env node\n// one\nconst a = 1 
 assert.deepEqual(commentLines("b.tsx", "const b = <div>{/* three */}</div>\n"), [1])
 assert.deepEqual(
   commentLines("c.ts", "// @ts-expect-error\nconst c: number = 'x'\n"),
+  [1],
+  "@ts-expect-error outside a proof file is named, as the lint refuses it there",
+)
+assert.deepEqual(
+  commentLines("c.proof.ts", "// @ts-expect-error\nconst c: number = 'x'\n"),
   [],
-  "the lint decides where @ts-expect-error may stay",
+  "a proof file keeps its @ts-expect-error, as the lint allows",
 )
 assert.deepEqual(commentLines("d.ts", "const d = '// not a comment'\n"), [])
 assert.deepEqual(commentLines("e.ts", "export const e = (\n"), [], "a file that does not parse yet is left to the gate")

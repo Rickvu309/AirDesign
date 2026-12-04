@@ -32,13 +32,14 @@ const extensions = new Set([
 const scripts = new Set([".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"])
 
 const parser = await import("oxc-parser").catch(() => undefined)
+const lint = await import("../tooling/oxlint-plugin-airdesign/rules/no-comments.js").catch(() => undefined)
 
 export const commentLines = (file, source) => {
-  if (parser === undefined) return []
+  if (parser === undefined || lint === undefined) return []
   const parsed = parser.parseSync(file, source)
   if (parsed.errors.length > 0) return []
   return parsed.comments
-    .filter((comment) => !/^\s*@ts-expect-error\b/u.test(comment.value))
+    .filter((comment) => !(lint.isTsExpectError(comment) && lint.allowsTsExpectError(file)))
     .map((comment) => source.slice(0, comment.start).split("\n").length)
 }
 
@@ -60,7 +61,7 @@ export const formatWhole = (whole, format) => {
 export const formatStaged = (root, say = (line) => console.error(line)) => {
   const formatter = path.join(root, "node_modules", ".bin", "oxfmt")
   if (!fs.existsSync(formatter)) return
-  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" })
+  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 })
   const files = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z")
     .split("\0")
     .filter((file) => extensions.has(path.extname(file)))
@@ -89,7 +90,13 @@ export const formatStaged = (root, say = (line) => console.error(line)) => {
   for (const file of left) say(`left ${file} as staged: it does not parse yet. ${gateNote}`)
   if (formatted.length > 0) git("add", "--", ...formatted)
   for (const file of files.filter((each) => scripts.has(path.extname(each)))) {
-    for (const line of commentLines(file, git("show", `:${file}`)))
+    let lines = []
+    try {
+      lines = commentLines(file, git("show", `:${file}`))
+    } catch {
+      continue
+    }
+    for (const line of lines)
       say(`${file}:${line}: a comment; the gate's lint refuses it, so remove it before you push.`)
   }
 }

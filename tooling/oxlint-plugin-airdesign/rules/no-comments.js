@@ -11,12 +11,12 @@ const linesOf = (comment) =>
     .map((line) => line.replace(/^\s*\*?\s?/u, "").trim())
     .filter((line) => line.length > 0)
 
-const isTsExpectError = (comment) => {
+export const isTsExpectError = (comment) => {
   const lines = linesOf(comment)
   return lines.length === 1 && expectError.test(lines[0])
 }
 
-const allowsTsExpectError = (filename) => {
+export const allowsTsExpectError = (filename) => {
   const name = filename.replaceAll("\\", "/")
   const base = name.slice(name.lastIndexOf("/") + 1)
   return (
