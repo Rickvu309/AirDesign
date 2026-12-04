@@ -1,7 +1,8 @@
 import { expect, it } from "vitest"
-import { isRefusal, land, measureWith, nodeId, onDeck, propOf, undo } from "./index.js"
+import { applyEdit, isRefusal, land, measureWith, nodeId, onDeck, propOf, readFold, rev, undo } from "./index.js"
+import { foldToJson } from "./fold-json.js"
 import { invert } from "./invert.js"
-import { create, ids, once, person, sampleDeck, textOf, tryLand } from "./sample-deck.js"
+import { agent, create, ids, once, person, sampleDeck, textOf, tryLand } from "./sample-deck.js"
 import { step } from "./testing/invert-edit.js"
 import { starts } from "./testing/start-rules.js"
 import { valuesOf } from "./testing/values-of.js"
@@ -81,4 +82,27 @@ it("keeps a peer's edited and renamed child when undoing the detached block inse
   expect(onDeck(undone.after.nodes, title)).toBe(true)
   expect(undone.after.nodes.get(title)).toMatchObject({ name: "Structural rename", text: { chars: "Peer edit" } })
   expect(undone.edit.writes).toEqual([{ node: sibling, prop: "parent", value: null, base: inserted.edit.rev }])
+})
+
+it("forgets a discarded block in a running agent's guarded layers, so the deck still opens", () => {
+  const frame = nodeId("t:41")
+  const title = nodeId("t:42")
+  const base = sampleDeck()
+  const running = applyEdit(base, {
+    once: once(),
+    author: agent("r1"),
+    writes: [],
+    phase: "start",
+    rev: rev(base.rev + 1),
+  })
+  if (isRefusal(running)) throw new Error(JSON.stringify(running))
+  const inserted = step(running, [
+    ...create(frame, "frame", ids.slide),
+    { node: frame, prop: "origin", value: { block: "card", props: {} } },
+    ...create(title, "shape", frame),
+  ])
+  const undone = step(inserted.after, invert(inserted.before, inserted.after, inserted.edit)).after
+  expect(undone.nodes.has(frame)).toBe(false)
+  expect([...undone.runs.get("r1")!.guarded].filter((id) => !undone.nodes.has(id))).toEqual([])
+  expect(readFold(JSON.parse(JSON.stringify(foldToJson(undone))))).toBeDefined()
 })
