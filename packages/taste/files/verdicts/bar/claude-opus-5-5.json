@@ -1,116 +1,776 @@
 {
   "block": "bar",
   "variant": "single",
-  "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+  "definition": "sha256:8470ae3c15282b8bfd5db94b0b3716b98a11beeb2fd0a5a01717b778172530e1",
   "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "images": {
-    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
-    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
-    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
-    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
-    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+    "clinical": "sha256:7e5e35716237dc445eaf1e12b066e31523e05f8e7ce335d960eba65874664411",
+    "consulting": "sha256:f44732ac27f6ca3768a7455ab0039dfdda200c30fb60a89b36e4cc17d9ea614a",
+    "editorial": "sha256:f7cd2d9c86753572b01b8400e067a40bcc8f4748402592c99552e978b8c8eb86",
+    "midnight": "sha256:8cca2db0329fd3e9073be9235b0c6e1f6a8a1b717a14a519508d5252465ae818",
+    "neutral": "sha256:7058213c4897d6f67fed7cad67061eb3af229d38e23aa13c080a3d61537303bb",
+    "technical": "sha256:d1011a164c30ec19684cb1b237be6b3b4a466d837d60b54e4cbcc819da7eed06"
   },
   "answers": {
     "clinical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Six states run from North Carolina 337 at the top down to South Carolina 279 at the bottom, largest to smallest."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat rectangles with square ends on white, no shading or 3D; the medium-blue and pale grey bars end cleanly beside their numbers."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Only the North Carolina bar is medium blue with a bold 337, and the headline names North Carolina as the top state."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: one single bar per state, blue for North Carolina and grey for the other five."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: each of the six states has one unsegmented bar with one value."
+      },
       "bar-stack-shared-edge": {
         "answer": "n/a",
-        "evidence": "No stacked bars: six single bars, blue North Carolina 337 and grey bars for Florida 335 down to South Carolina 279."
+        "evidence": "No stacked bars: plain single bars from Florida 335 to New Mexico 285, no components to compare."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: bars show raw rates per 100,000 and end at different lengths, 337 down to 279."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each state name sits right-aligned directly left of its own bar, e.g. Maryland beside the 300 bar, so the target is plain."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels are plain state names (Arizona, Florida) matching the subtitle's 'state assault arrest rates' wording; no codes."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All state names, value numbers, headline and source line in this clinical slide read horizontally; nothing is rotated."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest are 'North Carolina' and 'South Carolina', two short words that fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The six state names end at one right edge just left of the thin grey axis line, from 'Florida' to 'South Carolina'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "State names are near-black on white, clearly above 4.5:1; the slate grey subtitle is also dark enough to read easily."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "All six values are positive and printed just right of each bar end: 337 (bold) through 279."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: arrest rates run 279 to 337, all positive."
+        "evidence": "All six values are positive and sit just right of their bar ends: 337 bold after the blue bar, 279 after the shortest grey bar."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: six horizontal bars for states run left to right, with North Carolina in blue and 337 printed in bold at its right end."
-      }
-    },
-    "consulting": {
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: one bright blue bar for North Carolina and five light grey single bars for the other states."
+        "evidence": "No vertical columns: this is a horizontal bar chart with labels at the right ends of bars."
       },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Every label sits to the right of its bar end: bold 337 after the blue bar, then 335, 300, 294, 285, 279 after the grey bars."
-      },
-      "value-label-negative-format": {
+      "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No negative values: the smallest value is South Carolina at 279."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No value labels longer than three digits: the largest label is 337 and the smallest 279, each three digits, beside bright blue and grey bars."
-      }
-    },
-    "editorial": {
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: a rust North Carolina bar and warm grey single bars for Florida to South Carolina on cream."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Positive values sit right of the bar ends, e.g. 300 after Maryland's bar and 285 after New Mexico's."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "No vertical columns: the chart uses horizontal bars on a cream ground, a rust North Carolina bar and grey bars from Florida 335 down to South Carolina 279 labelled at the right."
-      }
-    },
-    "midnight": {
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: one light blue North Carolina bar and five dark slate single bars on the navy slide."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "White labels 337 (bold), 335, 300, 294, 285, 279 sit just right of each bar end; all values are positive."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all six bars extend right from the axis with positive rates 279-337."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "No labels over three digits: on the dark navy slide the labels read 337, 335, 300, 294, 285 and 279 beside light blue and slate bars."
-      }
-    },
-    "neutral": {
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: a royal-blue North Carolina bar above five light grey single bars."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "Each positive value is outside on the right of its bar, e.g. Arizona's 294 and New Mexico's 285 follow the grey bar ends."
+        "evidence": "No variance marks: only absolute arrest-rate bars for six states, no delta bars or arrows."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: a horizontal bar ranking of six states, one royal-blue bar for North Carolina 337 and grey bars below it."
-      }
-    },
-    "technical": {
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: a deep navy North Carolina bar and cool grey single bars for the other five states."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All labels are right of the bar ends: bold 337 after the navy bar, 335 after Florida, down to 279 after South Carolina."
+        "evidence": "No line chart: the exhibit is six horizontal bars with a vertical axis line at their base."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: all six assault rates are positive, from 279 (South Carolina) to 337 (North Carolina), on bars starting at one baseline."
+        "evidence": "No negative values: every label is a positive rate between 279 and 337."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: all six read as three-digit numbers such as 294 and 285."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values like 335 and 300 are dark grey-black text on the white field next to the bars, well above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold two-line headline 'North Carolina and Florida had the highest assault arrest rates' sits at top left above the subtitle."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names North Carolina and Florida as highest, and their bars (337, 335) are the two longest at the top."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is ten words, well under fifteen, wrapping after 'assault' onto a short second line."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline opens with the two state names, 'North Carolina and Florida', before the measure."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (assault arrests per 100,000 residents), geography (United States) and period (1973)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Units are US states, the measure is arrests per 100,000 residents and the period 1973, all stated in the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is heavy near-black type on white, far above the 3:1 large-text threshold."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names the exact dataset: 'R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line sits directly under the South Carolina bar, with no other element between chart and attribution."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line starts at the same left margin as the headline and the 'South Carolina' label start."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source text is a mid slate grey on white that reads clearly, about 5:1 or better by eye."
+      }
+    },
+    "consulting": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Rows descend by rate: North Carolina 337, Florida 335, Maryland 300, Arizona 294, New Mexico 285, South Carolina 279."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The electric-blue top bar and the cool grey bars are flat fills with crisp ends, no gradient or drop shadow."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "A vivid bright blue picks out North Carolina alone, the first state the headline names, with its 337 in bold."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: each row holds one bar only, one vivid blue and five cool grey."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: every state row is one solid fill, the electric-blue North Carolina bar and cool grey bars, with no internal divisions or second colour."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the consulting slide draws plain bars, nothing is split into components."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: bar lengths vary with the arrest rate, Maryland at 300 visibly shorter than Florida at 335."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every state label lines up vertically with the centre of its own bar, e.g. 'New Mexico' level with the 285 bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row labels are full state names, consistent with 'state assault arrest rates' in the grey subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "No rotated text anywhere: state names, the 337–279 values and the two-line headline are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the consulting chart's widest row label is 'South Carolina', two short words on one line, and the rest are single names like 'Florida'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Labels are right-aligned to a common edge against the thin vertical axis, short 'Florida' and long 'North Carolina' ending together."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category text is black on a plain white background, clearly over 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values sit outside to the right of each bar end, e.g. 294 just past the Arizona bar's end."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: bars extend horizontally from a left axis."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart shows levels only, no plus/minus difference bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: only six horizontal bars are drawn in this consulting style."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the smallest label is 279, all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: the labels run from 279 to 337."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are black numerals on white beside the bars; the bold 337 is the darkest, all easily readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A large heavy navy-black headline sits at the top, wrapping after 'highest' onto 'assault arrest rates'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline's claim that North Carolina and Florida were highest matches the two top bars at 337 and 335."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words in the headline, within the fifteen-word limit, set across two lines."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The key subjects 'North Carolina and Florida' lead the headline, the measure follows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle states the measure (arrests per 100,000 residents), coverage (United States) and year (1973)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit (states), measure with unit (arrests per 100,000 residents) and period (1973) are all readable from the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline is very dark navy on white, high contrast for large text."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer cites 'R datasets, USArrests (1973 state arrest rates)', a specific named dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The attribution is the next element under the chart, just below the South Carolina row."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The 'Source:' line is flush left with the headline and subtitle margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is medium grey on white, lighter than the labels but still comfortably readable, roughly 5:1."
+      }
+    },
+    "editorial": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States are ranked from the longest bar (North Carolina 337) to the shortest (South Carolina 279) on the cream page."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The rust and warm taupe bars are flat fills on cream with sharp visible ends, no bevel or shadow."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Rust-orange marks North Carolina only, matching the headline's first named state; the other bars are warm taupe."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: each state row on the cream slide holds a single bar, the rust North Carolina bar at 337 and five warm taupe bars below it."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the editorial chart has a single fill per row."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: no multi-segment rows exist; Arizona's taupe bar is one piece."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: bars end at different points following rates per 100,000."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each state label sits on the same line as its bar, e.g. 'Maryland' immediately left of the 300 bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain state names label the rows, the same 'state' term used in the subtitle 'Six highest state assault arrest rates'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text on the cream slide, including the 337 to 279 numbers and the source line, is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'North Carolina' is the longest and fits on one line without shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The state names share a right edge just before the thin grey axis, 'Arizona' and 'New Mexico' ending at the same x."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "State names are dark charcoal on cream, plainly over 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Each positive value is placed to the right of its bar end, e.g. 285 just beyond New Mexico's taupe bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the editorial chart uses horizontal bars only."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the cream editorial chart draws six absolute rate bars in rust and taupe, with no plus or minus difference bars or arrows."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the editorial exhibit is six horizontal rust and taupe bars on cream, with only a thin vertical axis line and no plotted series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the six labels are 337, 335, 300, 294, 285 and 279."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: each rate is a three-digit whole number."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values are charcoal numerals on the cream background beside the bars, clearly legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold charcoal headline in a grotesque face opens the slide, breaking after 'assault'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names North Carolina and Florida as highest; their bars are the top two at 337 and 335."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline counts ten words, below the fifteen-word cap."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "'North Carolina and Florida' starts the headline, putting the answer first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The warm grey subtitle states measure (arrests per 100,000 residents), place (United States) and year (1973)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle names the unit (states, United States), the measure and unit (arrests per 100,000 residents) and the period 1973."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is near-black bold on light cream, strongly contrasting."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source reads 'R datasets, USArrests (1973 state arrest rates)', naming the exact dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source sits immediately below the last bar row on the cream page."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line begins at the left text margin shared with the headline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source text is a warm mid grey on cream; lighter than body text but readable, near 4.5:1 or above by eye."
+      }
+    },
+    "midnight": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "On the dark navy slide the rows step down from North Carolina 337 to South Carolina 279 in rank order."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The periwinkle top bar and the dark slate bars are flat, with clear right ends against the navy field and no glow."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Only North Carolina's bar is light periwinkle; the rest are muted slate, and the headline leads with North Carolina."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: the navy slide shows exactly one bar per state row, a periwinkle bar for North Carolina and dark slate bars for Florida through South Carolina."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: each slate or periwinkle bar is a single unbroken fill."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: on the dark navy slide each state bar, periwinkle or slate, is one piece measured from the left axis with a single white value label."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: bars stop at different lengths, Arizona at 294 shorter than Maryland at 300."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White state names sit level with their bars, e.g. 'Florida' beside the 335 slate bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels are ordinary state names, matching the subtitle's 'state assault arrest rates'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All white and light grey text on the navy slide is horizontal, including the value numbers."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'South Carolina' is the longest label and fits on one line in white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "White state labels are right-aligned to one edge before the thin light axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "State names are white on very dark navy, far above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The white values sit to the right of the bar ends, e.g. 279 after the short slate South Carolina bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: bars run horizontally from the left axis."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: only absolute rate bars on the navy background."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: on the navy slide the exhibit is six horizontal bars, periwinkle and slate, with white values at their ends and no plotted line."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: labels 337 through 279 are all positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: all rates are three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values are white numerals on navy next to the bars, very high contrast; 337 is bold white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold white headline tops the navy slide, wrapping after 'assault'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline says North Carolina and Florida were highest, matching the top two bars, 337 and 335."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Ten words make up the white headline, under fifteen."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The white headline starts with 'North Carolina and Florida', the key states."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The blue-grey subtitle gives arrests per 100,000 residents, United States and 1973."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Readers can identify states as units, arrests per 100,000 residents as measure and 1973 as period from the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold headline on near-black navy gives very strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The footer names 'R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line is the first element below the bars on the navy slide."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source starts at the same left margin as the white headline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is a light blue-grey on dark navy, clearly readable, well over 4.5:1 by eye."
+      }
+    },
+    "neutral": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "The neutral chart orders states from 337 (North Carolina) down to 279 (South Carolina), biggest first."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Royal blue and light grey bars are plain flat rectangles with sharp ends on white, no perspective."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Royal blue highlights North Carolina only, the headline's lead state, with its value 337 bolded."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: six rows each hold one bar only, royal blue for North Carolina at 337 and light grey for the five states from Florida 335 down to 279."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: on the white neutral slide each of the six state bars is a single unbroken royal blue or light grey rectangle with one value at its end."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: each grey row such as New Mexico is one solid bar."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: the neutral bars end at their own rates, royal blue at 337 reaching furthest and South Carolina's grey bar stopping at 279."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is vertically centred on its own bar, 'Arizona' sitting right beside the 294 bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "State names in full label the rows, consistent with 'state' in the subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Every label and number in the neutral slide runs horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'North Carolina' is the longest, about fourteen characters on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The six names finish at one right edge in front of the grey axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black state names on white, strong contrast well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Values are outside to the right of bar ends, e.g. 300 after Maryland's grey bar, 337 after the blue bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the neutral chart is horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the neutral slide only shows arrest-rate levels as royal blue and grey bars, with no delta bars, arrows or change labels."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the neutral exhibit is a ranked horizontal bar chart of six states, royal blue on top and light grey below, with no line series."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every rate printed is positive."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: the neutral chart's values are 337, 335, 300, 294, 285 and 279, all three-digit whole numbers."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Black numerals on white sit beside the bar ends; easily above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold black headline heads the white slide, breaking after 'assault'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline names North Carolina and Florida as highest, which the two top bars (337, 335) show."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has ten words, within the limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It begins with the states 'North Carolina and Florida'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The grey subtitle covers measure (arrests per 100,000 residents), place (United States) and time (1973)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle identifies units (states), the measure with unit (arrests per 100,000 residents) and the period 1973."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold headline on pure white is maximal contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites 'R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Attribution directly follows the South Carolina bar at the chart's foot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line is left-aligned with the headline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source is mid grey on white, readable at roughly 5:1 by eye."
+      }
+    },
+    "technical": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "On the pale blue-white slide, rows go 337, 335, 300, 294, 285, 279 from top to bottom."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "The deep navy-blue bar and blue-grey bars are flat fills with square visible ends and no shadow."
+      },
+      "bar-focus": {
+        "answer": "yes",
+        "evidence": "Deep navy-blue singles out North Carolina, the headline's first state; others are blue-grey."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: one navy bar for North Carolina and one blue-grey bar for each other state."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the technical chart shows single bars per row."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: the technical chart's deep navy North Carolina bar and blue-grey bars for the other five states are each a single segment from the axis."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "No 100% stacked chart: bar ends differ, New Mexico 285 ends left of Arizona 294."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names sit on their bar's row, e.g. 'Florida' level with the 335 bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row labels are plain state names, consistent with the subtitle wording 'state assault arrest rates'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, in the wide technical sans, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: 'South Carolina' is the widest and fits easily on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Names right-align to a shared edge just left of the grey axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy-black labels on the very pale blue-white background, high contrast."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive values sit to the right of bar ends, e.g. 285 after New Mexico's bar."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: horizontal bars only on this slide."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: rates are shown as levels only."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is six bars."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the minimum label is 279."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: the technical chart prints bold 337 for North Carolina and 335 down to 279 for the rest, each three digits."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numerals beside the bar ends on pale blue-white read clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold navy headline sits at top left, wrapping after 'highest' onto 'assault arrest rates'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline names North Carolina and Florida as highest; the chart's top two bars are those states."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline is ten words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The headline puts 'North Carolina and Florida' first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The slate subtitle names measure (arrests per 100,000 residents), United States and 1973."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Units (states), measure with unit (arrests per 100,000 residents) and period (1973) are given in the subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold headline on pale background, strong contrast."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source identifies 'R datasets, USArrests (1973 state arrest rates)'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source is placed just under the final bar on the pale slide."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source line shares the headline's left margin."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text is slate grey-blue on the pale background, clearly readable at about 5:1 by eye."
       }
     }
   },
@@ -156,6 +816,117 @@
           "value-label-selective-line": {
             "answer": "n/a",
             "evidence": "No line chart: a ranked horizontal bar chart of six states, one blue highlight bar (North Carolina, 337) and five grey bars labelled 335 to 279."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "date": "2026-12-03",
+      "answers": {
+        "clinical": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: six single bars, blue North Carolina 337 and grey bars for Florida 335 down to South Carolina 279."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All six values are positive and printed just right of each bar end: 337 (bold) through 279."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: arrest rates run 279 to 337, all positive."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: six horizontal bars for states run left to right, with North Carolina in blue and 337 printed in bold at its right end."
+          }
+        },
+        "consulting": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: one bright blue bar for North Carolina and five light grey single bars for the other states."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Every label sits to the right of its bar end: bold 337 after the blue bar, then 335, 300, 294, 285, 279 after the grey bars."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: the smallest value is South Carolina at 279."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No value labels longer than three digits: the largest label is 337 and the smallest 279, each three digits, beside bright blue and grey bars."
+          }
+        },
+        "editorial": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: a rust North Carolina bar and warm grey single bars for Florida to South Carolina on cream."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Positive values sit right of the bar ends, e.g. 300 after Maryland's bar and 285 after New Mexico's."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the chart uses horizontal bars on a cream ground, a rust North Carolina bar and grey bars from Florida 335 down to South Carolina 279 labelled at the right."
+          }
+        },
+        "midnight": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: one light blue North Carolina bar and five dark slate single bars on the navy slide."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "White labels 337 (bold), 335, 300, 294, 285, 279 sit just right of each bar end; all values are positive."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all six bars extend right from the axis with positive rates 279-337."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "No labels over three digits: on the dark navy slide the labels read 337, 335, 300, 294, 285 and 279 beside light blue and slate bars."
+          }
+        },
+        "neutral": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: a royal-blue North Carolina bar above five light grey single bars."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "Each positive value is outside on the right of its bar, e.g. Arizona's 294 and New Mexico's 285 follow the grey bar ends."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: a horizontal bar ranking of six states, one royal-blue bar for North Carolina 337 and grey bars below it."
+          }
+        },
+        "technical": {
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: a deep navy North Carolina bar and cool grey single bars for the other five states."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All labels are right of the bar ends: bold 337 after the navy bar, 335 after Florida, down to 279 after South Carolina."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all six assault rates are positive, from 279 (South Carolina) to 337 (North Carolina), on bars starting at one baseline."
           }
         }
       }

@@ -161,6 +161,16 @@ function pictureBehind(anchor, picture, boxes, x, y) {
 function contents(name, sample, catalog, column, width, height, checkFit = true) {
   const { node, plot, root } = sample
   const columnLayout = { mode: "column", gap: 0, align: "center-center", padding: padding(0, 12) }
+  if (name === "bar") {
+    const [w, h] = [
+      [168, 16],
+      [252, 24],
+      [360, 32],
+    ][column]
+    const x = (width - w) / 2
+    const y = (height - h) / 2
+    return { width, height, children: [placed(node, box(x, y, w, h))] }
+  }
   if (name === "source-line")
     return { width, height, layout: { ...columnLayout, padding: padding(0) }, children: [node] }
   if (root === undefined) return { width, height, layout: columnLayout, children: [node] }

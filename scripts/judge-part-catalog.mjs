@@ -168,6 +168,16 @@ export async function partCatalog(repo, wanted = []) {
   const usage = [...usedBy]
     .map(([name, users]) => ({ name, count: users.size, blocks: [...users] }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+  if (specimens.has("bar")) {
+    const kit = kitFor({ name: "part page" }, { theme, variables })
+    specimens.set(
+      "bar",
+      ["default", "emphasised", "muted"].map((emphasis) => {
+        const props = { emphasis }
+        return { props, node: kit.part("bar", props) }
+      }),
+    )
+  }
   if (specimens.has("caption")) {
     const kit = kitFor({ name: "part page" }, { theme, variables })
     const samples = [

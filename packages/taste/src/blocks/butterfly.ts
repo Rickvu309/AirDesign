@@ -143,7 +143,7 @@ export const butterfly = defineBlock({
     const words = (value: number | null) => (value === null ? noData : shown(value, digits, suffix))
     return chartFrame(
       "Butterfly",
-      "{layout.region.stack.w}",
+      "{layout.region.body.w}",
       { title, subtitle, source, sourceBeforeNote: true },
       {
         type: "frame",

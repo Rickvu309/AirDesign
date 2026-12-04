@@ -1,803 +1,15 @@
 {
   "block": "bar",
   "variant": "single",
-  "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+  "definition": "sha256:8470ae3c15282b8bfd5db94b0b3716b98a11beeb2fd0a5a01717b778172530e1",
   "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
-    "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
-    "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
-    "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-    "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
-    "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
-  },
-  "answers": {
-    "clinical": {
-      "bar-category-order": {
-        "answer": "yes",
-        "evidence": "Six states run 337, 335, 300, 294, 285, 279 from largest at top to smallest at bottom."
-      },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "No clusters; single bars at even spacing."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "State names sit left of their own bars on the same row, with the value at the bar end."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Labels are plain state names and the subtitle says 'assault arrest rates', matching the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All category and value labels are set horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "All six state labels end at the same right edge (about x=269) beside the axis."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black state names on white, well over 4.5:1."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Not an IBCS chart; values (all positive) sit right of bar ends in any case."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark value labels (337 bold, 335 and so on) on white, high contrast."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold two-line title 'North Carolina and Florida had the highest assault arrest rates'."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states the finding the bars show: NC 337 and Florida 335 lead the six states."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure (assault arrest rates, per 100,000 residents), place (United States) and year 1973."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and mid slate-blue subtitle on white, both above 4.5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names the USArrests dataset in R datasets and its 1973 state arrest rates."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate-grey source text on white, about 7:1."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "Six flat rectangular horizontal bars on white, solid cobalt for North Carolina and light grey for the rest, no shadow or perspective, square right ends clearly visible."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "Only the North Carolina bar is cobalt blue with a bold 337 label, matching the headline's top-rate finding; the other five are neutral grey."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Full names North Carolina and South Carolina are right-aligned at the left of the axis in full, short enough to fit, nothing truncated."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are three-digit integers (337, 335, 300...) with no decimals or long numbers, at the three-digit limit."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Headline 'North Carolina and Florida had the highest assault arrest rates' is 10 words, under 15, set bold in two lines."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title opens with the subject 'North Carolina and Florida' and the finding 'highest assault arrest rates' follows immediately."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle 'Six highest state assault arrest rates, United States, 1973, arrests per 100,000 residents' gives the unit (states), measure with unit and period."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The grey 'Source: R datasets, USArrests (1973 state arrest rates)' line sits directly under the bars at the bottom."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source line starts at the same left margin as the title (x about 120), left-aligned."
-      },
-      "bar-grouped-comparison": {
-        "answer": "n/a",
-        "evidence": "One series of six single horizontal bars (North Carolina 337 down to South Carolina 279); not a grouped chart."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars; each state has one gray or blue bar from a common axis."
-      },
-      "bar-stack-normalised-extent": {
-        "answer": "n/a",
-        "evidence": "Bars end at different lengths (337 to 279) in absolute arrests per 100,000; not a 100% stack."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "The bars are horizontal, not vertical columns; value labels (337, 335...) sit to the right of the bar ends."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: six plain horizontal bars of arrest rates (337 down to 279), North Carolina in blue and the rest light grey, with no plus/minus deltas."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the exhibit is six horizontal bars for states with end labels 337 to 279, with no line or points."
-      },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: six single bars, North Carolina in strong blue and the rest light grey, each showing one state's rate."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all six labels from 337 to 279 are positive and the bars run right from a zero axis."
-      }
-    },
-    "consulting": {
-      "bar-category-order": {
-        "answer": "yes",
-        "evidence": "Bars descend 337 to 279 from top to bottom."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each state name sits on the row of its own bar."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain state names; subtitle repeats 'assault arrest rates' from the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All labels run horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "State names share a right edge at about x=269 beside the axis."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; positive values sit right of the bar ends anyway."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; values are three-digit integers."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black numbers on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy-black title above the chart."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "'North Carolina and Florida had the highest assault arrest rates' matches the 337 and 335 bars at top."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle: six highest state rates, United States, 1973, arrests per 100,000 residents."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark title and grey (#666-like) subtitle on white, subtitle about 5.7:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names R datasets USArrests, 1973 state arrest rates."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey source text on white, roughly 5.5:1, above 4.5:1."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "Flat horizontal bars, vivid royal blue for North Carolina and pale grey for the others; square ends, no gradient, shadow or 3D effect."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "North Carolina alone is saturated blue with a bold 337, which the two-line headline calls out; Florida at 335 stays grey."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "North Carolina, South Carolina and New Mexico are written out in full beside the axis with room to spare, no ellipsis."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart is horizontal, not vertical columns; labels follow the bar ends outside to the right and none are negative."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The dark navy bold headline is 10 words ('North Carolina and Florida had the highest assault arrest rates'), within 15."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline starts with the states in question and then states the result, so the key information is first."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The grey subtitle names the unit (state), measure per 100,000 residents and the period 1973 under the title."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The grey source line 'R datasets, USArrests' is placed right beneath the last bar, before the empty bottom margin."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source text starts flush at the left margin in line with the headline and subtitle."
-      },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "No grouped clusters; bars are evenly spaced singles."
-      },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "No stacked segments; each bar is one value."
-      },
-      "bar-stack-normalised-extent": {
-        "answer": "n/a",
-        "evidence": "Bars have different lengths for 337 to 279; not a 100% chart."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: a ranked horizontal bar chart of six state rates, bright blue North Carolina (337) against grey bars, no deviation from a reference."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: only six horizontal bars with end labels 337, 335, 300, 294, 285 and 279; no line series."
-      },
-      "bar-grouped-comparison": {
-        "answer": "n/a",
-        "evidence": "No grouped bars: a single series of six state bars, North Carolina in bright blue and five others in grey, one bar per row."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: each state has one undivided bar, from North Carolina 337 down to South Carolina 279."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: all six labels (337, 335, 300, 294, 285, 279) are positive and bars start at a zero axis."
-      }
-    },
-    "editorial": {
-      "bar-category-order": {
-        "answer": "yes",
-        "evidence": "Ranked 337 down to 279 from top to bottom."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "State names are level with their bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain state names; subtitle and headline both say 'assault arrest rates'."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Names end on one right edge at about x=273."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names on cream (#faf7f2-like)."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; positive values sit right of bar ends."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black numbers on cream."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold two-line title at top left."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline states NC and Florida lead, which the top two bars (337, 335) show."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, United States, 1973 and per 100,000 residents."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black title and warm-grey subtitle on cream, subtitle about 5:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names R datasets USArrests, 1973 state arrest rates."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm grey on cream, about 5:1."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "On the cream background the bars are flat rectangles, rust-orange for North Carolina and warm grey for the others; ends are crisp with no shadow or tilt."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "The rust-orange accent is on North Carolina with a bold 337, the first state named in the headline; the rest are warm grey."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Category labels such as North Carolina and South Carolina appear whole, right-aligned left of the axis, no shortening."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Every label is a positive integer from 279 to 337, so no negatives to format."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are three-digit whole numbers, e.g. 337 and 279, no unneeded precision."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The bold dark headline wraps over two lines but is only 10 words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with 'North Carolina and Florida' and then the claim about highest assault arrest rates."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "The grey subtitle supplies 'state assault arrest rates, United States, 1973, arrests per 100,000 residents': unit, measure, period."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The warm-grey source line sits directly below the bar area at the foot of the slide."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source starts at the same left edge as the title block, left-aligned."
-      },
-      "bar-grouped-comparison": {
-        "answer": "n/a",
-        "evidence": "Six single horizontal bars with a rust accent on North Carolina; no clusters."
-      },
-      "bar-stack-normalised-extent": {
-        "answer": "n/a",
-        "evidence": "Absolute values 337 to 279 with differing bar ends; not 100% stacked."
-      },
-      "value-label-exterior-column": {
-        "answer": "n/a",
-        "evidence": "Horizontal bars with labels to the right of the bar ends, no vertical columns."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: rust-orange North Carolina bar and five beige-grey bars on a cream slide, each labelled with its absolute rate, not a change."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the slide holds six horizontal bars for assault arrest rates and no line series or plotted points."
-      },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "No grouped bars: each state is one bar with equal vertical gaps, and there are no multi-bar clusters."
-      },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: each bar is one solid colour showing a single rate, 337 for North Carolina through 279 for South Carolina."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: six single bars on a cream slide, North Carolina in rust red and the others warm grey, none segmented."
-      }
-    },
-    "midnight": {
-      "bar-category-order": {
-        "answer": "yes",
-        "evidence": "Descending 337 to 279 top to bottom."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names align on each bar's row."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain state names consistent with 'assault arrest rates' in headline and subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All text horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Names share a right edge at about x=276."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White names on near-black navy."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; positive values sit right of bar ends."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White numbers on near-black navy."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold white two-line title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline names the two states whose bars are longest."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle gives measure, United States, 1973, per 100,000 residents."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White title and light blue-grey subtitle on near-black, both above 7:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names USArrests in R datasets, 1973 state arrest rates."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light grey-blue source text on near-black, about 7:1."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "On navy the bars are flat, light periwinkle blue for North Carolina and dark slate for the rest; square ends, no glow or shadow altering length."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "The light-blue bar and bold white 337 single out North Carolina, the headline's lead subject; others are muted slate."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "White labels North Carolina, New Mexico, South Carolina are given in full and fit left of the axis."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Not vertical columns; the white values 337 to 279 sit outside each bar's right end, none negative."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "No lines or point markers appear; only bar-end labels exist."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The white bold headline reads 10 words over two lines."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Title begins with 'North Carolina and Florida' then the finding, key information first."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Light grey-blue subtitle states six highest state assault arrest rates, United States, 1973, arrests per 100,000 residents."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Muted grey-blue source line is directly under the bars at the bottom of the plot."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source line begins at the same left margin as the headline."
-      },
-      "bar-grouped-comparison": {
-        "answer": "n/a",
-        "evidence": "Dark slide, six single horizontal bars with light-blue North Carolina accent; no clusters."
-      },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "Each bar is one dark-gray or blue segment; nothing stacked."
-      },
-      "bar-stack-normalised-extent": {
-        "answer": "n/a",
-        "evidence": "Bar ends differ (337 to 279); not a 100% chart."
-      },
-      "value-label-number-precision": {
-        "answer": "n/a",
-        "evidence": "Value labels are all three-digit numbers (337...279); the only longer number is 100,000 in the subtitle unit, not a value label."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: on a dark navy slide a light-blue North Carolina bar and five dark slate bars show absolute rates 337 to 279, not differences."
-      },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "No grouped bars: each state is one bar separated by identical gaps, with no clusters of paired series."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: on the dark slide six single bars, North Carolina bright blue and the rest dark slate, none divided into parts."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values: labels 337, 335, 300, 294, 285 and 279 are all positive and every bar grows right from the axis."
-      }
-    },
-    "neutral": {
-      "bar-category-order": {
-        "answer": "yes",
-        "evidence": "Descending 337 to 279."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "North Carolina alone is royal blue with bold 337, named first in the headline; rest grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names are level with their bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain state names; wording matches headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Names end at one right edge near x=273."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names on white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; positives sit right of bar ends."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black numbers on white."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold black two-line title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "States NC and Florida lead, matching top two bars."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has measure, United States, 1973, per 100,000 residents."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Black title and dark grey subtitle on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names USArrests dataset, 1973 state arrest rates."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Mid-grey on white, about 5.5:1."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "White slide with flat horizontal bars, mid-blue for North Carolina and light grey for the rest; crisp square ends, no shadow or depth."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "North Carolina, South Carolina and New Mexico are spelled in full, right-aligned at the axis, not clipped."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Horizontal bars rather than vertical columns; the values sit outside each bar's right end and none are negative."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Labels are three-digit integers such as 337 and 285; no decimals."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "Black bold headline has 10 words in two lines."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The headline opens with the two states and states the ranking result right after."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Subtitle gives 'United States, 1973, arrests per 100,000 residents' for place, measure with unit and period."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Grey source line follows directly under the lowest bar."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source line is flush left at the same edge as the title."
-      },
-      "bar-grouped-comparison": {
-        "answer": "n/a",
-        "evidence": "Six single bars with a blue accent on North Carolina; no clusters."
-      },
-      "bar-stack-normalised-extent": {
-        "answer": "n/a",
-        "evidence": "Bars end at different lengths for 337 to 279; not a 100% stack."
-      },
-      "value-label-negative-format": {
-        "answer": "n/a",
-        "evidence": "No negative values; labels run 337 to 279."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: a white slide with a royal-blue North Carolina bar and grey bars for Florida to South Carolina, labelled with plain totals only."
-      },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "No grouped bars: one bar per state with equal spacing between rows, no paired series clusters."
-      },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: every bar is a single block with one number at its end, 337 down to 279."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: six single bars, North Carolina in medium blue and the other five light grey, none split into segments."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: the slide is a horizontal bar ranking of six states with value labels at the bar ends."
-      }
-    },
-    "technical": {
-      "bar-category-order": {
-        "answer": "yes",
-        "evidence": "Descending 337 to 279."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Names level with their bars."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain state names; wording matches headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All horizontal."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "Names end at one right edge near x=282."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names on very pale blue-white."
-      },
-      "value-label-exterior-bar": {
-        "answer": "n/a",
-        "evidence": "Not IBCS; positives sit right of bar ends."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black numbers on pale background."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "Bold navy two-line title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Headline matches the two longest bars."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "Subtitle has measure, United States, 1973, per 100,000 residents."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy title and slate subtitle on pale background, subtitle about 7:1."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "Names USArrests, 1973 state arrest rates."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Slate source text on pale background, about 7:1."
-      },
-      "bar-flat-marks": {
-        "answer": "yes",
-        "evidence": "On a pale lavender-white background the bars are flat, deep navy-blue for North Carolina and cool light grey for others; no shadows, square ends."
-      },
-      "bar-focus": {
-        "answer": "yes",
-        "evidence": "The deep blue bar and bold 337 mark North Carolina, the state leading the headline; remaining bars are cool grey."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Labels North Carolina and South Carolina appear in full in the left column, aligned right to the axis, no truncation."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "Chart is horizontal; the labels 337 through 279 are outside bar ends on the right and none is negative."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Only positive integer labels (337 to 279) appear, no negatives."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Three-digit integer labels, no decimals, nothing needing scaling."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The navy bold headline is 10 words on two lines."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "Headline starts with 'North Carolina and Florida' and then the finding about highest rates."
-      },
-      "header-financial-subject": {
-        "answer": "yes",
-        "evidence": "Slate subtitle names six highest state assault arrest rates, United States, 1973, per 100,000 residents."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "Slate-grey source line is placed right below the bar plot."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "Source text starts at the left margin aligned with the headline."
-      },
-      "bar-stack-normalised-extent": {
-        "answer": "n/a",
-        "evidence": "Absolute arrest rates with different bar ends; not 100% stacked."
-      },
-      "value-label-variance": {
-        "answer": "n/a",
-        "evidence": "No variance marks: dark-blue North Carolina bar and pale blue-grey bars on a very light blue slide, labelled with absolute counts rather than deltas."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "No line chart: six horizontal bars on a thin vertical axis with end labels 337 to 279; there is no line series."
-      },
-      "bar-grouped-comparison": {
-        "answer": "n/a",
-        "evidence": "No grouped bars: one series of six evenly spaced states, North Carolina in deep blue and the rest pale grey, one bar each."
-      },
-      "bar-grouped-spacing": {
-        "answer": "n/a",
-        "evidence": "No grouped bars: six single bars with uniform gaps between them, no clusters of two or more series."
-      },
-      "bar-stack-meaning": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: bars are not split into segments, each simply shows one state's assault arrest rate."
-      },
-      "bar-stack-shared-edge": {
-        "answer": "n/a",
-        "evidence": "No stacked bars: every state is a single solid bar on the off-white slide, with values 337 to 279 at the bar ends."
-      }
-    }
-  },
+  "date": "2026-12-04",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
@@ -1606,50 +818,1999 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:4c056ef4468c2ed4a77135e7dbac3fa5912ca5509b174f24aca279f540c85d1a",
+      "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
+      "images": {
+        "clinical": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+        "consulting": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+        "editorial": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+        "midnight": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+        "neutral": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+        "technical": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+          "freshHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+          "freshHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+          "freshHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+          "freshHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+          "freshHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
+          "freshHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-04",
+      "answers": {
+        "clinical": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Six states run 337, 335, 300, 294, 285, 279 from largest at top to smallest at bottom."
+          },
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "No clusters; single bars at even spacing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "State names sit left of their own bars on the same row, with the value at the bar end."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels are plain state names and the subtitle says 'assault arrest rates', matching the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All category and value labels are set horizontally."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "All six state labels end at the same right edge (about x=269) beside the axis."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black state names on white, well over 4.5:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Not an IBCS chart; values (all positive) sit right of bar ends in any case."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark value labels (337 bold, 335 and so on) on white, high contrast."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold two-line title 'North Carolina and Florida had the highest assault arrest rates'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states the finding the bars show: NC 337 and Florida 335 lead the six states."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure (assault arrest rates, per 100,000 residents), place (United States) and year 1973."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and mid slate-blue subtitle on white, both above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names the USArrests dataset in R datasets and its 1973 state arrest rates."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey source text on white, about 7:1."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "Six flat rectangular horizontal bars on white, solid cobalt for North Carolina and light grey for the rest, no shadow or perspective, square right ends clearly visible."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "Only the North Carolina bar is cobalt blue with a bold 337 label, matching the headline's top-rate finding; the other five are neutral grey."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Full names North Carolina and South Carolina are right-aligned at the left of the axis in full, short enough to fit, nothing truncated."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are three-digit integers (337, 335, 300...) with no decimals or long numbers, at the three-digit limit."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Headline 'North Carolina and Florida had the highest assault arrest rates' is 10 words, under 15, set bold in two lines."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title opens with the subject 'North Carolina and Florida' and the finding 'highest assault arrest rates' follows immediately."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Six highest state assault arrest rates, United States, 1973, arrests per 100,000 residents' gives the unit (states), measure with unit and period."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The grey 'Source: R datasets, USArrests (1973 state arrest rates)' line sits directly under the bars at the bottom."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source line starts at the same left margin as the title (x about 120), left-aligned."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "One series of six single horizontal bars (North Carolina 337 down to South Carolina 279); not a grouped chart."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars; each state has one gray or blue bar from a common axis."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Bars end at different lengths (337 to 279) in absolute arrests per 100,000; not a 100% stack."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "The bars are horizontal, not vertical columns; value labels (337, 335...) sit to the right of the bar ends."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: six plain horizontal bars of arrest rates (337 down to 279), North Carolina in blue and the rest light grey, with no plus/minus deltas."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is six horizontal bars for states with end labels 337 to 279, with no line or points."
+          },
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: six single bars, North Carolina in strong blue and the rest light grey, each showing one state's rate."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all six labels from 337 to 279 are positive and the bars run right from a zero axis."
+          }
+        },
+        "consulting": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Bars descend 337 to 279 from top to bottom."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each state name sits on the row of its own bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain state names; subtitle repeats 'assault arrest rates' from the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All labels run horizontally."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "State names share a right edge at about x=269 beside the axis."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names on white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; positive values sit right of the bar ends anyway."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; values are three-digit integers."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black numbers on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy-black title above the chart."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "'North Carolina and Florida had the highest assault arrest rates' matches the 337 and 335 bars at top."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle: six highest state rates, United States, 1973, arrests per 100,000 residents."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark title and grey (#666-like) subtitle on white, subtitle about 5.7:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names R datasets USArrests, 1973 state arrest rates."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source text on white, roughly 5.5:1, above 4.5:1."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "Flat horizontal bars, vivid royal blue for North Carolina and pale grey for the others; square ends, no gradient, shadow or 3D effect."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "North Carolina alone is saturated blue with a bold 337, which the two-line headline calls out; Florida at 335 stays grey."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "North Carolina, South Carolina and New Mexico are written out in full beside the axis with room to spare, no ellipsis."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The chart is horizontal, not vertical columns; labels follow the bar ends outside to the right and none are negative."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The dark navy bold headline is 10 words ('North Carolina and Florida had the highest assault arrest rates'), within 15."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline starts with the states in question and then states the result, so the key information is first."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The grey subtitle names the unit (state), measure per 100,000 residents and the period 1973 under the title."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The grey source line 'R datasets, USArrests' is placed right beneath the last bar, before the empty bottom margin."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source text starts flush at the left margin in line with the headline and subtitle."
+          },
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "No grouped clusters; bars are evenly spaced singles."
+          },
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked segments; each bar is one value."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Bars have different lengths for 337 to 279; not a 100% chart."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: a ranked horizontal bar chart of six state rates, bright blue North Carolina (337) against grey bars, no deviation from a reference."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: only six horizontal bars with end labels 337, 335, 300, 294, 285 and 279; no line series."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "No grouped bars: a single series of six state bars, North Carolina in bright blue and five others in grey, one bar per row."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: each state has one undivided bar, from North Carolina 337 down to South Carolina 279."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: all six labels (337, 335, 300, 294, 285, 279) are positive and bars start at a zero axis."
+          }
+        },
+        "editorial": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Ranked 337 down to 279 from top to bottom."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "State names are level with their bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain state names; subtitle and headline both say 'assault arrest rates'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Names end on one right edge at about x=273."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names on cream (#faf7f2-like)."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; positive values sit right of bar ends."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black numbers on cream."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold two-line title at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline states NC and Florida lead, which the top two bars (337, 335) show."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, United States, 1973 and per 100,000 residents."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black title and warm-grey subtitle on cream, subtitle about 5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names R datasets USArrests, 1973 state arrest rates."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm grey on cream, about 5:1."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "On the cream background the bars are flat rectangles, rust-orange for North Carolina and warm grey for the others; ends are crisp with no shadow or tilt."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "The rust-orange accent is on North Carolina with a bold 337, the first state named in the headline; the rest are warm grey."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Category labels such as North Carolina and South Carolina appear whole, right-aligned left of the axis, no shortening."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Every label is a positive integer from 279 to 337, so no negatives to format."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are three-digit whole numbers, e.g. 337 and 279, no unneeded precision."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The bold dark headline wraps over two lines but is only 10 words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline opens with 'North Carolina and Florida' and then the claim about highest assault arrest rates."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The grey subtitle supplies 'state assault arrest rates, United States, 1973, arrests per 100,000 residents': unit, measure, period."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The warm-grey source line sits directly below the bar area at the foot of the slide."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source starts at the same left edge as the title block, left-aligned."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "Six single horizontal bars with a rust accent on North Carolina; no clusters."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Absolute values 337 to 279 with differing bar ends; not 100% stacked."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "Horizontal bars with labels to the right of the bar ends, no vertical columns."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: rust-orange North Carolina bar and five beige-grey bars on a cream slide, each labelled with its absolute rate, not a change."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the slide holds six horizontal bars for assault arrest rates and no line series or plotted points."
+          },
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "No grouped bars: each state is one bar with equal vertical gaps, and there are no multi-bar clusters."
+          },
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: each bar is one solid colour showing a single rate, 337 for North Carolina through 279 for South Carolina."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: six single bars on a cream slide, North Carolina in rust red and the others warm grey, none segmented."
+          }
+        },
+        "midnight": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Descending 337 to 279 top to bottom."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names align on each bar's row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain state names consistent with 'assault arrest rates' in headline and subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All text horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Names share a right edge at about x=276."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White names on near-black navy."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; positive values sit right of bar ends."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White numbers on near-black navy."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold white two-line title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline names the two states whose bars are longest."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives measure, United States, 1973, per 100,000 residents."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White title and light blue-grey subtitle on near-black, both above 7:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names USArrests in R datasets, 1973 state arrest rates."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light grey-blue source text on near-black, about 7:1."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "On navy the bars are flat, light periwinkle blue for North Carolina and dark slate for the rest; square ends, no glow or shadow altering length."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "The light-blue bar and bold white 337 single out North Carolina, the headline's lead subject; others are muted slate."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "White labels North Carolina, New Mexico, South Carolina are given in full and fit left of the axis."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Not vertical columns; the white values 337 to 279 sit outside each bar's right end, none negative."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "No lines or point markers appear; only bar-end labels exist."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The white bold headline reads 10 words over two lines."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Title begins with 'North Carolina and Florida' then the finding, key information first."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Light grey-blue subtitle states six highest state assault arrest rates, United States, 1973, arrests per 100,000 residents."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Muted grey-blue source line is directly under the bars at the bottom of the plot."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source line begins at the same left margin as the headline."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "Dark slide, six single horizontal bars with light-blue North Carolina accent; no clusters."
+          },
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "Each bar is one dark-gray or blue segment; nothing stacked."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Bar ends differ (337 to 279); not a 100% chart."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Value labels are all three-digit numbers (337...279); the only longer number is 100,000 in the subtitle unit, not a value label."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: on a dark navy slide a light-blue North Carolina bar and five dark slate bars show absolute rates 337 to 279, not differences."
+          },
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "No grouped bars: each state is one bar separated by identical gaps, with no clusters of paired series."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: on the dark slide six single bars, North Carolina bright blue and the rest dark slate, none divided into parts."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: labels 337, 335, 300, 294, 285 and 279 are all positive and every bar grows right from the axis."
+          }
+        },
+        "neutral": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Descending 337 to 279."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "North Carolina alone is royal blue with bold 337, named first in the headline; rest grey."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names are level with their bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain state names; wording matches headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Names end at one right edge near x=273."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names on white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; positives sit right of bar ends."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black numbers on white."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold black two-line title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "States NC and Florida lead, matching top two bars."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle has measure, United States, 1973, per 100,000 residents."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Black title and dark grey subtitle on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names USArrests dataset, 1973 state arrest rates."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey on white, about 5.5:1."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "White slide with flat horizontal bars, mid-blue for North Carolina and light grey for the rest; crisp square ends, no shadow or depth."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "North Carolina, South Carolina and New Mexico are spelled in full, right-aligned at the axis, not clipped."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Horizontal bars rather than vertical columns; the values sit outside each bar's right end and none are negative."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Labels are three-digit integers such as 337 and 285; no decimals."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "Black bold headline has 10 words in two lines."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The headline opens with the two states and states the ranking result right after."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Subtitle gives 'United States, 1973, arrests per 100,000 residents' for place, measure with unit and period."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Grey source line follows directly under the lowest bar."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source line is flush left at the same edge as the title."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "Six single bars with a blue accent on North Carolina; no clusters."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Bars end at different lengths for 337 to 279; not a 100% stack."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values; labels run 337 to 279."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: a white slide with a royal-blue North Carolina bar and grey bars for Florida to South Carolina, labelled with plain totals only."
+          },
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "No grouped bars: one bar per state with equal spacing between rows, no paired series clusters."
+          },
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: every bar is a single block with one number at its end, 337 down to 279."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: six single bars, North Carolina in medium blue and the other five light grey, none split into segments."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the slide is a horizontal bar ranking of six states with value labels at the bar ends."
+          }
+        },
+        "technical": {
+          "bar-category-order": {
+            "answer": "yes",
+            "evidence": "Descending 337 to 279."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names level with their bars."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain state names; wording matches headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All horizontal."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "Names end at one right edge near x=282."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names on very pale blue-white."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "Not IBCS; positives sit right of bar ends."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black numbers on pale background."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold navy two-line title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Headline matches the two longest bars."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle has measure, United States, 1973, per 100,000 residents."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy title and slate subtitle on pale background, subtitle about 7:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names USArrests, 1973 state arrest rates."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Slate source text on pale background, about 7:1."
+          },
+          "bar-flat-marks": {
+            "answer": "yes",
+            "evidence": "On a pale lavender-white background the bars are flat, deep navy-blue for North Carolina and cool light grey for others; no shadows, square ends."
+          },
+          "bar-focus": {
+            "answer": "yes",
+            "evidence": "The deep blue bar and bold 337 mark North Carolina, the state leading the headline; remaining bars are cool grey."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Labels North Carolina and South Carolina appear in full in the left column, aligned right to the axis, no truncation."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "Chart is horizontal; the labels 337 through 279 are outside bar ends on the right and none is negative."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Only positive integer labels (337 to 279) appear, no negatives."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Three-digit integer labels, no decimals, nothing needing scaling."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The navy bold headline is 10 words on two lines."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "Headline starts with 'North Carolina and Florida' and then the finding about highest rates."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Slate subtitle names six highest state assault arrest rates, United States, 1973, per 100,000 residents."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "Slate-grey source line is placed right below the bar plot."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "Source text starts at the left margin aligned with the headline."
+          },
+          "bar-stack-normalised-extent": {
+            "answer": "n/a",
+            "evidence": "Absolute arrest rates with different bar ends; not 100% stacked."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks: dark-blue North Carolina bar and pale blue-grey bars on a very light blue slide, labelled with absolute counts rather than deltas."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: six horizontal bars on a thin vertical axis with end labels 337 to 279; there is no line series."
+          },
+          "bar-grouped-comparison": {
+            "answer": "n/a",
+            "evidence": "No grouped bars: one series of six evenly spaced states, North Carolina in deep blue and the rest pale grey, one bar each."
+          },
+          "bar-grouped-spacing": {
+            "answer": "n/a",
+            "evidence": "No grouped bars: six single bars with uniform gaps between them, no clusters of two or more series."
+          },
+          "bar-stack-meaning": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: bars are not split into segments, each simply shows one state's assault arrest rate."
+          },
+          "bar-stack-shared-edge": {
+            "answer": "n/a",
+            "evidence": "No stacked bars: every state is a single solid bar on the off-white slide, with values 337 to 279 at the bar ends."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "bar-category-order",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-grouped-spacing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-flat-marks",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-focus",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-below",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-grouped-comparison",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-stack-normalised-extent",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "bar-stack-meaning",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-category-order",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-flat-marks",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-focus",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-below",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-grouped-spacing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-stack-meaning",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-stack-normalised-extent",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-grouped-comparison",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-category-order",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-flat-marks",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-focus",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-below",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-left-aligned",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-grouped-comparison",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-stack-normalised-extent",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-grouped-spacing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-stack-meaning",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-category-order",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-flat-marks",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-focus",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-below",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-grouped-comparison",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-stack-meaning",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-stack-normalised-extent",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-grouped-spacing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-category-order",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-focus",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-flat-marks",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-below",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-grouped-comparison",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-stack-normalised-extent",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-grouped-spacing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-stack-meaning",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-category-order",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-flat-marks",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-focus",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-below",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-stack-normalised-extent",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-grouped-comparison",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-grouped-spacing",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-stack-meaning",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "bar-stack-shared-edge",
+          "reasons": ["drawing changed by the bar polish; re-judged by claude-opus-5-5 and gpt-6.2-sol"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
-      "freshHash": "sha256:9fef37b97cad9d3382767020139c48ea3626ad96acc9b1836b597a136f2f259a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
-      "freshHash": "sha256:acea7dce6739abccb4a36d84ac6d3d131cb6f48592079926bd44b30acaf13cb4",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
-      "freshHash": "sha256:78dedcbd41f94c973f0a4576a180d9a373d2675816bbf4bfd5732017755bb556",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-      "freshHash": "sha256:3d1ac2b8b6a6eb243cca971133b6f5b635b480ca1268770abe7df58afc8f6ab0",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
-      "freshHash": "sha256:16c47f565df01c6f4e0eb6c2d75324d0207b38119ba6544d9ec8eb5d8a89a418",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
-      "freshHash": "sha256:b4e184462c607dc19a7092a93717d639a9eab1920d4fc7e37bbd0f0a94c4a7bc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  }
+  ]
 }

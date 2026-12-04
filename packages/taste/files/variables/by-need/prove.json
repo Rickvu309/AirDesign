@@ -334,7 +334,7 @@
     "layout.region.column.sourcedPlotWidth": 1648
   },
   "wide": {
-    "layout.region.bar.w": 686,
+    "layout.region.bar.w": 740,
     "layout.region.bubble.w": 1104,
     "layout.region.calendarHeatMap.regular.fri.y": 148,
     "layout.region.calendarHeatMap.regular.mon.y": 28,
