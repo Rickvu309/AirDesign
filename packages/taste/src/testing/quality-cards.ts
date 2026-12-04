@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { blocksByNeed } from "../blocks/block-list.js"
 import type { Need } from "../blocks/needs.js"
@@ -14,42 +14,58 @@ const round = (value: number) => Math.round(value * 1000) / 1000
 function testMeasures(name: string, all: ReturnType<typeof cards>, look?: Style) {
   const looks = look === undefined ? styles : [look]
   const where = look === undefined ? "in every style and format" : `in ${look.id} in every format`
-  it(`computes every measure on the ${name} card inside its expert range ${where}`, () => {
+  describe(name, () => {
     const card = all.get(name)
-    expect(card, `${name} has no card`).toBeDefined()
     const code = measures[name] ?? {}
-    const onCard = new Set(card?.measures.map(({ id }) => id))
     const variants = sheetVariantsOf(name)
-    const examples = () =>
-      looks.flatMap(({ id: style, theme }) =>
-        formats.flatMap((format) =>
-          variants.map((variant) => ({ style, format, variant, layers: layersOf(name, theme, format, variant) })),
-        ),
-      )
-    let drawn: ReturnType<typeof examples> | undefined
-    const faults = [
-      ...Object.keys(code)
-        .filter((id) => !onCard.has(id))
-        .map((id) => `${id} is measured in src/testing/measures/${name}.ts but is not on the card`),
-      ...(card?.measures ?? []).flatMap(({ id, how, min, max, unit, applicability }) => {
-        const measure = code[id]
-        if (measure === undefined)
-          return [`${id} has no code in src/testing/measures/${name}.ts. Write it from its how, or fix the how: ${how}`]
-        return (drawn ??= examples()).flatMap(({ style, format, variant, layers }) => {
-          if (applicability !== undefined && (variant === undefined || !applicability.includes(variant))) return []
-          const sheet = [style, format.name, variant].filter(Boolean).join(" ")
-          const values = measure(layers, format.size)
-          if (values.length === 0) return [`${id} measured nothing in ${sheet}`]
-          return values
-            .filter((value) => !(value >= min && value <= max))
-            .map(
-              (value) =>
-                `${id} is ${String(round(value))} ${unit} in ${sheet}, outside ${String(min)} to ${String(max)}`,
-            )
+    const examples: {
+      style: string
+      format: (typeof formats)[number]
+      variant: string | undefined
+      layers: ReturnType<typeof layersOf>
+    }[] = []
+    if (card?.measures.some(({ id }) => code[id] !== undefined)) {
+      for (const { id: style, theme } of looks) {
+        beforeAll(() => {
+          for (const format of formats) {
+            for (const variant of variants)
+              examples.push({ style, format, variant, layers: layersOf(name, theme, format, variant) })
+          }
         })
-      }),
-    ]
-    expect(faults).toEqual([])
+      }
+    }
+    afterAll(() => {
+      examples.length = 0
+    })
+    it(`computes every measure on the ${name} card inside its expert range ${where}`, () => {
+      expect(card, `${name} has no card`).toBeDefined()
+      const onCard = new Set(card?.measures.map(({ id }) => id))
+      const faults = [
+        ...Object.keys(code)
+          .filter((id) => !onCard.has(id))
+          .map((id) => `${id} is measured in src/testing/measures/${name}.ts but is not on the card`),
+        ...(card?.measures ?? []).flatMap(({ id, how, min, max, unit, applicability }) => {
+          const measure = code[id]
+          if (measure === undefined)
+            return [
+              `${id} has no code in src/testing/measures/${name}.ts. Write it from its how, or fix the how: ${how}`,
+            ]
+          return examples.flatMap(({ style, format, variant, layers }) => {
+            if (applicability !== undefined && (variant === undefined || !applicability.includes(variant))) return []
+            const sheet = [style, format.name, variant].filter(Boolean).join(" ")
+            const values = measure(layers, format.size)
+            if (values.length === 0) return [`${id} measured nothing in ${sheet}`]
+            return values
+              .filter((value) => !(value >= min && value <= max))
+              .map(
+                (value) =>
+                  `${id} is ${String(round(value))} ${unit} in ${sheet}, outside ${String(min)} to ${String(max)}`,
+              )
+          })
+        }),
+      ]
+      expect(faults).toEqual([])
+    })
   })
 }
 

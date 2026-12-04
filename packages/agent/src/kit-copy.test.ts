@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { blocks, formats, guide, guides, piece, pieces, style, styles, variablesOf } from "@airdesign/taste"
-import { beforeAll, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { blockChanges } from "./testing/block-changes.js"
@@ -14,8 +14,8 @@ const neutral = variablesOf(style("neutral")!.theme, { w: 1920, h: 1080 })
 
 type Answer = Record<string, any>
 
-function agent(size = formats[0]!.size) {
-  const decks = memoryDecks(() => start(size))
+function agent(size = formats[0]!.size, initial?: ReadonlyMap<string, doom.Doom>) {
+  const decks = memoryDecks(() => start(size), initial)
   const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
   let minted = 0
   let calls = 0
@@ -170,42 +170,54 @@ describe("insert and update a block", () => {
   for (const { name: format, size } of formats)
     for (const { id: style } of styles)
       describe(`${style} / ${format}`, () => {
-        const by = agent(size)
-        let created: Awaited<ReturnType<typeof by.call>>
+        const setup = agent(size)
+        let created: Awaited<ReturnType<typeof setup.call>>
         beforeAll(async () => {
-          created = await by.call("execute", { script: `createDeck(${JSON.stringify({ format, style })})` })
+          created = await setup.call("execute", { script: `createDeck(${JSON.stringify({ format, style })})` })
         })
         it("creates a deck for the block fixtures", () => {
           expect(created.ok, JSON.stringify(created.fields)).toBe(true)
         })
-        it.each(blocks().map(({ name }) => name))("rebuilds %s to the same block placed fresh", async (block) => {
-          const { deck, slides } = created.fields as { deck: string; slides: string[] }
-          const props = blockChanges[block] ?? {}
-          const placed = await by.call("execute", {
-            deck,
-            script: `insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { x: 120, y: 120 } })`,
-          })
-          expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
-          const answer = await by.call("execute", {
-            deck,
-            script: `
+        for (const { name: block } of blocks()) {
+          describe(block, () => {
+            const props = blockChanges[block] ?? {}
+            let fixture: { answer: Awaited<ReturnType<typeof setup.call>>; fold: doom.Doom } | undefined
+            beforeAll(async () => {
+              expect(created.ok, JSON.stringify(created.fields)).toBe(true)
+              const { deck, slides } = created.fields as { deck: string; slides: string[] }
+              const by = agent(size, new Map([[deck, setup.fold(deck)]]))
+              const placed = await by.call("execute", {
+                deck,
+                script: `insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { x: 120, y: 120 } })`,
+              })
+              expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
+              const answer = await by.call("execute", {
+                deck,
+                script: `
               const props = ${JSON.stringify(props)}
               const rebuilt = "${placed.fields.result}"
               update({ target: rebuilt, props })
               const fresh = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { x: 120, y: 480 }, ...props })
               ;[rebuilt, fresh, get({ target: rebuilt }).origin]
-            `,
+                `,
+              })
+              fixture = { answer, fold: by.fold(deck) }
+            })
+            afterAll(() => {
+              fixture = undefined
+            })
+            it("rebuilds to the same block placed fresh", () => {
+              const { answer, fold } = fixture!
+              expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+              const [rebuilt, fresh, origin] = answer.fields.result
+              expect(origin).toMatchObject({ block, props })
+              expect(treeOf(fold, fresh), block).toEqual({
+                ...treeOf(fold, rebuilt),
+                box: { ...doom.propOf(fold.nodes.get(rebuilt), "box"), y: 480 },
+              })
+            })
           })
-          expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
-          const [rebuilt, fresh, origin] = answer.fields.result
-          expect(origin).toMatchObject({ block, props })
-          const fold = by.fold(deck)
-          expect(treeOf(fold, fresh), block).toEqual({
-            ...treeOf(fold, rebuilt),
-            box: { ...doom.propOf(fold.nodes.get(rebuilt), "box"), y: 480 },
-          })
-          await by.call("execute", { deck, script: `remove({ targets: ["${rebuilt}", "${fresh}"] })` })
-        })
+        }
       })
 
   it.each([

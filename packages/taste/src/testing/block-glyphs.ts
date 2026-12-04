@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { TemplateNode } from "../block-tree.js"
 import { blocksByNeed } from "../blocks/block-list.js"
 import type { Need } from "../blocks/needs.js"
@@ -72,25 +72,35 @@ const cases = themes.flatMap(({ style, theme }) =>
 
 export function testBlockGlyphs(need: Need) {
   const blocks: readonly (typeof blocksByNeed)[Need][number][] = blocksByNeed[need]
-  it.each(blocks)("$name draws default and sample text with covered glyphs", (definition) => {
+  describe.each(blocks)("$name", (definition) => {
     const { name, forms } = definition
     const sample = sampleOf(name)
     const inputs = Object.keys(sample).length === 0 ? [{}] : [{}, sample]
-    const missing = new Set<string>()
+    const runs: { at: string; run: doom.ResolvedRun }[] = []
     for (const deck of cases) {
-      const { style, theme, format, size } = deck
-      const kit = kitFor(definition, { variables: variablesOf(theme, size) })
-      const frames = inputs.flatMap((props) =>
-        forms.flatMap((form) => textTrees([definition.build(props, kit, form).frame])),
-      )
-      for (const frame of frames) {
-        const child = resolvedTree(name, frame, { theme, size })
-        const { doom: fold } = doom.doomFromTree({ theme, size, slides: [{ children: [child] }] })
-        for (const { role, run } of paintedRuns(fold, theme)) {
-          for (const glyph of missingGlyphs(run)) missing.add(`${name} / ${style} / ${format} / ${role}: ${glyph}`)
+      beforeAll(() => {
+        const { style, theme, format, size } = deck
+        const kit = kitFor(definition, { variables: variablesOf(theme, size) })
+        const frames = inputs.flatMap((props) =>
+          forms.flatMap((form) => textTrees([definition.build(props, kit, form).frame])),
+        )
+        for (const frame of frames) {
+          const child = resolvedTree(name, frame, { theme, size })
+          const { doom: fold } = doom.doomFromTree({ theme, size, slides: [{ children: [child] }] })
+          for (const { role, run } of paintedRuns(fold, theme))
+            runs.push({ at: `${name} / ${style} / ${format} / ${role}`, run })
         }
-      }
+      })
     }
-    expect([...missing]).toEqual([])
+    afterAll(() => {
+      runs.length = 0
+    })
+    it("draws default and sample text with covered glyphs", () => {
+      const missing = new Set<string>()
+      for (const { at, run } of runs) {
+        for (const glyph of missingGlyphs(run)) missing.add(`${at}: ${glyph}`)
+      }
+      expect([...missing]).toEqual([])
+    })
   })
 }
