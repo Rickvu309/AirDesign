@@ -78,7 +78,7 @@ It writes `tree.md` for a chat or a PR body, `tree.html`, and `tree.png` for `ve
 
 A PR opens with an `assure` tree. Its Markdown starts with `**Result.**`. `decide` and `explain` trees are for chat and plans, not PR leads.
 
-`pnpm land` refuses a body without an `assure` tree lead when the PR changes files a person sees. Those files are the ones `seen` in `scripts/before-after.mjs` lists, unless the body carries "No visible change: <why>". Pure API or internal PRs may open with either an `assure` tree or a `**Now:**` line and a `**Proof:**` line.
+`pnpm land` refuses a body without an `assure` tree lead when the PR changes files a person sees. Those files are the ones `seen` in `scripts/before-after.mjs` lists, unless the body's `## Before / after` section holds the one line `No visible change: <why>`. Pure API or internal PRs may open with either an `assure` tree or a `**Now:**` line and a `**Proof:**` line.
 
 The lead looks like this:
 

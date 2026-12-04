@@ -39,6 +39,12 @@ async function drive(name: string, page: Page, context: BrowserContext): Promise
   }
 }
 
+const slowJourneys = new Map([
+  ["calendar-undo", "Two calendar undo and redo cycles and a PDF export"],
+  ["aira-resume", "Three interrupted builds, each resumed and checked row by row"],
+  ["chat-deck-view", "Waits out the view's real 2, 4 and 8 second retry backoff"],
+])
+
 test.describe.serial("journeys that play recorded Aira streams, one at a time", () => {
   for (const name of [
     "aira-panel",
@@ -52,7 +58,7 @@ test.describe.serial("journeys that play recorded Aira streams, one at a time", 
     "calendar-undo",
   ]) {
     test(name, async ({ page, context }) => {
-      test.slow(name === "calendar-undo", "Two calendar undo and redo cycles and a PDF export")
+      test.slow(slowJourneys.has(name), slowJourneys.get(name))
       await drive(name, page, context)
     })
   }
@@ -82,6 +88,7 @@ for (const name of [
   "landing-pages",
 ]) {
   test(name, async ({ page, context }) => {
+    test.slow(slowJourneys.has(name), slowJourneys.get(name))
     await drive(name, page, context)
   })
 }

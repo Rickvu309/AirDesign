@@ -13,7 +13,7 @@ A person enters their email on the site's sign-in page, gets an email with a lin
 - `signin-session` with the cookie, `deckRoutes.list` answers 200 with the account email; without it, 401 `session`.
 - `signin-deck` a deck address `/s/<id>` opened signed out goes to sign-in with `?next=%2Fs%2F<id>` and paints nothing of the deck: the device copy belongs to the account that signed in, so a signed-out page reads none of it (`packages/live/src/device-account.test.ts`). State `deck-signed-out`.
 - `signin-skip` the site page `/sign-in` requested by a browser that holds the `airdesign.account` cookie is answered by the site Worker (`apps/site/worker/sign-in-forward.ts`) with a 302 to the app at its `next` path, `Cache-Control: private, no-store`, so the form is never sent and Back does not return to it. Every 401 `session` clears that cookie, so a stale one costs one trip and never loops. The stack's site server sends `/sign-in` through that same Worker. `apps/site/worker/sign-in-forward.test.ts` and journey `sign-in-pages` cover it.
-- `signin-form` the site page `/sign-in` with `Email` and `Continue with email`, then `/sign-in/check`, which sends the code as soon as six digits are typed, with `Send again`. Both call the API with same-origin paths.
+- `signin-form` the site page `/sign-in` with `Email` and `Continue with email`, then `/sign-in/check`, which sends the code as soon as six digits are typed, with `Send it again`. Both call the API with same-origin paths.
 
 ## How to get to it (user POV)
 

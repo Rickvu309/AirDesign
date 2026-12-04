@@ -53,6 +53,6 @@ The table goes to stderr and to `~/tmp/verify-airdesign/bench-<time>/bench.md`; 
 
 ## When it runs
 
-By hand, and from `pnpm prove --bench`. `pnpm prove` prints `bench suggested: pnpm prove --bench` when a source under `packages/render/` or `apps/web/src/editor/` changed. It never runs on a schedule or in GitHub CI, where a shared runner's CPU makes a throttled timing noise. A PR that touches the editor's gestures puts the bench table in its `## Proof`.
+By hand, and from `pnpm prove --bench`. `pnpm prove` prints `bench suggested: pnpm prove --bench` when a source under `packages/render/` or `apps/web/src/editor/` changed. It never runs on a schedule or in GitHub CI, where a shared runner's CPU makes a throttled timing noise. A PR that touches the editor's gestures puts the bench table under the body's `**Proof:**` line, or in the tree's details block.
 
 `bin/bench.mjs` runs the bench, `bin/bench-verdict.mjs` holds the verdict rule and the table, and `bench/doom.mjs` defines the cases.

@@ -18,7 +18,7 @@ export const usage = [
   "                                            time the editor on the base and on this change, interleaved, CPU throttle 4",
   "verify-airdesign annotate <run> <callouts.json> [--out dir]  numbered callouts on one run's states",
   "verify-airdesign publish <dir> [--pr n]     upload images to a proof release with room; prints links and the PR fragment",
-  "verify-airdesign comment <pr> <file>       post a PR comment with the agent header; refuses an empty file",
+  "verify-airdesign comment <pr> <file>       post a PR comment; refuses an empty file or an attribution line",
   "verify-airdesign suites [--run] [check|browser-tests|journeys] [-- args]",
   "                                            the test suites this branch's changes need; --run runs them under the machine lock",
   "verify-airdesign prove [--plan] [--bench] [--only unit-tests,script-tests,model-check,browser-tests,look,bench] [--base ref]",

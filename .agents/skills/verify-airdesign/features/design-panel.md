@@ -6,7 +6,7 @@
 
 - `alignment` every layer kind leads with Align (left, centre, right, top, middle, bottom) and Distribute. One layer aligns to its parent frame or to the slide; several align to the selection's edge (`alignWrites` in `apps/web/src/editor/design-align.ts`).
 - `text` a text layer: the named style, Weight, Size, Bold, Italic, Underline, Strikethrough, alignment, bullets or numbers, and, on a fixed-size box only, vertical align (Top, Middle, Bottom), as in Figma. Its `Fill` sets the words' colour, and `Link` points them at a web address or a slide.
-- `fill` a shape or a frame: `Fill` with None, Solid, Gradient and Image. A gradient shows its stops, direction and angle, and `From center` makes it radial (`doomGradient` in `apps/web/src/editor/design-model-fills.ts`). Image picks a file (see `picture-add.md`) and lists how it sits: Fill, Fit or Crop.
+- `fill` a shape or a frame: `Fill` with None, Solid, Gradient and Image. A gradient shows its stops, direction and angle, and `From center` makes it radial (`fillSections` and `paintDesc` in `apps/web/src/editor/design-model-fills.ts`). Image picks a file (see `picture-add.md`) and lists how it sits: Fill, Fit or Crop.
 - `picture` a picture: `Fill` with how the image sits (Fill, Fit or Crop), and `Replace image` beside the title. An icon has a Color swatch.
 - `border` a shape, frame, picture or line: `Border` with None, Solid, Dashed and Dotted (a line has no None), then `Color` once it has one.
 - `auto-layout` an auto layout frame: `Remove auto layout` under the title (see `auto-layout-frame.md`).
