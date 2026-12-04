@@ -34,7 +34,7 @@ const grown = doomFromTree({
   ],
 })
 
-const MobileDeckView = lazy(() => import("./deck-view").then((module) => ({ default: module.MobileDeckView })))
+const MobileDeckView = lazy(() => import("./mobile-deck-view"))
 
 let host: HTMLDivElement
 let root: Root
@@ -54,6 +54,7 @@ beforeAll(async () => {
   })
   Object.defineProperty(browser, "matchMedia", {
     value: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    configurable: true,
   })
   for (const [key, value] of Object.entries({
     window: browser,
@@ -99,18 +100,31 @@ const shownSlide = () => host.querySelector("[data-phone-slide] [data-view-slide
 const chip = () => host.querySelector("[data-aira-target]")?.textContent
 const click = async (at: HTMLElement) => act(async () => at.click())
 
-async function open(sideways?: boolean) {
+function holdUprightTablet() {
+  const screen = browser.document.documentElement
+  Object.defineProperties(screen, {
+    clientWidth: { value: 768, configurable: true },
+    clientHeight: { value: 1024, configurable: true },
+  })
+  const fine = browser.matchMedia
+  Object.defineProperty(browser, "matchMedia", {
+    value: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }),
+    configurable: true,
+  })
+  onTestFinished(() => {
+    Reflect.deleteProperty(screen, "clientWidth")
+    Reflect.deleteProperty(screen, "clientHeight")
+    Object.defineProperty(browser, "matchMedia", { value: fine, configurable: true })
+  })
+}
+
+async function open() {
   const remote = memoryDoomRemote(grown.edit)
   expect((await remote.create({ deck: id })).ok).toBe(true)
   await act(async () =>
     root.render(
       <Suspense>
-        <MobileDeckView
-          id={id}
-          remote={remote}
-          onSignIn={() => undefined}
-          {...(sideways === undefined ? {} : { sideways })}
-        />
+        <MobileDeckView id={id} remote={remote} onSignIn={() => undefined} />
       </Suspense>,
     ),
   )
@@ -166,7 +180,8 @@ it("says how to edit by hand only where turning the screen sideways gives the ed
   expect(host.querySelector("[data-turn-sideways]")).toBeNull()
   await act(async () => root.unmount())
   root = createRoot(host)
-  await open(true)
+  holdUprightTablet()
+  await open()
   expect(host.querySelector("[data-turn-sideways]")?.textContent).toBe(deckViewCopy.turnSideways)
 })
 

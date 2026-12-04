@@ -20,9 +20,7 @@ import { useMessenger } from "./account/use-messenger"
 import { useScreenLayout } from "./lib/screen-layout"
 
 const ScreenRoute = lazy(() => import("./screen-routes"))
-const MobileDeckView = lazy(() =>
-  import("./deck-view/deck-view").then((module) => ({ default: module.MobileDeckView })),
-)
+const MobileDeckView = lazy(() => import("./deck-view/mobile-deck-view"))
 const Editor = lazy(() => import("./editor/editor").then((module) => ({ default: module.Editor })))
 
 function signIn() {
