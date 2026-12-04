@@ -504,10 +504,7 @@ export function Editor({
     measure: () => measuring.current,
     ...open,
   })
-  const started = useTemplateStart(
-    open.remote === undefined ? id : null,
-    request === undefined ? start : { ...start, aira: { ...start.aira, request } },
-  )
+  const started = useTemplateStart(open.remote === undefined ? id : null, start, request)
   if (opening.status === "missing") return <NotFoundPage kind="deck" />
   if (opening.status === "loading")
     return (
