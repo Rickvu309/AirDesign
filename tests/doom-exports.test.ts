@@ -45,7 +45,9 @@ it("hands other packs only the Doom names they import", () => {
     slideClone slideGroups slideKeyText slideLayoutProblems slideOf slideStartWrites slideStarts slidesOf
     solveLayout spotAlong staleBindings storedFace strokeDash styleWrite svgToInk textArea textFont
     textFromMarkdown textLimits textToMarkdown themeVariables tinted titleSlideWrites touchedSlides undo
-    unfittedBox uniformAlign uniformColor unmeasuredTexts variableCategories viewOf wrapDegrees wrapRotation`.split(/\s+/),
+    unfittedBox uniformAlign uniformColor unmeasuredTexts variableCategories viewOf wrapDegrees wrapRotation`.split(
+      /\s+/,
+    ),
   )
 })
 
