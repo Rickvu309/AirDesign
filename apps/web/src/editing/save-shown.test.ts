@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { noticeShown, saveShown } from "./use-save-shown"
+import { saveShown } from "./save-shown"
 
 describe("what the editor shows for a deck's status", () => {
   it("shows no notice while edits are saved or saving", () => {
@@ -32,22 +32,5 @@ describe("what the editor shows for a deck's status", () => {
     expect(aside(1, false)).toEqual({ notice: "set-aside-one", save: "unsaved" })
     expect(aside(3, false)).toEqual({ notice: "set-aside", save: "unsaved" })
     expect(aside(2, true)).toEqual({ notice: "set-aside-too-large", save: "unsaved" })
-  })
-})
-
-describe("which notice the editor shows when an export fails too", () => {
-  it("shows the export failure over an ordinary save notice", () => {
-    expect(noticeShown("set-aside", "paint")).toBe("export-failed")
-    expect(noticeShown(null, "fonts")).toBe("export-fonts")
-    expect(noticeShown(null, "capacity")).toBe("export-capacity")
-  })
-
-  it("keeps the warning that edits are at risk in view when an export fails", () => {
-    expect(noticeShown("storage-failed", "paint")).toBe("storage-failed")
-  })
-
-  it("shows the save notice when no export failed", () => {
-    expect(noticeShown("set-aside", false)).toBe("set-aside")
-    expect(noticeShown(null, false)).toBeNull()
   })
 })

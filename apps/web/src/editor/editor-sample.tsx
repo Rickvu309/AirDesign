@@ -7,7 +7,7 @@ import type { AiraTarget } from "@/aira/aira-target"
 import type { AiraStart } from "@/aira/aira-panel"
 import { sampleDeck } from "@/samples/sample-slides"
 import { Editor, type EditorStart } from "./editor"
-import type { Saving } from "./use-save-shown"
+import type { Saving } from "@/editing/save-shown"
 
 const deck = "sample-deck"
 const asked = "Make a strategy review for the board from my notes. Lead with the numbers, then the three levers."

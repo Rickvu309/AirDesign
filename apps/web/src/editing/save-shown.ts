@@ -1,13 +1,21 @@
-import type { DeckStatus } from "@airdesign/live"
+import type { DeckStatus, DoomDeck } from "@airdesign/live"
 import { useEffect, useSyncExternalStore } from "react"
-import type { SaveStatus } from "@/editor/save-status"
-import type { ThinNotice } from "./thin-notice"
-import type { EditorClient } from "./use-deck"
+import { productCopy } from "@/copy/product-copy"
 
+export type SaveStatus = "saved" | "saving" | "offline" | "unreached" | "unsaved"
+export type SaveNotice = "storage-failed" | "set-aside" | "set-aside-one" | "set-aside-too-large"
 export type Saving = { readonly status: DeckStatus; readonly online: boolean }
-export type SaveShown = { readonly notice: ThinNotice | null; readonly save: SaveStatus }
+export type SaveShown = { readonly notice: SaveNotice | null; readonly save: SaveStatus }
 
-export const setAsideMilliseconds = 10_000
+export const saveWords: Readonly<Record<SaveStatus, string>> = {
+  saved: productCopy.saved,
+  saving: productCopy.saving,
+  offline: productCopy.savedOffline,
+  unreached: productCopy.savedUnreached,
+  unsaved: productCopy.unsaved,
+}
+
+const setAsideMilliseconds = 10_000
 
 export function saveShown({ status, online }: Saving): SaveShown {
   if (status.kind === "saved" || status.kind === "saving") return { notice: null, save: status.kind }
@@ -16,12 +24,6 @@ export function saveShown({ status, online }: Saving): SaveShown {
   if (status.kind === "offline" || status.kind === "blocked") return { notice: null, save: "unreached" }
   const notice = status.tooLarge ? "set-aside-too-large" : status.edits === 1 ? "set-aside-one" : "set-aside"
   return { notice, save: "unsaved" }
-}
-
-export function noticeShown(saved: ThinNotice | null, exportFailed: false | "paint" | "fonts" | "capacity") {
-  if (saved === "storage-failed" || exportFailed === false) return saved
-  if (exportFailed === "capacity") return "export-capacity"
-  return exportFailed === "fonts" ? "export-fonts" : "export-failed"
 }
 
 function watchNetwork(change: () => void): () => void {
@@ -36,7 +38,7 @@ function watchNetwork(change: () => void): () => void {
 const browserOnline = () => navigator.onLine !== false
 
 export function useSaveShown(
-  client: Pick<EditorClient, "status" | "subscribe" | "clearNotices">,
+  client: Pick<DoomDeck, "status" | "subscribe" | "clearNotices">,
   sample?: Saving,
 ): SaveShown {
   const status = useSyncExternalStore(client.subscribe, client.status)

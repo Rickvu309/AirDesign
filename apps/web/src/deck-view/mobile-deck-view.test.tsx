@@ -8,7 +8,7 @@ import { airaCopy } from "@/copy/aira-copy"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
-import { DeckSaveLine, saveShown } from "./deck-save-line"
+import { DeckSaveLine } from "./deck-save-line"
 import "./mobile-deck-view"
 
 const id = "quarterly"
@@ -177,19 +177,13 @@ it("shows offline saving with an icon as well as words", async () => {
   })
   const status: DeckStatus = { kind: "offline" }
   await act(async () =>
-    root.render(<DeckSaveLine client={{ status: () => status, subscribe: () => () => undefined }} />),
+    root.render(
+      <DeckSaveLine
+        client={{ status: () => status, subscribe: () => () => undefined, clearNotices: () => undefined }}
+      />,
+    ),
   )
   const line = host.querySelector("[data-save-status]")
   expect(line?.textContent).toBe(productCopy.savedOffline)
   expect(line?.querySelector("svg")).not.toBeNull()
-})
-
-it("words the save status as the editor does", () => {
-  expect(saveShown({ kind: "saved" }, true)).toBe("saved")
-  expect(saveShown({ kind: "saving" }, true)).toBe("saving")
-  expect(saveShown({ kind: "storage-failed" }, true)).toBe("saving")
-  expect(saveShown({ kind: "offline" }, false)).toBe("offline")
-  expect(saveShown({ kind: "offline" }, true)).toBe("unreached")
-  expect(saveShown({ kind: "blocked" }, true)).toBe("unreached")
-  expect(saveShown({ kind: "set-aside", edits: 2, tooLarge: false }, true)).toBe("unsaved")
 })

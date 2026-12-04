@@ -1,24 +1,12 @@
 import * as doom from "@airdesign/doom"
 import { propOf } from "@airdesign/doom"
+import { isGroup } from "@/design/layer-kind"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import { heldBox, turned, type Hold, type Limits } from "./transform-math"
 
 export type Scaling = Omit<Hold, "limits">
 
 export const limitsOf = (view: doom.Doom, id: doom.NodeId): Limits => propOf(view.nodes.get(id), "sizing") ?? {}
-
-export function isGroup(view: doom.Doom, id: doom.NodeId): boolean {
-  const node = view.nodes.get(id)
-  if (node === undefined || node.type !== "frame") return false
-  const sizing = propOf(node, "sizing")
-  return (
-    (propOf(node, "fills") ?? []).length === 0 &&
-    (propOf(node, "strokes") ?? []).length === 0 &&
-    (propOf(node, "layout")?.mode ?? "none") === "none" &&
-    sizing?.w === "hug" &&
-    sizing.h === "hug"
-  )
-}
 
 function scaledEnd(end: doom.End, across: number, down: number): doom.End {
   return "node" in end ? end : { x: Math.round(end.x * across), y: Math.round(end.y * down) }

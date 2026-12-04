@@ -8,7 +8,6 @@ import type { WelcomePlace } from "@/aira/aira-welcome"
 import { captureReviewSlides } from "@/editing/slide-capture"
 import { undoAgentRun } from "./agent-undo"
 import { slidesChangedByRuns, viewAtRev } from "./changed-slides"
-import type { KindOf } from "./layer-label"
 
 export type SlidePicture = ComponentType<{
   readonly view: doom.Doom
@@ -22,7 +21,6 @@ export function AiraDeckPanel({
   view,
   assetUrl,
   Slide,
-  kindOf,
   start,
   target,
   hasSlides,
@@ -36,7 +34,6 @@ export function AiraDeckPanel({
   readonly view: doom.Doom
   readonly assetUrl: (asset: string) => string | undefined
   readonly Slide: SlidePicture
-  readonly kindOf: KindOf
   readonly start?: AiraStart
   readonly target?: AiraTarget | undefined
   readonly hasSlides?: boolean | undefined
@@ -46,7 +43,7 @@ export function AiraDeckPanel({
   readonly slides?: readonly doom.NodeId[]
   readonly onSlide?: (slide: doom.NodeId) => void
 }) {
-  const undo = useMemo(() => undoAgentRun(deck, kindOf), [deck, kindOf])
+  const undo = useMemo(() => undoAgentRun(deck), [deck])
   const byId = new Map(slides.map((slide, at) => [String(slide), { slide, number: at + 1 }]))
   return (
     <AiraPanel

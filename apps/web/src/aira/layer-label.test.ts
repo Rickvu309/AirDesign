@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { layerKindOf, layerLabel } from "./layer-label"
+import { layerLabel } from "./layer-label"
 import { testTheme } from "@airdesign/doom/testing"
 
 const grown = doom.doomFromTree({
@@ -22,8 +22,8 @@ const [named, worded, plain] = grown.doom.children.get(grown.slides[0]!) ?? []
 
 describe("a layer's label in Aira's undo line", () => {
   it("quotes its name, else the start of its first line of words, else names its kind", () => {
-    expect(layerLabel(grown.doom, named!, layerKindOf)).toBe("“Revenue”")
-    expect(layerLabel(grown.doom, worded!, layerKindOf)).toBe("“Churn fell by a lot by a lot by a lot by…”")
-    expect(layerLabel(grown.doom, plain!, layerKindOf)).toBe("a shape")
+    expect(layerLabel(grown.doom, named!)).toBe("“Revenue”")
+    expect(layerLabel(grown.doom, worded!)).toBe("“Churn fell by a lot by a lot by a lot by…”")
+    expect(layerLabel(grown.doom, plain!)).toBe("a shape")
   })
 })

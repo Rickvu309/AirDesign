@@ -12,7 +12,8 @@ import {
   type TransformGrip,
 } from "./transform-math"
 import { croppedPaint } from "./crop-drag"
-import { isGroup, limitsOf, scaledChildren, type Scaling } from "./group-scale"
+import { isGroup } from "@/design/layer-kind"
+import { limitsOf, scaledChildren, type Scaling } from "./group-scale"
 import { memberOf, type Member } from "./selection-frame"
 import { apply, invert, type Bounds, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 
