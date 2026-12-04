@@ -12,6 +12,7 @@ import { checkSteps } from "./check-steps.mjs"
 import { stampChecked, workingTree } from "./checked.mjs"
 import { blockScopeFor, qualityCardTestIn, testsNamingBlocks } from "./gate-block-scope.mjs"
 import { timeMetric } from "./metrics.mjs"
+import { unrecordedSeconds } from "./spec-seconds.mjs"
 import { firstUnitTimings } from "./timings.mjs"
 import { readUnitSeconds, unitSecondsFile, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { affectedDistances, loadWorkspace, unitOf } from "ts-packwerk"
@@ -23,6 +24,13 @@ const secondsPerFile = 1
 
 export const packagesFor = (changed) =>
   [...new Set(changed.flatMap((file) => file.match(/^(?:apps|packages)\/[^/]+(?=\/)/)?.[0] ?? []))].sort()
+
+const stemOf = (file) => file.replace(/(?:\.test)?\.[cm]?[jt]sx?$/, "")
+
+const ownTests = (changed, tests) => {
+  const stems = new Set(changed.filter((file) => !/\.test\.[^/]+$/.test(file)).map(stemOf))
+  return tests.filter((file) => /\.test\.[^/]+$/.test(file) && stems.has(stemOf(file)))
+}
 
 export const testsFor = ({
   map,
@@ -37,9 +45,12 @@ export const testsFor = ({
   const reach = unitTestsIn(map.unitTests, inventory)
   const reached = new Set(reach.filter((file) => qualityCardTestIn(file, blockScope)))
   const cost = (duration) => secondsPerFile + duration / 2
-  const weight = (file) => cost(seconds[file] ?? Number.POSITIVE_INFINITY)
+  const estimate = unrecordedSeconds(seconds)
+  const weight = (file) => cost(estimate(file))
   const deferred = new Set(Object.keys(firstTimings).filter((file) => cost(firstTimings[file]) > unitSecondsBudget))
-  const mandatory = new Set(changed.filter((file) => reached.has(file) && !deferred.has(file)))
+  const mandatory = new Set(
+    [...changed, ...ownTests(changed, [...reached])].filter((file) => reached.has(file) && !deferred.has(file)),
+  )
   const readers = new Set(map.readers)
   const candidates = [...new Set([...readers, ...(map.unitTests === "all" ? [] : related)])].filter(
     (file) => reached.has(file) && !mandatory.has(file) && !deferred.has(file) && weight(file) <= unitSecondsBudget,
@@ -125,9 +136,11 @@ export const runGate = async ({
   cheap = checkSteps.cheapGateStages(),
   report = async () => {},
 }) => {
+  const failedAlone = []
   const runGateStep = async (step) => {
     const status = await runStep(step)
-    if (!all && status !== 0 && (status === "hung" || !checkSteps.warns(step[0], ""))) {
+    if (status !== 0 && checkSteps.rerunsAlone(step[0])) failedAlone.push(step[0])
+    else if (!all && status !== 0 && (status === "hung" || !checkSteps.warns(step[0], ""))) {
       throw new GateFailure(step[0])
     }
     return status
@@ -138,7 +151,7 @@ export const runGate = async ({
     return { failed, ranSteps }
   } catch (error) {
     if (!(error instanceof GateFailure)) throw error
-    return { failed: [error.message], ranSteps: false }
+    return { failed: [...failedAlone, error.message], ranSteps: false }
   }
 }
 

@@ -148,6 +148,16 @@ same(
 write("src/big.ts", over)
 fs.rmSync(path.join(repo, "src/fresh.test.ts"))
 same("the step passes when nothing over the limit grew", run(), { status: 0, output: "" })
+fs.renameSync(path.join(repo, "src/big.ts"), path.join(repo, "src/moved.ts"))
+fs.appendFileSync(path.join(repo, "src/moved.ts"), "x".repeat(40))
+const moved = run()
+same(
+  "a file over the limit that moved and grew counts as new at its new path",
+  [moved.status, moved.output.split(" ")[0]],
+  [1, "src/moved.ts"],
+)
+fs.renameSync(path.join(repo, "src/moved.ts"), path.join(repo, "src/big.ts"))
+write("src/big.ts", over)
 git("update-ref", "-d", "refs/remotes/origin/main")
 same("a clone with no origin/main passes", run().status, 0)
 

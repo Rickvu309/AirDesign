@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { ruleFileFor, ruleRowFaults, ruleRows } from "./rule-rows.mjs"
+import { changedTables, ruleFileFor, ruleRowFaults, ruleRows } from "./rule-rows.mjs"
 import { readRule, rules } from "./rules.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -118,3 +119,25 @@ same(
 )
 
 same("a rule file without a heading reads as nothing", readRule("a rule\n\nits check\n"), undefined)
+
+const repo = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-rule-rows-"))
+try {
+  const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: "pipe" })
+  const table = `# Notes\n\n${"Some words about the notes.\n".repeat(20)}\n| Rule | Enforcement |\n| --- | --- |\n`
+  git("init", "--quiet")
+  git("config", "user.email", "a@b.c")
+  git("config", "user.name", "a")
+  fs.writeFileSync(path.join(repo, "NOTES.md"), table)
+  git("add", "-A")
+  git("commit", "--quiet", "-m", "base")
+  git("update-ref", "refs/remotes/origin/main", "HEAD")
+  fs.renameSync(path.join(repo, "NOTES.md"), path.join(repo, "MOVED.md"))
+  fs.appendFileSync(path.join(repo, "MOVED.md"), "| A new rule | review |\n")
+  same(
+    "a table that moved and grew is read whole at its new path",
+    changedTables(repo).map(({ file, before }) => [file, before]),
+    [["MOVED.md", ""]],
+  )
+} finally {
+  fs.rmSync(repo, { recursive: true, force: true })
+}

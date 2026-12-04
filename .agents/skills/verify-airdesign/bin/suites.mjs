@@ -2,6 +2,7 @@ import { execFileSync, spawn } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+import { changedFiles as changedSince } from "../../../../scripts/git-files.mjs"
 import { browserEnv } from "./browser.mjs"
 import { load, loadLine } from "./load.mjs"
 
@@ -53,9 +54,8 @@ export function suitesFor(changed, rules) {
 }
 
 export function changedFiles(repo, base = "origin/main") {
-  const git = (args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).split("\n").filter(Boolean)
-  const from = git(["merge-base", base, "HEAD"])[0]
-  return [...new Set([...git(["diff", "--name-only", from]), ...git(["ls-files", "--others", "--exclude-standard"])])]
+  const from = execFileSync("git", ["merge-base", base, "HEAD"], { cwd: repo, encoding: "utf8" }).trim()
+  return changedSince(repo, from, { untracked: true })
 }
 
 export function failedTests(report) {

@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { workingTree } from "./checked.mjs"
+import { changedFiles } from "./git-files.mjs"
 import { ruleFileSuffix } from "./rules.mjs"
 
 const tableHeader = /^\|\s*Rules?\s*\|\s*(?:Enforced by|Enforcement|Enforcer|Held by|Checked by)\s*\|/i
@@ -76,9 +77,8 @@ export const changedTables = (root) => {
     return []
   }
   const head = workingTree(root)
-  return git(root, ["diff", "--name-only", "-z", "--diff-filter=AM", fork, head, "--", "*.md"])
-    .split("\0")
-    .filter((file) => file !== "" && !file.endsWith(ruleFileSuffix))
+  return changedFiles(root, fork, { to: head, only: "AM", paths: ["*.md"] })
+    .filter((file) => !file.endsWith(ruleFileSuffix))
     .map((file) => ({ file, before: contentAt(root, fork, file), after: contentAt(root, head, file) }))
 }
 
