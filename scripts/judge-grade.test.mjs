@@ -120,4 +120,35 @@ assert.equal(
   "fail",
 )
 
+const unseen = (prefers) => prefers.map((prefer) => ({ prefer, before: "Close", after: "Close" }))
+assert.equal(
+  compareResult([
+    { kind: "part", votes: partVotes },
+    { kind: "block", votes: unseen(["same", "same"]) },
+  ]),
+  "pass",
+)
+assert.equal(
+  compareResult([
+    { kind: "part", votes: partVotes },
+    { kind: "block", votes: unseen(["same"]) },
+  ]),
+  "incomplete",
+)
+assert.equal(
+  compareResult([
+    { kind: "part", votes: partVotes },
+    { kind: "block", votes: unseen(["same", "before"]) },
+  ]),
+  "fail",
+)
+assert.equal(compareResult([{ kind: "part", votes: unseen(["same", "same", "same"]) }]), "fail")
+assert.equal(
+  compareResult([
+    { kind: "part", votes: partVotes },
+    { kind: "block", votes: unseen(["same", "same"]).map((vote) => ({ ...vote, after: "Weak" })) },
+  ]),
+  "fail",
+)
+
 console.log("judge-grade tests passed")
