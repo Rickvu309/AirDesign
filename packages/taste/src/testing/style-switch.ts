@@ -123,13 +123,14 @@ function testBlockSwitches(names: readonly string[]) {
   )
   describe.each(cases)("$label after a style or format switch", ({ name, variant }) => {
     const sample = sampleOf(name, variant)
+    const sizes = sample.size === "poster" ? formats.filter((each) => each.name === "wide") : formats
     const placements = new Map<string, Placed>()
     const rebuilds = new Map<string, Rebuild>()
 
     const placementKey = ({ id }: Look, size: doom.Props["size"]) => `${id} ${String(size.w)}x${String(size.h)}`
     const placed = (look: Look, size: doom.Props["size"]) => placements.get(placementKey(look, size))!
 
-    for (const format of formats) {
+    for (const format of sizes) {
       const { size } = format
       for (const look of looks) {
         beforeAll(() => {
@@ -156,7 +157,7 @@ function testBlockSwitches(names: readonly string[]) {
       expectFresh(rebuilt(after, name, rebuilds), fresh, name, `${label}, rebuilt`)
     }
 
-    for (const format of formats) {
+    for (const format of sizes) {
       const { name: formatName, size } = format
       const switchLook = (from: Look, to: Look) => {
         const before = placed(from, size)
@@ -202,7 +203,7 @@ function testBlockSwitches(names: readonly string[]) {
           }
       })
 
-      for (const to of formats.filter((each) => each !== format)) {
+      for (const to of sizes.filter((each) => each !== format)) {
         it.each(looks)(`matches fresh placement after $id switches from ${formatName} to ${to.name}`, (look) => {
           const from = placed(look, size)
           expectSwitched(

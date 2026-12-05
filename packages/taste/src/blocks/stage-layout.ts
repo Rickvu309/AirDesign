@@ -1,4 +1,4 @@
-import type { LayoutFrame, Place } from "../block-tree.js"
+import type { Child, LayoutFrame, Place } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { keysFor, layersOf, type ZonePart } from "./zone-layout.js"
 import { type Channel, laneArrow, type ZoneLink } from "./zone-links.js"
@@ -166,19 +166,16 @@ function returnWires(loops: readonly Link[], x: (cell: Cell, port: number) => nu
   return returns
 }
 
-export function stageLayout(
+export function stageGrid(
   {
     parts: source,
     links,
     refuse,
-    width: available,
     limits = { most: source.length, across: source.length },
-    cardStyle = () => ({}),
-  }: StageLayoutInput,
+  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits">,
   kit: Kit,
-): StageLayout {
+) {
   const parts = kit.number("{sizing.stageLayout.icons}") === 0 ? source.map((part) => ({ ...part, icon: "" })) : source
-  const width = available ?? kit.number("{layout.region.body.w}")
   const stages = layersOf(parts, limits, refuse)
   const rows = [...new Set(parts.map(({ lane }) => lane?.trim() ?? ""))]
   const namedRows = rows.some((row) => row !== "")
@@ -214,6 +211,98 @@ export function stageLayout(
     if (over.trim() === "") refuse("links", `${name}: use over to name how it travels, such as S3 or SQL`)
     return { name, from, to, says: says.trim(), over: over.trim() }
   })
+  return { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges }
+}
+
+export function cardHeightOf(parts: readonly ZonePart[], cardWidth: number, least: number, kit: Kit) {
+  const cardInset = kit.number("{part.node.inset.compact}")
+  return Math.ceil(
+    Math.max(
+      least,
+      ...parts.map(({ name, type, technology, does, icon }) => {
+        const detail = [type, technology].filter(Boolean).join(": ")
+        const caption = [`**${name.trim()}**`, detail === "" ? "" : `[${detail}]`, does].filter(Boolean).join("\n")
+        const iconHeight = icon ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0
+        return kit.labelSize(caption, "caption", cardWidth - 2 * cardInset).h + 2 * cardInset + iconHeight
+      }),
+    ),
+  )
+}
+
+export function stageCard(
+  { part }: Cell,
+  keyFor: (name: string) => string,
+  cardStyle: (part: ZonePart) => CardStyle,
+  { x, y, w, h }: { readonly x: number; readonly y: number; readonly w: number; readonly h: number },
+  kit: Kit,
+) {
+  const { name, type, technology, does, icon } = part
+  return kit.part(
+    "node",
+    {
+      name: keyFor(name),
+      text: name,
+      type,
+      technology,
+      does,
+      icon: icon ?? "",
+      size: "detail",
+      inset: "compact",
+      align: "center",
+      ...cardStyle(part),
+    },
+    {
+      ...place(x, y, w, h),
+      sizing: { ...fixed, minH: h, maxH: h },
+    },
+  )
+}
+
+export function stageColumn(
+  title: string,
+  { x, w, h }: { readonly x: number; readonly w: number; readonly h: number },
+  contentY: number,
+  cards: readonly Child[],
+  kit: Kit,
+) {
+  const ownInset = kit.number("{part.boundary.zone.inset}")
+  return kit.part(
+    "boundary",
+    { name: title, outline: "zone" },
+    {
+      ...place(x, 0, w, h),
+      children: [
+        {
+          type: "frame",
+          name: `${title} column`,
+          props: {
+            ...place(0, 0, w - 2 * ownInset, h - contentY - ownInset),
+            absolute: false,
+            layout: { mode: "none" },
+          },
+          children: cards,
+        },
+      ],
+    },
+  )
+}
+
+export function stageLayout(
+  {
+    parts: source,
+    links,
+    refuse,
+    width: available,
+    limits = { most: source.length, across: source.length },
+    cardStyle = () => ({}),
+  }: StageLayoutInput,
+  kit: Kit,
+): StageLayout {
+  const width = available ?? kit.number("{layout.region.body.w}")
+  const { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges } = stageGrid(
+    { parts: source, links, refuse, limits },
+    kit,
+  )
   const gutters = stages
     .slice(1)
     .map((_, rank) => edges.filter(({ from, to }) => from.stage === rank && to.stage > rank))
@@ -293,18 +382,7 @@ export function stageLayout(
     ...labels.flatMap((group) => [...group.values()].map((label) => kit.labelSize(label).h)),
   )
   const portClearance = tallestLabel + 2 * clearance
-  const cardInset = kit.number("{part.node.inset.compact}")
-  const cardHeight = Math.ceil(
-    Math.max(
-      portClearance,
-      ...parts.map(({ name, type, technology, does, icon }) => {
-        const detail = [type, technology].filter(Boolean).join(": ")
-        const caption = [`**${name.trim()}**`, detail === "" ? "" : `[${detail}]`, does].filter(Boolean).join("\n")
-        const iconHeight = icon ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0
-        return kit.labelSize(caption, "caption", cardWidth - 2 * cardInset).h + 2 * cardInset + iconHeight
-      }),
-    ),
-  )
+  const cardHeight = cardHeightOf(parts, cardWidth, portClearance, kit)
   const headingGap = kit.number("{part.boundary.zone.gap}")
   const top = inset + Math.max(...headings) + headingGap
   const placeRows = (rowGap: number) => {
@@ -331,47 +409,10 @@ export function stageLayout(
   const children = stages.map((stage, column) => {
     const title = keyFor(stage)
     const contentY = ownInset + headings[column]! + headingGap
-    const cards = cells[column]!.flat().map((cell) => {
-      const { name, type, technology, does, icon } = cell.part
-      return kit.part(
-        "node",
-        {
-          name: keyFor(name),
-          text: name,
-          type,
-          technology,
-          does,
-          icon: icon ?? "",
-          size: "detail",
-          inset: "compact",
-          align: "center",
-          ...cardStyle(cell.part),
-        },
-        {
-          ...place(extra, y(cell) - contentY, cardWidth, cardHeight),
-          sizing: { ...fixed, minH: cardHeight, maxH: cardHeight },
-        },
-      )
-    })
-    return kit.part(
-      "boundary",
-      { name: title, outline: "zone" },
-      {
-        ...place(xs[column]!, 0, columnWidth, diagramHeight),
-        children: [
-          {
-            type: "frame",
-            name: `${title} column`,
-            props: {
-              ...place(0, 0, columnWidth - 2 * ownInset, diagramHeight - contentY - ownInset),
-              absolute: false,
-              layout: { mode: "none" },
-            },
-            children: cards,
-          },
-        ],
-      },
+    const cards = cells[column]!.flat().map((cell) =>
+      stageCard(cell, keyFor, cardStyle, { x: extra, y: y(cell) - contentY, w: cardWidth, h: cardHeight }, kit),
     )
+    return stageColumn(title, { x: xs[column]!, w: columnWidth, h: diagramHeight }, contentY, cards, kit)
   })
   const laneNames = namedRows
     ? rowNames.map((name, row) =>

@@ -6,7 +6,7 @@ import { formats, style, styles, type Style } from "../index.js"
 import { cards, sheetVariantsOf } from "./cards.js"
 import { layersOf } from "./layers.js"
 import { measures } from "./measures/index.js"
-import { variantsOf } from "./samples.js"
+import { sampleOf, variantsOf } from "./samples.js"
 import { verdictsOf } from "./verdicts.js"
 
 const round = (value: number) => Math.round(value * 1000) / 1000
@@ -28,8 +28,10 @@ function testMeasures(name: string, all: ReturnType<typeof cards>, look?: Style)
       for (const { id: style, theme } of looks) {
         beforeAll(() => {
           for (const format of formats) {
-            for (const variant of variants)
+            for (const variant of variants) {
+              if (format.name !== "wide" && variant !== undefined && sampleOf(name, variant).size === "poster") continue
               examples.push({ style, format, variant, layers: layersOf(name, theme, format, variant) })
+            }
           }
         })
       }

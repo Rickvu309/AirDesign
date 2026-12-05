@@ -1,5 +1,8 @@
 import type { Point } from "@airdesign/doom"
+import { counts } from "../block-props.js"
+import { drawBlock, type Child, type TemplateNode } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
+import { badge, posterText, type PosterSizes } from "./poster-marks.js"
 import type { Channel } from "./zone-links.js"
 
 export type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -210,4 +213,123 @@ export function posterRouter(cards: readonly Rect[], ink: readonly Rect[], room:
     markers.push(best.marker)
     return { ...best.route, marker: best.marker }
   }
+}
+
+export type Boxed = { readonly at: Rect; readonly inside: readonly string[] }
+type PosterLink = { readonly from: string; readonly to: string; readonly over: string }
+
+const routeLimit = counts({ attempts: 3 })
+
+export function routeLinks<L extends PosterLink>(
+  {
+    links,
+    cards,
+    boundaries,
+    headings,
+    room,
+    keepClear = [],
+    numberOf,
+    keyFor,
+    refuse,
+  }: {
+    readonly links: readonly L[]
+    readonly cards: ReadonlyMap<string, Boxed>
+    readonly boundaries: readonly Boxed[]
+    readonly headings: readonly Rect[]
+    readonly room: Rect
+    readonly keepClear?: readonly Rect[]
+    readonly numberOf: (link: L) => number
+    readonly keyFor: (name: string) => string
+    readonly refuse: (field: string, note: string) => never
+  },
+  kit: Kit,
+  { badgeSide, rim, labelInset, badgeColors }: PosterSizes,
+): { readonly arrows: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
+  const cardBoxes = [...cards.values()].map(({ at }) => at)
+  const zoneBoxes = boundaries.map(({ at }) => at)
+  const rims = zoneBoxes.flatMap(({ x, y, w, h }) => [
+    { x, y: y - rim, w, h: 2 * rim },
+    { x, y: y + h - rim, w, h: 2 * rim },
+    { x: x - rim, y, w: 2 * rim, h },
+    { x: x + w - rim, y, w: 2 * rim, h },
+  ])
+  const lanes = new Map<string, readonly Channel[]>()
+  const length = ({ from, to }: L) => {
+    const start = cards.get(from)?.at
+    const end = cards.get(to)?.at
+    return start === undefined || end === undefined ? 0 : Math.abs(start.x - end.x) + Math.abs(start.y - end.y)
+  }
+  const plan = (order: readonly L[]) => {
+    const route = posterRouter(
+      [...cardBoxes, ...zoneBoxes],
+      [...cardBoxes, ...headings, ...rims, ...keepClear],
+      room,
+      kit,
+    )
+    const planned = order.map((link) => {
+      const { from, to, over } = link
+      const start = cards.get(from) ?? refuse("links", `${from} has no card`)
+      const end = cards.get(to) ?? refuse("links", `${to} has no card`)
+      const number = numberOf(link)
+      const label = number > 0 ? `**${String(number)}**` : over
+      const { w, h } = kit.labelSize(label, "caption")
+      const obstacles = [
+        ...[...cards.values()].filter((card) => card !== start && card !== end),
+        ...boundaries.filter(({ inside }) => {
+          const key = inside.at(-1)
+          return key === undefined || (!start.inside.includes(key) && !end.inside.includes(key))
+        }),
+      ].map(({ at }) => at)
+      const labelSize =
+        number > 0 ? { w: badgeSide, h: badgeSide } : { w: Math.ceil(w) + labelInset, h: Math.ceil(h) + rim }
+      const routed = route(start.at, end.at, [...obstacles, ...headings], labelSize)
+      return { link, label, number, routed }
+    })
+    return planned
+  }
+  const byLength = links.toSorted((a, b) => length(b) - length(a))
+  let order = byLength
+  let planned = plan(order)
+  for (let attempt = 0; attempt < routeLimit.attempts; attempt += 1) {
+    const failed = planned.find(({ routed }) => routed === undefined)
+    if (failed === undefined) break
+    order = [failed.link, ...order.filter((link) => link !== failed.link)]
+    planned = plan(order)
+  }
+  const arrows = planned.flatMap(({ link: { from, to }, label, number, routed }) => {
+    if (routed === undefined) return refuse("links", `no two-bend gutter route from ${from} to ${to}`)
+    const name = `${keyFor(from)} to ${keyFor(to)}`
+    const arrow = kit.part("arrow", { name, from: keyFor(from), to: keyFor(to) })
+    const geometry = arrow.props?.geometry
+    if (
+      typeof geometry !== "object" ||
+      geometry.kind !== "line" ||
+      !("start" in geometry) ||
+      typeof geometry.start !== "object" ||
+      !("node" in geometry.start) ||
+      typeof geometry.end !== "object" ||
+      !("node" in geometry.end)
+    )
+      throw new Error("A poster link needs attached line geometry")
+    lanes.set(name, routed.channels)
+    const node: TemplateNode = {
+      type: arrow.type,
+      name,
+      props: {
+        ...arrow.props,
+        geometry: {
+          ...geometry,
+          start: { ...geometry.start, site: routed.start.site, along: routed.start.along },
+          end: { ...geometry.end, site: routed.end.site, along: routed.end.along },
+          channels: routed.channels,
+        },
+      },
+    }
+    const mark =
+      number > 0
+        ? badge(`${name} step ${String(number)}`, number, routed.marker, badgeColors)
+        : posterText(`${name} protocol`, label, routed.marker, { center: true })
+    return [drawBlock(node), mark]
+  })
+  return { arrows, lanes }
 }

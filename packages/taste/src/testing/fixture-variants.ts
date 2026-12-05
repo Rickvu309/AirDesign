@@ -1,3 +1,5 @@
+import { dataPipelinePoster } from "./data-pipeline-poster-sample.js"
+
 export type Sample = Readonly<Record<string, unknown>>
 
 export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sample>>>> = {
@@ -30,6 +32,7 @@ export const fixtureVariants: Readonly<Record<string, Readonly<Record<string, Sa
       path: ["Front end", "Orders API"],
     },
   },
+  "data-pipeline": { poster: dataPipelinePoster },
   radar: {
     legend: {
       title: "North and South scored within four points on every measure",

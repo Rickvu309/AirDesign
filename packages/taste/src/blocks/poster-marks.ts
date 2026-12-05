@@ -1,0 +1,181 @@
+import { textFromMarkdown } from "@airdesign/doom"
+import { drawBlock, type Child, type LayoutFrame, type Place, noPadding } from "../block-tree.js"
+import type { Kit } from "../parts/define-part.js"
+import type { Rect } from "./poster-routes.js"
+
+type Ink = `{${string}}` | { readonly var: "text" | "background" }
+export type BadgeColors = { readonly disc: Ink; readonly ink: Ink }
+const zoneBadge: BadgeColors = { disc: "{color.zonePoster.badge}", ink: "{color.zonePoster.badgeText}" }
+
+export function posterSizes(kit: Kit) {
+  return {
+    page: { w: kit.number("{sizing.zonePoster.w}"), h: kit.number("{sizing.zonePoster.h}") },
+    cardWidth: kit.number("{sizing.zonePoster.card.w}"),
+    cardHeight: kit.number("{sizing.zonePoster.card.h}"),
+    stepsWidth: kit.number("{sizing.zonePoster.steps.w}"),
+    iconSide: kit.number("{sizing.zonePoster.icon}"),
+    badgeSide: kit.number("{sizing.zonePoster.badge}"),
+    gap: kit.number("{layout.zonePoster.gap}"),
+    inset: kit.number("{layout.zonePoster.inset}"),
+    heading: kit.number("{layout.zonePoster.heading}"),
+    stepGutter: kit.number("{layout.zonePoster.stepGutter}"),
+    stepGap: kit.number("{layout.zonePoster.stepGap}"),
+    rim: kit.number("{space.025}"),
+    labelInset: kit.number("{space.100}"),
+    clearance: kit.number("{space.050}"),
+    badgeColors: zoneBadge,
+  }
+}
+
+export type PosterSizes = ReturnType<typeof posterSizes>
+export type Step = { readonly says?: string; readonly over: string; readonly words?: string }
+type Refuse = (field: string, note: string) => never
+
+const fixed = { w: "fixed", h: "fixed" } as const
+
+export const place = (rect: Rect): Place => ({
+  box: { ...rect, rotation: 0, flipH: false, flipV: false },
+  sizing: fixed,
+})
+
+export function posterText(
+  name: string,
+  words: string,
+  at: Rect,
+  look: { readonly center?: boolean; readonly color?: Ink; readonly top?: boolean } = {},
+): Child {
+  const value = textFromMarkdown(words, "caption")
+  const color: Ink = look.color ?? { var: "text" }
+  const spans = value.spans.length === 0 ? [{ end: value.chars.length }] : value.spans
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      ...place(at),
+      geometry: { kind: "rect" },
+      text: {
+        ...value,
+        padding: noPadding,
+        resize: "fixed",
+        alignV: look.top ? "top" : "center",
+        spans: spans.map((span) => ({ ...span, size: "{size.24}", color })),
+        paras: value.paras.map((para) => ({ ...para, align: look.center ? "center" : "left" })),
+      },
+    },
+  })
+}
+
+export function badge(name: string, number: number, at: Rect, { disc, ink }: BadgeColors = zoneBadge): Child {
+  const label = posterText(name, `**${String(number)}**`, at, { color: ink, center: true })
+  return drawBlock({
+    type: "shape",
+    name,
+    props: { ...label.props, radius: at.w / 2, fills: [{ kind: "solid", color: disc }] },
+  })
+}
+
+export function posterIcon(name: string, label: string, rect: Rect): Child {
+  const packed = label.includes("/") && !label.startsWith("lucide/")
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      ...place(rect),
+      geometry: { kind: "icon", name: label.includes("/") ? label : `lucide/${label}` },
+      ...(packed
+        ? {}
+        : {
+            strokes: [{ kind: "solid", color: { var: "text2" } }],
+            stroke: { weight: "{stroke.icon}", align: "center", dash: "solid" },
+          }),
+    },
+  })
+}
+
+type Paint = {
+  readonly kind: "solid"
+  readonly color: { readonly var: "accent1" | "background2" | "text2" }
+  readonly opacity?: `{${string}}`
+}
+export type CardLook = {
+  readonly fills: readonly Paint[]
+  readonly strokes?: readonly Paint[]
+  readonly stroke?: { readonly weight: `{${string}}`; readonly align: "inside"; readonly dash: "solid" }
+}
+const plainCard: CardLook = { fills: [{ kind: "solid", color: { var: "background2" } }] }
+
+export function posterCard(
+  key: string,
+  at: Rect,
+  {
+    icon,
+    words,
+    look = plainCard,
+    pad,
+  }: { readonly icon: string; readonly words: string; readonly look?: CardLook; readonly pad?: number },
+  { inset, iconSide }: PosterSizes,
+): Child {
+  const side = pad ?? inset / 2
+  const iconSpace = icon === "" ? 0 : iconSide + inset / 2
+  return drawBlock({
+    type: "frame",
+    name: key,
+    props: { ...place(at), layout: { mode: "none" }, ...look },
+    children: [
+      ...(icon === ""
+        ? []
+        : [posterIcon(`${key} icon`, icon, { x: side, y: (at.h - iconSide) / 2, w: iconSide, h: iconSide })]),
+      posterText(`${key} label`, words, { x: side + iconSpace, y: 0, w: at.w - 2 * side - iconSpace, h: at.h }),
+    ],
+  })
+}
+
+export function stepsPanel(
+  steps: readonly Step[],
+  {
+    x,
+    y: top,
+    w: width,
+    h: room,
+    columns = 1,
+    heading = width,
+  }: Rect & { readonly columns?: number; readonly heading?: number },
+  kit: Kit,
+  refuse: Refuse,
+  sizes: PosterSizes,
+): { readonly frame: LayoutFrame; readonly height: number } {
+  const { gap, badgeSide, stepGutter, stepGap, badgeColors } = sizes
+  const columnWidth = (width - (columns - 1) * gap) / columns
+  const perColumn = Math.ceil(steps.length / columns)
+  const ends: number[] = []
+  let y = stepGutter
+  const rows = steps.flatMap((step, index): readonly Child[] => {
+    const column = Math.floor(index / perColumn)
+    if (index % perColumn === 0 && index > 0) {
+      ends.push(y)
+      y = stepGutter
+    }
+    const left = column * (columnWidth + gap)
+    const words = step.words ?? `${step.says?.trim()} · ${step.over.trim()}`
+    const w = columnWidth - stepGutter
+    const h = Math.ceil(kit.labelSize(words, "caption", w).h)
+    const at = y
+    y += Math.max(badgeSide, h) + stepGap
+    return [
+      badge(`Step ${String(index + 1)}`, index + 1, { x: left, y: at, w: badgeSide, h: badgeSide }, badgeColors),
+      posterText(`Step ${String(index + 1)} description`, words, { x: left + stepGutter, y: at, w, h }),
+    ]
+  })
+  const height = Math.max(y, ...ends)
+  if (height > room)
+    refuse("path", `the step descriptions need ${String(height)} px of height and the poster has ${String(room)}`)
+  return {
+    frame: {
+      type: "frame",
+      name: "Steps",
+      props: { ...place({ x, y: top, w: width, h: height }), layout: { mode: "none" } },
+      children: [posterText("Steps heading", "**Steps**", { x: 0, y: 0, w: heading, h: badgeSide }), ...rows],
+    },
+    height,
+  }
+}
