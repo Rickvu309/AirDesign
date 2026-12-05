@@ -1,0 +1,368 @@
+{
+  "block": "subnet-plan",
+  "definition": "sha256:407bcfb98ae9a5b104bb3adacbc74a012cda22c8dbb18d2e19583abee1025210",
+  "checklist": "sha256:46584215514a0ba105da77dccde70e6d1907b10001ff2960c373860834ac7f79",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:554178a070a93de3568dd8ee9d666b97890fd4948c900c34140ee916b08ca091",
+    "consulting": "sha256:2314fd539c651b82b25024554ff2e2bfd7f399f0c121a89baf140cc354c43e46",
+    "editorial": "sha256:a7b0413f9d5d095106e67f4315c8b8fc07263191f1a2bde301f872bca0dc586c",
+    "midnight": "sha256:d9f175e338e2ebbaa78f805f3a3d264a30a493166f8a62320e0d2df85ba69266",
+    "neutral": "sha256:a671aa01baebe3c508dbec1407aec197becffecfd76ada4419dadbaa56bc4b21",
+    "technical": "sha256:c86dbae32a5098acedb7b8296da351223e406e4aaa656bbe79926c3c0a2f07d3"
+  },
+  "answers": {
+    "clinical": {
+      "subnet-plan-allocation-scope": {
+        "answer": "yes",
+        "evidence": "Dashed frame headed 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16' on white; nine grey cells each show name and CIDR, e.g. data-1c 10.0.72.0/22."
+      },
+      "subnet-plan-zone-tier": {
+        "answer": "yes",
+        "evidence": "Three dashed zone columns eu-west-1a/1b/1c cross rows labelled Public, App, Data at left; app-1b sits in eu-west-1b on the App row."
+      },
+      "subnet-plan-route-attachment": {
+        "answer": "yes",
+        "evidence": "Dark circular badges 1-4 beside each cell match the 'Route tables, by number' list; public cells carry 1, app-1a and data-1a share 2, 1b cells 3, 1c cells 4. No main-table case arises."
+      },
+      "subnet-plan-tier-meaning": {
+        "answer": "yes",
+        "evidence": "Table 1 'public' reads 0.0.0.0/0 to internet gateway while private-1a/1b/1c read 0.0.0.0/0 to NAT gateway, so the title claim is backed by routes."
+      },
+      "subnet-plan-grid-meaning": {
+        "answer": "yes",
+        "evidence": "All nine light-grey cells are the same width and height even though prefixes run /24, /20 and /22; prefix appears only in the CIDR text."
+      },
+      "subnet-plan-key": {
+        "answer": "n/a",
+        "evidence": "Only one association style: every cell uses the same dark numbered circle, and cells share one grey fill; the right-hand route list is itself the number legend."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and slate subtitle on white; slate VPC heading and zone names are dark enough for well over 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each cell prints a bold name such as public-1c or app-1a above its CIDR."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark bold names and regular CIDR text sit on pale grey cell fills, clearly high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Left labels Public/App/Data align with their rows, zone names head each column, and 'prod-vpc' heads the outer frame."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'internet gateway' and 'NAT gateway' in the route list match the title and subtitle wording; tier words match cell names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a grid of equal grey subnet cells across three zone columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out 'network address translation (NAT)' before NAT appears in the list, and VPC is written out in full in the frame heading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Route list names in bold dark text and mapping text in dark regular weight on white; zone labels in mid-slate stay legible."
+      }
+    },
+    "consulting": {
+      "subnet-plan-allocation-scope": {
+        "answer": "yes",
+        "evidence": "Outer dashed box labelled 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16'; each of nine cells lists a name and CIDR, e.g. app-1a 10.0.16.0/20."
+      },
+      "subnet-plan-zone-tier": {
+        "answer": "yes",
+        "evidence": "Zone columns eu-west-1a, 1b, 1c with tier rows Public, App, Data; public-1c is the top cell of the third column."
+      },
+      "subnet-plan-route-attachment": {
+        "answer": "yes",
+        "evidence": "Navy numbered discs 1-4 sit left of each cell and map to named tables public, private-1a, private-1b, private-1c; app and data cells in a zone share a number."
+      },
+      "subnet-plan-tier-meaning": {
+        "answer": "yes",
+        "evidence": "Route list shows public as 0.0.0.0/0 to internet gateway and the three private tables as 0.0.0.0/0 to NAT gateway."
+      },
+      "subnet-plan-grid-meaning": {
+        "answer": "yes",
+        "evidence": "Every cell is an identical grey rectangle regardless of /24, /20 or /22; size is not used to show prefix."
+      },
+      "subnet-plan-key": {
+        "answer": "n/a",
+        "evidence": "No second association or tier style: one navy numbered-disc marker for all cells and uniform dashed outlines for VPC and zones."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title and grey subtitle on white; grey VPC heading is darker than mid-grey and clears 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nine cells show bold names (public-1a through data-1c) followed by CIDR."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black-navy bold text on light grey #efefef-style fills; strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels Public/App/Data sit at each row's height; zone captions sit atop their dashed columns; route entries are prefixed by the matching number disc."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording 'internet gateway' and 'NAT gateway' is the same in the title, subtitle and route list."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars here; the figure uses a three-column subnet grid with numbered discs and a text list."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'NAT' is introduced as 'network address translation (NAT)' in the subtitle, and 'Amazon virtual private cloud' is written out in the frame heading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey zone captions and VPC heading are mid-dark grey on white, black route names, all readable at AA."
+      }
+    },
+    "editorial": {
+      "subnet-plan-allocation-scope": {
+        "answer": "yes",
+        "evidence": "On a cream page, the dashed frame reads 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16' and every beige cell gives name plus CIDR, e.g. public-1b 10.0.1.0/24."
+      },
+      "subnet-plan-zone-tier": {
+        "answer": "yes",
+        "evidence": "eu-west-1a/1b/1c columns intersect Public, App and Data rows; data-1b is in the middle column's bottom row."
+      },
+      "subnet-plan-route-attachment": {
+        "answer": "yes",
+        "evidence": "Black circle numbers 1-4 beside cells point to the numbered route list; 1b app and data both show 3, public cells all show 1."
+      },
+      "subnet-plan-tier-meaning": {
+        "answer": "yes",
+        "evidence": "'public' table lists 0.0.0.0/0 to internet gateway; the three private tables list 0.0.0.0/0 to NAT gateway."
+      },
+      "subnet-plan-grid-meaning": {
+        "answer": "yes",
+        "evidence": "All beige cells match in size across /24, /20 and /22 prefixes; the prefix is only in text."
+      },
+      "subnet-plan-key": {
+        "answer": "n/a",
+        "evidence": "Single association style: black number circles only, with beige cells all alike; no differing line or fill styles needing a key."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and warm grey subtitle on cream; brownish-grey VPC heading still exceeds 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each beige cell has a bold name line like app-1c above the CIDR."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale beige cell fill, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Left tier labels align with rows, zone names top each column, and the route heading 'Route tables, by number' introduces the list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Same terms 'internet gateway' and 'NAT gateway' in headline, subtitle and route entries; cell names echo tier labels."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the picture is a beige-cell subnet grid with a numbered route list."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Subtitle expands 'network address translation (NAT)' first; VPC is given in full in the frame label, nothing invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Warm grey zone captions on cream are darker than mid-tone and readable; route text in near-black."
+      }
+    },
+    "midnight": {
+      "subnet-plan-allocation-scope": {
+        "answer": "yes",
+        "evidence": "Dark navy slide with dashed frame text 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16'; nine slightly lighter navy cells show name and CIDR such as data-1a 10.0.64.0/22."
+      },
+      "subnet-plan-zone-tier": {
+        "answer": "yes",
+        "evidence": "Three zone boxes eu-west-1a, 1b, 1c against bold Public, App, Data row labels; app-1c is the middle cell of the third box."
+      },
+      "subnet-plan-route-attachment": {
+        "answer": "yes",
+        "evidence": "White circles with navy digits 1-4 mark each cell and repeat in the route list beside names public, private-1a, private-1b, private-1c."
+      },
+      "subnet-plan-tier-meaning": {
+        "answer": "yes",
+        "evidence": "White-text list shows public as 0.0.0.0/0 to internet gateway and private tables as 0.0.0.0/0 to NAT gateway."
+      },
+      "subnet-plan-grid-meaning": {
+        "answer": "yes",
+        "evidence": "All cells share one size on the dark ground whatever the /24, /20 or /22; prefix is conveyed by text only."
+      },
+      "subnet-plan-key": {
+        "answer": "n/a",
+        "evidence": "Only one marker style: white numbered circles for every cell; zone and VPC use one dashed outline, so no extra styles to explain."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title and light grey-blue subtitle on near-black navy; muted VPC heading is light enough for AA."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every dark-navy cell carries a white bold name (public-1a, app-1b, data-1c and so on)."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "White names and CIDRs on navy cell fill give very high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels sit left of their tier, zone titles top each column, and numbered route entries match the discs."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'internet gateway' and 'NAT gateway' phrasing is the same in title, subtitle and routes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: content is a grid of navy subnet cells with white number badges."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "NAT is spelled 'network address translation (NAT)' in the subtitle; VPC is written in full in the frame heading."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Zone captions and VPC heading are a muted blue-grey that is still light against the dark navy; route text is white."
+      }
+    },
+    "neutral": {
+      "subnet-plan-allocation-scope": {
+        "answer": "yes",
+        "evidence": "White slide, dashed frame 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16'; pale grey cells give each subnet's name and CIDR, e.g. app-1b 10.0.32.0/20."
+      },
+      "subnet-plan-zone-tier": {
+        "answer": "yes",
+        "evidence": "Zone columns eu-west-1a to 1c are crossed by Public, App, Data rows; public-1a is top of the first column."
+      },
+      "subnet-plan-route-attachment": {
+        "answer": "yes",
+        "evidence": "Black number circles 1-4 by each cell match the numbered list of route tables; the 1c cells app-1c and data-1c both carry 4."
+      },
+      "subnet-plan-tier-meaning": {
+        "answer": "yes",
+        "evidence": "Entry 1 'public' is 0.0.0.0/0 to internet gateway; entries 2-4 are private tables with 0.0.0.0/0 to NAT gateway."
+      },
+      "subnet-plan-grid-meaning": {
+        "answer": "yes",
+        "evidence": "Nine same-size pale cells, with /24, /20 and /22 only in the CIDR text."
+      },
+      "subnet-plan-key": {
+        "answer": "n/a",
+        "evidence": "No multiple association styles: a single black numbered circle style on identical pale cells; frame and zones all use the same dashed line."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black title and dark grey subtitle on white; grey VPC heading is dark enough for AA."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each cell prints a bold name over a CIDR line, from public-1a to data-1c."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on very light grey cells, strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tier names left of rows, zone names atop columns and the 'Route tables, by number' heading with discs make each label's target clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Both 'internet gateway' and 'NAT gateway' are written identically in title, subtitle and routes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; this slide has a three-zone grid of grey cells beside a route list."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Subtitle gives 'network address translation (NAT)' before the list uses NAT; VPC is expanded in the frame label."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey zone captions on white are dark enough; route names are black."
+      }
+    },
+    "technical": {
+      "subnet-plan-allocation-scope": {
+        "answer": "yes",
+        "evidence": "Near-white slide with dashed frame titled 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16' in blue-grey; cells list name and CIDR, e.g. public-1c 10.0.2.0/24."
+      },
+      "subnet-plan-zone-tier": {
+        "answer": "yes",
+        "evidence": "Columns eu-west-1a/1b/1c cross the Public, App and Data rows; data-1a sits in the first zone on the Data row."
+      },
+      "subnet-plan-route-attachment": {
+        "answer": "yes",
+        "evidence": "Navy numbered circles 1-4 sit in front of each cell and correspond to the route list entries named public and private-1a/1b/1c."
+      },
+      "subnet-plan-tier-meaning": {
+        "answer": "yes",
+        "evidence": "Route 1 public shows 0.0.0.0/0 to internet gateway; routes 2-4 show 0.0.0.0/0 to NAT gateway for the private tiers."
+      },
+      "subnet-plan-grid-meaning": {
+        "answer": "yes",
+        "evidence": "All cells are one size, light blue-grey, with /24, /20 and /22 shown only in digits."
+      },
+      "subnet-plan-key": {
+        "answer": "n/a",
+        "evidence": "Just one marker style: the navy numbered circle on every cell, with cells all filled alike and one dashed border style; no extra styles to explain."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy title and slate subtitle on near-white; slate-blue VPC heading comfortably clears 4.5:1."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All nine cells have bold names like public-1b, app-1a and data-1c above their CIDRs."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale blue-grey fill, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels align with Public, App, Data rows, zone captions head their dashed boxes, and route names are numbered to match."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Routes say 'internet gateway' and 'NAT gateway', the same terms as the title and subtitle."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the diagram is a grid of light cells in three dashed zone boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'network address translation (NAT)' is defined in the subtitle first and the VPC is spelled out in the frame label; no invented short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slate zone captions on near-white are dark enough; bold route names are navy-black."
+      }
+    }
+  }
+}

@@ -158,7 +158,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     {
       evidence: "Nested, stacked or ranked levels",
-      blocks: ["layers", "pyramid", "concentric-circles", "capability-map", "landing-zone"],
+      blocks: ["layers", "pyramid", "concentric-circles", "capability-map", "landing-zone", "rack"],
     },
     {
       evidence: "A distribution, crossed categories or cohort retention",
@@ -187,6 +187,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
         "high-availability",
         "multi-region-failover",
         "hub-and-spoke-network",
+        "subnet-plan",
       ],
     },
     { evidence: "Named datasets and the jobs that transform them by stage", blocks: ["data-pipeline"] },
@@ -242,7 +243,10 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
   ],
   team: [
     { evidence: "Names, photos and roles", blocks: ["team-grid", "profile", "contact"] },
-    { evidence: "Reporting lines, owners or handoffs", blocks: ["org-chart", "owners-table", "swimlane-flow"] },
+    {
+      evidence: "Reporting lines, owners or handoffs",
+      blocks: ["org-chart", "owners-table", "swimlane-flow", "shared-responsibility"],
+    },
     { evidence: "Stakeholder influence or a representative user's needs", blocks: ["stakeholder-map", "persona"] },
     { evidence: "Staffing demand and capacity by period", blocks: ["resource-plan"] },
   ],

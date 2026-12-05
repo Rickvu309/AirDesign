@@ -1,0 +1,130 @@
+{
+  "name": "shared-responsibility",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "grid",
+  "job": "Use shared-responsibility to compare provider, customer and shared duties for the same technical layers across IaaS, PaaS and SaaS. Show the ownership boundary stepping across the stacked models. Use feature-matrix for a ticked grid, owners-table for a plain list of owners, or tenancy-model for tenant resource sharing.",
+  "references": [
+    {
+      "title": "Microsoft Azure, Shared responsibility in the cloud",
+      "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+      "what was measured": "Responsibility assignment chart, 10 rows across four service-model columns. Split fills represent shared duties. Source 1800 × 1063 px SVG raster, fitted to 1920 × 1080 without cropping. Element-name ink height: 33 px (Information and data). Gap: 7 px (vertical gap between adjacent responsibility cells). Zone padding: 25 px (responsibility label inset from row left edge)."
+    },
+    {
+      "title": "Google Cloud Architecture Center, Shared responsibilities and shared fate on Google Cloud",
+      "url": "https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate",
+      "what was measured": "On-premises, IaaS, PaaS and SaaS responsibility bars with 16 technical rows, showing three different cloud transfer heights. Source 1800 × 1651 px SVG raster, fitted to 1920 × 1080 without cropping. Element-name ink height: 20 px (Network security). Gap: 40 px (horizontal separation between adjacent service-model panel frames). Zone padding: 39 px (IaaS panel left edge to colored bar)."
+    },
+    {
+      "title": "AWS Shared Responsibility Model",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+      "what was measured": "AWS shared-responsibility model, one technology stack with separate customer and AWS regions. Source 1148 × 720 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 22 px (Customer Data). Gap: 10 px (vertical gap across the customer/AWS ownership boundary). Zone padding: 26 px (horizontal boundary-to-chevron gutter on the title side of the stacked bands)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "shared-responsibility-same-layers",
+      "rule": "Do the IaaS, PaaS, and SaaS stacks compare the same technical layers in the same order?",
+      "source": {
+        "id": "G4-ARC-AZ-RESP",
+        "section": "Responsibility matrix: the same ten responsibility areas, in one order, for On-premises, IaaS, PaaS and SaaS."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shared-responsibility-owner-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "G4-ARC-AZ-RESP",
+        "section": "Division of responsibility figure and Responsibility matrix: each cell is Customer, Microsoft or Shared."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shared-responsibility-boundary",
+      "rule": "Does each service-model stack visibly divide provider and customer territory at the appropriate layer, letting the reader trace the change across models?",
+      "source": {
+        "id": "G4-ARC-GCP-RESP",
+        "section": "Defined by workloads: 'In IaaS, the bulk of the security responsibilities are yours'; 'In PaaS, we're responsible for more controls than in IaaS'; 'In SaaS, we own the bulk of the security responsibilities'; the shared responsibilities figure after it."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shared-responsibility-shared-duties",
+      "rule": "Are shared responsibilities visibly marked as shared at the technical layers where they apply?",
+      "source": {
+        "id": "G4-ARC-AZ-RESP",
+        "section": "Shared responsibilities explained: 'Some responsibilities are shared between you and Microsoft, with the division varying by service model'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "shared-responsibility-reported-scope",
+      "rule": "Does the diagram name the provider or service family whose assignments it shows?",
+      "source": {
+        "id": "G4-ARC-AWS-RESP",
+        "section": "Closing paragraph: 'Customer responsibility varies based on many factors, including the AWS services and Regions they choose'. Google Cloud's Defined by workloads agrees: 'this will vary by the services and features that you use'."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 960 × 432 px (estimate)",
+      "expected": "Allocate a 336 px layer-name column, three 168 px model columns with 8 px gaps, and 24 px margins: 920 px inside 960. Geist at 28 px measures 'Customer identity data' at 300 px, so the column needs 336 px with 16 px padding; 'Identity and directory' (280 px) is the first line of Azure's longest area. Height: 48 px model headings, four 62 px rows, a 48 px owner key ('Provider', 'Customer' and 'Shared' at 24 px with swatches, 443 px on one line) and 48 px margins: 392 px. Show up to four rows in this box. Below this minimum, ask for a box of at least 960 × 432 px."
+    },
+    {
+      "case": "Two technical layers",
+      "expected": "Keep all three service models. Align both layers and show the provider or customer boundary at the documented position in each."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Draw up to eight aligned technical layers and three service models (four with On-premises: 1096 px wide). With 62 px per row, 496 px leaves 184 px for headings, margins and the owner key in the 680 px body. A layer name that wraps costs 35 px, so one wrapped name leaves room for seven rows. Azure's ten areas need 804 px: split at the physical layers."
+    },
+    {
+      "case": "Long responsibility name",
+      "expected": "Wrap in the common label column, expanding the whole row across all service models. Keep model headings on one line."
+    },
+    {
+      "case": "Missing assignment",
+      "expected": "Ask for the assignment and name the affected model and layer. Mark a confirmed exceptional assignment in the row itself."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split at a meaningful layer boundary, repeating service-model and owner keys. Use feature-matrix for a ticked grid, owners-table for a plain duty list, or tenancy-model for tenant sharing."
+    }
+  ],
+  "measures": [
+    {
+      "id": "shared-responsibility-element-name-ink",
+      "what": "Visible height of an element name",
+      "how": "Fit the full source exhibit proportionally on 1920 × 1080. Measure vertical bounds of the visible glyphs of the sampled line in the element name. Use rendered ink height, not nominal font size.",
+      "min": 20,
+      "max": 33,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "shared-responsibility-sampled-gap",
+      "what": "Clear gap between the indicated marks",
+      "how": "Measure clearance between the sampled responsibility marks or adjacent model panels. Measure at the proportional 1920 × 1080 fit.",
+      "min": 7,
+      "max": 40,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "shared-responsibility-zone-inset",
+      "what": "Inward distance from an enclosing boundary",
+      "how": "Measure the illustrated label, bar, or owner gutter relative to its stack or row. Measure at the proportional 1920 × 1080 fit.",
+      "min": 25,
+      "max": 39,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 3 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    }
+  ],
+  "evidenceNotes": [
+    "Google Cloud supplies the stepped transfer geometry with two ownership states. Azure supplies explicit shared ownership, and AWS verifies the split for one provider stack. No examined figure used a continuous stepped line plus a distinct shared region across all three models."
+  ],
+  "instead": ["legend-only-if-needed"]
+}

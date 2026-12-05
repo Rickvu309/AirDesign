@@ -1,0 +1,133 @@
+{
+  "name": "rack",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "grid",
+  "job": "Use a rack elevation to show where equipment mounts on one named rack face. Draw a numbered U scale and show each device’s starting unit and span. Use layers for conceptual bands or hpc-cluster for compute roles.",
+  "references": [
+    {
+      "title": "Loughborough University, Specifications for Networking Standards, Part 2 – Communication Rooms",
+      "url": "https://www.lboro.ac.uk/media/media/services/itservices/downloads/Networking-standards-Part2-Communication-Rooms.pdf#page=10",
+      "page": 10,
+      "what was measured": "42U Communication Room Rack Layout, front elevation with equipment callouts. Source 595 × 842 pt, fitted to 1920 × 1080 without cropping. Element-name ink height: 9 px (OS2 LC Patch Panel callout). Gap: 80 px (lower clear space from last patch panel to lower usable rail limit). Zone padding: 10 px (inside left rack edge to device face)."
+    },
+    {
+      "title": "Railyard, Example data centre (sample) build pack – Whole estate",
+      "url": "https://railyard.sh/marketing/samples/railyard-sample-build-pack.pdf#page=6",
+      "page": 6,
+      "what was measured": "DC1-F01 front elevation and equipment schedule. Source 595.28 × 841.89 pt, fitted to 1920 × 1080 without cropping. Element-name ink height: 7 px (DC1-F01-LEAF-01 rendered rack label; nominal font 6.45 pt or 8.3 normalized px). Gap: 16 px (one empty U between the leaf switch and patch panel). Zone padding: 7 px (left rack rail to the leaf identifier ink)."
+    },
+    {
+      "title": "Oracle Exadata Database Machine System Overview, Rack Layout for Exadata DBM X9M-2 Full Rack",
+      "url": "https://docs.oracle.com/en/engineered-systems/exadata-database-machine/dbmso/img/exadata_rack_layout_x8m-2_x9m-2.png",
+      "what was measured": "Front and rear elevations of one 42U rack, U1–U42 numbered on both sides of each face, with a key for rear-facing ports. Native 826 × 1094 px, fitted to 1920 × 1080 at 0.9872 without cropping. Element-name ink height: 10 px native (Oracle Database Server, 9.9 fitted). U pitch: U42 chip top at y 33 to U1 chip top at y 1074 over 41 pitches is 25.4 native (25.1 fitted). Zone padding: face panel left edge to the U chip, about 6 px (5.9 fitted). Vendor documentation, measured only."
+    }
+  ],
+  "rules": [
+    {
+      "id": "rack-scale",
+      "rule": "Does the elevation name one rack face and its capacity in U, with a numbered unit scale running along it?",
+      "source": {
+        "id": "G4R-B9-ORACLE-EXADATA-RACK",
+        "section": "Rack Layout for Exadata DBM X9M-2 Full Rack: Front View and Rear View panels numbered U1 to U42 on both sides; description 'Front view, from the bottom to the top of the rack'. Railyard DC1-F01 also numbers 1–42 per face; Loughborough p. 10 labels '42 U' with unit spans but no numbers."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "rack-start-and-span",
+      "rule": "Can you read each device's starting unit and how many units it spans?",
+      "source": {
+        "id": "G4R-B9-NETBOX-DEVICE",
+        "section": "Position: 'Devices with a height of more than one rack unit should be set to the lowest-numbered rack unit that they occupy.' Oracle's description lists spans the same way ('U2 - U15: Exadata Storage Servers'), and Railyard's device list gives 'U39–U40'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "rack-physical-order",
+      "rule": "Does each device sit at its real position in mounting order, drawn across every unit it occupies?",
+      "source": {
+        "id": "G4R-B9-NETBOX-DEVICE",
+        "section": "Devices: 'a 3U device which occupies U8 through U10 is said to be mounted in U8'. All three reference elevations draw 2U devices across two numbered units."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "rack-vacant-units",
+      "rule": "Can you tell empty units, fillers and reserved units apart from installed equipment?",
+      "source": {
+        "id": "G4R-B9-ORACLE-EXADATA-RACK",
+        "section": "Description: 'U1: Empty', 'U20 - U22: Vented Filler', 'U41 - U42: Solid Filler'. Railyard leaves U21–U38 blank; Loughborough marks 'Blank space for rack top fan'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "rack-device-identification",
+      "rule": "Can you match every device name to its exact place, by a label on the device or a callout that points to it?",
+      "source": {
+        "id": "G4-ARC-LBORO-RACK",
+        "section": "42U Communication Room Rack Layout, p. 10: one callout box per device row. Oracle and Railyard label inside the device instead."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "rack-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General: 'Does the diagram have a key/legend?'; Elements: 'Do you understand the meaning of all colours used?'"
+      },
+      "basis": "standard",
+      "when": "Devices are set apart by colour, fill or marks."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 640 × 460 px (estimate)",
+      "expected": "Declare 640 × 460 px for one face of up to 24U. Height: 24U at 15 px per U (the low end of the measured U pitch) is a 360 px rail, plus a 40 px face line ('Front, 24U' at 28 px) and 2 × 24 px margins: 448 px. Width: 24 px margin, 56 px scale (U numbers at 24 px: '24' is 30 px, with a 12 px tick), 164 px face, 48 px leaders, 320 px callouts and a 24 px margin: 636 px. A callout takes two lines, the name at 28 px (Geist: 'Top-of-rack switch 02' is 293 px) and its span at 24 px ('U39–U40' is 107 px), so its 65 px pitch fits five callouts beside a 360 px rail. A 1U row (15 px) cannot hold 24 px text: number every fifth unit and give each 1U device its span in the callout; a device of 3U or more (45 px) can carry a 24 px label inside. A 42U face needs 640 × 680. Below the minimum, ask for the larger box."
+    },
+    {
+      "case": "Two devices",
+      "expected": "Show both distinct starts and spans and keep intervening unoccupied U positions on the same scale."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "One face up to 42U at 15 px per U: a 630 px rail plus 2 × 24 px margins fills the 680 px body, so the face name and capacity sit beside the top of the scale, not above it. Up to nine two-line callouts at 65 px pitch; label devices of 3U or more inside the face. All text stays at 24 px or more. A 48U face needs 720 px at 15 px per U: draw it at 13 px per U (below the measured 15–25 px pitch) or split it into two elevations by unit range, stating the capacity on both."
+    },
+    {
+      "case": "Long equipment name",
+      "expected": "Wrap a callout to two lines or put the equipment identifier on the elevation and the full model name in a keyed schedule."
+    },
+    {
+      "case": "Missing U or device height",
+      "expected": "Ask for the start U or height before placing that device. Keep the confirmed unused slots visible."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Use a separate elevation per rack face. Use an indexed equipment schedule for more callouts, or layers for a conceptual equipment hierarchy."
+    }
+  ],
+  "measures": [
+    {
+      "id": "rack-zone-inset",
+      "what": "Inward distance from an enclosing boundary",
+      "how": "Read the horizontal inset from the rack or face-panel edge to the device face, identifier or U chip. Measure at the proportional 1920 × 1080 fit.",
+      "min": 6,
+      "max": 12,
+      "unit": "px",
+      "basis": "Observed min–max from 3 references (Loughborough 10, Railyard 7, Oracle 5.9 px)."
+    },
+    {
+      "id": "rack-u-pitch",
+      "what": "Vertical mounting scale pitch",
+      "how": "Divide the usable rail height by the capacity in U at the fitted size. Loughborough about 16 px and Railyard about 15.6 px per U for 42U; Oracle 25.1 px (U42 to U1 chip tops, 41 pitches).",
+      "min": 15,
+      "max": 25,
+      "unit": "px",
+      "basis": "Observed in the three published elevations, rounded out."
+    }
+  ],
+  "evidenceNotes": [
+    "Three elevations: Oracle (tier 1) and Railyard number every unit, Loughborough labels unit spans. The Cisco validated design returned Access Denied on 2026-12-05 and was replaced by the Oracle X9M-2 layout. NetBox (tool documentation, tier 2) supplies the start-unit wording."
+  ],
+  "instead": ["legend-only-if-needed"]
+}

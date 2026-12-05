@@ -1,0 +1,144 @@
+{
+  "name": "subnet-plan",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "grid",
+  "job": "Use a subnet plan to see how named CIDR allocations are placed by tier and availability zone and which route table they use. Draw a tier-by-zone grid with named CIDRs and route-table associations. Use treemap for sized areas without CIDRs or hub-and-spoke-network for network topology.",
+  "references": [
+    {
+      "title": "AWS Networking Best Practices, Subnets",
+      "url": "https://aws.github.io/aws-networking-best-practices/foundation/subnets/",
+      "what was measured": "Five-tier reference architecture across three availability zones. IPv4 /28, /24, /23 and /27 are all drawn at the same cell dimensions. Source 752 × 802 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 15 px (Public subnet). Gap: 15 px (vertical firewall-to-public subnet gap). Zone padding: 34 px (left AZ boundary to firewall cell left)."
+    },
+    {
+      "title": "Amazon VPC User Guide, Subnets for your VPC",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+      "what was measured": "Two availability zones with public and private tiers. Source 511 × 401 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 26 px (Public subnet). Gap: 53 px (vertical public-to-private subnet gap). Zone padding: 26 px (left zone boundary to left public subnet)."
+    },
+    {
+      "title": "Amazon VPC User Guide, Route table concepts",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/RouteTables.html",
+      "what was measured": "Example route-table associations: two availability zones, five subnet cells, named main and custom route tables. Source 530 × 480 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 22 px (Public subnet). Gap: 44 px (vertical public-to-VPN-only subnet gap). Zone padding: 45 px (zone A’s left border to the public subnet)."
+    },
+    {
+      "title": "Amazon VPC User Guide, How Amazon VPC works",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html",
+      "what was measured": "VPC resource map with subnet AZ headings, CIDRs and individually attached route tables. Source 1718 × 595 px, fitted to 1920 × 1080 without cropping. Element-name ink height: 16 px (example-vpc-subnet-public1-us-). Gap: 61 px (gap from the first subnet CIDR/IPv6 label block to the following AZ heading). Zone padding: 27 px (left Subnets card edge to first subnet row)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "subnet-plan-allocation-scope",
+      "rule": "Is the parent VPC range named, and can each drawn subnet be found by its name and CIDR?",
+      "source": {
+        "id": "G4-ARC-AWS-VPC-EXAMPLE",
+        "section": "VPCs and subnets, resource map: 'This VPC is configured with an IPv4 CIDR … subnets in two Availability Zones, three route tables', with each subnet listed by name and CIDR. The subnet guide's Naming and tagging adds '{env}-{tier}-{az}'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "subnet-plan-zone-tier",
+      "rule": "Can each placed subnet be read as the intersection of one named availability zone and one tier?",
+      "source": {
+        "id": "G4-ARC-AWS-SUBNET-GUIDE",
+        "section": "Five-tier reference architecture figure ('Five-tier subnet architecture across three Availability Zones'); Naming and tagging: 'a naming convention that encodes tier, Availability Zone, and purpose'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "subnet-plan-route-attachment",
+      "rule": "Can the reader trace each subnet to its effective named route table, including the main table where it applies?",
+      "source": {
+        "id": "G4-ARC-AWS-ROUTE-TABLES",
+        "section": "Route table concepts: 'Main route table—… controls the routing for all subnets that are not explicitly associated with any other route table'; Example VPC with route tables (custom route tables 1–3 each associated with named subnets)."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "subnet-plan-tier-meaning",
+      "rule": "Where a tier is called public or private, does its route table show the route that makes it so, such as a default route to an internet gateway for a public tier?",
+      "source": {
+        "id": "G4-ARC-AWS-SUBNET-TYPES",
+        "section": "Subnet types: 'Public subnet – The subnet has a direct route to an internet gateway'; 'Private subnet – The subnet does not have a direct route to an internet gateway'. The subnet guide agrees: 'Each tier is defined by its route table … not by a label'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "subnet-plan-grid-meaning",
+      "rule": "Is every cell drawn the same size whatever its prefix length, with the prefix stated in its CIDR text rather than shown by area?",
+      "source": {
+        "id": "G4-ARC-AWS-SUBNET-GUIDE",
+        "section": "Five-tier reference architecture: tiers of '/28', '/24' and '/23 or /22 per Availability Zone' drawn as equal cells. The route-table example and the VPC resource map also draw equal cells. Decision G4-13 drops prefix-sized cells."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "subnet-plan-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "C4C",
+        "section": "General: 'Does the diagram have a key/legend?'; Elements: meaning of colours and border styles."
+      },
+      "basis": "standard",
+      "when": "More than one association or tier style is used."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1040 × 440 px (estimate)",
+      "expected": "Allow 184 px for tier labels, two 258 px Availability Zone columns, a 244 px route-table area and 96 px of margins and gutters: 1040 px. In Geist, a cell holds its subnet name at 28 px ('prod-app-use1a' is 205 px) and its CIDR at 24 px ('10.128.128.0/20' is 175 px) inside 16 px padding; 'Availability Zone A' is 239 px at 28 px and 'Private app' 149 px. Height: 48 px zone headings, two 120 px tier rows (16 + 35 + 4 + 30 + 16 px cell plus a 19 px gap), a 40 px parent-range line ('VPC 10.0.0.0/16'), a 48 px key and 48 px margins: 424 px. Below this minimum, ask for a box of at least 1040 × 440 px."
+    },
+    {
+      "case": "Two subnets",
+      "expected": "Draw two labeled cells in their actual tiers and zones. Draw a single shared route table if both cells use it."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Use up to 3 Availability Zones, 4 tiers, 12 cells and 4 route tables at full slide width. A 120 px row pitch gives 480 px for tiers plus 188 px for headings, the parent range, key and margins: 668 of 680 px. Width: 184 + 3 × 258 + 244 + 144 px of gutters and margins = 1346 px. The AWS five-tier plan (5 tiers) needs 788 px: split it by tier group or VPC."
+    },
+    {
+      "case": "Long subnet name or IPv6 prefix",
+      "expected": "Wrap a descriptive name to two lines. Allow a full-width second label line for a long prefix, or use a full CIDR in a keyed allocation detail adjacent to its cell."
+    },
+    {
+      "case": "Missing CIDR, AZ, tier, or route table",
+      "expected": "Ask for the missing allocation field. An explicitly unresolved route association may be marked Pending in a planning draft, with the affected subnet named."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Split the plan by VPC or show additional tiers in a continuation. Use hub-and-spoke-network for paths between VPCs or treemap for areas that carry no CIDRs."
+    }
+  ],
+  "measures": [
+    {
+      "id": "subnet-plan-element-name-ink",
+      "what": "Visible height of an element name",
+      "how": "Fit the full source exhibit proportionally on 1920 × 1080. Measure vertical bounds of the visible glyphs of the sampled line in the element name. Use rendered ink height, not nominal font size.",
+      "min": 15,
+      "max": 26,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 4 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "subnet-plan-sampled-gap",
+      "what": "Clear gap between the indicated marks",
+      "how": "Measure the sampled row clearance along the arrangement axis; the reference identifies each pair. Measure at the proportional 1920 × 1080 fit.",
+      "min": 15,
+      "max": 61,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 4 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    },
+    {
+      "id": "subnet-plan-zone-inset",
+      "what": "Inward distance from an enclosing boundary",
+      "how": "Measure horizontally from the left zone or Subnets panel border to its first cell. Measure at the proportional 1920 × 1080 fit.",
+      "min": 26,
+      "max": 45,
+      "unit": "px",
+      "basis": "Observed approximate min–max from 4 annotated reference measurements. References mark inapplicable geometry explicitly. These are observed drawing values."
+    }
+  ],
+  "evidenceNotes": [
+    "Scope choice: use the tier-by-zone grid with labeled CIDRs and route attachments. AWS IPAM CIDR Map figure 6 sizes cells by prefix on an address-space axis; the five-tier grid gives different CIDRs equal areas. No read reference combined proportional cells with tier and zone placement."
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "block": "rack",
+  "definition": "sha256:e3ac581f37bdc3eff3623c06ad7ff6368cc51f0f83c64b7b8ca830d347c38f85",
+  "checklist": "sha256:4b95b5f5bdffb5fcca843d87616170e8c005676334bf2b5c5e68aa9dd2a1c767",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:8a95876a228427b38b097209ae31cd752ae134b343b158477c9072beb2e204f2",
+    "consulting": "sha256:7f5e3fed38a396be3a089512f3298ad69f9099ab92362b0f0de70fd76446730f",
+    "editorial": "sha256:77ee0ce6c6b76052ee9c3c4a1aba9c530b653f47772f637d282aea3993617ce0",
+    "midnight": "sha256:25a2bb77fb5c8a056e00f92248527902dd4abdff6f8b982e0ffe498066b45d88",
+    "neutral": "sha256:44c02c205463bcb27152b163cca72490c69fe8af35fed5a1c14deae4af7659ce",
+    "technical": "sha256:dbeeea9c4c85b1c58002f4636fc077ed81fc9d205f95fd2bc525ad0f909fd42d"
+  },
+  "answers": {
+    "clinical": {
+      "rack-scale": {
+        "answer": "yes",
+        "evidence": "Black 'Front face, 42U' names the drawing, and the left stile is ticked and numbered 1 at the floor, then 5, 10, 15, 20, 25, 30, 35 and 40, with the rail continuing above 40 into the patch-panel bay."
+      },
+      "rack-start-and-span": {
+        "answer": "yes",
+        "evidence": "The cobalt shelf carries white type 'Storage shelf, units 27 to 31', UPS 01 reads 'units 1 to 2', Server 01 reads 'units 33 to 34', and the top callout uses the singular 'Patch panel, unit 42'."
+      },
+      "rack-physical-order": {
+        "answer": "yes",
+        "evidence": "The floor cobalt block is the 1–2 UPS, the next cobalt block is the 3–4 UPS, the dashed bay covers the teens, the named shelf sits on the 30 tick, and cobalt server, switch and patch strips continue to the top rail in that order."
+      },
+      "rack-vacant-units": {
+        "answer": "yes",
+        "evidence": "Installed gear is solid cobalt, units 5–16 are a dashed box reading 'Reserved for expansion', units 17–26 are an open white span reading 'Empty', and the narrow blank slots match the hollow filler swatch rather than either caption."
+      },
+      "rack-device-identification": {
+        "answer": "yes",
+        "evidence": "'Dell PowerVault ME5084' is set inside the cobalt shelf, the lowest elbow meets the floor block at 'UPS 01, units 1 to 2', and the highest elbow meets the top strip at 'Panduit 48-port patch panel'."
+      },
+      "rack-key": {
+        "answer": "yes",
+        "evidence": "Under 'Front face, 42U' a cobalt square, a hollow square and a dashed square are named 'Installed device', 'Filler panel' and 'Reserved units', and that list does not reprint the in-shelf 'Dell PowerVault ME5084'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Top-of-rack switch 01, unit 40' has its own leader into the lower Nexus strip and 'switch 02, unit 41' into the strip above, while 'Empty, units 17 to 26' is printed inside the open bay."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The deck's 'front face' and 'rack units (U)' return as 'Front face, 42U', its 'uninterruptible power supply (UPS)' returns as 'UPS 01' and 'UPS 02', and the headline's 'reserved' is the word in the dashed bay."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the right-hand text is leadered callouts such as 'Server 02, units 35 to 36' aimed at a cobalt block, not axis categories sharing a right edge."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels spell 'Top-of-rack switch' and 'Patch panel'; the only short forms are U and UPS, both expanded in the deck as 'rack units (U)' and 'uninterruptible power supply (UPS)'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Callouts and 'Reserved for expansion' are near-black on white, 'Dell PowerVault ME5084' is white on the deep cobalt shelf, and the gray 'Empty, units 17 to 26' is still a dark gray on the white bay."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline 'Twelve units stay reserved above the power supplies' is black on the white page, and the deck beneath it is a dark slate gray that keeps 'uninterruptible power supply (UPS)' legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the only swatches name installed, filler and reserved on one 42U front elevation, and there are no stacked bar segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "'Installed device', 'Filler panel' and 'Reserved units' sit in an open list on the white page under the face caption, with no frame around the three rows."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key matches by mark as well as hue: a solid cobalt square, an empty outlined square, and a dashed square, repeated by the gear, the blank slots and the reserve bay."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key words 'Installed device', 'Filler panel' and 'Reserved units' are small black type on white, set beside the swatches rather than inside them."
+      }
+    },
+    "consulting": {
+      "rack-scale": {
+        "answer": "yes",
+        "evidence": "'Front face, 42U' is set in black under the deck, and the stile numerals 1, 5, 10, 15, 20, 25, 30, 35, 40 run the cabinet, the 5 tick landing on the top edge of the second blue UPS block."
+      },
+      "rack-start-and-span": {
+        "answer": "yes",
+        "evidence": "Floor callouts say 'units 1 to 2' and 'units 3 to 4', the blue shelf says 'units 27 to 31', Server 03 says 'units 37 to 38', and the Nexus lines say 'unit 40' and 'unit 41'."
+      },
+      "rack-physical-order": {
+        "answer": "yes",
+        "evidence": "From the floor, two blue 2U UPS blocks, the dashed 5–16 reserve, the open 17–26 bay, the taller blue shelf, then blue server blocks, two thin Nexus blocks and the top patch block, each as tall as its written span."
+      },
+      "rack-vacant-units": {
+        "answer": "yes",
+        "evidence": "The dotted rectangle is the only bay that says 'Reserved for expansion, units 5 to 16'; the middle opening says 'Empty, units 17 to 26'; blue blocks are installed gear; blank gaps match the hollow filler chip."
+      },
+      "rack-device-identification": {
+        "answer": "yes",
+        "evidence": "The shelf is named in place 'Dell PowerVault ME5084', and the three 'Dell PowerEdge R760' callouts are split by 'Server 01, units 33 to 34', 'Server 02, units 35 to 36' and 'Server 03, units 37 to 38', each with its own leader."
+      },
+      "rack-key": {
+        "answer": "yes",
+        "evidence": "A bare list shows a blue square for 'Installed device', a white square for 'Filler panel' and a dotted square for 'Reserved units', and it does not copy the callout 'APC Smart-UPS SRT 3000'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The lower UPS leader enters the bottom blue block and the next leader enters the block above it, so UPS 01 and UPS 02 stay distinct, and the reserve sentence sits inside the dotted rectangle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Deck and figure share 'front face' with 'Front face, 42U', 'rack units (U)' with the unit ranges, and 'UPS' from 'uninterruptible power supply (UPS)' with the two APC lines at the floor."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: 'Cisco Nexus 93180YC-FX' is a callout on a leader to the right of the cabinet, not a bar-chart category title."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The callouts keep 'Top-of-rack switch', 'Patch panel' and 'Storage shelf' written out; U and UPS are introduced in the deck line before they appear on the figure."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "'UPS 01, units 1 to 2' is black on white, the two white shelf lines sit on a saturated blue fill, and the gray empty caption remains a dark gray on the white opening."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large headline is black on white through the line 'above the power supplies', and the smaller deck is a dark gray, not a faint tint, on that same white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: nothing here is a stacked bar, and the three state swatches sit beside a single rack elevation."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The installed, filler and reserved swatches form an open list on the white background, with no card, rule or rectangle around them."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The reserve bay repeats the key's dash, the gear repeats the solid fill, and the fillers repeat the unfilled square, so the match does not depend on blue alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key labels are black on white at the same darkness as 'Front face, 42U', including the small 'Filler panel' line next to its hollow swatch."
+      }
+    },
+    "editorial": {
+      "rack-scale": {
+        "answer": "yes",
+        "evidence": "On the cream page, black 'Front face, 42U' sits above a rust key chip, and dark stile numerals run 1, 5, 10, 15, 20, 25, 30, 35, 40, with 25 just under the rust shelf and 15 at the top of the dashed bay."
+      },
+      "rack-start-and-span": {
+        "answer": "yes",
+        "evidence": "The rust shelf says 'units 27 to 31'; the APC blocks say 'units 1 to 2' and 'units 3 to 4'; the servers say 'units 33 to 34' through 'units 37 to 38'; the switches and patch say 'unit 40', 'unit 41' and 'unit 42'."
+      },
+      "rack-physical-order": {
+        "answer": "yes",
+        "evidence": "Rust UPS blocks occupy the bottom four units, the dashed bay rises through the teens, the empty caption sits by the 20 tick, the rust shelf covers the late twenties, and thinner rust strips continue upward as servers, then switches, then the patch panel."
+      },
+      "rack-vacant-units": {
+        "answer": "yes",
+        "evidence": "Rust fill marks installed gear, the expansion bay is dashed and labelled, the middle bay is undashed and labelled 'Empty, units 17 to 26', and the cream gaps match the hollow filler chip rather than the empty caption."
+      },
+      "rack-device-identification": {
+        "answer": "yes",
+        "evidence": "White letters on the rust shelf name 'Dell PowerVault ME5084' at units 27 to 31, and the two 'Cisco Nexus 93180YC-FX' rows are separated by leaders into 'unit 40' and 'unit 41'."
+      },
+      "rack-key": {
+        "answer": "yes",
+        "evidence": "A rust square, an empty square and a dashed square are labelled 'Installed device', 'Filler panel' and 'Reserved units', and the key does not copy the in-shelf line 'Storage shelf, units 27 to 31'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Empty, units 17 to 26' is centered in the open cream bay, the reserve sentence is centered in the dashed bay, and the patch-panel leader is the highest elbow, meeting the top rust strip."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The deck's words 'front face', 'units' and 'UPS' (after it expands uninterruptible power supply) are the words on the figure, and 'reserved' appears both in the headline and in 'Reserved for expansion'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the rust strips carry leadered equipment names, not a bar chart whose category boxes would share a right edge."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No shortened switch code is coined to fit; 'U' in the 42U caption and 'UPS' on the APC lines are the abbreviations the deck already writes out as rack units and uninterruptible power supply."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Headline and callouts are black on the cream page, 'Reserved for expansion' is dark type in the dashed bay, and white 'Dell PowerVault ME5084' sits on the deep rust shelf."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black headline wraps through 'power supplies' on the cream ground, and the deck under it is a dark warm gray that still holds 'Edge-site rack, front face'."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the figure is one front elevation of rust device bands, and the three key entries are vacancy states rather than stack segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The rust, hollow and dashed chips and their three labels lie on the cream ground with open space around them, not inside a legend box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dash, solid fill and an empty outline distinguish the key entries even apart from rust versus cream, and the cabinet repeats those three patterns."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Installed device', 'Filler panel' and 'Reserved units' are black on the cream page, readable beside the small chips."
+      }
+    },
+    "midnight": {
+      "rack-scale": {
+        "answer": "yes",
+        "evidence": "Pale 'Front face, 42U' on the navy slide names the face and the 42U capacity, and light numerals 1, 5, 10, 15, 20, 25, 30, 35, 40 climb the left side of the outlined cabinet, with 1 on the floor rail."
+      },
+      "rack-start-and-span": {
+        "answer": "yes",
+        "evidence": "The shelf has no interior type, so its span is the callout 'Storage shelf, units 27 to 31'; other lines still state spans, including 'units 3 to 4', 'units 33 to 34' and the singular 'unit 42'."
+      },
+      "rack-physical-order": {
+        "answer": "yes",
+        "evidence": "The lowest sky-blue bar is UPS 01, the next is UPS 02, then the dashed reserve, the empty bay, the tall unlabelled sky-blue shelf, then shorter sky-blue server bars and the thin top bars, matching the callout order."
+      },
+      "rack-vacant-units": {
+        "answer": "yes",
+        "evidence": "Only installed gear is sky-blue fill; reserved space is the dashed rectangle saying 'Reserved for expansion, units 5 to 16'; empty space is the dark bay saying 'Empty, units 17 to 26'; narrow dark slots between bars match the hollow filler chip."
+      },
+      "rack-device-identification": {
+        "answer": "yes",
+        "evidence": "White callouts name every bar: the 'Dell PowerVault ME5084' leader meets the tall sky-blue block, the 'UPS 01, units 1 to 2' leader meets the floor bar, and the patch leader meets the top strip."
+      },
+      "rack-key": {
+        "answer": "yes",
+        "evidence": "On the navy ground a sky-blue square, a hollow square and a dashed square are worded 'Installed device', 'Filler panel' and 'Reserved units', without repeating 'Dell PowerVault ME5084' from the callout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The PowerVault leader stops on the tall blue block, the Server 01 leader stops on the bar just above that block, and the patch leader stops on the top strip."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The light deck expands UPS and U, and the white callouts use those same words in 'UPS 01', 'UPS 02' and the unit ranges, while 'Front face, 42U' matches the deck's 'front face'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the white names are callouts on the navy field, each with an elbow into a sky-blue bar, not bar-chart category labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Callouts keep 'Top-of-rack switch' and 'Patch panel' written out; U and UPS are the deck's abbreviations, written there as 'rack units (U)' and 'uninterruptible power supply (UPS)'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Callouts, the headline and 'Front face, 42U' are white on navy; 'Empty, units 17 to 26' and 'Reserved for expansion' are light gray on that dark bay; no type is placed on the sky-blue fills."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is bright white on the dark navy page, and the deck under it is a light steel gray that still carries the full line about UPS units at the bottom."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the sky-blue bars are separate devices in one cabinet, and the key lists device, filler and reserved rather than layers of a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three key rows sit on the open navy background under the face caption, with no enclosing panel."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The installed chip is solid sky blue, the filler chip is an open square, and the reserved chip is dashed, so the cabinet match uses fill and stroke, not blue versus navy alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Installed device', 'Filler panel' and 'Reserved units' are white or near-white on the navy page beside their chips."
+      }
+    },
+    "neutral": {
+      "rack-scale": {
+        "answer": "yes",
+        "evidence": "Black 'Front face, 42U' on white names the face, and the left scale runs from a 1 on the bottom rail through a 10 inside the dashed bay to a 40 beside the upper blue strips."
+      },
+      "rack-start-and-span": {
+        "answer": "yes",
+        "evidence": "The shelf text 'units 27 to 31' gives a start at 27 and a five-unit run, 'Server 02, units 35 to 36' gives a two-unit run, and 'Patch panel, unit 42' gives a single unit at the top."
+      },
+      "rack-physical-order": {
+        "answer": "yes",
+        "evidence": "The 10 tick falls inside the dashed reserve, the blue shelf contains both the 30 tick and the white product name, and the patch strip is the topmost blue, above the two switch strips named unit 41 and unit 40."
+      },
+      "rack-vacant-units": {
+        "answer": "yes",
+        "evidence": "Blue fill, the dashed 'Reserved for expansion, units 5 to 16', the plain 'Empty, units 17 to 26', and the blank filler gaps named by the hollow key chip are four different treatments."
+      },
+      "rack-device-identification": {
+        "answer": "yes",
+        "evidence": "The blue shelf is the only bar with interior type, 'Dell PowerVault ME5084', and 'Server 02, units 35 to 36' has its own leader into the middle server bar, between Server 01 below and Server 03 above."
+      },
+      "rack-key": {
+        "answer": "yes",
+        "evidence": "A blue square, an open square and a dashed square are named once each under the face label, and the key does not restate 'Panduit 48-port patch panel' from the top callout."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The leader for 'Top-of-rack switch 01, unit 40' ends on a blue strip below the patch strip, and the UPS 02 leader ends on the upper of the two floor blocks, just under the dashed bay."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Reserved' in the headline and 'Reserved for expansion' name the same bay, 'front face' and 'Front face, 42U' name the same drawing, and the APC lines keep the deck's UPS rather than a second acronym."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: what sits beside the blue bars are leadered names such as 'Dell PowerEdge R760', not axis categories aligned on a right edge."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Full names stay intact, including 'APC Smart-UPS SRT 3000' and 'Panduit 48-port patch panel'; the figure adds no abbreviation beyond the deck's U and UPS."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Callout type is black on white, the shelf name is white on the strong blue fill, 'Reserved for expansion' is dark inside the dashed box, and the empty caption is a dark gray on the white opening."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The black headline on the white slide reads 'Twelve units stay reserved above the power supplies', and the deck gray is dark enough that 'rack units (U)' stays clear."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: there is no segmented bar, and the key refers to a blue device fill, a filler square and a dashed reserve on the 42U cabinet."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is three loose rows, blue chip then open chip then dashed chip, with no box drawn around the group."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid blue, a hollow outline and a dashed outline are different patterns, and each of those patterns is visible on the cabinet."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The three key labels are black on white, including the dashed row 'Reserved units' beside its swatch."
+      }
+    },
+    "technical": {
+      "rack-scale": {
+        "answer": "yes",
+        "evidence": "'Front face, 42U' names the face, and the left stile is numbered on the evens from 2 at the lower UPS top through 16, 26, 32 and 42 on the top rail."
+      },
+      "rack-start-and-span": {
+        "answer": "yes",
+        "evidence": "'UPS 01, units 1 to 2' closes on the 2 tick, 'UPS 02, units 3 to 4' closes on the 4 tick, the shelf text says 'units 27 to 31', and 'unit 42' is the one-unit patch at the 42 tick."
+      },
+      "rack-physical-order": {
+        "answer": "yes",
+        "evidence": "The lower blue block fills up to the 2 tick, the next blue block fills up to the 4 tick, the dashed box closes on the 16 tick, the shelf covers the 28 and 30 ticks and stops before 32, and the remaining blue blocks run to the 42 rail."
+      },
+      "rack-vacant-units": {
+        "answer": "yes",
+        "evidence": "The 16 tick caps a dashed box labelled reserved for units 5 to 16, the open bay under the shelf is labelled empty for 17 to 26, blue blocks are installed devices, and the blank interval at the 32 tick reads as a filler."
+      },
+      "rack-device-identification": {
+        "answer": "yes",
+        "evidence": "White 'Dell PowerVault ME5084' sits inside the shelf at the 30 tick, 'Server 01, units 33 to 34' leaders to the first blue block above the 32 gap, and 'Patch panel, unit 42' leaders to the block on the 42 rail."
+      },
+      "rack-key": {
+        "answer": "yes",
+        "evidence": "On the pale ground a blue square, an open square and a dashed square are labelled installed, filler and reserved, and the key does not repeat the shelf's 'Storage shelf, units 27 to 31'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The block under the 4 tick is the one the UPS 02 leader touches, the block under the 2 tick is the one the UPS 01 leader touches, and the empty sentence sits in the bay between the 16 tick and the shelf."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The deck on the pale ground says front face, rack units (U) and UPS, and the figure uses those words in 'Front face, 42U', the unit ranges, and 'UPS 01' and 'UPS 02'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the right-hand blocks are callouts with elbows, such as 'Server 03, units 37 to 38' aimed at a blue span, not category labels of a bar chart."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Even beside the dense 2-through-42 scale, the labels do not invent a shorter code; they keep 'Top-of-rack switch' and use only U and UPS, already expanded in the deck."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "On the pale blue-gray page the callouts are black, the shelf uses white type on a deep blue fill at the 30 tick, and the reserve sentence in the dashed bay is dark on the light opening."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The headline is black on the pale blue-gray ground, and the deck gray stays dark against that light field for the sentence about UPS units at the bottom."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the even-numbered stile belongs to one rack face, and the key's three rows are not ordered segments of a stack."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The installed, filler and reserved rows sit on the pale ground with no box drawn around the key."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key uses a filled square, an empty square and a dashed square, and those marks reappear as the blue blocks, the blank slots and the box that ends at the 16 tick."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key type is black on the pale page, including 'Filler panel' beside the open square and 'Reserved units' beside the dashed square."
+      }
+    }
+  }
+}
