@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { iconProblems, problemRules, slideLineProblems } from "@airdesign/taste"
+import { iconProblems, lineProblems, problemRules } from "@airdesign/taste"
 
 import { namedIds, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
@@ -108,7 +108,7 @@ export async function layoutOf(
       const layers = doom.resolveSlide(fold, slide, measure)
       return [
         ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules, missing),
-        ...slideLineProblems(fold, layers),
+        ...lineProblems(fold, layers),
       ]
     })
     const pictured = doom.pictureProblems(fold, slides, measure, pictures, problemRules)
