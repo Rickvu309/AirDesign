@@ -4,12 +4,19 @@ import { describe, expect, it } from "vitest"
 
 import { blockDefinitions } from "./blocks/index.js"
 import { block, blocks, formats, style } from "./index.js"
-import { abbreviationsIn, isAbbreviation, spelledOut, unexplained } from "./testing/abbreviations.js"
+import {
+  abbreviationsIn,
+  isAbbreviation,
+  parseAllowlist,
+  scopeNote,
+  spelledOut,
+  unexplained,
+} from "./testing/abbreviations.js"
 
 const { theme } = style("consulting")!
 const size = formats[0]!.size
-const allowed: Record<string, string> = JSON.parse(
-  readFileSync(new URL("../files/abbreviations.json", import.meta.url), "utf8"),
+const allowed = parseAllowlist(
+  JSON.parse(readFileSync(new URL("../files/abbreviations.json", import.meta.url), "utf8")),
 )
 
 const drawnText = (node: doom.TreeNode): string[] => {
@@ -22,7 +29,8 @@ const sampleText = (name: string, props: object = {}) => drawnText(block(name, p
 
 const fix = (name: string, word: string) =>
   `${name} draws ${word} without spelling it out once. Spell it out once, e.g. 'Virtual private cloud (VPC)', ` +
-  `or add ${word} to packages/taste/files/abbreviations.json with the merged block whose two verdicts accepted it.`
+  `or add ${word} to packages/taste/files/abbreviations.json with the merged block whose two verdicts accepted it.` +
+  scopeNote(allowed, word)
 
 const architecture = blocks()
   .map(({ name }) => name)
@@ -30,12 +38,24 @@ const architecture = blocks()
 
 describe("an architecture diagram sample", () => {
   it.each(architecture)("%s spells out each abbreviation once or lists it in abbreviations.json", (name) => {
-    expect(unexplained(sampleText(name), allowed).map((word) => fix(name, word))).toEqual([])
+    expect(unexplained(sampleText(name), allowed, name).map((word) => fix(name, word))).toEqual([])
   })
 
   it("lists only terms that a sample still draws", () => {
     const drawn = new Set(architecture.flatMap((name) => sampleText(name).match(/[A-Za-z][A-Za-z0-9]*/g) ?? []))
     expect(Object.keys(allowed).filter((term) => !drawn.has(term))).toEqual([])
+  })
+
+  it("scopes a term only to blocks that still draw it", () => {
+    const words = (name: string) => new Set(sampleText(name).match(/[A-Za-z][A-Za-z0-9]*/g) ?? [])
+    const stale = Object.entries(allowed).flatMap(([term, entry]) =>
+      entry.scope === "blocks"
+        ? entry.blocks
+            .filter((name) => !architecture.includes(name) || !words(name).has(term))
+            .map((name) => `${term}: ${name}`)
+        : [],
+    )
+    expect(stale).toEqual([])
   })
 
   it("fails a threat-model drawn with the abbreviations it had before they were spelled out", () => {
@@ -52,8 +72,8 @@ describe("an architecture diagram sample", () => {
       ],
       threats: [{ on: "TLS request", kind: "tampering", says: "Edited in transit" }],
     })
-    expect(unexplained(text, allowed)).toEqual(["VPC", "TLS"])
-    expect(unexplained(text, {})).toEqual(["VPC", "API", "DB", "TLS"])
+    expect(unexplained(text, allowed, "threat-model")).toEqual(["VPC", "DB", "TLS"])
+    expect(unexplained(text, {}, "threat-model")).toEqual(["VPC", "API", "DB", "TLS"])
   })
 })
 
@@ -98,7 +118,22 @@ describe("the abbreviation finder", () => {
 
   it("lists the abbreviations a text leaves unexplained, and none an allowlist entry covers", () => {
     const text = "Orders API\nVirtual private cloud (VPC)\nShop VPC\nAWS Lambda"
-    expect(unexplained(text, {})).toEqual(["API", "AWS"])
-    expect(unexplained(text, { AWS: "the vendor's name" })).toEqual(["API"])
+    expect(unexplained(text, {}, "any")).toEqual(["API", "AWS"])
+    expect(unexplained(text, { AWS: { scope: "everywhere", reason: "the vendor's name" } }, "any")).toEqual(["API"])
+  })
+
+  it("lets a scoped term through inside its blocks and refuses it outside them", () => {
+    const scoped = parseAllowlist({ EC2: { reason: "judged before", blocks: ["high-availability"] } })
+    expect(unexplained("Web EC2", scoped, "high-availability")).toEqual([])
+    expect(unexplained("Web EC2", scoped, "request-path")).toEqual(["EC2"])
+    expect(scopeNote(scoped, "EC2")).toBe(" EC2 is allowlisted only for high-availability.")
+    expect(scopeNote(scoped, "API")).toBe("")
+  })
+
+  it("reads a plain string as allowed everywhere and refuses a malformed entry", () => {
+    const parsed = parseAllowlist({ AWS: "the vendor's name" })
+    expect(unexplained("AWS Lambda", parsed, "request-path")).toEqual([])
+    expect(() => parseAllowlist({ EC2: { reason: "judged before" } })).toThrow("EC2")
+    expect(() => parseAllowlist({ EC2: { reason: "judged before", blocks: [] } })).toThrow("EC2")
   })
 })

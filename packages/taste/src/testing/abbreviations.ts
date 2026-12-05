@@ -26,6 +26,37 @@ export function spelledOut(text: string, abbreviation: string): boolean {
   return before.test(text) || after.test(text)
 }
 
-export function unexplained(text: string, allowed: Readonly<Record<string, string>>): readonly string[] {
-  return abbreviationsIn(text).filter((word) => !Object.hasOwn(allowed, word) && !spelledOut(text, word))
+export type Exception =
+  | { readonly scope: "everywhere"; readonly reason: string }
+  | { readonly scope: "blocks"; readonly reason: string; readonly blocks: readonly string[] }
+
+export type Allowlist = Readonly<Record<string, Exception>>
+
+const isStrings = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.length > 0 && value.every((entry) => typeof entry === "string")
+
+export function parseAllowlist(json: unknown): Allowlist {
+  if (typeof json !== "object" || json === null || Array.isArray(json)) throw new Error("allowlist must be an object")
+  return Object.fromEntries(
+    Object.entries(json).map(([term, entry]): [string, Exception] => {
+      if (typeof entry === "string") return [term, { scope: "everywhere", reason: entry }]
+      const { reason, blocks } = (entry ?? {}) as { reason?: unknown; blocks?: unknown }
+      if (typeof reason === "string" && isStrings(blocks)) return [term, { scope: "blocks", reason, blocks }]
+      throw new Error(`${term}: write a reason string, or { "reason": string, "blocks": [block names] }`)
+    }),
+  )
+}
+
+export function scopeNote(allowed: Allowlist, term: string): string {
+  const entry = allowed[term]
+  return entry?.scope === "blocks" ? ` ${term} is allowlisted only for ${entry.blocks.join(", ")}.` : ""
+}
+
+const covers = (entry: Exception | undefined, block: string) =>
+  entry !== undefined && (entry.scope === "everywhere" || entry.blocks.includes(block))
+
+export function unexplained(text: string, allowed: Allowlist, block: string): readonly string[] {
+  return abbreviationsIn(text).filter(
+    (word) => !covers(Object.hasOwn(allowed, word) ? allowed[word] : undefined, block) && !spelledOut(text, word),
+  )
 }
