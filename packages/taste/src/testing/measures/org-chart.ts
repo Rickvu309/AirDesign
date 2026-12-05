@@ -1,4 +1,5 @@
 import { isText, type Layer, type TextLayer } from "../layers.js"
+import { commonest } from "./marks.js"
 
 type Box = Layer["box"]
 
@@ -31,12 +32,6 @@ function chartOf(layers: readonly Layer[]) {
     reports.set(manager.name, [...(reports.get(manager.name) ?? []), report])
   }
   return { posts, boxes, reports }
-}
-
-const commonest = (values: readonly number[]): number | undefined => {
-  const counts = new Map<number, number>()
-  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1)
-  return [...counts.entries()].toSorted((one, two) => two[1] - one[1])[0]?.[0]
 }
 
 const fitted = (value: number, slide: { readonly h: number }) => (value * 1080) / slide.h

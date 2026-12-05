@@ -1,11 +1,5 @@
 import { isText, type Layer, type TextLayer } from "../layers.js"
-import { itemsOf } from "./marks.js"
-
-const median = (values: readonly number[]) => {
-  const sorted = values.toSorted((a, b) => a - b)
-  const middle = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 1 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2
-}
+import { itemsOf, median } from "./marks.js"
 
 const keycaps = (layers: readonly Layer[]) => layers.filter(isText).filter(({ name }) => name.startsWith("Key "))
 

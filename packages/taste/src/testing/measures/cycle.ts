@@ -1,4 +1,5 @@
 import { isText, type Layer } from "../layers.js"
+import { commonest } from "./marks.js"
 
 const loopOf = (layers: readonly Layer[]) => {
   const root = layers.find(({ name }) => name === "Cycle")
@@ -10,12 +11,6 @@ const loopOf = (layers: readonly Layer[]) => {
   const w = Math.max(...union.map(({ x, w: wide }) => x + wide)) - left
   const h = Math.max(...union.map(({ y, h: high }) => y + high)) - top
   return { steps, w, h, empty: union.length === 0 }
-}
-
-const commonest = (values: readonly number[]): number | undefined => {
-  const counts = new Map<number, number>()
-  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1)
-  return [...counts.entries()].toSorted((one, two) => two[1] - one[1])[0]?.[0]
 }
 
 export const cycle = {
