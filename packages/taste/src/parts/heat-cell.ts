@@ -2,6 +2,7 @@ import { choice, emphasis, emphases, text } from "../block-props.js"
 import { fillSettings, isStrong, rampFills } from "../ramps.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
+import { noPadding } from "../block-tree.js"
 
 export const heatCell = definePart({
   name: "heat-cell",
@@ -64,7 +65,7 @@ export const heatCell = definePart({
         props: {
           ...paint,
           sizing: { w: "fill", h: "fill" },
-          layout: { mode: "row", align: "center-center", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 } },
+          layout: { mode: "row", align: "center-center", gap: 0, padding: noPadding },
         },
         children: [
           {

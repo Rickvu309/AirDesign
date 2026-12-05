@@ -1,6 +1,7 @@
 import { emphasis, emphases, text } from "../block-props.js"
 import { orientation } from "./bar.js"
 import { definePart } from "./define-part.js"
+import { noPadding, originBox } from "../block-tree.js"
 
 export const axisBreak = definePart({
   name: "axis-break",
@@ -23,18 +24,10 @@ export const axisBreak = definePart({
     type: "frame",
     name,
     props: {
-      box: {
-        x: 0,
-        y: 0,
-        w: orientation === "horizontal" ? length : span,
-        h: orientation === "horizontal" ? span : length,
-        rotation: 0,
-        flipH: false,
-        flipV: false,
-      },
+      box: originBox(orientation === "horizontal" ? length : span, orientation === "horizontal" ? span : length),
       sizing: { w: "fixed", h: "fixed" },
       fills: [{ kind: "solid", color: { var: surface } }],
-      layout: { mode: "row", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+      layout: { mode: "row", gap: 0, padding: noPadding, align: "top-left" },
     },
     children: [
       {

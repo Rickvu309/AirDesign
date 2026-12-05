@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, list, names, reference, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { rampFill } from "../ramps.js"
 import { titleMeaning } from "./chart.js"
@@ -181,14 +181,10 @@ export const confusionMatrix = defineBlock({
       children: [
         ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "smaller" })]),
         kit.part("label", { name: "Subtitle", text: subtitle, size: "caption", emphasis: "muted" }),
-        {
-          type: "frame",
-          name: "Matrix and key",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{space.400}", padding: none, align: "center-left" },
-          },
-          children: [
+        rowFrame(
+          "Matrix and key",
+          { sizing: { w: "fill", h: "hug" }, gap: "{space.400}", padding: none, align: "center-left" },
+          [
             { ...grid, props: { ...grid.props, sizing: { w: "hug", h: "hug" } } },
             {
               type: "frame",
@@ -200,7 +196,7 @@ export const confusionMatrix = defineBlock({
               ],
             },
           ],
-        },
+        ),
       ],
     }
   },

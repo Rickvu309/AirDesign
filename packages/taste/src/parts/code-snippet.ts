@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, emphasis, emphases, list, reference, text, whole } from "../block-props.js"
-import type { LayoutProps } from "../block-tree.js"
+import { type LayoutProps, columnFrame, originBox } from "../block-tree.js"
 import { definePart } from "./define-part.js"
 
 import { codeExcerpt, codeLineLimit, codeLines } from "../code-property.js"
@@ -42,14 +42,10 @@ export const codeSnippet = definePart({
     const focusedLines = highlight === null ? highlights : [...highlights, highlight]
     if (focusedLines.some((line) => !Number.isInteger(line) || line < 1 || line > lines.length))
       throw new BlockPropertyError("highlight", "code-snippet: highlight must be a line in the snippet")
-    return {
-      type: "frame",
+    return columnFrame(
       name,
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: lines.map((line, index) => {
+      { sizing: { w: "fill", h: "hug" } },
+      lines.map((line, index) => {
         const n = index + 1
         const label = `${name} line ${String(n)}`
         const focused = focusedLines.includes(n)
@@ -71,7 +67,7 @@ export const codeSnippet = definePart({
                 kit.part(
                   "code-mark",
                   { name: `${label} number`, treatment: "gutter", line: String(n), density, emphasis: "muted", on },
-                  { box: { x: 0, y: 0, w: gutter, h: height, rotation: 0, flipH: false, flipV: false } },
+                  { box: originBox(gutter, height) },
                 ),
               ]),
           kit.part("code-mark", { name: `${label} text`, treatment: "line", line, density, emphasis, on }),
@@ -81,6 +77,6 @@ export const codeSnippet = definePart({
           ? kit.part("highlight", { name: label, look: "code-line" }, { ...at, children })
           : { type: "frame", name: label, props: at, children }
       }),
-    }
+    )
   },
 })

@@ -1,6 +1,6 @@
 import { choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { shades } from "../parts/segment.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
@@ -10,7 +10,6 @@ import { type Part, partOrder, wholeOf } from "./whole.js"
 
 const rules = counts({ parts: 4, ordered: 5 })
 const half = 1 / 2
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const bar = { x: 0, y: 0, w: 0, h: "{sizing.progress}", rotation: 0, flipH: false, flipV: false } as const
 const strongest = rampSteps.at(-1)!
 
@@ -52,20 +51,14 @@ const wordsOf = ({ name, printed, share }: Part, { focus, insideShare }: Look) =
 }
 
 function namesUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Names",
-    props: {
+  return gridFrame(
+    "Names",
+    {
       sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: parts.map(({ share }) => ({ fr: share * fixedFacts.percentPerWhole })),
-        rows: ["hug"],
-        gap: 0,
-        padding: flat,
-      },
+      columns: parts.map(({ share }) => ({ fr: share * fixedFacts.percentPerWhole })),
+      rows: ["hug"],
     },
-    children: parts.map((part, k) =>
+    parts.map((part, k) =>
       kit.part("label", {
         name: `Name: ${look.keys[k]!}`,
         text: wordsOf(part, look),
@@ -73,7 +66,7 @@ function namesUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
         align: "center",
       }),
     ),
-  }
+  )
 }
 
 function keyUnder(parts: readonly Part[], look: Look, kit: Kit) {
@@ -141,64 +134,51 @@ export const compositionBar = defineBlock({
       "Composition bar",
       "{layout.region.body.w}",
       { title, subtitle },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-        },
-        children: [
+      columnFrame("Plot", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
+        plotFrame(
+          "Bar",
           {
-            type: "frame",
-            name: "Bar",
-            props: {
-              box: bar,
-              sizing: { w: "fill", h: "fixed" },
-              layout: {
-                mode: "plot",
-                x: { kind: "linear", min: 0, max: 1 },
-                y: { kind: "band", count: 1, share: 1 },
-                padding: flat,
-              },
-            },
-            children: parts.flatMap((part, k) => {
-              const { name, printed, from, to, share } = part
-              const key = look.keys[k]!
-              const lit = name === focus
-              const { fill, strong } = fillOf(part, look, k)
-              return [
-                kit.part(
-                  "segment",
-                  {
-                    name: `Segment: ${key}`,
-                    ...fill,
-                    on: k === 0 ? "zero" : "segment",
-                    orientation: "horizontal",
-                  },
-                  { plot: { x: [from, to] } },
-                ),
-                ...(share < look.insideShare
-                  ? []
-                  : [
-                      kit.part(
-                        "value-label",
-                        {
-                          name: `Value: ${key}`,
-                          text: printed,
-                          side: "inside",
-                          emphasis: lit ? "emphasised" : "default",
-                          on: strong ? "accent" : "page",
-                        },
-                        { plot: { x: (from + to) * half, y: 0 } },
-                      ),
-                    ]),
-              ]
-            }),
+            box: bar,
+            sizing: { w: "fill", h: "fixed" },
+            x: { kind: "linear", min: 0, max: 1 },
+            y: { kind: "band", count: 1, share: 1 },
           },
-          form === "direct" ? namesUnder(parts, look, kit) : keyUnder(parts, look, kit),
-        ],
-      },
+          parts.flatMap((part, k) => {
+            const { name, printed, from, to, share } = part
+            const key = look.keys[k]!
+            const lit = name === focus
+            const { fill, strong } = fillOf(part, look, k)
+            return [
+              kit.part(
+                "segment",
+                {
+                  name: `Segment: ${key}`,
+                  ...fill,
+                  on: k === 0 ? "zero" : "segment",
+                  orientation: "horizontal",
+                },
+                { plot: { x: [from, to] } },
+              ),
+              ...(share < look.insideShare
+                ? []
+                : [
+                    kit.part(
+                      "value-label",
+                      {
+                        name: `Value: ${key}`,
+                        text: printed,
+                        side: "inside",
+                        emphasis: lit ? "emphasised" : "default",
+                        on: strong ? "accent" : "page",
+                      },
+                      { plot: { x: (from + to) * half, y: 0 } },
+                    ),
+                  ]),
+            ]
+          }),
+        ),
+        form === "direct" ? namesUnder(parts, look, kit) : keyUnder(parts, look, kit),
+      ]),
       kit,
       note,
     )

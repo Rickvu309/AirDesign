@@ -12,7 +12,15 @@ import {
   type Property,
   type Schema,
 } from "../block-props.js"
-import type { Child, LayoutFrame, PartNode, Place } from "../block-tree.js"
+import {
+  type Child,
+  type LayoutFrame,
+  type PartNode,
+  type Place,
+  columnFrame,
+  noPadding,
+  rowFrame,
+} from "../block-tree.js"
 import type { Side } from "./beside.js"
 import { scaleKey, scaleKeyProps } from "./color-scale.js"
 import { definePart, type Kit } from "./define-part.js"
@@ -52,8 +60,6 @@ export type LegendEntry =
 
 const words = text("")
 const limits = counts({ row: 6, keys: 12 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
 
@@ -132,20 +138,14 @@ function allocationKey(
   const { purpose, width, gap, markerWidth } = allocationSettings
   const rowLayout = {
     sizing: { w: "fill", h: "hug" },
-    layout: { mode: "row", gap, padding: flat, align: "top-left" },
+    layout: { mode: "row", gap, padding: noPadding, align: "top-left" },
   } as const
   const purposePlace = {
     box: { ...origin, w: purpose },
     sizing: { w: "fixed", h: "hug" },
   } as const
-  const figures = (amount: string, bold = false): LayoutFrame => ({
-    type: "frame",
-    name: "Amount column",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: 0, padding: flat, align: "top-right" },
-    },
-    children: [
+  const figures = (amount: string, bold = false): LayoutFrame =>
+    rowFrame("Amount column", { sizing: { w: "fill", h: "hug" }, align: "top-right" }, [
       kit.part("label", {
         name: "Amount and share",
         text: bold ? `**${amount}**` : amount,
@@ -153,72 +153,51 @@ function allocationKey(
         size: "caption",
         fit: "hug",
       }),
-    ],
-  })
+    ])
   const keys = keysOf(rows.map(({ label }) => label))
-  return {
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug", maxW: width },
-      layout: { mode: "column", gap, padding: flat, align: "top-left" },
-    },
-    children: [
-      ...rows.map(({ label, amount }, at): Child => ({
-        type: "frame",
-        name: `Use: ${keys[at]!}`,
-        props: rowLayout,
+  return columnFrame(name, { sizing: { w: "fill", h: "hug", maxW: width }, gap }, [
+    ...rows.map(({ label, amount }, at): Child => ({
+      type: "frame",
+      name: `Use: ${keys[at]!}`,
+      props: rowLayout,
+      children: [
+        ...(numbered ? [kit.part("marker-number", { name: "Marker", number: at + 1 })] : []),
+        kit.part("list-item", { name: "Purpose", text: label, presentation: "plain", size: "caption" }, purposePlace),
+        figures(amount),
+      ],
+    })),
+    kit.part(
+      "rule",
+      { name: "Total rule" },
+      {
+        ...rowLayout,
+        layout: { ...rowLayout.layout, padding: { ...noPadding, t: gap } },
         children: [
-          ...(numbered ? [kit.part("marker-number", { name: "Marker", number: at + 1 })] : []),
-          kit.part("list-item", { name: "Purpose", text: label, presentation: "plain", size: "caption" }, purposePlace),
-          figures(amount),
+          ...(numbered
+            ? [
+                {
+                  type: "frame" as const,
+                  name: "Marker space",
+                  props: { box: { ...origin, w: markerWidth }, sizing: { w: "fixed" as const, h: "fixed" as const } },
+                  children: [],
+                },
+              ]
+            : []),
+          kit.part("label", { name: "Total", text: "**Total**", size: "caption" }, purposePlace),
+          figures(total, true),
         ],
-      })),
-      kit.part(
-        "rule",
-        { name: "Total rule" },
-        {
-          ...rowLayout,
-          layout: { ...rowLayout.layout, padding: { ...flat, t: gap } },
-          children: [
-            ...(numbered
-              ? [
-                  {
-                    type: "frame" as const,
-                    name: "Marker space",
-                    props: { box: { ...origin, w: markerWidth }, sizing: { w: "fixed" as const, h: "fixed" as const } },
-                    children: [],
-                  },
-                ]
-              : []),
-            kit.part("label", { name: "Total", text: "**Total**", size: "caption" }, purposePlace),
-            figures(total, true),
-          ],
-        },
-      ),
-    ],
-  }
+      },
+    ),
+  ])
 }
 
 function siteKey(name: string, site: string, width: `{${string}}`, gap: `{${string}}`, kit: Kit): LayoutFrame {
-  return {
-    type: "frame",
-    name,
-    props: { sizing: hug, layout: { mode: "row", gap, padding: flat, align: "center-left" } },
-    children: [
-      {
-        type: "frame",
-        name: "Pin swatch",
-        props: {
-          box: { ...origin, w: width },
-          sizing: { w: "fixed", h: "hug" },
-          layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
-        },
-        children: [kit.part("map-pin", { name: "Key pin", label: "" })],
-      },
-      kit.part("label", { name: "Launch site name", text: `Launch site · ${site}`, size: "caption", fit: "hug" }),
-    ],
-  }
+  return rowFrame(name, { sizing: hug, gap, align: "center-left" }, [
+    rowFrame("Pin swatch", { box: { ...origin, w: width }, sizing: { w: "fixed", h: "hug" }, align: "center-center" }, [
+      kit.part("map-pin", { name: "Key pin", label: "" }),
+    ]),
+    kit.part("label", { name: "Launch site name", text: `Launch site · ${site}`, size: "caption", fit: "hug" }),
+  ])
 }
 
 export const legend = definePart({
@@ -337,7 +316,7 @@ export const legend = definePart({
             props: {
               box: box(proportional.w, 0),
               sizing: { w: "fixed" as const, h: "fill" as const },
-              layout: { mode: "row" as const, gap: 0, padding: flat, align: "center-center" as const },
+              layout: { mode: "row" as const, gap: 0, padding: noPadding, align: "center-center" as const },
             },
             children: sampleOf(entry, `Key: ${entry.words}`, { box: box(entry.diameter, entry.diameter) }, kit),
           },
@@ -360,12 +339,12 @@ export const legend = definePart({
               ? {
                   mode: "row",
                   gap: messages ? message.gap : spacing === "chart" || series || pictogram ? chartGap : gap,
-                  padding: flat,
+                  padding: noPadding,
                   align: "center-left",
                   ...(messages ? {} : { wrap: true }),
                 }
-              : { mode: "row", gap: compact.gap, padding: { ...flat, b: compact.foot }, align: "center-left" }
-            : { mode: "column", gap: columnGap, padding: flat, align: "top-left" },
+              : { mode: "row", gap: compact.gap, padding: { ...noPadding, b: compact.foot }, align: "center-left" }
+            : { mode: "column", gap: columnGap, padding: noPadding, align: "top-left" },
       },
       children: [
         ...(heading === "" ? [] : [kit.part("header", { name: "Measure", text: heading, size: "smaller" })]),
@@ -423,7 +402,7 @@ export const legend = definePart({
               layout: {
                 mode: "row",
                 gap: sized ? proportionalGap : messages || pictogram ? message.near : (compact?.near ?? near),
-                padding: flat,
+                padding: noPadding,
                 align: "center-left",
               },
             },

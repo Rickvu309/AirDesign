@@ -1,6 +1,6 @@
 import { BlockPropertyError, type Emphasis, names, type Series, series, text, keysOf, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child } from "../block-tree.js"
+import { type Child, gridFrame, noPadding, originBox, plotFrame, rowFrame } from "../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
@@ -8,7 +8,6 @@ import { sourceProperty } from "./source-line.js"
 const rules = { ...counts({ fewest: 3, most: 20, lit: 4 }), half: fixedFacts.half }
 const column = counts({ startName: 0, startRank: 1, plot: 2, endRank: 3, endName: 4 })
 type Column = (typeof column)[keyof typeof column]
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const tied = "="
 
 type Placed = { readonly row: number; readonly rank: number; readonly tie: boolean }
@@ -73,22 +72,17 @@ function holder(
   align: "center-left" | "center-right",
   children: readonly Child[],
 ): Child {
-  return {
-    type: "frame",
+  return rowFrame(
     name,
-    props: {
+    {
       cell: { row, col },
-      box: { x: 0, y: 0, w: 0, h: "{sizing.row.dense}", rotation: 0, flipH: false, flipV: false },
+      box: originBox(0, "{sizing.row.dense}"),
       sizing: { w: "fill", h: "fixed" },
-      layout: {
-        mode: "row",
-        gap: 0,
-        padding: { ...none, ...(col < column.plot ? { r: "{space.150}" } : { l: "{space.150}" }) },
-        align,
-      },
+      padding: { ...noPadding, ...(col < column.plot ? { r: "{space.150}" } : { l: "{space.150}" }) },
+      align,
     },
     children,
-  }
+  )
 }
 
 export const bumpChart = defineBlock({
@@ -189,39 +183,28 @@ export const bumpChart = defineBlock({
       "Bump chart",
       "{layout.region.stack.w}",
       { title, subtitle, source },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      gridFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "grid",
-            columns: ["hug", "hug", { fr: 1 }, "hug", "hug"],
-            rows: [null, ...Array.from({ length: rows }, () => null)].map(() => "hug" as const),
-            gap: 0,
-            padding: none,
-          },
+          columns: ["hug", "hug", { fr: 1 }, "hug", "hug"],
+          rows: [null, ...Array.from({ length: rows }, () => null)].map(() => "hug" as const),
         },
-        children: [
+        [
           holder("Periods", 0, 0, "center-right", []),
           ...endOf(0, column.startName),
           ...endOf(0, column.startRank),
           ...endOf(last, column.endRank),
           ...endOf(last, column.endName),
-          {
-            type: "frame",
-            name: "Ranks",
-            props: {
+          plotFrame(
+            "Ranks",
+            {
               cell: { row: 0, col: column.plot, rowSpan: rows + 1 },
               sizing: { w: "fill", h: "fill" },
-              layout: {
-                mode: "plot",
-                x: { kind: "linear", min: 0, max: last },
-                y: { kind: "linear", min: rules.half, max: rows + 1 + rules.half },
-                padding: none,
-              },
+              x: { kind: "linear", min: 0, max: last },
+              y: { kind: "linear", min: rules.half, max: rows + 1 + rules.half },
             },
-            children: [
+            [
               kit.part(
                 "time-axis",
                 { name: "Time axis", mode: "plot" },
@@ -238,9 +221,9 @@ export const bumpChart = defineBlock({
               ...lines,
               ...points,
             ],
-          } satisfies Child,
+          ) satisfies Child,
         ],
-      },
+      ),
       kit,
       note,
     )

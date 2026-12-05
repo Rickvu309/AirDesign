@@ -1,6 +1,7 @@
 import { choice, emphasis, emphases, text } from "../block-props.js"
 import { definePart } from "./define-part.js"
 import { textLayer } from "./text-layer.js"
+import { originBox } from "../block-tree.js"
 
 export const signs = ["×", "+", "−", "÷", "="] as const
 
@@ -19,7 +20,7 @@ export const operator = definePart({
       ...layer,
       props: {
         ...layer.props,
-        box: { x: 0, y: 0, w: width, h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox(width, 0),
         sizing: { w: "fixed", h: "fill" },
       },
     }

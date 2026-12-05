@@ -1,5 +1,5 @@
 import { aspect, filled, keysOf, picture, spots, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox, plotFrame, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
 
@@ -7,8 +7,6 @@ const minimum = {
   regular: { w: "{sizing.annotatedPicture.minimum.regular.w}", h: "{sizing.annotatedPicture.minimum.regular.h}" },
   compact: { w: "{sizing.annotatedPicture.minimum.compact.w}", h: "{sizing.annotatedPicture.minimum.compact.h}" },
 } as const
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const rules = counts({ notes: 6 })
 
@@ -47,16 +45,10 @@ export const annotatedPicture = defineBlock({
     })
     const reach = kit.number("{layout.region.annotatedPicture.markerReach}")
     const keys = keysOf(notes.map(({ text }) => text))
-    const pictureFrame: LayoutFrame = {
-      type: "frame",
-      name: "Annotated photo",
-      props: {
-        cell: { row: 0, col: 0 },
-        box,
-        sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "plot", x: unit, y: unit, padding: flat },
-      },
-      children: [
+    const pictureFrame: LayoutFrame = plotFrame(
+      "Annotated photo",
+      { cell: { row: 0, col: 0 }, box, sizing: { w: "fixed", h: "fixed" }, x: unit, y: unit },
+      [
         kit.part(
           "picture-mask",
           { name: "Photo", picture },
@@ -97,60 +89,34 @@ export const annotatedPicture = defineBlock({
           ]
         }),
       ],
-    }
-    return {
-      type: "frame",
-      name: "Annotated picture",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.annotatedPicture.w}",
-          h: "{layout.region.annotatedPicture.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    )
+    return gridFrame(
+      "Annotated picture",
+      {
+        box: originBox("{layout.region.annotatedPicture.w}", "{layout.region.annotatedPicture.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "grid",
-          columns: ["hug", { fr: 1 }],
-          rows: [{ fr: 1 }],
-          gap: "{gap.section}",
-          padding: flat,
-        },
+        columns: ["hug", { fr: 1 }],
+        rows: [{ fr: 1 }],
+        gap: "{gap.section}",
       },
-      children: [
+      [
         pictureFrame,
-        {
-          type: "frame",
-          name: "Key",
-          props: {
-            cell: { row: 0, col: 1 },
-            sizing: { w: "fill", h: "fill" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "center-left" },
-          },
-          children: [
+        columnFrame(
+          "Key",
+          { cell: { row: 0, col: 1 }, sizing: { w: "fill", h: "fill" }, gap: "{gap.related}", align: "center-left" },
+          [
             kit.part("header", { name: "Title", text: title, size: "small" }),
             ...notes.map(({ text: words }, at): LayoutFrame => {
               const name = `Note: ${keys[at]!}`
-              return {
-                type: "frame",
-                name,
-                props: {
-                  sizing: { w: "fill", h: "hug" },
-                  layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
-                },
-                children: [
-                  kit.part("marker-number", { name: `${name} marker`, number: at + 1 }),
-                  kit.part("note", { name: `${name} text`, text: words }),
-                ],
-              }
+              return rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" }, [
+                kit.part("marker-number", { name: `${name} marker`, number: at + 1 }),
+                kit.part("note", { name: `${name} text`, text: words }),
+              ])
             }),
             ...(caption === "" ? [] : [kit.part("caption", { name: "Photo credit", text: caption })]),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })

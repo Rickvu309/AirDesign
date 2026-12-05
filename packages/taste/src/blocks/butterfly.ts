@@ -1,12 +1,11 @@
 import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, gridFrame, noPadding, originBox, plotFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartFrame, digitsOf, noteMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { sourceProperty } from "./source-line.js"
 
 const rules = counts({ fewest: 3, most: 20 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noData = "No data"
 const sides = ["left", "right"] as const
 type Side = (typeof sides)[number]
@@ -25,30 +24,23 @@ const holder = (name: string, row: number, col: number, align: Align, children: 
   props: {
     cell: { row, col },
     sizing: { w: col === 0 ? "fixed" : "fill", h: "hug", minH: "{sizing.row}" },
-    layout: { mode: "row", gap: 0, padding: { ...none, ...gutters[col] }, align },
-    ...(col === 0
-      ? { box: { x: 0, y: 0, w: "{layout.region.barNames.w}", h: 0, rotation: 0, flipH: false, flipV: false } }
-      : {}),
+    layout: { mode: "row", gap: 0, padding: { ...noPadding, ...gutters[col] }, align },
+    ...(col === 0 ? { box: originBox("{layout.region.barNames.w}", 0) } : {}),
   },
   children,
 })
 
 function halfOf(kit: Kit, side: Side, key: string, row: number, value: number | null, ceiling: number, words: string) {
   const sign = side === "left" ? -1 : 1
-  return {
-    type: "frame",
-    name: `${side === "left" ? "Left" : "Right"}: ${key}`,
-    props: {
+  return plotFrame(
+    `${side === "left" ? "Left" : "Right"}: ${key}`,
+    {
       cell: { row, col: side === "left" ? 1 : 2 },
       sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "plot",
-        x: side === "left" ? { kind: "linear", min: -ceiling, max: 0 } : { kind: "linear", min: 0, max: ceiling },
-        y: { kind: "band", count: 1, share: 1, max: "{chart.rankBar}" },
-        padding: none,
-      },
+      x: side === "left" ? { kind: "linear", min: -ceiling, max: 0 } : { kind: "linear", min: 0, max: ceiling },
+      y: { kind: "band", count: 1, share: 1, max: "{chart.rankBar}" },
     },
-    children: [
+    [
       ...(value === null || value === 0
         ? []
         : [
@@ -64,7 +56,7 @@ function halfOf(kit: Kit, side: Side, key: string, row: number, value: number | 
         { plot: { x: sign * (value ?? 0), y: 0 } },
       ),
     ],
-  } satisfies Child
+  ) satisfies Child
 }
 
 function readRows(groups: readonly string[], given: readonly Series[]) {
@@ -145,20 +137,14 @@ export const butterfly = defineBlock({
       "Butterfly",
       "{layout.region.body.w}",
       { title, subtitle, source, sourceBeforeNote: true },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
+      gridFrame(
+        "Plot",
+        {
           sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "grid",
-            columns: ["hug", { fr: 1 }, { fr: 1 }],
-            rows: [...shownRows, null].map(() => "hug" as const),
-            gap: 0,
-            padding: none,
-          },
+          columns: ["hug", { fr: 1 }, { fr: 1 }],
+          rows: [...shownRows, null].map(() => "hug" as const),
         },
-        children: [
+        [
           holder("Groups", 0, 0, "bottom-right", []),
           ...sides.map((side, at) =>
             holder(`Group: ${groupKeys[at]!}`, 0, at + 1, side === "left" ? "bottom-right" : "bottom-left", [
@@ -181,18 +167,11 @@ export const butterfly = defineBlock({
               ),
             ]
           }),
-          {
-            type: "frame",
-            name: "Zero",
-            props: {
-              cell: { row: 1, col: 2, rowSpan: shownRows.length },
-              sizing: { w: "fill", h: "fill" },
-              layout: { mode: "row", gap: 0, padding: none, align: "top-left" },
-            },
-            children: [kit.part("reference-line", { name: "Zero line", orientation: "vertical" })],
-          },
+          rowFrame("Zero", { cell: { row: 1, col: 2, rowSpan: shownRows.length }, sizing: { w: "fill", h: "fill" } }, [
+            kit.part("reference-line", { name: "Zero line", orientation: "vertical" }),
+          ]),
         ],
-      },
+      ),
       kit,
       note,
     )
