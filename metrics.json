@@ -29,9 +29,6 @@
   "time-to-merge": {
     "limit": 45
   },
-  "time-to-notice": {
-    "limit": 15
-  },
   "drag-frame": {
     "limit": 20
   },

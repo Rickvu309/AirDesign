@@ -20,10 +20,10 @@ import {
   runner,
   succeeds,
 } from "./land-git.mjs"
+import { awaitChecks, readPull } from "./land-pull.mjs"
 import { statusLines } from "./land-status.mjs"
 import { mergesSince, rebuildBranch, rebuildLine } from "./linear-branch.mjs"
 import { takeMachineLock } from "./machine-lock.mjs"
-import { awaitChecks, enqueue, queueLine, readPull } from "./merge-queue.mjs"
 import { mergeAfterRecheck, premergeRecheck, scratchGate } from "./premerge-recheck.mjs"
 import { recordRace } from "./race-issue.mjs"
 import { migrationFault, recordFile } from "./migration-numbers.mjs"
@@ -151,7 +151,6 @@ export const land = async (ctx) => {
       now,
       say,
       interval: ctx.interval,
-      graceMs: ctx.graceMs,
       limitMs: ctx.limitMs,
       merge: mergeAfterRecheck({ recheck, gh, read, repository, number, say }),
       onMerged: (sha) => {
@@ -319,14 +318,7 @@ export const land = async (ctx) => {
       limitMs: ctx.checksLimitMs,
     })
     if (!ready.ok) stop("queue", ready.message)
-    if (args.follow && ready.state.hasQueue) {
-      const checked = await recheck({ number: pull.number, head: commit })
-      for (const each of checked.lines) line("recheck", each)
-      if (!checked.ok) stop("recheck", "nothing was queued.")
-      const queued = enqueue({ merge: gh, read, repository, number: pull.number })
-      if (!queued.ok) stop("queue", queued.message)
-      line("queue", queueLine(queued.state))
-    } else if (args.follow)
+    if (args.follow)
       line(
         "queue",
         "main has no merge queue: once ci passes, land rechecks this head against the newest main and merges only that head",

@@ -2,20 +2,7 @@ import { browserSpec, deckStateNote } from "./deck-state-file.mjs"
 import { failedCauses, failedScripts, failedSteps, failedTests } from "./failed-tests.mjs"
 import { failedJobLogs } from "./job-logs.mjs"
 
-const queueBase = (branch) => /^gh-readonly-queue\/main\/pr-\d+-([0-9a-f]{40})$/.exec(branch)?.[1]
-
-export const mainWhenRunStarted = ({ repository, run, gh, git }) => {
-  if (run.event === "merge_group") {
-    const base = queueBase(run.branch)
-    if (base === undefined) return undefined
-    if (
-      git(["cat-file", "-e", `${base}^{commit}`]).status !== 0 &&
-      git(["fetch", "--no-tags", "--no-write-fetch-head", "origin", base]).status !== 0
-    )
-      return undefined
-    const shared = git(["merge-base", base, "origin/main"])
-    return shared.status === 0 ? shared.stdout.trim() : undefined
-  }
+export const mainWhenRunStarted = ({ repository, run, gh }) => {
   const found = gh([
     "api",
     `repos/${repository}/commits?sha=main&until=${encodeURIComponent(run.createdAt)}&per_page=1`,
@@ -26,7 +13,7 @@ export const mainWhenRunStarted = ({ repository, run, gh, git }) => {
 }
 
 const snapshotLines = ({ repository, run, git, gh, files }) => {
-  const then = mainWhenRunStarted({ repository, run, gh, git })
+  const then = mainWhenRunStarted({ repository, run, gh })
   const count = then ? git(["rev-list", "--count", `${then}..origin/main`]) : undefined
   if (count?.status !== 0 || !/^\d+$/.test(count.stdout.trim())) {
     return [

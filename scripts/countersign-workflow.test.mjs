@@ -9,10 +9,9 @@ const read = (file) => fs.readFileSync(new URL(`../.github/workflows/${file}`, i
 const bar = read("bar.yml")
 const countersign = read("countersign.yml")
 
-same("bar reports on the merge queue's commit, so it can be a required check", /^ {2}merge_group:/m.test(bar), true)
 same(
-  "two merge groups never cancel each other's bar run",
-  bar.includes("group: bar-${{ github.event.pull_request.number || github.run_id }}"),
+  "a new head cancels the older bar run of its pull request",
+  bar.includes("group: bar-${{ github.event.pull_request.number }}"),
   true,
 )
 same(

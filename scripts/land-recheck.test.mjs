@@ -9,32 +9,9 @@ const clashLines = [
 const failing = async () => ({ ok: false, lines: clashLines })
 const index = (log, prefix) => log.findIndex((line) => line.startsWith(prefix))
 
-const queued = harness()
-same("with the merge queue on, a clean recheck lets land queue as before", await queued.run(), 0)
-same(
-  "the recheck runs after ci starts and before the queue is entered",
-  index(queued.log, "recheck") > index(queued.log, "git push") &&
-    index(queued.log, "recheck") < index(queued.log, "gh pr merge"),
-  true,
-)
-same(
-  "and the queue is entered the way it always was",
-  queued.log.find((line) => line.startsWith("gh pr merge")),
-  "gh pr merge 394 --auto --rebase",
-)
-
-const queueClash = harness({ recheck: failing })
-same("with the merge queue on, a failed recheck stops land", await queueClash.run(), 1)
-same("before anything is queued", index(queueClash.log, "gh pr merge"), -1)
-same(
-  "and prints the failure and the main commit it clashes with",
-  clashLines.every((each) => queueClash.said.some((line) => line.includes(each.trim()))),
-  true,
-)
-
-const noQueue = [pullAnswer({ queue: false, contexts: passed })]
+const ci = [pullAnswer({ contexts: passed })]
 const direct = harness({
-  reads: [...noQueue, ...noQueue, pullAnswer({ queue: false, merged: true })],
+  reads: [...ci, ...ci, pullAnswer({ merged: true })],
 })
 same("with no merge queue, land merges the head itself", await direct.run(), 0)
 same(
@@ -56,7 +33,7 @@ same(
   false,
 )
 
-const directClash = harness({ reads: noQueue, recheck: failing })
+const directClash = harness({ reads: ci, recheck: failing })
 same("with no merge queue, a failed recheck merges nothing", await directClash.run(), 1)
 same("no merge is asked for", index(directClash.log, "gh pr merge"), -1)
 same(
@@ -67,7 +44,7 @@ same(
 
 const watched = harness({
   args: ["--watch"],
-  reads: [...noQueue, ...noQueue, pullAnswer({ queue: false, merged: true })],
+  reads: [...ci, ...ci, pullAnswer({ merged: true })],
 })
 same("pnpm land --watch with no merge queue rechecks and merges too", await watched.run(), 0)
 same(
@@ -83,8 +60,8 @@ const rechecksOn = (...mains) => {
     return { ok: true, main, lines: [`aaaa1111 merged with origin/main ${main} passes pnpm gate in 60 s.`] }
   }
 }
-const merged = pullAnswer({ queue: false, merged: true })
-const green = pullAnswer({ queue: false, contexts: passed })
+const merged = pullAnswer({ merged: true })
+const green = pullAnswer({ contexts: passed })
 const mergeCalls = (log) => log.filter((line) => line.startsWith("gh pr merge"))
 const rechecks = (log) => log.filter((line) => line.startsWith("recheck")).length
 
@@ -125,7 +102,7 @@ same(
 )
 
 const pushed = harness({
-  reads: [green, green, pullAnswer({ queue: false, contexts: passed, head: "bbbb2222" })],
+  reads: [green, green, pullAnswer({ contexts: passed, head: "bbbb2222" })],
   recheck: rechecksOn("m1"),
   mainHeads: ["m1"],
   merges: [no("GraphQL: Head branch was modified. Review and try the merge again. (mergePullRequest)")],

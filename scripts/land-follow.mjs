@@ -2,15 +2,15 @@ import { confirmFreshRaces, failedTwice, freshRunVerdict, takeFreshRun } from ".
 import { failedJobLogs } from "./job-logs.mjs"
 import { ciFailureLines } from "./land-report.mjs"
 import { mainGreenComment, mainRedLine, mainsFault } from "./main-red.mjs"
-import { queueLine, readPull, removalLine } from "./merge-queue.mjs"
+import { queueLine, readPull } from "./land-pull.mjs"
 import { forceTheGap } from "./race-issue.mjs"
 
-const runsOf = ({ gh, repository, event, branch }) => {
+const runsOf = ({ gh, repository, branch }) => {
   const fields =
     "[.workflow_runs[] | {id, event, branch: .head_branch, head: .head_sha, attempt: .run_attempt, conclusion, createdAt: .created_at}]"
   const answer = gh([
     "api",
-    `repos/${repository}/actions/workflows/ci.yml/runs?event=${event}&per_page=${event === "merge_group" ? 50 : 20}${event === "merge_group" ? "" : `&branch=${encodeURIComponent(branch)}`}`,
+    `repos/${repository}/actions/workflows/ci.yml/runs?event=pull_request&per_page=20&branch=${encodeURIComponent(branch)}`,
     "--jq",
     fields,
   ])
@@ -27,12 +27,11 @@ const hasFailedJob = ({ gh, repository, run }) => {
   return answer.status === 0 && JSON.parse(answer.stdout || "[]").length > 0
 }
 
-export const failedRunFor = ({ gh, repository, branch, head, number, event }) =>
-  runsOf({ gh, repository, event, branch }).find((run) =>
-    event === "merge_group"
-      ? run.conclusion === "failure" && run.branch.startsWith(`gh-readonly-queue/main/pr-${number}-`)
-      : run.head === head &&
-        (run.conclusion === "failure" || (run.conclusion === null && hasFailedJob({ gh, repository, run }))),
+export const failedRunFor = ({ gh, repository, branch, head }) =>
+  runsOf({ gh, repository, branch }).find(
+    (run) =>
+      run.head === head &&
+      (run.conclusion === "failure" || (run.conclusion === null && hasFailedJob({ gh, repository, run }))),
   )
 
 const requiredLine = ({ passed, running, failed }) => {
@@ -64,23 +63,19 @@ export const followPull = async ({
   now,
   say,
   interval = 30000,
-  graceMs = 180000,
   limitMs = 4 * 60 * 60 * 1000,
   merge,
   onMerged,
 }) => {
   const started = now()
-  let queuedSeen = false
-  let armedSeen = false
-  let greenSince
   let confirmedHead
   let lastLine
   const speak = (line) => {
     if (line !== lastLine) say(`follow: ${line}`)
     lastLine = line
   }
-  const failedRun = (event, pull) => {
-    const run = failedRunFor({ gh, repository, branch, head: pull.head, number, event })
+  const failedRun = (pull) => {
+    const run = failedRunFor({ gh, repository, branch, head: pull.head })
     if (run === undefined) {
       say(`follow: no failed ci run was found for pull request ${number}. Look at: gh pr checks ${number}`)
       return undefined
@@ -93,7 +88,7 @@ export const followPull = async ({
       for (const line of ciFailureLines({ repository, run: failure.run, gh, git, read: failure.read })) say(line)
     return failure
   }
-  const mainsTurn = async (event, pull, failure) => {
+  const mainsTurn = async (pull, failure) => {
     if (failure === undefined) return "no"
     const verdict = await mainsFault({
       gh,
@@ -108,7 +103,6 @@ export const followPull = async ({
     })
     if (!verdict.mains) return "no"
     if (verdict.healer === undefined) return "stop"
-    const queue = event === "merge_group"
     const fault = await takeFreshRun({
       gh,
       read,
@@ -116,17 +110,16 @@ export const followPull = async ({
       number,
       run: failure.run,
       head: pull.head,
-      queue,
       sleep,
       now,
       interval,
-      comment: mainGreenComment({ repository, run: failure.run, head: pull.head, ...verdict, queue }),
+      comment: mainGreenComment({ repository, run: failure.run, head: pull.head, ...verdict }),
     })
     if (fault === undefined) return "continue"
     say(`follow: the run on the green main did not start: ${fault}`)
     return "stop"
   }
-  const freshRun = async (event, pull, failure) => {
+  const freshRun = async (pull, failure) => {
     if (failure === undefined) return false
     const verdict = freshRunVerdict({ gh, repository, number, head: pull.head, jobs: failure.jobs })
     if (!verdict.take) {
@@ -152,7 +145,6 @@ export const followPull = async ({
       run: failure.run,
       head: pull.head,
       tests: verdict.tests,
-      queue: event === "merge_group",
       sleep,
       now,
       interval,
@@ -173,40 +165,8 @@ export const followPull = async ({
       say(`follow: pull request ${number} was closed without merging.`)
       return 1
     }
-    if (pull.queued) {
-      queuedSeen = true
-      speak(queueLine(pull))
-    } else if (queuedSeen) {
-      await sleep(interval / 6)
-      const again = readPull({ read, repository, number })
-      if (again.merged) {
-        speak(`merged. pull request ${number} is on main.`)
-        onMerged?.(again.head)
-        return 0
-      }
-      say("follow: dropped from the merge queue. The queue's own run failed:")
-      if (removalLine(again) !== undefined) say(`follow: ${removalLine(again)}`)
-      const failure = failedRun("merge_group", again)
-      const reason = again.removal?.reason
-      const turn = reason === "failed_checks" ? await mainsTurn("merge_group", again, failure) : "no"
-      if (turn === "continue") {
-        queuedSeen = false
-        continue
-      }
-      if (turn === "stop") return 1
-      report(failure)
-      if (reason !== "failed_checks")
-        say(`follow: no fresh run: the queue recorded ${reason ?? "no reason"} for this drop, not failed_checks.`)
-      else if (await freshRun("merge_group", again, failure)) {
-        queuedSeen = false
-        continue
-      }
-      say(`follow: nothing merged. Fix the failure, push, and run: pnpm land --watch`)
-      return 1
-    } else {
-      speak(`${summary(pull)}; ${queueLine(pull)}${removalLine(pull) === undefined ? "" : `; ${removalLine(pull)}`}`)
-    }
-    if (!pull.hasQueue && !pull.queued && pull.armed) {
+    speak(`${summary(pull)}; ${queueLine(pull)}`)
+    if (pull.armed) {
       say(`follow: ${queueLine(pull)}`)
       const disarmed = gh(["pr", "merge", String(number), "--disable-auto"])
       if (disarmed.status !== 0) {
@@ -218,30 +178,22 @@ export const followPull = async ({
       await sleep(interval / 6)
       continue
     }
-    if (pull.hasQueue && !pull.queued && armedSeen && !pull.armed) {
-      say(`follow: auto-merge on pull request ${number} was switched off. Arm it again: pnpm land`)
-      return 1
-    }
-    armedSeen ||= pull.armed
-    if (!pull.queued && pull.mergeable === "CONFLICTING") {
+    if (pull.mergeable === "CONFLICTING") {
       say(
         `follow: pull request ${number} conflicts with main. Rebase now: git fetch origin main && git rebase origin/main && pnpm land`,
       )
       return 1
     }
-    if (!pull.queued && pull.required.failed.length > 0) {
-      const failure = failedRun("pull_request", pull)
-      const turn = await mainsTurn("pull_request", pull, failure)
+    if (pull.required.failed.length > 0) {
+      const failure = failedRun(pull)
+      const turn = await mainsTurn(pull, failure)
       if (turn === "continue") continue
       if (turn === "stop") return 1
-      if (await freshRun("pull_request", pull, report(failure))) continue
+      if (await freshRun(pull, report(failure))) continue
       return 1
     }
     const green =
-      !pull.queued &&
-      pull.required.running.length === 0 &&
-      pull.required.failed.length === 0 &&
-      pull.required.passed.length > 0
+      pull.required.running.length === 0 && pull.required.failed.length === 0 && pull.required.passed.length > 0
     if (green && confirmedHead !== pull.head) {
       confirmedHead = pull.head
       const recorded = confirmFreshRaces({
@@ -249,7 +201,7 @@ export const followPull = async ({
         repository,
         number,
         head: pull.head,
-        runs: () => runsOf({ gh, repository, event: "pull_request", branch }),
+        runs: () => runsOf({ gh, repository, branch }),
       })
       if (recorded.why !== undefined) {
         say(`follow: could not record the race: ${recorded.why}.`)
@@ -257,17 +209,10 @@ export const followPull = async ({
       }
       for (const url of recorded.urls ?? []) say(`follow: the race is recorded in ${url}.`)
     }
-    if (green && !pull.hasQueue && merge !== undefined) {
+    if (green) {
       const code = await merge(pull)
       if (code === 0) onMerged?.(pull.head)
       return code
-    }
-    greenSince = green ? (greenSince ?? now()) : undefined
-    if (green && now() - greenSince >= graceMs) {
-      say(
-        `follow: pull request ${number} is green and has not entered the merge queue for ${minutes(now() - greenSince)} minutes (${queueLine(pull)}). Arm it: gh pr merge ${number} --auto, then pnpm land --watch`,
-      )
-      return 1
     }
     if (now() - started >= limitMs) {
       say(

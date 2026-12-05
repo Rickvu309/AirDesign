@@ -3,8 +3,8 @@ import { parse } from "yaml"
 import { takeFreshRun } from "./fresh-run.mjs"
 import { fixture, ok, pullAnswer, same } from "./land-harness.mjs"
 import { followPull } from "./land-follow.mjs"
+import { awaitChecks, parsePull } from "./land-pull.mjs"
 import { statusLines } from "./land-status.mjs"
-import { awaitChecks, parsePull } from "./merge-queue.mjs"
 
 const replay = JSON.parse(
   fs.readFileSync(
@@ -30,8 +30,7 @@ const bar = (state, options) => check("bar", state, { required: true, workflow: 
 const mutation = (state, options) => check("mutation", state, options)
 const codeQl = (state) => check("Analyze (csharp)", state, { workflow: codeQlWorkflow, run: 502 })
 
-const answer = (contexts, options = {}) =>
-  pullAnswer({ queue: false, armed: false, contexts, required: requiredOnMain, ...options })
+const answer = (contexts, options = {}) => pullAnswer({ contexts, required: requiredOnMain, ...options })
 
 const ranRuns = (runs) =>
   runs.map((run) => ({ event: "pull_request", branch: "land-command", head: "aaaa1111", ...run }))
@@ -62,7 +61,6 @@ const follow = async ({ reads, runs = [], limitMs = 3600000 }) => {
     now: () => clock,
     say: (line) => said.push(line),
     interval: 30000,
-    graceMs: 120000,
     limitMs,
     merge: async (pull) => {
       mergedWith.push(pull.head)
@@ -142,7 +140,7 @@ same("a required check that has not started is waited for, not skipped", [noBar.
 same("and it is named", noBar.said[0].startsWith("follow: required checks are running: bar (1 passed: ci)"), true)
 
 const nothingRequired = await follow({
-  reads: [pullAnswer({ queue: false, contexts: [check("check (source)", "success")], required: [] })],
+  reads: [pullAnswer({ contexts: [check("check (source)", "success")], required: [] })],
   limitMs: 120000,
 })
 same("when GitHub names no required check, land never merges on that", nothingRequired.mergedWith, [])
@@ -240,7 +238,6 @@ const fresh = async (contexts) => {
     head: "aaaa1111",
     tests: [{ file: "tests/browser/a.spec.ts", name: "x" }],
     races: ["https://github.com/Rickvu309/AirDesign/issues/1"],
-    queue: false,
     sleep: async (ms) => {
       clock += ms
     },

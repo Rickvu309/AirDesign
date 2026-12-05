@@ -13,21 +13,15 @@ export const no = (stderr = "", status = 1) => ({ status, stdout: "", stderr })
 const mark = "<".repeat(7)
 export const migrationsOf = (...hashes) => JSON.stringify(hashes.map((sha256, at) => ({ id: at + 1, sha256 })))
 
-export const mainRules = (queue = true, required = ["ci"]) => ({
-  refUpdateRule: { requiredStatusCheckContexts: required },
-  rules: { nodes: queue ? [{ type: "MERGE_QUEUE", repositoryRuleset: { enforcement: "ACTIVE" } }] : [] },
-})
+export const mainRules = (required = ["ci"]) => ({ refUpdateRule: { requiredStatusCheckContexts: required } })
 
 const checkRun = [{ __typename: "CheckRun", name: "ci", conclusion: null, status: "IN_PROGRESS" }]
 
 export const pullAnswer = ({
   armed = false,
-  entry = null,
   merged = false,
   contexts = checkRun,
   base = "main",
-  timeline = [],
-  queue = true,
   head = "aaaa1111",
   required = ["ci"],
 } = {}) =>
@@ -41,14 +35,10 @@ export const pullAnswer = ({
           headRefOid: head,
           mergeable: "MERGEABLE",
           mergeStateStatus: "CLEAN",
-          isInMergeQueue: entry !== null,
-          mergeQueueEntry: entry,
           autoMergeRequest: armed ? { enabledAt: "x", mergeMethod: "REBASE" } : null,
           commits: { nodes: [{ commit: { statusCheckRollup: { state: "SUCCESS", contexts: { nodes: contexts } } } }] },
-          timelineItems: { nodes: timeline },
         },
-        mergeQueue: queue ? { entries: { nodes: [] } } : null,
-        ref: mainRules(queue, required),
+        ref: mainRules(required),
       },
     },
   })
@@ -82,8 +72,7 @@ export const harness = (options = {}) => {
     offBranch = [],
     issues = ok("[]"),
     pushed = ok(),
-    merges = [ok()],
-    reads = [pullAnswer({ armed: true }), pullAnswer({ merged: true })],
+    reads = [pullAnswer(), pullAnswer({ merged: true })],
     recheck = unmoved,
     mainHeads = [],
   } = options
@@ -91,7 +80,6 @@ export const harness = (options = {}) => {
   const said = []
   const swept = []
   let readAt = 0
-  let mergeAt = 0
   let checkAt = 0
   let mainAt = 0
   const git = (command) => {
@@ -143,7 +131,7 @@ export const harness = (options = {}) => {
     if (command[0] === "pr" && command[1] === "list") return ok(pull === null ? "[]" : JSON.stringify([pull]))
     if (command[0] === "pr" && command[1] === "view") return ok(JSON.stringify(pull))
     if (command[0] === "pr" && command[1] === "create") return ok("https://github.com/Rickvu309/AirDesign/pull/394\n")
-    if (command[0] === "pr" && command[1] === "merge") return merges[Math.min(mergeAt++, merges.length - 1)]
+    if (command[0] === "pr" && command[1] === "merge") return ok()
     if (command[0] === "api" && command[1]?.endsWith("/git/ref/heads/main"))
       return ok(`${mainHeads[Math.min(mainAt++, mainHeads.length - 1)]}\n`)
     if (command[0] === "run" && command[1] === "view") return ok(fixture("vitest-failed.log"))

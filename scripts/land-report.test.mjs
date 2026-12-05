@@ -10,33 +10,33 @@ const same = (what, actual, expected) => {
 const fixture = (name) => fs.readFileSync(new URL(`./land-fixtures/${name}`, import.meta.url), "utf8")
 const ok = (stdout) => ({ status: 0, stdout, stderr: "" })
 
-const queueRun = {
+const prRun = {
   id: 43261070420,
-  event: "merge_group",
-  branch: "gh-readonly-queue/main/pr-400-19e91f75084914dca3801292183decf0304af526",
+  event: "pull_request",
+  branch: "land-command",
   createdAt: "2026-11-12T16:30:00Z",
 }
+const mainThen = (args) => args[0] === "api" && args[1].includes("/commits?sha=main&until=")
 const oneFile = "apps/api/src/agent-commit-race.test.ts"
 
 const lines = (changedOnMain, behind = 3) => {
   const gitCalls = []
   const out = ciFailureLines({
     repository: "Rickvu309/AirDesign",
-    run: queueRun,
+    run: prRun,
     gh: (args) => {
       if (args[0] === "api" && args[1].endsWith("/jobs?per_page=100"))
         return ok('[{"id":135322156039,"name":"check (source)"},{"id":135324262611,"name":"ci-gate"}]')
       if (args[0] === "api" && args[1].endsWith("/jobs/135322156039/logs")) return ok(fixture("vitest-failed.log"))
       if (args[0] === "api" && args[1].endsWith("/jobs/135324262611/logs")) return ok("failed: ci-gate\n")
       if (args[0] === "api" && args[1].endsWith("/artifacts")) return ok("test-results-check-main\n")
+      if (mainThen(args)) return ok("19e91f75084914dca3801292183decf0304af526\n")
       throw new Error(`unexpected gh ${args.join(" ")}`)
     },
     git: (args) => {
       gitCalls.push(args.join(" "))
-      if (args[0] === "merge-base") return ok(args[1] + "\n")
       if (args[0] === "rev-list") return ok(`${behind}\n`)
       if (args[0] === "diff") return ok(changedOnMain.join("\n") + "\n")
-      if (args[0] === "cat-file") return ok("")
       throw new Error(`unexpected git ${args.join(" ")}`)
     },
   })
@@ -47,7 +47,7 @@ const fixed = lines([oneFile, "README.md"])
 same(
   "the run is named with the failed step of each failed job",
   fixed.out[0],
-  "ci run 43261070420 (merge_group) failed in unit-tests, ci-gate.",
+  "ci run 43261070420 (pull_request) failed in unit-tests, ci-gate.",
 )
 same(
   "each failed test is named with its first error",
@@ -74,7 +74,7 @@ same(
   true,
 )
 same(
-  "the run's main is the base in the queue branch's name",
+  "the run's main is main's commit when the run was created",
   fixed.gitCalls.includes("rev-list --count 19e91f75084914dca3801292183decf0304af526..origin/main"),
   true,
 )
@@ -100,27 +100,29 @@ same(
 const reportFor = (jobName, log) =>
   ciFailureLines({
     repository: "Rickvu309/AirDesign",
-    run: queueRun,
+    run: prRun,
     gh: (args) => {
       if (args[0] === "api" && args[1].endsWith("/jobs?per_page=100")) return ok(`[{"id":1,"name":"${jobName}"}]`)
       if (args[0] === "api" && args[1].endsWith("/jobs/1/logs")) return ok(log)
       if (args[0] === "api" && args[1].endsWith("/artifacts")) return ok("")
+      if (mainThen(args)) return ok("19e91f75084914dca3801292183decf0304af526\n")
       throw new Error(`unexpected gh ${args.join(" ")}`)
     },
-    git: (args) => (args[0] === "rev-list" ? ok("0\n") : args[0] === "merge-base" ? ok(`${args[1]}\n`) : ok("")),
+    git: (args) => (args[0] === "rev-list" ? ok("0\n") : ok("")),
   })
 
 const browserReport = (artifacts) =>
   ciFailureLines({
     repository: "Rickvu309/AirDesign",
-    run: queueRun,
+    run: prRun,
     gh: (args) => {
       if (args[0] === "api" && args[1].endsWith("/jobs?per_page=100")) return ok('[{"id":1,"name":"check (browser)"}]')
       if (args[0] === "api" && args[1].endsWith("/jobs/1/logs")) return ok(fixture("job-playwright-failed.log"))
       if (args[0] === "api" && args[1].endsWith("/artifacts")) return ok(artifacts)
+      if (mainThen(args)) return ok("19e91f75084914dca3801292183decf0304af526\n")
       throw new Error(`unexpected gh ${args.join(" ")}`)
     },
-    git: (args) => (args[0] === "rev-list" ? ok("0\n") : args[0] === "merge-base" ? ok(`${args[1]}\n`) : ok("")),
+    git: (args) => (args[0] === "rev-list" ? ok("0\n") : ok("")),
   })
 const keptLine =
   "kept test results: test-results-check-browser-3 (gh run download 43261070420 -n test-results-check-browser-3)"
@@ -143,7 +145,7 @@ same(
 
 const script = reportFor("check (scripts)", fixture("job-script-test-failed.log"))
 same("a failed script test is named with the file and the error it threw", script.slice(0, 3), [
-  "ci run 43261070420 (merge_group) failed in script-tests.",
+  "ci run 43261070420 (pull_request) failed in script-tests.",
   "  scripts/rule-table.test.mjs: (the whole file)",
   "    Error: CHECKS.md is under the file-size limit",
 ])
@@ -160,7 +162,7 @@ same(
 
 const ruleStep = reportFor("check (main)", fixture("job-file-size-failed.log"))
 same("a rule step that failed names what it printed", ruleStep.slice(0, 2), [
-  "ci run 43261070420 (merge_group) failed in file-size.",
+  "ci run 43261070420 (pull_request) failed in file-size.",
   "  file-size: CHECKS.md is 5042 tokens, over the limit of 5000, and this change adds 126. Move one idea out of it into a new file beside it, named after what the new file holds, and import it from there. Leave the rest where it is.",
 ])
 

@@ -120,15 +120,14 @@ same(
   "matrix.part != 'pdf' && steps.work.outputs.needed == 'true'",
 )
 
-const queued = steps.find((step) => step.id === "work")
-same("every part asks whether the queue passed before setup", queued?.if, undefined)
-same("the question uses the shared action", queued?.uses, "./.github/actions/queued")
+const work = steps.find((step) => step.id === "work")
+same("every part asks whether it is needed before setup", work?.if, undefined)
 same(
   "the question comes before setup",
-  steps.indexOf(queued) < steps.findIndex((step) => (step.uses ?? "").startsWith("pnpm/action-setup")),
+  steps.indexOf(work) < steps.findIndex((step) => (step.uses ?? "").startsWith("pnpm/action-setup")),
   true,
 )
-same("the question may read runs", workflow.permissions.actions, "read")
+same("the question receives the part", work?.env.PART, "${{ matrix.part }}")
 
 const pdfCheck = steps.findIndex((step) => onlyOn(step, "pdf") && step.run === "pnpm check:pdf")
 const pdfBuild = steps.findIndex((step) => onlyOn(step, "pdf") && step.run === "pnpm build:browser")
@@ -163,7 +162,7 @@ same(
 
 const journeys = workflow.jobs.journeys
 same(
-  "journeys run on pull requests and in the merge queue, unless changes said nothing they walk changed",
+  "journeys run on pull requests, unless changes said nothing they walk changed",
   journeys.if,
   "${{ !cancelled() && github.event_name != 'push' && needs.changes.outputs.journeys != 'false' }}",
 )
@@ -178,41 +177,15 @@ same(
   false,
 )
 
-const action = parse(fs.readFileSync(path.join(root, ".github/actions/queued/action.yml"), "utf8"))
-const question = action.runs.steps[0]
-same(
-  "the shared action exposes the queue run id",
-  action?.outputs["run-id"]?.value,
-  "${{ steps.queued.outputs.run-id }}",
-)
-same("the shared action exposes the decision", action?.outputs.needed?.value, "${{ steps.queued.outputs.needed }}")
-same(
-  "one shared question reads successful queue ci runs for this exact commit",
-  [/head_sha=\$GITHUB_SHA/, /event=merge_group/, /status=success/, /ci\.yml/].map((pattern) =>
-    pattern.test(question?.run ?? ""),
-  ),
-  [true, true, true, true],
-)
-same("the shared action exposes its answer", action?.outputs.passed.value, "${{ steps.queued.outputs.passed }}")
-same("shared decision receives its inputs", [question?.env.PART], ["${{ inputs.part }}"])
-const execute = (run, env, answer = "true") => {
+const execute = (run, env) => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-ci-work-"))
   try {
-    fs.writeFileSync(
-      path.join(folder, "gh"),
-      `#!/bin/sh\n[ "$GH_FORBIDDEN" != 1 ] || exit 9\nprintf '%s\\n' '${answer}'\n`,
-      { mode: 0o755 },
-    )
     const output = path.join(folder, "output")
     const result = spawnSync("bash", ["-e", "-c", run], {
       encoding: "utf8",
       env: {
         ...process.env,
-        PATH: `${folder}:${process.env.PATH}`,
         GITHUB_OUTPUT: output,
-        GITHUB_REPOSITORY: "a/b",
-        GITHUB_SHA: "exact-sha",
-        GITHUB_REF: "refs/heads/main",
         GITHUB_EVENT_NAME: "push",
         ...env,
       },
@@ -222,93 +195,25 @@ const execute = (run, env, answer = "true") => {
     fs.rmSync(folder, { recursive: true, force: true })
   }
 }
-for (const answer of ["123", ""]) {
-  same(`queue answer ${answer} is exposed`, execute(question?.run ?? "exit 1", {}, answer), {
-    status: 0,
-    output: `passed=${Boolean(answer)}\nrun-id=${answer}\nneeded=true`,
-  })
-}
-for (const [name, job] of [["check", check]]) {
-  const found = job?.steps ?? []
-  const work = found.find((step) => step.id === "work")
-  const restore = found.find((step) => step.id === "work-cache")
-  const save = found.find(
-    (step) => (step.uses ?? "").startsWith("actions/cache/save") && step.with.path === restore?.with.path,
-  )
-  same(`${name} restores and saves the same performance cache`, restore?.with.key, save?.with.key)
-  same(`${name} decision reads only the part`, work?.with, {
-    part: name === "check" ? "${{ matrix.part }}" : name,
-  })
-  for (const [part, passed, hit, needed] of [
-    [name === "check" ? "source" : name, "true", "true", "false"],
-    [name === "check" ? "source" : name, "true", "false", "false"],
-    [name === "check" ? "source" : name, "false", "true", "true"],
-    [name === "check" ? "source" : name, "", "true", "true"],
-    ...(name === "check"
-      ? [
-          ["scripts", "true", "", "false"],
-          ["design", "true", "", "false"],
-          ["design", "false", "", "false"],
-          ["browser", "true", "", "false"],
-          ["browser", "false", "", "true"],
-          ["pdf", "", "", "true"],
-        ]
-      : []),
-  ]) {
-    same(
-      `${name} ${part} queue=${passed} exact-hit=${hit} needed=${needed}`,
-      execute(question?.run ?? "exit 1", { PART: part, CACHE_HIT: hit }, passed === "true" ? "123" : ""),
-      {
-        status: 0,
-        output: `passed=${passed === "true" && part !== "design"}\nrun-id=${passed === "true" && part !== "design" ? "123" : ""}\nneeded=${needed}`,
-      },
-    )
-  }
-  const expensive = found.filter(
-    (step) =>
-      /pnpm|postgres|actions\/tla|actions\/setup-node/.test(text(step)) &&
-      step.id !== "cache-lookup" &&
-      step.id !== "work-cache",
-  )
-  same(
-    `${name} gates expensive setup and work`,
-    expensive.length > 0 && expensive.every((step) => step.if?.includes("steps.work.outputs.needed == 'true'")),
-    true,
-  )
-}
-for (const event of ["pull_request", "merge_group"]) {
-  same(
-    `${event} never skips work or queries queue runs`,
-    execute(
-      question?.run ?? "exit 9",
-      { GITHUB_EVENT_NAME: event, PART: "scripts", CACHE_HIT: "true", GH_FORBIDDEN: "1" },
-      "123",
-    ),
-    { status: 0, output: "passed=false\nrun-id=\nneeded=true" },
-  )
-}
-for (const event of ["pull_request", "merge_group", "push"]) {
-  for (const part of ["design", "pdf"]) {
-    for (const hit of ["true", "false"]) {
-      for (const answer of ["123", ""]) {
-        const passed = part === "pdf" && event === "push" && Boolean(answer)
-        const needed = part === "design" ? event === "pull_request" : !passed
-        same(
-          `${event} ${part} hit=${hit} queue=${answer} needed=${needed}`,
-          execute(
-            question.run,
-            {
-              GITHUB_EVENT_NAME: event,
-              PART: part,
-              CACHE_HIT: hit,
-              GH_FORBIDDEN: part === "design" || event !== "push" ? "1" : "",
-            },
-            answer,
-          ),
-          { status: 0, output: `passed=${passed}\nrun-id=${passed ? answer : ""}\nneeded=${needed}` },
-        )
-      }
-    }
+const restore = steps.find((step) => step.id === "work-cache")
+const save = steps.find(
+  (step) => (step.uses ?? "").startsWith("actions/cache/save") && step.with.path === restore?.with.path,
+)
+same("check restores and saves the same performance cache", restore?.with.key, save?.with.key)
+same(
+  "check gates expensive setup and work",
+  steps
+    .filter((step) => /pnpm|postgres|actions\/tla|actions\/setup-node/.test(text(step)) && step.id !== "work-cache")
+    .every((step) => step.if?.includes("steps.work.outputs.needed == 'true'")),
+  true,
+)
+for (const event of ["pull_request", "push"]) {
+  for (const part of ["source", "scripts", "design", "browser", "pdf"]) {
+    const needed = part !== "design" || event === "pull_request"
+    same(`${event} ${part} needed=${needed}`, execute(work.run, { GITHUB_EVENT_NAME: event, PART: part }), {
+      status: 0,
+      output: `needed=${needed}`,
+    })
   }
 }
 same(

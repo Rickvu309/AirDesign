@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 import { failedCauses, failedSteps, failedTests } from "./failed-tests.mjs"
 import { runner, succeeds } from "./land-git.mjs"
 import { mainWhenRunStarted } from "./land-report.mjs"
-import { readPull } from "./merge-queue.mjs"
+import { readPull } from "./land-pull.mjs"
 
 const short = (sha) => sha.slice(0, 8)
 const listed = 8
@@ -25,7 +25,7 @@ const newestRunOn = ({ gh, repository, head }) => {
 
 const testedBase = ({ gh, git, repository, head, main }) => {
   const run = newestRunOn({ gh, repository, head })
-  const fromRun = run === undefined ? undefined : mainWhenRunStarted({ repository, run, gh, git })
+  const fromRun = run === undefined ? undefined : mainWhenRunStarted({ repository, run, gh })
   if (fromRun !== undefined) return { sha: fromRun, how: `ci run ${run.id}` }
   const shared = succeeds(git(["merge-base", head, main]), `could not find where ${short(head)} left main`).trim()
   return { sha: shared, how: "where the branch left main; no ci run on this head was found" }

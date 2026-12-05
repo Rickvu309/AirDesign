@@ -162,22 +162,10 @@ setHead(prMerge(commit("Add a thing.", [base], bot)))
 same("pull_request refuses another author", step("pull_request").status, 1)
 
 setMain(base)
-setHead(commit("Add a thing.", [base], ownerLine, github))
-same("merge_group passes a rebased commit whose committer is GitHub", step("merge_group").status, 0)
-same(
-  "merge_group judges the rebased commit",
-  step("merge_group").out,
-  "commit-authors: 1 commits since origin/main, none refused\n",
-)
-setHead(commit(trailer, [base], ownerLine, github))
-same("merge_group refuses a trailer", step("merge_group").status, 1)
-
-setMain(base)
 setHead(base)
 same("push to main has an empty range and passes", step("push").status, 0)
 same("a local check before the commit passes", step(undefined).status, 0)
 same("a pull_request that judged nothing fails", step("pull_request").status, 1)
-same("a merge_group that judged nothing fails", step("merge_group").status, 1)
 
 const oldFault = commit(trailer, [], bot)
 const afterFault = commit("Later.", [oldFault])

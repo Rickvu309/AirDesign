@@ -226,18 +226,6 @@ same(
   true,
 )
 
-const queueText = "the merge strategy for main is set by the merge queue"
-const unqueued = harness({
-  merges: [{ status: 0, stdout: "", stderr: `${queueText}\n` }],
-  reads: [pullAnswer()],
-})
-same("a pull request gh left unqueued is a loud failure", await unqueued.run(), 1)
-same(
-  "and quotes what gh said",
-  unqueued.said.some((line) => line.includes(queueText)),
-  true,
-)
-
 const dirty = harness({ dirty: " M scripts/land.mjs\n" })
 same("uncommitted files stop the land", await dirty.run(), 1)
 
@@ -450,19 +438,14 @@ const knownFlags = harness({
 })
 same("every flag the script knows is accepted", knownFlags.context.args.unknown, [])
 
-const conflictingWatch = harness({ args: ["--no-follow", "--watch"], reads: [pullAnswer({ queue: true })] })
+const conflictingWatch = harness({ args: ["--no-follow", "--watch"], reads: [pullAnswer()] })
 same("--no-follow refuses --watch, which can merge the PR", await conflictingWatch.run(), 1)
 same("it stops before contacting GitHub", conflictingWatch.log, [])
 
 const early = harness({
   pull: null,
   args: ["--title", "Add land", "--body-file", "/tmp/body.md", "--no-follow"],
-  reads: [
-    pullAnswer({ contexts: [] }),
-    pullAnswer({ contexts: [] }),
-    pullAnswer({ queue: true }),
-    pullAnswer({ armed: true }),
-  ],
+  reads: [pullAnswer({ contexts: [] }), pullAnswer({ contexts: [] }), pullAnswer(), pullAnswer({ armed: true })],
 })
 early.context.gh = ((original) => (command) => {
   if (command[0] === "pr" && command[1] === "list" && early.log.some((line) => line.startsWith("gh pr create"))) {
@@ -476,7 +459,7 @@ early.context.read = ((original) => () => {
 })(early.context.read)
 same("--no-follow opens a PR and waits for checks to start", await early.run(), 0)
 same(
-  "it never requests a merge with the queue active",
+  "it requests no merge",
   early.log.some((line) => line.startsWith("gh pr merge")),
   false,
 )
@@ -493,22 +476,4 @@ same(
   "and merges nothing",
   silent.log.some((line) => line.startsWith("gh pr merge")),
   false,
-)
-
-const removedStatus = harness({
-  args: ["--status"],
-  reads: [
-    pullAnswer({
-      timeline: [
-        { __typename: "PullRequestCommit" },
-        { __typename: "RemovedFromMergeQueueEvent", reason: "invalid_merge_commit", createdAt: "2026-11-13T01:40:40Z" },
-      ],
-    }),
-  ],
-})
-same("--status exits 0 for a removed head", await removedStatus.run(), 0)
-same(
-  "--status says why the queue removed it",
-  removedStatus.said.some((line) => line.includes("the merge queue removed this head: invalid_merge_commit")),
-  true,
 )

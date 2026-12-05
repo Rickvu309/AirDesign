@@ -514,7 +514,7 @@ export const defineCheckSteps = (rows) => {
     stampable: (failed, ran) => ran && failed.every((name) => byName.get(name)?.stampOnFailure === true),
     warns: (name, event) => {
       const verdict = byName.get(name)?.verdict
-      return verdict === "warn" || (verdict === "warn-after-pr" && (event === "merge_group" || event === "push"))
+      return verdict === "warn" || (verdict === "warn-after-pr" && event === "push")
     },
   }
 }

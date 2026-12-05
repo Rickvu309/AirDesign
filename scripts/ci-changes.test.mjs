@@ -235,16 +235,13 @@ try {
     false,
   )
 
-  for (const event of ["merge_group", "push"]) {
-    git(repo, "checkout", "-q", "--detach", start)
-    touch(["COMMANDS.md"])
-    const full = step(event)
-    same(
-      `a ${event} run passes --full and runs every part and job, with source shards counted like a selection's`,
-      everyPartAndJob(full, event),
-      [ciParts, everyJob],
-    )
-  }
+  git(repo, "checkout", "-q", "--detach", start)
+  touch(["COMMANDS.md"])
+  same(
+    "a push run passes --full and runs every part and job, with source shards counted like a selection's",
+    everyPartAndJob(step("push"), "push"),
+    [ciParts, everyJob],
+  )
 
   git(repo, "checkout", "-q", "--orphan", "lonely")
   git(repo, "commit", "-q", "--allow-empty", "-m", "no parent")
@@ -259,7 +256,7 @@ same("the changes job uses the one action", mapStep.uses, "./.github/actions/ci-
 same(
   "the changes job hands out each part, the specs to model check, the journey names, the unit test folders, the check jobs and whether a queue run passed",
   Object.keys(changes.outputs),
-  [...ciParts, "model-specs", "journey-names", "unit-tests", "check", "queued"],
+  [...ciParts, "model-specs", "journey-names", "unit-tests", "check"],
 )
 same("the action exposes the same outputs", Object.keys(action.outputs), [
   ...ciParts,

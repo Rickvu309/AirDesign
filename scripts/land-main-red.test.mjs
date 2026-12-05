@@ -25,7 +25,7 @@ const failed = [
   },
 ]
 
-const answer = ({ contexts = passed, merged = false, entry = null, armed = true, timeline = [], state } = {}) =>
+const answer = ({ contexts = passed, merged = false, state } = {}) =>
   JSON.stringify({
     data: {
       repository: {
@@ -36,13 +36,9 @@ const answer = ({ contexts = passed, merged = false, entry = null, armed = true,
           headRefOid: "755f8c0f8ef93e7360e7d7c3d4084f6fdd99e492",
           mergeable: "MERGEABLE",
           mergeStateStatus: "CLEAN",
-          isInMergeQueue: entry !== null,
-          mergeQueueEntry: entry,
-          autoMergeRequest: armed ? { enabledAt: "x", mergeMethod: "REBASE" } : null,
+          autoMergeRequest: null,
           commits: { nodes: [{ commit: { statusCheckRollup: { state: "SUCCESS", contexts: { nodes: contexts } } } }] },
-          timelineItems: { nodes: timeline },
         },
-        mergeQueue: { entries: { nodes: [] } },
         ref: mainRules(),
       },
     },
@@ -117,7 +113,6 @@ const follow = async ({ reads, prRun, prLog, mainPolls, files = [] }) => {
     now: () => clock,
     say: (line) => said.push(line),
     interval: 30000,
-    graceMs: 120000,
     limitMs: 3600000,
   })
   return { code, said, asked, comments }
@@ -170,35 +165,6 @@ same(
     blameless.comments[0].includes("6a8db92") &&
     blameless.comments[0].includes("2abaf25"),
   true,
-)
-
-const removal = { __typename: "RemovedFromMergeQueueEvent", reason: "failed_checks", createdAt: "2026-11-14T21:45:00Z" }
-const queueRun = {
-  ...prRun,
-  event: "merge_group",
-  branch: "gh-readonly-queue/main/pr-394-6a8db92839861a99e9dc6741b1e75f0760609419",
-}
-const dropped = await follow({
-  reads: [
-    answer({ entry: { position: 1, state: "QUEUED" } }),
-    answer({ armed: false, timeline: [{ __typename: "PullRequestCommit" }, removal] }),
-    answer({ armed: false, timeline: [{ __typename: "PullRequestCommit" }, removal] }),
-    answer({ entry: { position: 1, state: "QUEUED" } }),
-    answer({ entry: { position: 1, state: "QUEUED" } }),
-    answer({ merged: true }),
-  ],
-  prRun: queueRun,
-  prLog: "pr-same-as-main.log",
-  mainPolls: [
-    [redMain, greenBefore],
-    [healed, redMain, greenBefore],
-  ],
-})
-same("a queue drop on main's failure waits for main, queues again, and lands", dropped.code, 0)
-same(
-  "it queues again with the queue's own command",
-  dropped.asked.filter((line) => line.startsWith("pr merge")),
-  ["pr merge 394 --auto --rebase"],
 )
 
 const own = await follow({

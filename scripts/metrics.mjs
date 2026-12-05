@@ -78,7 +78,6 @@ export const timedOnCi = {
 
 export const reportedMetrics = {
   "time-to-merge": "scripts/ci-failure-report.mjs",
-  "time-to-notice": "scripts/ci-failure-report.mjs",
   "drag-frame": "tests/browser/editor-speed.spec.ts",
   "drag-delay": "tests/browser/editor-speed.spec.ts",
 }

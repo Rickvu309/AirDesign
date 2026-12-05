@@ -1,7 +1,7 @@
 import { jobsReachedBy } from "./change-map.mjs"
 import { failedSteps, failedTests } from "./failed-tests.mjs"
 import { failedJobLogs } from "./job-logs.mjs"
-import { enqueue, readPull } from "./merge-queue.mjs"
+import { readPull } from "./land-pull.mjs"
 import {
   designStateFile,
   designStatesRunner,
@@ -140,7 +140,7 @@ const freshRunReason = ({ byMap, races }) => {
     : `The red-main bot recorded the races in ${races.join(", ")}.`
 }
 
-export const freshRunComment = ({ repository, run, head, tests, queue, races = [], byMap = false }) =>
+export const freshRunComment = ({ repository, run, head, tests, races = [], byMap = false }) =>
   [
     `ci failed on head ${head.slice(0, 7)} in ${byMap ? "jobs the change map says this diff cannot reach" : "tests this pull request does not edit"}. ${runUrl(repository, run.id)}`,
     "",
@@ -148,7 +148,7 @@ export const freshRunComment = ({ repository, run, head, tests, queue, races = [
     "",
     freshRunReason({ byMap, races }),
     "",
-    `Taking a fresh ci run with run attempt 1 by ${queue ? "entering the merge queue again" : "closing and reopening the pull request"}. If the fresh run fails, stop for a fix.`,
+    "Taking a fresh ci run with run attempt 1 by closing and reopening the pull request. If the fresh run fails, stop for a fix.",
     "",
     freshRunMark(head),
     `<!-- fresh-ci-after: ${run.id} -->`,
@@ -266,32 +266,17 @@ export const takeFreshRun = async ({
   run,
   head,
   tests,
-  queue,
   sleep,
   now,
   interval,
   comment,
 }) => {
-  const body = comment ?? freshRunComment({ repository, run, head, tests, queue })
-  const fault = postFreshRun({ gh, repository, number, body })
-  if (fault !== undefined) return fault
-  if (!queue) {
-    const fault = reopenPull({ gh, number })
-    if (fault !== undefined) return fault
-    const started = await awaitNewRun({
-      read,
-      repository,
-      number,
-      run,
-      head,
-      sleep,
-      now,
-      interval,
-    })
-    if (started === undefined)
-      return `no ci run started within ${startLimitMs / 60000} minutes of the reopen. Look at: gh pr checks ${number}`
-    if (!started.hasQueue) return undefined
-  }
-  const queued = enqueue({ merge: gh, read, repository, number })
-  return queued.ok ? undefined : queued.message
+  const body = comment ?? freshRunComment({ repository, run, head, tests })
+  const posted = postFreshRun({ gh, repository, number, body })
+  if (posted !== undefined) return posted
+  const reopened = reopenPull({ gh, number })
+  if (reopened !== undefined) return reopened
+  const started = await awaitNewRun({ read, repository, number, run, head, sleep, now, interval })
+  if (started === undefined)
+    return `no ci run started within ${startLimitMs / 60000} minutes of the reopen. Look at: gh pr checks ${number}`
 }

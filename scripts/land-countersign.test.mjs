@@ -6,12 +6,7 @@ waiting.context.countersign = ({ number }) => ({
   pass: false,
   line: `Needs a countersign for pull request ${number} at ${head}.`,
 })
-same("a pull request that lowers the bar is armed and land ends without following it", await waiting.run(), 0)
-same(
-  "auto-merge is armed, so the queue takes it once the bar check passes",
-  waiting.log.some((line) => line.startsWith("gh pr merge 394 --auto")),
-  true,
-)
+same("a pull request that lowers the bar ends land without following it", await waiting.run(), 0)
 same(
   "land says why it waits",
   waiting.said.includes(`bar        Needs a countersign for pull request 394 at ${head}.`),
