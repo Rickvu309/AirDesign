@@ -113,6 +113,7 @@ export function zoneArrows(
     columns,
     step,
     stacked,
+    emphasised = [],
   }: {
     readonly cables: readonly Cable[]
     readonly parts: readonly { readonly name: string; readonly layer: string }[]
@@ -130,6 +131,7 @@ export function zoneArrows(
           readonly inset?: number
         }
       | undefined
+    readonly emphasised?: readonly string[]
   },
   kit: Kit,
 ): {
@@ -171,7 +173,14 @@ export function zoneArrows(
   const lines = cables.map(({ from, to, label, start, end }, index) => {
     const name = `${keyFor(from)} to ${keyFor(to)}`
     const direction = start < end ? "right" : "left"
-    const arrow = kit.part("arrow", { name, from: keyFor(from), to: keyFor(to), label, direction })
+    const arrow = kit.part("arrow", {
+      name,
+      from: keyFor(from),
+      to: keyFor(to),
+      label,
+      direction,
+      ...(emphasised.some((name, at) => name === to && emphasised[at - 1] === from) ? { emphasis: "emphasised" } : {}),
+    })
     let channels = routed?.[index]
     if (channels === undefined) return arrow
     const fromAlong = along(from, start, end, index)
