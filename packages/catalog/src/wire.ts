@@ -77,6 +77,18 @@ export type WireReader = ((raw: unknown) => { readonly ok: boolean }) & {
   readonly input: z.ZodType
 }
 
+export function fieldRefusalOf(forms: Readonly<Record<string, string>>) {
+  return (issues: readonly z.core.$ZodIssue[], raw: unknown): FieldRefusal => {
+    const extra = issues.find((issue) => issue.code === "unrecognized_keys")
+    if (extra !== undefined && extra.code === "unrecognized_keys")
+      return { ...fieldRefusal, field: String(extra.keys[0]), fault: "unknown" }
+    const field = issues.find((issue) => issue.path.length > 0)?.path[0]
+    if (typeof field !== "string" || !Object.hasOwn(forms, field)) return fieldRefusal
+    const fault = Object.hasOwn(recordOf(raw) ?? {}, field) ? "form" : "missing"
+    return { ...fieldRefusal, field, fault, form: forms[field]! }
+  }
+}
+
 export function readInput<Shape extends z.ZodRawShape, Refusal extends { ok: false; refusal: string }>(
   input: z.ZodObject<Shape>,
   refuse: (issues: readonly z.core.$ZodIssue[], raw: unknown) => Refusal,

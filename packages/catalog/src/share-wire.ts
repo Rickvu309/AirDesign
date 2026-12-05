@@ -21,7 +21,7 @@ const handleInput = z
   .string()
   .max(40)
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-const text = (most: number) =>
+export const text = (most: number) =>
   z
     .string()
     .refine(storableText)
