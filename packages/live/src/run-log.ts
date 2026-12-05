@@ -9,11 +9,11 @@ export async function runInLog(
   viewOf: () => doom.Doom,
   run: string,
   hold: (nodes: readonly string[]) => Promise<boolean>,
-): Promise<doom.RunEdit[] | "size" | undefined> {
+): Promise<doom.RunEdit[] | "size" | "expired" | undefined> {
   const answer = await remote.run?.({ deck, run })
   if (answer === undefined) return undefined
   if (!answer.ok) {
-    if (answer.refusal === "size") return "size"
+    if (answer.refusal === "size" || answer.refusal === "expired") return answer.refusal
     throw new Error(answer.refusal)
   }
   if (answer.edits.length === 0) return undefined

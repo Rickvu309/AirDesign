@@ -32,7 +32,7 @@ export type TurnedRun =
   | ({ readonly ok: true; readonly once: string; readonly saved: Promise<void> } & RunStays)
   | ({ readonly ok: false; readonly reason: "left" } & RunStays)
   | Exclude<Turned, { readonly ok: true }>
-  | { readonly ok: false; readonly reason: "offline" | "size" }
+  | { readonly ok: false; readonly reason: "offline" | "size" | "expired" }
 
 export type Synced =
   | { readonly ok: true }
@@ -87,6 +87,7 @@ export type DoomOptions = {
   readonly storage?: DoomStorage
   readonly pause?: (ms: number) => Promise<void>
   readonly measure?: () => doom.Measure | null
+  readonly now?: () => number
 }
 
 export type Opened = { readonly ok: true; readonly deck: DoomDeck } | Exclude<DoomRefusal, { readonly refusal: "edit" }>

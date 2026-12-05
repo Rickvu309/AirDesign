@@ -3,6 +3,7 @@ const listed = (names: readonly string[]) => new Intl.ListFormat("en", { type: "
 export const agentRunsCopy = {
   someone: "An agent",
   undoTooLarge: "Unable to undo. This run made too many changes.",
+  undoTooOld: (days: number) => `Unable to undo. Undo reaches back ${String(days)} days, and these changes are older.`,
 } as const
 
 export function agentShownName(name: string): string {

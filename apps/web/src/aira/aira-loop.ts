@@ -82,7 +82,7 @@ export type AiraEvent =
       readonly type: "undo-failed"
       readonly exchange: number
       readonly runs: readonly string[]
-      readonly reason?: "size"
+      readonly reason?: "size" | "expired"
     }
 
 export type AskOptions = {

@@ -60,7 +60,7 @@ export type AiraExchange = {
   readonly pageClosed?: true
   readonly runs: readonly string[]
   readonly undoRefused?: true
-  readonly undoFailed?: true | "size"
+  readonly undoFailed?: true | "size" | "expired"
   readonly kept?: readonly string[]
   readonly later?: readonly string[]
   readonly left?: readonly string[]

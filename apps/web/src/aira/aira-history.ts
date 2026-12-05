@@ -308,7 +308,9 @@ function readExchange(raw: unknown): AiraExchange | undefined {
     ...(exchange.pickedUp === true ? { pickedUp: true } : {}),
     ...(exchange.end === "stopped" && exchange.pageClosed === true ? { pageClosed: true } : {}),
     ...(exchange.undoRefused === true ? { undoRefused: true } : {}),
-    ...(exchange.undoFailed === true || exchange.undoFailed === "size" ? { undoFailed: exchange.undoFailed } : {}),
+    ...(exchange.undoFailed === true || exchange.undoFailed === "size" || exchange.undoFailed === "expired"
+      ? { undoFailed: exchange.undoFailed }
+      : {}),
     ...(kept.length === 0 ? {} : { kept }),
     ...(later.length === 0 ? {} : { later }),
     ...(left.length === 0 ? {} : { left }),

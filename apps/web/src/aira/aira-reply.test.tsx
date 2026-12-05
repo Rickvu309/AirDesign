@@ -1,4 +1,5 @@
 import { airaFontRequest } from "@/copy/aira-copy"
+import { limits } from "@airdesign/doom"
 import { catalog, projectTools } from "@airdesign/catalog"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -7,6 +8,7 @@ import { airaChat, airaStep, type AiraEnd, type AiraExchange, type AiraStep, typ
 import { ExchangeView } from "@/aira/aira-reply"
 import { stepLine } from "@/aira/aira-steps"
 import { airaCopy } from "@/copy/aira-copy"
+import { agentRunsCopy } from "@/copy/agent-runs-copy"
 import { productCopy } from "@/copy/product-copy"
 
 const states: readonly ToolState[] = ["working", "done", "refused", "stopped"]
@@ -196,6 +198,11 @@ describe("a request Aira's changes were undone from", () => {
     const markup = offered({ ...exchange(edited, "done", ["r1"]), undoRefused: true })
     expect(markup).toContain(airaCopy.undoRefused)
     expect(markup).toContain(productCopy.undo)
+  })
+
+  it("says undo reaches back 7 days when the changes are older", () => {
+    const markup = offered({ ...exchange(edited, "done", ["r1"]), undoFailed: "expired" })
+    expect(markup).toContain(agentRunsCopy.undoTooOld(limits.undoDays))
   })
 
   it("says an undo failed and offers Undo again", () => {

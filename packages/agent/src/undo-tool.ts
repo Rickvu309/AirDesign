@@ -11,6 +11,7 @@ const nothingLeft = "Unable to undo. Everything it changed was changed or delete
 const undoRefused = "Unable to undo. Something it changed was changed again after its edit."
 const undoFailed = "Unable to undo. Check your connection and try again."
 const undoTooLarge = "Unable to undo. This run made too many changes."
+const undoTooOld = `Unable to undo. This run is more than ${String(doom.limits.undoDays)} days old, and undo reaches back ${String(doom.limits.undoDays)} days.`
 const undoneWord = "Undone"
 const wordsShown = 40
 const estimate = doom.measureWith({})
@@ -95,7 +96,7 @@ async function turnRun(
   if (run.undone) return answered(nothingLeft, { ok: false, reason: "nothing", ...empty })
   const logged = await host.run(opened.deck, runId)
   if (!logged.ok)
-    return answered(logged.refusal === "size" ? undoTooLarge : undoFailed, {
+    return answered(logged.refusal === "size" ? undoTooLarge : logged.refusal === "expired" ? undoTooOld : undoFailed, {
       ok: false,
       reason: "failed",
       refusal: logged.refusal,

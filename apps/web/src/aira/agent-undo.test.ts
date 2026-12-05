@@ -139,6 +139,12 @@ describe("undoing an Aira exchange on a doom deck", () => {
   })
 })
 
+it("keeps the age refusal for the exchange's undo notice", async () => {
+  const open = client({ "run-2": { ok: false, reason: "expired" } })
+  const result = await undoExchange(done, 0, undoAgentRun(open))
+  expect(result?.exchanges[0]).toMatchObject({ end: "done", undoFailed: "expired" })
+})
+
 it("preserves the size refusal for the exchange's undo notice", async () => {
   const open = client({ "run-2": { ok: false, reason: "size" } })
   const result = await undoExchange(done, 0, undoAgentRun(open))

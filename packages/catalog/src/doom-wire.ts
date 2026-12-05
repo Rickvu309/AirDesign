@@ -24,6 +24,7 @@ export const doomRefusals = [
   "size",
   "stale",
   "server",
+  "expired",
 ] as const
 
 export type DoomRefusal =
