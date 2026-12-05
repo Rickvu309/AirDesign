@@ -1,5 +1,6 @@
 import { packageBuild } from "./package-build.mjs"
 import {
+  avatarSpecimens,
   branchSpecimens,
   cardSpecimens,
   leaderLineSpecimens,
@@ -344,6 +345,12 @@ export async function partCatalog(repo, wanted = []) {
     specimens.get("card").push(...cardSpecimens(kitFor({ name: "part page" }, { theme, variables })))
   if (specimens.has("rule")) {
     specimens.set("rule", ruleSpecimens(kitFor({ name: "part page" }, { theme, variables })))
+  }
+  if (specimens.has("avatar")) {
+    specimens.set(
+      "avatar",
+      avatarSpecimens(kitFor({ name: "part page" }, { theme, variables }), sampleOf("customer-quote")),
+    )
   }
   for (const name of ["header-row", "cell"]) {
     if (specimens.has(name))
