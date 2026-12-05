@@ -1,11 +1,19 @@
 import type { LegendAnchor } from "../parts/legend.js"
 import { BlockPropertyError, choice, filled, keysOf, reference, series, text, counts } from "../block-props.js"
-import { drawBlock, type LayoutFrame, type Place } from "../block-tree.js"
+import {
+  drawBlock,
+  type LayoutFrame,
+  type Place,
+  columnFrame,
+  gridFrame,
+  noPadding,
+  originBox,
+  rowFrame,
+} from "../block-tree.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ denominator: 100, columns: 10 })
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const advice = "Use a whole count on a stated denominator, or use a bar or value label."
 
 type Shape = "circle" | "square"
@@ -16,7 +24,7 @@ function pictogramUnit(name: string, shape: Shape, filled: boolean, cell?: Place
     type: "shape",
     name,
     props: {
-      box: { x: 0, y: 0, w: size, h: size, rotation: 0, flipH: false, flipV: false },
+      box: originBox(size, size),
       sizing: { w: "fixed", h: "fixed" },
       geometry: shape === "circle" ? { kind: "ellipse" } : { kind: "rect" },
       fills: filled ? [{ kind: "solid", color: { var: "accent1" } }] : [],
@@ -33,26 +41,21 @@ function pictogramUnit(name: string, shape: Shape, filled: boolean, cell?: Place
 
 function arrayOf(key: string, count: number, total: number, shape: Shape): LayoutFrame {
   const columns = Math.min(total, rules.columns)
-  return {
-    type: "frame",
-    name: `Array: ${key}`,
-    props: {
+  return gridFrame(
+    `Array: ${key}`,
+    {
       sizing: { w: "hug", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: Array.from({ length: columns }, () => "hug"),
-        rows: Array.from({ length: Math.ceil(total / columns) }, () => "hug"),
-        gap: "{space.250}",
-        padding: flat,
-      },
+      columns: Array.from({ length: columns }, () => "hug"),
+      rows: Array.from({ length: Math.ceil(total / columns) }, () => "hug"),
+      gap: "{space.250}",
     },
-    children: Array.from({ length: total }, (_, at) =>
+    Array.from({ length: total }, (_, at) =>
       pictogramUnit(`Unit: ${at < count ? "Affected" : "Remaining"} ${String(at + 1)}`, shape, at < count, {
         row: Math.floor(at / columns),
         col: at % columns,
       }),
     ),
-  }
+  )
 }
 
 export const pictogram = defineBlock({
@@ -146,15 +149,14 @@ export const pictogram = defineBlock({
           "groups",
           `pictogram: give ${name} one whole count within the denominator, or null. ${advice}`,
         )
-      const caption: LayoutFrame = {
-        type: "frame",
-        name: `Caption: ${key}`,
-        props: {
+      const caption: LayoutFrame = columnFrame(
+        `Caption: ${key}`,
+        {
           sizing: { w: paired ? "fixed" : "fill", h: "hug" },
-          box: { x: 0, y: 0, w: "{sizing.pictogram.caption}", h: 0, rotation: 0, flipH: false, flipV: false },
-          layout: { mode: "column", gap: paired ? 0 : "{gap.related}", padding: flat, align: "top-left" },
+          box: originBox("{sizing.pictogram.caption}", 0),
+          gap: paired ? 0 : "{gap.related}",
         },
-        children: [
+        [
           kit.part("label", { name: "Population", text: `**${name}**`, size: "caption" }),
           ...(count === null
             ? [kit.part("label", { name: "Unavailable", text: "Count unavailable", size: "caption" })]
@@ -187,7 +189,7 @@ export const pictogram = defineBlock({
                     }),
                   ]),
         ],
-      }
+      )
       return {
         type: "frame",
         name: `Population: ${key}`,
@@ -196,7 +198,7 @@ export const pictogram = defineBlock({
           layout: {
             mode: paired ? "column" : "row",
             gap: paired ? "{space.100}" : "{space.700}",
-            padding: flat,
+            padding: noPadding,
             align: paired ? "top-left" : "center-left",
           },
         },
@@ -211,22 +213,21 @@ export const pictogram = defineBlock({
         title,
         subtitle: [subtitle, `per ${String(denominator)} ${unit}`].filter(Boolean).join(", "),
       },
-      {
-        type: "frame",
-        name: "Populations",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "row", gap: "{gap.group}", padding: flat, align: paired ? "top-left" : "center-left" },
-        },
-        children: panels,
-      },
+      rowFrame(
+        "Populations",
+        { sizing: { w: "fill", h: "fill" }, gap: "{gap.group}", align: paired ? "top-left" : "center-left" },
+        panels,
+      ),
       kit,
       markUnit,
       chartKey,
     )
     return {
       ...frame,
-      props: { ...frame.props, layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" } },
+      props: {
+        ...frame.props,
+        layout: { mode: "column", gap: "{gap.related}", padding: noPadding, align: "top-left" },
+      },
     }
   },
 })

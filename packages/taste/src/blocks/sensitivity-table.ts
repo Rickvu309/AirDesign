@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, list, reference, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import { number } from "../number-property.js"
 import { digitsOf, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -142,15 +142,16 @@ export const sensitivityTable = defineBlock({
               weight: base ? "bold" : "regular",
             }),
           )
-          return {
-            type: "frame",
-            name: `Scenario: ${key} / ${columnValues[col]}`,
-            props: {
+          return gridFrame(
+            `Scenario: ${key} / ${columnValues[col]}`,
+            {
               cell: { row: 0, col: col + 1 },
               sizing: { w: "fill", h: "fill" },
-              layout: { mode: "grid", columns: [{ fr: 1 }], rows: ["hug"], gap: 0, padding: none },
+              columns: [{ fr: 1 }],
+              rows: ["hug"],
+              padding: none,
             },
-            children: [
+            [
               ...(base
                 ? [
                     kit.part(
@@ -162,7 +163,7 @@ export const sensitivityTable = defineBlock({
                 : []),
               { ...printed, props: { ...printed.props, cell: { row: 0, col: 0 } } },
             ],
-          }
+          )
         }),
       ]
     })
@@ -179,15 +180,7 @@ export const sensitivityTable = defineBlock({
       type: "frame",
       name: "Sensitivity table",
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{sizing.sensitivityTable.w}",
-          h: "{sizing.sensitivityTable.minimum.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox("{sizing.sensitivityTable.w}", "{sizing.sensitivityTable.minimum.h}"),
         sizing: { w: "fixed", h: "hug" },
         layout: { ...stacked, gap: "{space.050}" },
       },
@@ -232,14 +225,10 @@ export const sensitivityTable = defineBlock({
             }),
           ],
         },
-        {
-          type: "frame",
-          name: "Scenario key",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.group}", padding: none, align: "center-left", wrap: true },
-          },
-          children: [
+        rowFrame(
+          "Scenario key",
+          { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", padding: none, align: "center-left", wrap: true },
+          [
             ...(baseY === -1
               ? []
               : [
@@ -257,7 +246,7 @@ export const sensitivityTable = defineBlock({
                 ]
               : []),
           ],
-        },
+        ),
       ],
     }
   },

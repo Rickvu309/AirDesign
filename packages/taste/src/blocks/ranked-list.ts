@@ -1,5 +1,14 @@
 import { BlockPropertyError, choice, type Emphasis, type Row, rows, text, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import {
+  type Child,
+  type LayoutFrame,
+  columnFrame,
+  gridFrame,
+  noPadding,
+  originBox,
+  plotFrame,
+  rowFrame,
+} from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { chartHeader, focusMeaning, lit, printed, suffixMeaning, titleMeaning, valueScale } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -10,7 +19,6 @@ const orders = ["most first", "least first"] as const
 type Order = (typeof orders)[number]
 
 const summed = /^(rest|other)\b/iu
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const noValue = "n/a"
 
 const subtitleMeaning =
@@ -64,21 +72,16 @@ const marksOf = (kit: Kit, item: Listed, key: string, at: number, light: Emphasi
       ]
 
 function nameOf(kit: Kit, item: Listed, key: string, at: number): Child {
-  return {
-    type: "frame",
-    name: `Item: ${key}`,
-    props: {
+  return rowFrame(
+    `Item: ${key}`,
+    {
       cell: { row: at - 1, col: 1 },
       sizing: { w: "fill", h: "fill", maxW: "{layout.region.barNames.w}" },
-      layout: {
-        mode: "row",
-        gap: 0,
-        padding: { ...none, t: item.apart ? "{space.300}" : 0, r: "{space.150}", l: "{space.150}" },
-        align: "center-right",
-      },
+      padding: { ...noPadding, t: item.apart ? "{space.300}" : 0, r: "{space.150}", l: "{space.150}" },
+      align: "center-right",
     },
-    children: [kit.part("label", { name: `Name: ${key}`, text: item.name, size: "caption", align: "right" })],
-  }
+    [kit.part("label", { name: `Name: ${key}`, text: item.name, size: "caption", align: "right" })],
+  )
 }
 
 function trackOf(
@@ -101,20 +104,16 @@ function trackOf(
             { plot: { x: [0, item.value], y: 0 } },
           ),
         ]
-  return {
-    type: "frame",
-    name: `Track: ${key}`,
-    props: {
+  return plotFrame(
+    `Track: ${key}`,
+    {
       cell: { row: at - 1, col: 2 },
       sizing: { w: "fill", h: "fill" },
-      layout: {
-        mode: "plot",
-        x: { kind: "linear", min: 0, max: ceiling },
-        y: { kind: "band", count: 1, share: 1, max: "{chart.rankBar}" },
-        padding: { ...none, t: item.apart ? "{space.300}" : 0 },
-      },
+      x: { kind: "linear", min: 0, max: ceiling },
+      y: { kind: "band", count: 1, share: 1, max: "{chart.rankBar}" },
+      padding: { ...noPadding, t: item.apart ? "{space.300}" : 0 },
     },
-    children: [
+    [
       ...bar,
       kit.part(
         "value-label",
@@ -122,7 +121,7 @@ function trackOf(
         { plot: { x: item.value ?? 0, y: 0 } },
       ),
     ],
-  }
+  )
 }
 
 export const rankedList = defineBlock({
@@ -180,30 +179,20 @@ export const rankedList = defineBlock({
     const keys = keysOf(shown.map(({ name }) => name))
     const { max } = valueScale(given)
     const ceiling = max / (1 - kit.number("{layout.region.rankedList.valueRoom}"))
-    return {
-      type: "frame",
-      name: "Ranked list",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Ranked list",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         chartHeader({ title, subtitle }, kit),
-        {
-          type: "frame",
-          name: "Rows",
-          props: {
+        gridFrame(
+          "Rows",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: ["hug", "hug", { fr: 1 }],
-              rows: shown.map(() => "hug" as const),
-              gap: "{space.100}",
-              padding: none,
-            },
+            columns: ["hug", "hug", { fr: 1 }],
+            rows: shown.map(() => "hug" as const),
+            gap: "{space.100}",
           },
-          children: shown.flatMap((item, at): readonly Child[] => {
+          shown.flatMap((item, at): readonly Child[] => {
             const row: Row = [item.name, item.value]
             const key = keys[at]!
             return [
@@ -212,10 +201,10 @@ export const rankedList = defineBlock({
               trackOf(kit, item, key, at + 1, ceiling, values[at]!, light.mark(item.name), light.value(row)),
             ]
           }),
-        },
+        ),
         ...sourceLine(kit, source),
       ],
-    } satisfies LayoutFrame
+    ) satisfies LayoutFrame
   },
   advice: "Keep the rows the title is about and sum the rest in one row named Rest.",
 })

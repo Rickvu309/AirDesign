@@ -4,8 +4,8 @@ import { BlockPropertyError, choice, picture, spots, text, counts } from "../blo
 import { joinLastWords } from "../last-words.js"
 import { devices } from "../parts/device-frame.js"
 import { defineBlock, type Laid } from "./define-block.js"
+import { columnFrame, plotFrame } from "../block-tree.js"
 
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const screenLeast = { w: "{sizing.screenshot.minimum.screen.w}", h: "{sizing.screenshot.minimum.screen.h}" } as const
 const phoneLeast = { w: "{sizing.screenshot.minimum.phone.w}", h: "{sizing.screenshot.minimum.phone.h}" } as const
@@ -83,36 +83,29 @@ export const screenshot = defineBlock({
       {
         sizing: { w: "fill", h: "fill" },
         children: [
-          {
-            type: "frame",
-            name: "Screen",
-            props: { sizing: { w: "fill", h: "fill" }, layout: { mode: "plot", x: unit, y: unit, padding: flat } },
-            children: [
-              kit.part("picture-mask", { name: "Screen picture", picture }, { plot: { x: [0, 1], y: [0, 1] } }),
-              ...callouts.map(({ text: words, x, y }, at) =>
-                kit.part(
-                  "callout",
-                  { name: `Callout ${String(at + 1)}`, text: words, x, y },
-                  { plot: { x: [0, 1], y: [0, 1] } },
-                ),
+          plotFrame("Screen", { sizing: { w: "fill", h: "fill" }, x: unit, y: unit }, [
+            kit.part("picture-mask", { name: "Screen picture", picture }, { plot: { x: [0, 1], y: [0, 1] } }),
+            ...callouts.map(({ text: words, x, y }, at) =>
+              kit.part(
+                "callout",
+                { name: `Callout ${String(at + 1)}`, text: words, x, y },
+                { plot: { x: [0, 1], y: [0, 1] } },
               ),
-            ],
-          },
+            ),
+          ]),
         ],
       },
     )
-    return {
-      type: "frame",
-      name: "Screenshot",
-      props: {
+    return columnFrame(
+      "Screenshot",
+      {
         box: { x: 0, y: 0, ...regionOf(device), rotation: 0, flipH: false, flipV: false },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+        gap: "{gap.related}",
       },
-      children:
-        caption === ""
-          ? [shown]
-          : [shown, kit.part("caption", { name: "Caption", text: caption.split("\n").map(joinLastWords).join("\n") })],
-    }
+      caption === ""
+        ? [shown]
+        : [shown, kit.part("caption", { name: "Caption", text: caption.split("\n").map(joinLastWords).join("\n") })],
+    )
   },
 })

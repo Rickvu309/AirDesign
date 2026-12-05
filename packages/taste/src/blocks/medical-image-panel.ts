@@ -1,12 +1,10 @@
 import { isRefusal, propOf, props, readNodeId, type Resolved } from "@airdesign/doom"
 
 import { aspect, BlockPropertyError, choice, filled, keysOf, picture, records, text, counts } from "../block-props.js"
-import { drawBlock, type LayoutFrame, type Place } from "../block-tree.js"
+import { drawBlock, type LayoutFrame, type Place, columnFrame, plotFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const letters = "abcd"
@@ -99,53 +97,51 @@ function scaleBar(
     throw new BlockPropertyError("length", "scale-bar: choose a length that fits at the given image calibration")
 
   const chars = `${String(length)} mm`
-  return drawBlock({
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      plot,
-      layout: {
-        mode: "row",
+  return drawBlock(
+    rowFrame(
+      name,
+      {
+        sizing: { w: "hug", h: "hug" },
+        plot,
         gap: "{part.scale-bar.gap}",
         padding: { t: 0, r: 0, b: 0, l: outline },
         align: "center-left",
       },
-    },
-    children: [
-      {
-        type: "shape",
-        name: "Bar",
-        props: {
-          geometry: { kind: "rect" },
-          sizing: { w: "fixed", h: "fixed" },
-          box: { ...box, h: weight },
-          fills: [{ kind: "solid", color: ink }],
-          strokes: [{ kind: "solid", color: halo }],
-          stroke: { weight: outline, align: "outside", dash: "solid" },
-        },
-      },
-      {
-        type: "shape",
-        name: "Length",
-        props: {
-          geometry: { kind: "rect" },
-          sizing: { w: "hug", h: "hug" },
-          fills: [{ kind: "solid", color: halo }],
-          text: {
-            chars,
-            spans: [{ end: chars.length, size: "{part.scale-bar.labelSize}", color: ink }],
-            paras: [{}],
-            style: "label",
-            resize: "widthAndHeight",
-            alignV: "center",
-            wrap: "none",
-            padding: { t: 0, r: labelInset, b: 0, l: labelInset },
+      [
+        {
+          type: "shape",
+          name: "Bar",
+          props: {
+            geometry: { kind: "rect" },
+            sizing: { w: "fixed", h: "fixed" },
+            box: { ...box, h: weight },
+            fills: [{ kind: "solid", color: ink }],
+            strokes: [{ kind: "solid", color: halo }],
+            stroke: { weight: outline, align: "outside", dash: "solid" },
           },
         },
-      },
-    ],
-  })
+        {
+          type: "shape",
+          name: "Length",
+          props: {
+            geometry: { kind: "rect" },
+            sizing: { w: "hug", h: "hug" },
+            fills: [{ kind: "solid", color: halo }],
+            text: {
+              chars,
+              spans: [{ end: chars.length, size: "{part.scale-bar.labelSize}", color: ink }],
+              paras: [{}],
+              style: "label",
+              resize: "widthAndHeight",
+              alignV: "center",
+              wrap: "none",
+              padding: { t: 0, r: labelInset, b: 0, l: labelInset },
+            },
+          },
+        },
+      ],
+    ),
+  )
 }
 
 type Point = { readonly x: number; readonly y: number }
@@ -328,14 +324,10 @@ export const medicalImagePanel = defineBlock({
       return { letter, image, side, arrows, mark, modality, plane, sequence, detail, calibration, key: keys[at]! }
     })
 
-    const row: LayoutFrame = {
-      type: "frame",
-      name: "Clinical views",
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        layout: { mode: "row", gap: "{space.300}", padding: flat, align: "top-left" },
-      },
-      children: entries.map(({ letter, image, side, arrows, calibration, key }) => {
+    const row: LayoutFrame = rowFrame(
+      "Clinical views",
+      { sizing: { w: "hug", h: "hug" }, gap: "{space.300}" },
+      entries.map(({ letter, image, side, arrows, calibration, key }) => {
         const name = `View: ${key}`
         const marks =
           image === ""
@@ -360,61 +352,39 @@ export const medicalImagePanel = defineBlock({
                   }),
                 ]
               })
-        return {
-          type: "frame",
-          name,
-          props: {
-            sizing: { w: "hug", h: "hug" },
-            layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-          },
-          children: [
-            kit.part("marker-number", { name: `${name} letter`, letter, size: "large" }),
-            {
-              type: "frame",
-              name: `${name} image`,
-              props: {
+        return columnFrame(name, { sizing: { w: "hug", h: "hug" }, gap: "{space.100}" }, [
+          kit.part("marker-number", { name: `${name} letter`, letter, size: "large" }),
+          plotFrame(`${name} image`, { box, sizing: { w: "fixed", h: "fixed" }, x: unit, y: unit }, [
+            kit.part(
+              "picture-mask",
+              { name: `${name} picture`, picture: image, fit: "fit" },
+              {
                 box,
+                absolute: true,
                 sizing: { w: "fixed", h: "fixed" },
-                layout: { mode: "plot", x: unit, y: unit, padding: flat },
               },
-              children: [
-                kit.part(
-                  "picture-mask",
-                  { name: `${name} picture`, picture: image, fit: "fit" },
-                  {
-                    box,
-                    absolute: true,
-                    sizing: { w: "fixed", h: "fixed" },
-                  },
-                ),
-                ...(side === ""
-                  ? []
-                  : [
-                      kit.part(
-                        "marker-number",
-                        { name: `${name} side`, letter: side },
-                        {
-                          plot:
-                            side === "R" ? { x: 0, y: 0, align: "bottom-left" } : { x: 1, y: 0, align: "bottom-right" },
-                        },
-                      ),
-                    ]),
-                ...marks,
-                ...(calibration === undefined
-                  ? []
-                  : [
-                      scaleBar(
-                        `${name} scale`,
-                        calibration,
-                        scaleSpot(box, calibration, arrows, side, letter, inset, kit),
-                      ),
-                    ]),
-              ],
-            },
-          ],
-        }
+            ),
+            ...(side === ""
+              ? []
+              : [
+                  kit.part(
+                    "marker-number",
+                    { name: `${name} side`, letter: side },
+                    {
+                      plot: side === "R" ? { x: 0, y: 0, align: "bottom-left" } : { x: 1, y: 0, align: "bottom-right" },
+                    },
+                  ),
+                ]),
+            ...marks,
+            ...(calibration === undefined
+              ? []
+              : [
+                  scaleBar(`${name} scale`, calibration, scaleSpot(box, calibration, arrows, side, letter, inset, kit)),
+                ]),
+          ]),
+        ])
       }),
-    }
+    )
     const [first] = entries
     const sameModality = first !== undefined && entries.every(({ modality }) => modality === first.modality)
     const samePlane = first !== undefined && entries.every(({ plane }) => plane === first.plane)
@@ -437,25 +407,16 @@ export const medicalImagePanel = defineBlock({
         text: `**${letter}**  ${view}.${marks} ${detail.trim()}`.trim(),
       })
     })
-    const caption: LayoutFrame = {
-      type: "frame",
-      name: "Caption",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-      },
-      children: [
-        kit.part("caption", { name: "Finding", text: captionFinding, size: "compact" }),
-        ...(sharedDetails === ""
-          ? []
-          : [kit.part("caption", { name: "Shared view details", text: sharedDetails, size: "compact" })]),
-        ...captions,
-      ],
-    }
-    return {
-      type: "frame",
-      name: "Medical image panel",
-      props: {
+    const caption: LayoutFrame = columnFrame("Caption", { sizing: { w: "fill", h: "hug" } }, [
+      kit.part("caption", { name: "Finding", text: captionFinding, size: "compact" }),
+      ...(sharedDetails === ""
+        ? []
+        : [kit.part("caption", { name: "Shared view details", text: sharedDetails, size: "compact" })]),
+      ...captions,
+    ])
+    return columnFrame(
+      "Medical image panel",
+      {
         box: {
           x: 0,
           y: 0,
@@ -469,14 +430,14 @@ export const medicalImagePanel = defineBlock({
           flipV: false,
         },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
+        gap: "{space.100}",
       },
-      children: [
+      [
         kit.part("header", { name: "Title", text: title, size: "small" }),
         row,
         caption,
         ...(credits === "" ? [] : [kit.part("caption", { name: "Credit", text: credits, size: "compact" })]),
       ],
-    }
+    )
   },
 })

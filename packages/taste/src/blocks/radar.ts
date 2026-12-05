@@ -13,14 +13,13 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import { drawBlock, type LayoutFrame } from "../block-tree.js"
+import { drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../block-tree.js"
 import type { LegendAnchor, LegendGroups } from "../parts/legend.js"
 import { styles } from "../styles.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 8, rings: 4 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const unit = { kind: "linear", min: 0, max: 1 } as const
 const middle = 1 / 2
 const measureLabel = measureWith({})
@@ -35,7 +34,7 @@ const anchor = { sizing: { w: "fixed", h: "fixed" } } as const
 const layerNamed = (name: string) => name as never
 const plotBox = {
   sizing: { w: "fill", h: "fill" },
-  layout: { mode: "plot", x: unit, y: unit, padding: { t: 0, r: 0, b: 0, l: 0 } },
+  layout: { mode: "plot", x: unit, y: unit, padding: noPadding },
 } as const
 
 function spokeAxis({
@@ -374,7 +373,7 @@ export const radar = defineBlock({
         )
     }
     const { key, labels } = kit.legendNames(entries, form === "legend" ? [] : groups(), "diagram")
-    const plot = { mode: "plot", x: unit, y: unit, padding: flat } as const
+    const plot = { mode: "plot", x: unit, y: unit, padding: noPadding } as const
     const marks: LayoutFrame = {
       type: "frame",
       name: "Radar marks",
@@ -414,15 +413,7 @@ export const radar = defineBlock({
       type: "frame",
       name: "Dial",
       props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{sizing.radar.dial.w}",
-          h: "{sizing.radar.dial.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        box: originBox("{sizing.radar.dial.w}", "{sizing.radar.dial.h}"),
         sizing: { w: "fixed", h: "fixed" },
         layout: plot,
       },
@@ -435,15 +426,10 @@ export const radar = defineBlock({
         title,
         subtitle: [subtitle, `common scale 0 to ${String(scaleMax)}`].filter(Boolean).join(", "),
       },
-      {
-        type: "frame",
-        name: "Exhibit",
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "center-center" },
-        },
-        children: [...(key === undefined ? [] : [key]), dial],
-      },
+      columnFrame("Exhibit", { sizing: { w: "fill", h: "fill" }, gap: "{gap.related}", align: "center-center" }, [
+        ...(key === undefined ? [] : [key]),
+        dial,
+      ]),
       kit,
       missing.join(" "),
     )
