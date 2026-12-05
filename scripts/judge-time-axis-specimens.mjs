@@ -14,7 +14,7 @@ const cases = [
   { years: ["2022", "2023", "2024", "2025"] },
   { hard: "Long text", years: ["Pilot", "Regional launch", "National roll-out"], share: 0.5 },
   { hard: "Empty text", years: [], empty: true },
-  { hard: "Number text", years: ["Q1 2027", "Q2", "Q3", "Q4"] },
+  { hard: "Number text", years: ["FY27", "FY28", "FY29", "FY30"] },
 ]
 
 export function timeAxisSpecimens(kit) {

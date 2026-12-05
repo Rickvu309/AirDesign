@@ -15,8 +15,8 @@ export function trackSpecimens(kit) {
   })
   return [
     [232, 144],
-    [340, 196],
-    [496, 256],
+    [340, 176],
+    [496, 208],
   ].flatMap(([span, diameter], column) => {
     const inset = 16
     const width = span + inset * 2
@@ -103,7 +103,7 @@ export function trackSpecimens(kit) {
         [
           kit.part("track", { shape: "dial", hole }, arc),
           kit.part("slice", { name: "Reading arc", turn: "half", to: 0.482, hole, emphasis: "emphasised" }, arc),
-          label("48.2%", diameter / 2 - 34, "body2"),
+          label("48.2%", diameter * 0.3 - 12, "body2"),
         ],
         { hard: "Number text" },
       ),

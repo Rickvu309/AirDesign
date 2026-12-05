@@ -1,6 +1,9 @@
 export function calloutSpecimens(kit) {
   const axis = { kind: "linear", min: 0, max: 1 }
   const padding = { t: 0, r: 0, b: 0, l: 0 }
+  const anchor = 0.31
+  const charts = [352, 448, 608]
+  const longCharts = [576, 576, 608]
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "Awaiting pickup" })),
     { hard: "Long text", text: "Still waiting for inspection" },
@@ -8,9 +11,9 @@ export function calloutSpecimens(kit) {
     { hard: "Number text", text: "1,248.75" },
   ]
   return cases.flatMap(({ hard, emphasis = "default", text }) =>
-    [352, 448, 608].map((w, column) => {
+    (hard === "Long text" ? longCharts : charts).map((w, column) => {
       const empty = text === ""
-      const x = hard === "Long text" ? 0.09 : 0.31
+      const x = anchor
       const feature = "Middle bar"
       const bar = (name, end, y) =>
         kit.part(
