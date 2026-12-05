@@ -2,6 +2,7 @@ import { BlockPropertyError, choice, filled, text, counts } from "../block-props
 import { codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
+import { columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 
 const limits = counts({ lines: 14 })
 const advice =
@@ -82,38 +83,26 @@ export const apiExample = defineBlock({
           `name a key on a line of the ${name.toLowerCase()} body, or give "" to show the note under the body`,
         )
 
-    return {
-      type: "frame",
-      name: "API example",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.apiExample.w}",
-          h: "{layout.region.apiExample.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "API example",
+      {
+        box: originBox("{layout.region.apiExample.w}", "{layout.region.apiExample.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+        gap: "{gap.related}",
+        padding: flat,
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: heading }),
-        {
-          type: "frame",
-          name: "Request and response",
-          props: {
+        gridFrame(
+          "Request and response",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: [{ fr: 1 }, { fr: 1 }],
-              rows: ["hug"],
-              gap: "{gap.related}",
-              padding: flat,
-            },
+            columns: [{ fr: 1 }, { fr: 1 }],
+            rows: ["hug"],
+            gap: "{gap.related}",
+            padding: flat,
           },
-          children: pair.map(({ name, title, body, field, note }) => {
+          pair.map(({ name, title, body, field, note }) => {
             const noteAt = lineOf(field, body)
             const showNote = note.trim() !== ""
             const inline = showNote && noteAt > 0
@@ -123,18 +112,14 @@ export const apiExample = defineBlock({
               {
                 sizing: { w: "fill", h: "fill" },
                 children: [
-                  {
-                    type: "frame",
-                    name: `${name} heading group`,
-                    props: {
-                      sizing: { w: "fill", h: "hug" },
-                      layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "center-left" },
-                    },
-                    children: [
+                  rowFrame(
+                    `${name} heading group`,
+                    { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", padding: flat, align: "center-left" },
+                    [
                       kit.part("label", { name: `${name} role`, text: name, size: "small", fit: "hug" }),
                       kit.part("code-mark", { name: `${name} heading`, code: title, emphasis: "emphasised" }),
                     ],
-                  },
+                  ),
                   ...(body === ""
                     ? [kit.part("label", { name: `${name} body`, text: "No body", size: "caption", emphasis: "muted" })]
                     : [
@@ -155,8 +140,8 @@ export const apiExample = defineBlock({
               },
             )
           }),
-        },
+        ),
       ],
-    }
+    )
   },
 })

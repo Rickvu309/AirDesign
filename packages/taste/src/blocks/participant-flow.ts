@@ -1,5 +1,5 @@
 import { filled, items, text, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, gridTrack, networkRules } from "./network.js"
 
@@ -146,32 +146,30 @@ export const participantFlow = defineBlock({
     const rows = counts({ eligibility: 0, split: 1, allocation: 2, followUp: 3, analysis: 4 })
     const finalCol = (arms.length - 1) * 2 + 1
     const entrySpan = arms.length > limits.standard ? 2 : 1
-    const splitAt = (name: string, col: number, colSpan = 1): LayoutFrame => ({
-      type: "frame",
-      name: `Split position: ${name}`,
-      props: {
-        cell: { row: rows.split, col, colSpan },
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
-      },
-      children: [gridTrack(name, { row: 0, col: 0 }, { w: 0, h: 0 })],
-    })
+    const splitAt = (name: string, col: number, colSpan = 1): LayoutFrame =>
+      rowFrame(
+        `Split position: ${name}`,
+        {
+          cell: { row: rows.split, col, colSpan },
+          sizing: { w: "fill", h: "hug" },
+          padding: flat,
+          align: "center-center",
+        },
+        [gridTrack(name, { row: 0, col: 0 }, { w: 0, h: 0 })],
+      )
     const phases: readonly { readonly title: string; readonly row: number; readonly label?: string }[] = [
       { title: "Enrolment", row: rows.eligibility },
       { title: "Allocation", row: rows.allocation },
       { title: "Follow-up", row: rows.followUp },
       { title: "Primary analysis", row: rows.analysis, label: "**Primary**\n**analysis**" },
     ]
-    const phaseLabels = phases.map(({ title, row, label }): LayoutFrame => ({
-      type: "frame",
-      name: `Phase slot: ${title}`,
-      props: {
-        cell: { row, col: 0 },
-        sizing: { w: "fill", h: "fill" },
-        layout: { mode: "column", gap: 0, padding: { ...flat, t: "{space.100}" }, align: "top-left" },
-      },
-      children: [kit.part("label", { name: `Phase: ${title}`, text: label ?? `**${title}**`, size: "caption" })],
-    }))
+    const phaseLabels = phases.map(({ title, row, label }): LayoutFrame =>
+      columnFrame(
+        `Phase slot: ${title}`,
+        { cell: { row, col: 0 }, sizing: { w: "fill", h: "fill" }, padding: { ...flat, t: "{space.100}" } },
+        [kit.part("label", { name: `Phase: ${title}`, text: label ?? `**${title}**`, size: "caption" })],
+      ),
+    )
     const paths = groups.flatMap((arm, at): Child[] => {
       const { key, name } = arm
       const n = (value: string, label: string) => count(value, "arms", `${name}: ${label}`)
@@ -228,39 +226,29 @@ export const participantFlow = defineBlock({
         link(followUp, analysis, "down"),
       ]
     })
-    return {
-      type: "frame",
-      name: "Participant flow",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: arms.length > limits.standard ? "{layout.region.body.w}" : "{layout.region.participantFlow.w}",
-          h: "{layout.region.participantFlow.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Participant flow",
+      {
+        box: originBox(
+          arms.length > limits.standard ? "{layout.region.body.w}" : "{layout.region.participantFlow.w}",
+          "{layout.region.participantFlow.h}",
+        ),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
+        padding: flat,
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: heading, size: "small" }),
         ...(caption.trim() ? [kit.part("label", { name: "Caption", text: caption, size: "caption" })] : []),
-        {
-          type: "frame",
-          name: "Trial flow",
-          props: {
+        gridFrame(
+          "Trial flow",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              gap: arms.length > limits.standard ? "{space.050}" : "{space.100}",
-              padding: arms.length > limits.standard ? flat : { ...flat, t: "{space.200}" },
-              columns: ["hug", ...arms.flatMap((_, at) => (at === 0 ? [{ fr: 1 }] : ["hug" as const, { fr: 1 }]))],
-              rows: ["hug", "hug", "hug", "hug", "hug"],
-            },
+            gap: arms.length > limits.standard ? "{space.050}" : "{space.100}",
+            padding: arms.length > limits.standard ? flat : { ...flat, t: "{space.200}" },
+            columns: ["hug", ...arms.flatMap((_, at) => (at === 0 ? [{ fr: 1 }] : ["hug" as const, { fr: 1 }]))],
+            rows: ["hug", "hug", "hug", "hug", "hug"],
           },
-          children: [
+          [
             gridTrack("Phase gutter", { row: 0, col: 0 }, { w: "{sizing.participantFlow.phase}", h: 0 }),
             ...arms
               .slice(1)
@@ -272,20 +260,15 @@ export const participantFlow = defineBlock({
                 ),
               ),
             ...phaseLabels,
-            {
-              type: "frame",
-              name: "Entry",
-              props: {
+            columnFrame(
+              "Entry",
+              {
                 cell: { row: rows.eligibility, col: 1, colSpan: entrySpan },
                 sizing: { w: "fill", h: "fill" },
-                layout: {
-                  mode: "column",
-                  gap: arms.length > limits.standard ? "{space.150}" : "{space.200}",
-                  padding: flat,
-                  align: "top-left",
-                },
+                gap: arms.length > limits.standard ? "{space.150}" : "{space.200}",
+                padding: flat,
               },
-              children: [
+              [
                 card(
                   "Eligibility",
                   [
@@ -301,7 +284,7 @@ export const participantFlow = defineBlock({
                 card("Randomisation", [`**${counted("Randomised", totalRandomised)}**`], 0, 0, "light", "hug"),
                 link("Eligibility", "Randomisation", "down"),
               ],
-            },
+            ),
             kit.part(
               "panel",
               {
@@ -333,8 +316,8 @@ export const participantFlow = defineBlock({
               direction: "right",
             }),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })

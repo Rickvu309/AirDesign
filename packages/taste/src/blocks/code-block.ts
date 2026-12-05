@@ -1,11 +1,18 @@
 import { textLayer } from "../parts/text-layer.js"
 import { BlockPropertyError, filled, items, counts } from "../block-props.js"
-import { drawBlock, type Child, type LayoutFrame, type PartNode } from "../block-tree.js"
+import {
+  drawBlock,
+  type Child,
+  type LayoutFrame,
+  type PartNode,
+  columnFrame,
+  originBox,
+  rowFrame,
+} from "../block-tree.js"
 import { codeExcerpt, codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 
 const limits = counts({ lines: 12, columns: 80, notes: 2 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const sample = [
   "function readyJobs(queue) {",
   "  const ready = queue.filter(job => {",
@@ -22,58 +29,34 @@ const sample = [
 function footnote(number: number, text: string) {
   const name = `Line ${String(number)} note`
   const look = { style: "body2", size: "{part.footnote.size}", color: { var: "text2" } } as const
-  return drawBlock({
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{part.footnote.gap}", padding: flat, align: "top-left" },
-    },
-    children: [
+  return drawBlock(
+    rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{part.footnote.gap}" }, [
       textLayer(
         { name: `${name} number`, text: `[${String(number)}]`, emphasis: "default" },
         { ...look, hug: true, figures: "tabular", bold: true },
       ),
       textLayer({ name: `${name} text`, text, emphasis: "default" }, { ...look, lastWordsTogether: true }),
-    ],
-  })
+    ]),
+  )
 }
 
 function besideListing(snippet: PartNode, notes: ReadonlyMap<number, Child>, lines: readonly string[]): LayoutFrame {
-  return {
-    type: "frame",
-    name: "Annotated listing",
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.related}", padding: flat, align: "top-left" },
-    },
-    children: [
-      snippet,
-      {
-        type: "frame",
-        name: "Line notes",
-        props: {
-          box: { x: 0, y: 0, w: "{sizing.codeBlock.notes}", h: 0, rotation: 0, flipH: false, flipV: false },
-          sizing: { w: "fixed", h: "hug" },
-          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-        },
-        children: lines.map((_, at) => {
-          const number = at + 1
-          const note = notes.get(number)
-          return {
-            type: "frame",
-            name: `Note at line ${String(number)}`,
-            props: {
-              box: { x: 0, y: 0, w: 0, h: "{part.code-snippet.height}", rotation: 0, flipH: false, flipV: false },
-              sizing: { w: "fill", h: "fixed" },
-              layout: { mode: "column", gap: 0, padding: flat, align: "center-left" },
-            },
-            children: note === undefined ? [] : [note],
-          }
-        }),
-      },
-    ],
-  }
+  return rowFrame("Annotated listing", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
+    snippet,
+    columnFrame(
+      "Line notes",
+      { box: originBox("{sizing.codeBlock.notes}", 0), sizing: { w: "fixed", h: "hug" } },
+      lines.map((_, at) => {
+        const number = at + 1
+        const note = notes.get(number)
+        return columnFrame(
+          `Note at line ${String(number)}`,
+          { box: originBox(0, "{part.code-snippet.height}"), sizing: { w: "fill", h: "fixed" }, align: "center-left" },
+          note === undefined ? [] : [note],
+        )
+      }),
+    ),
+  ])
 }
 
 export const codeBlock = defineBlock({
@@ -138,23 +121,14 @@ export const codeBlock = defineBlock({
     )
     const listingInset = "{space.300}"
 
-    return {
-      type: "frame",
-      name: "Code block",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.codeBlock.w}",
-          h: "{layout.region.codeBlock.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Code block",
+      {
+        box: originBox("{layout.region.codeBlock.w}", "{layout.region.codeBlock.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: beside ? "{space.400}" : "{gap.related}", padding: flat, align: "top-left" },
+        gap: beside ? "{space.400}" : "{gap.related}",
       },
-      children: [
+      [
         kit.part("code-mark", {
           name: "Introduction",
           before: "In ",
@@ -176,6 +150,6 @@ export const codeBlock = defineBlock({
         },
         ...(beside ? [] : notesByLine.values()),
       ],
-    }
+    )
   },
 })
