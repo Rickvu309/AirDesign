@@ -1,5 +1,5 @@
 import { BlockPropertyError, items, text, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ most: 3 })
@@ -58,19 +58,10 @@ export const theAsk = defineBlock({
       uses.length === 0
         ? []
         : [
-            {
-              type: "frame",
-              name: "Uses",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: {
-                  mode: "row",
-                  gap: "{gap.section}",
-                  padding: { t: 0, r: 0, b: 0, l: 0 },
-                  align: "top-left",
-                },
-              },
-              children: uses.map(({ amount, use }, at) =>
+            rowFrame(
+              "Uses",
+              { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}" },
+              uses.map(({ amount, use }, at) =>
                 kit.part(
                   "rule",
                   { name: `Use: ${keys[at]!}` },
@@ -99,28 +90,12 @@ export const theAsk = defineBlock({
                   },
                 ),
               ),
-            },
+            ),
           ]
-    return {
-      type: "frame",
-      name: "The ask",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.section}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
-        {
-          type: "frame",
-          name: "Headline",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{space.100}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-          },
-          children: headline,
-        },
-        ...used,
-      ],
-    }
+    return columnFrame(
+      "The ask",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      [columnFrame("Headline", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, headline), ...used],
+    )
   },
 })

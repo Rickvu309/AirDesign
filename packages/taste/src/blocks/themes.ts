@@ -1,10 +1,8 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 6, quoteWords: 33 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Theme = Item<"theme" | "quote" | "by", "raised">
 
 const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
@@ -83,28 +81,18 @@ export const themes = defineBlock({
           ? []
           : [kit.part("tag", { name: `Raised: ${key}`, text: raised.trim(), appearance: "caption" })]
       const quoted = quote.trim() !== ""
-      const named: Child = {
-        type: "frame",
-        name: `Theme: ${key}`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          cell: { row: at, col: 0 },
-          layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-        },
-        children: [
+      const named: Child = columnFrame(
+        `Theme: ${key}`,
+        { sizing: { w: "fill", h: "hug" }, cell: { row: at, col: 0 }, gap: "{space.100}" },
+        [
           kit.part("header", { name: `Finding: ${key}`, text: theme.trim(), size: "smaller", lastWords: "together" }),
           ...(quoted ? count : []),
         ],
-      }
-      const said: Child = {
-        type: "frame",
-        name: `Evidence: ${key}`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          cell: { row: at, col: 1 },
-          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-        },
-        children: quoted
+      )
+      const said: Child = columnFrame(
+        `Evidence: ${key}`,
+        { sizing: { w: "fill", h: "hug" }, cell: { row: at, col: 1 } },
+        quoted
           ? [
               kit.part("quote", {
                 name: `Quote: ${key}`,
@@ -115,24 +103,19 @@ export const themes = defineBlock({
               }),
             ]
           : count,
-      }
+      )
       return [named, said]
     })
-    return {
-      type: "frame",
-      name: "Themes",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Themes",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: [{ fr: "{layout.region.themes.nameShare}" }, { fr: "{layout.region.themes.quoteShare}" }],
-          rows: given.map(() => "hug" as const),
-          gap: "{gap.section}",
-          padding: flat,
-        },
+        columns: [{ fr: "{layout.region.themes.nameShare}" }, { fr: "{layout.region.themes.quoteShare}" }],
+        rows: given.map(() => "hug" as const),
+        gap: "{gap.section}",
       },
-      children: laid,
-    }
+      laid,
+    )
   },
 })

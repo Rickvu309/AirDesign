@@ -1,13 +1,10 @@
 import { BlockPropertyError, type Entry, filled, keysOf, picture, records, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 export const teamRules = counts({ fewest: 2, oneRow: 5, most: 10, listed: 16 })
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Member = { readonly name: string; readonly role: string; readonly detail: string; readonly picture: string }
 
 const refuse = (note: string): never => {
@@ -36,36 +33,28 @@ function personOf(kit: Kit, member: Member, key: string, at: number, columns: nu
     {
       cell: { row: Math.floor(at / columns), col: at % columns },
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{space.300}", padding: flat, align: "top-center" },
+      layout: { mode: "column", gap: "{space.300}", padding: noPadding, align: "top-center" },
       children: [
         kit.part("avatar", { name: `${name} photo`, person: member.name, picture: member.picture, size }),
-        {
-          type: "frame",
-          name: `${name} words`,
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{space.050}", padding: flat, align: "top-center" },
-          },
-          children: [
-            kit.part("header", { name: `${name} name`, text: member.name, size: "smaller", align: "center" }),
-            kit.part("label", {
-              name: `${name} role`,
-              text: member.role,
-              size: "caption",
-              align: "center",
-            }),
-            ...(member.detail === ""
-              ? []
-              : [
-                  kit.part("caption", {
-                    name: `${name} detail`,
-                    text: member.detail,
-                    size: "compact",
-                    align: "center",
-                  }),
-                ]),
-          ],
-        },
+        columnFrame(`${name} words`, { sizing: { w: "fill", h: "hug" }, gap: "{space.050}", align: "top-center" }, [
+          kit.part("header", { name: `${name} name`, text: member.name, size: "smaller", align: "center" }),
+          kit.part("label", {
+            name: `${name} role`,
+            text: member.role,
+            size: "caption",
+            align: "center",
+          }),
+          ...(member.detail === ""
+            ? []
+            : [
+                kit.part("caption", {
+                  name: `${name} detail`,
+                  text: member.detail,
+                  size: "compact",
+                  align: "center",
+                }),
+              ]),
+        ]),
       ],
     },
   )
@@ -98,33 +87,23 @@ export const teamGrid = defineBlock({
     const rows = Math.ceil(members.length / columns)
     const size = rows === 1 ? "large" : "medium"
     const keys = keysOf(members.map(({ name }) => name))
-    return {
-      type: "frame",
-      name: "Team grid",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.section}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Team grid",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.section}" },
+      [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        {
-          type: "frame",
-          name: "People",
-          props: {
+        gridFrame(
+          "People",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-              rows: Array.from({ length: rows }, () => "hug" as const),
-              gap: "{gap.section}",
-              padding: flat,
-            },
+            columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+            rows: Array.from({ length: rows }, () => "hug" as const),
+            gap: "{gap.section}",
           },
-          children: members.map((member, at) => personOf(kit, member, keys[at]!, at, columns, size)),
-        },
+          members.map((member, at) => personOf(kit, member, keys[at]!, at, columns, size)),
+        ),
       ],
-    }
+    )
   },
   advice: "Show fewer people, or shorten their roles and details.",
 })

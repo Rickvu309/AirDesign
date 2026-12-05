@@ -1,9 +1,9 @@
 import { BlockPropertyError, choice, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 
 const letters = ["A", "B", "C", "D", "E"] as const
 const rules = counts({ fewest: 3, inputLimit: 20 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const negative = /\b(?:not|except|never)\b/giu
 const strongOrNegative = /\*\*[^*]+\*\*|__[^_]+__|\b(?:not|except|never)\b/giu
 
@@ -52,23 +52,14 @@ export const quizQuestion = defineBlock({
       )
 
     const keys = keysOf(choices)
-    return {
-      type: "frame",
-      name: "Quiz question",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.quizQuestion.w}",
-          h: "{layout.region.quizQuestion.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Quiz question",
+      {
+        box: originBox("{layout.region.quizQuestion.w}", "{layout.region.quizQuestion.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+        gap: "{gap.group}",
       },
-      children: [
+      [
         kit.part("header", {
           name: "Stem",
           text: stem.replace(strongOrNegative, (word) =>
@@ -76,71 +67,51 @@ export const quizQuestion = defineBlock({
           ),
           lastWords: "together",
         }),
-        {
-          type: "frame",
-          name: "Alternatives",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-          },
-          children: choices.map((option, at) => {
+        columnFrame(
+          "Alternatives",
+          { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
+          choices.map((option, at) => {
             const letter = letters[at]!
-            return {
-              type: "frame",
-              name: `Choice: ${keys[at]!}`,
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "row", gap: "{space.075}", padding: flat, align: "top-left" },
-              },
-              children: [
-                kit.part(
-                  "marker-number",
-                  { name: "Letter", letter, emphasis: "muted", treatment: "letter" },
-                  {
-                    box: {
-                      x: 0,
-                      y: 0,
-                      w: "{sizing.quizQuestion.marker}",
-                      h: 0,
-                      rotation: 0,
-                      flipH: false,
-                      flipV: false,
-                    },
-                    sizing: { w: "fixed", h: "hug" },
-                  },
-                ),
-                kit.part("list-item", { name: "Option", text: option, size: "minor", presentation: "plain" }),
-                ...(answerKey === letter
-                  ? [
-                      {
-                        type: "frame" as const,
-                        name: "Answer key",
-                        props: {
-                          sizing: { w: "hug" as const, h: "hug" as const },
-                          layout: {
-                            mode: "row" as const,
-                            gap: "{gap.related}" as const,
-                            padding: flat,
-                            align: "center-left" as const,
-                          },
+            return rowFrame(`Choice: ${keys[at]!}`, { sizing: { w: "fill", h: "hug" }, gap: "{space.075}" }, [
+              kit.part(
+                "marker-number",
+                { name: "Letter", letter, emphasis: "muted", treatment: "letter" },
+                {
+                  box: originBox("{sizing.quizQuestion.marker}", 0),
+                  sizing: { w: "fixed", h: "hug" },
+                },
+              ),
+              kit.part("list-item", { name: "Option", text: option, size: "minor", presentation: "plain" }),
+              ...(answerKey === letter
+                ? [
+                    {
+                      type: "frame" as const,
+                      name: "Answer key",
+                      props: {
+                        sizing: { w: "hug" as const, h: "hug" as const },
+                        layout: {
+                          mode: "row" as const,
+                          gap: "{gap.related}" as const,
+                          padding: noPadding,
+                          align: "center-left" as const,
                         },
-                        children: [
-                          kit.part("tick-box", { name: "Tick", state: "done" }),
-                          kit.part("label", {
-                            name: "Correct answer",
-                            text: "Correct answer",
-                            fit: "hug",
-                            size: "caption",
-                          }),
-                        ],
                       },
-                    ]
-                  : []),
-              ],
-            }
+                      children: [
+                        kit.part("tick-box", { name: "Tick", state: "done" }),
+                        kit.part("label", {
+                          name: "Correct answer",
+                          text: "Correct answer",
+                          fit: "hug",
+                          size: "caption",
+                        }),
+                      ],
+                    },
+                  ]
+                : []),
+            ])
           }),
-        },
+        ),
       ],
-    }
+    )
   },
 })

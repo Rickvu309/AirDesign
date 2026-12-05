@@ -1,5 +1,5 @@
 import { BlockPropertyError, filled, items, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, stacked, underRule } from "./table.js"
 
@@ -131,7 +131,7 @@ export const rankingTable = defineBlock({
       type: "frame",
       name: "Ranking table",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: stacked,
       },

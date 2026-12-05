@@ -1,5 +1,6 @@
 import { BlockPropertyError, filled, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const rules = counts({ words: 12 })
 
@@ -35,21 +36,16 @@ export const question = defineBlock({
         "question",
         "question: cut the question to about ten words and move the context to followUp, beneath it. The type stays large.",
       )
-    return {
-      type: "frame",
-      name: "Question",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.reading.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.400}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Question",
+      { box: originBox("{layout.region.reading.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.400}" },
+      [
         ...(lead.trim() === "" ? [] : [kit.part("kicker", { name: "Lead", text: lead.trim() })]),
         kit.part("header", { name: "Asked", text: words, size: "large", lastWords: "together" }),
         ...(followUp.trim() === ""
           ? []
           : [kit.part("label", { name: "Follow-up", text: followUp.trim(), emphasis: "muted" })]),
       ],
-    }
+    )
   },
 })

@@ -1,8 +1,6 @@
 import { BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const rules = counts({ fewest: 2, most: 6, columns: 3, points: 2 })
 const sample = [
   { caption: "The quay crane lifts the container ashore" },
@@ -38,7 +36,7 @@ export const storyboard = defineBlock({
       type: "frame",
       name: `Gutter ${String(at + 1)}`,
       props: {
-        box: { x: 0, y: 0, w: gutter, h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox(gutter, 0),
         sizing: { w: "fixed", h: "fixed" },
         cell: { row: 0, col: at * 2 + 1 },
       },
@@ -57,20 +55,10 @@ export const storyboard = defineBlock({
     })
     const rows = Array.from({ length: Math.ceil(numbered.length / columns) }, (_, row): LayoutFrame => {
       const items = numbered.slice(row * columns, (row + 1) * columns)
-      return {
-        type: "frame",
-        name: `Scene row ${String(row + 1)}`,
-        props: {
-          sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "grid",
-            columns: tracks,
-            rows: [{ fr: 1 }, "hug"],
-            gap: 0,
-            padding: flat,
-          },
-        },
-        children: [
+      return gridFrame(
+        `Scene row ${String(row + 1)}`,
+        { sizing: { w: "fill", h: "fill" }, columns: tracks, rows: [{ fr: 1 }, "hug"] },
+        [
           ...gutters,
           ...items.flatMap(({ picture, caption, name, number }, at) => {
             const col = at * 2
@@ -81,7 +69,7 @@ export const storyboard = defineBlock({
                 {
                   cell: { row: 0, col },
                   sizing: { w: "fill", h: "fill" },
-                  layout: { mode: "column", gap: 0, padding: flat, align: "center-center" },
+                  layout: { mode: "column", gap: 0, padding: noPadding, align: "center-center" },
                   children: [
                     picture === ""
                       ? kit.part("label", {
@@ -94,46 +82,32 @@ export const storyboard = defineBlock({
                   ],
                 },
               ),
-              {
-                type: "frame",
-                name: `${name} caption row`,
-                props: {
+              rowFrame(
+                `${name} caption row`,
+                {
                   cell: { row: 1, col },
                   sizing: { w: "fill", h: "hug" },
-                  layout: {
-                    mode: "row",
-                    gap: "{gap.related}",
-                    padding: { ...flat, t: "{space.100}" },
-                    align: "top-left",
-                  },
+                  gap: "{gap.related}",
+                  padding: { ...noPadding, t: "{space.100}" },
                 },
-                children: [
+                [
                   kit.part("marker-number", { name: `${name} number`, number }),
                   kit.part("caption", { name: `${name} caption`, text: caption }),
                 ],
-              } satisfies LayoutFrame,
+              ) satisfies LayoutFrame,
             ]
           }),
         ],
-      }
+      )
     })
-    return {
-      type: "frame",
-      name: "Storyboard",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.storyboard.w}",
-          h: "{layout.region.storyboard.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Storyboard",
+      {
+        box: originBox("{layout.region.storyboard.w}", "{layout.region.storyboard.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{space.200}", padding: flat, align: "top-left" },
+        gap: "{space.200}",
       },
-      children: [kit.part("header", { name: "Scenario", text: title, size: "small" }), ...rows],
-    }
+      [kit.part("header", { name: "Scenario", text: title, size: "small" }), ...rows],
+    )
   },
 })

@@ -1,4 +1,4 @@
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { BlockPropertyError, filled, itemOrder, items, keysOf, text, counts as itemCounts } from "../block-props.js"
 import type { ListMarker, Property } from "../block-props.js"
@@ -12,8 +12,6 @@ const marker: Property<ListMarker | "plain"> = {
 }
 
 const wordsIn = (words: string) => words.split(/\s+/).filter((word) => word !== "").length
-
-const flat = { t: 0, r: 0, b: 0, l: 0 }
 const leadLine = filled("")
 
 function takeaway(
@@ -43,34 +41,17 @@ function takeaway(
   const supporting: readonly Child[] =
     marker === "bullet" && note.length > 0
       ? [
-          {
-            type: "frame",
-            name: `${name} support inset`,
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "column", gap: 0, padding: { ...flat, l: bulletInset }, align: "top-left" },
-            },
-            children: note,
-          },
+          columnFrame(
+            `${name} support inset`,
+            { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, l: bulletInset } },
+            note,
+          ),
         ]
       : note
-  return {
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: beside, padding: flat, align: "top-left" },
-    },
-    children: [
-      ...badge,
-      {
-        type: "frame",
-        name: `${name} words`,
-        props: { sizing: { w: "fill", h: "hug" }, layout: { mode: "column", gap, padding: flat, align: "top-left" } },
-        children: [statement, ...supporting],
-      },
-    ],
-  }
+  return rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: beside }, [
+    ...badge,
+    columnFrame(`${name} words`, { sizing: { w: "fill", h: "hug" }, gap }, [statement, ...supporting]),
+  ])
 }
 
 export const takeaways = defineBlock({
@@ -128,15 +109,10 @@ export const takeaways = defineBlock({
         "takeaways: six or more points take leads only. Empty every support, or keep five points.",
       )
     const keys = keysOf(points.map(({ lead }) => lead))
-    return {
-      type: "frame",
-      name: "Takeaways",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Takeaways",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title.trim() })]),
         ...points.map(({ lead, support }, at) =>
           kit.part(
@@ -158,6 +134,6 @@ export const takeaways = defineBlock({
           ),
         ),
       ],
-    }
+    )
   },
 })

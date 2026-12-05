@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, filled, gridMost, list, text, type Values, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { ratingLevels } from "../parts/rating.js"
 import type { states } from "../parts/status-mark.js"
@@ -155,16 +155,15 @@ function scorecardFrame(block: string, root: string, { rows, scale, key }: Score
     ]),
   )
   const group = (said: string): readonly Child[] => [
-    {
-      type: "frame",
-      name: names[0] ?? "",
-      props: {
+    rowFrame(
+      names[0] ?? "",
+      {
         cell: { row: 0, col: 0, colSpan: header.length },
         sizing: { w: "fill", h: "fill" },
-        layout: { mode: "row", gap: 0, padding: { t: band, r: 0, b: band, l: 0 }, align: "top-left" },
+        padding: { t: band, r: 0, b: band, l: 0 },
       },
-      children: [kit.part("cell", { name: "Name", text: said, weight: "bold" })],
-    },
+      [kit.part("cell", { name: "Name", text: said, weight: "bold" })],
+    ),
   ]
   const item = (row: readonly string[]): readonly Child[] =>
     row.map((said, column) =>

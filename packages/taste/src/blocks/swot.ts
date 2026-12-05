@@ -1,8 +1,6 @@
 import { itemOrder, BlockPropertyError, text, counts as itemCounts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const counts = itemCounts({ points: 6 })
 const none = "None identified"
 
@@ -76,20 +74,14 @@ export const swot = defineBlock({
         },
       )
     })
-    return {
-      type: "frame",
-      name: "SWOT",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return columnFrame(
+      "SWOT",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "column",
-          gap: form === "compact" ? "{gap.group}" : "{space.075}",
-          padding: flat,
-          align: "top-left",
-        },
+        gap: form === "compact" ? "{gap.group}" : "{space.075}",
       },
-      children: [
+      [
         ...(props.subject === ""
           ? []
           : [
@@ -99,23 +91,18 @@ export const swot = defineBlock({
                 size: form === "compact" ? "eyebrow" : "regular",
               }),
             ]),
-        {
-          type: "frame",
-          name: "Groups",
-          props: {
+        gridFrame(
+          "Groups",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: [{ fr: 1 }, { fr: 1 }],
-              rows: ["hug", "hug"],
-              gap: "{space.200}",
-              padding: flat,
-            },
+            columns: [{ fr: 1 }, { fr: 1 }],
+            rows: ["hug", "hug"],
+            gap: "{space.200}",
           },
-          children: cells,
-        },
+          cells,
+        ),
       ],
-    }
+    )
   },
   advice:
     "Cut each group to the points that decide the position, or give the fullest group its own slide and keep the four groups as the summary.",

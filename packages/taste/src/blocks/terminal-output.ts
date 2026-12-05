@@ -2,6 +2,7 @@ import { BlockPropertyError, filled, text, counts } from "../block-props.js"
 import { codeLines } from "../code-property.js"
 import { defineBlock } from "./define-block.js"
 import { flat } from "./network.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const limits = counts({ input: 2, output: 12, columns: 64 })
 const advice = "Use a relevant excerpt or a separate slide. Use api-example to pair an HTTP request with its response."
@@ -63,23 +64,15 @@ export const terminalOutput = defineBlock({
     if ((placeholder !== "") !== filled("").accepts(placeholderMeaning))
       refuse("placeholderMeaning", "supply a one-line explanation with a placeholder, or leave both fields empty")
 
-    return {
-      type: "frame",
-      name: "Terminal output",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.terminalOutput.w}",
-          h: "{layout.region.terminalOutput.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Terminal output",
+      {
+        box: originBox("{layout.region.terminalOutput.w}", "{layout.region.terminalOutput.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
+        gap: "{space.100}",
+        padding: flat,
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: heading, size: "regular" }),
         kit.part(
           "panel",
@@ -126,6 +119,6 @@ export const terminalOutput = defineBlock({
             ]),
         kit.part("label", { name: "Check", text: check, size: "caption" }),
       ],
-    }
+    )
   },
 })

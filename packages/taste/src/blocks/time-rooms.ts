@@ -1,12 +1,11 @@
 import { fixedFacts } from "../fixed-facts.js"
 import type { Kit } from "../parts/define-part.js"
-import type { Child, LayoutFrame, LayoutProps } from "../block-tree.js"
+import { type Child, type LayoutFrame, type LayoutProps, gridFrame } from "../block-tree.js"
 
 export const calendar = { year: fixedFacts.monthsPerYear, quarter: fixedFacts.monthsPerQuarter }
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const monthPattern = /^(\d{4})-(0[1-9]|1[0-2])$/
 const quarterPattern = /^(\d{4})-Q([1-4])$/
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const gutter = "{space.150}" as const
 
 export type Dated = { readonly at: number; readonly words: string }
@@ -55,23 +54,17 @@ export function roomGrid(
     col: edges.indexOf(from),
     colSpan: edges.indexOf(to) - edges.indexOf(from),
   })
-  return {
-    type: "frame",
+  return gridFrame(
     name,
-    props: {
+    {
       sizing: { w: "fill", h: "hug" },
-      layout: {
-        mode: "grid",
-        columns: edges.slice(1).map((edge, at) => ({
-          fr: Math.max(leastColumn, ((edge - edges[at]!) / span) * fixedFacts.percentPerWhole),
-        })),
-        rows: ["hug"],
-        gap: 0,
-        padding: none,
-      },
+      columns: edges.slice(1).map((edge, at) => ({
+        fr: Math.max(leastColumn, ((edge - edges[at]!) / span) * fixedFacts.percentPerWhole),
+      })),
+      rows: ["hug"],
     },
-    children: fill(cell),
-  }
+    fill(cell),
+  )
 }
 
 export const insetOf = ({ align }: Room) => ({

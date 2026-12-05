@@ -1,10 +1,8 @@
 import { BlockPropertyError, filled, focusIn, items, keysOf, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 3, most: 7 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 export const spectrum = defineBlock({
   name: "spectrum",
   need: "compare",
@@ -45,79 +43,69 @@ export const spectrum = defineBlock({
       )
     const count = positions.length
     const half = Math.ceil(count / 2)
-    const pole = (words: string, at: number, span: number, align: "left" | "right"): Child => ({
-      type: "frame",
-      name: align === "left" ? "Left end" : "Right end",
-      props: {
-        cell: { row: 0, col: at, colSpan: span },
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: 0, padding: flat, align: align === "left" ? "bottom-left" : "bottom-right" },
-      },
-      children: [kit.part("label", { name: "Words", text: words, size: "small", align, fit: "hug" })],
-    })
+    const pole = (words: string, at: number, span: number, align: "left" | "right"): Child =>
+      rowFrame(
+        align === "left" ? "Left end" : "Right end",
+        {
+          cell: { row: 0, col: at, colSpan: span },
+          sizing: { w: "fill", h: "hug" },
+          align: align === "left" ? "bottom-left" : "bottom-right",
+        },
+        [kit.part("label", { name: "Words", text: words, size: "small", align, fit: "hug" })],
+      )
     const band = kit.part("track", { name: "Band", treatment: "band" }, { cell: { row: 1, col: 0, colSpan: count } })
     const lit = (at: number) => wanted !== "" && positions[at]!.name.trim() === wanted
-    const pins = positions.map((_, at): Child => ({
-      type: "frame",
-      name: `Pin: ${keys[at]!}`,
-      props: {
-        cell: { row: 1, col: at },
-        sizing: { w: "fill", h: "fill" },
-        layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
-      },
-      children: [kit.part("point", { name: "Point", treatment: "pin", emphasis: lit(at) ? "emphasised" : "default" })],
-    }))
-    const words = positions.map(({ name, caption }, at): Child => ({
-      type: "frame",
-      name: `Position: ${keys[at]!}`,
-      props: {
-        cell: { row: 2, col: at },
-        sizing: { w: "fill", h: "hug" },
-        layout: {
-          mode: "column",
+    const pins = positions.map((_, at): Child =>
+      rowFrame(
+        `Pin: ${keys[at]!}`,
+        { cell: { row: 1, col: at }, sizing: { w: "fill", h: "fill" }, align: "center-center" },
+        [kit.part("point", { name: "Point", treatment: "pin", emphasis: lit(at) ? "emphasised" : "default" })],
+      ),
+    )
+    const words = positions.map(({ name, caption }, at): Child =>
+      columnFrame(
+        `Position: ${keys[at]!}`,
+        {
+          cell: { row: 2, col: at },
+          sizing: { w: "fill", h: "hug" },
           gap: "{space.100}",
-          padding: { ...flat, l: "{space.100}", r: "{space.100}" },
+          padding: { ...noPadding, l: "{space.100}", r: "{space.100}" },
           align: "top-center",
         },
-      },
-      children: [
-        kit.part("label", {
-          name: "Name",
-          text: name.trim(),
-          size: "small",
-          align: "center",
-          emphasis: lit(at) ? "emphasised" : "default",
-        }),
-        ...(caption.trim() === ""
-          ? []
-          : [
-              kit.part("caption", {
-                name: "Caption",
-                text: caption.trim(),
-                size: "compact",
-                ink: "inherit",
-                align: "center",
-              }),
-            ]),
-        ...(lit(at) ? [kit.part("tag", { name: "Current", text: "Current", emphasis: "emphasised" })] : []),
-      ],
-    }))
-    return {
-      type: "frame",
-      name: "Spectrum",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        [
+          kit.part("label", {
+            name: "Name",
+            text: name.trim(),
+            size: "small",
+            align: "center",
+            emphasis: lit(at) ? "emphasised" : "default",
+          }),
+          ...(caption.trim() === ""
+            ? []
+            : [
+                kit.part("caption", {
+                  name: "Caption",
+                  text: caption.trim(),
+                  size: "compact",
+                  ink: "inherit",
+                  align: "center",
+                }),
+              ]),
+          ...(lit(at) ? [kit.part("tag", { name: "Current", text: "Current", emphasis: "emphasised" })] : []),
+        ],
+      ),
+    )
+    return gridFrame(
+      "Spectrum",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: positions.map(() => ({ fr: 1 })),
-          rows: ["hug", "hug", "hug"],
-          gap: "{space.200}",
-          padding: flat,
-        },
+        columns: positions.map(() => ({ fr: 1 })),
+        rows: ["hug", "hug", "hug"],
+        gap: "{space.200}",
       },
-      children: [pole(left, 0, half, "left"), pole(right, half, count - half, "right"), band, ...pins, ...words],
-    }
+      [pole(left, 0, half, "left"), pole(right, half, count - half, "right"), band, ...pins, ...words],
+    )
   },
   advice: "Group neighbouring positions into at most three named tiers, or cut to the positions the message needs.",
 })

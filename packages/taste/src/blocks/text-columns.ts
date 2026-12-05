@@ -1,10 +1,8 @@
 import { BlockPropertyError, type Item, items, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, gridFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ fewest: 2, most: 4, words: 60 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
-
 type Column = Item<"heading" | "text">
 
 const wordsIn = (said: string) => said.split(/\s+/).filter((word) => word !== "").length
@@ -90,7 +88,7 @@ export const textColumns = defineBlock({
       layout: {
         mode: "column" as const,
         gap: 0,
-        padding: { ...flat, r: "{space.500}" as const },
+        padding: { ...noPadding, r: "{space.500}" as const },
         align: "top-left" as const,
       },
     })
@@ -115,21 +113,16 @@ export const textColumns = defineBlock({
         children: [kit.part("note", { name: `Text: ${keys[at]!}`, text: text.trim() })],
       },
     ])
-    return {
-      type: "frame",
-      name: "Text columns",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Text columns",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: columns.map(() => ({ fr: 1 })),
-          rows: ["hug", "hug"],
-          gap: "{gap.related}",
-          padding: flat,
-        },
+        columns: columns.map(() => ({ fr: 1 })),
+        rows: ["hug", "hug"],
+        gap: "{gap.related}",
       },
-      children: laid,
-    }
+      laid,
+    )
   },
 })

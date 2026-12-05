@@ -9,7 +9,7 @@ import {
   text,
   counts,
 } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { stateOf } from "./phases.js"
@@ -18,7 +18,6 @@ const rules = counts({ fewest: 3, most: 8, perStage: 3, gateAfter: 2, halves: 2 
 
 type Stage = Item<"name" | "activities">
 type Gate = Item<"name" | "criteria">
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const toBeDefined = "To be defined"
 const toBeAgreed = "Criteria to be agreed"
 
@@ -58,15 +57,16 @@ const stageColumn = (at: number) => at * rules.perStage
 const gateColumn = (at: number) => at * rules.perStage + rules.gateAfter
 
 function gateWords(kit: Kit, { name, criteria }: Gate, key: string, at: number, passed: boolean): LayoutFrame {
-  return {
-    type: "frame",
-    name: `Decision: ${key}`,
-    props: {
+  return columnFrame(
+    `Decision: ${key}`,
+    {
       cell: { row: 0, col: gateColumn(at) - 1, colSpan: rules.perStage },
       sizing: { w: "fill", h: "fill" },
-      layout: { mode: "column", gap: "{space.050}", padding: { ...flat, b: "{space.400}" }, align: "bottom-center" },
+      gap: "{space.050}",
+      padding: { ...noPadding, b: "{space.400}" },
+      align: "bottom-center",
     },
-    children: [
+    [
       kit.part("label", {
         name: `Standing: ${key}`,
         text: `Gate ${String(at + 1)} · ${passed ? "Passed" : "Go / no-go"}`,
@@ -83,19 +83,14 @@ function gateWords(kit: Kit, { name, criteria }: Gate, key: string, at: number, 
         align: "center",
       }),
     ],
-  }
+  )
 }
 
 function gateMark(kit: Kit, key: string, at: number, passed: boolean): LayoutFrame {
-  return {
-    type: "frame",
-    name: `Mark: ${key}`,
-    props: {
-      cell: { row: 1, col: gateColumn(at) },
-      sizing: { w: "hug", h: "fill" },
-      layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
-    },
-    children: [
+  return rowFrame(
+    `Mark: ${key}`,
+    { cell: { row: 1, col: gateColumn(at) }, sizing: { w: "hug", h: "fill" }, align: "center-center" },
+    [
       kit.part("milestone", {
         name: `Diamond: ${key}`,
         shape: "diamond",
@@ -103,7 +98,7 @@ function gateMark(kit: Kit, key: string, at: number, passed: boolean): LayoutFra
         state: passed ? "done" : "planned",
       }),
     ],
-  }
+  )
 }
 
 function stageDetail(
@@ -113,15 +108,14 @@ function stageDetail(
   at: number,
   { state, marker }: { readonly state: string; readonly marker: ListMarker },
 ): LayoutFrame {
-  return {
-    type: "frame",
-    name: `Detail: ${key}`,
-    props: {
+  return columnFrame(
+    `Detail: ${key}`,
+    {
       cell: { row: 2, col: stageColumn(at), colSpan: rules.halves },
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+      gap: "{gap.related}",
     },
-    children: [
+    [
       ...(state === ""
         ? []
         : [kit.part("label", { name: `State: ${key}`, text: state, size: "small", emphasis: "muted" })]),
@@ -132,7 +126,7 @@ function stageDetail(
         marker,
       }),
     ],
-  }
+  )
 }
 
 export const stageGate = defineBlock({
@@ -189,24 +183,19 @@ export const stageGate = defineBlock({
     const now = names.indexOf(focusIn("stage-gate", current.trim(), names))
     const keys = keysOf(names)
     const gateKeys = keysOf(gates.map(({ name }) => name))
-    return {
-      type: "frame",
-      name: "Stage gate",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Stage gate",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: names.flatMap((_, at) => [
-            ...Array.from({ length: rules.halves }, () => ({ fr: 1 })),
-            ...(at === names.length - 1 ? [] : ["hug" as const]),
-          ]),
-          rows: ["hug", "hug", "hug"],
-          gap: "{gap.related}",
-          padding: flat,
-        },
+        columns: names.flatMap((_, at) => [
+          ...Array.from({ length: rules.halves }, () => ({ fr: 1 })),
+          ...(at === names.length - 1 ? [] : ["hug" as const]),
+        ]),
+        rows: ["hug", "hug", "hug"],
+        gap: "{gap.related}",
       },
-      children: [
+      [
         ...gates.flatMap((gate, at): Child[] => [
           gateWords(kit, gate, gateKeys[at]!, at, at < now),
           gateMark(kit, gateKeys[at]!, at, at < now),
@@ -226,6 +215,6 @@ export const stageGate = defineBlock({
         ),
         ...stages.map((stage, at) => stageDetail(kit, stage, keys[at]!, at, { state: stateOf(at, now), marker })),
       ],
-    }
+    )
   },
 })

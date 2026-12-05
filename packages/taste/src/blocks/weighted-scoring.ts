@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, gridMost, keysOf, list, share, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, stacked, underRule } from "./table.js"
 
@@ -214,7 +214,7 @@ export const weightedScoring = defineBlock({
       type: "frame",
       name: "Weighted scoring",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: { ...stacked, gap: "{space.200}" },
       },

@@ -1,10 +1,8 @@
 import { BlockPropertyError, choice, type Emphasis, focusIn, items, names, text, keysOf } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { monthOf, periodGrid, periodName, periods, periodsOf, rowsOf, timeGrid, wordsOf } from "./month-periods.js"
-
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const sides = { t: 0, r: "{space.200}", b: 0, l: "{space.200}" } as const
 const nameColumn = {
   x: 0,
@@ -20,28 +18,17 @@ const lightOf = (focus: string, label: string): Emphasis =>
   focus === "" ? "default" : label === focus ? "emphasised" : "muted"
 
 function nameOf(kit: Kit, column: string, name: string, words: string, top: "{space.150}" | 0): LayoutFrame {
-  return {
-    type: "frame",
-    name: column,
-    props: {
-      box: nameColumn,
-      sizing: { w: "fixed", h: "hug" },
-      layout: { mode: "column", gap: 0, padding: { ...none, t: top }, align: "top-left" },
-    },
-    children: [kit.part("label", { name, text: words, size: "small", align: "right" })],
-  }
+  return columnFrame(column, { box: nameColumn, sizing: { w: "fixed", h: "hug" }, padding: { ...noPadding, t: top } }, [
+    kit.part("label", { name, text: words, size: "small", align: "right" }),
+  ])
 }
 
 function row(name: string, top: "{space.200}" | 0, bottom: "{space.100}" | 0, children: readonly Child[]): LayoutFrame {
-  return {
-    type: "frame",
+  return rowFrame(
     name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{gap.group}", padding: { ...sides, t: top, b: bottom }, align: "top-left" },
-    },
+    { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", padding: { ...sides, t: top, b: bottom } },
     children,
-  }
+  )
 }
 
 export const roadmap = defineBlock({
@@ -166,21 +153,17 @@ export const roadmap = defineBlock({
           ...lane.map(({ key, span, light }) =>
             kit.part("range-bar", { name: `Bar: ${key}`, emphasis: light }, { cell: cell(span) }),
           ),
-          ...lane.map(({ key, place, label, align }): LayoutFrame => ({
-            type: "frame",
-            name: `Item: ${key}`,
-            props: {
-              cell: cell(place),
-              sizing: { w: "fill", h: "hug" },
-              layout: {
-                mode: "column",
-                gap: 0,
+          ...lane.map(({ key, place, label, align }): LayoutFrame =>
+            columnFrame(
+              `Item: ${key}`,
+              {
+                cell: cell(place),
+                sizing: { w: "fill", h: "hug" },
                 padding: { t: "{space.150}", r: "{space.150}", b: "{space.150}", l: "{space.150}" },
-                align: "top-left",
               },
-            },
-            children: [kit.part("label", { name: `Label: ${key}`, text: label, size: "caption", align })],
-          })),
+              [kit.part("label", { name: `Label: ${key}`, text: label, size: "caption", align })],
+            ),
+          ),
         ],
         0,
         open,
@@ -202,15 +185,11 @@ export const roadmap = defineBlock({
           },
           children: [
             nameOf(kit, `Name column: ${themeKeys[at]!}`, `Name: ${themeKeys[at]!}`, theme, "{space.150}"),
-            {
-              type: "frame",
-              name: "Lanes",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
-              },
-              children: rowsOf(placed.filter((item) => item.theme === theme)).map(laneOf),
-            },
+            columnFrame(
+              "Lanes",
+              { sizing: { w: "fill", h: "hug" } },
+              rowsOf(placed.filter((item) => item.theme === theme)).map(laneOf),
+            ),
           ],
         },
       )
@@ -229,63 +208,47 @@ export const roadmap = defineBlock({
         : [
             row("Milestones", "{space.200}", 0, [
               nameOf(kit, "Milestones name column", "Milestones name", milestonesName, 0),
-              {
-                type: "frame",
-                name: "Dates",
-                props: {
-                  sizing: { w: "fill", h: "hug" },
-                  layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
-                },
-                children: [
-                  timeGrid(
-                    "Track",
-                    notes.map(({ span }) => span),
-                    total,
-                    ({ cell }) => [
-                      kit.part("time-axis", { name: "Axis" }, { cell: cell({ from: 0, to: total }) }),
-                      ...notes.map(({ key, span, light }): LayoutFrame => ({
-                        type: "frame",
-                        name: `Point: ${key}`,
-                        props: {
-                          cell: cell(span),
-                          sizing: { w: "fill", h: "fill" },
-                          layout: { mode: "row", gap: 0, padding: none, align: "center-center" },
-                        },
-                        children: [kit.part("milestone", { name: `Marker: ${key}`, emphasis: light })],
-                      })),
-                    ],
-                  ),
-                  ...rowsOf(notes).map((lane, index) =>
-                    timeGrid(
-                      `Notes ${String(index + 1)}`,
-                      lane.map(({ shown }) => shown),
-                      total,
-                      ({ cell }) =>
-                        lane.map(({ key, shown, label, light, align }) =>
-                          kit.part(
-                            "label",
-                            { name: `Note: ${key}`, text: label, size: "caption", emphasis: light, align },
-                            { cell: cell(shown) },
-                          ),
-                        ),
-                      "{space.100}",
+              columnFrame("Dates", { sizing: { w: "fill", h: "hug" } }, [
+                timeGrid(
+                  "Track",
+                  notes.map(({ span }) => span),
+                  total,
+                  ({ cell }) => [
+                    kit.part("time-axis", { name: "Axis" }, { cell: cell({ from: 0, to: total }) }),
+                    ...notes.map(({ key, span, light }): LayoutFrame =>
+                      rowFrame(
+                        `Point: ${key}`,
+                        { cell: cell(span), sizing: { w: "fill", h: "fill" }, align: "center-center" },
+                        [kit.part("milestone", { name: `Marker: ${key}`, emphasis: light })],
+                      ),
                     ),
+                  ],
+                ),
+                ...rowsOf(notes).map((lane, index) =>
+                  timeGrid(
+                    `Notes ${String(index + 1)}`,
+                    lane.map(({ shown }) => shown),
+                    total,
+                    ({ cell }) =>
+                      lane.map(({ key, shown, label, light, align }) =>
+                        kit.part(
+                          "label",
+                          { name: `Note: ${key}`, text: label, size: "caption", emphasis: light, align },
+                          { cell: cell(shown) },
+                        ),
+                      ),
+                    "{space.100}",
                   ),
-                ],
-              },
+                ),
+              ]),
             ]),
           ]
 
-    return {
-      type: "frame",
-      name: "Roadmap",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.050}", padding: none, align: "top-left" },
-      },
-      children: [header, ...themes.map(bandOf), ...track],
-    }
+    return columnFrame(
+      "Roadmap",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.050}" },
+      [header, ...themes.map(bandOf), ...track],
+    )
   },
   advice: "Group the activities into a few delivery themes, or split the themes across slides with the same period.",
 })
