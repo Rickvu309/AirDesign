@@ -162,14 +162,14 @@ export function leaderLineSpecimens(kit) {
             props: {
               box: { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false },
               sizing: { w: "fixed", h: "fixed" },
-              plot: { x: 0.08, y: 0.5 },
+              plot: { x: 0.02, y: 0.5 },
             },
             children: [],
           },
           kit.part(
             "label",
             { name: props.to, text, emphasis, side: "right", size: "small", figures: "tabular" },
-            { plot: { x: [0.38, 0.98], y: 0.5 } },
+            { plot: { x: [0.26, 1], y: 0.5 } },
           ),
           kit.part("leader-line", props),
         ],
@@ -356,7 +356,6 @@ export function statusMarkSpecimens(kit) {
     ["positive", "Yes"],
     ["caution", "Partly"],
     ["negative", "No"],
-    ["neutral", ""],
   ]
   const steps = [
     ["done", "Done"],
@@ -366,7 +365,7 @@ export function statusMarkSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, treatment: "signal", entries: signals })),
     { hard: "Long text", treatment: "signal", entries: [["caution", "Orders awaiting a manual address check"]] },
-    { hard: "Empty text", treatment: "rating-glyph", entries: answers },
+    { hard: "Empty text", treatment: "rating-glyph", entries: answers.map(([state]) => [state, ""]) },
     { hard: "Number text", treatment: "step-number", entries: steps },
   ]
   const padding = { t: 0, r: 0, b: 0, l: 0 }
@@ -375,7 +374,7 @@ export function statusMarkSpecimens(kit) {
       const long = hard === "Long text"
       const props = { emphasis, treatment, size }
       const children = entries.flatMap(([state, words], column) => {
-        const name = words || "No answer provided"
+        const name = words || `${state} answer`
         const mark = kit.part("status-mark", {
           ...props,
           name: `${name} mark`,
@@ -389,6 +388,7 @@ export function statusMarkSpecimens(kit) {
                   name: `${name} label`,
                   text: words,
                   size: "small",
+                  ...(emphasis === "emphasised" ? { weight: "bold" } : { emphasis }),
                   align: long ? "left" : "center",
                 },
                 long ? undefined : { cell: { row: 1, col: column } },
