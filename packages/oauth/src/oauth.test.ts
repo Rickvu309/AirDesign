@@ -335,6 +335,22 @@ describe("oauth", () => {
     )
   })
 
+  it("answers any value as a command without throwing, and refuses one that is not an object", () => {
+    const grant = fc.oneof(
+      fc.constant(openGrant(principal)),
+      fc.boolean().map((rotates) => exchanged(principal, rotates)),
+    )
+    fc.assert(
+      fc.property(grant, fc.anything(), (held, value) => {
+        const result = oauth(held, value as Command)
+        expect(result.grant.principal).toBe(principal)
+        if (typeof value !== "object" || value === null) {
+          expect(result).toEqual({ grant: held, accepted: false })
+        }
+      }),
+    )
+  })
+
   it("a rotate with a generation that is not a number is refused and does not revoke", () => {
     const first = exchanged()
     const second = oauth(first, { command: "rotate", generation: 1, now }).grant
