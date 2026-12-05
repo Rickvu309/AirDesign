@@ -308,3 +308,54 @@ it("evicts old faces when their bytes reach 48 MiB even below twenty faces", asy
   await load("One")
   expect(calls.filter((name) => name === "One")).toHaveLength(2)
 })
+
+it("lays out a slide measured on its own exactly as when the whole deck is measured", async () => {
+  const box = (y: number) => ({ x: 100, y, w: 420, h: 80, rotation: 0, flipH: false, flipV: false })
+  const grown = doom.doomFromTree({
+    theme: { ...testTheme, fonts: { heading: "Geist", body: "Geist" } },
+    slides: [
+      {
+        children: [
+          {
+            type: "shape",
+            name: "a",
+            props: {
+              box: box(100),
+              text: doom.textFromMarkdown("AVATAR **Wave** _to_ the quarterly revenue", "title"),
+            },
+          },
+          {
+            type: "shape",
+            name: "b",
+            props: { box: box(300), text: { ...doom.textFromMarkdown("", "body"), resize: "fixed" } },
+          },
+        ],
+      },
+      {
+        children: [
+          {
+            type: "shape",
+            name: "c",
+            props: { box: box(100), text: doom.textFromMarkdown("Ωμέγα ünïcödé “quotes” — dashes", "body") },
+          },
+        ],
+      },
+    ],
+  })
+  const metrics = new FontMetrics(new FontSource(undefined))
+  const [slide] = grown.slides
+  const whole = await metrics.measure([grown.doom])
+  const scoped = await metrics.measure(
+    [grown.doom],
+    undefined,
+    undefined,
+    [],
+    [slide!, ...doom.descendantsOf(grown.doom, slide!).map(({ id }) => id)],
+  )
+  if (typeof whole === "string" || typeof scoped === "string") throw new Error("unmeasured")
+  const laid = (measured: typeof whole) => doom.resolveSlide(grown.doom, slide!, measured.measure)
+  expect(laid(scoped)).toEqual(laid(whole))
+  expect(doom.solveLayout(grown.doom, slide!, scoped.measure)).toEqual(
+    doom.solveLayout(grown.doom, slide!, whole.measure),
+  )
+})
