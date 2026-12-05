@@ -29,8 +29,9 @@ it("draws a bodiless exchange or up to fourteen code lines on each side", () => 
     null,
     2,
   )
-  expect(() => draw({ request: body, response: body })).not.toThrow()
+  expect(() => draw({ request: body, response: body, requestField: "", responseField: "" })).not.toThrow()
   expect(() => draw({ response: body.replace("\n]", ',\n  "extra"\n]') })).toThrow(/response.*one pair per operation/i)
   expect(() => draw({ path: "/quotes\n/shipments" })).toThrow(/path.*one pair per operation/i)
   expect(() => draw({ status: "404 Not Found", responseNote: "" })).toThrow(/responseNote.*status/i)
+  expect(() => draw({ requestField: "weight" })).toThrow(/requestField.*request body/i)
 })

@@ -263,11 +263,16 @@ export const forestPlot = defineBlock({
   advice,
   build: ({ title, subtitle, orderNote, source, studies, pooled: requestedPool, pooledMethod }, kit, form) => {
     const pooled = pooledOf(studies, requestedPool)
-    const method = requestedPool === "sample" ? sampleMethod : pooledMethod
+    const method = pooledMethod.trim() === "" && requestedPool === "sample" ? sampleMethod : pooledMethod
     const count = studies.length + Number(pooled !== null)
     heightsFor(studies, pooled)
     if (pooled !== null && method.trim() === "")
       throw new BlockPropertyError("pooledMethod", "Name the method used to pool the estimates.")
+    if (pooled === null && pooledMethod.trim() !== "")
+      throw new BlockPropertyError(
+        "pooledMethod",
+        'A pooled method is drawn only with a pooled result. Give the result in pooled, or set pooledMethod to "".',
+      )
     const keys = keysOf(studies.map(([name]) => name))
     const intervals = studies.flatMap(([, result]) => {
       if (result === null) return []

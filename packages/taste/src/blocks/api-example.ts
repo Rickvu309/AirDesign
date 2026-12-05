@@ -55,6 +55,10 @@ export const apiExample = defineBlock({
     if (!/^[1-5]\d{2} \S[^\r\n]*$/u.test(status)) refuse("status", "give an HTTP status code and its phrase")
     if (/^[45]/u.test(status) && responseNote.trim() === "")
       refuse("responseNote", "say what the status means for this endpoint")
+    const lineOf = (field: string, body: string) =>
+      field === ""
+        ? 0
+        : codeLines(body).findIndex((line) => line.trimStart().startsWith(`${JSON.stringify(field)}:`)) + 1
     const pair = [
       {
         name: "Request",
@@ -71,6 +75,12 @@ export const apiExample = defineBlock({
         note: responseNote,
       },
     ]
+    for (const { name, body, field } of pair)
+      if (field !== "" && body !== "" && lineOf(field, body) === 0)
+        refuse(
+          `${name.toLowerCase()}Field`,
+          `name a key on a line of the ${name.toLowerCase()} body, or give "" to show the note under the body`,
+        )
 
     return {
       type: "frame",
@@ -104,8 +114,7 @@ export const apiExample = defineBlock({
             },
           },
           children: pair.map(({ name, title, body, field, note }) => {
-            const key = `${JSON.stringify(field)}:`
-            const noteAt = field === "" ? 0 : codeLines(body).findIndex((line) => line.trimStart().startsWith(key)) + 1
+            const noteAt = lineOf(field, body)
             const showNote = note.trim() !== ""
             const inline = showNote && noteAt > 0
             return kit.part(

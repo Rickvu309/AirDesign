@@ -77,6 +77,8 @@ export const pipeline = defineBlock({
     if (main[0] === "" && main.at(-1) === "") refuse("stages", "Name the source or destination to anchor the route.")
     if (main.length === 2 && transfer.trim() === "")
       refuse("transfer", "Name the transfer, or use process flow to explain a transformation.")
+    if (main.length !== 2 && transfer.trim() !== "")
+      refuse("transfer", 'A transfer is drawn only on a two-stage route. Give "" and name each handoff as a stage.')
     const otherCount = branch ? start + 1 + alternate.length + main.length - join : main.length
     const count = Math.max(main.length, otherCount)
     if (count > rules.stages) refuse("stages", advice)

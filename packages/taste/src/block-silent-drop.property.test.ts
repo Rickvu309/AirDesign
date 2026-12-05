@@ -10,14 +10,14 @@ const size = formats[0]!.size
 const marker = "Zqxmarker"
 const notText = /color|icon|logo|form|style|shape|unit|align|kind|side|focus/i
 
-const droppedToday = new Set([
+const droppedToday = new Set(["location-map.insetTitle"])
+const droppedOnce = [
   "forest-plot.pooledMethod",
   "waffle.rest",
   "pipeline.transfer",
   "api-example.requestField",
   "api-example.responseField",
-  "location-map.insetTitle",
-])
+]
 
 const textFields = blocks().flatMap(({ name }) =>
   Object.entries(blockDefinitions.get(name)!.props)
@@ -31,20 +31,31 @@ const drawnText = (node: doom.TreeNode): string[] => {
   return [...(chars ? [chars] : []), ...((node.children ?? []) as doom.TreeNode[]).flatMap(drawnText)]
 }
 
+const given = (named: string) => {
+  const [name, field] = named.split(".") as [string, string]
+  try {
+    const drawn = drawnText(block(name, { [field]: marker }, { theme, size })).some((text) => text.includes(marker))
+    return { field, drawn, refused: undefined }
+  } catch (error) {
+    if (error instanceof BlockPropertyError) return { field, drawn: false, refused: error.field }
+    throw error
+  }
+}
+
 it("draws or refuses any text an agent gives a block, never drops it", () => {
   fc.assert(
     fc.property(fc.constantFrom(...textFields), (named) => {
-      const [name, field] = named.split(".") as [string, string]
-      let drawn: boolean
-      try {
-        drawn = drawnText(block(name, { [field]: marker }, { theme, size })).some((text) => text.includes(marker))
-      } catch (error) {
-        if (error instanceof BlockPropertyError) return
-        throw error
-      }
-      expect(drawn || droppedToday.has(named), `${named} was neither drawn nor refused`).toBe(true)
+      const { drawn, refused } = given(named)
+      expect(drawn || refused !== undefined || droppedToday.has(named), `${named} was neither drawn nor refused`).toBe(
+        true,
+      )
     }),
     { numRuns: 150 },
   )
   expect(textFields.length).toBeGreaterThan(500)
 }, 60_000)
+
+it.each(droppedOnce)("draws or refuses %s, which once dropped silently", (named) => {
+  const { field, drawn, refused } = given(named)
+  expect(drawn || refused === field).toBe(true)
+})
