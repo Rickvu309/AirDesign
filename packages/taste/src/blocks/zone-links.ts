@@ -197,16 +197,21 @@ export function zoneArrows(
         const departing = rows.get(from)! + departure * stacked.cardHeight
         const arriving = rows.get(to)! + landing * stacked.cardHeight
         const rise = Math.abs(departing - arriving)
+        const outside = (lane: number) =>
+          Math.max(0, gutter.left - (lane - plate.w / 2), lane + plate.w / 2 - gutter.right)
         const placeAt = (lane: number) => {
           const first = Math.abs(lane - fromX)
           const last = Math.abs(toX - lane)
           const length = first + rise + last
           const along = clearOfBands({ lane, from: departing, to: arriving, plate, bands, inset, step })
-          if (along !== undefined) return { labelAt: (first + along) / length, missing: 0 }
+          if (along !== undefined) return { labelAt: (first + along) / length, missing: outside(lane) }
           if (rise >= words.h + clear)
             return {
               labelAt: (first + rise * fixedFacts.half) / length,
-              missing: bandShortfall({ lane, at: (departing + arriving) * fixedFacts.half, plate, bands, inset }),
+              missing: Math.max(
+                outside(lane),
+                bandShortfall({ lane, at: (departing + arriving) * fixedFacts.half, plate, bands, inset }),
+              ),
             }
           if (first >= words.w + clear) return { labelAt: (first * fixedFacts.half) / length, missing: 0 }
           return { labelAt: (length - (last + head) * fixedFacts.half) / length, missing: 0 }
