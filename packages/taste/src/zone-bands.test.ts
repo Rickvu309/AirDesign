@@ -144,3 +144,36 @@ it.each(styles.map(({ id, theme }) => [id, theme] as const))(
     expect(gutter).toBeLessThanOrEqual(Math.max(...plates) + 2 * inset + 4 * step)
   },
 )
+
+const serving = {
+  parts: [
+    { ...service("Checkout entry", "Load balancing"), type: "Load balancer" },
+    service("Web 1a", "Auto Scaling group", "eu-west-1a · lost"),
+    service("Web 1b", "Auto Scaling group", "eu-west-1b"),
+    service("Old primary", "RDS Multi-AZ", "eu-west-1a · lost"),
+    service("New primary", "RDS Multi-AZ", "eu-west-1b"),
+  ].map((part) => ({ ...part, technology: "", does: "" })),
+  zones: [
+    { name: "eu-west-1a · lost", icon: "" },
+    { name: "eu-west-1b", icon: "" },
+    { name: "Auto Scaling group", icon: "" },
+  ],
+  links: [
+    { from: "Checkout entry", to: "Web 1a", says: "If healthy", over: "HTTPS" },
+    { from: "Checkout entry", to: "Web 1b", says: "If healthy", over: "HTTPS" },
+    { from: "Web 1a", to: "Old primary", over: "SQL" },
+    { from: "Web 1b", to: "New primary", over: "SQL" },
+  ],
+  path: ["Checkout entry", "Web 1b", "New primary"],
+}
+
+it.each(looks)("keeps each fan-out label inside its gutter, clear of the source card, in %s", (_, theme, size) => {
+  const { layers, box, problems } = drawing(theme, size, serving)
+  expect(problems).toEqual([])
+  const source = right(box("Checkout entry"))
+  for (const to of ["Web 1a", "Web 1b"]) {
+    const line = layers.find((each) => each.name === `Checkout entry to ${to}`)!
+    if (line.geometry?.kind !== "line" || line.geometry.label === undefined) throw new Error(`${to} has no label`)
+    expect(line.box.x + line.geometry.label.x, `${to} label`).toBeGreaterThanOrEqual(source)
+  }
+})
