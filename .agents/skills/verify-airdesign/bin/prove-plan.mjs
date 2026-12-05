@@ -22,17 +22,25 @@ const unitSource = (file) =>
 
 const appCode = (file) => file.startsWith("apps/web/src/") && !testFile(file)
 
-const lookAreas = (changed) =>
-  new Set(
-    changed
-      .filter((file) => !testFile(file))
-      .flatMap((file) => {
-        if (file.startsWith("packages/render/") || file.startsWith("apps/web/src/components/")) return ["editor"]
-        if (/^apps\/web\/src\/[^/]+$/.test(file)) return ["editor"]
-        const area = file.match(/^apps\/web\/src\/([^/]+)\//)?.[1]
-        return area === undefined ? [] : [area]
-      }),
-  )
+const everyState = "every state"
+
+const shared = (file) =>
+  file.startsWith("packages/theme/") || file.startsWith("apps/web/src/components/") || file === "apps/web/src/index.css"
+
+const areasOf = (file, copy, seen = new Set()) => {
+  if (shared(file)) return [everyState]
+  if (file.startsWith("packages/render/") || /^apps\/web\/src\/[^/]+$/.test(file)) return ["editor"]
+  if (file.startsWith("apps/web/src/copy/")) {
+    if (seen.has(file)) return []
+    seen.add(file)
+    return (copy[file] ?? []).flatMap((reader) => areasOf(reader, copy, seen))
+  }
+  const area = file.match(/^apps\/web\/src\/([^/]+)\//)?.[1]
+  return area === undefined ? [] : [area]
+}
+
+const lookAreas = (changed, copy) =>
+  new Set(changed.filter((file) => !testFile(file)).flatMap((file) => areasOf(file, copy)))
 
 const unitStep = (changed) => {
   const outside = changed.filter(readOutsideGraph)
@@ -75,15 +83,22 @@ const browserStep = (changed, browser) => {
   return { kind: "browser-tests", specs, repeat, workers: 1, cpu: "200%", because }
 }
 
-const lookStep = (changed, screens, states) => {
-  const areas = lookAreas(changed)
+const lookStep = (changed, screens, states, copy) => {
+  const areas = lookAreas(changed, copy)
   const named = changed.flatMap((file) => file.match(/look\/states\/([^/]+)\.mjs$/)?.[1] ?? [])
   const picked = states
-    .filter((state) => named.includes(state.name) || (state.design && areas.has(screens[state.design])))
+    .filter(
+      (state) =>
+        areas.has(everyState) || named.includes(state.name) || (state.design && areas.has(screens[state.design])),
+    )
     .map((state) => state.name)
     .sort()
   if (picked.length === 0) return undefined
-  const because = areas.size > 0 ? `touched ${[...areas].sort().join(", ")}` : `changed ${named.join(", ")}`
+  const because = areas.has(everyState)
+    ? "touched the theme or a shared component, which any page can show"
+    : areas.size > 0
+      ? `touched ${[...areas].sort().join(", ")}`
+      : `changed ${named.join(", ")}`
   return { kind: "look", states: picked, because }
 }
 
@@ -106,6 +121,7 @@ export const proofPlan = ({
   scripts = {},
   reads = {},
   browser = {},
+  copy = {},
   rules = [],
 }) => {
   const browserRun = browserStep(changed, browser)
@@ -119,7 +135,7 @@ export const proofPlan = ({
     specsStep(changed, moved, replays),
     browserRun,
     note,
-    lookStep(changed, screens, states),
+    lookStep(changed, screens, states, copy),
     benchStep(changed),
   ].filter(Boolean)
   return { base, head, changed, steps, ciAlso: suitesFor(changed, rules).map((suite) => suite.name) }

@@ -28,6 +28,18 @@ const screenAreas = (repo, files) => {
   return screens
 }
 
+const copyReaders = (repo, files) => {
+  const readers = {}
+  for (const file of [...files].sort()) {
+    if (!/^apps\/web\/src\/.+\.(ts|tsx)$/.test(file) || /\.test\./.test(file)) continue
+    const text = readFileSync(path.join(repo, file), "utf8")
+    const inCopy = file.startsWith("apps/web/src/copy/")
+    for (const [, near, name] of text.matchAll(/from "(?:@\/copy\/|(?:\.\.\/)+copy\/|(\.\/))([a-z0-9-]+)"/g))
+      if (near === undefined || inCopy) (readers[`apps/web/src/copy/${name}.ts`] ??= []).push(file)
+  }
+  return readers
+}
+
 const movedSpecs = (repo, base) => {
   if (!existsSync(path.join(repo, "scripts/spec-sync.mjs"))) return []
   return execFileSync(process.execPath, ["scripts/spec-sync.mjs", "--since", base], { cwd: repo, encoding: "utf8" })
@@ -52,6 +64,7 @@ export const readFacts = async (repo, against) => {
     scripts: importGraph(repo, files, "scripts", /\.mjs$/),
     reads: testReads(repo, [...files]),
     browser: importGraph(repo, files, "tests/browser", /\.(ts|mts)$/),
+    copy: copyReaders(repo, files),
     rules: suiteRules(repo),
   }
 }

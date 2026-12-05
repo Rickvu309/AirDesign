@@ -49,6 +49,12 @@ const facts = {
     "scripts/check-specs.test.mjs": ["specs/edit/"],
     ".agents/skills/verify-airdesign/features/features.test.mjs": [".agents/skills/verify-airdesign/journeys/"],
   },
+  copy: {
+    "apps/web/src/copy/aira-copy.ts": ["apps/web/src/aira/aira-panel.tsx", "apps/web/src/editor/aira-target.ts"],
+    "apps/web/src/copy/deck-time-copy.ts": ["apps/web/src/components/ui/deck-card.tsx"],
+    "apps/web/src/copy/text-copy.ts": ["apps/web/src/copy/aira-copy.ts", "apps/web/src/copy/loop-copy.ts"],
+    "apps/web/src/copy/loop-copy.ts": ["apps/web/src/copy/text-copy.ts"],
+  },
   browser: {
     "tests/browser/design-panel.ts": [],
     "tests/browser/person-undo.spec.ts": [],
@@ -143,7 +149,7 @@ describe("proofPlan", () => {
     ])
   })
 
-  it.fails("looks at every state for a theme token change, since imports cannot see CSS", () => {
+  it("looks at every state for a theme token change, since imports cannot see CSS", () => {
     expect(step(["packages/theme/src/tokens.css"], "look")?.states).toEqual([
       "agent-done",
       "agent-empty",
@@ -153,12 +159,24 @@ describe("proofPlan", () => {
     ])
   })
 
-  it.fails("looks at the deck list too for a shared components/ui change", () => {
+  it("looks at the deck list too for a shared components/ui change", () => {
     expect(step(["apps/web/src/components/ui/button.tsx"], "look")?.states).toContain("decks-all")
   })
 
-  it.fails("looks at the states that show a changed copy file's words", () => {
+  it("looks at the states that show a changed copy file's words", () => {
     expect(step(["apps/web/src/copy/aira-copy.ts"], "look")?.states).toContain("agent-done")
+  })
+
+  it("follows a copy file through the copy files that read it, and stops at a loop", () => {
+    expect(step(["apps/web/src/copy/text-copy.ts"], "look")?.states).toEqual([
+      "agent-done",
+      "agent-empty",
+      "grid-add-added",
+    ])
+  })
+
+  it("looks at every state for a copy file that only a shared component shows", () => {
+    expect(step(["apps/web/src/copy/deck-time-copy.ts"], "look")?.states).toHaveLength(facts.states.length)
   })
 
   it("suggests the speed bench when the editor or the painter changes", () => {
@@ -206,6 +224,39 @@ describe("readFacts", () => {
       ["scripts/generated.test.mjs"],
       ["scripts/changed.mjs"],
     )
+  })
+
+  it("names the app files that read each copy file, leaving out tests", async ({ onTestFinished }) => {
+    const repo = mkdtempSync(path.join(tmpdir(), "proof-copy-"))
+    onTestFinished(() => rmSync(repo, { recursive: true, force: true }))
+    for (const dir of ["apps/web/src/copy", "apps/web/src/aira", "apps/web/src/editor", "apps/api", "scripts", "specs"])
+      mkdirSync(path.join(repo, dir), { recursive: true })
+    mkdirSync(path.join(repo, "tests", "browser"), { recursive: true })
+    for (const app of ["web", "api"]) writeFileSync(path.join(repo, "apps", app, "package.json"), "{}")
+    for (const name of ["git-files", "spec-replays"]) {
+      const file = `scripts/${name}.mjs`
+      copyFileSync(new URL(`../../../../${file}`, import.meta.url), path.join(repo, file))
+    }
+    writeFileSync(path.join(repo, "scripts/test-reads.mjs"), "export const testReads = () => ({})")
+    const write = (file, text) => writeFileSync(path.join(repo, "apps/web/src", file), text)
+    write("copy/aira-copy.ts", "export const airaCopy = {}")
+    write("aira/panel.tsx", 'import { airaCopy } from "@/copy/aira-copy"')
+    write("aira/panel.test.tsx", 'import { airaCopy } from "@/copy/aira-copy"')
+    write("editor/target.ts", 'import { airaCopy } from "../copy/aira-copy"')
+    write("copy/text-copy.ts", "export const textCopy = {}")
+    write("copy/label-copy.ts", 'import { textCopy } from "./text-copy"')
+    execFileSync("git", ["init", "-q"], { cwd: repo })
+    execFileSync(
+      "git",
+      ["-c", "user.name=p", "-c", "user.email=p@example.com", "commit", "-qm", "b", "--allow-empty"],
+      {
+        cwd: repo,
+      },
+    )
+    expect((await readFacts(repo, "HEAD")).copy).toEqual({
+      "apps/web/src/copy/aira-copy.ts": ["apps/web/src/aira/panel.tsx", "apps/web/src/editor/target.ts"],
+      "apps/web/src/copy/text-copy.ts": ["apps/web/src/copy/label-copy.ts"],
+    })
   })
 })
 
