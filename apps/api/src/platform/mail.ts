@@ -9,6 +9,15 @@ export type Mail = {
 
 export type Sender = (mail: Mail) => Promise<void>
 
+export function escaped(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;")
+}
+
 export function signLink(publicOrigin: string, token: string): string {
   return `${publicOrigin}${signInRoutes.link.path}?token=${encodeURIComponent(token)}`
 }

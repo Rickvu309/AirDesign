@@ -5,20 +5,11 @@ import { newDeckTheme } from "@airdesign/taste"
 import { Client as Postgres } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { postgresInfo, serve, signInByCode } from "./testing/harness.js"
+import { postgresInfo, serve, signInByCode, png } from "./testing/harness.js"
 import type { PinnedNet } from "./platform/pinned-net.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
 import { FontSource } from "./platform/font-source.js"
-
-function png(width: number, height: number): Uint8Array {
-  const bytes = new Uint8Array(64)
-  bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
-  const view = new DataView(bytes.buffer)
-  view.setUint32(16, width)
-  view.setUint32(20, height)
-  return bytes
-}
 
 const gates = new Map<string, { reached: () => void; open: Promise<void> }>()
 

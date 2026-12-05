@@ -4,6 +4,7 @@ import type { Pool } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
 import { ask, askForm, signInByCode, postgresInfo, serve } from "./testing/harness.js"
+import { holdingTwoWrites } from "./testing/held-queries.js"
 import { bearerPrincipal, createApi, DeckListen, openPool, type Mail, type Sql } from "./index.js"
 
 const own = "https://mcp.example.test/mcp"
@@ -214,30 +215,6 @@ describe("oauth host", () => {
         if (name === "query") {
           return (text: unknown, ...rest: unknown[]) =>
             replace(String(text)) ?? Reflect.apply(target.query, target, [text, ...rest])
-        }
-        const value: unknown = Reflect.get(target, name, target)
-        return typeof value === "function" ? value.bind(target) : value
-      },
-    })
-  }
-
-  function holdingTwoWrites(pool: Pool): Pool {
-    let arrived = 0
-    let openGate = () => {}
-    const bothRead = new Promise<void>((resolve) => {
-      openGate = resolve
-    })
-    return new Proxy(pool, {
-      get(target, name) {
-        if (name === "query") {
-          return async (text: unknown, ...rest: unknown[]) => {
-            if (String(text).includes("update session.oauth_grant")) {
-              arrived += 1
-              if (arrived === 2) openGate()
-              await bothRead
-            }
-            return Reflect.apply(target.query, target, [text, ...rest]) as unknown
-          }
         }
         const value: unknown = Reflect.get(target, name, target)
         return typeof value === "function" ? value.bind(target) : value
