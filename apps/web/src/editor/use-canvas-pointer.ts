@@ -18,6 +18,7 @@ import type { Flight, GridCarry } from "./canvas-carry"
 import { useCanvasHover } from "./use-canvas-hover"
 import type { CanvasPan } from "./use-canvas-pan"
 import { useLayerCarry } from "./use-layer-carry"
+import { useLostPointer } from "./use-lost-pointer"
 import {
   marqueeSelection,
   noSelection,
@@ -176,6 +177,8 @@ export function useCanvasPointer(args: PointerArgs) {
   const carry = useLayerCarry({ latest, active, toSlide, screenScale, advance, copied })
 
   const hover = useCanvasHover({ latest, active, panning: args.panning, chainAt })
+
+  const lost = useLostPointer(args.stage, active, () => finish(false, null))
 
   type Evaluated = Pick<Preview, "writes" | "guides" | "label"> & { readonly copies: doom.Copies | null }
 
@@ -432,6 +435,7 @@ export function useCanvasPointer(args: PointerArgs) {
       if (inEditor(event.target)) return
       if (a.texting) a.onTextEnd()
       stage.setPointerCapture(event.pointerId)
+      lost.hold(event.pointerId)
       if (a.panning || event.button === 1) {
         a.setHover(null)
         active.current = {
@@ -556,6 +560,7 @@ export function useCanvasPointer(args: PointerArgs) {
       const a = latest.current
       const panned = active.current?.kind === "pan"
       const stage = a.stage.current
+      lost.let()
       if (stage?.hasPointerCapture(event.pointerId) === true) stage.releasePointerCapture(event.pointerId)
       finish(true, event)
       if (panned) {
