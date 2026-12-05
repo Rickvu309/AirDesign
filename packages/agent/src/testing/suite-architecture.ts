@@ -14,6 +14,7 @@ import { stateMachineScenario } from "./state-machine-scenario.js"
 import { componentView } from "./suite-component-view.js"
 import { containerView } from "./suite-container-view.js"
 import { dataFlow } from "./suite-data-flow.js"
+import { microservicesMapScenario, systemLandscapeScenario } from "./suite-estate-maps.js"
 import { highAvailabilityScenario } from "./suite-high-availability.js"
 import { hybridConnectivityScenario } from "./suite-hybrid-connectivity.js"
 import { threatModel } from "./suite-threat-model.js"
@@ -438,6 +439,8 @@ export const architectureScenarios: readonly Scenario[] = [
   requestPathScenario,
   stateMachineScenario,
   containerView,
+  systemLandscapeScenario,
+  microservicesMapScenario,
   hybridConnectivityScenario,
   dataPipelineScenario,
   highAvailabilityScenario,

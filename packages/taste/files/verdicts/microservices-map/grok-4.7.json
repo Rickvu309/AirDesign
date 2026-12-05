@@ -1,0 +1,392 @@
+{
+  "block": "microservices-map",
+  "definition": "sha256:026f4376f9c1c57cc78a82525b8c4fa11f0845528c439b191d046148ec504b1c",
+  "checklist": "sha256:8152d2af407e6e8e68d30136dbf049451fd35f86574751d3febf8afed76bb777",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:cf849647014cd8f23f10a14c6176e74db2257ce50feb7ba26e2afffd1d6636f5",
+    "consulting": "sha256:0a520da096e50249ba833719f0d94a0724002c9570d7ceef28bfaba1e155e18e",
+    "editorial": "sha256:0daa9278605ac11722e6929f369068948b6427aecdf2a74fd58559f958bef439",
+    "midnight": "sha256:cb5cb00b45e9a089d1a14ce6c32052690dfa6a877dc30eb3eeacbc1dcceb2017",
+    "neutral": "sha256:f5b8c4fca5497b55c95750f889bbf339e79edebb2e122be96172dbaa82f423fd",
+    "technical": "sha256:7f1b19068fa629d69e489224f86d9a0804ba6953d3b33fa9ddeb6ace947f2230"
+  },
+  "answers": {
+    "clinical": {
+      "microservices-map-domains": {
+        "answer": "yes",
+        "evidence": "Ordering and Payments are named dashed lanes; the GO-marked Order service sits in Ordering and the coffee-cup Payment service sits in Payments."
+      },
+      "microservices-map-teams": {
+        "answer": "yes",
+        "evidence": "The Ordering lane is labelled Ordering · Checkout team over both Order store and Order service, and the Payments lane is labelled Payments · Money team over Payment service and Payment ledger."
+      },
+      "microservices-map-service-stores": {
+        "answer": "yes",
+        "evidence": "Order store [Database: Aurora] sits beside the GO Order service, and Payment ledger [Database: MySQL] sits beside the coffee-cup Payment service."
+      },
+      "microservices-map-call-kinds": {
+        "answer": "yes",
+        "evidence": "POST /charges [HTTPS] is a solid arrow into Payment service, while Delivers PaymentMade [Kafka] is a dashed stem rising into Order service."
+      },
+      "microservices-map-contracts": {
+        "answer": "yes",
+        "evidence": "Order service calls Payment service with POST /charges [HTTPS], and Payment service publishes PaymentMade [Kafka] for the bus to deliver to Order service."
+      },
+      "microservices-map-cross-domain-handoff": {
+        "answer": "yes",
+        "evidence": "The Event bus bar, marked with the clustered-circle glyph, runs under both lanes and carries PaymentMade from Payment service down into the bar and up into Order service."
+      },
+      "microservices-map-key": {
+        "answer": "yes",
+        "evidence": "The key defines the dashed lane frame, the solid synchronous arrow, the dashed event arrow and the plain shared card, and it glosses HTTPS and Kafka; the GO glyph stays inside the Order service card."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The cards read Order store, Order service, Payment service, Payment ledger and Event bus."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Order service’s name and Takes orders are ink near (32,40,48) on the card at about 10.9:1, and Event bus is the same ink on the pale bar at about 13.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title Basketful microservices map is ink near (32,40,48) on the page, about 14.9:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "POST /charges [HTTPS] sits on the solid arrow from Order service to Payment service, and Publishes PaymentMade [Kafka] sits on the dashed stem leaving Payment service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title’s bus matches the card Event bus, and its payments wording matches Payment service and the PaymentMade captions."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. POST /charges [HTTPS] is the caption on the solid arrow from the GO Order service to Payment service."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[HTTPS] and [Kafka] on the arrows are glossed in the key as HTTPS: secure web and Kafka: event stream."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "POST /charges is near (32,40,48) on the page at about 14.9:1, and the Ordering · Checkout team label near (76,96,112) is about 6.5:1."
+      }
+    },
+    "consulting": {
+      "microservices-map-domains": {
+        "answer": "yes",
+        "evidence": "Two dashed lanes are named Ordering and Payments, with the plain Order service card inside Ordering and the plain Payment service card inside Payments."
+      },
+      "microservices-map-teams": {
+        "answer": "yes",
+        "evidence": "Ordering · Checkout team is the lane heading over Order store and Order service, and Payments · Money team is the heading over Payment service and Payment ledger."
+      },
+      "microservices-map-service-stores": {
+        "answer": "yes",
+        "evidence": "The plain Order store card, typed Database: Aurora, stands immediately left of Order service, and Payment ledger, typed Database: MySQL, stands immediately right of Payment service."
+      },
+      "microservices-map-call-kinds": {
+        "answer": "yes",
+        "evidence": "The plain diagram draws POST /charges as an unbroken arrow and draws the PaymentMade link under Order service as a broken stem."
+      },
+      "microservices-map-contracts": {
+        "answer": "yes",
+        "evidence": "The unbroken arrow names the operation POST /charges [HTTPS] between Order service and Payment service, and both event stems name the contract PaymentMade [Kafka]."
+      },
+      "microservices-map-cross-domain-handoff": {
+        "answer": "yes",
+        "evidence": "A wide Event bus card spans beneath the Ordering and Payments frames, and the PaymentMade stems meet that card from Payment service and from Order service."
+      },
+      "microservices-map-key": {
+        "answer": "yes",
+        "evidence": "Under the plain cards the key reads Dashed frame: domain lane and its owning team, Solid arrow: synchronous call, Dashed arrow: asynchronous event, and Plain card: shared by all lanes."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Order store, Order service, Payment service, Payment ledger and Event bus are printed on the plain cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Order service’s Prices line Takes orders is ink near (4,28,44) on the card at about 12.8:1, and Event bus is that ink on the gray bar at about 15.3:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title ink near (4,28,44) measures about 17.8:1 on the page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Delivers PaymentMade [Kafka] is stacked under Order service on the upward stem, separate from POST /charges on the arrow into Payment service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Orders in the title and Order service on the card share the order wording, and the bus in the title is the card named Event bus."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Delivers PaymentMade [Kafka] is stacked on the broken stem under the plain Order service card."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key line HTTPS: secure web and Kafka: event stream establishes the bracketed tokens already written on POST /charges and PaymentMade."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The POST /charges caption is near (4,28,44) at about 17.4:1 on the page, and Ordering · Checkout team near (100,100,100) is about 5.9:1."
+      }
+    },
+    "editorial": {
+      "microservices-map-domains": {
+        "answer": "yes",
+        "evidence": "Ordering holds Order store and Order service, and Payments holds Payment service and Payment ledger, as two named peer lanes."
+      },
+      "microservices-map-teams": {
+        "answer": "yes",
+        "evidence": "Checkout team is written in the Ordering lane heading, and Money team is written in the Payments lane heading, each covering every card in that lane."
+      },
+      "microservices-map-service-stores": {
+        "answer": "yes",
+        "evidence": "Order store Holds orders and is typed Database: Aurora beside Order service, while Payment ledger Holds charges and is typed Database: MySQL beside Payment service."
+      },
+      "microservices-map-call-kinds": {
+        "answer": "yes",
+        "evidence": "POST /charges [HTTPS] uses a continuous stroke, and Publishes PaymentMade [Kafka] uses a broken stroke down from Payment service."
+      },
+      "microservices-map-contracts": {
+        "answer": "yes",
+        "evidence": "The caller Order service and the consumer Payment service are labelled with POST /charges, and the published contract on both bus stems is PaymentMade."
+      },
+      "microservices-map-cross-domain-handoff": {
+        "answer": "yes",
+        "evidence": "Event bus, typed Message bus: Kafka and reading Carries payment events, is the shared bar that the PaymentMade stems use to cross from Payments into Ordering."
+      },
+      "microservices-map-key": {
+        "answer": "yes",
+        "evidence": "The key accounts for the broken lane outline, the card placed beside a service, the plain shared bar, and both the continuous call stroke and the broken event stroke."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Visible names are Order store, Order service, Payment service, Payment ledger and Event bus."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Holds orders on Order store is ink near (32,28,28) on the card at about 11.9:1, and Carries payment events on the bus bar is about 13.9:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink near (32,28,28) on the page measures about 15.6:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Publishes sits above PaymentMade [Kafka] on the stem that leaves Payment service, and Delivers sits above the matching stem that enters Order service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Payment ledger and Payment service keep the word payment that the title uses in payments, and Event bus keeps the title’s word bus."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Sends are not drawn; the crossing caption is Publishes PaymentMade [Kafka] under Payment service."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Kafka on PaymentMade [Kafka] and on the bus type Message bus: Kafka is expanded by the key phrase Kafka: event stream."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Publishes PaymentMade is near (32,28,28) at about 15.9:1 on the page, and the Payments · Money team label near (104,92,80) is about 6.1:1."
+      }
+    },
+    "midnight": {
+      "microservices-map-domains": {
+        "answer": "yes",
+        "evidence": "The Ordering lane contains the database-marked Order store and the GO Order service, and the Payments lane contains the coffee-cup Payment service and Payment ledger."
+      },
+      "microservices-map-teams": {
+        "answer": "yes",
+        "evidence": "Ordering · Checkout team is printed above the two Ordering cards, and Payments · Money team is printed above the two Payments cards."
+      },
+      "microservices-map-service-stores": {
+        "answer": "yes",
+        "evidence": "The magenta database glyph marks Order store [Database: Aurora] beside Order service, and Payment ledger [Database: MySQL] sits beside Payment service."
+      },
+      "microservices-map-call-kinds": {
+        "answer": "yes",
+        "evidence": "POST /charges [HTTPS] is a solid light stroke between the lanes, and the PaymentMade stems are dashed strokes into the bus bar."
+      },
+      "microservices-map-contracts": {
+        "answer": "yes",
+        "evidence": "Payment service is the publisher of PaymentMade [Kafka], Order service is the receiver of that same contract, and the synchronous join is POST /charges [HTTPS]."
+      },
+      "microservices-map-cross-domain-handoff": {
+        "answer": "yes",
+        "evidence": "The dark Event bus bar under both dashed lanes is where the dashed PaymentMade stem from Payment service and the dashed stem into Order service meet."
+      },
+      "microservices-map-key": {
+        "answer": "yes",
+        "evidence": "The key explains dashed frames, solid synchronous calls, dashed asynchronous events and the plain shared card, while the coffee cup remains inside the named Payment service card."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "White names read Order store, Order service, Payment service, Payment ledger and Event bus."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Charges cards on Payment service is near (244,244,248) on the card at about 11.9:1, and Event bus on the lower bar is about 14.1:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title near (244,244,248) measures about 16.5:1 on the page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Delivers PaymentMade [Kafka] is under the GO Order service on the upward dashed stem, not on the solid POST /charges arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title sentence uses Orders, payments and bus, matching Order service, Payment service and the Event bus card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. The light caption POST /charges [HTTPS] names the solid stroke between Order service and Payment service."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The key’s HTTPS: secure web and Kafka: event stream define the abbreviations printed on the POST /charges and PaymentMade captions."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "POST /charges is near (244,244,248) at about 16.5:1 on the page, and Ordering · Checkout team near (152,164,184) is about 7.2:1."
+      }
+    },
+    "neutral": {
+      "microservices-map-domains": {
+        "answer": "yes",
+        "evidence": "Sales is not the grouping here: the two lanes are Ordering, holding the GO Order service, and Payments, holding the coffee-cup Payment service."
+      },
+      "microservices-map-teams": {
+        "answer": "yes",
+        "evidence": "Checkout team is paired with the Ordering lane, and Money team is paired with the Payments lane, with both cards in each lane under that one team."
+      },
+      "microservices-map-service-stores": {
+        "answer": "yes",
+        "evidence": "Order store, with a database glyph and the type Database: Aurora, is the neighbour of Order service; Payment ledger, with the dolphin glyph and Database: MySQL, is the neighbour of Payment service."
+      },
+      "microservices-map-call-kinds": {
+        "answer": "yes",
+        "evidence": "A reader can separate the solid POST /charges [HTTPS] stroke from the dashed Publishes PaymentMade [Kafka] stroke by the break in the line."
+      },
+      "microservices-map-contracts": {
+        "answer": "yes",
+        "evidence": "The solid join prints the operation POST /charges, and the dashed joins print the event contract PaymentMade on both the publish side and the deliver side."
+      },
+      "microservices-map-cross-domain-handoff": {
+        "answer": "yes",
+        "evidence": "Event bus carries the crossing: PaymentMade leaves the Payments lane downward into the shared bar and is delivered upward into the Ordering lane."
+      },
+      "microservices-map-key": {
+        "answer": "yes",
+        "evidence": "Dashed frame, solid arrow, dashed arrow and plain card are each given a meaning in the key, and the dolphin glyph is inside the Payment ledger card that already names that store."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Order store, Order service, Payment service, Payment ledger and Event bus are all spelled out on their cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Takes orders on the GO Order service is ink near (20,24,28) on the card at about 13.3:1, and Event bus on the lower bar is about 16.2:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Heading ink near (20,24,28) is about 17.8:1 on the page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "POST /charges [HTTPS] is centered on the solid arrow that leaves Order service and points at Payment service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Holds orders on Order store and Takes orders on Order service use the same word orders that the title uses in Orders."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. The GO Order service’s incoming event caption is Delivers PaymentMade [Kafka]."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[HTTPS] on the solid arrow is not left undefined: the key says HTTPS: secure web, and Kafka: event stream covers [Kafka]."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Delivers PaymentMade is near (20,24,28) at about 17.8:1 on the page, and the lane heading near (92,100,104) is about 6.0:1."
+      }
+    },
+    "technical": {
+      "microservices-map-domains": {
+        "answer": "yes",
+        "evidence": "The left dashed lane is Ordering and contains Order service; the right dashed lane is Payments and contains Payment service."
+      },
+      "microservices-map-teams": {
+        "answer": "yes",
+        "evidence": "Ordering · Checkout team identifies the owner of Order store and Order service together, and Payments · Money team identifies the owner of Payment service and Payment ledger together."
+      },
+      "microservices-map-service-stores": {
+        "answer": "yes",
+        "evidence": "Order service [Service: Go] is paired with the neighbouring Order store [Database: Aurora], and Payment service [Service: Java] is paired with Payment ledger [Database: MySQL]."
+      },
+      "microservices-map-call-kinds": {
+        "answer": "yes",
+        "evidence": "Synchronous POST /charges [HTTPS] is the unbroken arrow across the gap, and asynchronous PaymentMade [Kafka] is the broken vertical stem."
+      },
+      "microservices-map-contracts": {
+        "answer": "yes",
+        "evidence": "Order service is shown as the caller of POST /charges on Payment service, and Payment service is shown publishing the PaymentMade contract onto the bus."
+      },
+      "microservices-map-cross-domain-handoff": {
+        "answer": "yes",
+        "evidence": "The shared Event bus bar, typed Message bus: Kafka, is the path PaymentMade takes out of the Payments lane and into the Ordering lane."
+      },
+      "microservices-map-key": {
+        "answer": "yes",
+        "evidence": "The key maps the broken lane border to a domain and its team, the unbroken arrow to a synchronous call, and the broken arrow to an asynchronous event, and it leaves the GO glyph inside Order service."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Shipment names are absent; the nodes that are drawn are named Order store, Order service, Payment service, Payment ledger and Event bus."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Tracks are not the line here: Charges cards on Payment service is ink near (20,28,48) on the card at about 11.8:1, and Event bus on the lower bar is about 15.1:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink near (20,28,48) measures about 15.9:1 on the page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Publishes PaymentMade [Kafka] is tied to the dashed stem under Payment service, while POST /charges [HTTPS] is tied to the arrow aimed at that same service."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title’s phrase through the bus refers to the same Event bus card that is typed Message bus: Kafka."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Publishes PaymentMade [Kafka] is the caption on the dashed stem under the Java Payment service."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "SFTP is not used; the abbreviations that do appear, HTTPS and Kafka, are written out in the key as secure web and event stream."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "POST /charges is near (20,28,48) at about 16.2:1 on the page, and the Operations-equivalent lane label Ordering near (68,84,108) is about 7.4:1."
+      }
+    }
+  }
+}

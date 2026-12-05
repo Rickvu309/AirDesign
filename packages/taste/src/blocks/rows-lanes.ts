@@ -76,20 +76,26 @@ function segmentsOf(points: readonly Point[]): Segment[] {
   return segments
 }
 
-function labelOf(words: string, protocol: string, width: number, kit: Kit) {
+function labelOf(words: string, protocol: string, width: number, kit: Kit, threeLines: boolean) {
   const label = `${words} [${protocol}]`
   if (kit.labelSize(label).w <= width) return label
   if (kit.labelSize(words).w <= width) return `${words}\n[${protocol}]`
   const action = words.split(/\s+/u)
-  return (
-    action
-      .map((_, index) => [
-        action.slice(0, index + 1).join(" "),
-        [...action.slice(index + 1), `[${protocol}]`].join(" "),
-      ])
-      .map((lines) => ({ label: lines.join("\n"), width: Math.max(...lines.map((line) => kit.labelSize(line).w)) }))
-      .sort((a, b) => a.width - b.width)[0]?.label ?? label
-  )
+  const widest = (lines: readonly string[]) => ({
+    label: lines.join("\n"),
+    width: Math.max(...lines.map((line) => kit.labelSize(line).w)),
+  })
+  const two = action
+    .map((_, index) => [action.slice(0, index + 1).join(" "), [...action.slice(index + 1), `[${protocol}]`].join(" ")])
+    .map(widest)
+    .sort((a, b) => a.width - b.width)[0]
+  if (!threeLines || two === undefined || two.width <= width) return two?.label ?? label
+  const three = action
+    .map((_, index) => [action.slice(0, index + 1).join(" "), action.slice(index + 1).join(" "), `[${protocol}]`])
+    .filter((lines) => lines.every(Boolean))
+    .map(widest)
+    .sort((a, b) => a.width - b.width)[0]
+  return three !== undefined && three.width < two.width ? three.label : two.label
 }
 
 function labelSpots(segments: readonly Segment[], words: Pick<Rect, "w" | "h">, padding: number, step: number) {
@@ -174,7 +180,7 @@ function sidesOf({ axis, at }: Channel, from: Rect, to: Rect) {
 function findLane({
   from,
   to,
-  label,
+  labels,
   gutters,
   obstacles,
   boxes,
@@ -185,7 +191,7 @@ function findLane({
 }: {
   readonly from: Rect
   readonly to: Rect
-  readonly label: string
+  readonly labels: readonly string[]
   readonly gutters: readonly Gutter[]
   readonly obstacles: readonly Rect[]
   readonly boxes: readonly Rect[]
@@ -194,7 +200,7 @@ function findLane({
   readonly padding: number
   readonly kit: Kit
 }): Route | undefined {
-  const words = kit.labelSize(label)
+  const sized = labels.map((label) => ({ label, words: kit.labelSize(label) }))
   const choices = gutters
     .flatMap((gutter) => gutterLanes(gutter, step))
     .flatMap((channel) => {
@@ -217,17 +223,19 @@ function findLane({
         )
       )
         continue
-      const spot = labelSpots(segments, words, padding, step).find(
-        ({ plate }) =>
-          boxes.every((box) => !overlaps(box, plate)) &&
-          used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
-      )
-      if (spot !== undefined) return { channel, direction, departure, landing, segments, label, ...spot }
+      for (const { label, words } of sized) {
+        const spot = labelSpots(segments, words, padding, step).find(
+          ({ plate }) =>
+            boxes.every((box) => !overlaps(box, plate)) &&
+            used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
+        )
+        if (spot !== undefined) return { channel, direction, departure, landing, segments, label, ...spot }
+      }
     }
   }
 }
 
-function laneArrow(name: string, from: string, to: string, route: Route, kit: Kit) {
+function laneArrow(name: string, from: string, to: string, route: Route, dashed: boolean, kit: Kit) {
   const { direction, label, departure, landing, channel, labelAt, segments } = route
   const arrow = kit.part("arrow", {
     name,
@@ -248,11 +256,13 @@ function laneArrow(name: string, from: string, to: string, route: Route, kit: Ki
     !("node" in geometry.end)
   )
     throw new Error("A row link needs line geometry with two attached ends")
+  const stroke = arrow.props?.stroke
   return drawBlock({
     type: arrow.type,
     name,
     props: {
       ...arrow.props,
+      ...(dashed && typeof stroke === "object" ? { stroke: { ...stroke, dash: "dash" } } : {}),
       geometry: {
         ...geometry,
         start: { ...geometry.start, along: departure },
@@ -273,6 +283,8 @@ export function rowsLanes(
     gutters,
     key,
     labelWidth,
+    threeLines = false,
+    wideLabel,
     padding,
     refuse,
   }: Pick<RowsInput, "links" | "refuse"> & {
@@ -282,6 +294,8 @@ export function rowsLanes(
     readonly gutters: readonly Gutter[]
     readonly key: (name: string) => string
     readonly labelWidth: number
+    readonly threeLines?: boolean
+    readonly wideLabel?: number | undefined
     readonly padding: number
   },
   kit: Kit,
@@ -290,15 +304,17 @@ export function rowsLanes(
   const boxes = [...cardBoxes.values(), ...obstacles]
   const used: Route[] = []
   const lanes = new Map<string, readonly Channel[]>()
-  const arrows = links.map(({ from: start, to: end, says = "", over }) => {
+  const arrows = links.map(({ from: start, to: end, says = "", over, dashed = false }) => {
     const from = cardBoxes.get(start)!
     const to = cardBoxes.get(end)!
-    const label = labelOf(says.trim(), over.trim(), labelWidth - padding * 2, kit)
+    const labels = [labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width, index) =>
+      labelOf(says.trim(), over.trim(), width - padding * 2, kit, index === 0 && threeLines),
+    )
     const route =
       findLane({
         from,
         to,
-        label,
+        labels,
         gutters,
         boxes: [...boxes, ...borders],
         used,
@@ -314,7 +330,7 @@ export function rowsLanes(
     used.push(route)
     const name = `${key(start)} to ${key(end)}`
     lanes.set(name, [route.channel])
-    return laneArrow(name, key(start), key(end), route, kit)
+    return laneArrow(name, key(start), key(end), route, dashed, kit)
   })
   return { arrows, lanes }
 }

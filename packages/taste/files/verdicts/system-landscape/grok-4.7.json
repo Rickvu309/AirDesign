@@ -1,0 +1,512 @@
+{
+  "block": "system-landscape",
+  "definition": "sha256:f30f95dfe1859281797b26a99a017906e10edbb3250ea36dab5a793c3faa6639",
+  "checklist": "sha256:450c64789d3077e890b64df30033992b46eccbc5b8385f2984d10359d656e7b5",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:0eab9d2f4876336a03015de506b11e39247485194acff8d5da355a297a28250a",
+    "consulting": "sha256:9e7f39367ef91db656c4e4b4528ceeaf9ccd6cde5ec9414006799a9ac0485cea",
+    "editorial": "sha256:1aa0abda4320681d7f674c31a7010a149b806a1cb89c41cf23b45f2969aaa1ee",
+    "midnight": "sha256:96bf84d189cb7b1147062c9add56a4bf6dd984536a3233f5aa281d5d22489315",
+    "neutral": "sha256:83b67465d98e093d14d70db9e2104801803da3c66a57fed97e91e3fab717b019",
+    "technical": "sha256:2d8ddb7c03aa416dae1eb34e489c341f380c0fa115313af5367c9d5bbd89b565"
+  },
+  "answers": {
+    "clinical": {
+      "system-landscape-estate-scope": {
+        "answer": "yes",
+        "evidence": "The title names Northwind Freight, and the atom card Customer portal is the same size as the coffee-cup card Billing system across Sales and Finance."
+      },
+      "system-landscape-whole-systems": {
+        "answer": "yes",
+        "evidence": "Customer portal, Quote engine, Shipment tracker, Warehouse system, Billing system and General ledger are each one [Software System] card; the atom, lambda, hexagon, boxes, coffee cup and database glyphs sit on those cards."
+      },
+      "system-landscape-domain-peers": {
+        "answer": "yes",
+        "evidence": "Sales, Operations and Finance are three named dashed frames; the atom Customer portal and lambda Quote engine sit in Sales, and the hexagon Shipment tracker sits in Operations."
+      },
+      "system-landscape-ownership": {
+        "answer": "yes",
+        "evidence": "Owner lines name Digital team on Customer portal, Pricing team on Quote engine, Freight team on Shipment tracker, Stock team on Warehouse system, and Finance team on Billing system and General ledger."
+      },
+      "system-landscape-cross-domain-flow": {
+        "answer": "yes",
+        "evidence": "Sends bookings [HTTPS] runs from Customer portal in Sales to Shipment tracker in Operations, and Sends deliveries [Kafka] continues into Billing system in Finance."
+      },
+      "system-landscape-key": {
+        "answer": "yes",
+        "evidence": "The key reads Dashed frame: business domain and Arrow: flow [protocol], then glosses HTTPS, Kafka and SFTP; the atom sits inside the Customer portal card that already names that system."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The six cards are named Customer portal, Quote engine, Shipment tracker, Warehouse system, Billing system and General ledger."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The atom card prints [Software System] under Customer portal, and the coffee-cup card prints [Software System] under Billing system."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Job lines read Takes bookings, Prices quotes, Tracks shipments, Plans picking, Issues invoices and Books revenue."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components. Customer portal is one [Software System] card reading Takes bookings, with an atom glyph on the card."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed frame: business domain in the key matches the broken outline around Sales, and the atom card Customer portal is the same rectangle as the lambda card Quote engine."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The atom card Customer portal, the lambda card Quote engine and the database card General ledger share one rectangle fill with the other three systems."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Customer portal’s name, [Software System], Takes bookings and Owner: Digital team are ink near (30,42,48) on the card, about 10.8:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title reads Northwind Freight system landscape, naming the estate and the landscape view, then adds Billing waits on the shipment tracker."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "That title is ink near (32,40,48) on the page, about 14.9:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sends bookings [HTTPS] sits on the arrow that leaves the atom card Customer portal and points at Shipment tracker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Takes bookings on Customer portal uses the same word bookings as Sends bookings [HTTPS], and the title’s shipment tracker matches the Shipment tracker card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Sends bookings [HTTPS] is the caption on the arrow from Customer portal to Shipment tracker."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The arrow writes [HTTPS] and the key glosses it as HTTPS: secure web, with Kafka: event stream and SFTP: secure file transfer on the same line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sends bookings is near (30,42,48) on the page at about 14.7:1, and the Sales frame label near (76,96,112) is about 6.5:1."
+      }
+    },
+    "consulting": {
+      "system-landscape-estate-scope": {
+        "answer": "yes",
+        "evidence": "Northwind Freight is named in the title, and the plain Quote engine card matches the height of the plain General ledger card in Finance."
+      },
+      "system-landscape-whole-systems": {
+        "answer": "yes",
+        "evidence": "Quote engine is one [Software System] rectangle whose text is the name, Prices quotes and Owner: Pricing team, like the other five plain cards."
+      },
+      "system-landscape-domain-peers": {
+        "answer": "yes",
+        "evidence": "Sales, Operations and Finance label three peer frames; Quote engine is inside Sales and Warehouse system is inside Operations."
+      },
+      "system-landscape-ownership": {
+        "answer": "yes",
+        "evidence": "Owner: Pricing team is printed on Quote engine, Owner: Stock team on Warehouse system, and Owner: Finance team on General ledger."
+      },
+      "system-landscape-cross-domain-flow": {
+        "answer": "yes",
+        "evidence": "Sends quotes [HTTPS] leaves Quote engine in Sales and enters Warehouse system in Operations."
+      },
+      "system-landscape-key": {
+        "answer": "yes",
+        "evidence": "Under the plain cards the key says Dashed frame: business domain and Arrow: flow [protocol], then HTTPS: secure web, Kafka: event stream, SFTP: secure file transfer."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Quote engine, Customer portal, Warehouse system, Shipment tracker, Billing system and General ledger are printed in full on the plain cards."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Quote engine prints [Software System] between its name and the line Prices quotes."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Quote engine’s job line is Prices quotes, and Warehouse system’s job line is Plans picking."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components. Quote engine is one [Software System] card whose job line is Prices quotes and whose owner line is Pricing team."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed frame: business domain in the key matches the broken outline of the plain Sales frame, and Quote engine’s rectangle matches Billing system’s rectangle."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Quote engine, Warehouse system and Billing system are plain matching rectangles with one shared fill on every card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Quote engine’s name through Owner: Pricing team is ink near (0,24,42) on the card, about 13.3:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Northwind Freight system landscape is the title, so the estate and the landscape type are both named above the plain frames."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title ink near (4,28,44) measures about 17.4:1 on the page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sends quotes [HTTPS] is placed on the arrow between Quote engine and Warehouse system."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Prices quotes on Quote engine uses the same word quotes as the arrow caption Sends quotes [HTTPS]."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Sends quotes [HTTPS] labels the arrow from Quote engine into Warehouse system."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[HTTPS] on Sends quotes is expanded in the key as HTTPS: secure web, beside Kafka: event stream and SFTP: secure file transfer."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sends quotes is near (0,24,42) at about 18.0:1 on the page, and the Sales label near (96,96,96) is about 6.3:1."
+      }
+    },
+    "editorial": {
+      "system-landscape-estate-scope": {
+        "answer": "yes",
+        "evidence": "The title names Northwind Freight, and Warehouse system in Operations matches the size of General ledger in Finance."
+      },
+      "system-landscape-whole-systems": {
+        "answer": "yes",
+        "evidence": "Warehouse system is one [Software System] card reading Plans picking and Owner: Stock team, the same single card treatment as Billing system."
+      },
+      "system-landscape-domain-peers": {
+        "answer": "yes",
+        "evidence": "Operations holds Shipment tracker and Warehouse system, Finance holds Billing system and General ledger, and Sales holds the remaining pair."
+      },
+      "system-landscape-ownership": {
+        "answer": "yes",
+        "evidence": "Owner: Stock team is on Warehouse system, Owner: Freight team on Shipment tracker, and Owner: Digital team on Customer portal."
+      },
+      "system-landscape-cross-domain-flow": {
+        "answer": "yes",
+        "evidence": "Sends stock values [SFTP] leaves Warehouse system in Operations and points at General ledger in Finance."
+      },
+      "system-landscape-key": {
+        "answer": "yes",
+        "evidence": "The key reads Dashed frame: business domain and Arrow: flow [protocol], then defines SFTP as secure file transfer."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Warehouse system, General ledger, Billing system, Shipment tracker, Quote engine and Customer portal are the card titles."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Warehouse system shows [Software System] under the name and before Plans picking."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Warehouse system’s glance line is Plans picking, and General ledger’s glance line is Books revenue."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components. Warehouse system is a single [Software System] card with the job line Plans picking."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The broken Operations outline is the dashed frame the key calls a business domain, and Warehouse system’s rectangle equals Shipment tracker’s rectangle."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "Warehouse system and Shipment tracker inside Operations use the same rectangle fill as Billing system inside Finance."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Plans picking and Owner: Stock team on Warehouse system are ink near (30,30,24) on the card, about 11.8:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Northwind Freight system landscape heads the sheet, naming the freight estate and the landscape diagram."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink near (32,28,28) on the page is about 15.9:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sends stock values [SFTP] sits on the arrow that starts at Warehouse system and ends at General ledger."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The card name General ledger is the same plain name the stock-values arrow points at, and Books revenue stays that card’s job line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Sends stock values [SFTP] is the two-line caption between Warehouse system and General ledger."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[SFTP] on Sends stock values is glossed in the key as SFTP: secure file transfer, next to HTTPS: secure web."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sends stock values is near (32,28,28) at about 15.9:1 on the page, and the Operations label near (104,92,80) is about 6.3:1."
+      }
+    },
+    "midnight": {
+      "system-landscape-estate-scope": {
+        "answer": "yes",
+        "evidence": "Northwind Freight system landscape is the title, and the coffee-cup Billing system card matches the database General ledger card inside Finance."
+      },
+      "system-landscape-whole-systems": {
+        "answer": "yes",
+        "evidence": "Billing system is one [Software System] card; the coffee-cup glyph sits on that card beside the line Issues invoices."
+      },
+      "system-landscape-domain-peers": {
+        "answer": "yes",
+        "evidence": "The Finance frame contains Billing system and General ledger, while the Sales frame contains Customer portal and Quote engine."
+      },
+      "system-landscape-ownership": {
+        "answer": "yes",
+        "evidence": "Owner: Finance team is printed on both Billing system and General ledger."
+      },
+      "system-landscape-cross-domain-flow": {
+        "answer": "yes",
+        "evidence": "Sends deliveries [Kafka] crosses from Shipment tracker in Operations to Billing system in Finance."
+      },
+      "system-landscape-key": {
+        "answer": "yes",
+        "evidence": "The key says Dashed frame: business domain and Arrow: flow [protocol], and the coffee cup stays inside the Billing system card rather than getting its own key entry."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Billing system, General ledger, Shipment tracker, Warehouse system, Customer portal and Quote engine are set as the card names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "[Software System] appears under Billing system and under the database-marked General ledger."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Billing system’s job line is Issues invoices, and General ledger’s job line is Books revenue."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components. Billing system is one [Software System] card with a coffee-cup glyph and the line Issues invoices."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed frame: business domain in the key fits the broken Finance outline, and the coffee-cup Billing system rectangle matches the database General ledger rectangle."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The coffee-cup Billing system and the database General ledger use one shared card fill, the same fill as the atom card Customer portal."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Issues invoices on Billing system is near (240,246,246) on the card, about 12.0:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title is Northwind Freight system landscape, stating the estate and the landscape type before Billing waits on the shipment tracker."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title near (244,244,248) measures about 16.5:1 on the page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sends deliveries [Kafka] is written on the arrow from the hexagon card Shipment tracker to the coffee-cup card Billing system."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title’s shipment tracker matches the card Shipment tracker, and Billing in the title points at the card named Billing system."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Sends deliveries [Kafka] captions the arrow into the coffee-cup Billing system."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[Kafka] on Sends deliveries is glossed underneath as Kafka: event stream, with HTTPS: secure web and SFTP: secure file transfer."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sends deliveries is near (240,246,246) at about 16.6:1 on the page, and the Finance frame label near (152,164,184) is about 7.0:1."
+      }
+    },
+    "neutral": {
+      "system-landscape-estate-scope": {
+        "answer": "yes",
+        "evidence": "Northwind Freight is in the title, and the lambda Quote engine card is the same size as the hexagon Shipment tracker card in the next frame."
+      },
+      "system-landscape-whole-systems": {
+        "answer": "yes",
+        "evidence": "Quote engine is one [Software System] card; the lambda glyph sits above Prices quotes on that same card."
+      },
+      "system-landscape-domain-peers": {
+        "answer": "yes",
+        "evidence": "The lambda Quote engine is inside Sales with Customer portal, and the hexagon Shipment tracker is inside Operations with Warehouse system."
+      },
+      "system-landscape-ownership": {
+        "answer": "yes",
+        "evidence": "Owner: Pricing team is on the lambda Quote engine, and Owner: Freight team is on the hexagon Shipment tracker."
+      },
+      "system-landscape-cross-domain-flow": {
+        "answer": "yes",
+        "evidence": "Sends quotes [HTTPS] crosses from the lambda Quote engine in Sales to Warehouse system in Operations."
+      },
+      "system-landscape-key": {
+        "answer": "yes",
+        "evidence": "The key explains the dashed domain outline and the arrow, glossing HTTPS as secure web, while the lambda stays inside the Quote engine card."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Quote engine, Customer portal, Warehouse system, Shipment tracker, Billing system and General ledger are printed in full."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The lambda card prints [Software System] under the name Quote engine."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Under that type line the lambda card says Prices quotes."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components. The lambda Quote engine is one [Software System] card whose job line reads Prices quotes."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "The key line Dashed frame: business domain covers the broken Sales outline, and the lambda Quote engine rectangle matches the atom Customer portal rectangle."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The lambda Quote engine, the hexagon Shipment tracker and the coffee-cup Billing system share one card fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Prices quotes and Owner: Pricing team on Quote engine are ink near (18,24,24) on the card, about 13.4:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Northwind Freight system landscape is the heading, identifying the estate and the diagram type above the lambda and hexagon cards."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heading ink near (20,24,28) is about 17.8:1 on the page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sends quotes [HTTPS] belongs to the arrow that leaves the lambda Quote engine."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Prices quotes on the lambda card and Sends quotes on its outgoing arrow share the word quotes."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. The lambda Quote engine outgoing caption is Sends quotes [HTTPS]."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Sends quotes carries [HTTPS], which the key expands as HTTPS: secure web rather than leaving the short form alone."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sends quotes is near (18,24,28) at about 17.8:1 on the page, and Sales near (90,96,102) is about 6.4:1."
+      }
+    },
+    "technical": {
+      "system-landscape-estate-scope": {
+        "answer": "yes",
+        "evidence": "The title names Northwind Freight, and Freight team’s Shipment tracker card matches Finance team’s Billing system card across Operations and Finance."
+      },
+      "system-landscape-whole-systems": {
+        "answer": "yes",
+        "evidence": "Shipment tracker is one [Software System] card reading Tracks shipments; the hexagon is a mark on that card."
+      },
+      "system-landscape-domain-peers": {
+        "answer": "yes",
+        "evidence": "The Operations frame holds the hexagon Shipment tracker and Warehouse system; the Finance frame holds the coffee-cup Billing system and General ledger."
+      },
+      "system-landscape-ownership": {
+        "answer": "yes",
+        "evidence": "Owner: Freight team is printed on Shipment tracker, and Owner: Finance team on the coffee-cup Billing system."
+      },
+      "system-landscape-cross-domain-flow": {
+        "answer": "yes",
+        "evidence": "Sends deliveries [Kafka] leaves the hexagon Shipment tracker in Operations and enters Billing system in Finance."
+      },
+      "system-landscape-key": {
+        "answer": "yes",
+        "evidence": "The key says Dashed frame: business domain and Arrow: flow [protocol], and glosses Kafka as event stream; the hexagon remains inside Shipment tracker."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Shipment tracker, Warehouse system, Billing system, General ledger, Customer portal and Quote engine are the six visible names."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "Shipment tracker shows [Software System] beneath the hexagon and the name."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "The hexagon card’s job line reads Tracks shipments."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components. Shipment tracker is a single [Software System] card with the job line Tracks shipments under a hexagon glyph."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Dashed frame: business domain in the key matches the broken Operations outline, and the hexagon Shipment tracker rectangle equals the coffee-cup Billing system rectangle."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The hexagon Shipment tracker and the coffee-cup Billing system use the same card fill as Warehouse system and General ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Tracks shipments and Owner: Freight team are ink near (18,30,48) on the card, about 11.7:1."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "Northwind Freight system landscape is the title, so the freight estate and the landscape type are both identified."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title ink near (20,28,48) measures about 16.2:1 on the page."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sends deliveries [Kafka] is the caption on the arrow from the hexagon Shipment tracker to Billing system."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Tracks shipments on the hexagon card and the title’s shipment tracker use the same shipment wording as the card name Shipment tracker."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars. Sends deliveries [Kafka] is the caption leaving the hexagon Shipment tracker."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "[Kafka] on that delivery arrow is established by the key phrase Kafka: event stream, along with SFTP: secure file transfer."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Sends deliveries is near (18,30,48) at about 16.0:1 on the page, and the Operations label near (66,84,108) is about 7.4:1."
+      }
+    }
+  }
+}
