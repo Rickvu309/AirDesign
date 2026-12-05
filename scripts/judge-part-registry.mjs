@@ -32,6 +32,7 @@ import { codeMarkSpecimens, codeSnippetSpecimens } from "./judge-code-specimens.
 import { keyValueSpecimens } from "./judge-key-value-specimens.mjs"
 import { definitionSpecimens } from "./judge-definition-specimens.mjs"
 import { equationSpecimens } from "./judge-equation-specimens.mjs"
+import { progressBarSpecimens } from "./judge-progress-bar-specimens.mjs"
 
 import {
   arrowSpecimens,
@@ -81,6 +82,7 @@ export const specimenRegistry = {
   "key-value": keyValueSpecimens,
   definition: definitionSpecimens,
   equation: equationSpecimens,
+  "progress-bar": progressBarSpecimens,
   tier: tierSpecimens,
   "header-row": (kit) => tableSpecimens(kit, "header-row"),
   cell: (kit) => tableSpecimens(kit, "cell"),

@@ -1,370 +1,14 @@
 {
   "block": "goals-and-measures",
-  "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
-  "checklist": "sha256:00a01d6a7e6f0171420ad79b23a38f320df8cad6acdf93dd3b7ef021ba7e54ce",
+  "definition": "sha256:0f722743b9fb9c655b783cf3efced3c85238b24765af6542dd771659f7d13220",
+  "checklist": "sha256:f5ded39057ca131e696b4834cff34ffa2a150781541b0cbaedcf919ae09fffbf",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
-    "consulting": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
-    "editorial": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
-    "midnight": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
-    "neutral": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
-    "technical": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf"
-  },
-  "answers": {
-    "clinical": {
-      "goals-and-measures-measure-per-goal": {
-        "answer": "yes",
-        "evidence": "Every goal has one or two measures, each with a Baseline (38%, 4.2, 12%, 6.1, 58%) and a Target 2027."
-      },
-      "goals-and-measures-target-date": {
-        "answer": "yes",
-        "evidence": "The target column header reads 'Target 2027'."
-      },
-      "goals-and-measures-status-words": {
-        "answer": "yes",
-        "evidence": "Status shows words On track, At risk, Behind next to distinct icons (plus, exclamation, minus)."
-      },
-      "goals-and-measures-progress-value": {
-        "answer": "yes",
-        "evidence": "Each progress bar has its value printed as text to the right of the track (55%, 41%, 22%, 64%, 35%)."
-      },
-      "goals-and-measures-wording": {
-        "answer": "yes",
-        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews); measures carry units, e.g. 'Cost to serve, % of sales', 'Average delivery time, days'."
-      },
-      "goals-and-measures-count": {
-        "answer": "yes",
-        "evidence": "Three goals with two, one and two measures."
-      },
-      "goals-and-measures-not-kpi": {
-        "answer": "yes",
-        "evidence": "The table ties each goal to measures, baseline, target and progress, not headline figures or a scorecard."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairline dividers between goal groups, no empty spacer rows or columns."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on white; slate headers above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Column headings and unit-bearing measure names make clear what each value is."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Plain consistent terms (Baseline, Target 2027, On track)."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The in-table progress bars have no category labels beside them; the measure names sit in a separate left column."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate headings on white above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Progress percentages dark on white."
-      }
-    },
-    "consulting": {
-      "goals-and-measures-measure-per-goal": {
-        "answer": "yes",
-        "evidence": "Each goal has measures with Baseline and Target 2027 values."
-      },
-      "goals-and-measures-target-date": {
-        "answer": "yes",
-        "evidence": "Header 'Target 2027'."
-      },
-      "goals-and-measures-status-words": {
-        "answer": "yes",
-        "evidence": "On track, At risk, Behind written beside differently shaped icons."
-      },
-      "goals-and-measures-progress-value": {
-        "answer": "yes",
-        "evidence": "Percentages printed right of every bar."
-      },
-      "goals-and-measures-wording": {
-        "answer": "yes",
-        "evidence": "Outcome goals and unit-bearing measures, e.g. 'Crew rating, out of 10'."
-      },
-      "goals-and-measures-count": {
-        "answer": "yes",
-        "evidence": "Three goals, at most two measures each."
-      },
-      "goals-and-measures-not-kpi": {
-        "answer": "yes",
-        "evidence": "Goal to measure to target structure, not a KPI row or scorecard."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairlines only."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black on white; grey headers about 5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Headings and measure names are clear."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey headings on white about 5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark percentages on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Measure names sit in a left-aligned table column, separated from the thin progress bars by Baseline and Target 2027 number columns, so the labels are not beside the bars; the bars carry no labels of their own."
-      }
-    },
-    "editorial": {
-      "goals-and-measures-measure-per-goal": {
-        "answer": "yes",
-        "evidence": "All goals have measures with Baseline and Target 2027."
-      },
-      "goals-and-measures-target-date": {
-        "answer": "yes",
-        "evidence": "'Target 2027' header."
-      },
-      "goals-and-measures-status-words": {
-        "answer": "yes",
-        "evidence": "Words On track, At risk, Behind with plus, exclamation, minus icons."
-      },
-      "goals-and-measures-progress-value": {
-        "answer": "yes",
-        "evidence": "Percent values printed outside the rust bars."
-      },
-      "goals-and-measures-wording": {
-        "answer": "yes",
-        "evidence": "Outcome goals; measures with units."
-      },
-      "goals-and-measures-count": {
-        "answer": "yes",
-        "evidence": "Three goals, two/one/two measures."
-      },
-      "goals-and-measures-not-kpi": {
-        "answer": "yes",
-        "evidence": "Goal-to-measure mapping with targets."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairlines only."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on cream; brown-grey headers above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Clear headings and measure names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Brown-grey headings on cream above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark percentages on cream."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Cream table where terracotta progress bars sit after the Baseline and Target columns; the Measure labels are table cells far to the left, not category labels beside the bars."
-      }
-    },
-    "midnight": {
-      "goals-and-measures-measure-per-goal": {
-        "answer": "yes",
-        "evidence": "Each goal has measures with Baseline and Target 2027."
-      },
-      "goals-and-measures-target-date": {
-        "answer": "yes",
-        "evidence": "'Target 2027' header."
-      },
-      "goals-and-measures-status-words": {
-        "answer": "yes",
-        "evidence": "Words On track/At risk/Behind next to teal, amber and red shaped icons."
-      },
-      "goals-and-measures-progress-value": {
-        "answer": "yes",
-        "evidence": "Percentages printed right of tracks."
-      },
-      "goals-and-measures-wording": {
-        "answer": "yes",
-        "evidence": "Outcome goals; measures with units."
-      },
-      "goals-and-measures-count": {
-        "answer": "yes",
-        "evidence": "Three goals, at most two measures."
-      },
-      "goals-and-measures-not-kpi": {
-        "answer": "yes",
-        "evidence": "Goal to measure to target table."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairlines only."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "White text on dark navy; grey-blue headers above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Clear headings and measure names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey-blue headings on dark navy above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "White percentages on dark navy."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Dark table with light-blue progress bars in their own column; the Measure labels are row text separated from the bars by two numeric columns."
-      }
-    },
-    "neutral": {
-      "goals-and-measures-measure-per-goal": {
-        "answer": "yes",
-        "evidence": "Every goal has measures with baseline and target."
-      },
-      "goals-and-measures-target-date": {
-        "answer": "yes",
-        "evidence": "'Target 2027' header."
-      },
-      "goals-and-measures-status-words": {
-        "answer": "yes",
-        "evidence": "Status words with icons of different shapes."
-      },
-      "goals-and-measures-progress-value": {
-        "answer": "yes",
-        "evidence": "Percent values printed right of each bar."
-      },
-      "goals-and-measures-wording": {
-        "answer": "yes",
-        "evidence": "Outcome goals; unit-bearing measures."
-      },
-      "goals-and-measures-count": {
-        "answer": "yes",
-        "evidence": "Three goals, at most two measures each."
-      },
-      "goals-and-measures-not-kpi": {
-        "answer": "yes",
-        "evidence": "Goal-measure-target structure."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairlines only."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on white; grey headers above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Clear headings and measure names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Grey headings on white above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark percentages on white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Progress bars are a table column with a percentage after each; the goal and measure names are separate left columns, not labels beside the bars."
-      }
-    },
-    "technical": {
-      "goals-and-measures-measure-per-goal": {
-        "answer": "yes",
-        "evidence": "Each goal has measures with Baseline and Target 2027."
-      },
-      "goals-and-measures-target-date": {
-        "answer": "yes",
-        "evidence": "'Target 2027' header."
-      },
-      "goals-and-measures-status-words": {
-        "answer": "yes",
-        "evidence": "On track, At risk, Behind in words with plus, exclamation and minus icons."
-      },
-      "goals-and-measures-progress-value": {
-        "answer": "yes",
-        "evidence": "Percentages outside tracks."
-      },
-      "goals-and-measures-wording": {
-        "answer": "yes",
-        "evidence": "Outcome goals; unit-bearing measures."
-      },
-      "goals-and-measures-count": {
-        "answer": "yes",
-        "evidence": "Three goals, two/one/two measures."
-      },
-      "goals-and-measures-not-kpi": {
-        "answer": "yes",
-        "evidence": "Goal-measure-target table."
-      },
-      "cell-spacers": {
-        "answer": "yes",
-        "evidence": "Hairlines only."
-      },
-      "cell-contrast": {
-        "answer": "yes",
-        "evidence": "Dark on near-white; slate headers above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Clear headings and measure names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Consistent plain terms."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Slate headings on near-white above 4.5:1."
-      },
-      "value-label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark percentages on near-white."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Navy progress bars sit in the Progress to target column; the left-aligned measure names are table row headers, not bar labels."
-      }
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
@@ -789,50 +433,919 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:91fe418e79c52d8b4b57228ee8dcafce8332be38d486813205aca503c11b8903",
+      "checklist": "sha256:00a01d6a7e6f0171420ad79b23a38f320df8cad6acdf93dd3b7ef021ba7e54ce",
+      "images": {
+        "clinical": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+        "consulting": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+        "editorial": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+        "midnight": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+        "neutral": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+        "technical": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+          "freshHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+          "freshHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+          "freshHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+          "freshHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+          "freshHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:e3eea6cd613c7fc83b83043cae93cb98f681631f017bcab3ebead3bb07808a55",
+          "freshHash": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 6
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "goals-and-measures-measure-per-goal": {
+            "answer": "yes",
+            "evidence": "Every goal has one or two measures, each with a Baseline (38%, 4.2, 12%, 6.1, 58%) and a Target 2027."
+          },
+          "goals-and-measures-target-date": {
+            "answer": "yes",
+            "evidence": "The target column header reads 'Target 2027'."
+          },
+          "goals-and-measures-status-words": {
+            "answer": "yes",
+            "evidence": "Status shows words On track, At risk, Behind next to distinct icons (plus, exclamation, minus)."
+          },
+          "goals-and-measures-progress-value": {
+            "answer": "yes",
+            "evidence": "Each progress bar has its value printed as text to the right of the track (55%, 41%, 22%, 64%, 35%)."
+          },
+          "goals-and-measures-wording": {
+            "answer": "yes",
+            "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews); measures carry units, e.g. 'Cost to serve, % of sales', 'Average delivery time, days'."
+          },
+          "goals-and-measures-count": {
+            "answer": "yes",
+            "evidence": "Three goals with two, one and two measures."
+          },
+          "goals-and-measures-not-kpi": {
+            "answer": "yes",
+            "evidence": "The table ties each goal to measures, baseline, target and progress, not headline figures or a scorecard."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairline dividers between goal groups, no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white; slate headers above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headings and unit-bearing measure names make clear what each value is."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Plain consistent terms (Baseline, Target 2027, On track)."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The in-table progress bars have no category labels beside them; the measure names sit in a separate left column."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate headings on white above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Progress percentages dark on white."
+          }
+        },
+        "consulting": {
+          "goals-and-measures-measure-per-goal": {
+            "answer": "yes",
+            "evidence": "Each goal has measures with Baseline and Target 2027 values."
+          },
+          "goals-and-measures-target-date": {
+            "answer": "yes",
+            "evidence": "Header 'Target 2027'."
+          },
+          "goals-and-measures-status-words": {
+            "answer": "yes",
+            "evidence": "On track, At risk, Behind written beside differently shaped icons."
+          },
+          "goals-and-measures-progress-value": {
+            "answer": "yes",
+            "evidence": "Percentages printed right of every bar."
+          },
+          "goals-and-measures-wording": {
+            "answer": "yes",
+            "evidence": "Outcome goals and unit-bearing measures, e.g. 'Crew rating, out of 10'."
+          },
+          "goals-and-measures-count": {
+            "answer": "yes",
+            "evidence": "Three goals, at most two measures each."
+          },
+          "goals-and-measures-not-kpi": {
+            "answer": "yes",
+            "evidence": "Goal to measure to target structure, not a KPI row or scorecard."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairlines only."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black on white; grey headers about 5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Headings and measure names are clear."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey headings on white about 5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark percentages on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Measure names sit in a left-aligned table column, separated from the thin progress bars by Baseline and Target 2027 number columns, so the labels are not beside the bars; the bars carry no labels of their own."
+          }
+        },
+        "editorial": {
+          "goals-and-measures-measure-per-goal": {
+            "answer": "yes",
+            "evidence": "All goals have measures with Baseline and Target 2027."
+          },
+          "goals-and-measures-target-date": {
+            "answer": "yes",
+            "evidence": "'Target 2027' header."
+          },
+          "goals-and-measures-status-words": {
+            "answer": "yes",
+            "evidence": "Words On track, At risk, Behind with plus, exclamation, minus icons."
+          },
+          "goals-and-measures-progress-value": {
+            "answer": "yes",
+            "evidence": "Percent values printed outside the rust bars."
+          },
+          "goals-and-measures-wording": {
+            "answer": "yes",
+            "evidence": "Outcome goals; measures with units."
+          },
+          "goals-and-measures-count": {
+            "answer": "yes",
+            "evidence": "Three goals, two/one/two measures."
+          },
+          "goals-and-measures-not-kpi": {
+            "answer": "yes",
+            "evidence": "Goal-to-measure mapping with targets."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairlines only."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on cream; brown-grey headers above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Clear headings and measure names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Brown-grey headings on cream above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark percentages on cream."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Cream table where terracotta progress bars sit after the Baseline and Target columns; the Measure labels are table cells far to the left, not category labels beside the bars."
+          }
+        },
+        "midnight": {
+          "goals-and-measures-measure-per-goal": {
+            "answer": "yes",
+            "evidence": "Each goal has measures with Baseline and Target 2027."
+          },
+          "goals-and-measures-target-date": {
+            "answer": "yes",
+            "evidence": "'Target 2027' header."
+          },
+          "goals-and-measures-status-words": {
+            "answer": "yes",
+            "evidence": "Words On track/At risk/Behind next to teal, amber and red shaped icons."
+          },
+          "goals-and-measures-progress-value": {
+            "answer": "yes",
+            "evidence": "Percentages printed right of tracks."
+          },
+          "goals-and-measures-wording": {
+            "answer": "yes",
+            "evidence": "Outcome goals; measures with units."
+          },
+          "goals-and-measures-count": {
+            "answer": "yes",
+            "evidence": "Three goals, at most two measures."
+          },
+          "goals-and-measures-not-kpi": {
+            "answer": "yes",
+            "evidence": "Goal to measure to target table."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairlines only."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "White text on dark navy; grey-blue headers above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Clear headings and measure names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey-blue headings on dark navy above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "White percentages on dark navy."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Dark table with light-blue progress bars in their own column; the Measure labels are row text separated from the bars by two numeric columns."
+          }
+        },
+        "neutral": {
+          "goals-and-measures-measure-per-goal": {
+            "answer": "yes",
+            "evidence": "Every goal has measures with baseline and target."
+          },
+          "goals-and-measures-target-date": {
+            "answer": "yes",
+            "evidence": "'Target 2027' header."
+          },
+          "goals-and-measures-status-words": {
+            "answer": "yes",
+            "evidence": "Status words with icons of different shapes."
+          },
+          "goals-and-measures-progress-value": {
+            "answer": "yes",
+            "evidence": "Percent values printed right of each bar."
+          },
+          "goals-and-measures-wording": {
+            "answer": "yes",
+            "evidence": "Outcome goals; unit-bearing measures."
+          },
+          "goals-and-measures-count": {
+            "answer": "yes",
+            "evidence": "Three goals, at most two measures each."
+          },
+          "goals-and-measures-not-kpi": {
+            "answer": "yes",
+            "evidence": "Goal-measure-target structure."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairlines only."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on white; grey headers above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Clear headings and measure names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey headings on white above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark percentages on white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Progress bars are a table column with a percentage after each; the goal and measure names are separate left columns, not labels beside the bars."
+          }
+        },
+        "technical": {
+          "goals-and-measures-measure-per-goal": {
+            "answer": "yes",
+            "evidence": "Each goal has measures with Baseline and Target 2027."
+          },
+          "goals-and-measures-target-date": {
+            "answer": "yes",
+            "evidence": "'Target 2027' header."
+          },
+          "goals-and-measures-status-words": {
+            "answer": "yes",
+            "evidence": "On track, At risk, Behind in words with plus, exclamation and minus icons."
+          },
+          "goals-and-measures-progress-value": {
+            "answer": "yes",
+            "evidence": "Percentages outside tracks."
+          },
+          "goals-and-measures-wording": {
+            "answer": "yes",
+            "evidence": "Outcome goals; unit-bearing measures."
+          },
+          "goals-and-measures-count": {
+            "answer": "yes",
+            "evidence": "Three goals, two/one/two measures."
+          },
+          "goals-and-measures-not-kpi": {
+            "answer": "yes",
+            "evidence": "Goal-measure-target table."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Hairlines only."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Dark on near-white; slate headers above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Clear headings and measure names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Consistent plain terms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate headings on near-white above 4.5:1."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark percentages on near-white."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Navy progress bars sit in the Progress to target column; the left-aligned measure names are table row headers, not bar labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "goals-and-measures-measure-per-goal",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goals-and-measures-target-date",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goals-and-measures-status-words",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goals-and-measures-progress-value",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goals-and-measures-wording",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goals-and-measures-count",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "goals-and-measures-not-kpi",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-spacers",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "cell-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goals-and-measures-measure-per-goal",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goals-and-measures-target-date",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goals-and-measures-status-words",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goals-and-measures-progress-value",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goals-and-measures-wording",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goals-and-measures-count",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "goals-and-measures-not-kpi",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-spacers",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "cell-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goals-and-measures-measure-per-goal",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goals-and-measures-target-date",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goals-and-measures-status-words",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goals-and-measures-progress-value",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goals-and-measures-wording",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goals-and-measures-count",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "goals-and-measures-not-kpi",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-spacers",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "cell-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goals-and-measures-measure-per-goal",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goals-and-measures-target-date",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goals-and-measures-status-words",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goals-and-measures-progress-value",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goals-and-measures-wording",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goals-and-measures-count",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "goals-and-measures-not-kpi",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-spacers",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "cell-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goals-and-measures-measure-per-goal",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goals-and-measures-target-date",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goals-and-measures-status-words",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goals-and-measures-progress-value",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goals-and-measures-wording",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goals-and-measures-count",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "goals-and-measures-not-kpi",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-spacers",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "cell-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goals-and-measures-measure-per-goal",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goals-and-measures-target-date",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goals-and-measures-status-words",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goals-and-measures-progress-value",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goals-and-measures-wording",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goals-and-measures-count",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "goals-and-measures-not-kpi",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-spacers",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "cell-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["progress-bar polish (goal 3) redrew this block; Claude Opus 5.5 and GPT-6.2 sol re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
-      "freshHash": "sha256:4770374e5db48510a503190d41ba6e3e80449b4b280c6bad707e5e8c851b3dfe",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "consulting": {
-      "judgedHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
-      "freshHash": "sha256:6d41258dcf9c5b64bd31a90adb43315db06ad1e783eddae2aa0e7a7cb84e9f63",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
-      "freshHash": "sha256:8fb819d60f3a7d000e25b8337e76fc8213480597a49bce0e4afa42d1391dae1a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
-      "freshHash": "sha256:f884f5e71f0c5ad0ac45c2cecc4cbbf3c79e70f0a63c6945f93805f68afacf0a",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
-      "freshHash": "sha256:ad1593d02372f54344214624dc466a0822547197596cabdfa2e313159a51460d",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:e3eea6cd613c7fc83b83043cae93cb98f681631f017bcab3ebead3bb07808a55",
-      "freshHash": "sha256:09d0a37e15b1b2892cd584661bfe733ecb96155deb9ac5918ee5a9677c8e1cbf",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 6
-    }
-  }
+  ]
 }

@@ -95,6 +95,7 @@ const layouts = new Map([
   ["note", { ...wideRegular, widths: [320, 416, 620], sampleSizes: ["small", "regular", "regular"] }],
   ["operator", { emptyTitle: "Figures only" }],
   ["point", { pointScales: [0.75, 1, 1.5] }],
+  ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"] }],
   [
     "quote",
     {

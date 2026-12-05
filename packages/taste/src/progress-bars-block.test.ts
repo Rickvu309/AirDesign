@@ -75,6 +75,8 @@ const many = Array.from({ length: 8 }, (_, at) => ({
 describe("the progress bars block", () => {
   it("fills each track to its own target and gives every goal the same track", () => {
     const map = drawn(targets)
+    expect(map.text("Scale label")).toBe("Share of target")
+    expect(map.at("Scale label").x).toBeCloseTo(map.at(`Bar: ${materials}`).x)
     expect(map.share(`Bar: ${materials}`)).toBeCloseTo(15 / 60)
     expect(map.share(`Bar: ${power}`)).toBeCloseTo(72 / 90)
     expect(map.at(`Bar: ${power}`).w).toBeCloseTo(map.at(`Bar: ${materials}`).w)

@@ -1,0 +1,63 @@
+{
+  "block": "progress-bars",
+  "definition": "sha256:d5159c0e6bd6fddd7d2904f01741f2d81cbee3c7ab399fef62ec43c0331b6320",
+  "checklist": "sha256:88c78d66d632c7b3c0610b700ccecb0550f7a294278b17290ecae4f1493ca193",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:2e14bd2ca36398f9872f0b6d0d78ac4558b5acc132aeffda440d16afbe3e6e3d",
+    "consulting": "sha256:cad8f094c92df1c4d740c5e754fd49236c7a8d477ef1799683df55021d86c506",
+    "editorial": "sha256:a74de6b56a7bfbccdc0e9a5f920ef557afe5e38b29fba697f3f3ad4512898f9d",
+    "midnight": "sha256:e884076c368313d25760f6fcf7e0114d28f93e58f1815d8453794010953832d7",
+    "neutral": "sha256:0fcff698729cbf58795a62ae5d1357d0c3d16c0685a510023c716009eb68edf5",
+    "technical": "sha256:088ec24ccb2019ff54f8e4f1ecd4c97cedbe912517975e171dddf3748ea41609"
+  },
+  "answers": {
+    "clinical": {
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "The title reads 'Renewable power is close to target; materials are far behind', and under 'Share of target' the 14% materials fill and the 72% renewable fill are one mid blue on matching tracks, so that close-versus-behind contrast is written in the title."
+      }
+    },
+    "consulting": {
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Suppliers show a bold 68% over the line '100% target by 2028' and packaging shows 41% over '95% target by 2030', both in one vivid fill, while 'far behind' and 'close to target' are printed in the headline rather than as status chips."
+      }
+    },
+    "editorial": {
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Copper ink stops early on 'Sustainable materials in net merchandise value' at 14% and runs much farther on 'Own operations on renewable power' at 72%, the same copper on both rows, and the headline pairs 'close to target' with 'far behind'."
+      }
+    },
+    "midnight": {
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Light title type on the night ground says renewable power is close to target and materials are far behind, while the short 14% segment and the long 72% segment share one sky fill inside recessed tracks."
+      }
+    },
+    "neutral": {
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "'Packaging reusable or recyclable' shows 41% above '95% target by 2030' and 'Sustainable materials in net merchandise value' shows 14% above '60% target by 2030', in one shared fill, and the status phrase 'materials are far behind' is the chart title."
+      }
+    },
+    "technical": {
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "Four matched tracks under the caption 'Share of target' carry 14%, 68%, 41% and 72% in a single ink, and the status contrast is the sentence above that column: 'Renewable power is close to target; materials are far behind'."
+      }
+    }
+  },
+  "decisions": {
+    "prog-status-text": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "grok-4.7"],
+      "reason": "third judge on a split"
+    }
+  }
+}

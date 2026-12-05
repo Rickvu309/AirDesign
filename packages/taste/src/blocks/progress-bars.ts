@@ -1,11 +1,16 @@
 import { BlockPropertyError, focusIn, type Goal, goals, text, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { digitsOf, focusMeaning, shown, subtitleMeaning, suffixMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ most: 7 })
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
+const columns = [
+  { fr: "{layout.region.progressBars.nameShare}" },
+  { fr: "{layout.region.progressBars.trackShare}" },
+  { fr: "{layout.region.progressBars.wordsShare}" },
+] as const
+const rowLayout = { sizing: { w: "fill", h: "hug" }, columns, rows: ["hug"], gap: "{space.350}" } as const
 const noFigure = "No data yet"
 
 const shareOf = ({ value, target }: Goal) => (value === null ? 0 : Math.min(1, Math.max(0, value / target)))
@@ -21,33 +26,25 @@ function cell(
   align: "center-left" | "center-right",
   children: readonly Child[],
 ): LayoutFrame {
-  return {
-    type: "frame",
+  return columnFrame(
     name,
-    props: {
+    {
       cell: { row: 0, col },
       sizing: { w: "fill", h: "fill" },
-      layout: { mode: "column", gap: "{space.050}", padding: none, align },
+      gap: "{space.050}",
+      align,
     },
     children,
-  }
+  )
 }
 
 function headerOf(title: string, subtitle: string, kit: Kit): readonly Child[] {
   if (title === "" && subtitle === "") return []
   return [
-    {
-      type: "frame",
-      name: "Header",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: 0, padding: { ...none, b: "{space.100}" }, align: "top-left" },
-      },
-      children: [
-        ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        ...(subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: subtitle })]),
-      ],
-    },
+    columnFrame("Header", { sizing: { w: "fill", h: "hug" }, padding: { ...noPadding, b: "{space.100}" } }, [
+      ...(title === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
+      ...(subtitle === "" ? [] : [kit.part("caption", { name: "Subtitle", text: subtitle })]),
+    ]),
   ]
 }
 
@@ -98,60 +95,47 @@ export const progressBars = defineBlock({
     const rowOf = (each: Goal, at: number): LayoutFrame => {
       const key = keys[at]!
       const faded = dim(each.goal)
-      return {
-        type: "frame",
-        name: `Goal: ${key}`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "grid",
-            columns: [
-              { fr: "{layout.region.progressBars.nameShare}" },
-              { fr: "{layout.region.progressBars.trackShare}" },
-              { fr: "{layout.region.progressBars.wordsShare}" },
-            ],
-            rows: ["hug"],
-            gap: "{space.350}",
-            padding: none,
-          },
-        },
-        children: [
-          cell("Name", 0, "center-right", [
-            kit.part("label", {
-              name: `Name: ${key}`,
-              text: each.goal,
-              align: "right",
-              emphasis: faded ? "muted" : "default",
-            }),
-          ]),
-          cell("Track", 1, "center-left", [
-            kit.part("progress-bar", {
-              name: `Bar: ${key}`,
-              share: shareOf(each),
-              emphasis: faded ? "muted" : "emphasised",
-              size: "small",
-            }),
-          ]),
-          cell("Words", 2, "center-left", [
-            kit.part("value-label", {
-              name: `Value: ${key}`,
-              text: each.value === null ? noFigure : shown(each.value, digits, suffix),
-              emphasis: faded || each.value === null ? "muted" : "emphasised",
-              side: "none",
-            }),
-            kit.part("threshold-label", {
-              name: `Target: ${key}`,
-              text: targetWords(each, shown(each.target, digits, suffix)),
-              side: "none",
-            }),
-          ]),
-        ],
-      }
+      return gridFrame(`Goal: ${key}`, rowLayout, [
+        cell("Name", 0, "center-right", [
+          kit.part("label", {
+            name: `Name: ${key}`,
+            text: each.goal,
+            size: "body2",
+            align: "right",
+            emphasis: faded ? "muted" : "default",
+          }),
+        ]),
+        cell("Track", 1, "center-left", [
+          kit.part("progress-bar", {
+            name: `Bar: ${key}`,
+            share: shareOf(each),
+            emphasis: faded ? "muted" : "emphasised",
+            size: "small",
+          }),
+        ]),
+        cell("Words", 2, "center-left", [
+          kit.part("value-label", {
+            name: `Value: ${key}`,
+            text: each.value === null ? noFigure : shown(each.value, digits, suffix),
+            emphasis: faded || each.value === null ? "muted" : "emphasised",
+            side: "none",
+          }),
+          kit.part("threshold-label", {
+            name: `Target: ${key}`,
+            text: targetWords(each, shown(each.target, digits, suffix)),
+            side: "none",
+          }),
+        ]),
+      ])
     }
-    return {
-      type: "frame",
-      name: "Progress bars",
-      props: {
+    const scale = gridFrame("Scale", rowLayout, [
+      cell("Track heading", 1, "center-left", [
+        kit.part("label", { name: "Scale label", text: "Share of target", size: "small", emphasis: "muted" }),
+      ]),
+    ])
+    return columnFrame(
+      "Progress bars",
+      {
         box: {
           x: "{layout.margin.side}",
           y: "{layout.region.body.y}",
@@ -162,10 +146,10 @@ export const progressBars = defineBlock({
           flipV: false,
         },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.200}", padding: none, align: "top-left" },
+        gap: "{space.100}",
       },
-      children: [...headerOf(title, subtitle, kit), ...given.map(rowOf)],
-    }
+      [...headerOf(title, subtitle, kit), scale, ...given.map(rowOf)],
+    )
   },
   advice: "Show the goals that carry the message here, or move them all to a table with a status column.",
 })

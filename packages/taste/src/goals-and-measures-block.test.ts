@@ -16,7 +16,8 @@ function drawn(props: object) {
   const all = (node: doom.Resolved): doom.Resolved[] => [node, ...node.children.flatMap(all)]
   const texts = (node: doom.Resolved) => all(node).flatMap((each) => (textOf(each) === undefined ? [] : [textOf(each)]))
   return {
-    rows: root!.children.map((child) => ({ name: nameOf(child), texts: texts(child) })),
+    rows: root!.children.slice(1).map((child) => ({ name: nameOf(child), texts: texts(child) })),
+    headline: texts(root!.children[0]!),
     all,
     nameOf,
     root: root!,
@@ -43,6 +44,16 @@ const measure = (goal: string, name: string, more: object = {}) => ({
 })
 
 describe("goals and measures", () => {
+  it("puts a supplied headline above the column headings", () => {
+    const { headline, rows } = drawn({ title: "Cost reduction trails delivery and crew measures" })
+    expect(headline).toEqual(["Cost reduction trails delivery and crew measures"])
+    expect(rows[0]!.name).toBe("Header")
+  })
+
+  it("summarizes the statuses when the table has no supplied headline", () => {
+    expect(drawn({}).headline).toEqual(["3 of 5 measures need attention"])
+  })
+
   it("names each goal once beside its measures, with the target's date in its heading", () => {
     const { rows } = drawn({
       by: "Q4 2026",
