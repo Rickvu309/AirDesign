@@ -390,3 +390,41 @@ export function branchSpecimens(kit) {
     }
   })
 }
+
+export function avatarSpecimens(kit, { person, picture }) {
+  const cases = [
+    ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, person })),
+    { hard: "Long text", person: "Alexandria Morgan Montgomery" },
+    { hard: "Empty text", person, appearance: "person" },
+    { hard: "Number text", person: "1,248.75" },
+  ]
+  return cases.flatMap(({ hard, emphasis = "default", person, appearance = "initials" }) =>
+    ["small", "medium", "large"].map((size) => {
+      const props = { emphasis, person, size }
+      const avatar = kit.part("avatar", { ...props, appearance, name: "Fallback" })
+      if (hard === "Empty text") return { hard, props, node: avatar, empty: true }
+      const example =
+        hard === undefined
+          ? kit.part("avatar", { ...props, picture, name: "Photo" })
+          : kit.part("caption", { name: "Input", text: person, size: "compact" }, { sizing: { w: "hug", h: "hug" } })
+      return {
+        hard,
+        props,
+        node: {
+          type: "frame",
+          name: "Avatar comparison",
+          props: {
+            sizing: { w: "hug", h: "hug" },
+            layout: {
+              mode: "row",
+              gap: 24,
+              padding: { t: 0, r: 0, b: 0, l: 0 },
+              align: "center-center",
+            },
+          },
+          children: hard === undefined ? [example, avatar] : [avatar, example],
+        },
+      }
+    }),
+  )
+}
