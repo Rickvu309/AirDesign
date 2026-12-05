@@ -21,6 +21,8 @@
 \* (`write` in packages/doom/src/apply-edit.ts), so it comes back when that frame does. It puts K's colour back while K stands or comes back in the same
 \* undo, whether or not its move lands. With nothing left it takes the step off and answers nothing. A turn that
 \* lands takes the step off and pushes on the other stack the step that puts back what it wrote.
+\* Out of scope: `turn` first drops steps older than `limits.undoDays`, and a tab whose role cannot edit keeps no
+\* steps. Every step here is recent and the person can edit.
 EXTENDS Integers
 
 VARIABLES pK, cK, wK, wC, gone, n, us, rs, s1, s2, s3, s4, s5, turned, others, made, turns, acts, presses,

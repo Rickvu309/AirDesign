@@ -22,6 +22,8 @@
 \* and H's turn before it, the frame it left K in, its own change of K's turn on the slide, and K's turn as it left it.
 \* Slot 1 is the move, 2 the agent's later move, 3 to 5 the steps the presses pushed. A stack is a number in base 8 whose
 \* last digit is the top step's slot.
+\* Out of scope: an undo that writes the deck's theme or size, or a layer's `bound`, also rebinds variable values
+\* (`reboundAfter` in packages/doom/src/bound.ts). No step here writes those.
 EXTENDS Integers
 
 CONSTANT Rule

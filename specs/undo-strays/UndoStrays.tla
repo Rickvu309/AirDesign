@@ -18,6 +18,8 @@
 \* A stack is a number in base 8 whose last digit is the top step's slot: 1 and 2 for the person's steps, 3 to 5 for the
 \* step each landed press pushed. A slot holds the edit, 8 if it wrote the parent, 16 times the x it replaced and 128 times
 \* the parent it replaced; the x is stored plus 2 so that it is never negative.
+\* Out of scope: `turn` first drops steps older than `limits.undoDays`, and a tab whose role cannot edit keeps no
+\* steps. Every step here is recent and the person can edit.
 EXTENDS Integers
 
 VARIABLES p, x, wp, wx, n, us, rs, s1, s2, s3, s4, s5, turned, others, made, turns, acted, presses, told

@@ -4,20 +4,20 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "6e1c8be8f0ff",
-      "blob": "037110cb110863c402fff5f8b1c6d3e37dba02b7"
+      "digest": "bb6531539f2f",
+      "blob": "7bcbb726fc8daec40166ba1ca30955df69f73f97"
     },
     {
       "file": "packages/doom/src/invert.ts",
       "names": ["invert"],
-      "digest": "b4906c073f16",
-      "blob": "ed4d6edcecd2af2947009be61109b3273a70cc16"
+      "digest": "fbe6f374f6b1",
+      "blob": "b87ed62844f28718b07ee7b690ef245e274b5585"
     },
     {
       "file": "packages/doom/src/standing-layers.ts",
       "names": ["onStandingLayers", "strayedFrom", "boxLeftInPlace", "lineLeftInPlace"],
-      "digest": "1df3f7b34234",
-      "blob": "35f67662cf68bd0f1425291d07c61ca428ff4347"
+      "digest": "a46cc9bd5580",
+      "blob": "c2373578639f63fa5d31cb6bc3a124460c2a0590"
     },
     {
       "file": "packages/doom/src/replant.ts",
