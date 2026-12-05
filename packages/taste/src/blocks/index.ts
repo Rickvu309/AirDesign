@@ -18,6 +18,7 @@ import {
 } from "@airdesign/doom"
 import { BlockPropertyError, type Schema, type Swap } from "../block-props.js"
 import { childrenOf, type TemplateNode } from "../block-tree.js"
+import { type LineProblem, lineProblems } from "../line-problems.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem, type ReadBinding, resolveProps } from "../pieces.js"
 import { problemRules } from "../problem-rules.js"
@@ -279,7 +280,7 @@ type ContentProblem = Exclude<LayoutProblem, { readonly code: "low-contrast" | "
 const causedByContent = (problem: LayoutProblem): problem is ContentProblem =>
   problem.code !== "low-contrast" && problem.code !== "small-text"
 
-function problemWords(fold: Doom, problem: ContentProblem): string {
+function problemWords(fold: Doom, problem: ContentProblem | LineProblem): string {
   const it = layerName(fold, problem.node)
   switch (problem.code) {
     case "overflow":
@@ -295,6 +296,14 @@ function problemWords(fold: Doom, problem: ContentProblem): string {
           : `the arrowhead on ${it} crowds its own label`
       if (problem.part === "bar") return `${layerName(fold, problem.with)} crowds the label on ${it}`
       return `${layerName(fold, problem.with)} crosses ${it}`
+    case "line-behind-box":
+      return `${it} runs through ${layerName(fold, problem.with)}`
+    case "line-crossing":
+      return `${it} crosses ${layerName(fold, problem.with)}`
+    case "line-bends":
+      return `${it} bends ${String(problem.count)} times and can bend at most twice`
+    case "line-corner":
+      return `${it} joins ${layerName(fold, problem.with)} at a corner`
     case "rule-crosses-text":
       return `${layerName(fold, problem.with)} runs through ${it}`
     case "off-slide":
@@ -314,24 +323,32 @@ function limitOf(fills: Definition["fills"], variables: Variables) {
   return { w: Number(variables[w]), h: Number(variables[h]), name }
 }
 
-function faultIn({ doom: fold, drawn, variables }: Laid, slide: NodeId, fills: Definition["fills"], free = Infinity) {
+function faultIn(
+  { doom: fold, drawn, variables }: Laid,
+  slide: NodeId,
+  { fills, checkLines }: Definition,
+  free = Infinity,
+) {
   const whole = limitOf(fills, variables)
   const limit = free < whole.h ? { h: free, name: "the free area" } : whole
   if (drawn.box.h > limit.h) return `this needs ${px(drawn.box.h)} of height and ${limit.name} holds ${px(limit.h)}`
-  const first = slideLayoutProblems(fold, slide, [drawn], estimate, problemRules).find(causedByContent)
+  const first =
+    slideLayoutProblems(fold, slide, [drawn], estimate, problemRules).find(causedByContent) ??
+    (checkLines === true ? lineProblems(fold, [drawn])[0] : undefined)
   return first === undefined ? undefined : problemWords(fold, first)
 }
 
-function measured(tree: TreeNode, room: Room, { theme, size, free }: Deck, fills: Definition["fills"]): Measured {
+function measured(tree: TreeNode, room: Room, { theme, size, free }: Deck, definition: Definition): Measured {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom: fold, slides } = doomFromTree({ theme, size, slides: [{ name: "Room", children: [placed] }] })
   const [drawn] = resolveSlide(fold, slides[0]!, estimate)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size) }
-  return { ...laid, fault: faultIn(laid, slides[0]!, fills, free) }
+  return { ...laid, fault: faultIn(laid, slides[0]!, definition, free) }
 }
 
-function chooser({ forms, fills }: Definition, draw: (form: string) => TreeNode, deck: Deck) {
+function chooser(definition: Definition, draw: (form: string) => TreeNode, deck: Deck) {
+  const { forms } = definition
   const drawn = new Map<string, TreeNode>()
   const treeOf = (form: string) => drawn.get(form) ?? drawn.set(form, draw(form)).get(form)!
   return (room: Room): Choice => {
@@ -340,7 +357,7 @@ function chooser({ forms, fills }: Definition, draw: (form: string) => TreeNode,
       const tree = treeOf(form)
       const { sizing } = tree.props as Settable
       if ((room.w ?? Infinity) < (sizing?.minW ?? 0) || (room.h ?? Infinity) < (sizing?.minH ?? 0)) continue
-      const laid = measured(tree, room, deck, fills)
+      const laid = measured(tree, room, deck, definition)
       tried = { tree, laid }
       if (laid.fault === undefined) return tried
     }

@@ -40,6 +40,7 @@ export const fixedFacts = facts({
   numberFormatMaxFractionDigits: 100,
   histogramEdgeTolerance: 1e-9,
   sankeyFlowTolerance: 1e-10,
+  connectorTolerance: 1e-6,
   decimalSignificantDigits: 12,
   mapArcUnitsPerDegree: 1_000,
   earthKilometresPerDegree: 111.195,

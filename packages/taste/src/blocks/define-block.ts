@@ -37,6 +37,7 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   readonly need: Need
   readonly family?: Family
   readonly purpose: string
+  readonly checkLines?: true
   readonly guidance?: string
   readonly layout: "plot" | "grid" | "graph" | "sequence"
   readonly fills?: "slide"

@@ -92,6 +92,30 @@ describe("layout problems in the answers, measured by the host with the deck's f
     expect(read.problems.map(({ code }) => code)).toEqual(["off-slide"])
   })
 
+  it("reports a corner attachment in both the edit and the slide read", async () => {
+    const call = agent()
+    const { deck, slides } = (await call("execute", { script: "createDeck()" })).fields as {
+      deck: string
+      slides: string[]
+    }
+    const slid = slides[0]
+    const landed = await call("execute", {
+      deck,
+      script: `
+        const s = ${JSON.stringify(slid)}
+        const start = insert({ parent: s, kind: "frame", name: "Client", box: { x: 100, y: 600, w: 100, h: 100 }, fill: "background2" })
+        const end = insert({ parent: s, kind: "frame", name: "Service", box: { x: 500, y: 600, w: 100, h: 100 }, fill: "background2" })
+        insert({ parent: s, kind: "line", name: "Request", from: { layer: start, side: "right", along: 1 }, to: { layer: end, side: "left" }, arrow: true })
+      `,
+    })
+    expect(landed.ok).toBe(true)
+    expect(landed.fields.problems).toEqual([
+      { code: "line-corner", node: landed.fields.result, note: expect.stringContaining("Client") },
+    ])
+    expect(String(landed.fields.note)).not.toContain("Layout clear")
+    expect((await readOf(call, deck, { target: slid })).fields.problems).toEqual(landed.fields.problems)
+  })
+
   it("says the layout is clear when the slides it touched paint with nothing off, so the agent need not guess", async () => {
     const call = agent()
     const { deck, slides } = (await call("execute", { script: "createDeck()" })).fields as {

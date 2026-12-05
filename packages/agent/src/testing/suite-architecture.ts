@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { themeProblems } from "@airdesign/doom/testing"
-import { iconProblems, problemRules, style } from "@airdesign/taste"
+import { iconProblems, lineProblems, problemRules, style } from "@airdesign/taste"
 
 import { type Attempt, type Reason, run } from "./score.js"
 import type { SuiteRow } from "./suite.js"
@@ -43,7 +43,10 @@ const painted = (end: doom.Doom): readonly doom.Write[] =>
 export function problemsOf(end: doom.Doom): readonly unknown[] {
   const slides = doom.slidesOf(end).map((slide) => slide.id)
   return [
-    ...doom.layoutProblems(end, slides, estimate, problemRules),
+    ...slides.flatMap((slide) => {
+      const layers = doom.resolveSlide(end, slide, estimate)
+      return [...doom.slideLayoutProblems(end, slide, layers, estimate, problemRules), ...lineProblems(end, layers)]
+    }),
     ...themeProblems(end, painted(end)),
     ...iconProblems(end, slides),
   ]
