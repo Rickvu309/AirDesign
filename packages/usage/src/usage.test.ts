@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { openLedger, usage } from "./index.js"
+import { allowance, openLedger, usage } from "./index.js"
 
 describe("usage", () => {
   it("charges one of each token and one search", () => {
@@ -70,6 +70,37 @@ describe("usage", () => {
     expect(reserved.ledger.open).toEqual({ turn: "row", hold: 2_000 })
     const released = usage(reserved.ledger, { command: "release", id: "row" })
     expect(released.ledger.open).toBeNull()
+  })
+
+  it("charges a settled turn what it cost, but never past the allowance, even when cache writes cost more than the reserve assumed", () => {
+    const turn = {
+      command: "reserve",
+      id: "row",
+      input: 10,
+      maxTokens: 1,
+      coldPrefix: 0,
+      search: 0,
+      searchOn: false,
+      usOnly: false,
+    } as const
+    const cost = {
+      command: "settle",
+      id: "row",
+      input: 0,
+      output: 1,
+      write5m: 10,
+      write1h: 0,
+      read: 0,
+      search: 0,
+      searchOn: false,
+      usOnly: false,
+    } as const
+    const roomy = usage(openLedger(), turn).ledger
+    expect(roomy.open).toEqual({ turn: "row", hold: 30_000 })
+    expect(usage(roomy, cost).ledger.spent).toBe(35_000)
+    const nearly = usage({ ...openLedger(), spent: allowance - 30_000 }, turn).ledger
+    expect(nearly.open).toEqual({ turn: "row", hold: 30_000 })
+    expect(usage(nearly, cost).ledger.spent).toBe(allowance)
   })
 })
 

@@ -100,13 +100,10 @@ export function usage(ledger: Ledger, command: Command): UsageResult {
     if (ceiling === 0 || ledger.spent + ceiling > allowance) return refused(ledger)
     return accepted({ ...ledger, open: { turn: command.id, hold: ceiling } })
   }
-  if (command.command === "settle") {
+  if (command.command === "settle" || command.command === "stop") {
     if (ledger.open?.turn !== command.id) return refused(ledger)
-    return accepted({ ...ledger, spent: ledger.spent + settleCharge(command), open: null })
-  }
-  if (command.command === "stop") {
-    if (ledger.open?.turn !== command.id) return refused(ledger)
-    return accepted({ ...ledger, spent: ledger.spent + Math.min(settleCharge(command), ledger.open.hold), open: null })
+    const most = command.command === "stop" ? ledger.open.hold : allowance - ledger.spent
+    return accepted({ ...ledger, spent: ledger.spent + Math.min(settleCharge(command), most), open: null })
   }
   if (command.command === "release") {
     if (ledger.open?.turn !== command.id) return refused(ledger)
