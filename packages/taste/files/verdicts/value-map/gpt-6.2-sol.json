@@ -1,506 +1,14 @@
 {
   "block": "value-map",
-  "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+  "definition": "sha256:91445dac92ac3d5948aecd5939cd6715164a374ec20332f62b1205b6818dc730",
   "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-02",
-  "answers": {
-    "clinical": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The headline names South East England as the peak, and its patch carries the strongest blue."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The subtitle describes the percentage of employees mainly working from home."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "Five discrete ranges ascend from 15.0 to 19.9% up to 35.0 to 40.0%, with a separate missing marker."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "‘Working from home peaks in South East England’ sits above the map."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "South East England alone is in the highest blue band, as the headline describes."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "‘Working from home peaks in South East England’ is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The first five words announce the working-from-home peak before giving the place."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the employee percentage, United Kingdom regions and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark headline and slate subtitle stand out on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each percentage range sits next to its own colour swatch, and ‘No data’ matches the dotted outline."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "‘Employees, %’ uses the same population and unit as the employee working-from-home subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Key heading and range labels read horizontally."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark labels and ranges contrast with white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source identifies AirDesign’s simulated UK-region work-from-home example and credits ONS boundaries."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The first source line begins immediately below the map."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The three source lines share a left margin aligned with the headline."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate attribution against white remains strongly legible."
-      }
-    },
-    "consulting": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The title names the South East peak, which the darkest region depicts along southern England."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The map key and subtitle present percentage shares of employees."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "Five stepped blue swatches carry ascending labelled ranges and an additional outlined no-data symbol."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "The scale is a single sequential blue series."
-      },
-      "value-map-one-period-change": {
-        "answer": "n/a",
-        "evidence": "Only 2025 is identified as the data period."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large bold South East finding titles the map."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The 35.0–40.0% darkest class appears in South East England, supporting the title."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title is nine words long."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "‘Working from home peaks’ leads the title with the measure and finding."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle spells out employees mainly working from home, United Kingdom region, 2025 and %."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black headline and dark-grey subtitle are clear on white."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Percentage text is aligned with swatches, and the dashed missing outline repeats on the map."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The colour key uses the subtitle’s word ‘Employees’ and the same percent unit."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All key and exhibit labels run left to right."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The key’s words and percentages are near-black on white."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footnote names AirDesign’s simulated employee work-from-home regional example and identifies the boundary provider."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution follows directly below the map graphic."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "All three attribution lines are flush left under the exhibit."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark grey source and licence text contrast with white."
-      }
-    },
-    "editorial": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The title situates the peak in South East England, and the corresponding shape is darkest brown."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The exhibit measures the percent of employees mainly working from home by region."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "Five labelled peach-to-brown ranges rise from 15.0–19.9% to 35.0–40.0%, plus a separate no-data entry."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold ‘Working from home peaks in South East England’ heads the exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The deepest brown is on the South East region, matching the claim."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The title contains nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The title leads with the work-from-home peak and immediately names its location."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies measure, UK geography and the year 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black and warm-grey header text contrast with cream."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The key places each numeric interval with its swatch and uses the map’s dotted no-data style."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The key’s ‘Employees, %’ takes its terms from the subtitle’s description of employees working from home."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The legend heading and its entries read horizontally."
-      },
-      "label-long-category": {
-        "answer": "n/a",
-        "evidence": "The category labels are short ranges and ‘No data’."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black key text stands out on cream."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The three-line attribution identifies the simulated AirDesign dataset and the ONS boundary source."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution comes just beneath the southern edge of the map."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source and both boundary credit lines begin at the same left margin."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Warm-grey attribution text has strong contrast on cream."
-      }
-    },
-    "midnight": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The headline names the South East peak and the corresponding region is in the brightest blue."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The mapped figures are employee percentages, as the subtitle and key say."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "Five ordered ranges run through the key from 15.0–19.9% to 35.0–40.0%, followed by no data."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A large white headline identifies the finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The South East uses the lightest, highest-value blue swatch, confirming the headline."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline is nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "‘Working from home peaks’ puts the subject and result in the first five words."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the employee work-from-home percentage, United Kingdom regions and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "White headline and light slate subtitle stand out on dark navy."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The five range labels line up with their blue swatches, and the outlined no-data square repeats on the map."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "‘Employees, %’ is consistent with the population and unit in the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The key text and all header lines read horizontally."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "The marked areas are map regions, with no bars."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "White legend labels stand out on the deep navy canvas."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The source distinguishes the AirDesign simulated employee shares by UK region from the ONS boundaries."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source starts immediately below the plotted shapes."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The three attribution lines each start at the left-hand headline margin."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Light slate source and licence type contrasts with navy."
-      }
-    },
-    "neutral": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The headline identifies the South East peak and the region is shaded deepest blue."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The percentages represent employees working mainly from home in each region."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "The key gives five labelled increasing numeric bands plus a dashed no-data entry."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "The colours are a single light-to-dark blue ramp."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold title identifies the regional work-from-home finding."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The South East patch is in the top 35.0–40.0% band, as described by the title."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline fits in nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening ‘Working from home peaks’ establishes the finding before its geographic detail."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies what was measured, where and in 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark heading and subtitle stand out on white."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The legend uses the same employees and percentage terminology as the subtitle."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All key lettering is horizontal."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Black legend lettering contrasts with the white canvas."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The footer names a simulated AirDesign UK regional work-from-home example and the ONS boundary source."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The attribution block sits directly under the map."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The source and boundary attribution lines share one left edge."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark-grey attribution stands out on white."
-      }
-    },
-    "technical": {
-      "value-map-place": {
-        "answer": "yes",
-        "evidence": "The title identifies a regional peak and the South East area takes the deepest blue."
-      },
-      "value-map-rate": {
-        "answer": "yes",
-        "evidence": "The subtitle and key describe a percent of employees, a share."
-      },
-      "value-map-bands": {
-        "answer": "yes",
-        "evidence": "Five swatches have separate, ordered ranges between 15.0 and 40.0%, with no data separated."
-      },
-      "value-map-midpoint": {
-        "answer": "n/a",
-        "evidence": "A continuous direction of darkening across five discrete blues indicates a sequential scale."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold line above the subtitle plainly identifies the exhibit."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "Only the South East region carries the darkest class, as the title says."
-      },
-      "header-length": {
-        "answer": "yes",
-        "evidence": "The headline contains nine words."
-      },
-      "header-front-loaded": {
-        "answer": "yes",
-        "evidence": "The opening five words give the measure and peak, with the region immediately following."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the employee percentage, United Kingdom regions and 2025."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Navy and slate headers are distinct on light blue-grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The key’s text sits with each colour patch or dotted symbol, identifying its target."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The key’s ‘Employees, %’ matches the population and unit stated under the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "Headers and key labels read horizontally."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy legend type stands out against pale blue-grey."
-      },
-      "source-line-specific": {
-        "answer": "yes",
-        "evidence": "The attribution names AirDesign’s simulated UK-region working-from-home dataset and ONS boundary licensing."
-      },
-      "source-line-below": {
-        "answer": "yes",
-        "evidence": "The source begins just below the map and continues with boundary credits."
-      },
-      "source-line-left-aligned": {
-        "answer": "yes",
-        "evidence": "The three credit lines are left-aligned to the same margin as the title."
-      },
-      "source-line-contrast": {
-        "answer": "yes",
-        "evidence": "Dark slate attribution lettering contrasts with the light blue-grey background."
-      }
-    }
-  },
-  "images": {
-    "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
-    "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
-    "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
-    "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
-    "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
-    "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
-  },
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:c39f0a8507dd6888b9f5ae882382a0e4cbec4ba2303766e8ab1dc52aebc07c68",
-      "freshHash": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 7
-    },
-    "consulting": {
-      "judgedHash": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
-      "freshHash": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
-      "freshHash": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
-      "freshHash": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
-      "freshHash": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f",
-      "freshHash": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    }
-  },
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
@@ -781,6 +289,1149 @@
           "rule": "label-bar-category-alignment",
           "reasons": ["absence-evidence-required"],
           "settledBy": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"]
+        }
+      ]
+    },
+    {
+      "definition": "sha256:361a47d6ace266db7572c8522650d9c549ffa239da52e0670bbd3af6b9b3c9fa",
+      "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
+      "images": {
+        "clinical": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+        "consulting": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+        "editorial": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+        "midnight": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+        "neutral": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+        "technical": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:c39f0a8507dd6888b9f5ae882382a0e4cbec4ba2303766e8ab1dc52aebc07c68",
+          "freshHash": "sha256:c7e0180dee6a368d067fc814ef4495ddba8ed9481252aa84c9a4724a5f9914c8",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 7
+        },
+        "consulting": {
+          "judgedHash": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+          "freshHash": "sha256:d87202e078f65f7acbe5248f0dfbb8b2c09bf817b6ec0578c53fd8d0904e39cc",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+          "freshHash": "sha256:06fc892e978fc5f57e5af023889e3933cb6cb0caf4efd79ed9c9e634b022a1a2",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+          "freshHash": "sha256:d246d8ef0444cda778550fc469777090ee370050978e8c3f1c3ede393751c065",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+          "freshHash": "sha256:8a33083a5ad55dc459d3055ed5c8f69dafc0a69be3d4e608b11964625ac53e06",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f",
+          "freshHash": "sha256:b3acaa0fa05a9770cbaff52cc90d29ce82619fe80035e8b03d0bbe24f3e56f5f",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The headline names South East England as the peak, and its patch carries the strongest blue."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The subtitle describes the percentage of employees mainly working from home."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five discrete ranges ascend from 15.0 to 19.9% up to 35.0 to 40.0%, with a separate missing marker."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "‘Working from home peaks in South East England’ sits above the map."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "South East England alone is in the highest blue band, as the headline describes."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "‘Working from home peaks in South East England’ is nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The first five words announce the working-from-home peak before giving the place."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the employee percentage, United Kingdom regions and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark headline and slate subtitle stand out on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each percentage range sits next to its own colour swatch, and ‘No data’ matches the dotted outline."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "‘Employees, %’ uses the same population and unit as the employee working-from-home subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Key heading and range labels read horizontally."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark labels and ranges contrast with white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source identifies AirDesign’s simulated UK-region work-from-home example and credits ONS boundaries."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The first source line begins immediately below the map."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The three source lines share a left margin aligned with the headline."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate attribution against white remains strongly legible."
+          }
+        },
+        "consulting": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The title names the South East peak, which the darkest region depicts along southern England."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The map key and subtitle present percentage shares of employees."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five stepped blue swatches carry ascending labelled ranges and an additional outlined no-data symbol."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "The scale is a single sequential blue series."
+          },
+          "value-map-one-period-change": {
+            "answer": "n/a",
+            "evidence": "Only 2025 is identified as the data period."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large bold South East finding titles the map."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The 35.0–40.0% darkest class appears in South East England, supporting the title."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title is nine words long."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "‘Working from home peaks’ leads the title with the measure and finding."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle spells out employees mainly working from home, United Kingdom region, 2025 and %."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black headline and dark-grey subtitle are clear on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Percentage text is aligned with swatches, and the dashed missing outline repeats on the map."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The colour key uses the subtitle’s word ‘Employees’ and the same percent unit."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All key and exhibit labels run left to right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The key’s words and percentages are near-black on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footnote names AirDesign’s simulated employee work-from-home regional example and identifies the boundary provider."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution follows directly below the map graphic."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "All three attribution lines are flush left under the exhibit."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey source and licence text contrast with white."
+          }
+        },
+        "editorial": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The title situates the peak in South East England, and the corresponding shape is darkest brown."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The exhibit measures the percent of employees mainly working from home by region."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five labelled peach-to-brown ranges rise from 15.0–19.9% to 35.0–40.0%, plus a separate no-data entry."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold ‘Working from home peaks in South East England’ heads the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The deepest brown is on the South East region, matching the claim."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The title contains nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The title leads with the work-from-home peak and immediately names its location."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies measure, UK geography and the year 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black and warm-grey header text contrast with cream."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The key places each numeric interval with its swatch and uses the map’s dotted no-data style."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The key’s ‘Employees, %’ takes its terms from the subtitle’s description of employees working from home."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The legend heading and its entries read horizontally."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "The category labels are short ranges and ‘No data’."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black key text stands out on cream."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The three-line attribution identifies the simulated AirDesign dataset and the ONS boundary source."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution comes just beneath the southern edge of the map."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source and both boundary credit lines begin at the same left margin."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Warm-grey attribution text has strong contrast on cream."
+          }
+        },
+        "midnight": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The headline names the South East peak and the corresponding region is in the brightest blue."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The mapped figures are employee percentages, as the subtitle and key say."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five ordered ranges run through the key from 15.0–19.9% to 35.0–40.0%, followed by no data."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A large white headline identifies the finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The South East uses the lightest, highest-value blue swatch, confirming the headline."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline is nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "‘Working from home peaks’ puts the subject and result in the first five words."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the employee work-from-home percentage, United Kingdom regions and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "White headline and light slate subtitle stand out on dark navy."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The five range labels line up with their blue swatches, and the outlined no-data square repeats on the map."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "‘Employees, %’ is consistent with the population and unit in the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The key text and all header lines read horizontally."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "The marked areas are map regions, with no bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White legend labels stand out on the deep navy canvas."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The source distinguishes the AirDesign simulated employee shares by UK region from the ONS boundaries."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source starts immediately below the plotted shapes."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The three attribution lines each start at the left-hand headline margin."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Light slate source and licence type contrasts with navy."
+          }
+        },
+        "neutral": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The headline identifies the South East peak and the region is shaded deepest blue."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The percentages represent employees working mainly from home in each region."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "The key gives five labelled increasing numeric bands plus a dashed no-data entry."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "The colours are a single light-to-dark blue ramp."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold title identifies the regional work-from-home finding."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The South East patch is in the top 35.0–40.0% band, as described by the title."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline fits in nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening ‘Working from home peaks’ establishes the finding before its geographic detail."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies what was measured, where and in 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark heading and subtitle stand out on white."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The legend uses the same employees and percentage terminology as the subtitle."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All key lettering is horizontal."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black legend lettering contrasts with the white canvas."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The footer names a simulated AirDesign UK regional work-from-home example and the ONS boundary source."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The attribution block sits directly under the map."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The source and boundary attribution lines share one left edge."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark-grey attribution stands out on white."
+          }
+        },
+        "technical": {
+          "value-map-place": {
+            "answer": "yes",
+            "evidence": "The title identifies a regional peak and the South East area takes the deepest blue."
+          },
+          "value-map-rate": {
+            "answer": "yes",
+            "evidence": "The subtitle and key describe a percent of employees, a share."
+          },
+          "value-map-bands": {
+            "answer": "yes",
+            "evidence": "Five swatches have separate, ordered ranges between 15.0 and 40.0%, with no data separated."
+          },
+          "value-map-midpoint": {
+            "answer": "n/a",
+            "evidence": "A continuous direction of darkening across five discrete blues indicates a sequential scale."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold line above the subtitle plainly identifies the exhibit."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Only the South East region carries the darkest class, as the title says."
+          },
+          "header-length": {
+            "answer": "yes",
+            "evidence": "The headline contains nine words."
+          },
+          "header-front-loaded": {
+            "answer": "yes",
+            "evidence": "The opening five words give the measure and peak, with the region immediately following."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the employee percentage, United Kingdom regions and 2025."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy and slate headers are distinct on light blue-grey."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The key’s text sits with each colour patch or dotted symbol, identifying its target."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The key’s ‘Employees, %’ matches the population and unit stated under the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Headers and key labels read horizontally."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy legend type stands out against pale blue-grey."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "The attribution names AirDesign’s simulated UK-region working-from-home dataset and ONS boundary licensing."
+          },
+          "source-line-below": {
+            "answer": "yes",
+            "evidence": "The source begins just below the map and continues with boundary credits."
+          },
+          "source-line-left-aligned": {
+            "answer": "yes",
+            "evidence": "The three credit lines are left-aligned to the same margin as the title."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Dark slate attribution lettering contrasts with the light blue-grey background."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "value-map-place",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-map-rate",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-map-bands",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-length",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-front-loaded",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-below",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-place",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-rate",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-bands",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-midpoint",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-map-one-period-change",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-length",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-front-loaded",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-below",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-left-aligned",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-place",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-rate",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-map-bands",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-length",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-front-loaded",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-below",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-left-aligned",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-place",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-rate",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-map-bands",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-length",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-front-loaded",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-below",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-left-aligned",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-place",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-rate",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-bands",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-map-midpoint",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-length",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-front-loaded",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-below",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-left-aligned",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-place",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-rate",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-bands",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-map-midpoint",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-length",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-front-loaded",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-specific",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-below",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-left-aligned",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "source-line-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
         }
       ]
     }

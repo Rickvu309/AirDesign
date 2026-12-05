@@ -30,6 +30,7 @@ import { tierSpecimens } from "./judge-tier-specimens.mjs"
 import { kickerSpecimens } from "./judge-kicker-specimens.mjs"
 import { heatCellSpecimens } from "./judge-heat-cell-specimens.mjs"
 import { mapPinSpecimens } from "./judge-map-pin-specimens.mjs"
+import { regionSpecimens } from "./judge-region-specimens.mjs"
 import { setSpecimens } from "./judge-set-specimens.mjs"
 import { operatorSpecimens } from "./judge-operator-specimens.mjs"
 import { trackSpecimens } from "./judge-track-specimens.mjs"
@@ -52,6 +53,7 @@ import { sparklineSpecimens } from "./judge-sparkline-specimens.mjs"
 import { areaSpecimens } from "./judge-area-specimens.mjs"
 import { targetMarkSpecimens } from "./judge-target-mark-specimens.mjs"
 import { boundarySpecimens } from "./judge-boundary-specimens.mjs"
+import { thresholdLabelSpecimens } from "./judge-threshold-label-specimens.mjs"
 
 import {
   arrowSpecimens,
@@ -101,6 +103,7 @@ export const specimenRegistry = {
   callout: calloutSpecimens,
   "heat-cell": heatCellSpecimens,
   "map-pin": mapPinSpecimens,
+  region: regionSpecimens,
   "icon-badge": iconBadgeSpecimens,
   "color-scale": colorScaleSpecimens,
   operator: operatorSpecimens,
@@ -113,6 +116,7 @@ export const specimenRegistry = {
   "progress-bar": progressBarSpecimens,
   whisker: whiskerSpecimens,
   "target-mark": targetMarkSpecimens,
+  "threshold-label": thresholdLabelSpecimens,
   logo: logoSpecimens,
   swimlane: swimlaneSpecimens,
   swatch: swatchSpecimens,
