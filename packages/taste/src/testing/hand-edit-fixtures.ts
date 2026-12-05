@@ -1,6 +1,16 @@
 import type { Sample } from "./fixture-variants.js"
 
 const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+  "agent-architecture": {
+    links: [
+      { from: "Bedrock Guardrails", to: "Support agent", says: "Safe prompt", over: "HTTPS" },
+      { from: "Session memory", to: "Support agent", says: "Past orders", over: "Query" },
+      { from: "Support agent", to: "Reasoning model", says: "Plan request", over: "Claude" },
+      { from: "Support agent", to: "Order lookup", says: "Lookup call", over: "Invoke" },
+      { from: "Order lookup", to: "Support agent", says: "Order state", over: "Invoke" },
+      { from: "Support agent", to: "Session memory", says: "New notes", over: "Put" },
+    ],
+  },
   "data-pipeline": {
     links: [
       { from: "orders_raw", to: "Order schema", says: "Raw orders", over: "CSV" },
@@ -8,6 +18,26 @@ const handEditFixtures: Readonly<Record<string, Readonly<Record<string, unknown>
       { from: "tax_raw", to: "Duplicate removal", says: "Groups taxes", over: "CSV" },
       { from: "Order schema", to: "orders_clean", says: "Clean orders", over: "SQL" },
       { from: "Duplicate removal", to: "tax_clean", says: "Unique events", over: "ORC" },
+    ],
+  },
+  "multi-agent-system": {
+    links: [
+      { from: "Planning lead", to: "Demand analyst", says: "Model demand", over: "HTTPS" },
+      { from: "Demand analyst", to: "Planning lead", says: "Demand model", over: "HTTPS" },
+      { from: "Planning lead", to: "Stock planner", says: "Count stock", over: "HTTPS" },
+      { from: "Stock planner", to: "Planning lead", says: "Stock count", over: "HTTPS" },
+      { from: "Demand analyst", to: "Task ledger", says: "Saves model", over: "Firestore" },
+      { from: "Stock planner", to: "Task ledger", says: "Saves count", over: "Firestore" },
+    ],
+  },
+  "rag-pipeline": {
+    links: [
+      { from: "Policies", to: "Indexing job", says: "New files", over: "S3" },
+      { from: "Indexing job", to: "Policy index", says: "Chunk vectors", over: "Aurora" },
+      { from: "Chat app", to: "Query service", says: "Staff query", over: "HTTPS" },
+      { from: "Query service", to: "Policy index", says: "Question vector", over: "Aurora" },
+      { from: "Query service", to: "Answer model", says: "Prompt with chunks", over: "Claude" },
+      { from: "Answer model", to: "Chat app", says: "Sourced answer", over: "HTTPS" },
     ],
   },
 }

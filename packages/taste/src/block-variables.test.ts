@@ -12,6 +12,7 @@ const blockNeeds = new Map<string, string>(
 )
 blockNeeds.set("stage-layout.ts", "explain")
 blockNeeds.set("stage-poster.ts", "explain")
+blockNeeds.set("stage-bands.ts", "explain")
 const readers = new Map<string, Set<string>>()
 
 const needFolder = "../files/variables/by-need/"

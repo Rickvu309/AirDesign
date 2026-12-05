@@ -17,11 +17,17 @@ export type StageLayoutInput = {
   readonly width?: number
   readonly limits?: Parameters<typeof layersOf>[1]
   readonly cardStyle?: (part: ZonePart) => CardStyle
+  readonly gutterLimit?: number
+  readonly cardFloor?: number
 }
 
+type Box = ReturnType<typeof place>["box"]
+
 export type StageLayout = {
-  readonly child: LayoutFrame & { readonly props: { readonly box: ReturnType<typeof place>["box"] } }
+  readonly child: LayoutFrame & { readonly props: { readonly box: Box } }
   readonly lanes: ReadonlyMap<string, readonly Channel[]>
+  readonly cards: ReadonlyMap<string, Box>
+  readonly titles: readonly Box[]
 }
 
 type Cell = { readonly stage: number; readonly row: number; readonly slot: number; readonly part: ZonePart }
@@ -40,7 +46,12 @@ function place(x: number, y: number, w: number, h: number) {
   return { box: { x, y, w, h, rotation: 0, flipH: false, flipV: false }, sizing: fixed, absolute: true }
 }
 
-function labelIn({ says, over }: Link, width: number, kit: Kit): string | undefined {
+export function labelIn(
+  { says, over }: Pick<Link, "says" | "over">,
+  width: number,
+  kit: Kit,
+  most = kit.number("{sizing.stageLayout.labelLines}"),
+): string | undefined {
   const lines: string[] = []
   let line = ""
   for (const word of [...says.split(/\s+/), `[${over}]`]) {
@@ -49,12 +60,7 @@ function labelIn({ says, over }: Link, width: number, kit: Kit): string | undefi
       line = joined
       continue
     }
-    if (
-      line === "" ||
-      lines.length + 1 === kit.number("{sizing.stageLayout.labelLines}") ||
-      kit.labelSize(word).w > width
-    )
-      return undefined
+    if (line === "" || lines.length + 1 === most || kit.labelSize(word).w > width) return undefined
     lines.push(line)
     line = word
   }
@@ -172,7 +178,8 @@ export function stageGrid(
     links,
     refuse,
     limits = { most: source.length, across: source.length },
-  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits">,
+    returnsAnywhere = false,
+  }: Pick<StageLayoutInput, "parts" | "links" | "refuse" | "limits"> & { readonly returnsAnywhere?: boolean },
   kit: Kit,
 ) {
   const parts = kit.number("{sizing.stageLayout.icons}") === 0 ? source.map((part) => ({ ...part, icon: "" })) : source
@@ -200,7 +207,7 @@ export function stageGrid(
     joined.add(name)
     if (to.stage === from.stage || to.stage > from.stage + 1)
       refuse("links", `${name} must join neighbouring stages: move a part or connect through the intervening stage`)
-    if (to.stage < from.stage)
+    if (to.stage < from.stage && !returnsAnywhere)
       for (const { stage, row, slot, part } of [from, to]) {
         const column = cells[stage]!
         if (slot < column[row]!.length - 1 || column.slice(row + 1).some((cell) => cell.length > 0))
@@ -295,9 +302,14 @@ export function stageLayout(
     width: available,
     limits = { most: source.length, across: source.length },
     cardStyle = () => ({}),
+    ...sizes
   }: StageLayoutInput,
   kit: Kit,
 ): StageLayout {
+  const {
+    gutterLimit = kit.number("{sizing.stageLayout.gutter.max}"),
+    cardFloor = kit.number("{sizing.serviceCard.w}"),
+  } = sizes
   const width = available ?? kit.number("{layout.region.body.w}")
   const { parts, stages, rows, namedRows, rowNames, keyFor, cells, edges } = stageGrid(
     { parts: source, links, refuse, limits },
@@ -312,10 +324,8 @@ export function stageLayout(
   const extra = inset - ownInset
   const gap = kit.number("{sizing.stageLayout.rowGap}")
   const gutterFloor = kit.number("{sizing.stageLayout.gutter}")
-  const gutterLimit = kit.number("{sizing.stageLayout.gutter.max}")
   const laneStep = kit.number("{sizing.stageLayout.laneStep}")
   const clearance = kit.number("{sizing.stageLayout.labelClearance}")
-  const floor = kit.number("{sizing.serviceCard.w}")
   const growth = kit.number("{sizing.stageLayout.growth}")
   const rowHeading = namedRows
     ? Math.ceil(Math.max(...rowNames.map((name) => kit.labelSize(name, "label").w))) + gap
@@ -324,7 +334,7 @@ export function stageLayout(
     Math.ceil(Math.max(kit.number("{part.boundary.zone.icon}"), kit.labelSize(keyFor(stage), "label").h)),
   )
   const fixedWidth = rowHeading + stages.length * 2 * inset
-  const gutterRoom = width - fixedWidth - stages.length * floor
+  const gutterRoom = width - fixedWidth - stages.length * cardFloor
   const maxGutter = Math.min(gutterLimit, gutterRoom - (gutters.length - 1) * gutterFloor)
   const shorten = (link: Link, room: number) =>
     refuse(
@@ -361,7 +371,7 @@ export function stageLayout(
     width,
     fixedWidth,
     stages: stages.length,
-    card: floor,
+    card: cardFloor,
     gutters: compact,
     gutterLimit,
     growth,
@@ -400,7 +410,7 @@ export function stageLayout(
       ...gutters.flatMap((group, column) =>
         forwardWires(group, rowAt).map((wire) => {
           const rise = Math.abs(rowAt(wire.from) + cardHeight * wire.start - rowAt(wire.to) - cardHeight * wire.end)
-          if (rise === 0) return 0
+          if (rise < 1) return 0
           return kit.labelSize(labels[column]!.get(wire.name)!).h + clearance + 2 * labelRun - rise
         }),
       ),
@@ -419,7 +429,7 @@ export function stageLayout(
         kit.part(
           "label",
           { name: `Lane ${String(row + 1)}`, text: name, size: "small", weight: "bold", alignV: "center" },
-          place(0, rowY[row]!, rowHeading - gap, cardHeight),
+          place(0, rowY[row]!, rowHeading - clearance, cardHeight),
         ),
       )
     : []
@@ -432,22 +442,40 @@ export function stageLayout(
       const channels: readonly Channel[] = [{ axis: "x", at }]
       lanes.set(wire.name, channels)
       const dy = Math.abs(y(wire.from) + cardHeight * wire.start - y(wire.to) - cardHeight * wire.end)
-      const labelAt = 1 / 2 + (dy === 0 ? 0 : offset / (gaps[column]! + 2 * inset + dy))
+      const labelAt = 1 / 2 + (dy < 1 ? 0 : offset / (gaps[column]! + 2 * inset + dy))
       return drawWire(wire, keyFor, labels[column]!.get(wire.name)!, channels, labelAt, kit)
     })
   })
   const bodyWidth = xs.at(-1)! + columnWidth
   const loopClearance = kit.number("{sizing.stageLayout.loopClearance}")
-  let bottom = diagramHeight
   const x = (cell: Cell, port: number) => xs[cell.stage]! + inset + cardWidth * port
-  const loopArrows = returnWires(loops, x, refuse).map((wire) => {
+  const returns: {
+    readonly wire: ReturnType<typeof returnWires>[number]
+    readonly label: string
+    readonly depth: number
+  }[] = []
+  for (const wire of returnWires(loops, x, refuse)) {
+    const room = wire.right - wire.left - clearance
+    const inside = returns.filter(({ wire: other }) => other.left < wire.right && wire.left < other.right)
+    returns.push({
+      wire,
+      label: labelIn(wire, room, kit) ?? shorten(wire, room),
+      depth: Math.max(-1, ...inside.map(({ depth }) => depth)) + 1,
+    })
+  }
+  const depths = Math.max(-1, ...returns.map(({ depth }) => depth)) + 1
+  const centres: number[] = []
+  let bottom = diagramHeight
+  for (let depth = 0; depth < depths; depth += 1) {
+    const h = Math.max(...returns.filter((one) => one.depth === depth).map(({ label }) => kit.labelSize(label).h))
+    centres.push(bottom + loopClearance + h / 2)
+    bottom += 2 * loopClearance + h
+  }
+  const loopArrows = returns.map(({ wire, label, depth }) => {
     const dx = wire.right - wire.left
-    const label = labelIn(wire, dx - clearance, kit) ?? shorten(wire, dx - clearance)
-    const { h } = kit.labelSize(label)
-    const at = bottom + loopClearance + h / 2
+    const at = centres[depth]!
     const channels: readonly Channel[] = [{ axis: "y", at }]
     lanes.set(wire.name, channels)
-    bottom = at + h / 2 + loopClearance
     const from = at - y(wire.from) - cardHeight
     const to = at - y(wire.to) - cardHeight
     const labelAt = (from + dx / 2) / (from + dx + to)
@@ -461,5 +489,14 @@ export function stageLayout(
       children: [...children, ...laneNames, ...arrows, ...loopArrows],
     },
     lanes,
+    cards: new Map(
+      cells
+        .flat(2)
+        .map((cell) => [cell.part.name.trim(), place(xs[cell.stage]! + inset, y(cell), cardWidth, cardHeight).box]),
+    ),
+    titles: stages.map((stage, column) => {
+      const { w, h } = kit.labelSize(keyFor(stage), "label")
+      return place(xs[column]! + ownInset, ownInset, w, h).box
+    }),
   }
 }

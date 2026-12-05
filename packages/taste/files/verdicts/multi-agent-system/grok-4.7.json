@@ -1,0 +1,464 @@
+{
+  "block": "multi-agent-system",
+  "definition": "sha256:c202d931508f43b02063f8d7cd0abccf16670921461b9bc7b2ff9bf6a5bf17f6",
+  "checklist": "sha256:8e2197b833d27ec845f23cc3f32a252ca9b4c196ae4265636ffd4673465f04e7",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:2f98ebe95a46ee095b5d27ba16031a4bffeab2447daede7b95bfebec0cc5d2e6",
+    "consulting": "sha256:6e24ba11f96764ea9785756f72ee1708dba7a40a27d03709f1a60457350a34b1",
+    "editorial": "sha256:a35049a6cfed6dccca7e45543cb7af6623ba2a6bbae77cd082dbf930f2a294f6",
+    "midnight": "sha256:f50219a7ef2eaa29614ec866e91113150eaa3f944dd0c1a3464faa4edf98caa6",
+    "neutral": "sha256:e026a0a37c58e03ea8a8b6944ea463fb5a8d1ada74ed85734caeef63bf919036",
+    "technical": "sha256:c645f8ec1a78e46f09f77ee4ee5c7d13a6912faad3ba82076b27decc54e6bc10"
+  },
+  "answers": {
+    "clinical": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "Planning lead is tagged Orchestrator across the top band, the Demand lane holds Demand analyst who builds the sales forecast, and the Stock lane holds Stock planner who finds stock gaps."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "The solid arrow into Demand analyst reads Sales forecast request [task], and the solid arrow into Stock planner reads Stock gap request [task]."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "A dashed arrow labeled Sales forecast [result] rises from the Demand lane to Planning lead, and a dashed arrow labeled Stock gaps [result] rises from the Stock lane to the same orchestrator band."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "One Task ledger band is tagged Shared memory, and both specialists reach it: Sales forecast [write] from Demand analyst and Stock gaps [write] from Stock planner."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The joined path is Planning lead, then Demand analyst and Stock planner in separate lanes, then the Task ledger, which is the restocking split named in the title."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "The footer swatches show a dashed rectangle for Lane, a solid arrow for Work or data, and a dashed arrow for Result, matching the Demand outline, the Sales forecast request arrow, and the upward Sales forecast result arrow."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps are absent. Demand analyst receives the solid arrow labeled Sales forecast request and sends Sales forecast back on the dashed arrow."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The four boxes read Planning lead, Demand analyst, Stock planner, and Task ledger, and the lane frames read Demand and Stock."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Planning lead and Demand analyst are ink (33, 43, 50) on the pale band (240, 240, 240), about 12.65:1, and the title is the same ink on (248, 248, 248) at about 13.58:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sales forecast request [task] sits on the solid arrow entering Demand analyst, and Stock gaps [write] sits on the arrow leaving Stock planner toward the ledger."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The Demand card says Builds the sales forecast and its arrows say Sales forecast, while the Stock card says Finds stock gaps and the return arrow says Stock gaps."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Category labels beside horizontal bars do not appear. The Demand lane holds Demand analyst under a vertical arrow reading Sales forecast request."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The arrow wording spells Sales forecast request, Sales forecast, and Stock gaps as full words on the Demand and Stock handoffs."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Demand lane name is ink (76, 98, 114) on (248, 248, 248), about 6.00:1, and the Sales forecast request wording uses the darker (33, 43, 50) title ink."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "A separate key for a stack is not used. The footer swatches are a dashed Lane box, a solid Work or data arrow, and a dashed Result arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The Lane, Work or data, and Result swatches sit in a loose row on the open page under the Task ledger band."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Lane is a dashed rectangle, Work or data is a solid arrow, and Result is a dashed arrow, so the Demand outline and the Sales forecast result arrow match by stroke pattern."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The footer words Lane, Work or data, and Result are ink (33, 43, 50) on (248, 248, 248), about 13.58:1."
+      }
+    },
+    "consulting": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "The top band names Planning lead as Orchestrator, the left outline is the Stock-facing pair's partner Demand with Demand analyst, and the right outline is Stock with Stock planner finding stock gaps."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Stock planner's incoming solid arrow is labeled Stock gap request [task], and Demand analyst's incoming solid arrow is labeled Sales forecast request [task]."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Stock gaps [result] is the dashed arrow climbing from the Stock lane into Planning lead, beside the matching Sales forecast [result] dashed arrow from Demand."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "The bottom band is the single Task ledger marked Shared memory, reached by the Stock gaps [write] arrow and the Sales forecast [write] arrow."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "Following the title, Planning lead hands restocking to Demand analyst and Stock planner, and both write into the Task ledger."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "Under the ledger, the swatches name Lane for the Stock outline, Work or data for the downward Stock gap request arrow, and Result for the dashed Stock gaps return."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "This drawing carries no numbered steps. Stock planner's downward arrow is labeled Stock gap request and the ledger arrow reads Stock gaps write."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Visible names are Planning lead on the top band, Demand analyst, Stock planner, and Task ledger on the bottom band."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Stock planner and Planning lead use ink (5, 28, 44) on the band (240, 240, 240), about 15.24:1, and the title uses that ink on (248, 248, 248) at about 16.36:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Stock gap request [task] is placed on the arrow that drops into Stock planner, and Sales forecast [write] is placed on the arrow that drops from Demand analyst to the ledger."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Stock planner's card says Finds stock gaps, and the arrows on that lane say Stock gap request, Stock gaps, and Stock gaps write."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Horizontal bars with category labels are missing here. Stock planner sits in the Stock lane above the words Stock gaps write."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Stock gap request, Sales forecast, and Shared memory are written out on the arrows and on the ledger band."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Stock lane name is gray (101, 101, 101) on (248, 248, 248), about 5.49:1, while Stock gap request uses the darker (5, 28, 44) ink."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Nothing here is a stack with a separate key. The footer only explains the Stock lane's dashed frame and the solid versus dashed arrows."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Lane, Work or data, and Result sit directly on the white page beneath Task ledger, with each swatch loose in the row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The Stock outline matches the dashed rectangle swatch, the Stock gap request matches the solid arrow swatch, and the Stock gaps return matches the dashed arrow swatch."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Footer text beside those swatches is ink (5, 28, 44) on (248, 248, 248), about 16.36:1."
+      }
+    },
+    "editorial": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "On the warm page, Planning lead is the Orchestrator, Demand analyst in the left lane builds the sales forecast, and Stock planner in the right lane finds stock gaps."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Demand analyst is asked for the sales forecast by the label Sales forecast request [task], and Stock planner is asked to find gaps by Stock gap request [task]."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Dashed arrows labeled Sales forecast [result] and Stock gaps [result] both point up into the Planning lead band."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "The lower warm band is one Task ledger tagged Shared memory, and the two write arrows from Demand analyst and Stock planner end on it."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The scenario in the serif title is the path from Planning lead through the two specialist cards into the shared Task ledger."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "The warm footer pairs a dashed box with Lane, a solid arrow with Work or data, and a dashed arrow with Result, which are the left lane frame, the forecast request, and the forecast return."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps do not occur. The left card says Demand analyst and Builds the sales forecast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each filled region carries a name: Planning lead, Demand analyst, Stock planner, and Task ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Demand analyst is ink (35, 31, 28) on the warm card (232, 232, 216), about 13.21:1, and the title is that ink on (248, 248, 240) at about 15.32:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Builds the sales forecast stays inside the Demand analyst card, while Sales forecast [result] rides the dashed arrow that leaves that lane upward."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Builds the sales forecast on the Demand card uses the same sales-forecast wording as Sales forecast request, Sales forecast result, and Sales forecast write."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There is no row of horizontal bars carrying category labels. A warm ledger band under both lanes reads Task ledger and Shared memory."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The handoff phrases stay full words: Sales forecast request, Stock gap request, and Stock gaps write."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Demand lane name is brown (107, 93, 82) on (248, 248, 240), about 5.94:1, and the card title Demand analyst is the darker (35, 31, 28)."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments have a separate key. The footer swatches refer to the dashed lane frame and the two arrow patterns only."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three swatches rest on the cream page itself, below the warm Task ledger band, without a frame around the row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "A reader matches the warm Demand frame to the dashed box, the request arrow to the solid arrow sample, and the upward forecast arrow to the dashed arrow sample."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Lane, Work or data, and Result are ink (35, 31, 28) on (248, 248, 240), about 15.32:1."
+      }
+    },
+    "midnight": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "Against the night page, the top band names Planning lead as Orchestrator, with Demand analyst building the sales forecast and Stock planner finding stock gaps in two dashed lanes."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Light text on the down arrows says Sales forecast request [task] over Demand analyst and Stock gap request [task] over Stock planner."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Dashed light arrows labeled Sales forecast [result] and Stock gaps [result] point up into the Planning lead band."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "The lower blue band is the only Task ledger, tagged Shared memory, and both write arrows terminate on that band."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The night diagram follows the title from Planning lead into the two specialist cards and down to the Task ledger."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "On the night footer, a pale dashed box means Lane, a pale solid arrow means Work or data, and a pale dashed arrow means Result, matching the Stock frame and the Stock gaps return."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps are not printed. Planning lead in the top band receives the dashed Stock gaps result from below."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Planning lead, Demand analyst, Stock planner, and Task ledger are each spelled on their own band or card."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Planning lead is near-white (244, 246, 250) on the band (24, 32, 56), about 14.90:1, and the title is that same light ink on (8, 16, 32) at about 17.56:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Sales forecast [write] is the caption of the arrow from Demand analyst into the ledger, and Stock gap request [task] is the caption of the arrow into Stock planner."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Finds stock gaps on the Stock planner card is the same stock-gaps wording as Stock gaps [result] and Stock gaps [write]."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Category labels beside horizontal bars are not drawn. Planning lead text sits in the top band over the Demand and Stock outlines."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The night arrows read Sales forecast request, Stock gap request, and Sales forecast write in full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Demand lane name is (154, 166, 186) on (8, 16, 32), about 7.72:1, and the result captions use the lighter (244, 246, 250) title ink."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is not a stack with a separate key. The night footer only defines the lane frame and the two arrow patterns."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three pale swatches lie on the night page under the ledger band, in an unframed row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The night Demand frame is the dashed box, the request shaft is the solid arrow, and the upward Stock gaps shaft is the dashed arrow."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The footer words are (244, 246, 250) on (8, 16, 32), about 17.56:1."
+      }
+    },
+    "neutral": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "Planning lead is marked Orchestrator, Demand analyst's card says it builds the sales forecast, and Stock planner's card says it finds stock gaps, each inside its own lane."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "The handoff into the left card is Sales forecast request [task] and the handoff into the right card is Stock gap request [task]."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Both dashed returns, Sales forecast [result] and Stock gaps [result], aim upward at the Planning lead band."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "Task ledger, tagged Shared memory, is the one store under both lanes, and each specialist has a write arrow into it."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The gray diagram stays on the titled split: Planning lead, the two specialist cards, and the shared Task ledger."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "The gray footer explains the dashed Demand frame as Lane, the solid request shaft as Work or data, and the dashed return shaft as Result."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "There are no numbered steps along the handoffs. The legend line shows a dashed box for Lane and a solid arrow for Work or data."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Planning lead, Demand analyst, Stock planner, and Task ledger are printed on the four regions, with lane titles Demand and Stock."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Task ledger and Planning lead are ink (22, 25, 29) on (240, 240, 240), about 15.47:1, and the title is that ink on (248, 248, 248) at about 16.60:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Finds stock gaps is inside the Stock planner card, while Stock gaps [result] belongs to the dashed arrow above that card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Builds the sales forecast on the left card matches the Sales forecast wording on that lane's request, result, and write arrows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Beside-the-bar category labels are absent from this figure. The legend under the ledger spells Lane, Work or data, and Result."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Request, result, and write captions use the full phrases Sales forecast and Stock gaps rather than coined short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Demand lane name is (95, 100, 107) on (248, 248, 248), about 5.61:1, and the arrow captions use darker (22, 25, 29)."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "A stack with a separate key is not present. The only key is the line-pattern row under the gray ledger."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "That line-pattern row sits on the white page with space around each swatch and no surrounding rectangle."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Shape separates the gray key: a dashed box for the lane frame, a filled arrow shaft for work, and a broken arrow shaft for the result."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Those key words are (22, 25, 29) on (248, 248, 248), about 16.60:1."
+      }
+    },
+    "technical": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "On the cool page, Planning lead is the Orchestrator, the left lane's Demand analyst builds the sales forecast, and the right lane's Stock planner finds stock gaps."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Cool-ink captions name the work on each handoff: Sales forecast request [task] for Demand analyst and Stock gap request [task] for Stock planner."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "The dashed returns Sales forecast [result] and Stock gaps [result] both end at the Planning lead band."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "A single cool Task ledger band, tagged Shared memory, receives Sales forecast [write] and Stock gaps [write]."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "The cool flow is the titled restocking split among Planning lead, Demand analyst, Stock planner, and the Task ledger."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "The cool footer maps the dashed lane rectangle, the solid work arrow, and the dashed result arrow onto Lane, Work or data, and Result, covering the forecast request and the forecast return."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "n/a",
+        "evidence": "Numbered steps are absent from the handoff arrows. The cool ledger band is named Task ledger with the words Shared memory under it."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The cool bands and cards are named Planning lead, Demand analyst, Stock planner, and Task ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Demand analyst is ink (21, 30, 50) on the cool card (232, 240, 248), about 14.44:1, and the title is that ink on (248, 248, 248) at about 15.65:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Stock gap request [task] hovers on the arrow into Stock planner, and Sales forecast [write] hovers on the arrow out of Demand analyst."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Finds stock gaps on the right card is echoed by Stock gap request and by Stock gaps on the return and write arrows."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "This sheet has vertical handoff arrows rather than horizontal bars with category labels. Demand analyst's card reads Builds the sales forecast inside the left outline."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The cool labels keep the long forms Sales forecast request, Stock gaps, and Shared memory."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The Demand lane name is (70, 85, 110) on (248, 248, 248), about 7.10:1, and the request captions use (21, 30, 50)."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "Separate-key stack entries are not on this sheet. The footer swatches describe only the cool lane frame and the arrow patterns."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Those footer swatches sit on the cool page under the ledger, spaced apart with no enclosure."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The cool key distinguishes a dashed rectangle, a solid arrow, and a dashed arrow, which pick out the left lane, the request, and the return."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The cool footer words are (21, 30, 50) on (248, 248, 248), about 15.65:1."
+      }
+    }
+  }
+}
