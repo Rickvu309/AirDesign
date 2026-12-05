@@ -18,7 +18,7 @@ export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, 
   }))
 }
 
-type Cable = ReturnType<typeof connect>[number]
+export type Cable = ReturnType<typeof connect>[number]
 
 export function linkRoom(cables: readonly Cable[], step: number, kit: Kit) {
   let long = 0
@@ -39,6 +39,7 @@ function gutterLanes(
   ranks: readonly (readonly [number, number])[],
   gutters: ReadonlyMap<number, Gutter>,
   step: number,
+  padding: number,
 ) {
   const taken = new Map<number, number[]>()
   const each = ranks.map(([from, to], index) => {
@@ -57,7 +58,10 @@ function gutterLanes(
     const lane = (rank: number): Channel => {
       const { left, right } = gutters.get(rank)!
       const users = taken.get(rank)!
-      return { axis: "x", at: left + ((right - left) * (users.indexOf(index) + 1)) / (users.length + 1) }
+      const width = right - left
+      const slots = users.length + 1
+      const inset = Math.min(padding, Math.max(0, (width - slots * step) * fixedFacts.half))
+      return { axis: "x", at: left + inset + ((width - 2 * inset) * (users.indexOf(index) + 1)) / slots }
     }
     const [first, last] = ends
     if (last === undefined) return [lane(first!)]
@@ -76,6 +80,7 @@ export function zoneArrows(
     gutters,
     columns,
     step,
+    stacked,
   }: {
     readonly cables: readonly Cable[]
     readonly parts: readonly { readonly name: string; readonly layer: string }[]
@@ -85,15 +90,18 @@ export function zoneArrows(
     readonly gutters: ReadonlyMap<number, Gutter>
     readonly columns: ReadonlyMap<number, Gutter>
     readonly step: number
+    readonly stacked?: { readonly rows: ReadonlyMap<string, number>; readonly cardHeight: number } | undefined
   },
   kit: Kit,
 ): { readonly lines: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const ranks = cables.map(({ start, end }) => [start, end] as const)
-  const rows = new Map(
-    layers.flatMap((layer) =>
-      parts.filter((part) => part.layer.trim() === layer).map(({ name }, row) => [name, row] as const),
-    ),
-  )
+  const rows =
+    stacked?.rows ??
+    new Map(
+      layers.flatMap((layer) =>
+        parts.filter((part) => part.layer.trim() === layer).map(({ name }, row) => [name, row] as const),
+      ),
+    )
   const ports = new Map<string, { readonly index: number; readonly other: number }[]>()
   const order = new Map(parts.map(({ name }, index) => [name, index]))
   const portKey = (card: string, own: number, other: number) => `${card}:${other > own ? "right" : "left"}`
@@ -113,7 +121,8 @@ export function zoneArrows(
     const used = ports.get(portKey(card, own, other))!
     return used.length === 1 ? undefined : (used.findIndex((port) => port.index === index) + 1) / (used.length + 1)
   }
-  const routed = fixed ? gutterLanes(ranks, gutters, step) : undefined
+  const padding = stacked === undefined ? 0 : kit.number("{space.300}")
+  const routed = fixed ? gutterLanes(ranks, gutters, step, padding) : undefined
   const lanes = new Map<string, readonly Channel[]>()
   const lines = cables.map(({ from, to, label, start, end }, index) => {
     const name = `${keyFor(from)} to ${keyFor(to)}`
@@ -138,11 +147,25 @@ export function zoneArrows(
     const departure = fromAlong ?? (sameRow ? toAlong : undefined) ?? fixedFacts.half
     const landing = toAlong ?? (sameRow ? fromAlong : undefined) ?? fixedFacts.half
     let labelAt: number | undefined
-    if (sameRow && departure === landing) {
+    if (Math.abs(start - end) === 1) {
       const gutter = gutters.get(Math.min(start, end))!
       const fromX = columns.get(start)![direction === "right" ? "right" : "left"]
       const toX = columns.get(end)![direction === "right" ? "left" : "right"]
-      labelAt = ((gutter.left + gutter.right) / 2 - fromX) / (toX - fromX)
+      if (sameRow && departure === landing) {
+        labelAt = ((gutter.left + gutter.right) / 2 - fromX) / (toX - fromX)
+      } else if (stacked !== undefined) {
+        const lane = channels[0]!.at
+        const first = Math.abs(lane - fromX)
+        const last = Math.abs(toX - lane)
+        const rise = Math.abs(rows.get(from)! - rows.get(to)! + (departure - landing) * stacked.cardHeight)
+        const length = first + rise + last
+        const words = kit.labelSize(label, "caption")
+        const clear = 2 * step
+        const head = kit.number("{space.300}")
+        if (rise >= words.h + clear) labelAt = (first + rise * fixedFacts.half) / length
+        else if (first >= words.w + clear) labelAt = (first * fixedFacts.half) / length
+        else labelAt = (length - (last + head) * fixedFacts.half) / length
+      }
     }
     lanes.set(name, channels)
     return drawBlock({
