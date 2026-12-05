@@ -15,6 +15,39 @@ export async function writeLog(client: Sql, email: string, log: CallerLog): Prom
   await client.query("update session.caller_log set events = $2 where email = $1", [email, JSON.stringify(log.events)])
 }
 
+const logsHeld = 1_000
+const knownLogs = new Map<string, CallerLog>()
+
+function remember(email: string, log: CallerLog): void {
+  knownLogs.delete(email)
+  knownLogs.set(email, log)
+  for (const each of knownLogs.keys()) {
+    if (knownLogs.size <= logsHeld) break
+    knownLogs.delete(each)
+  }
+}
+
+async function admittedAsKnown(
+  db: Sql,
+  email: string,
+  kind: LimitKind,
+  now: number,
+  agent: string | undefined,
+): Promise<Admission | undefined> {
+  const known = knownLogs.get(email)
+  if (known === undefined) return undefined
+  const admission = admit(known, kind, now, agent)
+  if (!admission.ok) return undefined
+  const swapped = await db.query("update session.caller_log set events = $2 where email = $1 and events = $3::jsonb", [
+    email,
+    JSON.stringify(admission.log.events),
+    JSON.stringify(known.events),
+  ])
+  if (swapped.rowCount !== 1) return undefined
+  remember(email, admission.log)
+  return admission
+}
+
 export async function admitCaller(
   db: Sql,
   email: string,
@@ -22,9 +55,13 @@ export async function admitCaller(
   now: number,
   agent?: string,
 ): Promise<Admission> {
+  const fast = await admittedAsKnown(db, email, kind, now, agent)
+  if (fast !== undefined) return fast
   return withLock(db, email, async (client) => {
-    const admission = admit(await lockedLog(client, email), kind, now, agent)
+    const read = await lockedLog(client, email)
+    const admission = admit(read, kind, now, agent)
     if (admission.ok) await writeLog(client, email, admission.log)
+    remember(email, admission.ok ? admission.log : read)
     return admission
   })
 }
