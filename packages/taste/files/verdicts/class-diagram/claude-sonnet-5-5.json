@@ -1,0 +1,344 @@
+{
+  "block": "class-diagram",
+  "definition": "sha256:2e865b8420870096dd7c12d7b33a71e1f1d48e0a64084408a54b7de6c57e2bf0",
+  "checklist": "sha256:64080586f132d4dc43a9919ba5fcc41cf8841f7e5c789628a4a3ccfeacc3c28e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-05",
+  "images": {
+    "clinical": "sha256:039be6cbb187025737e01ae662335603315f697a39e5849d8642cb0385a3d5ec",
+    "consulting": "sha256:c179ad3b64691510ff6e0463b5134de49ab9bf8370c75056191e3b8cf400cdc1",
+    "editorial": "sha256:a76bcd9f58c512371caf5cda68048532166e253a0c7c9229e368c5187e3a4c32",
+    "midnight": "sha256:6d4a43df09f4c4aaba4a5cf2f1cb80f6d10898beb2a38265887e56d37668501b",
+    "neutral": "sha256:0822392f4987eb877c1db77036d4431e9f113e48decd42df0843420b89372ba2",
+    "technical": "sha256:cb873d7df7f98e8923836a758d2c8b80038e675ad8ebfae72caa18b340628e40"
+  },
+  "answers": {
+    "clinical": {
+      "class-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Four slate-outlined boxes only (PaymentSession, PaymentMethod, Attempt, CardPayment) with one or two members each, enough for the ownership and realisation story."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Each box has bold name header, a thin rule, attribute row (-total: Money), another rule, then operation row (+start(): Attempt) below."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "Signatures like +charge(sum: Money): Receipt and +start(): Attempt show visibility, name, parentheses, typed parameter and return type; +finish(receipt: Receipt) has no return type shown."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "Slate lines carry a filled diamond (composition) on PaymentSession-Attempt, hollow diamond on PaymentSession-PaymentMethod and a dashed hollow-triangle realisation from CardPayment."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "Dashed line from CardPayment ends in a hollow triangle touching the bottom of the «interface» PaymentMethod box."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "Filled slate diamond sits on PaymentSession's bottom edge above Attempt; hollow diamond sits on PaymentSession's right edge, both at the whole end."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row below shows Shared aggregation, Composition and Realisation samples plus a note on box rows, «interface» and +/- visibility; only one line colour used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Class names in bold headers and the key captions are clearly attached to their boxes and sample connectors."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title says sessions own each attempt and the boxes use PaymentSession and Attempt; key words match the connectors drawn."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this is a UML class diagram of four slate-outlined boxes joined by connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; names are written out such as PaymentSession, CardToken and 'Shared aggregation'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white for members and slate-grey for the key note line, both well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark headers on white and the dark title 'Payment sessions own each attempt' have strong contrast; the grey «interface» tag is still legible."
+      }
+    },
+    "consulting": {
+      "class-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Same four grey-outlined classes with just one attribute and one operation each; nothing extra beyond what ownership and realisation need."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Grey boxes show bold name on top, attribute row (-state: Status) in the middle and operation row (+finish(...)) at the bottom divided by light rules."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "+charge(sum: Money): Receipt and +start(): Attempt have visibility, parens, typed param and return type; +finish(receipt: Receipt) omits a return type."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "Grey connectors include a filled composition diamond, a hollow aggregation diamond and a dashed realisation arrow with hollow triangle."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "Dashed grey line from CardPayment rises to a hollow triangle pointing at PaymentMethod, the interface."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "Dark-grey filled diamond at PaymentSession's base over Attempt, and hollow diamond on PaymentSession's right side, both on the whole."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "Greyscale key lists the three connector markers with samples and a footnote decoding «interface», + public and - private."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold black class name heads its own box, and legend text sits beside its connector sample."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'Payment sessions own each attempt' uses the same words as the PaymentSession and Attempt boxes; legend terms match the markers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar chart; the slide is a monochrome grey UML class diagram with boxes and connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; labels are full words like Realisation and CardPayment."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white inside boxes and mid-grey legend note (about 5:1 on white) remain readable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and class headers on white are high contrast; the lighter «interface» tag is a minor line."
+      }
+    },
+    "editorial": {
+      "class-diagram-scope": {
+        "answer": "yes",
+        "evidence": "On cream paper only four brown-outlined classes with one attribute and one operation each, all serving the ownership point."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Every brown box separates a bold header, then -total: Money style attribute row, then +start(): Attempt style operation row."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "+charge(sum: Money): Receipt shows plus sign, name, parens, typed parameter and return; +finish(receipt: Receipt) shows no return type."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "Brown filled diamond for composition, hollow diamond aggregation and dashed realisation with hollow triangle are all drawn."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "Dashed brown line from CardPayment ends in a hollow triangle at the bottom of PaymentMethod (the interface)."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "Filled brown diamond on PaymentSession's bottom edge toward Attempt; open diamond on PaymentSession's right edge."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "Key below shows the three connector samples in brown plus note defining «interface» as contract and +/- as public/private."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold dark class names sit in headers of their boxes; key captions sit right beside their line samples."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline wording about sessions owning attempts matches the PaymentSession/Attempt boxes and the Composition key entry."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars here: a cream-background UML diagram with four boxes and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No shortened terms; only complete names like PaymentMethod and CardToken appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark brown-black text on cream is strong; the taupe key note is about 5:1 and legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headers and title on cream give high contrast; the «interface» tag is greyer but readable."
+      }
+    },
+    "midnight": {
+      "class-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Dark navy slide holds just four light-outlined classes with minimal members; no extra types or filler."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Each light-bordered box stacks a white bold name, a divider, attribute row, divider, then operations row such as +finish(receipt: Receipt)."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "Operations like +charge(sum: Money): Receipt carry visibility, parentheses, typed parameter and return type; +finish lacks return type."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "Pale blue-grey connectors show filled diamond composition, hollow diamond aggregation and dashed realisation with open triangle."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "Dashed light line from CardPayment ends in a hollow triangle touching PaymentMethod's bottom edge."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "Filled pale diamond at PaymentSession's bottom with Attempt below; hollow diamond at its right edge, both at the whole."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "Key under the diagram shows the three markers in pale lines plus note explaining «interface», + and -."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "White bold names in each box header and key labels next to their samples make targets clear on the dark ground."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "White title about payment sessions owning attempts uses the same words as the PaymentSession and Attempt boxes and Composition key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this dark navy slide is a UML class diagram with boxes and connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All words are spelled in full, e.g. Shared aggregation, Realisation, CardPayment."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White and light-grey text on near-black navy exceeds 4.5:1, including the muted key note."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold title and class headers on dark navy are very high contrast; the grey «interface» tag is still legible."
+      }
+    },
+    "neutral": {
+      "class-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Four grey boxes only, each with a single attribute and operation chosen to show ownership and the interface realisation."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Grey boxes keep bold name header, then attribute row (-token: CardToken), then operation row below it, split by hairlines."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "+start(): Attempt and +charge(sum: Money): Receipt show visibility, parens, typed params and returns; +finish(receipt: Receipt) shows no return."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "Dark grey lines show filled diamond composition, hollow diamond aggregation and dashed realisation ending in hollow triangle."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "Dashed line rises from CardPayment to a hollow triangle at PaymentMethod, the realised interface."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "Solid charcoal diamond on PaymentSession's lower edge above Attempt; hollow diamond on its right edge, both at the whole end."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows grey samples for Shared aggregation, Composition, Realisation and a footnote for «interface» and +/- visibility."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold black names head their boxes and the key words sit directly beside matching connector samples."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title wording on sessions and attempts matches the PaymentSession and Attempt boxes; legend terms match connectors."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: neutral grey UML class diagram with four boxes and three connector types."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No made-up abbreviations; all class and key terms are written in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black text on white in boxes and dark-grey key note on white pass 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and headers on white have strong contrast; «interface» tag is lighter grey but readable."
+      }
+    },
+    "technical": {
+      "class-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Pale-background slide with four blue-slate boxes and minimal members; each class supports the ownership and realisation story."
+      },
+      "class-diagram-compartments": {
+        "answer": "yes",
+        "evidence": "Boxes show bold header, rule, attribute row (-state: Status), rule, then operations row (+finish(receipt: Receipt)) beneath."
+      },
+      "class-diagram-operation-syntax": {
+        "answer": "yes",
+        "evidence": "+charge(sum: Money): Receipt and +start(): Attempt have plus sign, parens, typed parameter and return; +finish omits a return type."
+      },
+      "class-diagram-typed-relationship": {
+        "answer": "yes",
+        "evidence": "Blue-slate connectors include filled composition diamond, hollow aggregation diamond and dashed realisation with hollow triangle."
+      },
+      "class-diagram-triangle": {
+        "answer": "yes",
+        "evidence": "Dashed blue-slate line from CardPayment finishes in a hollow triangle on PaymentMethod's bottom edge."
+      },
+      "class-diagram-diamond": {
+        "answer": "yes",
+        "evidence": "Filled navy diamond at PaymentSession's bottom edge toward Attempt; hollow diamond at PaymentSession's right edge."
+      },
+      "class-diagram-notation-key": {
+        "answer": "yes",
+        "evidence": "Key row displays the three markers in slate with captions and a note decoding «interface», + public and - private."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold dark names head each box and key captions sit adjacent to their connector samples."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title phrase about payment sessions owning attempts matches the PaymentSession/Attempt boxes and the Composition key label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: this slide is a blue-slate UML class diagram on a pale blue-white background."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations introduced; names like PaymentMethod and Shared aggregation are in full."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on near-white is high contrast, and the slate key note (about 7:1) is readable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and class headers on near-white pass easily; the grey «interface» tag remains legible."
+      }
+    }
+  }
+}

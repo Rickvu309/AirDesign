@@ -1,0 +1,126 @@
+{
+  "name": "class-diagram",
+  "kind": "block",
+  "layout": "graph",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "job": "Show how a focused set of code classes and interfaces provides behaviour, using visible operation signatures and at least one UML generalisation, composition, shared aggregation or realisation. Use entity-relationship for attributes-only records with plain associations.",
+  "references": [
+    {
+      "title": "Simon Brown, C4 model, Code diagram — Core Banking System Adapter example",
+      "url": "https://c4model.com/diagrams/code",
+      "what was measured": "Fit the 1554 × 1446 px image at 0.7469. CoreBankingSystemAdapterImpl name ink 20.2 px. Its realisation to CoreBankingSystemAdapter leaves a 91.9 px vertical gap. Inset from the package right border to the interface right edge is 76.9 px. The generator uses language-specific member text and marker symbols."
+    },
+    {
+      "title": "Object Management Group, UML 2.5.1, formal/2017-12-05 (clauses cited in class, state machine and use case cards) — Fig. 11.16, Class notation variants",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF",
+      "page": 238,
+      "what was measured": "Fit the 595 × 792 pt page at 1.3636 px/pt. Window name ink 9.8 px in the 514 × 247 px embedded figure. Separate examples show suppressed compartments and the full attributes and operations compartments. Link gap and zone inset are inapplicable."
+    },
+    {
+      "title": "Object Management Group, UML 2.5.1, formal/2017-12-05 (clauses cited in class, state machine and use case cards) — Fig. 11.33, Window composite aggregation",
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF",
+      "page": 249,
+      "what was measured": "Same PDF page scaling. Window name ink 10.6 px in the 661 × 281 px embedded figure. Window to Header vertical box gap 99.5 px. Three filled diamonds sit at the Window end. There is no zone."
+    }
+  ],
+  "rules": [
+    {
+      "id": "class-diagram-scope",
+      "rule": "Does the named code subject contain only the classes, interfaces and members needed to explain the behaviour or structure in view?",
+      "source": {
+        "id": "G4-NOTATION-C4-CODE",
+        "section": "Code diagram / Scope and introduction: a single component and the attributes and methods needed for its story."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "class-diagram-compartments",
+      "rule": "Are class names in the header and operation signatures in their own compartment below the attributes, wherever both compartments appear?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§§9.2.4.1 and 11.4.4, classifier and class notation, PDF pp. 143–145 and 237–238."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "class-diagram-operation-syntax",
+      "rule": "Do the displayed operation signatures show visibility, the operation name and parentheses, with typed parameters and a return type where those are defined?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§9.6.4 Operation notation, §9.4.4 Parameter notation and §7.4.4.3 VisibilityKind. UML permits suppression. Visible signatures and visibility are required by the A1 scope."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "class-diagram-typed-relationship",
+      "rule": "Does at least one rendered relationship show generalisation, composition, shared aggregation or realisation?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§§9.2.4.2, 11.5.4 and 7.7.4 define the four marks. A1 class-diagram sets the at-least-one requirement."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "class-diagram-triangle",
+      "rule": "Where generalisation or realisation is shown, does its hollow triangle point to the general classifier or realised specification, with a solid line for generalisation and a dashed line for realisation?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§9.2.4.2, Fig. 9.2, generalisation. §7.7.4, Fig. 7.21 and Annex B notation table (PDF p. 761), realisation."
+      },
+      "basis": "standard",
+      "when": "a generalisation or realisation is shown"
+    },
+    {
+      "id": "class-diagram-diamond",
+      "rule": "Where a whole–part relationship is shown, is the diamond at the whole end, filled for composition and hollow for shared aggregation?",
+      "source": {
+        "id": "G4-NOTATION-UML",
+        "section": "§9.5.3 Property / aggregation semantics and §11.5.4 Association / notation, Fig. 11.33."
+      },
+      "basis": "standard",
+      "when": "a composition or shared aggregation is shown"
+    },
+    {
+      "id": "class-diagram-notation-key",
+      "rule": "Does the key explain the meaning of each connector, marker, border and colour used by this view?",
+      "source": {
+        "id": "C4C",
+        "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1060 × 448 px (estimate)",
+      "expected": "Budget two 420 px class boxes, one 96 px relation bay (inside the measured 91.8-99.5 px link gap) and two 56 px margins: 1048 px. At 24 px Geist the sample signature +findAccount(id: AccountId): Account is 417 px, so break it before the return type inside the 372 px text area. The taller box holds an «interface» keyword line, a 28 px name, one attribute and two operations with one wrapped (about 284 px). With a 64 px key, a 24 px gap and 48 px of margin that is 420 px of the 448 px height. Refuse a smaller box naming this minimum."
+    },
+    {
+      "case": "Two classifiers",
+      "expected": "Draw a class with its visible operations and a related classifier, such as a realised interface. Show only the members needed to understand that relation. Generalisation, realisation and association lines may stay unlabelled (decision G4-12: notation blocks follow UML on link labels)."
+    },
+    {
+      "case": "Most items on a slide",
+      "expected": "On a 16:9 slide, cap at six classifiers in two rows of three, with up to four member lines each, counting wrapped continuations. Three 420 px boxes, two 96 px bays and two 56 px margins need 1564 px. Two 220 px rows, a 96 px bay between them, a 64 px key and 48 px of margin total 648 px. Five member lines fit only when the classifiers sit in one row. On a 4:3 slide, put two classifiers in a row (1048 px). Split the diagram by code subject if it exceeds either budget."
+    },
+    {
+      "case": "Long type, class or operation names",
+      "expected": "Break a signature at a parameter or return-type separator and indent the continuation. Use a named short type alias if necessary and define it in the key. Keep each required operation visible."
+    },
+    {
+      "case": "Missing signature, visibility or relationship kind",
+      "expected": "Ask for the missing member or relation data and refuse when the required UML signature cannot be shown. Fields and plain record associations belong in entity-relationship. An unmodelled multiplicity may be omitted."
+    }
+  ],
+  "measures": [
+    {
+      "id": "class-diagram-link-gap",
+      "what": "Sample gap between related classifier boxes",
+      "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Take the clear distance along the stated horizontal or vertical axis between the two sampled shape outlines, ignoring the link stroke.",
+      "min": 91.8,
+      "max": 99.5,
+      "unit": "px",
+      "basis": "Measured, no published source. C4 realisation 91.87 px, OMG composition 99.50 px. The Window notation variants are unlinked. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box. The slide boxes in the range cases use 96 px relation bays to stay inside this range."
+    }
+  ]
+}

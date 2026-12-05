@@ -1,0 +1,5 @@
+{
+  "part.uml-end.length": "{size.24}",
+  "part.uml-end.breadth": "{size.20}",
+  "part.uml-end.weight": "{part.branch.weight.cardinality}"
+}

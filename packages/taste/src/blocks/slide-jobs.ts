@@ -171,6 +171,7 @@ export const jobBlocks = {
     "architecture",
     "causal-loop",
     "checklist",
+    "class-diagram",
     "code-block",
     "cycle",
     "decision-tree",
