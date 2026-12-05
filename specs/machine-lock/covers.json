@@ -1,0 +1,11 @@
+{
+  "check": "checks-tooling.md#machine-lock",
+  "covers": [
+    {
+      "file": "scripts/machine-lock.mjs",
+      "names": ["takeMachineLock", "liveTickets", "nextTicket"],
+      "digest": "0d3be24cd786",
+      "blob": "d13124462f1074ce075f7bb4bf97bfe17664bb19"
+    }
+  ]
+}
