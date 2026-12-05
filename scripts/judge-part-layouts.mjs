@@ -2,7 +2,7 @@ export const widths = [376, 488, 710]
 
 const equalColumns = { columns: [234, 772, 1310], widths: [488, 488, 488] }
 const byColumn = { matchColumn: true }
-const arrow = { arrowSpans: [332, 392, 560] }
+const flowArrow = { arrowSpans: [430, 490, 560], columns: [234, 712, 1250], widths: [462, 522, 592] }
 const leftHeadings = { headingInset: 12, headingAlign: "left" }
 const captionSizes = { sizes: ["Caption", "Small", "Regular"], sampleSizes: ["caption", "small", "regular"] }
 const wideRegular = { sizes: ["Small", "Regular", "Regular (wide)"] }
@@ -52,7 +52,7 @@ const layouts = new Map([
   ],
   ["delta", { ...byColumn, ...wideRegular }],
   ["equation", { ...byColumn, ...equalColumns, explicitHardCases: true, sizes: ["Body", "Heading", "Title"] }],
-  ["flow-arrow", arrow],
+  ["flow-arrow", flowArrow],
   ["heat-cell", { ...byColumn, ...equalColumns }],
   [
     "icon-badge",
@@ -124,6 +124,10 @@ const layouts = new Map([
     },
   ],
   ["operator", { emptyTitle: "Figures only" }],
+  [
+    "panel",
+    { ...byColumn, explicitHardCases: true, emptyTitle: "No title", emptyHeight: 112, rowExtras: { "Long text": 36 } },
+  ],
   ["picture-mask", { ...byColumn, explicitHardCases: true }],
   ["point", { ...byColumn, explicitHardCases: true }],
   ["progress-bar", { ...byColumn, explicitHardCases: true, sizes: ["Thin", "Small", "Regular"] }],
@@ -220,10 +224,11 @@ const layouts = new Map([
     "threshold-label",
     {
       ...byColumn,
-      ...equalColumns,
       explicitHardCases: true,
       emptyTitle: "No label",
       sizes: ["Narrow", "Regular", "Wide"],
+      columns: [224, 708, 1236],
+      widths: [468, 512, 564],
     },
   ],
   ["tier", byColumn],

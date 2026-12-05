@@ -5,16 +5,29 @@ const cases = [
   { name: "Context region", fill: "land", edge: "map", emphasis: "muted" },
   { name: "Central distribution and fulfilment area", fill: "sequential 3", hard: "Long text" },
   { name: "", fill: "missing", edge: "map", hard: "Empty text" },
-  { name: "36.4%", fill: "sequential 5", hard: "Number text" },
+  { name: "36.4%", fill: "sequential 3", hard: "Number text" },
 ]
 
+const markHeight = (width) => Math.round(width * 0.48)
+const groundHeight = markHeight(Math.max(...sizes))
 const box = (w, h) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
 const padding = { t: 0, r: 0, b: 0, l: 0 }
 
 export function regionSpecimens(kit) {
   return cases.flatMap(({ hard, ...props }) =>
     sizes.map((width, column) => {
-      const mark = kit.part("region", props, { box: box(width, Math.round(width * 0.48)) })
+      const shape = kit.part("region", props, { box: box(width, markHeight(width)) })
+      const mark = {
+        type: "frame",
+        name: "Region ground",
+        props: {
+          box: box(width, groundHeight),
+          sizing: { w: "fixed", h: "fixed" },
+          fills: [{ kind: "solid", color: "{color.surface.default}" }],
+          layout: { mode: "column", align: "bottom-center", gap: 0, padding },
+        },
+        children: [shape],
+      }
       const label = kit.part("label", {
         name: "Region label",
         text: props.emphasis === "emphasised" ? `**${props.name}**` : props.name,

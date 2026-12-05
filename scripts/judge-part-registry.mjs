@@ -64,6 +64,7 @@ import { legendSpecimens } from "./judge-legend-specimens.mjs"
 import { barSpecimens } from "./judge-bar-specimens.mjs"
 import { arrowSpecimens } from "./judge-arrow-specimens.mjs"
 import { pictureMaskSpecimens } from "./judge-picture-mask-specimens.mjs"
+import { panelSpecimens } from "./judge-panel-specimens.mjs"
 
 import {
   captionSpecimens,
@@ -79,6 +80,7 @@ export const specimenRegistry = {
   "time-axis": timeAxisSpecimens,
   "source-line": sourceLineSpecimens,
   arrow: arrowSpecimens,
+  panel: panelSpecimens,
   axis: axisSpecimens,
   "flow-arrow": flowArrowSpecimens,
   chevron: chevronSpecimens,

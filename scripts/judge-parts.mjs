@@ -101,7 +101,7 @@ function contents(name, sample, catalog, column, width, height, checkFit = true)
       props: {
         ...absolute(x, y, 16, 24),
         geometry: { kind: "rect" },
-        fills: [{ kind: "solid", color: { var: "background2" } }],
+        fills: [{ kind: "solid", color: { var: "background" } }],
       },
     })
     return {
