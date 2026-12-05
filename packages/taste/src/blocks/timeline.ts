@@ -41,6 +41,7 @@ export const timeline = defineBlock({
             "time-axis",
             { name: "Track" },
             {
+              ...(at === steps.length - 1 && { sizing: { w: "hug", h: "fixed" } }),
               children: [kit.part("milestone", { name: "Marker", emphasis: label === lit ? "emphasised" : "default" })],
             },
           ),

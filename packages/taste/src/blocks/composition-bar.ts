@@ -1,6 +1,6 @@
 import { choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import { type LayoutFrame, columnFrame, gridFrame, plotFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, originBox, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { shades } from "../parts/segment.js"
 import { isStrong, rampFill, type RampStep, rampSteps } from "../ramps.js"
@@ -10,7 +10,6 @@ import { type Part, partOrder, wholeOf } from "./whole.js"
 
 const rules = counts({ parts: 4, ordered: 5 })
 const half = 1 / 2
-const bar = { x: 0, y: 0, w: 0, h: "{sizing.progress}", rotation: 0, flipH: false, flipV: false } as const
 const strongest = rampSteps.at(-1)!
 
 type Look = {
@@ -96,7 +95,7 @@ export const compositionBar = defineBlock({
   minimum: { w: "{sizing.compositionBar.minimum.w}" },
   props: {
     title: text("Checkout takes a third of store staff hours", titleMeaning),
-    subtitle: text("Store staff hours by task, 2026, % of 1.2M hours", subtitleMeaning),
+    subtitle: text("Harbor Home store staff hours by task, 2026, % of 1.2M hours", subtitleMeaning),
     parts: rows([
       ["Checkout", 34],
       ["Stocking shelves", 27],
@@ -138,7 +137,7 @@ export const compositionBar = defineBlock({
         plotFrame(
           "Bar",
           {
-            box: bar,
+            box: originBox(0, "{layout.region.compositionBar.bar.h}"),
             sizing: { w: "fill", h: "fixed" },
             x: { kind: "linear", min: 0, max: 1 },
             y: { kind: "band", count: 1, share: 1 },

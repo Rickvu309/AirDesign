@@ -1,655 +1,79 @@
 {
   "block": "composition-bar",
-  "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+  "definition": "sha256:ac4528c6b7d3903dfd8661817fe49a31b459bfcb4ef76670c44910d959082551",
   "checklist": "sha256:5faeb1c0a479117ed477ec1d15a9fccac9a1dab21634e7d153ccd774ccf1dd3c",
   "judge": {
     "vendor": "openai",
     "model": "gpt-6.2-sol"
   },
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "images": {
-    "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
-    "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
-    "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
-    "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
-    "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
-    "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+    "clinical": "sha256:3526d1a8e7306aa0ae1be81b25b5b235987f3157d136ae864c93440b0022732a",
+    "consulting": "sha256:a5928f12c4b7be5810742240ecafd68a9ac3e543de7b06134947a6791c15c9d2",
+    "editorial": "sha256:80e971c24fa14982266b2cab53386f758db821786ea7a05d683644e83393e0b9",
+    "midnight": "sha256:92f28a6bd00975f0a874c33ec3565a1d7b0b809aec28834ca1e584e8f66ab93c",
+    "neutral": "sha256:6cf92a98930c7caf008012a39e32cb661f7f0ee430e5156a0805a0db5960faaf",
+    "technical": "sha256:13317dbe9057c2ad3ffe0d5bb1d1b33b37f0ad40b8fc272f4490b3d35e62d5b8"
   },
   "answers": {
     "clinical": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "The subtitle defines one pool of 1.2M store staff hours and the bar divides it by task."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The four widths correspond to 34%, 27%, 21% and 18%, filling the bar and summing to 100%."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "The bar contains exactly four task segments."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "From left to right the shares fall from 34% to 27% to 21% to 18%, with Other last."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "Checkout, Stocking shelves, Helping customers and Other each sit directly below a segment."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "All four percentages appear inside their segments."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "One horizontal bar shows the staff-hours breakdown."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "Fine white gaps divide all three joins and the names are centred under their segments."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The bar's four percentage labels are all inside their segments."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The chart uses one horizontal strip with interior values."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The numbers are task shares within a bar."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The four labelled shares are positive percentages."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Segment labels are two-digit whole percentages and the subtitle scales the total to 1.2M hours."
-      },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "34% appears in white on deep blue, and the other three values are dark on lighter grey fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The task labels are centred under the same segments as their percentages."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The emphasized Checkout segment repeats the task name in the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All four task names and their values use level baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Stocking shelves and Helping customers both fit as short two-word labels."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The category names sit below the segments of a single bar and align to their centres."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The names beneath the bar use dark ink on white, and the values are legible against their fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold Checkout headline sits above the smaller subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline reports about one third and the Checkout segment is labelled 34%."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle specifies store staff hours by task in 2026, as shares of 1.2M hours."
+        "evidence": "The bold white 34% sits inside the deep blue Checkout segment, and the dark 27% remains distinct on the darkest gray segment above Stocking shelves."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The subtitle gives store staff as the reporting population, hours and percent as units, and 2026 as the period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black headline and slate subtitle are both on white."
-      },
-      "value-label-selective-line": {
-        "answer": "n/a",
-        "evidence": "There is no line chart. One horizontal bar is divided into four labeled task shares, with 34% inside Checkout and 27% inside Stocking shelves."
+        "evidence": "The line immediately under the checkout headline names Harbor Home and gives the reporting period and measure as 2026 store staff hours by task, in percent of 1.2M hours."
       }
     },
     "consulting": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "Checkout, stocking, helping and other are presented as separate uses of the same 1.2M store staff hours."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The four proportional sections span the full strip and their labels total 100%."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "One blue section and three grey sections make four parts."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "Checkout leads at 34%, followed by 27%, 21% and Other at 18%."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "Each name is printed just below the middle of the corresponding bar section."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "The blue section shows 34% and the grey sections show 27%, 21% and 18% inside."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "A single strip depicts the distribution of hours across tasks."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "Thin white dividers separate the blue and grey fills at each join, with names aligned underneath."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The values are centred within the four sections."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "All sections lie along a single horizontal bar."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "Each mark encodes share of total hours."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only a composition strip is plotted."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Each percentage in the strip is positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Each label uses a rounded whole percent, and the subtitle displays 1.2M."
-      },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The 34% is white on saturated blue and the other values are deep navy on lighter greys."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each task name aligns directly below its own value and segment."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The first task is called Checkout in both the title and the bar label."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The task row and the interior percentages are horizontal."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Both two-word tasks fit beneath their segments without shortening."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The task names form a row centred under the parts of one strip."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The task labels are dark navy against white, with contrasting percentages inside the fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large navy Checkout finding is identifiable as the title."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The large blue 34% section supports the one-third claim in the headline."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives store staff hours by task, 2026 and the denominator of 1.2M hours."
+        "evidence": "The chart switches from white numerals on the saturated blue 34% segment to near-black at the 27% segment, and even the smaller gray subtitle stands out on the white slide."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Store staff hours are the subject, the figures are percentages of 1.2M hours, and the period is 2026."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy title text and dark grey subtitle text both contrast with white."
+        "evidence": "The larger headline states the one-third takeaway, and the Harbor Home subtitle above the vivid blue 34% segment identifies what that share means: store staff hours by task in 2026, as a percent of 1.2M hours."
       }
     },
     "editorial": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "The four task labels divide the stated total of 1.2M staff hours."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The rust section and the three grey sections are proportionate to their printed shares, which add to 100%."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "The bar is divided into four sections ending in Other."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "The sections run left to right in descending share from Checkout at 34% to Other at 18%."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "The segment names are printed underneath their sections, from Checkout through Other."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "Each percentage is centred inside its own coloured fill."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "One bar spans the slide beneath the subtitle."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "Three narrow cream gaps keep the segments visually separate and the names sit directly underneath."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All four value labels sit inside the horizontal strip."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The figure contains horizontal segments only."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The printed values represent parts of staff hours."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The marks are four segments of a bar."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Every printed segment value is above zero."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The percentages use two digits each and the total is written as 1.2M hours."
-      },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The white Checkout value stands out on dark rust, and dark figures stand out on the three lighter fills."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each task name sits on the same vertical centreline as the percentage it names."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The rust section is labelled Checkout, matching the headline's wording."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The printed percentages and words beneath them all read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The longest name, Helping customers, fits comfortably under its segment."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The task names label individual parts from below a single strip."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black names sit on cream, and each interior figure contrasts with its segment."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The black Checkout headline appears above the measures line."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The rust Checkout segment says 34%, consistent with the headline's one third."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle identifies the measure as store staff hours by task, given as a percent of 1.2M hours in 2026."
+        "evidence": "The white 34% is clear inside the rust block, and the dark 21% and Helping customers label stand out on warm gray and cream, respectively."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The subtitle specifies store staff, their hours in percent of the total, and the 2026 period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-black headline and brown-grey subtitle both stand out against cream."
+        "evidence": "Above the rust Checkout and gray task segments, the header spells out that the bar partitions Harbor Home's 1.2M store staff hours in 2026 into percentage shares by task."
       }
     },
     "midnight": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "The subtitle defines a single staff-hours total, and the four segments show distinct task shares of it."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The blue-and-grey strip is filled by sections proportional to 34%, 27%, 21% and 18%, summing to 100%."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "There are four sections in the strip."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "The leftmost section is the largest and the widths descend to Other at the far right."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "The bright task names are printed immediately below their respective sections."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "The bar displays 34%, 27%, 21% and 18% inside the four fills."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "One segmented strip represents the total staff hours."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "Dark vertical gaps are visible at every join, with each name below the section it describes."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The percentages are inside the horizontal segments."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The four values appear inside a single horizontal strip."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "All figures describe the share taken by a task."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "Only a segmented bar appears in the chart."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The four displayed shares are positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "Every segment label is a whole percent with two digits, and the total is scaled to 1.2M."
-      },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark 34% sits on bright blue, and the light grey-segment labels pass even at the closest pair, 27% at about 4.6:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The light task labels sit directly below the values of their matching segments."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The header's Checkout wording is repeated beneath the light blue section."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "All names and percentage labels read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The two longer names each fit in one line without abbreviating the task."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The names are centred below parts of the same bar."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "The bright task labels contrast with navy, and the interior values also contrast with their respective fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The large near-white Checkout title precedes the smaller subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The blue 34% section shows the roughly one-third share the headline identifies."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle gives the task-based measure, 2026 and the total of 1.2M hours."
+        "evidence": "Checkout uses dark text for 34% inside the light blue bar and white for its caption on the navy canvas, while the white 27% is distinct against the medium slate segment."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The title and subtitle identify store staff, hours as a percent of the total, and 2026."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The near-white headline and light slate subtitle both contrast with the dark navy field."
+        "evidence": "On the navy slide, the white headline gives the checkout takeaway and the softer line beneath it supplies Harbor Home, the staff-hours measure, and the period and base shown as 2026 and % of 1.2M hours."
       }
     },
     "neutral": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "The four named tasks are shown as shares of a single total of store staff hours."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The segments span the bar at the labelled 34%, 27%, 21% and 18% proportions, covering 100%."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "Exactly four segments are visible."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "Checkout comes first at 34%, with the smaller shares following and Other last."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "All four category names are visible directly below their marks."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "There is one percentage centred within every bar segment."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "The slide shows one staff-hours bar."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "Narrow white gaps separate adjacent fills, and each name is centred beneath its segment."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "The percentages sit inside the four horizontal sections."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "All visible data marks are in the horizontal bar."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The value labels describe shares of total hours."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The image contains a segmented strip."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "The printed percentages are all positive."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "The values are shown to whole percentage points and the total is shortened to 1.2M hours."
-      },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "The white 34% sits on blue and the remaining dark percentage figures sit on medium to light grey."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Directly placing each task below the centre of its section links each name to one value."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Checkout appears with the same name in the headline and under the blue section."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The category labels and inside values have level baselines."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "The displayed task names are all one or two words and fit in full."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The names appear below one bar, centred on each section."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black category names appear against white and the percentages contrast with their fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "A bold title about Checkout sits at the upper left above the bar."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The headline's one-third claim matches the 34% plotted for Checkout."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle names the 2026 store staff hours measure, the task breakdown and the 1.2M-hour denominator."
+        "evidence": "At the right end, the near-black 18% stands out on the pale gray fill and Other is dark on white below it, while the leftmost 34% uses white on royal blue."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The header identifies store staff as the population, hours and percentages as units, and 2026 as the year."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The heading is near-black and the subtitle is dark grey against white."
+        "evidence": "The header makes the denominator for all four task labels, including Other, explicit with % of 1.2M hours after Harbor Home store staff hours by task and the year 2026."
       }
     },
     "technical": {
-      "comp-one-total": {
-        "answer": "yes",
-        "evidence": "The task segments make up one stated total of 1.2M store staff hours."
-      },
-      "comp-full-bar": {
-        "answer": "yes",
-        "evidence": "The four widths track the printed percentages and those figures add to 100%."
-      },
-      "comp-part-count": {
-        "answer": "yes",
-        "evidence": "The bar shows one blue segment and three grey segments."
-      },
-      "comp-order": {
-        "answer": "yes",
-        "evidence": "Left to right, the percentages descend through 34%, 27%, 21% and Other at 18%."
-      },
-      "comp-direct-names": {
-        "answer": "yes",
-        "evidence": "A task name sits under each segment at its midpoint."
-      },
-      "comp-values": {
-        "answer": "yes",
-        "evidence": "Each rectangle has its value printed within its fill."
-      },
-      "comp-single": {
-        "answer": "yes",
-        "evidence": "One four-segment strip represents the hours breakdown."
-      },
-      "comp-neighbours": {
-        "answer": "yes",
-        "evidence": "Visible pale dividers mark the joins, and the name under each segment makes the mapping explicit."
-      },
-      "value-label-exterior-bar": {
-        "answer": "yes",
-        "evidence": "All the numbers are inside the horizontal bar."
-      },
-      "value-label-exterior-column": {
-        "answer": "yes",
-        "evidence": "The composition is rendered as a horizontal strip."
-      },
-      "value-label-variance": {
-        "answer": "yes",
-        "evidence": "The four figures denote shares of staff hours."
-      },
-      "value-label-selective-line": {
-        "answer": "yes",
-        "evidence": "The exhibit consists of bar segments."
-      },
-      "value-label-negative-format": {
-        "answer": "yes",
-        "evidence": "Each segment carries a positive value."
-      },
-      "value-label-number-precision": {
-        "answer": "yes",
-        "evidence": "All four values have two digits and the denominator is given as 1.2M hours."
-      },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "34% appears in white on dark blue while each grey segment uses navy numerals."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each category name sits directly beneath its own rectangle and percentage."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label on the blue section uses the same word, Checkout, as the headline."
-      },
-      "label-horizontal": {
-        "answer": "yes",
-        "evidence": "The percentage row and the task-name row both read horizontally."
-      },
-      "label-long-category": {
-        "answer": "yes",
-        "evidence": "Even Helping customers fits beneath its section as two full words."
-      },
-      "label-bar-category-alignment": {
-        "answer": "yes",
-        "evidence": "The labels are below segments of a single bar."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy names stand out on pale blue-grey, and the percentages contrast against their fills."
-      },
-      "header-present": {
-        "answer": "yes",
-        "evidence": "The bold Checkout finding is prominent above the lighter-weight subtitle."
-      },
-      "header-finding": {
-        "answer": "yes",
-        "evidence": "The 34% printed in the blue segment supports the headline's finding that Checkout takes a third."
-      },
-      "header-statistical-context": {
-        "answer": "yes",
-        "evidence": "The subtitle specifies the share of store staff hours by task in 2026 and cites 1.2M hours as the whole."
+        "evidence": "The white 34% stands out on the dark blue Checkout block, and the row below the bar pairs navy task names with a pale blue-gray canvas."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "The subtitle gives the store staff scope, the hours measure in percent of 1.2M, and the 2026 period."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The dark navy headline and slate subtitle are both clearly visible on the pale field."
+        "evidence": "The left-aligned subtitle extends beyond the checkout headline and carries the full context on one line: Harbor Home store staff hours by task, 2026, % of 1.2M hours."
       }
     }
   },
@@ -813,50 +237,1747 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:a822cecf36c1b09cec284d8452e4977961163f4376b7286da3fa57ebee799728",
+      "checklist": "sha256:5faeb1c0a479117ed477ec1d15a9fccac9a1dab21634e7d153ccd774ccf1dd3c",
+      "images": {
+        "clinical": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+        "consulting": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+        "editorial": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+        "midnight": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+        "neutral": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+        "technical": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223"
+      },
+      "imageDiffs": {
+        "clinical": {
+          "judgedHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+          "freshHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "consulting": {
+          "judgedHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+          "freshHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "editorial": {
+          "judgedHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+          "freshHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "midnight": {
+          "judgedHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+          "freshHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "neutral": {
+          "judgedHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+          "freshHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "technical": {
+          "judgedHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
+          "freshHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The subtitle defines one pool of 1.2M store staff hours and the bar divides it by task."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The four widths correspond to 34%, 27%, 21% and 18%, filling the bar and summing to 100%."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "The bar contains exactly four task segments."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "From left to right the shares fall from 34% to 27% to 21% to 18%, with Other last."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "Checkout, Stocking shelves, Helping customers and Other each sit directly below a segment."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "All four percentages appear inside their segments."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "One horizontal bar shows the staff-hours breakdown."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Fine white gaps divide all three joins and the names are centred under their segments."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The bar's four percentage labels are all inside their segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The chart uses one horizontal strip with interior values."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The numbers are task shares within a bar."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "The four labelled shares are positive percentages."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Segment labels are two-digit whole percentages and the subtitle scales the total to 1.2M hours."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "34% appears in white on deep blue, and the other three values are dark on lighter grey fills."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The task labels are centred under the same segments as their percentages."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The emphasized Checkout segment repeats the task name in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All four task names and their values use level baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Stocking shelves and Helping customers both fit as short two-word labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The category names sit below the segments of a single bar and align to their centres."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The names beneath the bar use dark ink on white, and the values are legible against their fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold Checkout headline sits above the smaller subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline reports about one third and the Checkout segment is labelled 34%."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies store staff hours by task in 2026, as shares of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle gives store staff as the reporting population, hours and percent as units, and 2026 as the period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black headline and slate subtitle are both on white."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "There is no line chart. One horizontal bar is divided into four labeled task shares, with 34% inside Checkout and 27% inside Stocking shelves."
+          }
+        },
+        "consulting": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "Checkout, stocking, helping and other are presented as separate uses of the same 1.2M store staff hours."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The four proportional sections span the full strip and their labels total 100%."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "One blue section and three grey sections make four parts."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "Checkout leads at 34%, followed by 27%, 21% and Other at 18%."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "Each name is printed just below the middle of the corresponding bar section."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "The blue section shows 34% and the grey sections show 27%, 21% and 18% inside."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "A single strip depicts the distribution of hours across tasks."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Thin white dividers separate the blue and grey fills at each join, with names aligned underneath."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The values are centred within the four sections."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "All sections lie along a single horizontal bar."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "Each mark encodes share of total hours."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Only a composition strip is plotted."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Each percentage in the strip is positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Each label uses a rounded whole percent, and the subtitle displays 1.2M."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The 34% is white on saturated blue and the other values are deep navy on lighter greys."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each task name aligns directly below its own value and segment."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The first task is called Checkout in both the title and the bar label."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The task row and the interior percentages are horizontal."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Both two-word tasks fit beneath their segments without shortening."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The task names form a row centred under the parts of one strip."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The task labels are dark navy against white, with contrasting percentages inside the fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large navy Checkout finding is identifiable as the title."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The large blue 34% section supports the one-third claim in the headline."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives store staff hours by task, 2026 and the denominator of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Store staff hours are the subject, the figures are percentages of 1.2M hours, and the period is 2026."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy title text and dark grey subtitle text both contrast with white."
+          }
+        },
+        "editorial": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The four task labels divide the stated total of 1.2M staff hours."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The rust section and the three grey sections are proportionate to their printed shares, which add to 100%."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "The bar is divided into four sections ending in Other."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The sections run left to right in descending share from Checkout at 34% to Other at 18%."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "The segment names are printed underneath their sections, from Checkout through Other."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "Each percentage is centred inside its own coloured fill."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "One bar spans the slide beneath the subtitle."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Three narrow cream gaps keep the segments visually separate and the names sit directly underneath."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All four value labels sit inside the horizontal strip."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The figure contains horizontal segments only."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The printed values represent parts of staff hours."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "The marks are four segments of a bar."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Every printed segment value is above zero."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The percentages use two digits each and the total is written as 1.2M hours."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white Checkout value stands out on dark rust, and dark figures stand out on the three lighter fills."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each task name sits on the same vertical centreline as the percentage it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The rust section is labelled Checkout, matching the headline's wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The printed percentages and words beneath them all read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The longest name, Helping customers, fits comfortably under its segment."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The task names label individual parts from below a single strip."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black names sit on cream, and each interior figure contrasts with its segment."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The black Checkout headline appears above the measures line."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The rust Checkout segment says 34%, consistent with the headline's one third."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle identifies the measure as store staff hours by task, given as a percent of 1.2M hours in 2026."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies store staff, their hours in percent of the total, and the 2026 period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-black headline and brown-grey subtitle both stand out against cream."
+          }
+        },
+        "midnight": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The subtitle defines a single staff-hours total, and the four segments show distinct task shares of it."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The blue-and-grey strip is filled by sections proportional to 34%, 27%, 21% and 18%, summing to 100%."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "There are four sections in the strip."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "The leftmost section is the largest and the widths descend to Other at the far right."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "The bright task names are printed immediately below their respective sections."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "The bar displays 34%, 27%, 21% and 18% inside the four fills."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "One segmented strip represents the total staff hours."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Dark vertical gaps are visible at every join, with each name below the section it describes."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The percentages are inside the horizontal segments."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The four values appear inside a single horizontal strip."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "All figures describe the share taken by a task."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "Only a segmented bar appears in the chart."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "The four displayed shares are positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "Every segment label is a whole percent with two digits, and the total is scaled to 1.2M."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark 34% sits on bright blue, and the light grey-segment labels pass even at the closest pair, 27% at about 4.6:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The light task labels sit directly below the values of their matching segments."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The header's Checkout wording is repeated beneath the light blue section."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "All names and percentage labels read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The two longer names each fit in one line without abbreviating the task."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The names are centred below parts of the same bar."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The bright task labels contrast with navy, and the interior values also contrast with their respective fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The large near-white Checkout title precedes the smaller subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The blue 34% section shows the roughly one-third share the headline identifies."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the task-based measure, 2026 and the total of 1.2M hours."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The title and subtitle identify store staff, hours as a percent of the total, and 2026."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The near-white headline and light slate subtitle both contrast with the dark navy field."
+          }
+        },
+        "neutral": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The four named tasks are shown as shares of a single total of store staff hours."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The segments span the bar at the labelled 34%, 27%, 21% and 18% proportions, covering 100%."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "Exactly four segments are visible."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "Checkout comes first at 34%, with the smaller shares following and Other last."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "All four category names are visible directly below their marks."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "There is one percentage centred within every bar segment."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "The slide shows one staff-hours bar."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Narrow white gaps separate adjacent fills, and each name is centred beneath its segment."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "The percentages sit inside the four horizontal sections."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "All visible data marks are in the horizontal bar."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The value labels describe shares of total hours."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "The image contains a segmented strip."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "The printed percentages are all positive."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "The values are shown to whole percentage points and the total is shortened to 1.2M hours."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "The white 34% sits on blue and the remaining dark percentage figures sit on medium to light grey."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Directly placing each task below the centre of its section links each name to one value."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Checkout appears with the same name in the headline and under the blue section."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The category labels and inside values have level baselines."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "The displayed task names are all one or two words and fit in full."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The names appear below one bar, centred on each section."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black category names appear against white and the percentages contrast with their fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "A bold title about Checkout sits at the upper left above the bar."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The headline's one-third claim matches the 34% plotted for Checkout."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle names the 2026 store staff hours measure, the task breakdown and the 1.2M-hour denominator."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The header identifies store staff as the population, hours and percentages as units, and 2026 as the year."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heading is near-black and the subtitle is dark grey against white."
+          }
+        },
+        "technical": {
+          "comp-one-total": {
+            "answer": "yes",
+            "evidence": "The task segments make up one stated total of 1.2M store staff hours."
+          },
+          "comp-full-bar": {
+            "answer": "yes",
+            "evidence": "The four widths track the printed percentages and those figures add to 100%."
+          },
+          "comp-part-count": {
+            "answer": "yes",
+            "evidence": "The bar shows one blue segment and three grey segments."
+          },
+          "comp-order": {
+            "answer": "yes",
+            "evidence": "Left to right, the percentages descend through 34%, 27%, 21% and Other at 18%."
+          },
+          "comp-direct-names": {
+            "answer": "yes",
+            "evidence": "A task name sits under each segment at its midpoint."
+          },
+          "comp-values": {
+            "answer": "yes",
+            "evidence": "Each rectangle has its value printed within its fill."
+          },
+          "comp-single": {
+            "answer": "yes",
+            "evidence": "One four-segment strip represents the hours breakdown."
+          },
+          "comp-neighbours": {
+            "answer": "yes",
+            "evidence": "Visible pale dividers mark the joins, and the name under each segment makes the mapping explicit."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All the numbers are inside the horizontal bar."
+          },
+          "value-label-exterior-column": {
+            "answer": "yes",
+            "evidence": "The composition is rendered as a horizontal strip."
+          },
+          "value-label-variance": {
+            "answer": "yes",
+            "evidence": "The four figures denote shares of staff hours."
+          },
+          "value-label-selective-line": {
+            "answer": "yes",
+            "evidence": "The exhibit consists of bar segments."
+          },
+          "value-label-negative-format": {
+            "answer": "yes",
+            "evidence": "Each segment carries a positive value."
+          },
+          "value-label-number-precision": {
+            "answer": "yes",
+            "evidence": "All four values have two digits and the denominator is given as 1.2M hours."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "34% appears in white on dark blue while each grey segment uses navy numerals."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each category name sits directly beneath its own rectangle and percentage."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label on the blue section uses the same word, Checkout, as the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "The percentage row and the task-name row both read horizontally."
+          },
+          "label-long-category": {
+            "answer": "yes",
+            "evidence": "Even Helping customers fits beneath its section as two full words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "The labels are below segments of a single bar."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy names stand out on pale blue-grey, and the percentages contrast against their fills."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The bold Checkout finding is prominent above the lighter-weight subtitle."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The 34% printed in the blue segment supports the headline's finding that Checkout takes a third."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The subtitle specifies the share of store staff hours by task in 2026 and cites 1.2M hours as the whole."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "The subtitle gives the store staff scope, the hours measure in percent of 1.2M, and the 2026 period."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headline and slate subtitle are both clearly visible on the pale field."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "comp-one-total",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-full-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-part-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-direct-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-values",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-single",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "comp-neighbours",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-variance",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-negative-format",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-number-precision",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "clinical",
+          "rule": "value-label-selective-line",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-one-total",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-full-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-part-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-direct-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-values",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-single",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "comp-neighbours",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-exterior-column",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-variance",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-selective-line",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-negative-format",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-number-precision",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-one-total",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-full-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-part-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-direct-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-values",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-single",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "comp-neighbours",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-exterior-column",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-variance",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-selective-line",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-negative-format",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-number-precision",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-one-total",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-full-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-part-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-direct-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-values",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-single",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "comp-neighbours",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-exterior-column",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-variance",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-selective-line",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-negative-format",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-number-precision",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-one-total",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-full-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-part-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-direct-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-values",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-single",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "comp-neighbours",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-exterior-column",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-variance",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-selective-line",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-negative-format",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-number-precision",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-one-total",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-full-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-part-count",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-order",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-direct-names",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-values",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-single",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "comp-neighbours",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-bar",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-exterior-column",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-variance",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-selective-line",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-negative-format",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-number-precision",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "value-label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-identifies-target",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-plain-terms",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-horizontal",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-long-category",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-present",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-finding",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-statistical-context",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-contrast",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        }
+      ]
+    },
+    {
+      "definition": "sha256:4b74601d6f68d0566b965cdbb8c629e24a10f76b94168a37a7127840d5240bd4",
+      "checklist": "sha256:5faeb1c0a479117ed477ec1d15a9fccac9a1dab21634e7d153ccd774ccf1dd3c",
+      "images": {
+        "clinical": "sha256:e80d6e239b8faab0e8f93bc06fa1e15c57e9caf7402c320e3fb81b32683c8341",
+        "consulting": "sha256:7ab49b0c9505a9be3675e7fdc388d6e8823356ba974af1e6331012152669e458",
+        "editorial": "sha256:32973db0aa115154bb7eb6e96e4e2ed9ca5d5a1fc97ccbe6ff7af1b43fc65493",
+        "midnight": "sha256:5e34dea81bab4f9f2a75ce152ea94a70fd0eee684ca52e51d7a0915da95b7eb8",
+        "neutral": "sha256:e1054bfdf90d7a4b3e60cc27f88b345e593338317a0e4f445e7d39f59b5eacc8",
+        "technical": "sha256:c56f40ebfdf777a56545f29dae10648f7642e1599bbd54cc9027052f945fbce5"
+      },
+      "decisions": {
+        "header-financial-subject": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "grok-4.7", "gpt-6.2-sol"],
+          "reason": "third judge on a split"
+        }
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The line above the segmented bar gives 2026 and measures task shares as percentages of 1.2M staff hours, but ‘Store staff’ leaves the store or group of stores unspecified."
+          }
+        },
+        "consulting": {
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The headline says checkout takes a third of store staff hours, and the subtitle dates the figures to 2026, but neither line names the retailer or operating unit whose hours are being reported."
+          }
+        },
+        "editorial": {
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The subtitle sets the denominator at 1.2M hours for 2026, so the rust-colored 34% checkout share has a clear basis, while the header leaves which stores contributed those hours unstated."
+          }
+        },
+        "midnight": {
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "The light text above the bar describes a 2026 allocation of staff hours by task. The labels below name tasks such as stocking shelves, with no store or store network identified in the title."
+          }
+        },
+        "neutral": {
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "‘Store staff hours by task’ defines what is being counted, and ‘% of 1.2M hours’ gives the scale. The two-line header leaves it unclear whether the 2026 figures cover one store or several."
+          }
+        },
+        "technical": {
+          "header-financial-subject": {
+            "answer": "no",
+            "evidence": "Above the bar that ends with ‘Other’ at 18%, the subtitle identifies 2026 and the total staff hours behind the percentages. The title gives no branch, region, or other reporting unit for that total."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "header-financial-subject",
+          "reasons": ["answers on the drawing before the header named Harbor Home"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "header-financial-subject",
+          "reasons": ["answers on the drawing before the header named Harbor Home"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "header-financial-subject",
+          "reasons": ["answers on the drawing before the header named Harbor Home"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "header-financial-subject",
+          "reasons": ["answers on the drawing before the header named Harbor Home"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "header-financial-subject",
+          "reasons": ["answers on the drawing before the header named Harbor Home"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "header-financial-subject",
+          "reasons": ["answers on the drawing before the header named Harbor Home"],
+          "settledBy": []
+        }
+      ]
     }
   ],
-  "imageDiffs": {
-    "clinical": {
-      "judgedHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
-      "freshHash": "sha256:424e80390b66b8c72df7247d067af8a5e27b2c034ba5fbbc6b968f93f3a91200",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+  "decisions": {
+    "value-label-contrast": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "grok-4.7", "gpt-6.2-sol"],
+      "reason": "third judge on a split"
     },
-    "consulting": {
-      "judgedHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
-      "freshHash": "sha256:f82b2a194587bfef3181753aec787efcb0d3bbd70f32b4fa270552a11deb1c70",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "editorial": {
-      "judgedHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
-      "freshHash": "sha256:f611219bb6abe8e1f7cb458bbcfdce56009ca58e99c72313bad83ba1b5580a49",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "midnight": {
-      "judgedHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
-      "freshHash": "sha256:9c7a5562e2123917a19b711d1c4b3d86823c6a2473fdeb070ca8894dfcb50c4b",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "neutral": {
-      "judgedHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
-      "freshHash": "sha256:30fd3e5956e7f585d1bf3fffed0111355868c675f0d31270f775544232820f44",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
-    },
-    "technical": {
-      "judgedHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
-      "freshHash": "sha256:69e8ee12a39274670d8697c54ddbc2c4863c1e0a9e7422211e75579630dbd223",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 0
+    "header-financial-subject": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "grok-4.7", "gpt-6.2-sol"],
+      "reason": "third judge on a split"
     }
   }
 }

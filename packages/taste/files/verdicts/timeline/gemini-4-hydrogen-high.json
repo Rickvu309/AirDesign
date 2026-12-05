@@ -1,56 +1,103 @@
 {
   "block": "timeline",
-  "definition": "sha256:f42198e4a052c6db9162b131288fc9c315715360601a6a7caa896aeeac022166",
+  "definition": "sha256:8b2da10268e6434535537caf5fbbb1f75bb7aa5b22482d7560b16819b8b2d4dd",
   "checklist": "sha256:bf3dd248988cc4edb266b020cb9f2e3abe3632ea65b7f2c183cc4e456a677ca2",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-hydrogen-high"
   },
-  "date": "2026-12-03",
-  "images": {
-    "clinical": "sha256:63bfde6fca5d65c8357b8404d4f79bbb4ad823fea61764d982a1c8033ac3264f",
-    "consulting": "sha256:fb5a8b8369e8fe527fbea86ebbce5fc499fa73aed5862ea093b4ce3211e3a3c0",
-    "editorial": "sha256:0243bc94312dd1b18f5638c9a8bd268b8de2b3aae8bbe21944bc4ec36febd647",
-    "midnight": "sha256:e4be65b41f8c7169cdca3357be8af6952ed7f27187b70b5e9850515ed2f0b34a",
-    "neutral": "sha256:cd0cf71f6db14c68ff0a7d1ba0cf396eeec8fe11257c766cc00c1ed5343f5251",
-    "technical": "sha256:673d2490b77b7ddc9ac0d917000b6063b7e23372a8766ec06b276891c7ef2d7b"
-  },
-  "answers": {
-    "clinical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On white, six dark circular dots on a horizontal timeline track sit above Q1 2027–Q2 2028 text columns, with no horizontal bars."
-      }
-    },
-    "consulting": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "Six quarter markers run along a single horizontal rule on white with descriptions stacked below each dot, with no horizontal bars."
-      }
-    },
-    "editorial": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On warm cream, six timeline points (Q1 2027 through Q2 2028) hang beneath a thin rule, with no horizontal bars."
-      }
-    },
-    "midnight": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On dark navy, white dots along a horizontal track mark six quarterly milestones, with no horizontal bars."
-      }
-    },
-    "neutral": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On white, six black circular markers along a grey line lead to vertically stacked quarter descriptions, with no horizontal bars."
-      }
-    },
-    "technical": {
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "On cool off-white, six dark-slate dots sit along a horizontal rule above Q1 2027–Q2 2028 headings, with no horizontal bars."
-      }
+  "date": "2026-12-05",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:f42198e4a052c6db9162b131288fc9c315715360601a6a7caa896aeeac022166",
+      "checklist": "sha256:bf3dd248988cc4edb266b020cb9f2e3abe3632ea65b7f2c183cc4e456a677ca2",
+      "images": {
+        "clinical": "sha256:63bfde6fca5d65c8357b8404d4f79bbb4ad823fea61764d982a1c8033ac3264f",
+        "consulting": "sha256:fb5a8b8369e8fe527fbea86ebbce5fc499fa73aed5862ea093b4ce3211e3a3c0",
+        "editorial": "sha256:0243bc94312dd1b18f5638c9a8bd268b8de2b3aae8bbe21944bc4ec36febd647",
+        "midnight": "sha256:e4be65b41f8c7169cdca3357be8af6952ed7f27187b70b5e9850515ed2f0b34a",
+        "neutral": "sha256:cd0cf71f6db14c68ff0a7d1ba0cf396eeec8fe11257c766cc00c1ed5343f5251",
+        "technical": "sha256:673d2490b77b7ddc9ac0d917000b6063b7e23372a8766ec06b276891c7ef2d7b"
+      },
+      "date": "2026-12-05",
+      "answers": {
+        "clinical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On white, six dark circular dots on a horizontal timeline track sit above Q1 2027–Q2 2028 text columns, with no horizontal bars."
+          }
+        },
+        "consulting": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Six quarter markers run along a single horizontal rule on white with descriptions stacked below each dot, with no horizontal bars."
+          }
+        },
+        "editorial": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On warm cream, six timeline points (Q1 2027 through Q2 2028) hang beneath a thin rule, with no horizontal bars."
+          }
+        },
+        "midnight": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On dark navy, white dots along a horizontal track mark six quarterly milestones, with no horizontal bars."
+          }
+        },
+        "neutral": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On white, six black circular markers along a grey line lead to vertically stacked quarter descriptions, with no horizontal bars."
+          }
+        },
+        "technical": {
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "On cool off-white, six dark-slate dots sit along a horizontal rule above Q1 2027–Q2 2028 headings, with no horizontal bars."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "clinical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "consulting",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "editorial",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "midnight",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "neutral",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        },
+        {
+          "style": "technical",
+          "rule": "label-bar-category-alignment",
+          "reasons": ["goal 3 part polish redrew this block; Claude and Grok re-judged it"],
+          "settledBy": []
+        }
+      ]
     }
-  }
+  ]
 }
