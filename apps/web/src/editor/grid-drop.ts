@@ -44,7 +44,7 @@ export function gridIndices({ start, end }: GridRange): number[] {
   return Array.from({ length: end - start }, (_, offset) => start + offset)
 }
 
-function rangeOf(groups: readonly GridRange[], index: number): GridRange | undefined {
+export function rangeOf(groups: readonly GridRange[], index: number): GridRange | undefined {
   return groups.find((group) => index >= group.start && index < group.end)
 }
 

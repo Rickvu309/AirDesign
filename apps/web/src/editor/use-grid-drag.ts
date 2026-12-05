@@ -12,6 +12,7 @@ import {
   groupPan,
   liveTarget,
   previewSlot,
+  rangeOf,
   slideBar,
   slotUnder,
   type GridDrop,
@@ -46,10 +47,6 @@ type Press = {
 
 const frameTime = 1000 / 60
 const ghostOffset = 12
-
-function rangeOf(groups: readonly GridRange[], index: number): GridRange | undefined {
-  return groups.find((group) => index >= group.start && index < group.end)
-}
 
 function inside(point: Point, room: DOMRect): boolean {
   return point.x >= room.left && point.x <= room.right && point.y >= room.top && point.y <= room.bottom
