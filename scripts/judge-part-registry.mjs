@@ -1,7 +1,6 @@
 import {
   avatarSpecimens,
   branchSpecimens,
-  cardSpecimens,
   leaderLineSpecimens,
   bigNumberSpecimens,
   flowArrowSpecimens,
@@ -15,6 +14,7 @@ import {
   titledBoxSpecimens,
 } from "./judge-part-specimens.mjs"
 import { nodeSpecimens } from "./judge-node-specimens.mjs"
+import { cardSpecimens } from "./judge-card-specimens.mjs"
 import { tileSpecimens } from "./judge-tile-specimens.mjs"
 import { axisSpecimens } from "./judge-axis-specimens.mjs"
 
@@ -101,7 +101,7 @@ export const specimenRegistry = {
   "titled-box": titledBoxSpecimens,
   tag: tagSpecimens,
   node: nodeSpecimens,
-  card: (kit, { collected }) => [...collected, ...cardSpecimens(kit)],
+  card: cardSpecimens,
   rule: ruleSpecimens,
   avatar: (kit, { sampleOf }) => avatarSpecimens(kit, sampleOf("customer-quote")),
   "status-mark": statusMarkSpecimens,

@@ -4,28 +4,6 @@ export const textCases = [
   ["Number text", "1,248.75"],
 ]
 
-export function cardSpecimens(kit) {
-  const props = { corners: "round" }
-  const inset = "{inset.card}"
-  return textCases.slice(1).map(([hard, text]) => {
-    const empty = text === ""
-    const node = kit.part("card", props, {
-      sizing: { w: "fill", h: "hug", minH: 124 },
-      layout: {
-        mode: "column",
-        gap: "{gap.related}",
-        padding: { t: inset, r: inset, b: inset, l: inset },
-        align: "top-left",
-      },
-      children: [
-        kit.part("label", { text: "Orders per day", size: "small" }),
-        ...(empty ? [] : [kit.part("big-number", { text, size: "small" })]),
-      ],
-    })
-    return { hard, props, node, empty }
-  })
-}
-
 export function bigNumberSpecimens(kit) {
   const cases = [
     ...["default", "emphasised", "muted"].map((emphasis) => ({ emphasis, text: "−38.4%" })),

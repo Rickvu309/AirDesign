@@ -34,7 +34,15 @@ const layouts = new Map([
   ["boundary", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 120 }],
   ["callout", byColumn],
   ["caption", { ...equalColumns, sampleSizes: ["compact", "regular", "body"], emptyTitle: "No text", emptyHeight: 64 }],
-  ["card", { preferStandalone: true }],
+  [
+    "card",
+    {
+      explicitHardCases: true,
+      emptyHeight: 116,
+      rowExtras: { Default: 40, Emphasised: 40, "Long text": 28 },
+      ink: { top: 8 },
+    },
+  ],
   ["cell", { ...byColumn, ...leftHeadings, explicitHardCases: true, ink: { left: 12 } }],
   ["chevron", byColumn],
   ["code-mark", { explicitHardCases: true }],
