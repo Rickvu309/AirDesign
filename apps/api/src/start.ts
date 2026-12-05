@@ -1,4 +1,5 @@
-import type { LayoutComparison } from "@airdesign/fonts"
+import { fallbackFont, type LayoutComparison } from "@airdesign/fonts"
+import { styles } from "@airdesign/taste"
 import type { Socket } from "node:net"
 
 import { linearFeedback } from "./account/linear-feedback.js"
@@ -12,6 +13,7 @@ import { drainOriginals } from "./doom/original.js"
 import { removeDeletedLayers } from "./doom/doom-deck.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
 import { R2OriginalStore } from "./platform/r2-original-store.js"
+import { FontSource } from "./platform/font-source.js"
 import { createSignals, exitOnCrash } from "./signals/signals.js"
 
 const settings = readStartSettings(process.env)
@@ -49,6 +51,14 @@ session.on("error", () => undefined)
 deck.on("error", () => undefined)
 const listen = new DeckListen(listenUrl)
 const originals = r2 === undefined ? undefined : new R2OriginalStore(r2)
+const fonts = new FontSource(originals)
+const usualFonts = new Set([
+  fallbackFont,
+  "Arial",
+  "Georgia",
+  ...styles.flatMap(({ theme }) => Object.values(theme.fonts)),
+])
+for (const font of usualFonts) void fonts.family(font).catch(() => undefined)
 const track = createSignals({ ...signals, secret: aira.secret })
 const crashed = exitOnCrash(track)
 process.on("uncaughtException", crashed)
@@ -62,6 +72,7 @@ const server = createApi({
   siteOrigin,
   resource,
   ...(originals === undefined ? {} : { originals }),
+  fonts,
   ...(cookieDomain === undefined ? {} : { cookieDomain }),
   send: (mail) => sendWithResend(mail, { key: resendKey, from: resendFrom }),
   ...(hosts === undefined ? {} : { hosts }),

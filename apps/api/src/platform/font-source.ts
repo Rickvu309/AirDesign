@@ -25,6 +25,7 @@ export type FontStore = Pick<OriginalStore, "read" | "write">
 const upstream = `https://raw.githubusercontent.com/google/fonts/${fontRevision}`
 const prefix = `fonts/${fontRevision}`
 const maximumFile = 32 * 1024 * 1024
+const bytesHeld = 64 * 1024 * 1024
 const localFaces: Readonly<Record<string, readonly FontFile[]>> = {
   "Liberation Sans Narrow": [
     { file: "LiberationSansNarrow-Regular.ttf", style: "normal", weight: "400" },
@@ -42,10 +43,14 @@ export class FontSource {
   private readonly pending = new Map<string, Promise<readonly FontFile[]>>()
   private readonly store: FontStore | undefined
   private readonly network: typeof fetch
+  private readonly budget: number
+  private readonly held = new Map<string, { readonly bytes: Promise<Buffer>; size: number }>()
+  private heldBytes = 0
 
-  constructor(store: FontStore | undefined, network: typeof fetch = fetch) {
+  constructor(store: FontStore | undefined, network: typeof fetch = fetch, budget = bytesHeld) {
     this.store = store
     this.network = network
+    this.budget = budget
   }
 
   private async request(url: string, init?: RequestInit): Promise<Response> {
@@ -69,7 +74,36 @@ export class FontSource {
     return `${prefix}/${family.folder}/${file}`
   }
 
-  private async asset(family: FontFamily, file: string): Promise<Buffer> {
+  private asset(family: FontFamily, file: string): Promise<Buffer> {
+    const key = `${family.folder}/${file}`
+    const found = this.held.get(key)
+    if (found !== undefined) {
+      this.held.delete(key)
+      this.held.set(key, found)
+      return found.bytes
+    }
+    const entry = { bytes: this.load(family, file), size: 0 }
+    this.held.set(key, entry)
+    entry.bytes.then(
+      (bytes) => {
+        if (this.held.get(key) !== entry) return
+        entry.size = bytes.byteLength
+        this.heldBytes += entry.size
+        for (const [each, held] of this.held) {
+          if (this.heldBytes <= this.budget) break
+          if (held.size === 0) continue
+          this.held.delete(each)
+          this.heldBytes -= held.size
+        }
+      },
+      () => {
+        if (this.held.get(key) === entry) this.held.delete(key)
+      },
+    )
+    return entry.bytes
+  }
+
+  private async load(family: FontFamily, file: string): Promise<Buffer> {
     if (family.folder === "local" || file === "Tinos-LICENSE.txt")
       return readFile(new URL(`../../fonts/${file}`, import.meta.url))
     const key = this.key(family, file)
