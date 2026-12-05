@@ -1,35 +1,30 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { act } from "react"
-import { afterAll, beforeAll, expect, it, vi } from "vitest"
+import { afterAll, expect, it, vi } from "vitest"
 import { presentCopy } from "@/copy/present-copy"
 
-let window: Window & typeof globalThis
-let createRoot: typeof import("react-dom/client").createRoot
-let page: typeof import("./present-page")
 let answer: () => Promise<{ status: number; json: () => Promise<unknown> }>
 const fetched: string[] = []
 
-beforeAll(async () => {
-  const module = "jsdom"
-  const { JSDOM } = await import(module)
-  window = new JSDOM("<!doctype html><html><body></body></html>", {
-    pretendToBeVisual: true,
-    url: "https://studio.example/p/AAAAAAAAAAAAAAAAAAAAAA",
-  }).window
-  window.Element.prototype.getAnimations = () => []
-  for (const name of ["window", "document", "HTMLElement", "Element", "Node", "MutationObserver", "DOMRect"])
-    vi.stubGlobal(name, name === "window" ? window : Reflect.get(window, name))
-  for (const name of ["getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"])
-    vi.stubGlobal(name, Reflect.get(window, name).bind(window))
-  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
-  vi.stubGlobal("fetch", (path: string) => {
-    fetched.push(path)
-    return answer()
-  })
-  createRoot = (await import("react-dom/client")).createRoot
-  page = await import("./present-page")
+const jsdom = "jsdom"
+const { JSDOM } = await import(jsdom)
+const window: Window & typeof globalThis = new JSDOM("<!doctype html><html><body></body></html>", {
+  pretendToBeVisual: true,
+  url: "https://studio.example/p/AAAAAAAAAAAAAAAAAAAAAA",
+}).window
+window.Element.prototype.getAnimations = () => []
+for (const name of ["window", "document", "HTMLElement", "Element", "Node", "MutationObserver", "DOMRect"])
+  vi.stubGlobal(name, name === "window" ? window : Reflect.get(window, name))
+for (const name of ["getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"])
+  vi.stubGlobal(name, Reflect.get(window, name).bind(window))
+vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
+vi.stubGlobal("fetch", (path: string) => {
+  fetched.push(path)
+  return answer()
 })
+const { createRoot } = await import("react-dom/client")
+const page = await import("./present-page")
 
 afterAll(() => {
   vi.unstubAllGlobals()

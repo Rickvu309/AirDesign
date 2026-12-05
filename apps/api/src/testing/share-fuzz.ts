@@ -12,6 +12,13 @@ export function shareFuzzGood(deck: string) {
     "POST /decks/share/remove": answered({ deck, email: "friend@example.com" }),
     "POST /decks/share/link": answered({ deck, access: "restricted", role: "can-view" }),
     "POST /decks/shared": answered({}),
+    "POST /decks/share/present": answered({ deck, on: false }),
+    "GET /decks/present/fold": [
+      { shape: "query" as const, answers: 404, says: missing, fields: { token: "A".repeat(22) } },
+    ],
+    "GET /decks/present/media": [
+      { shape: "query" as const, answers: 404, fields: { token: "A".repeat(22), sha256: "0".repeat(64) } },
+    ],
     "POST /templates/get": answered({ template }, missing),
     "POST /templates/of-deck": answered({ deck }, missing),
     "POST /templates/make": answered({ deck, keepImages: false }),
