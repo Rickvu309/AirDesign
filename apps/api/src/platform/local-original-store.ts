@@ -41,6 +41,13 @@ export class LocalOriginalStore implements OriginalStore {
     if (!this.objects.has(key)) this.objects.set(key, bytes.slice())
   }
 
+  async copy(from: string, to: string): Promise<boolean> {
+    const bytes = this.objects.get(from)
+    if (bytes === undefined) return false
+    if (!this.objects.has(to)) this.objects.set(to, bytes.slice())
+    return true
+  }
+
   async upload(key: string, bytes: number): Promise<OriginalUpload> {
     return this.signed(key, "PUT", originalHeaders(bytes))
   }

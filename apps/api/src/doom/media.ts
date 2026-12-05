@@ -45,7 +45,7 @@ async function placedMedia(
   db: Sql,
   parsed: Placed,
   email: string,
-): Promise<{ readonly ok: true; readonly row: MediaRow } | ReturnType<typeof refused>> {
+): Promise<{ readonly ok: true; readonly row: MediaRow; readonly fresh: boolean } | ReturnType<typeof refused>> {
   const missing = await unowned(db, parsed.deck, email)
   if (missing !== undefined) return missing
   if (parsed.bytes < 1 || parsed.bytes >= limits.media) return refused("limit")
@@ -53,9 +53,10 @@ async function placedMedia(
   const inserted = await withLock(db, `media:${parsed.deck}`, (client) =>
     client.query<MediaRow>(insertSql, [parsed.deck, email, key, parsed.sha256, parsed.bytes, limits.bytes]),
   )
-  const row = inserted.rows[0] ?? (await held(db, parsed.deck, parsed.sha256))
+  const fresh = inserted.rows[0]
+  const row = fresh ?? (await held(db, parsed.deck, parsed.sha256))
   if (row === undefined) return (await unowned(db, parsed.deck, email)) ?? refused("limit")
-  return row.bytes === parsed.bytes ? { ok: true, row } : refused("present")
+  return row.bytes === parsed.bytes ? { ok: true, row, fresh: fresh !== undefined } : refused("present")
 }
 
 export async function uploadMedia(
@@ -76,13 +77,25 @@ export async function keepMedia(
   bytes: Uint8Array,
   email: string,
   store: OriginalStore | undefined,
-): Promise<{ readonly ok: true; readonly sha256: string } | ReturnType<typeof refused>> {
+): Promise<{ readonly ok: true; readonly sha256: string; readonly fresh: boolean } | ReturnType<typeof refused>> {
   if (store === undefined) return refused("storage")
   const sha256 = createHash("sha256").update(bytes).digest("hex")
   const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256 }, email)
   if (!placed.ok) return placed
   if ((await store.size(placed.row.key)) !== placed.row.bytes) await store.write(placed.row.key, bytes)
-  return { ok: true, sha256 }
+  return { ok: true, sha256, fresh: placed.fresh }
+}
+
+const dropSql = `
+with dropped as (
+  delete from deck.media where deck = $1 and sha256 = any($2::text[]) returning key
+)
+insert into deck.original_delete (key, owner, expires)
+select key, $3, now() from dropped
+on conflict (key) do nothing`
+
+export async function dropMedia(db: Sql, deck: DeckId, sha256s: readonly string[], email: string): Promise<void> {
+  if (sha256s.length > 0) await db.query(dropSql, [deck, sha256s, email])
 }
 
 export async function storedMedia(

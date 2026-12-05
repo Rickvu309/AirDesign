@@ -27,7 +27,7 @@ import {
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
 import { readRunRedo } from "./doom-run-redo.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
-import { keepMedia, storedPixelSize } from "./media.js"
+import { dropMedia, keepMedia, storedPixelSize } from "./media.js"
 import { type RedactTemplate, findTemplates, getTemplate, useTemplate } from "./templates.js"
 import { agentSharing } from "./agent-sharing.js"
 import type { PeopleOf, Tell } from "./deck-share.js"
@@ -83,20 +83,30 @@ async function fetchedImage(db: Sql, name: string, images: ImageStore): Promise<
   return { ...first, brand: { name: first.name, ...(color === undefined ? {} : { color }) } }
 }
 
-async function namedImage(db: Sql, deck: DeckId, email: string, name: string, images: ImageStore): Promise<NamedImage> {
+type Kept = (sha256: string) => void
+
+async function namedImage(
+  db: Sql,
+  deck: DeckId,
+  email: string,
+  name: string,
+  images: ImageStore,
+  kept: Kept,
+): Promise<NamedImage> {
   if (/^[0-9a-f]{64}$/.test(name)) {
     const size = await storedPixelSize(db, deck, name, images.originals)
     return size === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: name, ...size }
   }
   const fetched = await fetchedImage(db, name, images)
   if ("refusal" in fetched) return { ok: false, refusal: fetched.refusal }
-  const kept = await keepMedia(db, deck, fetched.bytes, email, images.originals)
-  if (!kept.ok) return { ok: false, refusal: kept.refusal === "limit" ? "full" : "store" }
+  const stored = await keepMedia(db, deck, fetched.bytes, email, images.originals)
+  if (!stored.ok) return { ok: false, refusal: stored.refusal === "limit" ? "full" : "store" }
+  if (stored.fresh) kept(stored.sha256)
   const { width, height, alpha, brand } = fetched
   const vector = fetched.type === "image/svg+xml"
   return {
     ok: true,
-    asset: kept.sha256,
+    asset: stored.sha256,
     width,
     height,
     alpha,
@@ -111,11 +121,12 @@ async function storedImages(
   email: string,
   names: readonly string[],
   images: ImageStore,
+  kept: Kept,
 ): Promise<ReadonlyMap<string, NamedImage>> {
   const found = new Map<string, NamedImage>()
   for (const name of names) {
     try {
-      found.set(name, await namedImage(db, deck, email, name, images))
+      found.set(name, await namedImage(db, deck, email, name, images, kept))
     } catch {
       found.set(name, { ok: false, refusal: "store" })
     }
@@ -147,6 +158,9 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
   const images: ImageStore = { originals: deps.originals, net: deps.imageNet, logos: deps.logos }
   const shots = deps.screenshots
   const wait = deps.screenshotWait ?? 15_000
+  const kept = new Map<DeckId, Set<string>>()
+  const fetching = new Set<Promise<unknown>>()
+  const freshOf = (deck: DeckId) => kept.get(deck) ?? kept.set(deck, new Set()).get(deck)!
   const guarded =
     <Args extends unknown[], Result>(run: (...args: Args) => Promise<Result>) =>
     async (...args: Args): Promise<Result | DoomRefusal> => {
@@ -256,7 +270,28 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         ),
       )
     }),
-    images: async (deck, names) => storedImages(db, deck, email, names, images),
+    images: (deck, names) => {
+      const found = storedImages(db, deck, email, names, images, (sha256) => freshOf(deck).add(sha256))
+      fetching.add(found)
+      void found.finally(() => fetching.delete(found))
+      return found
+    },
+    releaseImages: async (deck) => {
+      await Promise.allSettled([...fetching])
+      const fresh = [...(kept.get(deck) ?? [])]
+      kept.delete(deck)
+      if (fresh.length === 0) return
+      const answer = await openDoom(db, { deck, onces: [] }, email)
+      const fold = answer.ok ? doom.readFold(answer.fold) : undefined
+      if (fold === undefined) return
+      const used = doom.imageAssets(fold)
+      await dropMedia(
+        db,
+        deck,
+        fresh.filter((sha256) => !used.has(sha256)),
+        email,
+      )
+    },
     ...(shots === undefined
       ? {}
       : {

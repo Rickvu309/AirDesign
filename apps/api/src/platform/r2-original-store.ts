@@ -66,6 +66,18 @@ export class R2OriginalStore implements OriginalStore {
     if (!response.ok && response.status !== 412) throw new Error("storage")
   }
 
+  async copy(from: string, to: string): Promise<boolean> {
+    const source = new URL(this.address(from)).pathname
+    const response = await this.signer.fetch(this.address(to), {
+      method: "PUT",
+      headers: { "x-amz-copy-source": source },
+      signal: AbortSignal.timeout(30_000),
+    })
+    if (response.status === 404) return false
+    if (!response.ok) throw new Error("storage")
+    return true
+  }
+
   async upload(key: string, bytes: number): Promise<OriginalUpload> {
     const headers = originalHeaders(bytes)
     return { ...(await this.signed(key, "PUT", headers)), headers }

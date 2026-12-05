@@ -5,7 +5,7 @@ import { style, styles } from "@airdesign/taste"
 import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
 import { resultChars, scriptLimits, shotsPerCall } from "./budget.js"
 import { readAnswer } from "./deck-read.js"
-import type { DeckHost } from "./deck-host.js"
+import type { DeckHost, Opened } from "./deck-host.js"
 import { OpRefused, newPlan, opRefusal, runOperation, type Plan } from "./execute-ops.js"
 import { verbs, type Verb } from "./verb-fields.js"
 import { landEdit, landedBefore, type Agent, type Landed } from "./land-edit.js"
@@ -305,6 +305,21 @@ export async function executeTool(
     if (input.runId !== undefined) return refused("field", { note: "Send a deck id with runId." })
     return createFromScript(input.script, once, host)
   }
+  try {
+    return await executeOn(opened, input, agent, once, host, pendingFonts)
+  } finally {
+    await host.releaseImages?.(opened.deck).catch(() => undefined)
+  }
+}
+
+async function executeOn(
+  opened: Opened,
+  input: Extract<ReturnType<typeof readExecute>, { readonly ok: true }>,
+  agent: Agent,
+  once: string,
+  host: DeckHost,
+  pendingFonts: ReadonlySet<string>,
+): Promise<Answer> {
   const landedRev = await host.landedAt(opened.deck, once).catch(() => null)
   if (landedRev === null) return refused("store")
   const again =

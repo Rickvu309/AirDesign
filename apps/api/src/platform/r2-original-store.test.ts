@@ -70,3 +70,20 @@ it("fails a delete when storage is down so the key stays for a retry", async () 
   )
   await expect(new R2OriginalStore(settings, now).delete(key)).rejects.toThrow("storage")
 })
+
+it("copies an object inside the bucket without sending its bytes, and reports a missing source", async () => {
+  const fetched = vi.fn(async (request: Request) =>
+    request.headers.get("x-amz-copy-source")?.includes("absent")
+      ? new Response(null, { status: 404 })
+      : new Response(null, { status: 200 }),
+  )
+  vi.stubGlobal("fetch", fetched)
+  const store = new R2OriginalStore(settings, now)
+  expect(await store.copy("media/a b/one", "templates/t/one")).toBe(true)
+  expect(await store.copy("media/absent", "templates/t/two")).toBe(false)
+  const request = fetched.mock.calls[0]![0]
+  expect(request.method).toBe("PUT")
+  expect(request.url).toBe("https://account.r2.cloudflarestorage.com/originals/templates/t/one")
+  expect(request.headers.get("x-amz-copy-source")).toBe("/originals/media/a%20b/one")
+  expect(request.body).toBeNull()
+})
