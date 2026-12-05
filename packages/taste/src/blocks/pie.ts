@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, focusIn, rows, text, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, plotFrame, rowFrame } from "../block-tree.js"
 import { shades } from "../parts/segment.js"
 import { chartFrame, subtitleMeaning, titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
@@ -11,7 +11,6 @@ const rules = counts({ most: 5 })
 const half = 1 / 2
 const turn = Math.PI * 2
 const unit = { kind: "linear", min: -1, max: 1 } as const
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const point = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const disc = { x: 0, y: 0, w: "{sizing.pie}", h: "{sizing.pie}", rotation: 0, flipH: false, flipV: false } as const
 
@@ -92,73 +91,61 @@ export const pie = defineBlock({
     }
     const heights = new Map([...heightsOf(right, labelRoom), ...heightsOf(left, labelRoom)])
     const unlit = placed.filter(({ name }) => name !== focus)
-    const named = (side: readonly Placed[], beside: "left" | "right"): LayoutFrame => ({
-      type: "frame",
-      name: beside === "right" ? "Right names" : "Left names",
-      props: {
-        box: { ...point, h: "{sizing.pie}" },
-        sizing: { w: "fill", h: "fixed" },
-        layout: { mode: "plot", x: { kind: "linear", min: 0, max: 1 }, y: unit, padding: flat },
-      },
-      children: side.map(({ name, printed, at }) =>
-        kit.part(
-          "value-label",
-          {
-            name: `Name: ${keys[at]!}`,
-            text: name === focus ? `**${printed} ${name}**` : `**${printed}** ${name}`,
-            fit: "wrap",
-            side: beside,
-          },
-          { plot: { x: [0, 1], y: heights.get(at)! } },
+    const named = (side: readonly Placed[], beside: "left" | "right"): LayoutFrame =>
+      plotFrame(
+        beside === "right" ? "Right names" : "Left names",
+        {
+          box: { ...point, h: "{sizing.pie}" },
+          sizing: { w: "fill", h: "fixed" },
+          x: { kind: "linear", min: 0, max: 1 },
+          y: unit,
+        },
+        side.map(({ name, printed, at }) =>
+          kit.part(
+            "value-label",
+            {
+              name: `Name: ${keys[at]!}`,
+              text: name === focus ? `**${printed} ${name}**` : `**${printed}** ${name}`,
+              fit: "wrap",
+              side: beside,
+            },
+            { plot: { x: [0, 1], y: heights.get(at)! } },
+          ),
         ),
+      )
+    const disk: LayoutFrame = plotFrame("Pie", { box: disc, sizing: { w: "fixed", h: "fixed" }, x: unit, y: unit }, [
+      ...placed.map(({ name, from, to, at }) =>
+        kit.part("slice", {
+          name: `Slice: ${keys[at]!}`,
+          from,
+          to,
+          hole,
+          emphasis: name === focus ? "emphasised" : "default",
+          shade: shades[unlit.findIndex((each) => each.at === at)] ?? "darkest",
+        }),
       ),
-    })
-    const disk: LayoutFrame = {
-      type: "frame",
-      name: "Pie",
-      props: {
-        box: disc,
-        sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "plot", x: unit, y: unit, padding: flat },
-      },
-      children: [
-        ...placed.map(({ name, from, to, at }) =>
-          kit.part("slice", {
-            name: `Slice: ${keys[at]!}`,
-            from,
-            to,
-            hole,
-            emphasis: name === focus ? "emphasised" : "default",
-            shade: shades[unlit.findIndex((each) => each.at === at)] ?? "darkest",
-          }),
-        ),
-        ...placed.map(({ middle, at }): Child => ({
-          type: "frame",
-          name: `Anchor: ${keys[at]!}`,
-          props: {
-            box: point,
-            sizing: { w: "fixed", h: "fixed" },
-            plot: { x: Math.sin(middle * turn), y: Math.cos(middle * turn) },
-          },
-          children: [],
-        })),
-        ...(hole === 0 || centre === ""
-          ? []
-          : [donutCentre(kit, centre, kit.number("{layout.region.pie.centreLabelShare}"))]),
-      ],
-    }
+      ...placed.map(({ middle, at }): Child => ({
+        type: "frame",
+        name: `Anchor: ${keys[at]!}`,
+        props: {
+          box: point,
+          sizing: { w: "fixed", h: "fixed" },
+          plot: { x: Math.sin(middle * turn), y: Math.cos(middle * turn) },
+        },
+        children: [],
+      })),
+      ...(hole === 0 || centre === ""
+        ? []
+        : [donutCentre(kit, centre, kit.number("{layout.region.pie.centreLabelShare}"))]),
+    ])
     return chartFrame(
       "Pie chart",
       "{layout.region.pie.w}",
       { title, subtitle, source, sourceBeforeNote: true },
-      {
-        type: "frame",
-        name: "Plot",
-        props: {
-          sizing: { w: "fill", h: source.trim() === "" ? "fill" : "hug" },
-          layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-center" },
-        },
-        children: [
+      rowFrame(
+        "Plot",
+        { sizing: { w: "fill", h: source.trim() === "" ? "fill" : "hug" }, gap: "{gap.group}", align: "top-center" },
+        [
           named(left, "left"),
           disk,
           named(right, "right"),
@@ -172,7 +159,7 @@ export const pie = defineBlock({
             }),
           ),
         ],
-      },
+      ),
       kit,
       note,
     )

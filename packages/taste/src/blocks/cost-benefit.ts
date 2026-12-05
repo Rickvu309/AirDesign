@@ -1,11 +1,10 @@
 import { BlockPropertyError, filled, type Item, items, keysOf, list, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, noPadding, originBox, plotFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ mostLines: 5 })
 const operatorTrack = { fr: "{layout.region.costBenefit.operatorShare}" } as const
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const money = /^([^\d−-]*)(\d[\d,]*(?:\.(\d+))?)(\D*)$/u
 const between = /\s+(?:to|–)\s+/u
 const minus = "−"
@@ -70,15 +69,16 @@ function plotted(kit: Kit, { key, value, said, tone }: Slot, left: number): read
 }
 
 function nameFrame(kit: Kit, { key, name, range, tone }: Slot, at: number): Child {
-  return {
-    type: "frame",
-    name: `Name: ${key}`,
-    props: {
+  return columnFrame(
+    `Name: ${key}`,
+    {
       cell: { row: 1, col: at * 2 },
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{space.050}", padding: { ...flat, t: "{space.150}" }, align: "top-center" },
+      gap: "{space.050}",
+      padding: { ...noPadding, t: "{space.150}" },
+      align: "top-center",
     },
-    children: [
+    [
       kit.part("label", {
         name: "Name",
         text: name,
@@ -90,7 +90,7 @@ function nameFrame(kit: Kit, { key, name, range, tone }: Slot, at: number): Chil
         ? []
         : [kit.part("label", { name: "Range", text: range, size: "caption", align: "center", emphasis: "muted" })]),
     ],
-  }
+  )
 }
 
 export const costBenefit = defineBlock({
@@ -209,56 +209,38 @@ export const costBenefit = defineBlock({
     const operatorShare = kit.number(operatorTrack.fr)
     const pitch = 1 + operatorShare
     const columns = slots.flatMap((_, at) => (at === 0 ? [{ fr: 1 }] : [operatorTrack, { fr: 1 }]))
-    return {
-      type: "frame",
-      name: "Cost benefit",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: [
-        {
-          type: "frame",
-          name: "Equation",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "grid", columns, rows: ["hug", "hug"], gap: 0, padding: flat },
-          },
-          children: [
+    return columnFrame(
+      "Cost benefit",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
+        gridFrame("Equation", { sizing: { w: "fill", h: "hug" }, columns, rows: ["hug", "hug"] }, [
+          plotFrame(
+            "Plot",
             {
-              type: "frame",
-              name: "Plot",
-              props: {
-                cell: { row: 0, col: 0, colSpan: columns.length },
-                box: { x: 0, y: 0, w: 0, h: "{layout.region.equation.h}", rotation: 0, flipH: false, flipV: false },
-                sizing: { w: "fill", h: "fixed" },
-                layout: {
-                  mode: "plot",
-                  x: { kind: "linear", min: 0, max: slots.length * pitch - operatorShare },
-                  y: { kind: "linear", min: scale.min, max: scale.max },
-                  padding: flat,
-                },
-              },
-              children: [
-                ...slots.flatMap((slot, at) => plotted(kit, slot, at * pitch)),
-                ...signs.map((sign, at) =>
-                  kit.part(
-                    "operator",
-                    { name: `Operator ${String(at + 1)}`, sign },
-                    { plot: { x: at * pitch + 1 + operatorShare / 2, y: 0, align: "bottom-center" } },
-                  ),
-                ),
-                kit.part(
-                  "reference-line",
-                  { name: "Zero line", orientation: "horizontal" },
-                  { plot: { y: 0, align: "top-center" } },
-                ),
-              ],
+              cell: { row: 0, col: 0, colSpan: columns.length },
+              box: originBox(0, "{layout.region.equation.h}"),
+              sizing: { w: "fill", h: "fixed" },
+              x: { kind: "linear", min: 0, max: slots.length * pitch - operatorShare },
+              y: { kind: "linear", min: scale.min, max: scale.max },
             },
-            ...slots.map((slot, at) => nameFrame(kit, slot, at)),
-          ],
-        },
+            [
+              ...slots.flatMap((slot, at) => plotted(kit, slot, at * pitch)),
+              ...signs.map((sign, at) =>
+                kit.part(
+                  "operator",
+                  { name: `Operator ${String(at + 1)}`, sign },
+                  { plot: { x: at * pitch + 1 + operatorShare / 2, y: 0, align: "bottom-center" } },
+                ),
+              ),
+              kit.part(
+                "reference-line",
+                { name: "Zero line", orientation: "horizontal" },
+                { plot: { y: 0, align: "top-center" } },
+              ),
+            ],
+          ),
+          ...slots.map((slot, at) => nameFrame(kit, slot, at)),
+        ]),
         kit.part("note", { name: "Basis", text: basis, size: "small", emphasis: "muted" }),
         ...(unvalued.length === 0
           ? []
@@ -271,7 +253,7 @@ export const costBenefit = defineBlock({
               }),
             ]),
       ],
-    }
+    )
   },
   advice: "Sum the small lines into Other costs or Other benefits and keep the detail in a backup table.",
 })

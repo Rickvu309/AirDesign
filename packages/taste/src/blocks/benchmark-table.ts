@@ -1,5 +1,5 @@
 import { BlockPropertyError, gridMost, items, list, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox, plotFrame, rowFrame } from "../block-tree.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 import { type Column, gridOf, readTable, ruledRows, stacked, underRule } from "./table.js"
@@ -107,14 +107,12 @@ export const benchmarkTable = defineBlock({
         }) as const,
     )
     const barFill = kit.number("{layout.region.benchmarkTable.barFill}")
-    const plotOf = (measure: number, children: readonly Child[]): Child => ({
-      type: "frame",
-      name: names[measure + 1] ?? "",
-      props: {
-        cell: { row: 0, col: measure * 2 + 2 },
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "plot",
+    const plotOf = (measure: number, children: readonly Child[]): Child =>
+      plotFrame(
+        names[measure + 1] ?? "",
+        {
+          cell: { row: 0, col: measure * 2 + 2 },
+          sizing: { w: "fill", h: "fill" },
           x: scales[measure]!,
           y: {
             kind: "band",
@@ -124,9 +122,8 @@ export const benchmarkTable = defineBlock({
           },
           padding: { t: 0, r: gutter, b: 0, l: "{space.100}" },
         },
-      },
-      children,
-    })
+        children,
+      )
     const reference = (measure: number) =>
       kit.part(
         "reference-line",
@@ -134,75 +131,63 @@ export const benchmarkTable = defineBlock({
         { plot: { x: lines[measure]!.level, align: "center-center" } },
       )
     const heads = [
-      {
-        type: "frame",
-        name: names[0] ?? "",
-        props: {
+      columnFrame(
+        names[0] ?? "",
+        {
           cell: { row: 0, col: 0 },
           sizing: { w: "fill", h: "fill" },
-          layout: { mode: "column", gap: 0, padding: { t: gutter, r: gutter, b: band, l: 0 }, align: "bottom-left" },
+          padding: { t: gutter, r: gutter, b: band, l: 0 },
+          align: "bottom-left",
         },
-        children: [kit.part("label", { name: "Name", text: header[0] ?? "", size: "small", emphasis: "muted" })],
-      } satisfies Child,
-      ...lines.map(({ name, value }, measure): Child => ({
-        type: "frame",
-        name: names[measure + 1] ?? "",
-        props: {
-          cell: { row: 0, col: measure * 2 + 1, colSpan: 2 },
-          sizing: { w: "fill", h: "fill" },
-          layout: {
-            mode: "column",
+        [kit.part("label", { name: "Name", text: header[0] ?? "", size: "small", emphasis: "muted" })],
+      ) satisfies Child,
+      ...lines.map(({ name, value }, measure): Child =>
+        columnFrame(
+          names[measure + 1] ?? "",
+          {
+            cell: { row: 0, col: measure * 2 + 1, colSpan: 2 },
+            sizing: { w: "fill", h: "fill" },
             gap: "{space.100}",
             padding: { t: gutter, r: 0, b: band, l: gutter },
             align: "bottom-left",
           },
-        },
-        children: [
-          kit.part("label", { name: "Name", text: header[measure + 1] ?? "", size: "small", emphasis: "muted" }),
-          {
-            type: "frame",
-            name: "Standard",
-            props: {
-              sizing: { w: "fill", h: "hug" },
-              layout: { mode: "row", gap: "{space.100}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
-            },
-            children: [
+          [
+            kit.part("label", { name: "Name", text: header[measure + 1] ?? "", size: "small", emphasis: "muted" }),
+            rowFrame("Standard", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}", align: "center-left" }, [
               kit.part(
                 "reference-line",
                 { name: "Mark", orientation: "vertical" },
                 { sizing: { w: "fixed", h: "fill" } },
               ),
               kit.part("label", { name: "Words", text: `${name} ${value}`, size: "caption", fit: "hug" }),
-            ],
-          },
-        ],
-      })),
+            ]),
+          ],
+        ),
+      ),
     ]
     const item = (row: readonly string[], at: number): readonly Child[] => {
       const lit = wanted === "" || row[0]?.trim() === wanted
       return [
-        {
-          type: "frame",
-          name: names[0] ?? "",
-          props: {
+        columnFrame(
+          names[0] ?? "",
+          {
             cell: { row: 0, col: 0 },
             sizing: { w: "fill", h: "fill" },
-            layout: { mode: "column", gap: 0, padding: { t: band, r: gutter, b: band, l: 0 }, align: "center-left" },
+            padding: { t: band, r: gutter, b: band, l: 0 },
+            align: "center-left",
           },
-          children: [
-            kit.part("cell", { name: "Name", text: row[0] ?? "", weight: lit && wanted !== "" ? "bold" : "regular" }),
-          ],
-        },
+          [kit.part("cell", { name: "Name", text: row[0] ?? "", weight: lit && wanted !== "" ? "bold" : "regular" })],
+        ),
         ...values[at]!.flatMap((value, measure): readonly Child[] => [
-          {
-            type: "frame",
-            name: `${names[measure + 1] ?? ""} value`,
-            props: {
+          rowFrame(
+            `${names[measure + 1] ?? ""} value`,
+            {
               cell: { row: 0, col: measure * 2 + 1 },
               sizing: { w: "fill", h: "fill" },
-              layout: { mode: "row", gap: 0, padding: { t: band, r: 0, b: band, l: gutter }, align: "center-right" },
+              padding: { t: band, r: 0, b: band, l: gutter },
+              align: "center-right",
             },
-            children: [
+            [
               kit.part("value-label", {
                 name: "Value",
                 table: "body",
@@ -211,7 +196,7 @@ export const benchmarkTable = defineBlock({
                 emphasis: lit ? "default" : "muted",
               }),
             ],
-          },
+          ),
           plotOf(measure, [
             ...(value === undefined || value === 0
               ? []
@@ -239,7 +224,7 @@ export const benchmarkTable = defineBlock({
       type: "frame",
       name: "Benchmark table",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: stacked,
       },

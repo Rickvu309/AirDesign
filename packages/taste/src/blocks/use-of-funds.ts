@@ -1,13 +1,12 @@
 import { BlockPropertyError, filled, keysOf, list, row, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, plotFrame, rowFrame } from "../block-tree.js"
 import { number } from "../number-property.js"
 import type { Kit } from "../parts/define-part.js"
 import { numberedSliceSeries } from "../parts/slice.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ most: 6, inputLimit: 20, centreChars: 15 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const unit = { kind: "linear", min: -1, max: 1 } as const
 const currencies = new Set(Intl.supportedValuesOf("currency"))
@@ -88,15 +87,15 @@ function donut(parts: readonly Allocation[], keys: readonly string[], centre: st
     from = to
     return arc
   })
-  return {
-    type: "frame",
-    name: "Donut",
-    props: {
+  return plotFrame(
+    "Donut",
+    {
       box: { ...origin, w: "{sizing.useOfFunds.donut}", h: "{sizing.useOfFunds.donut}" },
       sizing: { w: "fixed", h: "fixed" },
-      layout: { mode: "plot", x: unit, y: unit, padding: flat },
+      x: unit,
+      y: unit,
     },
-    children: [
+    [
       ...arcs.map(({ from, to, index }) =>
         kit.part("slice", {
           name: `Slice: ${keys[index]!}`,
@@ -121,7 +120,7 @@ function donut(parts: readonly Allocation[], keys: readonly string[], centre: st
         )
       }),
     ],
-  }
+  )
 }
 
 export const useOfFunds = defineBlock({
@@ -173,27 +172,26 @@ export const useOfFunds = defineBlock({
             currencyDisplay: "code",
             notation: "compact",
           }).format(raiseAmount)
-    return {
-      type: "frame",
-      name: "Use of funds",
-      props: {
+    return columnFrame(
+      "Use of funds",
+      {
         box: { ...origin, w: "{layout.region.useOfFunds.w}", h: "{layout.region.useOfFunds.h}" },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
+        gap: "{gap.related}",
       },
-      children: [
+      [
         ...(heading.trim() === ""
           ? []
           : [kit.part("header", { name: "Heading", text: heading, lastWords: "together" })]),
         ...(chart ? [] : [kit.part("label", { name: "Raise", text: raiseLabel, size: "caption" })]),
-        {
-          type: "frame",
-          name: "Allocation",
-          props: {
+        rowFrame(
+          "Allocation",
+          {
             sizing: { w: "fill", h: "hug", maxW: "{sizing.useOfFunds.allocation}" },
-            layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left" },
+            gap: "{gap.group}",
+            align: "center-left",
           },
-          children: [
+          [
             ...(chart ? [donut(parts, keys, `**${centreAmount}**\n${raiseLabel}`, kit)] : []),
             kit.part("legend", {
               name: "Uses",
@@ -206,8 +204,8 @@ export const useOfFunds = defineBlock({
               total: `${fullAmount} · ${percent.format(1)}`,
             }),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })

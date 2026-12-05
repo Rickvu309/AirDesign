@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, items, names, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "./define-block.js"
@@ -51,8 +51,6 @@ function formOf(input: Counts) {
   const fitsSlide = fits(input, rules, input.zones.length === 0 ? rules.layers : rules.zoned)
   return input.size === "auto" && !fitsSlide ? "poster" : undefined
 }
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `architecture: ${note}`)
@@ -177,24 +175,16 @@ export const architecture = defineBlock({
         },
         kit,
       )
-      return {
-        type: "frame",
-        name: "Architecture",
-        props: {
-          box: {
-            x: 0,
-            y: 0,
-            w: "{layout.region.body.w}",
-            h: "{layout.region.body.h}",
-            rotation: 0,
-            flipH: false,
-            flipV: false,
-          },
+      return columnFrame(
+        "Architecture",
+        {
+          box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
           sizing: { w: "fixed", h: "fixed" },
-          layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-center" },
+          gap: "{gap.group}",
+          align: "center-center",
         },
-        children: [child, ...(path.length < 2 ? [] : [keyOf(kit, true, true)])],
-      }
+        [child, ...(path.length < 2 ? [] : [keyOf(kit, true, true)])],
+      )
     }
     const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
     const rankOf = ranksOf(elements, layers)
@@ -219,15 +209,14 @@ export const architecture = defineBlock({
         direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
       }),
     )
-    return {
-      type: "frame",
-      name: "Architecture",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return columnFrame(
+      "Architecture",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug", minH: height },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+        gap: "{gap.group}",
       },
-      children: [
+      [
         {
           type: "frame",
           name: "System",
@@ -239,13 +228,13 @@ export const architecture = defineBlock({
               arrange: "ranks",
               rankGap: "{space.350}",
               gap: "{gap.group}",
-              padding: flat,
+              padding: noPadding,
             },
           },
           children: [...bands, ...lines],
         },
         keyOf(kit, path.length > 1, false),
       ],
-    }
+    )
   },
 })

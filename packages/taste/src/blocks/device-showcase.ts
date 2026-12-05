@@ -1,10 +1,8 @@
 import { BlockPropertyError, choice, type Entry, filled, keysOf, picture, records, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 export const deviceShowcaseRules = counts({ fewest: 2, most: 3, listed: 8 })
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const desktops = ["browser", "laptop"] as const
 
 type Screen = { readonly picture: string; readonly label: string }
@@ -55,43 +53,19 @@ export const deviceShowcase = defineBlock({
       )
     const labelOf = ({ label }: Screen, at: number): Child =>
       kit.part("caption", { name: `Screen: ${keys[at]!} label`, text: label, size: "body", ink: "inherit" })
-    return {
-      type: "frame",
-      name: "Device showcase",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.tiles.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Device showcase",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.tiles.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-center" },
+        gap: "{gap.group}",
+        align: "top-center",
       },
-      children: [
-        {
-          type: "frame",
-          name: "Devices",
-          props: {
-            sizing: { w: "fill", h: "fill" },
-            layout: { mode: "row", gap: "{space.1400}", padding: flat, align: "top-left" },
-          },
-          children: shown.map(outline),
-        },
-        {
-          type: "frame",
-          name: "Labels",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{space.1400}", padding: flat, align: "top-left" },
-          },
-          children: shown.map(labelOf),
-        },
+      [
+        rowFrame("Devices", { sizing: { w: "fill", h: "fill" }, gap: "{space.1400}" }, shown.map(outline)),
+        rowFrame("Labels", { sizing: { w: "fill", h: "hug" }, gap: "{space.1400}" }, shown.map(labelOf)),
       ],
-    }
+    )
   },
   advice: "Use shorter labels, or fewer screens.",
 })

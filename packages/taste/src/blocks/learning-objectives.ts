@@ -1,8 +1,8 @@
 import { itemOrder, BlockPropertyError, filled, keysOf, list, text, counts } from "../block-props.js"
 import { defineBlock } from "./define-block.js"
+import { columnFrame, originBox } from "../block-tree.js"
 
 const rules = counts({ fewest: 2, most: 6, inputLimit: 20 })
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const vague = /^(?:to\s+)?(?:understand|know|appreciate|learn|be familiar with)\b/iu
 
 export const learningObjectives = defineBlock({
@@ -46,32 +46,19 @@ export const learningObjectives = defineBlock({
         "learning-objectives: start each objective with an observable action such as find, calculate or explain. Use agenda for session topics.",
       )
     const keys = keysOf(actions)
-    return {
-      type: "frame",
-      name: "Learning objectives",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.learningObjectives.w}",
-          h: "{layout.region.learningObjectives.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Learning objectives",
+      {
+        box: originBox("{layout.region.learningObjectives.w}", "{layout.region.learningObjectives.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+        gap: "{gap.group}",
       },
-      children: [
+      [
         kit.part("header", { name: "Heading", text: heading, lastWords: "together" }),
-        {
-          type: "frame",
-          name: "Objectives",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-          },
-          children: actions.map((action, at) =>
+        columnFrame(
+          "Objectives",
+          { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" },
+          actions.map((action, at) =>
             kit.part("list-item", {
               name: `Objective: ${keys[at]!}`,
               text: action,
@@ -79,8 +66,8 @@ export const learningObjectives = defineBlock({
               startAt: at + 1,
             }),
           ),
-        },
+        ),
       ],
-    }
+    )
   },
 })

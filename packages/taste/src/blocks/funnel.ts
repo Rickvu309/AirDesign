@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Stage, stages, keysOf, counts } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -8,8 +8,6 @@ const rules = counts({ fewest: 3, most: 6 })
 const forms = ["beside", "compact"] as const
 type Form = (typeof forms)[number]
 const columns = { beside: { names: 0, lanes: 1, drops: 2 }, compact: { names: 1, lanes: 0 } } as const
-
-const none = { t: 0, r: 0, b: 0, l: 0 } as const
 const grouped = new Intl.NumberFormat("en-US")
 const notMeasured = "n/a"
 
@@ -57,21 +55,16 @@ function lane(kit: Kit, key: string, at: number, count: number, words: string, f
   const column = (track: number) => kept.findIndex((each) => each.track === track)
   const first = kept.find(({ track }) => track > 0 && track < tracks.length - 1)!.track
   const last = kept.findLast(({ track }) => track > 0 && track < tracks.length - 1)!.track
-  return {
-    type: "frame",
-    name: `Lane: ${key}`,
-    props: {
+  return gridFrame(
+    `Lane: ${key}`,
+    {
       sizing: { w: "fill", h: "fill" },
       cell: { row: at * 2, col: columns[form].lanes, rowSpan: 2 },
-      layout: {
-        mode: "grid",
-        columns: kept.map(({ share }) => ({ fr: share })),
-        rows: [{ fr: 1 }],
-        gap: 0,
-        padding: { t: 0, r: "{gap.group}", b: 0, l: "{gap.group}" },
-      },
+      columns: kept.map(({ share }) => ({ fr: share })),
+      rows: [{ fr: 1 }],
+      padding: { t: 0, r: "{gap.group}", b: 0, l: "{gap.group}" },
     },
-    children: [
+    [
       kit.part(
         "tier",
         { name: `Tier: ${key}`, taper: slant / top },
@@ -80,15 +73,10 @@ function lane(kit: Kit, key: string, at: number, count: number, words: string, f
       ...(words === ""
         ? []
         : [
-            {
-              type: "frame",
-              name: `Count: ${key}`,
-              props: {
-                sizing: { w: "fill", h: "fill" },
-                cell: { row: 0, col: column(2) },
-                layout: { mode: "column", gap: 0, padding: none, align: "center-center" },
-              },
-              children: [
+            columnFrame(
+              `Count: ${key}`,
+              { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: column(2) }, align: "center-center" },
+              [
                 kit.part("value-label", {
                   name: `Value: ${key}`,
                   text: words,
@@ -98,10 +86,10 @@ function lane(kit: Kit, key: string, at: number, count: number, words: string, f
                   side: "inside",
                 }),
               ],
-            } satisfies LayoutFrame,
+            ) satisfies LayoutFrame,
           ]),
     ],
-  }
+  )
 }
 
 function drop(kit: Kit, given: readonly Stage[], key: string, at: number, form: Form): readonly Child[] {
@@ -133,8 +121,8 @@ function drop(kit: Kit, given: readonly Stage[], key: string, at: number, form: 
         cell: { row: at * 2 - 1, col: form === "beside" ? columns.beside.drops : columns.compact.names, rowSpan: 2 },
         layout:
           form === "beside"
-            ? { mode: "column", gap: "{space.050}", padding: none, align: "center-left" }
-            : { mode: "row", gap: "{space.150}", padding: none, align: "center-left" },
+            ? { mode: "column", gap: "{space.050}", padding: noPadding, align: "center-left" }
+            : { mode: "row", gap: "{space.150}", padding: noPadding, align: "center-left" },
       },
       children: said,
     },
@@ -166,62 +154,41 @@ export const funnel = defineBlock({
     const given = checked(raw)
     const counted = given.some(({ count }) => typeof count === "number")
     const keys = keysOf(given.map(({ name }) => name))
-    return {
-      type: "frame",
-      name: "Funnel",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.body.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return gridFrame(
+      "Funnel",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
         sizing: { w: "fixed", h: "fixed" },
-        layout: {
-          mode: "grid",
-          columns:
-            form === "beside"
-              ? [
-                  { fr: "{layout.region.funnel.besideNameShare}" },
-                  { fr: "{layout.region.funnel.besideFunnelShare}" },
-                  { fr: "{layout.region.funnel.besideNoteShare}" },
-                ]
-              : [
-                  { fr: "{layout.region.funnel.compactFunnelShare}" },
-                  { fr: "{layout.region.funnel.compactNameShare}" },
-                ],
-          rows: given.flatMap(() => [{ fr: 1 }, { fr: 1 }]),
-          gap: "{space.100}",
-          padding: none,
-        },
+        columns:
+          form === "beside"
+            ? [
+                { fr: "{layout.region.funnel.besideNameShare}" },
+                { fr: "{layout.region.funnel.besideFunnelShare}" },
+                { fr: "{layout.region.funnel.besideNoteShare}" },
+              ]
+            : [{ fr: "{layout.region.funnel.compactFunnelShare}" }, { fr: "{layout.region.funnel.compactNameShare}" }],
+        rows: given.flatMap(() => [{ fr: 1 }, { fr: 1 }]),
+        gap: "{space.100}",
       },
-      children: given.flatMap(({ name, count }, at) => {
+      given.flatMap(({ name, count }, at) => {
         const key = keys[at]!
         const dropped = drop(kit, given, key, at, form)
-        const stage: LayoutFrame = {
-          type: "frame",
-          name: `Stage: ${key}`,
-          props: {
+        const stage: LayoutFrame = columnFrame(
+          `Stage: ${key}`,
+          {
             sizing: { w: "fill", h: "fill" },
             cell: { row: at * 2, col: columns[form].names, rowSpan: 2 },
-            layout: {
-              mode: "column",
-              gap: 0,
-              padding: form === "beside" ? { ...none, r: "{space.100}" } : none,
-              align: form === "beside" ? "center-right" : "center-left",
-            },
+            padding: form === "beside" ? { ...noPadding, r: "{space.100}" } : noPadding,
+            align: form === "beside" ? "center-right" : "center-left",
           },
-          children: [
+          [
             kit.part("label", {
               name: `Name: ${key}`,
               text: name,
               align: form === "beside" ? "right" : "left",
             }),
           ],
-        }
+        )
         const words = !counted ? "" : typeof count === "number" ? grouped.format(count) : notMeasured
         return [
           stage,
@@ -240,6 +207,6 @@ export const funnel = defineBlock({
             : []),
         ]
       }),
-    }
+    )
   },
 })

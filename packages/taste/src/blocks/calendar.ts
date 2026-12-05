@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, items, keysOf, text, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { dateOf } from "./gantt-calendar.js"
 import { monthOf } from "./month-periods.js"
@@ -203,23 +203,15 @@ export const calendar = defineBlock({
       props: { sizing: { w: "fill", h: "hug" }, layout: stacked },
       children: [heading, ...(finding === "" ? [] : [dateScope])],
     }
-    return {
-      type: "frame",
-      name: "Calendar",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{sizing.calendar.minimum.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Calendar",
+      {
+        box: originBox("{layout.region.body.w}", "{sizing.calendar.minimum.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.050}", padding: none, align: "top-left" },
+        gap: "{space.050}",
+        padding: none,
       },
-      children: [
+      [
         notesAbove
           ? {
               type: "frame",
@@ -244,6 +236,6 @@ export const calendar = defineBlock({
         }),
         ...(notesAbove ? [] : legend),
       ],
-    }
+    )
   },
 })
