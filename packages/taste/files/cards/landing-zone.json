@@ -1,0 +1,163 @@
+{
+  "name": "landing-zone",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use this view to show how a cloud estate is governed through an organization root, management groups or folders, accounts, subscriptions or projects, and inherited guardrails. Show the shared-service accounts apart from the workload accounts. Use org-chart for people reporting lines and tenancy-model for how tenants share or isolate resources.",
+  "references": [
+    {
+      "title": "Microsoft Cloud Adoption Framework, Azure landing zone reference architecture: Hub & Spoke",
+      "url": "https://arch-center.azureedge.net/azure-landing-zone-reference-architecture.pdf#page=2",
+      "page": 2,
+      "what was measured": "PDF page 3725.64 × 2258.52 pt × 0.4782, fitted to 1782 × 1080. Governance-panel group labels are usually 8.61 px nominal, about 7 px ink. The Security group’s right edge x≈608.6 to Management group’s left x≈620.4 gives 11.8 px. Governance-group inset x≈547.3 to Security group x≈557.4 gives 10.1 px. Panel C shows assignment markers and the expanded subscription diagrams show account-level control strips.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 7,
+        "clear gap between parts": 11.8,
+        "zone inset": 10.1
+      }
+    },
+    {
+      "title": "Microsoft Cloud Adoption Framework, Azure landing zone reference architecture: Hierarchy",
+      "url": "https://arch-center.azureedge.net/azure-landing-zone-reference-architecture.pdf#page=5",
+      "page": 5,
+      "what was measured": "PDF page 4858.44 × 1654.44 pt × 0.3952, fitted to 1920 × 654. Management group names are 12.66 px nominal (≈ 9 px ink). The Security and Management management-group boxes are ≈ 28 px apart horizontally, and the Management groups frame left to the Security box is ≈ 20 px. Thirteen management hierarchy boxes including the tenant root and twelve subscriptions. Workload subscription names are 11.86 px nominal.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 9,
+        "clear gap between parts": 28,
+        "zone inset": 20
+      }
+    },
+    {
+      "title": "AWS Prescriptive Guidance, AWS Security Reference Architecture",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/architecture.html",
+      "what was measured": "584 × 776 PNG × 1.392, fitted to 813 × 1080. Infrastructure OU name ink ≈ 14 px. Root account panel to Infrastructure OU (horizontal) ≈ 61 px. The organisation border at left to its first account is ≈ 22 px. Distinguishes OU groupings and shared-security or infrastructure accounts, with service icons inside the accounts.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 14,
+        "clear gap between parts": 61,
+        "zone inset": 22
+      }
+    },
+    {
+      "title": "Google Cloud Architecture Center, Decide a resource hierarchy for your Google Cloud landing zone",
+      "url": "https://docs.cloud.google.com/architecture/landing-zones/decide-resource-hierarchy",
+      "what was measured": "SVG fitted to 1920 × 658. Folder A name ink. Folder A to Folder A1 clear vertical gap ≈ 59 px. The artboard groups hierarchy levels by row and has no enclosing group frame, so a zone inset is inapplicable. Five project leaves and six folders under one organization; no guardrail markers or strips.",
+      "measurements at 1920x1080 px": {
+        "element name ink height": 26,
+        "clear gap between parts": 59
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "landing-zone-resource-hierarchy",
+      "rule": "Does the drawing show an organization root, one or more intermediate management groups or folders, and their accounts, subscriptions or projects as typed leaves?",
+      "source": {
+        "id": "G4-ESTATE-AZURE-LANDING",
+        "section": "Platform landing zone and Reference architectures / Management group hierarchy"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "landing-zone-policy-scope",
+      "rule": "Can a reader locate the exact group, organization or account where each marked guardrail is assigned?",
+      "source": {
+        "id": "G4-ESTATE-AZURE-LANDING",
+        "section": "Workload landing zone: governance and security policies are applied along the management group hierarchy. Reference architectures / Management group hierarchy shows assignment marks."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "landing-zone-inheritance",
+      "rule": "Can the reader trace a named inherited guardrail from its assignment to the descendant accounts or projects it applies to?",
+      "source": {
+        "id": "G4-ESTATE-AZURE-LANDING",
+        "section": "Workload landing zone: subscriptions and resources inherit policy through the management group hierarchy."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "landing-zone-shared-platform",
+      "rule": "Are named shared-service accounts easy to distinguish from the workload accounts that use the platform?",
+      "source": {
+        "id": "G4-ESTATE-AZURE-LANDING",
+        "section": "Platform landing zone / Management group hierarchy and Centralized resources; Workload landing zone"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "landing-zone-account-control-strip",
+      "rule": "Does each account or subscription show applied account controls in an attached strip or a visibly keyed strip shared by accounts under the same policy?",
+      "source": {
+        "id": "G4-ESTATE-AZURE-LANDING-POSTER",
+        "section": "Hub & Spoke p. 2, expanded subscriptions with comparable strips of alerts, role and policy assignments, cost and security controls. The compact inherited-strip substitute is the AirDesign A1 layout convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "landing-zone-key",
+      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility"
+      },
+      "basis": "standard"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 1000 × 560 px (estimate)",
+      "expected": "Two 320 px branch slots, a 160 px channel and 48 px margins take 848 px. Reserve the remaining 152 px for policy labels beside the branches. “Shared Network Services” is 346 px at 28 px Geist and wraps to two lines in a 288 px account text box. “Policy assignment” is 199 px at 24 px. A 64 px root, two 56 px channels, a 96 px group rank, a 142 px account rank with strips, a 56 px key and 40 px inset take 510 px before line wrapping. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two accounts",
+      "expected": "Place one shared-service account and one workload account under clearly named management branches. Show a named inherited control and the affected account strips."
+    },
+    {
+      "case": "Most parts on a slide",
+      "expected": "One root, three peer management groups and up to six accounts, two per group. Six 248 px account cards and five 24 px separations take 1608 px of the 1680 px body. 28 px names, 24 px control text, hierarchy, strips and key take about 510 px of the 680 px height. Use a keyed common strip when effective controls are identical. 4:3: four accounts (estimate)."
+    },
+    {
+      "case": "Poster at 1920 × 1080 (24 px floor, G4-7)",
+      "expected": "One root, up to seven management groups in two ranks and twelve accounts in two rows of six, each with its control strip, with every text at 24 px or more (estimate). The poster body is taken as 1760 × 880 px (40 px margins less than the slide, a 120 px title band; an estimate until layout.region.poster.* exists). Six 248 px cards and five 24 px gaps take 1608 px, leaving 152 px for policy labels; 64 + 56 + 96 + 56 + 96 + 56 + 142 + 24 + 142 + 56 + 40 = 828 px tall. Evidence: Azure’s hierarchy PDF p. 5 shows 13 hierarchy boxes and 12 subscriptions at 11.86-12.66 px nominal on a 1920 × 654 fit. Scaled to 24 px by area ((11.86/24)² × page-area ratio 1.23) it holds about 7 boxes, fewer than the slide, so it does not bind; the grid sets the limit. If the strips need more room at that count, split platform governance from workload account detail."
+    },
+    {
+      "case": "Long group or policy names",
+      "expected": "Wrap node names to two lines. Keep policy semantics in readable short labels and put a long policy ID in the keyed explanation."
+    },
+    {
+      "case": "Missing assignment or wrong view",
+      "expected": "Ask for the guardrail assignment or mark its scope as unconfirmed. Keep the unconfirmed control out of any inherited list until its scope is known. Use org-chart for people hierarchy and tenancy-model for resource sharing by tenants. Split a larger landing zone by management branch."
+    }
+  ],
+  "measures": [
+    {
+      "id": "landing-zone-element-name-size",
+      "what": "First-line ink height of a named part",
+      "how": "Fit each source figure proportionally inside 1920 × 1080. Measure the vertical ink extent of the first line of the sampled element name, excluding any adjacent type line, icon or border. The ink height is not the font em size.",
+      "min": 7,
+      "max": 26,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 7, 9, 14, 26. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    },
+    {
+      "id": "landing-zone-part-gap",
+      "what": "Clear gap between the indicated parts",
+      "how": "Measure the nearest clear distance between the sampled facing box or icon edges along their shared axis after fitting the figure. The references name the sampled parts and axis.",
+      "min": 11,
+      "max": 61,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 11.8, 28, 61, 59. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    },
+    {
+      "id": "landing-zone-zone-inset",
+      "what": "Clear inset from a zone to a contained part",
+      "how": "Measure a single side-to-side inset from the named zone border to the nearest edge of the sampled child on the indicated side after fitting the figure.",
+      "min": 10,
+      "max": 22,
+      "unit": "px",
+      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 10.1, 20, 22. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
+    }
+  ],
+  "evidence limitations": "Azure combines hierarchy and account controls in a dense poster. AWS and Google validate account grouping and hierarchy respectively. Neither shows the full inheritance and strip treatment at slide size. The element-name ink measure (7-26 px) is kept: a 24-28 px Geist name inks at about 17-24.4 px, inside it. The gap (11.8-61 px) and inset (10-22 px) ranges hold our geometry: 24 px account gaps, 56 px channels and the 16 px zone inset.",
+  "instead": ["legend-only-if-needed"]
+}

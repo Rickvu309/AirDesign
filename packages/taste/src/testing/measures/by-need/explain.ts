@@ -35,6 +35,7 @@ import { hybridConnectivity } from "../hybrid-connectivity.js"
 import { issueTree } from "../issue-tree.js"
 import { journeyMap } from "../journey-map.js"
 import { keyboardShortcuts } from "../keyboard-shortcuts.js"
+import { landingZone } from "../landing-zone.js"
 import { layers } from "../layers.js"
 import { logicModel } from "../logic-model.js"
 import { maturityLadder } from "../maturity-ladder.js"
@@ -94,6 +95,7 @@ export const explain = {
   "issue-tree": issueTree,
   "journey-map": journeyMap,
   "keyboard-shortcuts": keyboardShortcuts,
+  "landing-zone": landingZone,
   layers,
   "logic-model": logicModel,
   "maturity-ladder": maturityLadder,

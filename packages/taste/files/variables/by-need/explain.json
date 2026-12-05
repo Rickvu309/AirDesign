@@ -418,7 +418,9 @@
     "sizing.workedExample.minimum.w": 931,
     "sizing.capabilityMap.domain": 294,
     "sizing.capabilityMap.gutter": "{space.300}",
-    "sizing.capabilityMap.minimum.w": 840
+    "sizing.capabilityMap.minimum.w": 840,
+    "sizing.landingZone.card": 248,
+    "sizing.landingZone.minimum.w": 1000
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,
@@ -442,6 +444,7 @@
     "sizing.useCase.wideActors": 1
   },
   "standard": {
+    "sizing.landingZone.card": 216,
     "layout.region.cycle.ring.w": 960,
     "sizing.dataPipeline.stages": 3,
     "layout.region.cycle.w": 960,
