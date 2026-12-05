@@ -29,6 +29,7 @@ import { goalTree } from "../goal-tree.js"
 import { historyTimeline } from "../history-timeline.js"
 import { howItWorks } from "../how-it-works.js"
 import { hubAndSpoke } from "../hub-and-spoke.js"
+import { hybridConnectivity } from "../hybrid-connectivity.js"
 import { issueTree } from "../issue-tree.js"
 import { journeyMap } from "../journey-map.js"
 import { keyboardShortcuts } from "../keyboard-shortcuts.js"
@@ -85,6 +86,7 @@ export const explain = {
   "history-timeline": historyTimeline,
   "how-it-works": howItWorks,
   "hub-and-spoke": hubAndSpoke,
+  "hybrid-connectivity": hybridConnectivity,
   "issue-tree": issueTree,
   "journey-map": journeyMap,
   "keyboard-shortcuts": keyboardShortcuts,

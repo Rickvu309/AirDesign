@@ -176,7 +176,7 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     { evidence: "Stage counts, drop-off or flows between stages", blocks: ["funnel", "sankey", "participant-flow"] },
     {
       evidence: "Components and the calls between them",
-      blocks: ["architecture", "request-path", "cache-pattern", "edge-network"],
+      blocks: ["architecture", "request-path", "cache-pattern", "edge-network", "hybrid-connectivity"],
     },
     {
       evidence: "A system and the people or systems outside it",
