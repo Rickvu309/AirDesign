@@ -180,6 +180,10 @@ export const jobEvidence: Readonly<Record<SlideJob, readonly EvidenceGroup[]>> =
     },
     { evidence: "Named datasets and the jobs that transform them by stage", blocks: ["data-pipeline"] },
     {
+      evidence: "Stream partitions or a work queue and the workers that read them",
+      blocks: ["streaming-pipeline", "queue-workers"],
+    },
+    {
       evidence: "A system and the people or systems outside it",
       blocks: ["system-context", "container-view", "use-case", "hub-and-spoke"],
     },

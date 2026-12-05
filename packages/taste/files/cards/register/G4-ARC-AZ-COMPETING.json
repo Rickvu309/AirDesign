@@ -1,0 +1,7 @@
+{
+  "id": "G4-ARC-AZ-COMPETING",
+  "title": "Microsoft Azure Architecture Center, Competing Consumers pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
+  "tier": 1,
+  "read": "full"
+}
