@@ -1,0 +1,7 @@
+{
+  "id": "G4-CARD-AZURE-SHARDING",
+  "title": "Azure Architecture Center, Sharding pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+  "tier": 1,
+  "read": "full"
+}

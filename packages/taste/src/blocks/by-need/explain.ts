@@ -6,6 +6,7 @@ import { classDiagram } from "../class-diagram.js"
 import { concentricCircles } from "../concentric-circles.js"
 import { conceptMap } from "../concept-map.js"
 import { cycle } from "../cycle.js"
+import { dataPartitioning } from "../data-partitioning.js"
 import { decisionTree } from "../decision-tree.js"
 import { dependencyMap } from "../dependency-map.js"
 import { driverEquation } from "../driver-equation.js"
@@ -50,6 +51,7 @@ export const explain = [
   concentricCircles,
   conceptMap,
   cycle,
+  dataPartitioning,
   decisionTree,
   dependencyMap,
   driverEquation,

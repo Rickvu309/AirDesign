@@ -1,7 +1,7 @@
 import { measureWith, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
 import type { Child, LayoutFrame, TemplateNode } from "../block-tree.js"
 import { joinNumberUnits } from "../number-units.js"
-import { newDeckTheme } from "../styles.js"
+import { deckStyle, newDeckTheme } from "../styles.js"
 import { formats, variablesOf } from "../variables.js"
 import type { Group, Kit } from "./define-part.js"
 import type { directNameWidth, legendNames, seriesKeyEntryWidth } from "./legend.js"
@@ -82,6 +82,9 @@ export function partKits({
     } = {},
   ): Kit {
     return {
+      get icons() {
+        return deckStyle(theme).icons
+      },
       legendNames(entries, groups, sampleSize, fallback) {
         return namesForLegend(this, entries, groups, sampleSize, fallback)
       },

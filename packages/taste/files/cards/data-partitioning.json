@@ -1,0 +1,129 @@
+{
+  "name": "data-partitioning",
+  "kind": "block",
+  "exhibits": ["architecture-diagram", "technical-figure"],
+  "layout": "graph",
+  "job": "Use data partitioning to show how a named partition key maps ranges or hash buckets to shards, where their replicas are assigned, and which shard or key range is hot. Use cell-architecture for failure-contained stacks behind a router and treemap for relative sizes without a partition key.",
+  "references": [
+    {
+      "title": "Azure Cosmos DB, Logical and physical partitions and replica-set roles",
+      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning",
+      "what was measured": "Logical partitions figure, native 1206 × 824 px, fit at 1.3107. Leader ink 13 px (17.0 fitted). The London key tile bottom to its physical-partition card top is about 80 px in a 600 px-high measurement view (144.0 fitted). Region 1 frame left to first physical-partition frame left is about 17 px (30.6 fitted). Leader, Followers and Forwarder have named roles."
+    },
+    {
+      "title": "Google Cloud Spanner, Splits mapped to servers",
+      "url": "https://docs.cloud.google.com/spanner/docs/schema-and-data-model",
+      "what was measured": "Splits-to-servers SVG (517 × 294 viewBox, 690 × 392 rendition, fit at 2.7551). Cloud Spanner Server first-line ink 9 px (24.8 fitted). Key-range outline right to server card left is about 75 raster px (206.6 fitted), split outline left to the first filled row-cell left about 8 px (22.0 fitted). This reference supplies the range mapping and split grouping.",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    {
+      "title": "Azure Architecture Center, Sharding pattern: range strategy",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "what was measured": "Sequential sets SVG, rendered 1200 × 888 px, fit at 1.2162. Shard A name ink 15 px (18.2 fitted). Sharding glyph bottom to Shard C server top about 54 px at 600 px preview height (97.2 fitted). Shard group top to its first server glyph top about 10 px (18.0 fitted). October, November and December form the range examples."
+    },
+    {
+      "title": "Azure Architecture Center, Sharding pattern: hash strategy",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+      "what was measured": "Hash-strategy SVG, rendered 1200 × 768 px, fit at 1.4062. Shard A name ink 16 px (22.5 fitted). Hash lookup glyph bottom to Shard B server top about 64 px at 880 px preview width (122.7 fitted). Shard group top to first server glyph top about 11 px (21.1 fitted). The labels show example hash outputs mapped to shards."
+    }
+  ],
+  "rules": [
+    {
+      "id": "data-partitioning-key-axis",
+      "rule": "Does the diagram name the partition key and strategy and show ordered ranges or indexed hash buckets on a key-space axis?",
+      "source": {
+        "id": "G4-CARD-AZURE-SHARDING",
+        "section": "Range-based sharding strategy and Hash-based sharding strategy. An explicit key-space axis is the AirDesign convention."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "data-partitioning-assignment",
+      "rule": "Can you trace every displayed range or bucket to its owning shard, with shared hosts distinguishable from the shards they host?",
+      "source": {
+        "id": "G4-CARD-AZURE-SHARDING",
+        "section": "Sharding strategies (\"You don't need a one-to-one correspondence between shards and the servers that host them. A single server can host multiple shards.\"), with the range and hash examples."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-partitioning-replica-roles",
+      "rule": "Can you tell which copies belong to each shard and what role each copy has in its replica group?",
+      "source": {
+        "id": "G4-CARD-AZURE-COSMOS-PARTITIONING",
+        "section": "Physical partitions and Replica sets, including the leader, follower and forwarder diagram."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "data-partitioning-hotspot",
+      "rule": "Is the hotspot marked on the key, range, bucket or shard that takes the extra load, rather than floating beside the drawing?",
+      "source": {
+        "id": "G4-CARD-GOOGLE-SPANNER-SPLITS",
+        "section": "Database splits and Load-based splitting (splits added \"to mitigate read hotspots\"). Marking the affected range is an AirDesign convention."
+      },
+      "basis": "convention",
+      "when": "A hotspot is shown."
+    },
+    {
+      "id": "data-partitioning-mapping-key",
+      "rule": "Can you tell the key-to-shard assignments from replica relationships and read all boundary and hotspot styles in the key?",
+      "source": {
+        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
+        "section": "Diagramming practices / Provide a legend and Design for accessibility. The semantic key entries are the AirDesign convention."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declare 1096 × 544 px (estimate from Geist widths, not rendered). Three 248 px shard blocks, two 120 px mapping gaps and 56 px per side: 744 + 240 + 112 = 1096. 60 px for key and strategy, 84 px for range cells, 136 px for mapping, 156 px for replica groups, a 60 px key and 48 px of vertical room: 544 px. Bucket 020–039 is 192 px at 24 px in Geist, inside the 224 px text column. Follower · eu-west-1 is 225 px and goes on two lines, role then location. Refuse a smaller box and name the minimum."
+    },
+    {
+      "case": "Two shards",
+      "expected": "Show two key ranges or buckets with their owning shards and the group of copies for each. State the bound convention for adjacent intervals, for example lower bound inclusive and upper bound exclusive. If replicas are leaderless, name the actual peer roles."
+    },
+    {
+      "case": "Longest slide case",
+      "expected": "Five shard blocks at card width or six narrower ones, with two role lines and one hotspot mark (estimate). Five 248 px blocks, four 40 px gutters and 112 px of outer room use 1512 px. Six 224 px blocks use 1344 + 200 + 112 = 1656 px of the 1680 px body; their 200 px text column holds a bare range such as 020–039 but not Bucket 020–039 (192 px plus padding). The axis, maps, replica groups and key fit below 650 px with two role lines. Group additional replicas by role and count. If more ranges need naming, split into titled key-space windows with their covered bounds visible."
+    },
+    {
+      "case": "Long names",
+      "expected": "Keep bucket or range identifiers on the axis. Wrap shard and location names by whole words and use a stable display ID when the full label cannot fit."
+    },
+    {
+      "case": "Missing assignment, role or load data",
+      "expected": "Ask for an unresolved key, assignment or replica role and refuse if the defining information is unavailable. Where no load data is given, draw no hotspot. Use cell-architecture for routing to isolated stacks or treemap for part sizes alone."
+    }
+  ],
+  "measures": [
+    {
+      "id": "data-partitioning-name-ink",
+      "what": "Representative shard, replica or hosting element name ink height",
+      "how": "Fit the whole source slide or figure inside 1920 × 1080 without cropping or stretching. Measure the ink height of a representative participant-name line, using the capital or ascender band where the source crop isolates it. For laid-out text use the corresponding glyph bounds of the chosen name line. Raster ink height is separate from the nominal font size.",
+      "min": 17,
+      "max": 25,
+      "unit": "px",
+      "basis": "Measured from the named source labels after fitting to 1920 × 1080, rounded out. Where the source exposes font size, that size is recorded separately in the reference note."
+    },
+    {
+      "id": "data-partitioning-assignment-gap",
+      "what": "Clear distance from the key mapping to its physical target",
+      "how": "Measure the separation on the primary mapping axis from the range block or key-to-shard mapping glyph to the sampled shard or host outline.",
+      "min": 97,
+      "max": 207,
+      "unit": "px",
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
+    },
+    {
+      "id": "data-partitioning-group-clearance",
+      "what": "Clearance from a group frame to a member",
+      "how": "Measure the distance perpendicular to the sampled enclosure edge, from that edge to the member outline inside it.",
+      "min": 17,
+      "max": 31,
+      "unit": "px",
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
+    }
+  ]
+}

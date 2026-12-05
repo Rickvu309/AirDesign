@@ -10,6 +10,7 @@ export type Layer = {
   readonly parent: string | undefined
   readonly box: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
   readonly listIndents?: readonly number[]
+  readonly fontFamily?: string
   readonly fontSize?: number
   readonly sizes?: readonly number[]
   readonly chars?: string
@@ -77,16 +78,15 @@ export function layersOf(name: string, theme: doom.Theme, format: Format, varian
       const italicRuns = text?.spans.flatMap(({ end, italic }, at, spans) =>
         italic === true ? [text.chars.slice(spans[at - 1]?.end ?? 0, end)] : [],
       )
-      const sizes = (node.text?.lines ?? []).flatMap((line) =>
-        line.runs.flatMap((run) => (run.text.trim() === "" ? [] : [run.size])),
-      )
-      const [fontSize] = sizes
+      const runs = (node.text?.lines ?? []).flatMap(({ runs }) => runs.filter(({ text }) => text.trim() !== ""))
+      const [first] = runs
       const words =
-        fontSize === undefined || node.text === undefined || node.text === null
+        first === undefined || node.text === undefined || node.text === null
           ? {}
           : {
-              fontSize,
-              sizes,
+              fontSize: first.size,
+              fontFamily: first.font,
+              sizes: runs.map(({ size }) => size),
               chars: text?.chars ?? "",
               ...(italicRuns?.length ? { italicRuns } : {}),
               lines: node.text.lines.length,

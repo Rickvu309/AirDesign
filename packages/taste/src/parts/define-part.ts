@@ -11,6 +11,7 @@ import {
 } from "../block-tree.js"
 
 import type { LegendEntry, LegendGroups, LegendPlacement, LegendSampleSize } from "./legend.js"
+import type { IconPolicy } from "../styles.js"
 
 type PartSchema = Schema & { readonly emphasis: typeof emphasis }
 
@@ -21,6 +22,7 @@ type LayerKit = {
 }
 
 export type Kit = LayerKit & {
+  readonly icons: IconPolicy
   readonly legendNames: (
     entries: readonly LegendEntry[],
     groups: LegendGroups,
