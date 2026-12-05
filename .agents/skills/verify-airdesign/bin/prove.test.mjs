@@ -231,7 +231,8 @@ describe("readFacts", () => {
     onTestFinished(() => rmSync(repo, { recursive: true, force: true }))
     for (const dir of ["apps/web/src/copy", "apps/web/src/aira", "apps/web/src/editor", "apps/api", "scripts", "specs"])
       mkdirSync(path.join(repo, dir), { recursive: true })
-    mkdirSync(path.join(repo, "tests", "browser"), { recursive: true })
+    const testFixtures = path.join(repo, "tests")
+    mkdirSync(path.join(testFixtures, "browser"), { recursive: true })
     for (const app of ["web", "api"]) writeFileSync(path.join(repo, "apps", app, "package.json"), "{}")
     for (const name of ["git-files", "spec-replays"]) {
       const file = `scripts/${name}.mjs`
