@@ -1,5 +1,5 @@
 import { counts, filled, items, text } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import type { ends, tips } from "../parts/uml-end.js"
 import { defineBlock } from "./define-block.js"
@@ -172,52 +172,35 @@ function key(kit: Kit, kinds: readonly Relation[], aliases: string, visibility: 
       children: [],
     })
     const mark = marker(kit, end, kind, "right", { x: w - kit.number("{part.uml-end.length}"), y: 0 })
-    return {
-      type: "frame",
-      name,
-      props: {
-        sizing: hug,
-        layout: { mode: "row", gap: "{space.150}", padding: flat, align: "center-left" },
-      },
-      children: [
-        {
-          type: "frame",
-          name: `${name} sample`,
-          props: { box: box(0, 0, w, h), sizing: fixed },
-          children: [
-            anchor(start, 0),
-            ...(mark.length === 0 ? [anchor(end, w)] : mark),
-            shaft(kit, `${name} stroke`, start, end, kind, "right"),
-          ],
-        },
-        kit.part(
-          "label",
-          { name: `${name} label`, text: relations[kind].label, size: "caption", fit: "hug" },
-          { sizing: hug },
-        ),
-      ],
-    }
-  })
-  return {
-    type: "frame",
-    name: "Notation key",
-    props: { sizing: fill, layout: { mode: "column", gap: "{space.075}", padding: flat, align: "top-left" } },
-    children: [
+    return rowFrame(name, { sizing: hug, gap: "{space.150}", padding: flat, align: "center-left" }, [
       {
         type: "frame",
-        name: "Relationship key",
-        props: {
-          sizing: fill,
-          layout: { mode: "row", gap: "{space.250}", padding: flat, align: "center-left", wrap: true },
-        },
-        children: entries,
+        name: `${name} sample`,
+        props: { box: box(0, 0, w, h), sizing: fixed },
+        children: [
+          anchor(start, 0),
+          ...(mark.length === 0 ? [anchor(end, w)] : mark),
+          shaft(kit, `${name} stroke`, start, end, kind, "right"),
+        ],
       },
-      kit.part("label", { name: "Classifier key", text: visibility.join(" · "), size: "caption", emphasis: "muted" }),
-      ...(aliases.trim() === ""
-        ? []
-        : [kit.part("label", { name: "Type aliases", text: aliases.trim(), size: "caption" })]),
-    ],
-  }
+      kit.part(
+        "label",
+        { name: `${name} label`, text: relations[kind].label, size: "caption", fit: "hug" },
+        { sizing: hug },
+      ),
+    ])
+  })
+  return columnFrame("Notation key", { sizing: fill, gap: "{space.075}", padding: flat }, [
+    rowFrame(
+      "Relationship key",
+      { sizing: fill, gap: "{space.250}", padding: flat, align: "center-left", wrap: true },
+      entries,
+    ),
+    kit.part("label", { name: "Classifier key", text: visibility.join(" · "), size: "caption", emphasis: "muted" }),
+    ...(aliases.trim() === ""
+      ? []
+      : [kit.part("label", { name: "Type aliases", text: aliases.trim(), size: "caption" })]),
+  ])
 }
 
 const samples = [
@@ -353,19 +336,10 @@ export const classDiagram = defineBlock({
           sizing: fixed,
           layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
           children: [
-            {
-              type: "frame",
-              name: `Name: ${key}`,
-              props: {
-                sizing: fill,
-                layout: {
-                  mode: "column",
-                  gap: 0,
-                  padding: { t: compartmentInset, r: inset, b: compartmentInset, l: inset },
-                  align: "top-left",
-                },
-              },
-              children: [
+            columnFrame(
+              `Name: ${key}`,
+              { sizing: fill, padding: { t: compartmentInset, r: inset, b: compartmentInset, l: inset } },
+              [
                 ...(keyword
                   ? [
                       kit.part("label", {
@@ -378,7 +352,7 @@ export const classDiagram = defineBlock({
                   : []),
                 kit.part("label", { name: "Classifier name", text: name, size: "subheading" }),
               ],
-            },
+            ),
             ...(fields.length === 0 ? [] : [compartment(kit, `Attributes: ${key}`, fields)]),
             ...(methods.length === 0 ? [] : [compartment(kit, `Operations: ${key}`, methods)]),
             ...(marks.get(name) ?? []),
@@ -400,33 +374,23 @@ export const classDiagram = defineBlock({
     ]
     const graphWidth = columns * width + (columns - 1) * bay
     const graphHeight = heights.reduce((sum, h) => sum + h, (rows - 1) * bay)
-    return {
-      type: "frame",
-      name: "Class diagram",
-      props: {
+    return columnFrame(
+      "Class diagram",
+      {
         box: {
           ...box(0, 0, 0, 0),
           w: "{layout.region.body.w}",
           h: minimumHeight(classifiers.length, columns),
         },
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "column",
-          gap: 0,
-          padding: { ...flat, l: "{space.700}", r: "{space.700}" },
-          align: "top-center",
-        },
+        padding: { ...flat, l: "{space.700}", r: "{space.700}" },
+        align: "top-center",
       },
-      children: [
-        {
-          type: "frame",
-          name: "Class diagram content",
-          props: {
-            box: box(0, 0, graphWidth, 0),
-            sizing: { w: "fixed", h: "hug" },
-            layout: { mode: "column", gap: "{space.200}", padding: flat, align: "top-left" },
-          },
-          children: [
+      [
+        columnFrame(
+          "Class diagram content",
+          { box: box(0, 0, graphWidth, 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.200}", padding: flat },
+          [
             kit.part("header", { name: "Heading", text: heading, size: "small" }),
             {
               type: "frame",
@@ -436,8 +400,8 @@ export const classDiagram = defineBlock({
             },
             key(kit, kinds, aliases, visibility),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })

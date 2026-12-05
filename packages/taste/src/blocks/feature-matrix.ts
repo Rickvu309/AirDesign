@@ -1,5 +1,5 @@
 import { BlockPropertyError, gridMost, list, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, originBox, rowFrame } from "../block-tree.js"
 import { type Answer, answerKey, answerMark, readAnswer } from "./answer-marks.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, readTable, ruledRows, shared, stacked, underRule } from "./table.js"
@@ -73,21 +73,17 @@ export const featureMatrix = defineBlock({
     const marked = body.map((row, at) =>
       grouped[at] === true ? [] : row.slice(1).map((cell) => readAnswer(block, "rows", cell)),
     )
-    const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child => ({
-      type: "frame",
-      name: names[column] ?? "",
-      props: {
-        cell: { row: 0, col: column },
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "row",
-          gap: 0,
+    const holder = (column: number, kind: "head" | "body", children: readonly Child[]): Child =>
+      rowFrame(
+        names[column] ?? "",
+        {
+          cell: { row: 0, col: column },
+          sizing: { w: "fill", h: "fill" },
           padding: { t: kind === "head" ? gutter : band, r: column === 0 ? gutter : 0, b: band, l: 0 },
           align: column === 0 ? "top-left" : kind === "head" ? "bottom-center" : "center-center",
         },
-      },
-      children,
-    })
+        children,
+      )
     const last = body.length - 1
     const bandAt = (round: "top" | "bottom" | "none") =>
       pick < 0 ? [] : [kit.part("highlight", { name: "Highlight", round }, { cell: { row: 0, col: pick } })]
@@ -107,16 +103,15 @@ export const featureMatrix = defineBlock({
     ]
     const group = (said: string, at: number): readonly Child[] => [
       ...bandAt(at === last ? "bottom" : "none"),
-      {
-        type: "frame",
-        name: names[0] ?? "",
-        props: {
+      rowFrame(
+        names[0] ?? "",
+        {
           cell: { row: 0, col: 0, colSpan: header.length },
           sizing: { w: "fill", h: "fill" },
-          layout: { mode: "row", gap: 0, padding: { t: gutter, r: 0, b: band, l: 0 }, align: "top-left" },
+          padding: { t: gutter, r: 0, b: band, l: 0 },
         },
-        children: [kit.part("cell", { name: "Name", text: said, weight: "bold" })],
-      },
+        [kit.part("cell", { name: "Name", text: said, weight: "bold" })],
+      ),
     ]
     const feature = (row: readonly string[], at: number): readonly Child[] => [
       ...bandAt(at === last ? "bottom" : "none"),
@@ -132,7 +127,7 @@ export const featureMatrix = defineBlock({
       type: "frame",
       name: "Feature matrix",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: stacked,
       },

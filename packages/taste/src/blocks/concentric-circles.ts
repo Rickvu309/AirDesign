@@ -1,5 +1,5 @@
 import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
@@ -31,12 +31,12 @@ function ring(
     "set",
     { name: `Ring: ${keys[at]!}`, emphasis: lit ? "emphasised" : "default" },
     {
-      box: { x: 0, y: 0, w: sizes[at]!, h: sizes[at]!, rotation: 0, flipH: false, flipV: false },
+      box: originBox(sizes[at]!, sizes[at]!),
       sizing: { w: "fixed", h: "fixed" },
       layout: {
         mode: "column",
         gap: "{space.200}",
-        padding: { t: 0, r: 0, b: 0, l: 0 },
+        padding: noPadding,
         align: core ? "center-center" : "bottom-center",
       },
       children: [
@@ -93,15 +93,15 @@ export const concentricCircles = defineBlock({
       throw new BlockPropertyError("focus", `concentric-circles: focus must be "" or one of the ring names`)
     const valued = rings.some(({ value = "" }: Ring) => value.trim() !== "")
     const keys = keysOf(named)
-    return {
-      type: "frame",
-      name: "Concentric circles",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return columnFrame(
+      "Concentric circles",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.related}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-center" },
+        gap: "{gap.related}",
+        align: "top-center",
       },
-      children: [
+      [
         ring(kit, rings, keys, 0, lit, valued),
         ...(valued
           ? [
@@ -115,6 +115,6 @@ export const concentricCircles = defineBlock({
             ]
           : []),
       ],
-    }
+    )
   },
 })

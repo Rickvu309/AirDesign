@@ -1,6 +1,6 @@
 import { BlockPropertyError, filled, type Item, items, keysOf, counts } from "../block-props.js"
 import { fixedFacts } from "../fixed-facts.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, gridFrame, rowFrame } from "../block-tree.js"
 import type { states } from "../parts/status-mark.js"
 import { defineBlock } from "./define-block.js"
 import { type Grid, ruledRows, stacked, underRule } from "./table.js"
@@ -184,15 +184,15 @@ export const goalsAndMeasures = defineBlock({
     }
     const [, ...inner] = columns
     const innerShares = inner.map((column) => shares[column]!)
-    const holder = (column: Column, at: number, kind: "head" | "body", children: readonly Child[]): Child => ({
-      type: "frame",
-      name: heads[column],
-      props: {
-        cell: { row: at, col: kind === "head" || column === "goal" ? columns.indexOf(column) : inner.indexOf(column) },
-        sizing: { w: "fill", h: "fill" },
-        layout: {
-          mode: "column",
-          gap: 0,
+    const holder = (column: Column, at: number, kind: "head" | "body", children: readonly Child[]): Child =>
+      columnFrame(
+        heads[column],
+        {
+          cell: {
+            row: at,
+            col: kind === "head" || column === "goal" ? columns.indexOf(column) : inner.indexOf(column),
+          },
+          sizing: { w: "fill", h: "fill" },
           padding: {
             t: kind === "head" ? 0 : band,
             r: column === columns.at(-1) ? 0 : gutter,
@@ -201,23 +201,14 @@ export const goalsAndMeasures = defineBlock({
           },
           align: kind === "head" ? "bottom-left" : "top-left",
         },
-      },
-      children,
-    })
+        children,
+      )
     const said = (words: string, missing: string, column: Column = "measure") =>
       words.trim() === ""
         ? kit.part("cell", { name: "Words", text: missing, emphasis: "muted", align: alignOf(column) })
         : kit.part("cell", { name: "Words", text: words.trim(), align: alignOf(column) })
     const inline = (name: string, children: readonly Child[]): readonly Child[] => [
-      {
-        type: "frame",
-        name,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "row", gap: "{space.150}", padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
-        },
-        children,
-      },
+      rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{space.150}", align: "center-left" }, children),
     ]
     const progress = (measure: Measure): readonly Child[] => {
       const value = progressOf(measure)
@@ -250,21 +241,15 @@ export const goalsAndMeasures = defineBlock({
     let at = 0
     const rowOf = (goal: (typeof goals)[number]): readonly Child[] => [
       holder("goal", 0, "body", [kit.part("label", { name: "Words", text: goal.goal, table: "body", weight: "bold" })]),
-      {
-        type: "frame",
-        name: "Measures",
-        props: {
+      gridFrame(
+        "Measures",
+        {
           cell: { row: 0, col: 1 },
           sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "grid",
-            columns: innerShares.map((fr) => ({ fr })),
-            rows: goal.measures.map(() => "hug" as const),
-            gap: 0,
-            padding: { t: 0, r: 0, b: 0, l: 0 },
-          },
+          columns: innerShares.map((fr) => ({ fr })),
+          rows: goal.measures.map(() => "hug" as const),
         },
-        children: goal.measures.flatMap((measure, row) => {
+        goal.measures.flatMap((measure, row) => {
           const key = measureKeys[at++]!
           return inner.map((column) => ({
             ...(holder(
@@ -276,7 +261,7 @@ export const goalsAndMeasures = defineBlock({
             name: `${heads[column]}: ${key}`,
           }))
         }),
-      },
+      ),
     ]
     const grid: Grid = (kind) => ({
       sizing: { w: "fill", h: "hug" },

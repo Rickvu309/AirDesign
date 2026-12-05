@@ -1,6 +1,6 @@
 import { BlockPropertyError, keysOf, text, counts } from "../block-props.js"
 import { type Answer, answers } from "../tree-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 
 const rules = counts({ split: 4, ranks: 5, outcomes: 16 })
@@ -169,7 +169,7 @@ export const decisionTree = defineBlock({
       type: "frame",
       name: "Decision tree",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: {
           mode: "graph",
@@ -181,7 +181,7 @@ export const decisionTree = defineBlock({
           ],
           rankGap: compact ? "{space.300}" : "{space.500}",
           gap: "{space.100}",
-          padding: { t: 0, r: 0, b: 0, l: 0 },
+          padding: noPadding,
         },
       },
       children: [...nodes, ...lines],

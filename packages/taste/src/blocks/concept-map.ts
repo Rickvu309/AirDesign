@@ -1,5 +1,5 @@
 import { items, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { flat, networkRules, rankNames } from "./network.js"
 
@@ -124,23 +124,16 @@ export const conceptMap = defineBlock({
         ends: step === 0 && singleRoot ? "clear" : "touch",
       })
     })
-    return {
-      type: "frame",
-      name: "Concept map",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.body.w}",
-          h: "{layout.region.conceptMap.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Concept map",
+      {
+        box: originBox("{layout.region.body.w}", "{layout.region.conceptMap.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-center" },
+        gap: "{space.100}",
+        padding: flat,
+        align: "top-center",
       },
-      children: [
+      [
         kit.part("header", { name: "Focus question", text: question, size: "regular", align: "center" }),
         {
           type: "frame",
@@ -159,6 +152,6 @@ export const conceptMap = defineBlock({
           children: [...nodes, ...lines],
         },
       ],
-    }
+    )
   },
 })

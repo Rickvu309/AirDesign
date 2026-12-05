@@ -1,12 +1,10 @@
 import { BlockPropertyError, type Entry, filled, keysOf, records, text, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { titleMeaning } from "./chart.js"
 import { defineBlock } from "./define-block.js"
 
 export const caseCardRules = counts({ most: 2, mostWords: 23, listed: 6 })
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inset = { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" } as const
 const figured = /\p{N}/u
 
@@ -54,33 +52,17 @@ function caseOf(kit: Kit, shown: Case, key: string, at: number): Child {
       sizing: { w: "fill", h: "fill" },
       layout: { mode: "column", gap: "{gap.group}", padding: inset, align: "top-left" },
       children: [
-        {
-          type: "frame",
-          name: `${name} work`,
-          props: {
-            sizing: { w: "fill", h: "fill" },
-            layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-          },
-          children: [
-            kit.part("header", { name: `${name} client`, text: shown.client, size: "smaller" }),
-            ...(shown.did === "" ? [] : [kit.part("label", { name: `${name} did`, text: shown.did, size: "minor" })]),
-          ],
-        },
-        {
-          type: "frame",
-          name: `${name} result`,
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-          },
-          children: [
-            kit.part("big-number", { name: `${name} figure`, text: shown.figure, emphasis: "emphasised" }),
-            kit.part("label", { name: `${name} measure`, text: shown.result, size: "small" }),
-            ...(shown.note === ""
-              ? []
-              : [kit.part("label", { name: `${name} note`, text: shown.note, size: "caption", emphasis: "muted" })]),
-          ],
-        },
+        columnFrame(`${name} work`, { sizing: { w: "fill", h: "fill" }, gap: "{gap.related}" }, [
+          kit.part("header", { name: `${name} client`, text: shown.client, size: "smaller" }),
+          ...(shown.did === "" ? [] : [kit.part("label", { name: `${name} did`, text: shown.did, size: "minor" })]),
+        ]),
+        columnFrame(`${name} result`, { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+          kit.part("big-number", { name: `${name} figure`, text: shown.figure, emphasis: "emphasised" }),
+          kit.part("label", { name: `${name} measure`, text: shown.result, size: "small" }),
+          ...(shown.note === ""
+            ? []
+            : [kit.part("label", { name: `${name} note`, text: shown.note, size: "caption", emphasis: "muted" })]),
+        ]),
       ],
     },
   )
@@ -128,41 +110,22 @@ export const caseCard = defineBlock({
   build: ({ title, cases }, kit) => {
     const shown = casesOf(cases)
     const keys = keysOf(shown.map(({ client }) => client))
-    return {
-      type: "frame",
-      name: "Case card",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: shown.length > 1 ? "{layout.region.body.w}" : "{layout.region.statement.w}",
-          h: 0,
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Case card",
+      {
+        box: originBox(shown.length > 1 ? "{layout.region.body.w}" : "{layout.region.statement.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
+        gap: "{gap.group}",
       },
-      children: [
+      [
         ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
-        {
-          type: "frame",
-          name: "Cases",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: shown.map(() => ({ fr: 1 })),
-              rows: ["hug"],
-              gap: "{space.500}",
-              padding: flat,
-            },
-          },
-          children: shown.map((each, at) => caseOf(kit, each, keys[at]!, at)),
-        },
+        gridFrame(
+          "Cases",
+          { sizing: { w: "fill", h: "hug" }, columns: shown.map(() => ({ fr: 1 })), rows: ["hug"], gap: "{space.500}" },
+          shown.map((each, at) => caseOf(kit, each, keys[at]!, at)),
+        ),
       ],
-    }
+    )
   },
   advice: "Cut what was done to its essentials, or use a wider box.",
 })

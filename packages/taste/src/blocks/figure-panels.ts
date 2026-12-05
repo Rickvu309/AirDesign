@@ -1,9 +1,7 @@
 import { aspect, BlockPropertyError, filled, keysOf, picture, records, text, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../block-tree.js"
 import { defineBlock } from "./define-block.js"
 import { pictureBox } from "./picture-box.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const letters = "ABCDEF"
 const rules = counts({ fewest: 2, standard: 4, columns: 3 })
 const panelShare = "{layout.region.figurePanels.panelShare}"
@@ -82,20 +80,14 @@ export const figurePanels = defineBlock({
       return { image, caption, missing: image === "" ? missing : "", letter, key: keys[at]! }
     })
     const cellOf = (at: number) => ({ row: Math.floor(at / columns), col: (at % columns) * 2 })
-    const grid: LayoutFrame = {
-      type: "frame",
-      name: "Panels",
-      props: {
+    const grid: LayoutFrame = gridFrame(
+      "Panels",
+      {
         sizing: { w: "hug", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: panelsTracks,
-          rows: Array.from({ length: Math.ceil(shown.length / columns) }, (): "hug" => "hug"),
-          gap: 0,
-          padding: flat,
-        },
+        columns: panelsTracks,
+        rows: Array.from({ length: Math.ceil(shown.length / columns) }, (): "hug" => "hug"),
       },
-      children: shown.map(({ image, letter, key }, at) =>
+      shown.map(({ image, letter, key }, at) =>
         kit.part(
           "tile",
           { name: `Panel: ${key}`, surface: "clear" },
@@ -105,7 +97,7 @@ export const figurePanels = defineBlock({
             layout: {
               mode: "column",
               gap: "{space.100}",
-              padding: at < columns ? flat : { ...flat, t: "{space.200}" },
+              padding: at < columns ? noPadding : { ...noPadding, t: "{space.200}" },
               align: "top-left",
             },
             children: [
@@ -122,65 +114,45 @@ export const figurePanels = defineBlock({
           },
         ),
       ),
-    }
-    const caption: LayoutFrame = {
-      type: "frame",
-      name: "Caption",
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap: "{space.100}", padding: flat, align: "top-left" },
-      },
-      children: [
-        kit.part("caption", { name: "Finding", size: "compact", text: finding }),
+    )
+    const caption: LayoutFrame = columnFrame("Caption", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+      kit.part("caption", { name: "Finding", size: "compact", text: finding }),
+      gridFrame(
+        "Panel captions",
         {
-          type: "frame",
-          name: "Panel captions",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: captionTracks,
-              rows: Array.from({ length: Math.ceil(shown.length / columns) }, () => "hug"),
-              gap: 0,
-              padding: flat,
+          sizing: { w: "fill", h: "hug" },
+          columns: captionTracks,
+          rows: Array.from({ length: Math.ceil(shown.length / columns) }, () => "hug"),
+        },
+        shown.map(({ letter, caption, missing, key }, at) =>
+          kit.part(
+            "caption",
+            {
+              name: `Panel caption: ${key}`,
+              size: "compact",
+              text: `**${letter}** ${caption.trim()}${missing === "" ? "" : ` ${missing.trim()}`}`,
             },
-          },
-          children: shown.map(({ letter, caption, missing, key }, at) =>
-            kit.part(
-              "caption",
-              {
-                name: `Panel caption: ${key}`,
-                size: "compact",
-                text: `**${letter}** ${caption.trim()}${missing === "" ? "" : ` ${missing.trim()}`}`,
-              },
-              { cell: cellOf(at) },
-            ),
+            { cell: cellOf(at) },
           ),
-        },
-      ],
-    }
-    return {
-      type: "frame",
-      name: "Figure panels",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: panels.length === rules.fewest ? "{layout.region.figurePanels.pair.w}" : "{layout.region.body.w}",
-          h: "{layout.region.figurePanels.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+        ),
+      ),
+    ])
+    return columnFrame(
+      "Figure panels",
+      {
+        box: originBox(
+          panels.length === rules.fewest ? "{layout.region.figurePanels.pair.w}" : "{layout.region.body.w}",
+          "{layout.region.figurePanels.h}",
+        ),
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{space.200}", padding: flat, align: "top-left" },
+        gap: "{space.200}",
       },
-      children: [
+      [
         kit.part("header", { name: "Title", text: title, size: "small" }),
         grid,
         caption,
         ...(credit === "" ? [] : [kit.part("caption", { name: "Credit", size: "compact", text: credit })]),
       ],
-    }
+    )
   },
 })

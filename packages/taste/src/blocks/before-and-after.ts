@@ -1,10 +1,8 @@
 import { BlockPropertyError, filled, type Item, items, keysOf } from "../block-props.js"
-import type { Child, LayoutFrame } from "../block-tree.js"
+import { type Child, type LayoutFrame, columnFrame, noPadding, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 import { gridOf, ruledRows, shared } from "./table.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
 const unknown = "To be agreed"
 const bare = /^[0-9$€£¥.]/u
@@ -23,10 +21,10 @@ type State = Extract<Column, "before" | "after">
 const columnOf = (column: Column) => tracks.findIndex((track) => track.column === column)
 
 const paired = gridOf(shared(tracks.map(({ fr }) => fr)), "{inset.text}", (kind) =>
-  kind === "head" ? { ...flat, b: "{space.150}" } : flat,
+  kind === "head" ? { ...noPadding, b: "{space.150}" } : noPadding,
 )
 
-const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: flat, align: "top-left" }) as const
+const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: noPadding, align: "top-left" }) as const
 const held = { mode: "column", gap: "{gap.related}", padding: inside, align: "top-left" } as const
 const said = (words: string) => (words.trim() === "" ? unknown : words)
 
@@ -38,29 +36,27 @@ const headings = {
 
 function headingOf(kit: Kit, name: keyof typeof headings, words: string): LayoutFrame {
   const { column, align } = headings[name]
-  return {
-    type: "frame",
+  return columnFrame(
     name,
-    props: {
+    {
       cell: { row: 0, col: columnOf(column) },
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: 0, padding: { ...flat, l: "{inset.text}" }, align: "top-left" },
+      padding: { ...noPadding, l: "{inset.text}" },
     },
-    children: [kit.part("label", { name: `${name} state`, text: words, align })],
-  }
+    [kit.part("label", { name: `${name} state`, text: words, align })],
+  )
 }
 
 function besideOf(name: string, column: Column, content: readonly Child[]): LayoutFrame {
-  return {
-    type: "frame",
+  return columnFrame(
     name,
-    props: {
+    {
       cell: { row: 0, col: columnOf(column) },
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: 0, padding: { ...flat, t: "{inset.text}" }, align: "top-left" },
+      padding: { ...noPadding, t: "{inset.text}" },
     },
-    children: content,
-  }
+    content,
+  )
 }
 
 function changeOf(kit: Kit, aspect: string, change: string): Child {
@@ -176,7 +172,7 @@ export const beforeAndAfter = defineBlock({
       type: "frame",
       name: "Before and after",
       props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
         layout: stacked("{gap.group}"),
       },

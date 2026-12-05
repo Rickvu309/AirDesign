@@ -8,11 +8,9 @@ import {
   keysOf,
   counts,
 } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const rules = counts({ fewest: 3, most: 9, points: 4, wide: 3, square: 4 })
 const notAssessed = "Not yet assessed"
 
@@ -101,30 +99,20 @@ export const framework = defineBlock({
     const rows = Math.ceil(given.length / columns)
     const [spanning] = enabler as readonly Element[]
     const keys = keysOf(named, undefined, spanning === undefined ? [] : [spanning.name.trim()])
-    return {
-      type: "frame",
-      name: "Framework",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
-        sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
-      },
-      children: [
+    return columnFrame(
+      "Framework",
+      { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
+      [
         kit.part("header", { name: "Model", text: model }),
-        {
-          type: "frame",
-          name: "Elements",
-          props: {
+        gridFrame(
+          "Elements",
+          {
             sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "grid",
-              columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-              rows: Array.from({ length: rows + (spanning === undefined ? 0 : 1) }, () => "hug" as const),
-              gap: "{space.200}",
-              padding: flat,
-            },
+            columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+            rows: Array.from({ length: rows + (spanning === undefined ? 0 : 1) }, () => "hug" as const),
+            gap: "{space.200}",
           },
-          children: [
+          [
             ...given.map((element, at) =>
               box(kit, element, keys[at]!, { row: Math.floor(at / columns), col: at % columns }, marker),
             ),
@@ -132,8 +120,8 @@ export const framework = defineBlock({
               ? []
               : [box(kit, spanning, `${spanning.name.trim()} band`, { row: rows, col: 0, colSpan: columns }, marker)]),
           ],
-        },
+        ),
       ],
-    }
+    )
   },
 })

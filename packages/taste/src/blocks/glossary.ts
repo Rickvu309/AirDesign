@@ -1,5 +1,5 @@
 import { BlockPropertyError, choice, filled, items, keysOf, type Item, counts } from "../block-props.js"
-import type { LayoutFrame } from "../block-tree.js"
+import { type LayoutFrame, columnFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock, type Laid } from "./define-block.js"
 import { gridOf, none, ruledHeading, tableRow } from "./table.js"
@@ -43,39 +43,31 @@ function columnOf(
       r: 0,
     }),
   )
-  return {
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: 0, padding: none, align: "top-left" },
-    },
-    children: [
-      ruledHeading(
+  return columnFrame(name, { sizing: { w: "fill", h: "hug" }, padding: none }, [
+    ruledHeading(
+      kit,
+      "Header",
+      [
+        kit.part("cell", { name: "Term heading", text: "Term", role: "head" }),
+        kit.part("cell", { name: "Definition heading", text: terse ? "Expansion" : "Definition", role: "head" }),
+      ],
+      grid("head"),
+    ),
+    ...entries.map(({ term, meaning }, index) => {
+      const name = `Entry: ${keys[index]!}`
+      const last = index === entries.length - 1
+      return tableRow(
         kit,
-        "Header",
+        name,
         [
-          kit.part("cell", { name: "Term heading", text: "Term", role: "head" }),
-          kit.part("cell", { name: "Definition heading", text: terse ? "Expansion" : "Definition", role: "head" }),
+          kit.part("cell", { name: "Term", text: term, weight: "bold" }),
+          kit.part("definition", { name: "Meaning", meaning, presentation: "table-cell" }),
         ],
-        grid("head"),
-      ),
-      ...entries.map(({ term, meaning }, index) => {
-        const name = `Entry: ${keys[index]!}`
-        const last = index === entries.length - 1
-        return tableRow(
-          kit,
-          name,
-          [
-            kit.part("cell", { name: "Term", text: term, weight: "bold" }),
-            kit.part("definition", { name: "Meaning", meaning, presentation: "table-cell" }),
-          ],
-          grid(last ? "last" : "body"),
-          last ? "space" : "table-divider",
-        )
-      }),
-    ],
-  }
+        grid(last ? "last" : "body"),
+        last ? "space" : "table-divider",
+      )
+    }),
+  ])
 }
 
 export const glossary = defineBlock({
@@ -121,38 +113,22 @@ export const glossary = defineBlock({
     const keys = keysOf(listed.map(({ term }) => term))
     const paired = terse && listed.length > limit.single
     const middle = paired ? Math.ceil(listed.length / 2) : listed.length
-    return {
-      type: "frame",
-      name: "Glossary",
-      props: {
-        box: {
-          x: 0,
-          y: 0,
-          w: "{layout.region.glossary.w}",
-          h: "{layout.region.glossary.h}",
-          rotation: 0,
-          flipH: false,
-          flipV: false,
-        },
+    return columnFrame(
+      "Glossary",
+      {
+        box: originBox("{layout.region.glossary.w}", "{layout.region.glossary.h}"),
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: none, align: "top-left" },
+        gap: "{gap.group}",
+        padding: none,
       },
-      children: [
+      [
         kit.part("header", { name: "Title", text: title, size: "small", lastWords: "together" }),
-        {
-          type: "frame",
-          name: "Entries",
-          props: {
-            sizing: { w: "fill", h: "hug" },
-            layout: { mode: "row", gap: "{gap.section}", padding: none, align: "top-left" },
-          },
-          children: [
-            columnOf(kit, "First terms", listed.slice(0, middle), keys.slice(0, middle), terse),
-            ...(paired ? [columnOf(kit, "Later terms", listed.slice(middle), keys.slice(middle), terse)] : []),
-          ],
-        },
+        rowFrame("Entries", { sizing: { w: "fill", h: "hug" }, gap: "{gap.section}", padding: none }, [
+          columnOf(kit, "First terms", listed.slice(0, middle), keys.slice(0, middle), terse),
+          ...(paired ? [columnOf(kit, "Later terms", listed.slice(middle), keys.slice(middle), terse)] : []),
+        ]),
       ],
-    }
+    )
   },
   advice: split,
 })

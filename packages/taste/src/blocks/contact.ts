@@ -1,11 +1,9 @@
 import { BlockPropertyError, type Entry, filled, picture, records, text, keysOf, counts } from "../block-props.js"
-import type { Child } from "../block-tree.js"
+import { type Child, columnFrame, gridFrame, originBox, rowFrame } from "../block-tree.js"
 import type { Kit } from "../parts/define-part.js"
 import { defineBlock } from "./define-block.js"
 
 export const contactRules = counts({ most: 12, fewColumns: 3, manyColumns: 4, manyFrom: 7 })
-
-const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const faceSizes = ["large", "medium", "small"] as const
 
 const refuse = (note: string): never => {
@@ -42,55 +40,35 @@ function card(
   size: (typeof faceSizes)[number],
 ): Child {
   const label = `Person: ${key}`
-  const words: Child = {
-    type: "frame",
-    name: `${label} words`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "top-left" },
-    },
-    children: [
-      {
-        type: "frame",
-        name: `${label} who`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-        },
-        children: [
-          kit.part("header", { name: `${label} name`, text: person.name, size: "smaller" }),
-          ...(person.role === ""
-            ? []
-            : [kit.part("label", { name: `${label} role`, text: person.role, size: "caption", emphasis: "muted" })]),
-        ],
-      },
-      {
-        type: "frame",
-        name: `${label} reach`,
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
-        },
-        children: person.lines.map(({ key, value }, index) =>
-          kit.part("key-value", {
-            name: `${label} line ${String(index + 1)}`,
-            key,
-            value,
-            treatment: "contact-value",
-          }),
-        ),
-      },
-    ],
-  }
-  return {
-    type: "frame",
-    name: label,
-    props: {
+  const words: Child = columnFrame(`${label} words`, { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}" }, [
+    columnFrame(`${label} who`, { sizing: { w: "fill", h: "hug" } }, [
+      kit.part("header", { name: `${label} name`, text: person.name, size: "smaller" }),
+      ...(person.role === ""
+        ? []
+        : [kit.part("label", { name: `${label} role`, text: person.role, size: "caption", emphasis: "muted" })]),
+    ]),
+    columnFrame(
+      `${label} reach`,
+      { sizing: { w: "fill", h: "hug" } },
+      person.lines.map(({ key, value }, index) =>
+        kit.part("key-value", {
+          name: `${label} line ${String(index + 1)}`,
+          key,
+          value,
+          treatment: "contact-value",
+        }),
+      ),
+    ),
+  ])
+  return rowFrame(
+    label,
+    {
       cell: { row: Math.floor(at / columns), col: at % columns },
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{space.400}", padding: flat, align: "top-left", wrap: true },
+      gap: "{space.400}",
+      wrap: true,
     },
-    children: [
+    [
       kit.part("avatar", {
         name: `${label} face`,
         person: person.name,
@@ -100,7 +78,7 @@ function card(
       }),
       words,
     ],
-  }
+  )
 }
 
 export const contact = defineBlock({
@@ -127,22 +105,17 @@ export const contact = defineBlock({
     const columns = listed.length >= contactRules.manyFrom ? contactRules.manyColumns : contactRules.fewColumns
     const rows = Math.ceil(listed.length / columns)
     const size = faceSizes[rows - 1] ?? "small"
-    return {
-      type: "frame",
-      name: "Contact",
-      props: {
-        box: { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false },
+    return gridFrame(
+      "Contact",
+      {
+        box: originBox("{layout.region.body.w}", 0),
         sizing: { w: "fixed", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: Array.from({ length: columns }, () => ({ fr: 1 })),
-          rows: Array.from({ length: rows }, () => "hug" as const),
-          gap: "{gap.section}",
-          padding: flat,
-        },
+        columns: Array.from({ length: columns }, () => ({ fr: 1 })),
+        rows: Array.from({ length: rows }, () => "hug" as const),
+        gap: "{gap.section}",
       },
-      children: keysOf(listed.map(({ name }) => name)).map((key, at) => card(kit, listed[at]!, key, at, columns, size)),
-    }
+      keysOf(listed.map(({ name }) => name)).map((key, at) => card(kit, listed[at]!, key, at, columns, size)),
+    )
   },
   advice: "List fewer people, or give a team address for the rest.",
 })
