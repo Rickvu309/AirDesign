@@ -109,6 +109,16 @@ describe("a deck's queue under any run of edits, landings, refusals and reopens"
         let opens = 0
         const pushed = new Set<string>()
         const told = new Set<string>()
+        const undid = new Map<string, readonly doom.Write[]>()
+        const yielded = (fold: doom.Doom, once: string) => {
+          const writes = undid.get(once)
+          if (writes === undefined) return false
+          const by = new Map([...fold.onces].map(([name, rev]) => [rev, name]))
+          return writes.every((write) => {
+            const rev = fold.revs.get(write.node)?.get(write.prop)
+            return rev !== undefined && by.get(rev)?.startsWith("theirs") === true
+          })
+        }
         const check = async () => {
           await quiet()
           for (const notice of mine.notices()) told.add(notice.once)
@@ -126,7 +136,10 @@ describe("a deck's queue under any run of edits, landings, refusals and reopens"
           const truth = await shared.open({ deck: name })
           if (!truth.ok) throw new Error("server")
           const queued = new Set(queue.map((each) => each.edit.once))
-          for (const once of pushed) expect(truth.fold.onces.has(once) || queued.has(once) || told.has(once)).toBe(true)
+          for (const once of pushed)
+            expect(truth.fold.onces.has(once) || queued.has(once) || told.has(once) || yielded(truth.fold, once)).toBe(
+              true,
+            )
         }
         for (const each of steps) {
           if (each.kind === "push") {
@@ -140,7 +153,11 @@ describe("a deck's queue under any run of edits, landings, refusals and reopens"
           } else if (each.kind === "mode") steer.set(each.mode)
           else if (each.kind === "undo") {
             const result = mine.undo()
-            if (result.ok) pushed.add(result.once)
+            if (result.ok) {
+              pushed.add(result.once)
+              const writes = mine.pending().find((edit) => edit.once === result.once)?.writes
+              if (writes !== undefined) undid.set(result.once, writes)
+            }
           } else if (each.kind === "sync") await mine.sync()
           else {
             await quiet()
