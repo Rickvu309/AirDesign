@@ -9,6 +9,7 @@ import { classDiagram } from "../class-diagram.js"
 import { concentricCircles } from "../concentric-circles.js"
 import { conceptMap } from "../concept-map.js"
 import { cycle } from "../cycle.js"
+import { dataFlow } from "../data-flow.js"
 import { dataPartitioning } from "../data-partitioning.js"
 import { decisionTree } from "../decision-tree.js"
 import { dependencyMap } from "../dependency-map.js"
@@ -62,6 +63,7 @@ export const explain = {
   "concentric-circles": concentricCircles,
   "concept-map": conceptMap,
   cycle,
+  "data-flow": dataFlow,
   "data-partitioning": dataPartitioning,
   "decision-tree": decisionTree,
   "dependency-map": dependencyMap,

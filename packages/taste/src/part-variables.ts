@@ -26,6 +26,7 @@ import cycleArc from "../files/variables/by-part/cycle-arc.json" with { type: "j
 import definition from "../files/variables/by-part/definition.json" with { type: "json" }
 import delta from "../files/variables/by-part/delta.json" with { type: "json" }
 import deviceFrame from "../files/variables/by-part/device-frame.json" with { type: "json" }
+import dfdSymbol from "../files/variables/by-part/dfd-symbol.json" with { type: "json" }
 import equation from "../files/variables/by-part/equation.json" with { type: "json" }
 import flowArrow from "../files/variables/by-part/flow-arrow.json" with { type: "json" }
 import gridline from "../files/variables/by-part/gridline.json" with { type: "json" }
@@ -114,6 +115,7 @@ export const partVariablesByName: Readonly<Record<string, VariableLayer>> = {
   definition,
   delta,
   "device-frame": deviceFrame,
+  "dfd-symbol": dfdSymbol,
   equation,
   "flow-arrow": flowArrow,
   gridline,

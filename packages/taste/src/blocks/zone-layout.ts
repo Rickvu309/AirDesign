@@ -8,7 +8,7 @@ import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink
 
 export type { ZoneLink } from "./zone-links.js"
 export type ZoneStep = Item<"from" | "to" | "does">
-export type ZonePart = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "zone">
+export type ZonePart = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "number" | "zone">
 export type Zone = Item<"name" | "icon", "within">
 
 export type Refuse = (field: string, note: string) => never
