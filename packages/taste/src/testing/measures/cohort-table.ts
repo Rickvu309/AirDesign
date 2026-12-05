@@ -1,9 +1,5 @@
 import { isText, type Layer } from "../layers.js"
-
-const median = (values: readonly number[]) => {
-  const sorted = values.toSorted((a, b) => a - b)
-  return (sorted[Math.floor((sorted.length - 1) / 2)]! + sorted[Math.floor(sorted.length / 2)]!) / 2
-}
+import { median } from "./marks.js"
 
 const observedRates = (layers: readonly Layer[]) => layers.filter(({ name }) => name.startsWith("Rate: "))
 

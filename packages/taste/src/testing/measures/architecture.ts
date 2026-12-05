@@ -1,4 +1,5 @@
 import { isText, type Layer, type TextLayer } from "../layers.js"
+import { commonest } from "./marks.js"
 
 const elementNames = (layers: readonly Layer[]): readonly TextLayer[] => {
   const linked = new Set(layers.flatMap(({ ends }) => ends ?? []))
@@ -6,12 +7,6 @@ const elementNames = (layers: readonly Layer[]): readonly TextLayer[] => {
     (layer): layer is TextLayer =>
       isText(layer) && (linked.has(layer.id) || (layer.name.endsWith(" words") && linked.has(layer.parent ?? ""))),
   )
-}
-
-const commonest = (values: readonly number[]): number | undefined => {
-  const counts = new Map<number, number>()
-  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1)
-  return [...counts.entries()].toSorted((one, two) => two[1] - one[1])[0]?.[0]
 }
 
 export const architecture = {

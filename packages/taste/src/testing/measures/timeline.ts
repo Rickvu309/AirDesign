@@ -1,10 +1,6 @@
 import type { Layer } from "../layers.js"
+import { median } from "./marks.js"
 
-const median = (values: readonly number[]) => {
-  const sorted = values.toSorted((a, b) => a - b)
-  const middle = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 1 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2
-}
 const named = (layers: readonly Layer[], name: string) =>
   layers.filter((layer) => layer.name === name).toSorted((a, b) => a.box.x - b.box.x)
 
