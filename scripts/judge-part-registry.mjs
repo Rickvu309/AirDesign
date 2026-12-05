@@ -56,6 +56,7 @@ import { boundarySpecimens } from "./judge-boundary-specimens.mjs"
 import { thresholdLabelSpecimens } from "./judge-threshold-label-specimens.mjs"
 import { segmentSpecimens } from "./judge-segment-specimens.mjs"
 import { timeAxisSpecimens } from "./judge-time-axis-specimens.mjs"
+import { headerRowSpecimens } from "./judge-header-row-specimens.mjs"
 
 import {
   arrowSpecimens,
@@ -130,7 +131,7 @@ export const specimenRegistry = {
   sparkline: sparklineSpecimens,
   boundary: boundarySpecimens,
   tier: tierSpecimens,
-  "header-row": (kit) => tableSpecimens(kit, "header-row"),
+  "header-row": headerRowSpecimens,
   cell: (kit) => tableSpecimens(kit, "cell"),
   tile: tileSpecimens,
   set: setSpecimens,
