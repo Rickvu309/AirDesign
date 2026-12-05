@@ -241,7 +241,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       remember: (deck, agent, rev) => rememberAgentRead(db, deck, agent, rev),
       byPerson: (deck, revs) => personRevs(db, deck, revs),
     },
-    list: guarded(async (cursor, limit) => ({ ok: true, ...(await listDoom(db, email, cursor, limit)) }) as const),
+    list: guarded(async (cursor, limit) => listDoom(db, email, cursor, limit)),
     create: guarded(async (name, theme, format, once) => {
       const id = deckFor(once)
       if (!id.ok) return refusal("deck")
