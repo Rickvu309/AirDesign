@@ -33,7 +33,7 @@ const layouts = new Map([
   ["bubble", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No data" }],
   ["boundary", { ...equalColumns, ...byColumn, explicitHardCases: true, emptyTitle: "No label", emptyHeight: 120 }],
   ["callout", byColumn],
-  ["caption", { ...equalColumns, sampleSizes: ["compact", "regular", "body"] }],
+  ["caption", { ...equalColumns, sampleSizes: ["compact", "regular", "body"], emptyTitle: "No text", emptyHeight: 64 }],
   ["card", { preferStandalone: true }],
   ["cell", { content: { padding: padding(0, 32) } }],
   ["chevron", byColumn],
@@ -125,12 +125,34 @@ const layouts = new Map([
     },
   ],
   ["rating", { ...byColumn, ...equalColumns }],
+  [
+    "reference-line",
+    {
+      dimensions: [
+        [340, 220],
+        [460, 252],
+        [640, 280],
+      ],
+      explicitHardCases: true,
+    },
+  ],
   ["region", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "No data" }],
+  ["row", { ...byColumn, explicitHardCases: true, rowExtras: { "Long text": 24 } }],
   ["rule", { standaloneContent: { padding: padding(28, 12), align: "top-left" } }],
   ["segment", { ...byColumn, ...equalColumns, explicitHardCases: true, emptyTitle: "Unlabelled" }],
   ["set", byColumn],
   ["slice", { ...byColumn, ...equalColumns, explicitHardCases: true }],
-  ["source-line", { content: { padding: padding(0) } }],
+  [
+    "source-line",
+    {
+      ...byColumn,
+      ...equalColumns,
+      ...leftHeadings,
+      explicitHardCases: true,
+      sizes: ["Source", "With attribution", "With boundary credit"],
+      inkInset: { x: 12, y: 32 },
+    },
+  ],
   [
     "sparkline",
     {

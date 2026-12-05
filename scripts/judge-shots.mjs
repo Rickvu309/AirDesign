@@ -20,7 +20,7 @@ const loaded = (box) =>
     }),
   ).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
 
-const fitSpecimens = (slide, { specimens, part, specimenScales }) => {
+const fitSpecimens = (slide, { specimens, part, specimenScales, inkInset }) => {
   for (const [cell, sample, column] of specimens) {
     const viewport = slide.querySelector(`[data-node="${cell}"]`).getBoundingClientRect()
     const art = slide.querySelector(`[data-node="${sample}"]`)
@@ -38,8 +38,12 @@ const fitSpecimens = (slide, { specimens, part, specimenScales }) => {
       (part === "tag" || part === "operator" ? [0.75, 1, 1.35][column] : part === "avatar" ? 0.75 : 1)
     const scale = Math.min(specimenScale, (viewport.width - 12) / width, (viewport.height - 12) / height)
     const leftAligned = part === "quote" || part === "key-value" || part === "swatch"
-    const x = (leftAligned ? 12 : (viewport.width - width * scale) / 2) - (left - origin.left) * scale
+    let x = (leftAligned ? 12 : (viewport.width - width * scale) / 2) - (left - origin.left) * scale
     let y = (viewport.height - height * scale) / 2 - (top - origin.top) * scale
+    if (inkInset) {
+      x = inkInset.x - (left - origin.left) * scale
+      y = inkInset.y - (top - origin.top) * scale
+    }
     if (part === "quote") y = 10 - (top - origin.top) * scale
     if (part === "key-value") y = 18 - (top - origin.top) * scale
     if (part === "header-row" || part === "cell") {
@@ -253,7 +257,12 @@ export default async function drive(kit) {
           `${image}: slide paint must align to whole CSS pixels at its native size`,
         ).toEqual([0, 0, slideSize.width, slideSize.height])
         if (specimens && part !== "kicker")
-          await paint.evaluate(fitSpecimens, { specimens, part, specimenScales: layoutFor(part).specimenScales })
+          await paint.evaluate(fitSpecimens, {
+            specimens,
+            part,
+            specimenScales: layoutFor(part).specimenScales,
+            inkInset: layoutFor(part).inkInset,
+          })
         writeFileSync(path.join(out, image), await paint.screenshot({ scale: "css", animations: "disabled" }))
       }
       note(`${style}: deck ${deck}, ${String(slides.length)} slides`)

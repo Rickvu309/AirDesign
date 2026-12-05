@@ -22,12 +22,13 @@ export function barSpecimens(kit) {
 
 export function captionSpecimens(kit) {
   const samples = [
-    ...["default", "emphasised", "muted"].map((emphasis) => ({ text: "Volume by region", emphasis })),
+    { text: "Volume by region", emphasis: "default", ink: "inherit" },
+    ...["emphasised", "muted"].map((emphasis) => ({ text: "Volume by region", emphasis })),
     ...textCases.map(([hard, text]) => ({ hard, text })),
   ]
   return samples.flatMap(({ hard, ...sample }) =>
     ["compact", "regular", "body"].map((size) => {
-      const props = { ...sample, size }
+      const props = { ...sample, size, align: "center" }
       return { props, hard, node: kit.part("caption", props) }
     }),
   )

@@ -1,0 +1,41 @@
+import { packageBuild } from "./package-build.mjs"
+
+const values = [42, 58, 34, 66]
+const target = 82
+
+export async function referenceLineSpecimens(kit, { repo }) {
+  const { originBox, plotFrame } = await packageBuild(repo, "@airdesign/taste", "block-tree.js")
+  return ["default", "emphasised", "muted"].map((emphasis) => {
+    const props = { name: "Target", emphasis, orientation: "horizontal" }
+    const node = plotFrame(
+      "Quarters against a target",
+      {
+        box: originBox(640, 280),
+        sizing: { w: "fixed", h: "fixed" },
+        x: { kind: "band", count: values.length, share: 0.72 },
+        y: { kind: "linear", min: 0, max: 100 },
+        padding: { t: 20, r: 108, b: 16, l: 16 },
+      },
+      [
+        ...values.map((value, index) =>
+          kit.part(
+            "bar",
+            { name: `Quarter ${index + 1}`, orientation: "vertical", tone: "total" },
+            { plot: { x: index, y: [0, value] } },
+          ),
+        ),
+        kit.part("reference-line", props, { plot: { y: target } }),
+        kit.part(
+          "label",
+          { name: "Target label", text: "Target", size: "caption", emphasis, fit: "hug", backdrop: "page" },
+          {
+            box: originBox(84, 0),
+            sizing: { w: "fixed", h: "hug" },
+            plot: { x: "end", y: target },
+          },
+        ),
+      ],
+    )
+    return { props, node }
+  })
+}
