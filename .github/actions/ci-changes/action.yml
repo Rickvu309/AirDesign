@@ -19,6 +19,9 @@ outputs:
     value: ${{ steps.map.outputs.pdf }}
   model-check:
     value: ${{ steps.map.outputs.model-check }}
+  model-specs:
+    description: The specs whose model or covered code changed, as a JSON list, or all.
+    value: ${{ steps.map.outputs.model-specs }}
   journey-names:
     description: The journey names to run as JSON, or empty for the full suite.
     value: ${{ steps.map.outputs.journey-names }}

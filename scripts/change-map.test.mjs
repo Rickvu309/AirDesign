@@ -398,6 +398,7 @@ same(
     "model-check": "false",
     "journey-names": "",
     "unit-tests": "[]",
+    "model-specs": "[]",
     check: JSON.stringify([
       { part: "source" },
       { part: "browser", browserSpecs: ["tests/browser/editor-presenting.spec.ts"] },

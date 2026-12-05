@@ -257,12 +257,13 @@ same("the changes job runs on every event", changes.if, undefined)
 same("the changes job reads the merge commit and its first parent", changes.steps[0].with, { "fetch-depth": 2 })
 same("the changes job uses the one action", mapStep.uses, "./.github/actions/ci-changes")
 same(
-  "the changes job hands out each part, the journey names, the unit test folders, the check jobs and whether a queue run passed",
+  "the changes job hands out each part, the specs to model check, the journey names, the unit test folders, the check jobs and whether a queue run passed",
   Object.keys(changes.outputs),
-  [...ciParts, "journey-names", "unit-tests", "check", "queued"],
+  [...ciParts, "model-specs", "journey-names", "unit-tests", "check", "queued"],
 )
 same("the action exposes the same outputs", Object.keys(action.outputs), [
   ...ciParts,
+  "model-specs",
   "journey-names",
   "unit-tests",
   "check",
@@ -290,6 +291,7 @@ const partCheck = check.steps.find((step) => (step.run ?? "").startsWith("pnpm c
 same("the source part runs the unit test folders and model check that changes chose", partCheck.env, {
   AIRDESIGN_UNIT_TESTS: "${{ matrix.unitTests || needs.changes.outputs.unit-tests }}",
   AIRDESIGN_MODEL_CHECK: "${{ needs.changes.outputs.model-check }}",
+  AIRDESIGN_MODEL_SPECS: "${{ needs.changes.outputs.model-specs }}",
   AIRDESIGN_BROWSER_SPECS: "${{ toJSON(matrix.browserSpecs) }}",
 })
 

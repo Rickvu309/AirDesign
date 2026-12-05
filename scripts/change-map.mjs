@@ -5,6 +5,7 @@ import { journeyFolder, journeyNameOf } from "../tests/journeys/journey-shards.m
 import { browserJobs, browserReach, browserSpec, designScans, inBrowser } from "./browser-change-map.mjs"
 import { readersOf, testReads } from "./test-reads.mjs"
 import { readSpecSeconds, weightedShares } from "./spec-seconds.mjs"
+import { replays } from "./spec-replays.mjs"
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { worktreeFiles } from "./git-files.mjs"
 
@@ -112,6 +113,7 @@ const runEverything = (because, readers = []) => ({
   packages: "all",
   browserSpecs: "all",
   journeyNames: "all",
+  modelSpecs: "all",
 })
 
 export const changeMap = (changed, graph, { full = false } = {}) => {
@@ -136,6 +138,12 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
   let canNarrowBrowser = true
   const parts = new Map()
   const packages = new Set()
+  const models = new Set()
+  let allModels = false
+  const coveringSpecs = (file) =>
+    Object.entries(graph.specCovers ?? {})
+      .filter(([, cover]) => cover.files.includes(file))
+      .map(([spec, cover]) => [spec, cover.replays])
   const turnOn = (part, file) => parts.has(part) || parts.set(part, file)
   for (const file of changed) {
     if (inert.some((pattern) => pattern.test(file))) continue
@@ -154,10 +162,22 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
     }
     if (sourceOnly.some((pattern) => pattern.test(file))) continue
     if (file.startsWith("specs/")) {
+      const topic = file.split("/")[1]
+      if (file.split("/").length > 2 && topic in (graph.specCovers ?? {})) models.add(topic)
+      else allModels = true
       turnOn("model-check", file)
       turnOn(unitNode("tests"), file)
       continue
     }
+    for (const [spec, replayFiles] of coveringSpecs(file)) {
+      models.add(spec)
+      turnOn("model-check", file)
+      for (const replay of replayFiles) {
+        const owner = ownerOf(replay, graph.packages)
+        turnOn(owner ? unitNode(owner.dir) : unitNode(replay.split("/")[0]), file)
+      }
+    }
+    if (file === "scripts/check-specs.mjs") allModels = true
     const shared = browser.setup.has(file) || browser.setup.has(gone)
     const specs = [...browser.specs].filter(([, needs]) => needs.has(file) || needs.has(gone)).map(([spec]) => spec)
     if (shared || specs.some((spec) => pdfSpecs.includes(spec))) turnOn("pdf", file)
@@ -208,7 +228,24 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
     browserSpecs: canNarrowBrowser ? [...selected].sort() : "all",
     browserSeconds: graph.browserSeconds,
     journeyNames: canNarrowJourneys ? [...selectedJourneys].sort() : "all",
+    modelSpecs: allModels ? "all" : [...models].sort(),
   }
+}
+
+const readSpecCovers = (root, files) =>
+  Object.fromEntries(
+    files
+      .filter((file) => /^specs\/[^/]+\/covers\.json$/.test(file))
+      .map((file) => {
+        const spec = file.split("/")[1]
+        const { covers } = JSON.parse(fs.readFileSync(path.join(root, file), "utf8"))
+        return [spec, { files: [...new Set(covers.map((cover) => cover.file))].sort(), replays: [] }]
+      }),
+  )
+
+const withReplays = (covers, root) => {
+  for (const { name, by } of replays(root)) if (covers[name]) covers[name].replays = by
+  return covers
 }
 
 const workspaceDirs = (root, files) => {
@@ -338,6 +375,7 @@ export const readChangeGraph = (root) => {
     packages,
     imports: readImports(root, files, packages),
     reads: testReads(root, files),
+    specCovers: withReplays(readSpecCovers(root, files), root),
   }
 }
 
@@ -405,6 +443,7 @@ export const githubOutput = (result, jobs, root) => [
   ...ciParts.map((part) => `${part}=${String(result.parts[part])}`),
   `journey-names=${result.journeyNames === "all" || result.journeyNames.length === 0 ? "" : JSON.stringify(result.journeyNames)}`,
   `unit-tests=${result.unitTests === "all" ? "all" : JSON.stringify(result.unitTests)}`,
+  `model-specs=${result.modelSpecs === "all" ? "all" : JSON.stringify(result.modelSpecs)}`,
   `check=${JSON.stringify(checkJobsFor(result, jobs, root))}`,
 ]
 
@@ -420,6 +459,9 @@ export const decisionLines = (result) =>
           : []),
         ...(result.journeyNames !== "all" && result.journeyNames.length > 0
           ? [`journeys: ${result.journeyNames.join(" ")}`]
+          : []),
+        ...(result.parts["model-check"] && result.modelSpecs !== "all"
+          ? [`model specs: ${result.modelSpecs.join(" ")}`]
           : []),
         `unit tests: ${result.unitTests.length === 0 ? "none" : result.unitTests.join(" ")}`,
       ]

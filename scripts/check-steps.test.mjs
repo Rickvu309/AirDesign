@@ -204,6 +204,22 @@ assert.deepEqual(
   [["model-check", []]],
   "a change no unit test folder reaches runs no unit test",
 )
+assert.deepEqual(
+  checkSteps
+    .stagesFor("source", true, undefined, { unitTests: [], modelCheck: true, modelSpecs: ["doom", "read-base"] })
+    .flat()
+    .flatMap(stepsOf)
+    .filter(([name]) => name === "model-check")
+    .map(([, , args]) => args),
+  [["check:specs", "doom", "read-base"]],
+  "the model check runs only the specs changes chose",
+)
+assert.deepEqual(
+  sourceSteps({ unitTests: [], modelCheck: true, modelSpecs: [] }),
+  [],
+  "a model check with no chosen spec runs nothing",
+)
+assert.deepEqual(changesFrom({ AIRDESIGN_MODEL_SPECS: '["doom"]' }).modelSpecs, ["doom"])
 assert.throws(() => defineCheckSteps([{ ...row, narrow: "yes" }]), {
   message: "planted: make narrow a function on a step outside the preflight and the lanes.",
 })
