@@ -196,7 +196,6 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "createLucideIcon",
     "check",
     "usage-load",
-    "share-wire",
     "circle-exclamation-point",
     "copy",
     "loader-circle",
