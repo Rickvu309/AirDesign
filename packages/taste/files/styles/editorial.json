@@ -123,6 +123,7 @@
   },
   "variables": {
     "sizing.rows.icons": 0,
+    "sizing.hybridConnectivity.icons": 0,
     "color.palette.followedLink": "#7b4b6e",
     "color.palette.caution": "#9a6400",
     "color.series.7": "#4a5f8c",
