@@ -34,3 +34,10 @@ export function landed(view: doom.Doom, writes: readonly doom.Write[]): doom.Doo
   if (doom.isRefusal(next)) throw new Error(`refused ${JSON.stringify(next)}`)
   return next
 }
+
+const still = grow([]).view
+
+export const stillDeck = {
+  view: () => still,
+  subscribe: () => () => undefined,
+}

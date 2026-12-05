@@ -1,0 +1,20 @@
+import type * as doom from "@airdesign/doom"
+import { deckLocale, useDoomMeasure } from "@airdesign/render"
+import { assetsIn, useAssetUrls } from "@/editing/use-asset-urls"
+import { sameIds, useDoomSlice, type LiveView } from "@/lib/doom-slice"
+
+const wholeView = (view: doom.Doom) => view
+const sameLocale = (held: doom.Doom, next: doom.Doom) => deckLocale(held) === deckLocale(next)
+
+export function useDeckMeasure(client: LiveView): doom.Measure {
+  return useDoomMeasure(useDoomSlice(client, wholeView, sameLocale))
+}
+
+type WithAssets = { readonly view: doom.Doom; readonly assets: readonly string[] }
+
+const withAssets = (view: doom.Doom): WithAssets => ({ view, assets: assetsIn(view) })
+const sameAssets = (held: WithAssets, next: WithAssets) => sameIds(held.assets, next.assets)
+
+export function useDeckAssetUrls(deck: string, client: LiveView) {
+  return useAssetUrls(deck, useDoomSlice(client, withAssets, sameAssets).view)
+}

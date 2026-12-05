@@ -1,8 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { gestureFor } from "@/lib/gestures"
 import { slideNumber } from "@/lib/slide-numbering"
-import { useSlideViews } from "@airdesign/render"
-import { useCallback, useMemo, useRef, type KeyboardEvent } from "react"
+import { useCallback, useRef, type KeyboardEvent } from "react"
 import { toast } from "@/components/ui/toast"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
@@ -17,7 +16,8 @@ import {
   neighbourAfterDelete,
 } from "./slide-intents"
 import { skipSaid, skipWrites } from "./slide-skip"
-import type { EditorClient } from "./use-deck"
+import { useDeckSize, type EditorClient } from "./use-deck"
+import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import { useLayoutPictures } from "./use-layout-pictures"
 
 export type EditorStrip = Required<Omit<SlideStrip, "onSelection">>
@@ -26,7 +26,6 @@ const layouts = doom.slideStarts.map((part) => ({ part, name: editorCopy.slideSt
 const isStart = (part: string): part is doom.SlideStart => (doom.slideStarts as readonly string[]).includes(part)
 
 export function useSlideStrip(props: {
-  readonly view: doom.Doom
   readonly typing: TypingPreview
   readonly client: EditorClient
   readonly slides: readonly doom.NodeId[]
@@ -35,18 +34,21 @@ export function useSlideStrip(props: {
   readonly measure: doom.Measure | null
   readonly assetUrl: (asset: string) => string | undefined
 }): EditorStrip {
-  const { view, typing, client, slides, current, onCurrent, assetUrl } = props
-  const layoutPictures = useLayoutPictures(view, current)
+  const { typing, client, slides, current, onCurrent, assetUrl } = props
+  const layoutPictures = useLayoutPictures(client, current)
   const say = useRef<(text: string) => void>(() => undefined)
-  const { size } = doom.deckOf(view)
-  const slideViews = useSlideViews(view, slides)
+  const size = useDeckSize(client)
   const thumb = useCallback(
     (slide: doom.NodeId, shown: doom.Doom, width: number) => (
       <TypedThumb typing={typing} view={shown} slide={slide} width={width} assetUrl={assetUrl} />
     ),
     [typing, assetUrl],
   )
-  const skipped = useMemo(() => slides.map((id) => doom.propOf(view.nodes.get(id), "skipped") === true), [view, slides])
+  const skippedOf = useCallback(
+    (view: doom.Doom) => slides.map((id) => doom.propOf(view.nodes.get(id), "skipped") === true),
+    [slides],
+  )
+  const skipped = useDoomSlice(client, skippedOf, sameIds)
   const index = current === undefined ? 0 : Math.max(0, slides.indexOf(current))
   const mint = () => client.mint()
   const pick = (held: readonly number[]) => held.flatMap((at) => slides[at] ?? [])
@@ -76,7 +78,7 @@ export function useSlideStrip(props: {
     layoutPictures,
     say,
     thumbHeight: Math.round((slideThumbWidth * size.h) / size.w),
-    slideViews,
+    live: client,
     thumb,
     onSelect: (at) => {
       const slide = slides[at]
@@ -84,6 +86,7 @@ export function useSlideStrip(props: {
     },
     onAdd: (part, after, side = "same") => {
       const from = after === undefined ? current : slides[after]
+      const view = client.view()
       const made = addSlide(
         view,
         from ?? null,

@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
 import { pendingDoomFonts } from "@airdesign/render"
-import { memo, useMemo, type ComponentType } from "react"
+import { memo, useMemo, useSyncExternalStore, type ComponentType } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel, type AiraStart } from "@/aira/aira-panel"
 import type { RunSlides } from "@/aira/aira-run-views"
@@ -19,7 +19,6 @@ export type SlidePicture = ComponentType<{
 
 export const AiraDeckPanel = memo(function AiraDeckPanel({
   deck,
-  view,
   assetUrl,
   Slide,
   start,
@@ -32,7 +31,6 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   onSlide,
 }: {
   readonly deck: Pick<DoomDeck, "deck" | "undoRun" | "view" | "server" | "subscribe">
-  readonly view: doom.Doom
   readonly assetUrl: (asset: string) => string | undefined
   readonly Slide: SlidePicture
   readonly start?: AiraStart
@@ -44,6 +42,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   readonly slides?: readonly doom.NodeId[]
   readonly onSlide?: (slide: doom.NodeId) => void
 }) {
+  const view = useSyncExternalStore(deck.subscribe, deck.view, deck.view)
   const undo = useMemo(() => undoAgentRun(deck), [deck])
   const runSlides = useMemo((): RunSlides => {
     const byId = new Map(slides.map((slide, at) => [String(slide), { slide, number: at + 1 }]))

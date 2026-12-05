@@ -6,7 +6,7 @@ import { slideTop, type Zoom } from "@/editing/canvas-zoom"
 import { editorCopy } from "@/copy/editor-copy"
 import { pictureCopy } from "@/copy/picture-copy"
 import { AgentArrival } from "./agent-arrival"
-import { AgentAtWork } from "./agent-at-work"
+import { LiveAgentAtWork } from "./agent-at-work"
 import type { Flight } from "./canvas-carry"
 import type { ActionRun } from "./actions-popover"
 import { CanvasOverlay, type Preview } from "./canvas-overlay"
@@ -21,6 +21,7 @@ import type { SlideGeometry } from "@/editing/slide-geometry"
 import { TextHost } from "./text-host"
 import { ThinNoticeView, type ThinNotice } from "./thin-notice"
 import type { EditorClient } from "./use-deck"
+import type { EditingRuns } from "./use-editing-now"
 import type { Tool } from "./use-canvas-pointer"
 import type { useTextSession } from "./use-text-session"
 
@@ -101,7 +102,7 @@ export function CanvasStage({
   readonly slideNumber: number
   readonly view: doom.Doom
   readonly shown: doom.Doom
-  readonly editingRuns: ReadonlySet<string>
+  readonly editingRuns: EditingRuns
   readonly slide: doom.NodeId
   readonly onPanel: (next: RightPanel) => void
   readonly geometry: SlideGeometry
@@ -201,7 +202,12 @@ export function CanvasStage({
                 data-slide-label=""
               >
                 {slideNumber}
-                <AgentAtWork view={view} editing={editingRuns} slide={slide} onOpen={() => onPanel("agent")} />
+                <LiveAgentAtWork
+                  client={client}
+                  editingRuns={editingRuns}
+                  slide={slide}
+                  onOpen={() => onPanel("agent")}
+                />
               </span>
             )}
             <div ref={slideBox} data-slide-box="" className={slideFrame} style={{ position: "absolute", inset: 0 }}>

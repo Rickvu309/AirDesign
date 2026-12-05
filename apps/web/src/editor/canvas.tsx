@@ -23,7 +23,6 @@ import { anchorOffset, type ZoomAnchor } from "./canvas-anchor"
 import { useCanvasPinch } from "./canvas-pinch"
 import { useLatestCallback } from "./use-latest-callback"
 import { useCanvasWheel } from "./use-canvas-wheel"
-import { useSlideIds } from "./use-slide-ids"
 import { useTextAboveKeyboard } from "./keyboard-lift"
 import { scaleOf, scaleToFill, steppedScale, type Size, type Zoom } from "./canvas-view"
 import { kept, type Rect, type Selection } from "./selection"
@@ -40,6 +39,8 @@ import { intentWrites } from "./editor-intents"
 import type { RightPanel } from "./editor-toolbar"
 import type { ShapesShown } from "@/editor/shape-tool"
 import type { EditorClient } from "./use-deck"
+import { useCanvasView } from "./use-canvas-view"
+import type { EditingRuns } from "./use-editing-now"
 import { canvasInset, type ZoomKey } from "@/editing/canvas-zoom"
 
 const author: doom.Author = { kind: "person", id: "preview" }
@@ -72,10 +73,9 @@ export type CanvasProps = {
   readonly deck: string
   readonly assets: AssetUrls
   readonly client: EditorClient
-  readonly view: doom.Doom
   readonly measure: doom.Measure | null
   readonly slide: doom.NodeId
-  readonly editingRuns: ReadonlySet<string>
+  readonly editingRuns: EditingRuns
   readonly selection: Selection
   readonly onSelection: (next: Selection) => void
   readonly tool: Tool
@@ -106,7 +106,8 @@ export type CanvasProps = {
 }
 
 export function DoomCanvas(props: CanvasProps) {
-  const { client, view, slide, selection, onSelection, tool, onTool, zoom, scale, room, overlay } = props
+  const { client, slide, selection, onSelection, tool, onTool, zoom, scale, room, overlay } = props
+  const { view, slides } = useCanvasView(client, slide)
   const stage = useRef<HTMLDivElement>(null)
   const slideBox = useRef<HTMLDivElement>(null)
   const [space, setSpace] = useState(false)
@@ -219,7 +220,6 @@ export function DoomCanvas(props: CanvasProps) {
   useCanvasWheel({ stage, viewport, scale, pan, zoomTo })
 
   const theme = doom.deckOf(shown).theme
-  const slides = useSlideIds(view)
 
   function leaveText() {
     const id = text.session?.node
@@ -303,7 +303,7 @@ export function DoomCanvas(props: CanvasProps) {
     },
     stored(): readonly StoredLogo[] {
       return doom
-        .deckPictures(view)
+        .deckPictures(client.view())
         .filter((picture) => picture.name !== "")
         .map(({ asset, name }) => ({ asset, name, url: pictures.assetUrl(asset) }))
     },

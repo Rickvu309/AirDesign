@@ -218,7 +218,6 @@ function AiraLayout({
           <div className="mx-auto flex min-h-0 w-full max-w-150 flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
             <AiraDeckPanel
               deck={client}
-              view={view}
               assetUrl={assetUrl}
               Slide={ChatSlide}
               target={target}

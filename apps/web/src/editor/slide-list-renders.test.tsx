@@ -2,7 +2,8 @@ import { act } from "react"
 import { createRoot } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { SlideSidebar, type SlideStrip } from "@/editor/slide-sidebar"
-import { emptyDoom, nodeId } from "@airdesign/doom"
+import { nodeId } from "@airdesign/doom"
+import { stillDeck } from "./testing/doom-fixtures"
 
 const menus = vi.hoisted(() => ({ rendered: 0 }))
 
@@ -53,7 +54,7 @@ const stripOf = (current: number): SlideStrip => ({
   onMove: () => undefined,
   onSkip: () => undefined,
   thumbHeight: 101,
-  slideViews: Array.from({ length: 6 }, () => emptyDoom),
+  live: stillDeck,
   thumb: () => null,
 })
 

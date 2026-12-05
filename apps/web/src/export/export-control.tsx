@@ -6,6 +6,7 @@ import { PrintSheet } from "@/export/print-sheet"
 import { ShareDialog } from "@/export/share-dialog"
 import type { ShareState } from "@/export/share-state"
 import { useShare } from "@/export/use-share"
+import { useViewWhile } from "@/lib/doom-slice"
 
 function ShareButton({ onClick, ref }: { readonly onClick: () => void; readonly ref: Ref<HTMLButtonElement> }) {
   return (
@@ -30,7 +31,8 @@ export function ExportControl({
 }) {
   const button = useRef<HTMLButtonElement>(null)
   const { target, open, tab, choice, printing } = flow.control
-  const shared = useShare(deck, target.view.rev, live, start)
+  const view = useViewWhile(target.live, open)
+  const shared = useShare(deck, view.rev, live, start)
   return (
     <>
       <ShareButton
@@ -42,7 +44,7 @@ export function ExportControl({
       />
       <ShareDialog
         deckName={target.name}
-        view={target.view}
+        view={view}
         {...(target.slides[0] === undefined ? {} : { firstSlide: target.slides[0] })}
         tab={tab}
         onTab={flow.control.setTab}

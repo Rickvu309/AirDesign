@@ -1,8 +1,8 @@
 import * as doom from "@airdesign/doom"
-import { useMemo } from "react"
+import { sameIds, useDoomSlice, type LiveView } from "@/lib/doom-slice"
 
-export function useSlideIds(view: doom.Doom): readonly doom.NodeId[] {
-  const listed = useMemo(() => doom.slidesOf(view).map((each) => each.id), [view])
-  const order = listed.join(" ")
-  return useMemo(() => listed, [order])
+const slideIdsOf = (view: doom.Doom) => doom.slidesOf(view).map((each) => each.id)
+
+export function useSlideIds(client: LiveView): readonly doom.NodeId[] {
+  return useDoomSlice(client, slideIdsOf, sameIds)
 }

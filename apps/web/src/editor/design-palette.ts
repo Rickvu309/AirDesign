@@ -4,7 +4,7 @@ import { namedByColor } from "@/design/color-names"
 import { propOf } from "@airdesign/doom"
 import { colorNameCopy } from "@/copy/color-name-copy"
 
-function templateColors(theme: doom.Theme): readonly Swatch[] {
+export function templateColors(theme: doom.Theme): readonly Swatch[] {
   const swatch = (role: doom.ColorVar) => ({ var: role, css: theme.colors[role].toUpperCase() })
   const palette = namedByColor(doom.paletteColorVars.map(swatch))
   const names = new Set(palette.map(({ name }) => name))
@@ -33,6 +33,10 @@ function literalHexes(paints: readonly doom.Paint[] | undefined): readonly strin
 }
 
 export function paletteOf(view: doom.Doom, theme: doom.Theme): Palette {
+  return { templateColors: templateColors(theme), deck: deckColors(view) }
+}
+
+export function deckColors(view: doom.Doom): readonly string[] {
   const found = new Set<string>()
   for (const node of view.nodes.values()) {
     for (const hex of literalHexes(propOf(node, "fills"))) found.add(hex)
@@ -40,5 +44,5 @@ export function paletteOf(view: doom.Doom, theme: doom.Theme): Palette {
     for (const span of propOf(node, "text")?.spans ?? [])
       if (typeof span.color === "string") found.add(span.color.slice(1).toUpperCase())
   }
-  return { templateColors: templateColors(theme), deck: [...found] }
+  return [...found]
 }

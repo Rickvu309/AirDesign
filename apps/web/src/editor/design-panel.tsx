@@ -2,8 +2,8 @@ import { bakeFontState } from "@airdesign/render"
 import { toast } from "@/components/ui/toast"
 import * as doom from "@airdesign/doom"
 import { style } from "@airdesign/taste"
-import { useDoomSlide } from "@airdesign/render"
-import { memo, useMemo } from "react"
+import { sameSlideView, useDoomSlide } from "@airdesign/render"
+import { memo, useCallback, useMemo } from "react"
 import { designCopy } from "@/copy/design-copy"
 import { editorCopy } from "@/copy/editor-copy"
 import { panelOfMany, type PanelModel, type PanelPaint } from "@/design/panel"
@@ -22,7 +22,7 @@ import { storePicture, useShownPicture } from "./design-media"
 import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
 import { intentWrites } from "./editor-intents"
-import { paletteOf } from "./design-palette"
+import { deckColors, templateColors } from "./design-palette"
 import { fillWrite, shownFill } from "./design-values"
 import { SelectionColors } from "./selection-colors-section"
 import { panelTitle } from "./panel-title"
@@ -31,12 +31,12 @@ import type { Selection } from "./selection"
 import { HiddenLockedLayers } from "./hidden-locked"
 import { geometryOf } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
+import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import type { CaretWords } from "./canvas"
 
 type Props = {
   readonly deck: string
   readonly client: EditorClient
-  readonly view: doom.Doom
   readonly slide: doom.NodeId
   readonly slideNumber: number
   readonly selection: Selection
@@ -55,15 +55,38 @@ function isImagePick(value: unknown): boolean {
   return typeof value === "object" && value !== null && "image" in value && value.image === true
 }
 
+type PanelView = {
+  readonly view: doom.Doom
+  readonly colors: readonly string[]
+  readonly slides: readonly doom.NodeId[]
+}
+
+const panelView = (view: doom.Doom): PanelView => ({
+  view,
+  colors: deckColors(view),
+  slides: doom.slidesOf(view).map((each) => each.id),
+})
+
+function usePanelView(client: EditorClient, slide: doom.NodeId): PanelView {
+  const same = useCallback(
+    (held: PanelView, next: PanelView) =>
+      sameSlideView(held.view, next.view, slide) &&
+      sameIds(held.colors, next.colors) &&
+      sameIds(held.slides, next.slides),
+    [slide],
+  )
+  return useDoomSlice(client, panelView, same)
+}
+
 export const DesignPanel = memo(function DesignPanel(props: Props) {
   useServedFaces()
-  const { deck, client, view, slide, selection, onSelection } = props
+  const { deck, client, slide, selection, onSelection } = props
+  const { view, colors, slides } = usePanelView(client, slide)
   const ids = selection.ids.filter((id) => view.nodes.has(id))
   const painted = useDoomSlide(view, slide, 1)
   const geometry = useMemo(() => geometryOf(painted.nodes ?? []), [painted.nodes])
   const theme = doom.deckOf(view).theme
-  const palette = useMemo(() => paletteOf(view, theme), [view, theme])
-  const slides = doom.slidesOf(view).map((each) => each.id)
+  const palette = useMemo(() => ({ templateColors: templateColors(theme), deck: colors }), [theme, colors])
   const context: ChangeContext = { view, ids, geometry, size: doom.deckOf(view).size, slides }
   const replaceImage = (targets: readonly doom.NodeId[], file: Blob) => {
     void storePicture(deck, file).then((asset) => {

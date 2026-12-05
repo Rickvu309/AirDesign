@@ -6,8 +6,10 @@ import {
   type DoomRemote,
   type DoomStorage,
 } from "@airdesign/live"
-import type * as doom from "@airdesign/doom"
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import * as doom from "@airdesign/doom"
+import { sameSlideView } from "@airdesign/render"
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
 import { clearOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
 
@@ -98,6 +100,19 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
   return opening
 }
 
-export function useDoomView(client: Pick<DoomDeck, "view" | "subscribe">) {
-  return useSyncExternalStore(client.subscribe, client.view)
+export function useDoomView(client: LiveView) {
+  return useSyncExternalStore(client.subscribe, client.view, client.view)
+}
+
+const wholeView = (view: doom.Doom) => view
+
+export function useSlideLive(client: LiveView, slide: doom.NodeId): doom.Doom {
+  const same = useCallback((held: doom.Doom, next: doom.Doom) => sameSlideView(held, next, slide), [slide])
+  return useDoomSlice(client, wholeView, same)
+}
+
+const deckSize = (view: doom.Doom) => doom.deckOf(view).size
+
+export function useDeckSize(client: LiveView): ReturnType<typeof doom.deckOf>["size"] {
+  return useDoomSlice(client, deckSize)
 }

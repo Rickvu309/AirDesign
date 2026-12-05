@@ -3,10 +3,11 @@ import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
 import { chosenSlides, firstChoice, type ExportChoice } from "@/export/export-choice"
 import { pagesToPrint } from "@/export/printed-slides"
+import type { LiveView } from "@/lib/doom-slice"
 
 export type ExportTarget = {
   readonly name: string
-  readonly view: doom.Doom
+  readonly live: LiveView
   readonly slides: readonly doom.NodeId[]
   readonly current: number
   readonly skipped: readonly boolean[]
@@ -42,7 +43,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     runs.current += 1
     setFailed(false)
     setPrinting({
-      view: target.view,
+      view: target.live.view(),
       slides: pages,
       run: runs.current,
     })
